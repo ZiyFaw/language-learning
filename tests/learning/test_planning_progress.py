@@ -59,7 +59,7 @@ def test_disable_reenable_preserves_history_due_and_fits_budget():
     states = [state(s, id=f"s{i}") for i, s in enumerate(SKILLS)]
     before = [s.model_dump_json() for s in states]
     only_reading = Preferences(enabled_modules=[Skill.reading], daily_minutes=3)
-    plan = build_plan(only_reading, NOW, states, [candidate()])
+    plan = build_plan(only_reading, NOW, states, [candidate(f"s{i}") for i in range(4)])
     assert plan.due_seconds == 180 and plan.review_focused
     assert all(w.required_modules == (Skill.reading,) for w in plan.work)
     all_enabled = build_plan(Preferences(daily_minutes=3), NOW + timedelta(days=30), states, [candidate()])
@@ -163,3 +163,11 @@ def test_mixed_frequency_versions_fail_closed():
 
     with pytest.raises(DomainError):
         build_plan(Preferences(), NOW, [], [candidate(), candidate("other", frequency_version="2")])
+
+
+def test_withdrawn_review_inventory_is_deferred_without_history_changes():
+    due = state()
+    before = due.model_dump_json()
+    plan = build_plan(Preferences(), NOW, [due], [candidate(approved_counts={})])
+    assert not plan.work and "No approved review content" in plan.deferred["s:listening"]
+    assert due.model_dump_json() == before
