@@ -6,6 +6,7 @@ import SwiftUI
     init() {
         do {
             #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--uitesting-signout") { Keychain.clear() }
             if ProcessInfo.processInfo.arguments.contains("--uitesting"),let subject=ProcessInfo.processInfo.environment["LL_UI_SUBJECT"] {
                 Keychain.clear();try Keychain.save(.init(subject:"development|"+subject,accessToken:"dev:"+subject,expiresAt:Date().addingTimeInterval(86400)))
             }
