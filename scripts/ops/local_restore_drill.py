@@ -14,12 +14,42 @@ from pathlib import Path
 from uuid import uuid4
 
 
+LEARNER_TABLES = (
+    "accounts",
+    "cycles",
+    "attempts",
+    "assessments",
+    "review_events",
+    "progress",
+    "opportunities",
+    "writing_submissions",
+)
+
+
+def require_learner_state(counts: dict[str, int]) -> None:
+    missing = [table for table in LEARNER_TABLES if counts.get("public." + table, 0) < 1]
+    if missing:
+        raise SystemExit("Populated synthetic learner state required: " + ", ".join(missing))
+
+
+def compare_snapshot(source, restored, unchanged) -> None:
+    if source != restored:
+        raise SystemExit("Restored rows differ from source; investigate counts and content")
+    if source != unchanged:
+        raise SystemExit("Source changed during drill; quiesce fixture writers and rerun")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--container", required=True)
     parser.add_argument("--source", choices=["backend_test", "language_learning"], required=True)
     parser.add_argument("--execute-local-fixture-drill", action="store_true", required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument(
+        "--require-learner-state",
+        action="store_true",
+        help="Require populated synthetic accounts, evidence and progress",
+    )
     args = parser.parse_args()
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}", args.container):
         raise SystemExit("Invalid container name")
@@ -32,16 +62,31 @@ def main() -> None:
             text=True,
         ).strip()
 
-    def counts(database: str) -> dict[str, int]:
+    def snapshot(database: str) -> dict[str, tuple[int, str]]:
         tables = query(
             database,
             "SELECT quote_ident(schemaname)||'.'||quote_ident(tablename) "
             "FROM pg_tables WHERE schemaname='public' ORDER BY 1",
         ).splitlines()
-        return {table: int(query(database, f"SELECT count(*) FROM {table}")) for table in tables}
+        result = {}
+        for table in tables:
+            # Hash full rows inside PostgreSQL, in deterministic multiset order. These
+            # checksums detect content corruption, not cryptographic authenticity.
+            value = query(
+                database,
+                f"SELECT count(*) || ':' || "
+                "md5(coalesce(string_agg(h, '' ORDER BY h), '')) "
+                f"FROM (SELECT md5(to_jsonb(t)::text) h FROM {table} t) row_hashes",
+            )
+            count, digest = value.split(":", 1)
+            result[table] = (int(count), digest)
+        return result
 
     started = time.monotonic()
-    source_counts = counts(args.source)
+    source_snapshot = snapshot(args.source)
+    source_counts = {table: row[0] for table, row in source_snapshot.items()}
+    if args.require_learner_state:
+        require_learner_state(source_counts)
     if not source_counts:
         raise SystemExit("Refusing empty source: no relational fixture schema to verify")
     with tempfile.TemporaryDirectory(prefix="language-restore-") as folder:
@@ -75,9 +120,9 @@ def main() -> None:
                     stdin=data,
                     check=True,
                 )
-            restored_counts = counts(target)
-            if source_counts != restored_counts:
-                raise SystemExit("Restored counts differ; quiesce fixture writers and investigate")
+            restored_snapshot = snapshot(target)
+            compare_snapshot(source_snapshot, restored_snapshot, snapshot(args.source))
+            restored_counts = {table: row[0] for table, row in restored_snapshot.items()}
             source_revision = query(args.source, "SELECT version_num FROM alembic_version ORDER BY 1")
             restored_revision = query(target, "SELECT version_num FROM alembic_version ORDER BY 1")
             if source_revision != restored_revision:
@@ -89,6 +134,8 @@ def main() -> None:
                 "row_counts": restored_counts,
                 "migration_revision": restored_revision,
                 "elapsed_seconds": round(time.monotonic() - started, 3),
+                "row_content_verified": True,
+                "populated_learner_state_required": args.require_learner_state,
                 "source_database_unchanged": True,
                 "restored_database_removed": True,
             }
