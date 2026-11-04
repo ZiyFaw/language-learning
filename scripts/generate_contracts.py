@@ -37,10 +37,41 @@ public enum WireValue: Codable, Sendable, Equatable {
  }
 }
 '''
-for name, schema in schemas.items():
+# Resolve the complete schema graph once. Every generated field has a concrete wire type.
+all_types = dict(schemas)
+for schema in schemas.values():
+    all_types.update(schema.get('$defs', {}))
+def typename(spec):
+    if '$ref' in spec: return spec['$ref'].split('/')[-1] + 'Wire'
+    if 'anyOf' in spec:
+        choices = [x for x in spec['anyOf'] if x.get('type') != 'null']
+        return (typename(choices[0]) + ('?' if len(choices) < len(spec['anyOf']) else '')) if len(choices) == 1 else 'WireValue'
+    kind = spec.get('type')
+    if kind == 'string': return 'String'
+    if kind == 'integer': return 'Int'
+    if kind == 'number': return 'Double'
+    if kind == 'boolean': return 'Bool'
+    if kind == 'array': return '[' + typename(spec.get('items', {})) + ']'
+    if kind == 'object':
+        value = spec.get('additionalProperties', {})
+        return '[String: ' + (typename(value) if isinstance(value,dict) else 'WireValue') + ']'
+    return 'WireValue'
+for name, schema in sorted(all_types.items()):
+    if 'enum' in schema:
+        swift += f'public enum {name}Wire: Codable, Sendable, Equatable {{\n'
+        for value in schema['enum']: swift += f' case `{value}`\n'
+        swift += ' case unknown(String)\n public init(from decoder: Decoder) throws {\n let v = try decoder.singleValueContainer().decode(String.self)\n switch v {\n'
+        for value in schema['enum']: swift += f' case "{value}": self = .`{value}`\n'
+        swift += ' default: self = .unknown(v)\n }\n }\n public func encode(to encoder: Encoder) throws {\n var c = encoder.singleValueContainer()\n switch self {\n'
+        for value in schema['enum']: swift += f' case .`{value}`: try c.encode("{value}")\n'
+        swift += ' case .unknown(let v): try c.encode(v)\n }\n }\n}\n'
+        continue
     swift += f'public struct {name}Wire: Codable, Sendable {{\n'
-    for field in schema['properties']:
-        swift += f' public var {field}: WireValue?\n'
+    for field, spec in schema.get('properties', {}).items():
+        nullable = any(x.get('type') == 'null' for x in spec.get('anyOf', []))
+        optional = '?' if field not in schema.get('required',[]) or nullable else ''
+        t = typename(spec)
+        swift += f' public var `{field}`: {t}{optional if not t.endswith(chr(63)) else chr(0)[:0]}\n'
     swift += '}\n'
 target=root/'apps/ios/Generated/Wire.swift'
 target.parent.mkdir(parents=True,exist_ok=True)
