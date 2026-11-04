@@ -13,6 +13,7 @@ function App() {
     [busy, setBusy] = useState(false),
     [reason, setReason] = useState(""),
     [reviewer, setReviewer] = useState("");
+  const [reviewId, setReviewId] = useState(() => crypto.randomUUID());
   const [checks, setChecks] = useState<Record<string, boolean>>({}),
     [importText, setImportText] = useState(""),
     [tab, setTab] = useState("assets");
@@ -57,7 +58,7 @@ function App() {
       return;
     }
     const review = {
-      id: crypto.randomUUID(),
+      id: reviewId,
       asset_id: a.id,
       version: a.version,
       checksum: a.checksum,
@@ -203,6 +204,7 @@ function App() {
                           className={selected?.id === a.id ? "selected" : ""}
                           onClick={() => {
                             setSelected(a);
+                            setReviewId(crypto.randomUUID());
                             setChecks({});
                             setReason("");
                           }}

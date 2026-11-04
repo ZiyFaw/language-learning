@@ -38,6 +38,7 @@ export class APIError extends Error {
   }
 }
 export class AdminAPI {
+  private pending = new Map<string, string>();
   constructor(
     private token: string,
     private base = "",
@@ -48,19 +49,26 @@ export class AdminAPI {
     body?: unknown,
     operationId?: string,
   ): Promise<T> {
+    const payload = body === undefined ? undefined : JSON.stringify(body);
+    const signature = JSON.stringify([path, method, payload]);
+    const key =
+      method === "GET"
+        ? undefined
+        : (operationId ?? this.pending.get(signature) ?? crypto.randomUUID());
+    if (key) this.pending.set(signature, key);
     const response = await fetch(this.base + path, {
       method,
       headers: {
         Authorization: `Bearer ${this.token}`,
         ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-        ...(method === "GET"
-          ? {}
-          : { "Idempotency-Key": operationId ?? crypto.randomUUID() }),
+        ...(method === "GET" ? {} : { "Idempotency-Key": key! }),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: payload,
+      signal: AbortSignal.timeout(30_000),
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok)
+    if (!response.ok) {
+      if (response.status < 500) this.pending.delete(signature);
       throw new APIError(
         response.status,
         String(
@@ -70,6 +78,8 @@ export class AdminAPI {
             `Request failed (${response.status})`,
         ),
       );
+    }
+    this.pending.delete(signature);
     return data as T;
   }
   async assets(): Promise<Asset[]> {
