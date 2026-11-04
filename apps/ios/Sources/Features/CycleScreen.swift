@@ -16,7 +16,7 @@ struct CycleScreen:View {
                     if model.preferences.pinyinEnabled { Text(entry?.pronunciations.joined(separator:" · ") ?? "") }
                     Text(entry?.senses.first(where:{$0.id==cycle.senseId})?.meaning ?? "")
                     if let text=raw["introduction"]["example"].string { Text(text) }
-                    Button("Hear pronunciation",systemImage:"speaker.wave.2") { if let entry { model.audio.dictionaryPronunciation(entry.form) } }
+                    Button("Hear pronunciation",systemImage:"speaker.wave.2") { if let entry,!model.audio.dictionaryPronunciation(entry.form) { model.message="A Mandarin dictionary voice is not available on this device." } }
                     Text("Viewing this introduction records exposure. It does not count as a successful assessment.").font(.caption)
                     if !introductionSeen { AsyncButton(title:"Begin practice") { await model.perform {
                         _=try await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"kind":.string("introduction")]))
