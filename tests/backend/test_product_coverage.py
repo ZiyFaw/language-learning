@@ -100,3 +100,74 @@ def test_versioned_media_erasure_preserves_other_keys_and_bucket_encryption():
         {"Key": "learners/a/clip", "VersionId": "v1"},
         {"Key": "learners/a/clip", "VersionId": "marker"},
     ]
+
+
+def test_question_language_snapshot_and_playback_metadata(harness):
+    harness.preferences(["reading"], question_language="en")
+    cycle = harness.cycle()
+    assets = [asset for asset in cycle["eligible_assets"] if asset["skill"] == "reading"]
+    first = harness.start_attempt(cycle, assets[0], 0)
+    assert first["question_language"] == "en"
+    harness.preferences(["reading"], question_language="zh")
+    restored = harness.request("GET", f"/v1/attempts/{first['id']}")
+    assert restored["questions"] == first["questions"]
+    second = harness.start_attempt(cycle, assets[1], 1)
+    assert second["question_language"] == "zh"
+    assert second["questions"][0]["prompt"] == assets[1]["questions"][0]["localized_versions"]["zh"]["prompt"]
+    result = harness.request(
+        "POST",
+        f"/v1/attempts/{first['id']}/answers",
+        {
+            "expected_revision": first["revision"],
+            "answers": [q["answer"] for q in first["questions"]],
+            "replay_count": 4,
+            "playback_speed": 0.75,
+        },
+    )
+    assert result["score"] == {"numerator": 3, "denominator": 3}
+    assert result["replay_count"] == 4 and result["playback_speed"] == 0.75
+    harness.preferences(["reading"], question_language="fr")
+    harness.request(
+        "POST",
+        "/v1/attempts",
+        {
+            "cycle_id": cycle["id"],
+            "asset_id": assets[2]["id"],
+            "skill": "reading",
+            "slot": 2,
+        },
+        expected=422,
+    )
+    assert harness.request("GET", f"/v1/attempts/{first['id']}")["score"] == result["score"]
+
+
+def test_eligible_assets_exclude_attempted_families_and_writing_report_id(harness):
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    asset = next(a for a in cycle["eligible_assets"] if a["skill"] == "reading")
+    harness.start_attempt(cycle, asset, 0)
+    view = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert asset["id"] in {a["id"] for a in view["assets"]}
+    assert asset["family_id"] not in {a["family_id"] for a in view["eligible_assets"]}
+    harness.preferences(["writing"], ai_consent=True)
+    current = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    harness.request("POST", f"/v1/cycles/{cycle['id']}/stop", {"expected_revision": current["revision"]})
+    submission = harness.writing(harness.cycle())
+    assert submission["assessment_id"]
+    report = harness.request(
+        "POST",
+        "/v1/reports",
+        {
+            "kind": "assessment",
+            "resource_id": submission["assessment_id"],
+            "reason": "Review retained evidence",
+        },
+    )
+    assert report["state"] == "open"
+
+
+def test_deleted_account_cannot_read_or_empty_sync(harness):
+    harness.preferences(["reading"])
+    harness.request("POST", "/v1/account/deletion")
+    harness.request("GET", "/v1/catalog", expected=403)
+    harness.request("POST", "/v1/sync", {"device_id": "device", "operations": []}, expected=403)
