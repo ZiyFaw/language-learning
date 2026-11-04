@@ -21,7 +21,7 @@ jobs:
           POSTGRES_DB: backend_test
         ports: ['5432:5432']
         options: >-
-          --health-cmd 'pg_isready -U learner -d backend_test'
+          --health-cmd pg_isready
           --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       APP_ENV: test
@@ -54,7 +54,9 @@ jobs:
       - name: Verify migration upgrade repeat
         run: uv run alembic -c services/api/alembic.ini upgrade head
       - name: Python suites including PostgreSQL
-        run: uv run pytest -q --junitxml=artifacts/python-tests.xml
+        run: |
+          uv run pytest -q --junitxml=artifacts/python-tests.xml
+          uv run python scripts/ops/verify_junit.py artifacts/python-tests.xml
       - name: Upload test evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -65,8 +67,14 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Select Xcode 16.2
-        run: sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer
+      - name: Select Xcode 16.4
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+      - name: Record native toolchain and simulator inventory
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcrun simctl list runtimes
+          xcrun simctl list devices available
       - name: Install XcodeGen 2.42.0
         run: |
           curl --fail --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o /tmp/xcodegen.zip
@@ -93,7 +101,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.15.0'
-      - run: npm ci && npm run build
+      - run: npm ci && npm test && npm run build
         working-directory: apps/admin
   ci-gate:
     if: always()
