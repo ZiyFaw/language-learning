@@ -17,6 +17,7 @@ from packages.contracts.models import (
     AnswerSubmit,
     Asset,
     AttemptCreate,
+    AttemptActivate,
     CONTRACT_VERSION,
     ConversationCreate,
     Cycle,
@@ -506,6 +507,10 @@ def create_app(settings=None, engine=None, ai=None):
         with sessions() as session:
             return attempt_view(owned(session, AttemptRow, attempt_id, actor))
 
+    @app.post("/v1/attempts/{attempt_id}/activate", response_model=AttemptView)
+    async def activate_attempt(attempt_id: str, body: AttemptActivate, request: Request):
+        return await mutation(request, "attempt.activate", body.model_dump(), attempt_id)
+
     @app.post("/v1/attempts/{attempt_id}/answers", response_model=AttemptView)
     async def submit_answers(attempt_id: str, body: AnswerSubmit, request: Request):
         return await mutation(request, "attempt.answers", body.model_dump(), attempt_id)
@@ -755,7 +760,7 @@ def create_app(settings=None, engine=None, ai=None):
 
     @app.post("/v1/sync")
     async def sync(body: SyncRequest, request: Request):
-        actor = identity(request)
+        actor = reader(request)
         ack = []
         for operation in body.operations:
             if abs(

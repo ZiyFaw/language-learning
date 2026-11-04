@@ -18,6 +18,7 @@ from services.api.app.db import (
     OpportunityRow,
     OutboxRow,
     Profile,
+    PreferenceSnapshot,
     ProgressRow,
     QueueRow,
     ReportRow,
@@ -29,6 +30,7 @@ from services.api.app.db import (
 
 PERSONAL_TABLES = (
     Profile,
+    PreferenceSnapshot,
     Consent,
     CycleRow,
     AttemptRow,
