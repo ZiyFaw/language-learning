@@ -378,7 +378,7 @@ def test_editor_cannot_publish_private_audio_reference(harness):
         {
             "id": str(uuid4()),
             "sense_id": "demo-like-sense",
-            "version": 1,
+            "version": 3,
             "example": "Independent introduction",
             "pronunciation_audio_key": "learners/other/private-recording",
             "provenance": {"source": "original", "license": "project-development-only"},
