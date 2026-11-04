@@ -19,6 +19,11 @@ class Catalog:
             previous = self.lexemes.get(entry.id)
             if previous and previous.language != entry.language:
                 raise ValueError("stable ID cannot change language")
+            if previous:
+                incoming_senses = {sense.id: sense for sense in entry.senses}
+                for sense in previous.senses:
+                    if incoming_senses.get(sense.id) != sense:
+                        raise ValueError("historical sense semantics require a new ID or explicit migration")
             if len({s.id for s in entry.senses}) != len(entry.senses):
                 raise ValueError("duplicate sense ID")
         # IDs belong to source identity, never generated from rank or spelling.

@@ -5,6 +5,7 @@ import "./style.css";
 import { GenerationPanel } from "./GenerationPanel";
 import { CatalogPanel } from "./CatalogPanel";
 import { IntroductionsPanel } from "./IntroductionsPanel";
+import { AudioPreview } from "./AudioPreview";
 function App() {
   const [token, setToken] = useState(""),
     [api, setAPI] = useState<AdminAPI | null>(null);
@@ -110,7 +111,7 @@ function App() {
           }}
         >
           <label>
-            OIDC access token
+            OIDC ID token
             <input
               autoComplete="off"
               type="password"
@@ -137,6 +138,12 @@ function App() {
             setAssets([]);
             setReports([]);
             setSelected(null);
+            setMessage("");
+            setReason("");
+            setCorrection("");
+            setImportText("");
+            setReviewer("");
+            setChecks({});
           }}
         >
           Sign out
@@ -259,11 +266,19 @@ function App() {
                     <p className="passage" lang="zh-Hans">
                       {selected.text}
                     </p>
+                    <AudioPreview
+                      key={selected.id}
+                      api={api}
+                      audioKey={selected.audio_key}
+                    />
                     <details>
                       <summary>Question evidence and answer keys</summary>
                       {selected.questions.map((q) => (
                         <div key={q.id}>
                           <h3>{q.prompt}</h3>
+                          <p>
+                            Base question language: {q.base_language ?? "en"}
+                          </p>
                           <ol>
                             {q.options.map((o, i) => (
                               <li key={i}>
@@ -276,8 +291,31 @@ function App() {
                             Evidence: {q.evidence.text} ({q.evidence.start}–
                             {q.evidence.end}, UTF-16)
                           </p>
+                          {Object.entries(q.localized_versions ?? {}).map(
+                            ([language, localized]) => (
+                              <div key={language} lang={language}>
+                                <h4>
+                                  {language}: {localized.prompt}
+                                </h4>
+                                <ol>
+                                  {localized.options.map((option, index) => (
+                                    <li key={index}>
+                                      {option}
+                                      {q.answer === index ? " — answer" : ""}
+                                    </li>
+                                  ))}
+                                </ol>
+                              </div>
+                            ),
+                          )}
                         </div>
                       ))}
+                    </details>
+                    <details>
+                      <summary>
+                        Complete immutable instructional payload
+                      </summary>
+                      <pre>{JSON.stringify(selected, null, 2)}</pre>
                     </details>
                     <details>
                       <summary>Provenance and checksum</summary>
