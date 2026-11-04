@@ -13,7 +13,7 @@ Implementation baseline: product v1.1 §§4–9, 13–14, 18; packages CORE-01/0
 - `finalize_cycle(cycle.required_modules, results_by_skill)` returns `None` until each required result is terminal and assessable. Exact integer components determine the aggregate, never rounded percentages or current preferences. A perfect assisted/untested result cannot qualify for mastery.
 - `resume_cycle` requires an explicit original-scope continuation or incomplete-stop decision when preferences differ. `next_module` respects the stored order.
 - `reveal_assistance`, `submit_receptive`, and `replacement_attempt` provide irreversible reveal and first-answer transitions for the backend transaction. Replacement limit is two; seen content families cannot be fresh evidence.
-- `SpeakingSession` retains submitted and effective outcome ledgers. Correction copying/repeated utterances become assisted opportunities without breaking duplicate-request idempotency. Three successes, eight assessable opportunities, voluntary end, or an eight-minute elapsed limit close exactly once. Technical failure pauses.
+- `SpeakingSession` retains submitted and effective outcome ledgers. Correction copying/repeated utterances become assisted opportunities without breaking duplicate-request idempotency. Three successes, eight assessable opportunities, voluntary end, or an eight-minute active-time limit close exactly once. Technical failure pauses.
 
 ## Scheduling, corrections and mastery
 
@@ -37,6 +37,6 @@ The caller supplies content-eligible review objectives and content inventory fro
 
 ## Validation and integration limits
 
-Executed in Linux with Python 3.12: `pytest tests/learning -q` (49 passed); `ruff check packages/learning tests/learning` (pass); `mypy packages/learning --follow-imports=silent` (pass). Coverage includes all 16 module selections, exact boundaries, the 75.42% product example, assisted replacement, duplicate/corrected speaking retries, retained failures, FSRS replay/permutations/corrections, timezone handling, disabled/re-enabled history, budgets, coverage and diagnostics.
+Executed in Linux with Python 3.12: `pytest tests/learning -q` (51 passed); `ruff check packages/learning tests/learning` (pass); `mypy packages/learning --follow-imports=silent` (pass). Coverage includes all 16 module selections, exact boundaries, the 75.42% product example, assisted replacement, duplicate/corrected speaking retries, retained failures, FSRS replay/permutations/corrections, timezone handling, disabled/re-enabled history, budgets, coverage and diagnostics.
 
 These checks establish pure rules only. Backend transaction/uniqueness enforcement, authentic content quality, reviewed AI evidence, iOS UI/accessibility, and live retention efficacy require their respective integration gates. No paid/live AI or human Mandarin review was performed for this package.
