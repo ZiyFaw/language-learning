@@ -142,6 +142,46 @@ def test_resumed_prompt_keeps_its_own_explicit_glosses():
     assert state["last_tutor_turn"]["glosses"] == {"term2": "explanation"}
 
 
+def test_uncertain_only_sitting_times_out_pending_then_can_resume():
+    engine, state = session()
+    state = submit(engine, state, "[uncertain] cannot recognize")
+    state = run(
+        engine.submit(
+            state,
+            TurnSubmit(
+                expected_revision=state["revision"], opportunity_id=state["opportunity_id"], text="late"
+            ),
+            now=NOW + timedelta(seconds=480),
+        )
+    )
+    assert state["state"] == "paused" and state["score"] is None
+    assert state["closing_count"] == 0 and state["technical_elapsed_seconds"] == 480
+    state = run(engine.resume(state, now=NOW + timedelta(days=1)))
+    assert state["state"] == "active"
+    state = run(
+        engine.submit(
+            state,
+            TurnSubmit(
+                expected_revision=state["revision"], opportunity_id=state["opportunity_id"], text="fresh"
+            ),
+            now=NOW + timedelta(days=1, seconds=5),
+        )
+    )
+    assert state["success_count"] == 1
+    # An explicit end is a learner decision, unlike the automatic technical safeguard.
+    engine, state = session()
+    state = submit(engine, state, "[uncertain] cannot recognize")
+    assert engine.end(state, now=NOW)["score"] == {"numerator": 0, "denominator": 3}
+
+
+def test_time_limit_keeps_attributable_partial_success_after_uncertainty():
+    engine, state = session()
+    state = submit(engine, state, "valid")
+    state = submit(engine, state, "[uncertain] noise")
+    state = engine.end(state, now=NOW + timedelta(seconds=480), reason="time_limit")
+    assert state["state"] == "incomplete" and state["score"] == {"numerator": 1, "denominator": 3}
+
+
 def test_safeguards_and_free_mode():
     engine, state = session()
     for n in range(8):
