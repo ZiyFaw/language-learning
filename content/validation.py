@@ -56,6 +56,18 @@ def validate_asset(
     if len({q.id for q in asset.questions}) != len(asset.questions):
         errors.append("duplicate_question_id")
     for q in asset.questions:
+        if (
+            not asset.demo
+            and asset.language.startswith("zh")
+            and asset.skill in (Skill.listening, Skill.reading)
+        ):
+            if not {"en", "zh"} <= {q.base_language, *q.localized_versions}:
+                errors.append("missing_required_question_localization")
+        for localized in q.localized_versions.values():
+            if len(set(localized.options)) != len(localized.options) or any(
+                not option.strip() for option in localized.options
+            ):
+                errors.append("invalid_localized_options")
         if q.answer >= len(q.options):
             errors.append("answer_out_of_range")
         if len(set(q.options)) != len(q.options):
