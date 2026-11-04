@@ -2,7 +2,7 @@
 
 from datetime import timedelta
 from sqlalchemy import select, or_
-from services.api.app.db import *
+from services.api.app.db import AssetRow, AuditRow, ContentGenerationJobRow, database, now, uid
 from services.api.app.config import Settings
 from services.api.app.service import lexemes
 from packages.contracts import Asset
@@ -32,6 +32,11 @@ class ContentJobStore:
             )
             if not job:
                 return None
+            if job.attempts >= 5:
+                job.state = "failed"
+                job.error_code = "retry_exhausted"
+                job.lease_until = None
+                return None
             job.attempts += 1
             job.state = "running"
             job.lease_token = uid()
@@ -41,7 +46,7 @@ class ContentJobStore:
                 "lease_token": job.lease_token,
                 "payload": {
                     "brief": job.brief,
-                    "lexemes": [l.model_dump(mode="json") for l in lexemes(session)],
+                    "lexemes": [entry.model_dump(mode="json") for entry in lexemes(session)],
                 },
             }
 

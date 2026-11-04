@@ -6,10 +6,18 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import select, func
-from packages.contracts import WritingEvidence, Validity
 from services.api.app.auth import Identity
 from services.api.app.config import Settings
-from services.api.app.db import *
+from services.api.app.db import (
+    Account,
+    AssessmentRow,
+    JobRow,
+    OperationRow,
+    ProgressRow,
+    ReviewRow,
+    WritingRow,
+    now,
+)
 from services.api.app.jobs import DatabaseJobStore
 from services.api.app.media import inspect_audio
 from services.api.app.privacy import expire_retained_data

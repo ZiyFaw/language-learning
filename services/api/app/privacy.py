@@ -2,7 +2,30 @@
 
 from datetime import timedelta
 from sqlalchemy import select, delete
-from services.api.app.db import *
+from services.api.app.db import (
+    Account,
+    AssessmentRow,
+    AttemptRow,
+    AuditRow,
+    Consent,
+    ConversationRow,
+    CycleRow,
+    DiagnosticRow,
+    ExposureRow,
+    JobRow,
+    MediaRow,
+    OperationRow,
+    OpportunityRow,
+    OutboxRow,
+    Profile,
+    ProgressRow,
+    QueueRow,
+    ReportRow,
+    ReviewRow,
+    WritingRow,
+    database,
+    now,
+)
 
 PERSONAL_TABLES = (
     Profile,

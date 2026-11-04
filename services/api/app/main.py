@@ -4,18 +4,84 @@ import base64
 import hashlib
 import json
 import uuid
-from datetime import datetime, timedelta, timezone
-from fastapi import FastAPI, Request, Header, HTTPException
+from datetime import timedelta
+from typing import Literal
+from sqlalchemy.orm import sessionmaker
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, ConfigDict
 from sqlalchemy import select, func, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
-from packages.contracts.models import *
+from packages.contracts.models import (
+    AnswerSubmit,
+    Asset,
+    AttemptCreate,
+    CONTRACT_VERSION,
+    ConversationCreate,
+    Cycle,
+    CycleCreate,
+    Error,
+    Job,
+    Lexeme,
+    ModuleResult,
+    Preferences,
+    PreferencesUpdate,
+    QueueAdd,
+    RevisionAction,
+    SKILLS,
+    Score,
+    Skill,
+    SyncRequest,
+    TurnSubmit,
+    Validity,
+    WritingCreate,
+    WritingEvidence,
+)
 from services.api.app.config import Settings
 from services.api.app.auth import Authenticator
-from services.api.app.db import *
-from services.api.app.service import *
+from services.api.app.db import (
+    Account,
+    AssessmentRow,
+    AssetRow,
+    AttemptRow,
+    AuditRow,
+    ContentGenerationJobRow,
+    ConversationRow,
+    CycleRow,
+    EditorialReviewRow,
+    JobRow,
+    LexemeRow,
+    MediaRow,
+    OperationRow,
+    OutboxRow,
+    ProgressRow,
+    QueueRow,
+    ReportRow,
+    SenseRow,
+    WritingRow,
+    database,
+    now,
+    uid,
+)
+from services.api.app.service import (
+    Operations,
+    all_assets,
+    asset_model,
+    attempt_view,
+    content_allowed,
+    conversation_view,
+    cycle_view,
+    fail,
+    finalize,
+    jsonable,
+    lexemes,
+    owned,
+    prefs,
+    record_module,
+    revision,
+    writing_view,
+)
 from services.api.app.privacy import export_account, erase_account
 
 
@@ -477,9 +543,6 @@ def create_app(settings=None, engine=None, ai=None):
             account(session, actor)
             p = Preferences.model_validate(prefs(session, actor).preferences)
             rows = session.scalars(select(ProgressRow).where(ProgressRow.account_id == actor.id)).all()
-            from packages.learning import sense_coverage, LearningState
-
-            states = [LearningState.model_validate(r.state) for r in rows]
             senses = {r.sense_id for r in rows}
             selected = []
             all_four = []
@@ -614,7 +677,12 @@ def create_app(settings=None, engine=None, ai=None):
                             payload["expected_revision"] = operation.expected_revision
                         result = jsonable(
                             await operations.execute(
-                                session, actor, operation.kind, payload, operation.resource_id
+                                session,
+                                actor,
+                                operation.kind,
+                                payload,
+                                operation.resource_id,
+                                event_time=operation.client_time,
                             )
                         )
                         session.add(
@@ -1056,7 +1124,10 @@ def register_media(app, mutation, reader, sessions, settings, operations):
             fail("object_storage_unavailable", 503)
         from services.api.app.media import MediaStore
 
-        return MediaStore(settings).url(key)
+        descriptor = MediaStore(settings).url(key)
+        if row and row.checksum:
+            descriptor["checksum"] = row.checksum
+        return descriptor
 
 
 app = create_app()

@@ -1,9 +1,8 @@
 """Explicit development seed. Never publishes production content."""
 
 import argparse
-from sqlalchemy import select
 from services.api.app.config import Settings
-from services.api.app.db import *
+from services.api.app.db import AssetRow, LexemeRow, SenseRow, database
 
 
 def import_catalog(session, entries, assets):
