@@ -6,7 +6,7 @@ States: **Completed** means the package gate is met; **Ready** means implementat
 
 Evidence ledger (rerun after subsequent code changes):
 
-- **E01** — Linux Python3.12/PostgreSQL16 suite: `SYSTEM_DATABASE_URL=… TEST_DATABASE_URL=… uv run pytest -q --junitxml=artifacts/python-tests.xml`, **138 passed, 0 failures/errors/skips**, XML timestamp `2026-11-04T07:03:45.386695+00:00`. Tests include real migrated PostgreSQL schemas, all16 selections, concurrency, privacy, content and deterministic/provider-double checks. This clean run does not validate newer commits automatically. A later XML at `2026-11-04T07:14:14.493927+00:00` records **166 collected, 164 passed, 2 failed, 0 skipped**: deleted-account empty sync and reserved-item activation fixtures currently receive422. Owners are correcting their contract expectations; rerun before claiming the current head is green.
+- **E01** — Linux Python3.12/PostgreSQL16 suite: `SYSTEM_DATABASE_URL=… TEST_DATABASE_URL=… uv run pytest -q --junitxml=artifacts/python-tests.xml`, **185 passed, 0 failures/errors/skips**, XML timestamp `2026-11-04T07:17:58.436893+00:00`,18.105seconds. Tests include real migrated PostgreSQL schemas, all16 selections, concurrency, privacy, content and deterministic/provider-double checks. The earlier two sync fixture regressions are resolved in this run. This result does not validate subsequent commits automatically.
 - **E02** — Admin `npm test` **3 passed** and production build; coordinator browser authorization check captured in `artifacts/admin-authorization.png`. Broader human accessibility testing remains open.
 - **E03** — Updated locked dependency environment audited with pip-audit: **0 known vulnerabilities** at the recorded run; Ruff, formatting and contract-model mypy checks passed. This is not a guarantee against unknown vulnerabilities.
 - **E04** — Terraform1.10.5 validation and **4 mocked-provider plans passed**. No real AWS plan, apply, deployment or recovery has occurred.
@@ -14,7 +14,7 @@ Evidence ledger (rerun after subsequent code changes):
 - **E06** — First image startup failed because root-owned0600 sources were unreadable. After COPY ownership fix93677bb, coordinator rebuilt image digest prefix`sha256:79aeffe` and confirmed **uid10001 `/health/ready` returned ready**; scoped smoke container removed. The later pinned RDS trust bundle needs inclusion in the final image build.
 - **E07** — Actual isolated local logical restore **passed**: 33 fixture tables, Alembic0005,6.436seconds; `artifacts/local-restore.json`. Source unchanged, generated target and temporary dump removed. This does not establish staging PITR or production RPO/RTO.
 
-G0 remote privacy is verified, but CI/protection acceptance remains open. G1 Python contracts are checked; native decoding remains E05. G2/G3 stay open until current regression fixes and integrated native tests pass. G4–G6 require real services, reviewed content, device, operational and pilot evidence.
+G0 remote privacy is verified, but CI/protection acceptance remains open. G1 Python contracts are checked; native decoding remains E05. G2/G3 stay open until integrated native tests pass; current Python regressions are resolved by E01. G4–G6 require real services, reviewed content, device, operational and pilot evidence.
 
 | Package | State | Implementation | Evidence | Next action / blocker |
 |---|---|---|---|---|
