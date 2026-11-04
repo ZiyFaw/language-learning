@@ -1,6 +1,8 @@
 """Validated deployment configuration. No implicit production development identity."""
+
 import os
 from dataclasses import dataclass
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -27,14 +29,22 @@ class Settings:
             raise ValueError("unsupported AUTH_MODE")
         if self.auth_mode == "oidc" and not all((self.oidc_issuer, self.oidc_audience, self.oidc_jwks_url)):
             raise ValueError("OIDC issuer, audience and JWKS URL are required")
-        if self.auth_mode == "oidc" and not all(x.startswith("https://") for x in (self.oidc_issuer, self.oidc_jwks_url)):
+        if self.auth_mode == "oidc" and not all(
+            x.startswith("https://") for x in (self.oidc_issuer, self.oidc_jwks_url)
+        ):
             raise ValueError("OIDC requires HTTPS")
 
     @classmethod
     def from_env(cls):
-        return cls(database_url=os.getenv("DATABASE_URL", cls.database_url),
-            environment=os.getenv("APP_ENV", "development"), auth_mode=os.getenv("AUTH_MODE", "development"),
-            oidc_issuer=os.getenv("OIDC_ISSUER", ""), oidc_audience=os.getenv("OIDC_AUDIENCE", ""),
-            oidc_jwks_url=os.getenv("OIDC_JWKS_URL", ""), demo_content=os.getenv("DEMO_CONTENT", "true").lower() == "true",
+        return cls(
+            database_url=os.getenv("DATABASE_URL", cls.database_url),
+            environment=os.getenv("APP_ENV", "development"),
+            auth_mode=os.getenv("AUTH_MODE", "development"),
+            oidc_issuer=os.getenv("OIDC_ISSUER", ""),
+            oidc_audience=os.getenv("OIDC_AUDIENCE", ""),
+            oidc_jwks_url=os.getenv("OIDC_JWKS_URL", ""),
+            demo_content=os.getenv("DEMO_CONTENT", "true").lower() == "true",
             admin_subjects=tuple(filter(None, os.getenv("DEV_ADMIN_SUBJECTS", "").split(","))),
-            media_bucket=os.getenv("MEDIA_BUCKET", ""), object_endpoint=os.getenv("OBJECT_ENDPOINT") or None)
+            media_bucket=os.getenv("MEDIA_BUCKET", ""),
+            object_endpoint=os.getenv("OBJECT_ENDPOINT") or None,
+        )
