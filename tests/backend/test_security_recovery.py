@@ -123,6 +123,10 @@ def test_writing_start_activates_cycle_once_and_revision_does_not_reopen_it(harn
     harness.request("POST", "/v1/writing-submissions", body | {"revision_of": submission["id"]})
     assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["state"] == "incomplete"
     assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["revision"] == stopped["revision"]
+    # This test does not run a worker; do not leave queued jobs for another test's worker.
+    with harness.app.state.sessions.begin() as session:
+        for job in session.scalars(select(JobRow).where(JobRow.account_id == Identity(harness.subject, frozenset()).id)):
+            job.state = "cancelled"
 
 
 def test_guided_activity_does_not_reopen_stopped_cycle(harness):
@@ -685,3 +689,53 @@ def test_retention_uses_source_age_for_corrections_and_recent_receipts(harness):
         expire_retained_data(session, clock=now() + timedelta(days=31))
         assert correction.result == result
         assert correction.evidence["model_version"] == "corrected-model"
+
+
+@pytest.mark.parametrize("action", ["inspect", "resolve"])
+def test_support_report_access_serializes_with_learner_erasure(harness, action):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from time import monotonic, sleep
+    from sqlalchemy import text
+    from services.api.app.db import AuditRow, ReportRow
+    from services.api.app.privacy import erase_account
+
+    harness.preferences(["writing"], ai_consent=True)
+    actor = Identity(harness.subject, frozenset())
+    report_id = str(uuid4())
+    with harness.app.state.sessions.begin() as session:
+        session.add(ReportRow(id=report_id, account_id=actor.id, kind="assessment",
+                              resource_id="synthetic-assessment", reason="private report quote"))
+    started = Event()
+
+    def support_access():
+        started.set()
+        headers = {"Authorization": "Bearer dev:qa-admin"}
+        if action == "inspect":
+            return harness.client.get(f"/v1/admin/reports/{report_id}", headers=headers)
+        return harness.client.post(
+            f"/v1/admin/reports/{report_id}/resolve", headers=headers | {"Idempotency-Key": str(uuid4())},
+            json={"expected_revision": 0, "reason": "private support quote"},
+        )
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with harness.app.state.sessions.begin() as session:
+            session.scalar(select(Account).where(Account.id == actor.id).with_for_update())
+            future = pool.submit(support_access)
+            assert started.wait(5)
+            deadline = monotonic() + 10
+            while monotonic() < deadline:
+                waiting = session.scalar(text("""
+                    SELECT count(*) FROM pg_stat_activity
+                    WHERE datname = current_database() AND wait_event_type = 'Lock'
+                      AND query ILIKE '%accounts%' AND pid <> pg_backend_pid()
+                """))
+                if waiting:
+                    break
+                sleep(0.02)
+            assert waiting, "support request did not wait for the learner lock"
+            erase_account(session, actor.id)
+        assert future.result(timeout=10).status_code == 404
+    with harness.app.state.sessions() as session:
+        assert session.get(ReportRow, report_id) is None
+        assert not session.scalars(select(AuditRow).where(AuditRow.resource_id == report_id)).all()

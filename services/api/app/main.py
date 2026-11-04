@@ -1041,9 +1041,14 @@ def register_admin(app, mutation, reader, sessions, settings):
     async def introduction_import(body: IntroductionImportBody, request: Request):
         async def handle(session, actor):
             require(actor, "editor")
-            if not session.get(SenseRow, body.sense_id):
+            sense = session.scalar(select(SenseRow).where(SenseRow.id == body.sense_id).with_for_update())
+            if not sense:
                 fail("sense_not_found", 422)
-            if session.get(IntroductionRow, body.id):
+            if session.get(IntroductionRow, body.id) or session.scalar(
+                select(IntroductionRow.id).where(
+                    IntroductionRow.sense_id == body.sense_id, IntroductionRow.version == body.version
+                )
+            ):
                 fail("immutable_introduction_exists")
             if not body.provenance.get("source") or not body.provenance.get("license"):
                 fail("provenance_required", 422)

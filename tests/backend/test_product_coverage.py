@@ -397,12 +397,13 @@ def test_editorial_introduction_list_preserves_audio_provenance_and_review(harne
     body = {
         "id": str(uuid4()),
         "sense_id": "demo-like-sense",
-        "version": 1,
+        "version": 2,
         "example": "Structural editorial inspection fixture",
         "pronunciation_audio_key": "content/structural-introduction-audio.wav",
         "provenance": {"source": "synthetic-fixture", "license": "project-development-only"},
     }
     created = harness.request("POST", "/v1/admin/introductions", body, headers=headers)
+    harness.request("POST", "/v1/admin/introductions", body | {"id": str(uuid4())}, headers=headers, expected=409)
     harness.request("GET", "/v1/admin/introductions", expected=403)
     listed = next(
         r for r in harness.request("GET", "/v1/admin/introductions", headers=headers) if r["id"] == body["id"]
