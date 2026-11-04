@@ -624,6 +624,48 @@
     "title": "AssetImportBody",
     "type": "object"
   },
+  "AttemptActivate": {
+    "additionalProperties": false,
+    "properties": {
+      "expected_revision": {
+        "minimum": 0,
+        "title": "Expected Revision",
+        "type": "integer"
+      },
+      "preference_revision": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Preference Revision"
+      },
+      "question_language": {
+        "anyOf": [
+          {
+            "maxLength": 16,
+            "minLength": 2,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Question Language"
+      }
+    },
+    "required": [
+      "expected_revision"
+    ],
+    "title": "AttemptActivate",
+    "type": "object"
+  },
   "AttemptCreate": {
     "additionalProperties": false,
     "properties": {
@@ -647,6 +689,11 @@
           }
         ],
         "title": "Question Language"
+      },
+      "reserve_only": {
+        "default": false,
+        "title": "Reserve Only",
+        "type": "boolean"
       },
       "skill": {
         "$ref": "#/components/schemas/Skill"

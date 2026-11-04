@@ -99,12 +99,18 @@ public struct Asset_OutputWire: Codable, Sendable {
 public struct AssetImportBodyWire: Codable, Sendable {
  public var `asset`: Asset_InputWire
 }
+public struct AttemptActivateWire: Codable, Sendable {
+ public var `expected_revision`: Int
+ public var `question_language`: String?
+ public var `preference_revision`: Int?
+}
 public struct AttemptCreateWire: Codable, Sendable {
  public var `cycle_id`: String
  public var `skill`: SkillWire
  public var `asset_id`: String
  public var `slot`: Int
  public var `question_language`: String?
+ public var `reserve_only`: Bool?
 }
 public struct AttemptViewWire: Codable, Sendable {
  public var `id`: String
