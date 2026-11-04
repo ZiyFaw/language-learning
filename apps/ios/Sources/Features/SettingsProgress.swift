@@ -1,0 +1,137 @@
+import SwiftUI
+
+struct SettingsView:View {
+    @EnvironmentObject var model:AppModel
+    @State private var draft=Preferences()
+    @State private var initialized=false
+    @State private var interests=""
+    @State private var deleting=false
+    @State private var exportURL:URL?
+    @State private var storageBytes=0
+    var body:some View {
+        Form {
+            Section("Practice modules") {
+                ForEach(Skill.allCases) { skill in
+                    Toggle(skill.title,isOn:Binding(get:{draft.enabledModules.contains(skill)},set:{ on in
+                        var selection=Set(draft.enabledModules);if on { selection.insert(skill) } else { selection.remove(skill) };draft.enabledModules=Skill.ordered(selection)
+                    })).accessibilityIdentifier("module-\(skill.rawValue)")
+                }
+                Text(draft.paused ? "New structured practice and reminders are paused. Free conversation remains available." : "New cycles use these skills in order. Existing cycles and past results keep their original scope.").font(.caption)
+                if model.preferencePending { Notice(text:"These choices are pending sync. If another device changed them, choose which complete set to keep.") }
+            }
+            Section("Study preferences") {
+                Stepper("Daily study time: \(draft.dailyMinutes) minutes",value:$draft.dailyMinutes,in:1...180)
+                Picker("Question language",selection:$draft.questionLanguage) { Text("English").tag("en");Text("Chinese").tag("zh") }
+                TextField("Time zone",text:$draft.timezone).textInputAutocapitalization(.never).autocorrectionDisabled()
+                Text("Question language changes apply to the next unstarted item.").font(.caption)
+                TextField("Interests, separated by commas",text:$interests)
+                Toggle("Practice reminders",isOn:$draft.reminders)
+                Text("Reminders use acknowledged due work and respect quiet hours \(draft.quietStart):00–\(draft.quietEnd):00 in your selected time zone.").font(.caption)
+            }
+            Section("Consent") {
+                Toggle("Allow third-party AI processing",isOn:$draft.aiConsent)
+                Text("Speech and writing are sent to the configured provider to tutor and assess vocabulary use. Audio is removed after processing or within 24 hours; submissions and quoted evidence are retained for 30 days. Provider retention depends on deployment configuration.").font(.caption)
+                Toggle("Allow microphone practice",isOn:$draft.microphoneConsent)
+                Text("iOS asks for microphone permission only when you record. Turning it off preserves your history.").font(.caption)
+            }
+            Section {
+                AsyncButton(title:"Save preferences") { draft.interests=interests.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty };await model.savePreferences(draft);draft=model.preferences }.accessibilityIdentifier("save-preferences")
+            }
+            Section("Synchronization") {
+                AsyncButton(title:"Synchronize now") { await model.refresh() }
+                NavigationLink("Resolve pending operations (\(model.api.pendingCount))") { SyncScreen() }
+            }
+            Section("On this device") {
+                Text("Downloaded audio: \(ByteCountFormatter.string(fromByteCount:Int64(storageBytes),countStyle:.file))")
+                Button("Remove downloaded audio",role:.destructive) { do { try model.local.clearDownloads();storageBytes=0 } catch { model.message=error.localizedDescription } }
+                Text("Drafts and unsynchronized work are never removed by cache cleanup. Drafts remain until submitted or explicitly deleted.").font(.caption)
+            }
+            Section("Account and privacy") {
+                AsyncButton(title:"Export my data") { await model.perform {
+                    let result=try await model.api.mutate("/v1/account/export",body:.object([:]))
+                    let destination=FileManager.default.temporaryDirectory.appendingPathComponent("learning-export.json")
+                    try Transport.encoder.encode(result).write(to:destination,options:[.atomic,.completeFileProtection]);exportURL=destination
+                } }
+                if let exportURL { ShareLink("Share data export",item:exportURL) }
+                Button("Delete my account",role:.destructive) { deleting=true }
+                Button("Sign out",role:.destructive) { if model.api.pendingCount>0 { model.message="Synchronize or resolve pending work before signing out. Signing out clears local learner data." } else { model.signOut() } }
+            }
+        }.navigationTitle("Settings")
+        .task { if !initialized { draft=model.preferences;interests=draft.interests.joined(separator:", ");initialized=true };storageBytes=(try? model.local.mediaBytes()) ?? 0 }
+        .confirmationDialog("Permanently delete your account?",isPresented:$deleting,titleVisibility:.visible) {
+            Button("Delete account and local data",role:.destructive) { Task { await model.perform { _=try await model.api.mutate("/v1/account/deletion",body:.object([:]));model.signOut() } } }
+            Button("Cancel",role:.cancel) {}
+        } message: { Text("This deletes retained submissions, vocabulary collections and learning history. Backup expiration and provider deletion follow the deployment's disclosed retention policy.") }
+    }
+}
+struct SyncScreen:View {
+    @EnvironmentObject var model:AppModel
+    @State private var operations=[LocalStore.Pending]()
+    var body:some View {
+        List {
+            Text("Conflict resolution preserves existing cycle requirements and committed answers. A conflicting preference set is never silently combined with another device's choice.").font(.caption)
+            ForEach(operations,id:\.id) { operation in
+                VStack(alignment:.leading,spacing:8) {
+                    Text(operation.path.contains("preferences") ? "Module preferences" : "Saved learning operation").font(.headline)
+                    Text(operation.blocked ? "Needs reconciliation: \(operation.error ?? "conflict")" : "Waiting for synchronization")
+                    if operation.blocked {
+                        if operation.path.contains("preferences") {
+                            AsyncButton(title:"Use server preferences") { await model.perform {
+                                let remote=try await model.api.request("/v1/preferences");try model.local.abandon(operation.id)
+                                model.preferences=try remote.decode(Preferences.self);model.preferencePending=false
+                                try model.local.put(model.preferences,for:"preferences");try model.local.put(false,for:"preference-pending");await reload()
+                            } }
+                            AsyncButton(title:"Keep my complete selection") { await model.perform {
+                                let remote=try await model.api.request("/v1/preferences").decode(Preferences.self)
+                                let choice=model.preferences;try model.local.abandon(operation.id);model.preferences=remote
+                                await model.savePreferences(choice);await reload()
+                            } }
+                        } else {
+                            Text("Your first submitted evidence remains saved. Reload the episode to see the server's canonical result before discarding this duplicate operation.").font(.caption)
+                            AsyncButton(title:"Reconcile duplicate with server") { await model.perform {
+                                let components=operation.path.split(separator:"/")
+                                guard components.count>=3 else { return }
+                                let resource="/v1/\(components[1])/\(components[2])"
+                                _=try await model.api.request(resource)
+                                try model.local.abandon(operation.id);await reload()
+                            } }
+                        }
+                    } else { AsyncButton(title:"Retry") { try? model.local.retry(operation.id);await model.api.flush();await reload() } }
+                }
+            }
+        }.navigationTitle("Pending sync").task { await reload() }.refreshable { await model.api.flush();await reload() }
+    }
+    func reload() async { operations=(try? model.local.pending(includeBlocked:true)) ?? [];model.api.refreshPending() }
+}
+struct ProgressScreen:View {
+    @EnvironmentObject var model:AppModel
+    var body:some View {
+        List {
+            Section("Mastery scope") {
+                LabeledContent("Mastered in selected skills",value:String(model.progress["selected_mastered_senses"].int ?? model.progress["selected_mastered_senses"].array.count))
+                LabeledContent("Mastered across all four skills",value:String(model.progress["all_four_mastered_senses"].int ?? model.progress["all_four_mastered_senses"].array.count))
+                Text("Immediate success and delayed confirmation are separate evidence. Changing selected modules never awards new mastery.").font(.caption)
+            }
+            ForEach(Skill.allCases) { skill in
+                Section(skill.title+(model.preferences.enabledModules.contains(skill) ? "" : " · Inactive")) {
+                    let records=model.progress["skills"].array.filter { $0["skill"].string==skill.rawValue }
+                    if records.isEmpty { Text("Not yet assessed") }
+                    ForEach(Array(records.enumerated()),id:\.offset) { _,record in
+                        VStack(alignment:.leading,spacing:4) {
+                            Text(record["sense_id"].string ?? "Meaning").font(.headline)
+                            Text(record["status"].string?.capitalized ?? "Not assessed")
+                            if let due=record["due_at"].string { Text("Due: \(due)").font(.caption) }
+                            if let mastered=record["mastered_at"].string { Text("Immediate mastery: \(mastered)").font(.caption) }
+                            if let delayed=record["delayed_confirmation_at"].string { Text("Delayed confirmation: \(delayed)").font(.caption) }
+                        }
+                    }
+                }
+            }
+            Section("Coverage") {
+                JSONDetails(value:model.progress["frequency_coverage"])
+                JSONDetails(value:model.progress["hsk_coverage"])
+                Text("Coverage counts use the selected dataset and HSK edition. They are not proficiency certificates.").font(.caption)
+            }
+        }.navigationTitle("Progress").refreshable { await model.refresh() }
+    }
+}
