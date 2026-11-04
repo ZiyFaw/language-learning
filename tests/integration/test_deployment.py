@@ -164,23 +164,35 @@ def test_unhealthy_rollout_restores_recorded_application_and_retains_receipt(tmp
     assert '"state": "application_rolled_back"' in report.read_text()
 
 
-def test_schedule_promotion_preserves_disabled_state_and_private_configuration():
-    config = DeploymentConfig.parse(raw_config(), "staging")
-    schedule = {
+def private_schedule(config):
+    return {
         "Name": config.cluster + "-retention",
         "GroupName": "default",
         "State": "DISABLED",
         "ScheduleExpression": "rate(15 minutes)",
         "FlexibleTimeWindow": {"Mode": "OFF"},
         "Target": {
-            "Arn": "existing-cluster",
-            "RoleArn": "existing-scheduler-role",
+            "Arn": f"arn:aws:ecs:{config.region}:{config.account}:cluster/{config.cluster}",
+            "RoleArn": f"arn:aws:iam::{config.account}:role/{config.cluster}-scheduler",
             "EcsParameters": {
                 "TaskDefinitionArn": config.task_definitions["retention"],
-                "NetworkConfiguration": {"awsvpcConfiguration": {"AssignPublicIp": "DISABLED"}},
+                "LaunchType": "FARGATE",
+                "TaskCount": 1,
+                "NetworkConfiguration": {
+                    "awsvpcConfiguration": {
+                        "AssignPublicIp": "DISABLED",
+                        "Subnets": list(config.subnets),
+                        "SecurityGroups": [config.security_group],
+                    }
+                },
             },
         },
     }
+
+
+def test_schedule_promotion_preserves_disabled_state_and_private_configuration():
+    config = DeploymentConfig.parse(raw_config(), "staging")
+    schedule = private_schedule(config)
     original = deepcopy(schedule)
     updates = []
     deployer = Deployer.__new__(Deployer)
@@ -200,3 +212,34 @@ def test_schedule_promotion_preserves_disabled_state_and_private_configuration()
     expected["Target"]["EcsParameters"]["TaskDefinitionArn"] = next_arn
     assert updates == [expected]
     assert schedule == original
+
+
+@pytest.mark.parametrize("drift", ["public", "subnets", "security_group", "capacity", "cluster", "role"])
+def test_schedule_rejects_network_capacity_and_identity_drift_before_mutation(drift):
+    config = DeploymentConfig.parse(raw_config(), "staging")
+    schedule = private_schedule(config)
+    target = schedule["Target"]
+    ecs = target["EcsParameters"]
+    net = ecs["NetworkConfiguration"]["awsvpcConfiguration"]
+    if drift == "public":
+        net["AssignPublicIp"] = "ENABLED"
+    elif drift == "subnets":
+        net["Subnets"] = ["subnet-00000000"]
+    elif drift == "security_group":
+        net["SecurityGroups"] = ["sg-00000000"]
+    elif drift == "capacity":
+        ecs["TaskCount"] = 10
+    elif drift == "cluster":
+        target["Arn"] += "-other"
+    else:
+        target["RoleArn"] += "-other"
+    updates = []
+    deployer = Deployer.__new__(Deployer)
+    deployer.config = config
+    deployer.scheduler = SimpleNamespace(
+        get_schedule=lambda **kwargs: schedule,
+        update_schedule=lambda **kwargs: updates.append(kwargs),
+    )
+    with pytest.raises(ValueError, match="Schedule must"):
+        deployer.replace_schedule_task("retention", config.task_definitions["retention"])
+    assert updates == []

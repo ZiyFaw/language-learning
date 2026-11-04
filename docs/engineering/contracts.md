@@ -1,4 +1,4 @@
-# Contract 1.0.0
+# Wire contract 1.0.1 / learning policy 1.1.0
 
 Source: packages/contracts/models.py. `scripts/generate_contracts.py` derives schemas and Swift Codable types; no manual edits to outputs. Python contract source remains canonical; registered runtime routes supply OpenAPI. Current and previous two mobile versions must be supported; enum decoders preserve unknown strings. Optional fields may be added, required fields/enums removed only with versioned migration.
 

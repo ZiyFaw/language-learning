@@ -1,6 +1,6 @@
 # Requirement-to-implementation traceability
 
-Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in [acceptance-checklist.md](acceptance-checklist.md). Package source paths and status are in [board.md](board.md). E01–E06 are bounded evidence, not interchangeable quality claims.
+Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in [acceptance-checklist.md](acceptance-checklist.md). Package source paths and status are in [board.md](board.md). E01–E07 are bounded evidence, not interchangeable quality claims.
 
 | Feature | Packages | Implementation | Validation and remaining gate |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in 
 | F04 | CATALOG-01, IOS-04 | Sense/usage/pronunciation schema; vocabulary skill detail | E01 distinct senses/coverage; E05 pending |
 | F05 | CORE-02, PLAN-01 | FSRS bridge, budget-aware planning, immutable plan scope | E01 deterministic time/history/reactivation; E05 pending |
 | F06 | CORE-04, IOS-04 | Introduction endpoint/card and exposure records | E01 exposure-only integration; E05 pending |
-| F07 | CONTENT-02, CORE-04, IOS-05 | ComprehensionScreen.swift, audio coordinator, nine-answer assessment | E01 server; E05 test-tone journey pending; B04/B05 Mandarin/audio quality |
+| F07 | CONTENT-02, CORE-04, IOS-05 | ComprehensionScreen.swift, audio coordinator, nine-answer assessment | E01 server; E05 test-tone journey passed on recorded source; current integrated rerun pending; B04/B05 Mandarin/audio quality |
 | F08 | CONTENT-02, CORE-04, IOS-06 | Visible passage/question flow and canonical responses | E01 server; E05 native; B04 reviewed comprehension quality |
 | F09 | CONTENT-02, IOS-05, IOS-06 | UTF16 selection, vocabulary queue, replacement and dedup | E01 Unicode/replacement/queue; E05 native pending |
 | F10 | AI-03, AI-06, IOS-07 | Turn ledger, correction controls, three-success close, audio workflow | E01 mocked orchestration; E05 native; B03/B04 live quality |
@@ -21,8 +21,8 @@ Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in 
 | F15 | CORE-03, PLAN-02, IOS-09 | Per-sense/skill, selected/all-four, frequency and HSK reporting | E01 backend coverage; E05 native |
 | F16 | SYNC-01, IOS-02 | Canonical operation ledger plus GRDB drafts/outbox/account isolation | E01 PostgreSQL conflicts; E05 persistence/restart |
 | F17 | IOS-11 | Checksummed bundle/media cache, offline responses, pending writing | Native implementation; E05 offline/reconnect acceptance pending |
-| F18 | IOS-03, QA-01 | Dynamic Type/VoiceOver labels and selectable-span alternatives | E05 large-type test pending; B05 physical assistive technology |
-| F19 | BACKEND-03, PRIVACY-01, QA-02 | OIDC/Keychain/consent/export/deletion/retention | E01 local lifecycle; B03 real identity/storage/provider and B05 devices |
+| F18 | IOS-03, QA-01 | Dynamic Type/VoiceOver labels and selectable-span alternatives | E05 large-type test passed on recorded source; current rerun pending; B05 physical assistive technology |
+| F19 | BACKEND-03, PRIVACY-01, QA-02 | OIDC/Keychain/consent/export/deletion/retention | E01 predates confirmed free-text expiry gap and unmerged audit/versioned-erasure fixes; current DB/HTTP validation pending; B03 real identity/storage/provider and B05 devices |
 | F20 | CONTENT-01..03, ADMIN-01 | Import/generation/validation/human review/publish/withdraw controls | E01 publication and jobs; E02 admin; B04 actual qualified approval |
 | F21 | ADMIN-02, AI-07 | Dispute, retained evidence and audited invalidation/replay | E01 correction tests; E02 admin; B03 live regrade |
 | F22 | IOS-09 | Opt-in local timezone/quiet-hours reminders from acknowledged due state | E01 policy tests; E05/B05 native notifications pending |

@@ -43,7 +43,8 @@ python scripts/ops/local_restore_drill.py \
   --container language-learning-postgres \
   --source backend_test \
   --execute-local-fixture-drill \
+  --require-learner-state \
   --report artifacts/local-restore.json
 ```
 
-The script uses PostgreSQL's `pg_dump` and `pg_restore` inside the explicitly named local container. It creates a unique `ll_restore_<uuid>` database, verifies public table counts and Alembic revision, drops only that generated database, and removes the temporary dump. It never drops or writes the source. The report contains counts/version/timing, not learner text. Only synthetic fixture databases are allowed. A successful logical restore does not establish RDS PITR, backup-erasure behavior or the proposed production RPO/RTO.
+The script uses PostgreSQL's `pg_dump` and `pg_restore` inside the explicitly named local container. It creates a unique `ll_restore_<uuid>` database, verifies public table counts, deterministic full-row fingerprints and Alembic revision, drops only that generated database, and removes the temporary dump. It never drops or writes the source and verifies that its rows remain unchanged. The learner-state flag rejects an empty learner fixture: seed a synthetic four-skill cycle through the development API first, including canonical assessments, review events and progress. The report contains counts/version/timing, not learner text. Only synthetic fixture databases are allowed. A successful logical restore does not establish RDS PITR, backup-erasure behavior or the proposed production RPO/RTO.
