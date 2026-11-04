@@ -758,3 +758,53 @@ def test_expired_conversation_creation_receipt_preserves_only_resource_id(harnes
         assert session.scalar(select(func.count()).select_from(ConversationRow).where(
             ConversationRow.account_id == actor.id
         )) == 1
+
+
+def test_retention_waits_for_inflight_conversation_mutation(harness):
+    from concurrent.futures import ThreadPoolExecutor
+    from copy import deepcopy
+    from threading import Event
+    from time import monotonic, sleep
+    from sqlalchemy import text
+
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+    conversation = harness.request(
+        "POST", f"/v1/conversations/{conversation['id']}/turns",
+        {"expected_revision": conversation["revision"], "opportunity_id": conversation["opportunity_id"],
+         "text": "喜欢 private source"},
+    )
+    actor = Identity(harness.subject, frozenset())
+    started = Event()
+
+    def sweep():
+        started.set()
+        with harness.app.state.sessions.begin() as session:
+            expire_retained_data(session)
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with harness.app.state.sessions.begin() as session:
+            session.scalar(select(Account).where(Account.id == actor.id).with_for_update())
+            row = session.get(ConversationRow, conversation["id"])
+            state = deepcopy(row.state)
+            state["turns"][0]["at"] = (now() - timedelta(days=31)).isoformat()
+            row.state = state
+            future = pool.submit(sweep)
+            assert started.wait(5)
+            deadline = monotonic() + 10
+            while monotonic() < deadline:
+                session.execute(text("SELECT pg_stat_clear_snapshot()"))
+                waiting = session.scalar(text("""
+                    SELECT count(*) FROM pg_stat_activity
+                    WHERE datname = current_database() AND wait_event_type = 'Lock'
+                      AND query ILIKE '%accounts%' AND pid <> pg_backend_pid()
+                """))
+                if waiting:
+                    break
+                sleep(0.02)
+            assert waiting, "retention did not wait for the in-flight mutation"
+        future.result(timeout=10)
+    with harness.app.state.sessions() as session:
+        state = session.get(ConversationRow, conversation["id"]).state
+        assert "private source" not in json.dumps(state)

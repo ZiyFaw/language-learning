@@ -122,6 +122,10 @@ def expire_retained_data(session, *, clock=None, media_store=None):
     clock = clock or now()
     cutoff = clock - timedelta(days=30)
     counts = {"audio": 0, "submissions": 0, "conversations": 0, "evidence": 0}
+    # Mutations and worker completion lock the owning account first. Wait for them
+    # before reading source rows so they cannot restore old text after this sweep.
+    # Stable ordering limits conflicts between concurrent sweeps.
+    session.scalars(select(Account.id).order_by(Account.id).with_for_update()).all()
     for row in session.scalars(
         select(MediaRow).where(MediaRow.expires_at <= clock, MediaRow.deleted.is_(False))
     ):
