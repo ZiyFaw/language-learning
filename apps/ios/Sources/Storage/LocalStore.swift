@@ -73,6 +73,36 @@ final class LocalStore: @unchecked Sendable {
         }
         return placeholder
     }
+    /// A creation receipt must remain discoverable even if the response is lost and
+    /// the outbox acknowledges it after the screen or process has gone away.
+    func stageConversation(key:String,body:JSON) throws -> String {
+        let marker=scoped("creation:"+key), payload=try Transport.encoder.encode(body)
+        return try database.write { db in
+            if let bytes=try Data.fetchOne(db,sql:"SELECT payload FROM cache WHERE key=?",arguments:[marker]) { return try Transport.decoder.decode(String.self,from:bytes) }
+            let operation="conversation-create-"+UUID().uuidString
+            let encoded=try Transport.encoder.encode(operation)
+            try db.execute(sql:"INSERT INTO outbox(id,method,path,payload,created,retry_at,owner) VALUES(?,?,?,?,?,?,?)",arguments:[scoped(operation),"POST","/v1/conversations",payload,Date().timeIntervalSince1970,0,account])
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?)",arguments:[marker,encoded,Date().timeIntervalSince1970])
+            return operation
+        }
+    }
+    func conversationCreationPending(key:String) throws -> Bool { try get(String.self,for:"creation:"+key) != nil }
+    /// Promote an acknowledged creation and its recovery marker in one transaction.
+    func restoreConversationCreation(key:String,interrupted:Bool) throws -> JSON? {
+        try database.write { db in
+            let marker=scoped("creation:"+key)
+            guard let operationBytes=try Data.fetchOne(db,sql:"SELECT payload FROM cache WHERE key=?",arguments:[marker]) else { return nil }
+            let operation=try Transport.decoder.decode(String.self,from:operationBytes)
+            guard let receipt=try Data.fetchOne(db,sql:"SELECT payload FROM cache WHERE key=?",arguments:[scoped("ack:"+operation)]) else { return nil }
+            let conversation=try Transport.decoder.decode(JSON.self,from:receipt)
+            guard conversation["id"].string != nil else { throw APIProblem(code:"invalid_creation_receipt",message:"The saved conversation could not be restored.",retryable:false,status:0) }
+            let recovery=try Transport.encoder.encode(interrupted && conversation["state"].string == "active")
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped(key),receipt,Date().timeIntervalSince1970])
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped("recovery:"+key),recovery,Date().timeIntervalSince1970])
+            try db.execute(sql:"DELETE FROM cache WHERE key IN (?,?)",arguments:[marker,scoped("ack:"+operation)])
+            return conversation
+        }
+    }
     func stageAssistance(attempt:JSON,cacheKey:String,attemptID:String,revision:Int) throws {
         var marked=attempt.object;marked["assisted"] = .bool(true)
         let payload=try Transport.encoder.encode(JSON.object(["expected_revision":.number(Double(revision))]))
@@ -136,7 +166,13 @@ final class LocalStore: @unchecked Sendable {
         }
     }
     func retry(_ id: String) throws { try database.write { db in try db.execute(sql:"UPDATE outbox SET blocked=0,retry_at=0 WHERE id=?",arguments:[scoped(id)]) } }
-    func abandon(_ id: String) throws { try database.write { db in try db.execute(sql:"DELETE FROM outbox WHERE id=?",arguments:[scoped(id)]) } }
+    func abandon(_ id: String) throws {
+        let markerValue=try Transport.encoder.encode(id)
+        try database.write { db in
+            try db.execute(sql:"DELETE FROM outbox WHERE id=?",arguments:[scoped(id)])
+            try db.execute(sql:"DELETE FROM cache WHERE key LIKE ? AND payload=?",arguments:[scoped("creation:conversation:")+"%",markerValue])
+        }
+    }
     func storeMedia(key: String, data: Data, expectedChecksum: String) throws -> URL {
         let digest=SHA256.hash(data:data).map { String(format:"%02x",$0) }.joined()
         guard digest == expectedChecksum else { throw APIProblem(code:"checksum_mismatch",message:"The download was incomplete. Please download it again.",retryable:true,status:0) }

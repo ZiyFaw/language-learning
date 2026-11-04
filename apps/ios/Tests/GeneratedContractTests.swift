@@ -21,4 +21,15 @@ final class GeneratedContractTests:XCTestCase {
         let future=try JSONDecoder().decode(SkillWire.self,from:Data(#""future_skill""#.utf8))
         XCTAssertEqual(future,.unknown("future_skill"))
     }
+    func testAssessmentVersionsDecodeForLegacyAndCurrentEvidence() throws {
+        let decoder=JSONDecoder()
+        let legacy=try decoder.decode(SpeakingEvidenceWire.self,from:Data(#"{"opportunity_id":"o","sense_id":"s","outcome":"correct"}"#.utf8))
+        XCTAssertNil(legacy.prompt_version);XCTAssertNil(legacy.pipeline_version)
+        let current=try decoder.decode(SpeakingEvidenceWire.self,from:Data(#"{"opportunity_id":"o","sense_id":"s","outcome":"correct","prompt_version":"speaking-assessment-v1","pipeline_version":"assessment-pipeline-v1"}"#.utf8))
+        XCTAssertEqual(current.prompt_version,"speaking-assessment-v1");XCTAssertEqual(current.pipeline_version,"assessment-pipeline-v1")
+        let oldWriting=try decoder.decode(WritingEvidenceWire.self,from:Data(#"{"submission_id":"w","content_score":1,"usage_score":2,"feedback":"","model_version":"m"}"#.utf8))
+        XCTAssertNil(oldWriting.pipeline_version)
+        let newWriting=try decoder.decode(WritingEvidenceWire.self,from:Data(#"{"submission_id":"w","content_score":1,"usage_score":2,"feedback":"","model_version":"m","prompt_version":"assessment-v1","pipeline_version":"assessment-pipeline-v1"}"#.utf8))
+        XCTAssertEqual(newWriting.prompt_version,"assessment-v1");XCTAssertEqual(newWriting.pipeline_version,"assessment-pipeline-v1")
+    }
 }
