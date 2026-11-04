@@ -1102,6 +1102,8 @@ class Operations:
                     return conversation_view(existing)
                 sense_id = cycle.sense_id
             else:
+                if req.cycle_id is not None:
+                    fail("free_conversation_has_no_cycle", 422)
                 sense_id = req.sense_id
             recent = session.scalars(
                 select(ProgressRow)
@@ -1219,7 +1221,11 @@ class Operations:
             else:
                 row.state = orchestrator.end(row.state, now=now(), pause=kind == "conversation.pause")
         session.flush()
-        if row.cycle_id and row.state.get("state") in {"completed", "incomplete"}:
+        if (
+            row.cycle_id
+            and row.state.get("mode") == "guided"
+            and row.state.get("state") in {"completed", "incomplete"}
+        ):
             from packages.learning import score_speaking
 
             outcomes = [

@@ -142,6 +142,26 @@ def test_guided_activity_does_not_reopen_stopped_cycle(harness):
     harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]}, expected=409)
 
 
+def test_free_conversation_cannot_attach_formal_assessment_to_a_cycle(harness):
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    harness.request("POST", "/v1/conversations", {"mode": "free", "cycle_id": cycle["id"]}, expected=422)
+    conversation = harness.request(
+        "POST", "/v1/conversations", {"mode": "free", "sense_id": cycle["sense_id"]}
+    )
+    # Also guard legacy persisted free sessions that carry a cycle reference.
+    with harness.app.state.sessions.begin() as session:
+        session.get(ConversationRow, conversation["id"]).cycle_id = cycle["id"]
+    harness.request(
+        "POST", f"/v1/conversations/{conversation['id']}/end", {"expected_revision": conversation["revision"]}
+    )
+    unchanged = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert unchanged["state"] == "ready" and unchanged["results"] == []
+    with harness.app.state.sessions() as session:
+        assert not session.scalars(select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"])).all()
+        assert not session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"])).all()
+
+
 def test_retention_removes_quotes_but_keeps_receipts(harness):
     harness.preferences(["writing"], ai_consent=True)
     cycle = harness.cycle()
