@@ -57,6 +57,22 @@ final class LocalStore: @unchecked Sendable {
         }
         return id
     }
+    func stageWriting(draftID:String,text:String,body:JSON) throws -> JSON {
+        let path="/v1/writing-submissions"
+        let placeholder:JSON = .object(["state":.string("pending_sync"),"operation_id":.string(draftID)])
+        let payload=try Transport.encoder.encode(body),cached=try Transport.encoder.encode(placeholder)
+        try database.write { db in
+            if let row=try Row.fetchOne(db,sql:"SELECT method,path,payload FROM outbox WHERE id=?",arguments:[scoped(draftID)]) {
+                let old:Data=row["payload"];let method:String=row["method"];let previousPath:String=row["path"]
+                guard old==payload,method=="POST",previousPath==path else { throw APIProblem(code:"idempotency_conflict",message:"The first writing response is already preserved.",retryable:false,status:409) }
+            } else {
+                try db.execute(sql:"INSERT INTO outbox(id,method,path,payload,created,retry_at,owner) VALUES(?,?,?,?,?,?,?)",arguments:[scoped(draftID),"POST",path,payload,Date().timeIntervalSince1970,0,account])
+            }
+            try db.execute(sql:"INSERT INTO drafts VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET text=excluded.text,updated=excluded.updated",arguments:[scoped(draftID),text,Date().timeIntervalSince1970])
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped("submission:"+draftID),cached,Date().timeIntervalSince1970])
+        }
+        return placeholder
+    }
     func stageAssistance(attempt:JSON,cacheKey:String,attemptID:String,revision:Int) throws {
         var marked=attempt.object;marked["assisted"] = .bool(true)
         let payload=try Transport.encoder.encode(JSON.object(["expected_revision":.number(Double(revision))]))
