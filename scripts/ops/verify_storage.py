@@ -64,6 +64,9 @@ def main():
     finally:
         store.delete(key)
         store.delete(adjacent)
+    remaining = store.client.list_object_versions(Bucket=args.bucket, Prefix=key)
+    assert not remaining.get("Versions") and not remaining.get("DeleteMarkers")
+    checks.append("repeat_erasure_leaves_no_delete_markers")
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(
         json.dumps(
