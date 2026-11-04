@@ -54,7 +54,9 @@ jobs:
       - name: Verify migration upgrade repeat
         run: uv run alembic -c services/api/alembic.ini upgrade head
       - name: Python suites including PostgreSQL
-        run: uv run pytest -q --junitxml=artifacts/python-tests.xml
+        run: |
+          uv run pytest -q --junitxml=artifacts/python-tests.xml
+          uv run python scripts/ops/verify_junit.py artifacts/python-tests.xml
       - name: Upload test evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
