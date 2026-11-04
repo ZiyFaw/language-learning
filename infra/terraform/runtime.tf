@@ -69,6 +69,8 @@ resource "aws_ecs_task_definition" "tasks" {
       containerPort = 8000, protocol = "tcp"
     }] : [],
     environment = [
+      { name = "DEMO_CONTENT", value = "false" },
+      { name = "PYTHONDONTWRITEBYTECODE", value = "1" },
       {
         name = "APP_ENV", value = var.environment
         }, {

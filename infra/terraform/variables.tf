@@ -123,3 +123,8 @@ variable "apple_private_key" {
   default     = ""
   description = "Provider requires Apple key at provisioning   encrypted Terraform state is sensitive. Prefer approved out-of-band identity configuration."
 }
+variable "alarm_actions" {
+  type        = list(string)
+  default     = []
+  description = "Approved existing SNS notification topic ARNs. Empty until operational recipients are configured."
+}

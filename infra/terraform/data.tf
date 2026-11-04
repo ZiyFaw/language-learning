@@ -177,6 +177,7 @@ resource "aws_sqs_queue_redrive_allow_policy" "dead_letter" {
 resource "aws_cloudwatch_metric_alarm" "dead_letter" {
 
   alarm_name          = "${local.name}-dead-letter-visible"
+  alarm_actions       = var.alarm_actions
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 1
   metric_name         = "ApproximateNumberOfMessagesVisible"
