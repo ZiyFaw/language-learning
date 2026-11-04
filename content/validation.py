@@ -1,5 +1,6 @@
 from hashlib import sha256
 import json
+import unicodedata
 from collections.abc import Iterable, Mapping
 from packages.contracts import Asset, Lexeme, Skill
 from packages.language_packs.text import validate_span
@@ -74,14 +75,41 @@ def validate_asset(
             errors.append("invalid_token_span")
         if set(token.lexeme_ids) - ids or set(token.sense_ids) - senses.keys():
             errors.append("unknown_token_reference")
+    if not asset.demo and not complete_token_coverage(asset):
+        errors.append("incomplete_token_annotations")
     if asset.skill == Skill.listening and require_audio:
         if not asset.audio_key or asset.audio_key not in set(available_audio_keys):
             errors.append("audio_missing")
     return sorted(set(errors))
 
 
+def complete_token_coverage(asset: Asset) -> bool:
+    covered = set()
+    for token in asset.tokens:
+        try:
+            validate_span(asset.text, token.span)
+        except ValueError:
+            return False
+        covered.update(range(token.span.start, token.span.end))
+    offset = 0
+    for character in asset.text:
+        length = len(character.encode("utf-16-le")) // 2
+        if unicodedata.category(character)[0] in {"L", "N", "M"}:
+            if not set(range(offset, offset + length)) <= covered:
+                return False
+        offset += length
+    return True
+
+
 def familiar_token_ratio(asset: Asset, known_senses: set[str]) -> tuple[float, set[str]]:
-    tokens = [t for t in asset.tokens if t.sense_ids and asset.sense_id not in t.sense_ids]
+    if not complete_token_coverage(asset):
+        return 0.0, {"[unannotated text]"}
+    tokens = [
+        t
+        for t in asset.tokens
+        if asset.sense_id not in t.sense_ids
+        and any(unicodedata.category(c)[0] in {"L", "N", "M"} for c in t.span.text)
+    ]
     if not tokens:
         return 1.0, set()
     unknown = [t for t in tokens if not set(t.sense_ids) & known_senses]

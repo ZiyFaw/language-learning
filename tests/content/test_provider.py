@@ -22,6 +22,8 @@ def test_live_adapter_contract_and_redacted_failure():
         max_characters=100,
         approved_job_id="approved-job",
         source_license="original-authorized",
+        target_form="喜欢",
+        sense_description="to like",
     )
 
     def respond(request):
