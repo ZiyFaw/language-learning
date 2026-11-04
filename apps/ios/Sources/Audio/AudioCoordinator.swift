@@ -1,6 +1,7 @@
 import Foundation
 import AVFoundation
 import UIKit
+import CryptoKit
 
 @MainActor final class AudioCoordinator: NSObject, ObservableObject, AVAudioRecorderDelegate {
     enum State: Equatable { case idle, playing, recording, paused, interrupted, denied, failed(String) }
@@ -45,7 +46,7 @@ import UIKit
         let session=AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord,mode:.voiceChat,options:[.defaultToSpeaker,.allowBluetooth])
         try session.setActive(true)
-        let directory=try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings")
+        let directory=try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings").appendingPathComponent(Self.accountFolder(Keychain.read()?.subject ?? "signed-out"))
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true,attributes:[.protectionKey:FileProtectionType.complete])
         var values=URLResourceValues();values.isExcludedFromBackup=true;var excluded=directory;try excluded.setResourceValues(values)
         let url=directory.appendingPathComponent(UUID().uuidString+".m4a")
@@ -73,8 +74,13 @@ import UIKit
     nonisolated func audioRecorderDidFinishRecording(_ recorder:AVAudioRecorder,successfully flag:Bool) {
         Task { @MainActor in self.timer?.invalidate();self.timer=nil;self.state=flag ? .paused : .failed("Recording interrupted. Try again; no score was changed.") }
     }
+    private static func accountFolder(_ account:String) -> String { SHA256.hash(data:Data(account.utf8)).map { String(format:"%02x",$0) }.joined() }
+    func eraseAccountRecordings(_ account:String) {
+        stopAll();recordingURL=nil
+        if let directory=try? FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings").appendingPathComponent(Self.accountFolder(account)) { try? FileManager.default.removeItem(at:directory) }
+    }
     private func removeExpiredRecordings() {
-        guard let root=try? FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings"),let files=try? FileManager.default.contentsOfDirectory(at:root,includingPropertiesForKeys:[.creationDateKey]) else { return }
-        for file in files { if let date=try? file.resourceValues(forKeys:[.creationDateKey]).creationDate,Date().timeIntervalSince(date)>86400 { try? FileManager.default.removeItem(at:file) } }
+        guard let root=try? FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings"),let files=FileManager.default.enumerator(at:root,includingPropertiesForKeys:[.creationDateKey,.isRegularFileKey]) else { return }
+        for case let file as URL in files { if let date=try? file.resourceValues(forKeys:[.creationDateKey]).creationDate,Date().timeIntervalSince(date)>86400 { try? FileManager.default.removeItem(at:file) } }
     }
 }

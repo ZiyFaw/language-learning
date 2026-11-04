@@ -104,8 +104,8 @@ import UserNotifications
         } catch { message="The reminder could not be scheduled. Your learning is saved." }
     }
     func signOut() {
-        audio.stopAll()
+        audio.eraseAccountRecordings(authentication.account)
         // Prevent another account inheriting local drafts/cache.
-        do { try local.erase(); authentication.signOut();local.useAccount("signed-out"); preferences=Preferences(); activeCycle=nil; catalog=[]; progress = .null; plan = .null; preferencePending=false } catch { message="Local data could not be cleared. Close the app before using another account." }
+        do { try local.erase();try? FileManager.default.removeItem(at:FileManager.default.temporaryDirectory.appendingPathComponent("learning-export.json")); authentication.signOut();local.useAccount("signed-out"); preferences=Preferences(); activeCycle=nil; catalog=[]; progress = .null; plan = .null; preferencePending=false } catch { message="Local data could not be cleared. Close the app before using another account." }
     }
 }

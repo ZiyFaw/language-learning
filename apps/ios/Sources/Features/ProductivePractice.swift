@@ -9,6 +9,7 @@ struct PracticeView:View {
                 Text("Explore recent vocabulary and your interests. Free conversation stays available when structured modules are paused. It does not grant mastery.").font(.caption)
             }
             Section("Structured practice") {
+                NavigationLink("Optional starting check") { DiagnosticScreen() }
                 if model.activeCycle != nil { NavigationLink("Continue current cycle") { CycleScreen() } }
                 Text("Choose vocabulary from Today to practice your selected skills in order.")
             }
@@ -181,13 +182,20 @@ struct WritingScreen:View {
         .onChange(of:text) { _,new in do { try model.local.saveDraft(id:key,text:new);saveError=nil } catch { saveError="Draft could not be saved. Free storage before leaving this screen." } }
     }
     func submit() async {
-        await model.perform {
+        do {
             try model.local.saveDraft(id:key,text:text)
-            submission=try await model.api.mutate("/v1/writing-submissions",body:.object(["cycle_id":.string(cycle.id),"text":.string(text),"revision_of":revisionOf.map(JSON.string) ?? .null]),key:key)
+            submission = .object(["state":.string("pending_sync"),"operation_id":.string(key)])
             try model.local.put(submission,for:"submission:\(key)")
-        }
+            let result=try await model.api.mutate("/v1/writing-submissions",body:.object(["cycle_id":.string(cycle.id),"text":.string(text),"revision_of":revisionOf.map(JSON.string) ?? .null]),key:key)
+            submission=result;try model.local.put(submission,for:"submission:\(key)")
+        } catch { model.message="Your first response is preserved. Synchronize to receive its assessment. \(error.localizedDescription)" }
     }
+
     func poll() async {
+        if submission["id"].string == nil {
+            await model.api.flush()
+            if let receipt=try? model.local.get(JSON.self,for:"ack:\(key)") { submission=receipt;try? model.local.put(receipt,for:"submission:\(key)") }
+        }
         guard let id=submission["id"].string else { return }
         await model.perform { submission=try await model.api.request("/v1/writing-submissions/\(id)");try model.local.put(submission,for:"submission:\(key)");_=try await model.refreshCycle(cycle.id) }
     }
