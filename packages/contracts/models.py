@@ -66,7 +66,11 @@ class Preferences(Wire):
     timezone: str = "UTC"
     daily_minutes: int = Field(default=20, ge=1, le=180)
     question_language: str = "en"
-    script: str = "Hans"
+    script: Literal["Hans", "Hant"] = "Hans"
+    goal_frequency: Literal[3000, 5000, 10000] = 3000
+    pinyin_enabled: bool = True
+    audio_speed: float = Field(default=1.0, ge=0.5, le=1.5)
+    autoplay_audio: bool = False
     reminders: bool = False
     quiet_start: int = Field(default=22, ge=0, le=23)
     quiet_end: int = Field(default=8, ge=0, le=23)
@@ -93,6 +97,13 @@ class PreferencesUpdate(Wire):
     timezone: str | None = None
     question_language: str | None = None
     reminders: bool | None = None
+    quiet_start: int | None = Field(default=None, ge=0, le=23)
+    quiet_end: int | None = Field(default=None, ge=0, le=23)
+    script: Literal["Hans", "Hant"] | None = None
+    goal_frequency: Literal[3000, 5000, 10000] | None = None
+    pinyin_enabled: bool | None = None
+    audio_speed: float | None = Field(default=None, ge=0.5, le=1.5)
+    autoplay_audio: bool | None = None
     ai_consent: bool | None = None
     microphone_consent: bool | None = None
     interests: list[str] | None = None
@@ -133,6 +144,7 @@ class Cycle(Wire):
 
 class CycleCreate(Wire):
     sense_id: str
+    review_skill: Skill | None = None
     expected_preference_revision: int = Field(ge=0)
 
 
@@ -157,6 +169,11 @@ class Span(Wire):
         return self
 
 
+class QuestionLocalization(Wire):
+    prompt: str = Field(min_length=1)
+    options: list[str] = Field(min_length=2)
+
+
 class Question(Wire):
     id: str
     prompt: str
@@ -164,11 +181,18 @@ class Question(Wire):
     answer: int = Field(ge=0)
     evidence: Span
     tests_target: bool = False
+    base_language: str = Field(default="en", min_length=2, max_length=16)
+    localized_versions: dict[str, QuestionLocalization] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def answer_exists(self):
         if self.answer >= len(self.options):
             raise ValueError("answer outside options")
+        for language, localized in self.localized_versions.items():
+            if language == self.base_language or not 2 <= len(language) <= 16:
+                raise ValueError("invalid or redundant question language")
+            if len(localized.options) != len(self.options):
+                raise ValueError("localized answer options must preserve answer positions")
         return self
 
 
@@ -239,11 +263,14 @@ class AttemptCreate(Wire):
     skill: Skill
     asset_id: str
     slot: int = Field(ge=0, le=2)
+    question_language: str | None = Field(default=None, min_length=2, max_length=16)
 
 
 class AnswerSubmit(Wire):
     expected_revision: int = Field(ge=0)
     answers: list[int | None] = Field(min_length=3, max_length=3)
+    replay_count: int = Field(default=0, ge=0, le=10000)
+    playback_speed: float = Field(default=1.0, ge=0.5, le=1.5)
 
 
 class RevisionAction(Wire):

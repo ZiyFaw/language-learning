@@ -1,0 +1,15 @@
+region                   = "us-east-1"
+environment              = "production"
+vpc_cidr                 = "10.43.0.0/16"
+private_access_cidrs     = ["10.43.0.0/16"]
+certificate_arn          = "arn:aws:acm:us-east-1:000000000000:certificate/REPLACE"
+github_oidc_provider_arn = "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
+cognito_domain_prefix    = "REPLACE-unique-language-learning-production"
+api_image                = "000000000000.dkr.ecr.us-east-1.amazonaws.com/language-learning-production-api@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+worker_image             = "000000000000.dkr.ecr.us-east-1.amazonaws.com/language-learning-production-worker@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+api_desired_count        = 0
+worker_desired_count     = 0
+enable_scheduled_jobs    = false
+provider_egress_enabled  = false
+db_instance_class        = "db.t4g.small"
+deletion_protection      = true

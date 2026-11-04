@@ -1,0 +1,58 @@
+name: Private distribution preparation
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: Unique App Store Connect build number
+        required: true
+        type: string
+      upload_testflight:
+        description: Upload signed build to TestFlight (never App Store public release)
+        default: false
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: private-distribution
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: macos-15
+    environment: private-pilot
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_NUMBER: ${{ inputs.build_number }}
+      UPLOAD_TESTFLIGHT: ${{ inputs.upload_testflight }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      OIDC_AUTHORIZE_URL: ${{ vars.OIDC_AUTHORIZE_URL }}
+      OIDC_TOKEN_URL: ${{ vars.OIDC_TOKEN_URL }}
+      OIDC_CLIENT_ID: ${{ vars.OIDC_CLIENT_ID }}
+      SIGNING_CERTIFICATE_BASE64: ${{ secrets.SIGNING_CERTIFICATE_BASE64 }}
+      SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.SIGNING_CERTIFICATE_PASSWORD }}
+      PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Require passing CI on exact source revision
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion > /tmp/prior-ci.json
+          python3 -c 'import json; runs=json.load(open("/tmp/prior-ci.json")); assert any(x["conclusion"] == "success" for x in runs), "No passing CI for this commit"'
+      - name: Prepare pinned native toolchain
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          curl --fail --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o /tmp/xcodegen.zip
+          echo "a760b4bf97460341316a2c00d8c87b2946c6c2729eb57e9a72abb3ef7bc0ef82  /tmp/xcodegen.zip" | shasum -a 256 --check
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+          sudo bash /tmp/xcodegen/xcodegen/install.sh /usr/local
+      - name: Create signed private artifact
+        run: bash scripts/ops/archive_ios.sh
+      - name: Upload signed artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: private-ios-${{ github.sha }}
+          path: artifacts/distribution/
+          retention-days: 7

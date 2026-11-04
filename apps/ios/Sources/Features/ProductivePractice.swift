@@ -1,0 +1,218 @@
+import SwiftUI
+
+struct PracticeView:View {
+    @EnvironmentObject var model:AppModel
+    var body:some View {
+        List {
+            Section("Conversation") {
+                NavigationLink { ConversationScreen(cycle:nil,mode:"free") } label: { Label("Free AI conversation",systemImage:"bubble.left.and.bubble.right") }
+                Text("Explore recent vocabulary and your interests. Free conversation stays available when structured modules are paused. It does not grant mastery.").font(.caption)
+            }
+            Section("Structured practice") {
+                NavigationLink("Optional starting check") { DiagnosticScreen() }
+                if model.activeCycle != nil { NavigationLink("Continue current cycle") { CycleScreen() } }
+                Text("Choose vocabulary from Today to practice your selected skills in order.")
+            }
+        }.navigationTitle("Practice")
+    }
+}
+struct ConversationScreen:View {
+    @EnvironmentObject var model:AppModel
+    let cycle:Cycle?
+    let mode:String
+    @State private var conversation=JSON.null
+    @State private var correction="normal"
+    @State private var minutes=8
+    @State private var manualText=""
+    @State private var endWarning=false
+    @State private var feedback=""
+    @State private var recording:URL?
+    @State private var working=false
+    @State private var history=[String]()
+    var key:String { "conversation:\(cycle?.id ?? "free"):\(mode)" }
+    var closed:Bool { ["completed","ended","closed","incomplete"].contains(conversation["state"].string ?? "") }
+    var body:some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:20) {
+                if !model.preferences.aiConsent || !model.preferences.microphoneConsent {
+                    Notice(text:"Speech processing requires microphone permission and consent to third-party AI processing. Enable these in Settings before recording.")
+                }
+                if conversation == .null {
+                    Text(mode=="free" ? "Let the tutor suggest a topic from your recent learning." : "Use the target meaning independently in three distinct opportunities.")
+                    Picker("Correction intensity",selection:$correction) { Text("Light").tag("low");Text("Normal").tag("normal");Text("Detailed").tag("high") }
+                    Stepper("Session: \(minutes) minutes",value:$minutes,in:1...30)
+                    AsyncButton(title:"Start conversation") { await start() }.buttonStyle(.borderedProminent).disabled(!model.api.online || !model.preferences.aiConsent)
+                } else {
+                    if mode=="guided" { Text("Independent successes: \(conversation["success_count"].int ?? 0) / 3").font(.headline);Text("Assessable opportunities: \(conversation["assessable_count"].int ?? 0)").font(.caption) }
+                    Text(conversation["prompt"].string ?? conversation["prompt"]["text"].string ?? "The tutor is preparing your next opportunity.").font(.title3)
+                    AsyncButton(title:"Hear tutor prompt") { await model.perform { try model.audio.play(try await model.api.tutorSpeech(conversation:conversation)) } }
+                    if !feedback.isEmpty { Notice(text:feedback) }
+                    if closed {
+                        Notice(text:mode=="guided" ? "Practice ended. Earlier failed or assisted opportunities remain in your result." : "Conversation ended. Your formal mastery state is unchanged.",symbol:"checkmark.circle")
+                        if let summary=conversation["summary"].string { Text(summary) }
+                        else {
+                            ForEach(conversation["summary"]["corrections"].array.compactMap(\.string),id:\.self) { Text($0) }
+                            ForEach(conversation["summary"]["sense_ids"].array.compactMap(\.string),id:\.self) { senseID in
+                                if let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) { NavigationLink("Review \(entry.form)") { LexemeScreen(entry:entry) } }
+                            }
+                        }
+                        if mode=="free" { Button("Start another conversation") { conversation = .null;try? model.local.put(JSON.null,for:key) } }
+                    } else {
+                        if conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
+                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
+                        if recording != nil {
+                            AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online)
+                            Button("Delete recording",role:.destructive) { model.audio.discardRecording();recording=nil }
+                        }
+                        if !model.api.online { Notice(text:"Voice practice needs a connection. Recording is paused; no failure has been added.",symbol:"wifi.slash") }
+                        #if DEBUG
+                        DisclosureGroup("Development text transport") {
+                            TextField("Synthetic transcript",text:$manualText,axis:.vertical).textInputAutocapitalization(.never).accessibilityIdentifier("development-transcript")
+                            AsyncButton(title:"Submit development transcript") { await send(text:manualText,audioKey:nil) }.disabled(manualText.isEmpty)
+                            Text("Testing transport only. This is not a speech assessment.").font(.caption)
+                        }
+                        #endif
+                        HStack {
+                            AsyncButton(title:"Pause") { await transition("pause") }
+                            Button("End practice") { endWarning=true }
+                        }.buttonStyle(.bordered)
+                        if mode=="free" { AsyncButton(title:"Change topic") { await send(text:"Please suggest a different topic.",audioKey:nil) } }
+                    }
+                }
+                if !history.isEmpty { DisclosureGroup("Recent feedback") { ForEach(Array(history.enumerated()),id:\.offset) { _,line in Text(line) } } }
+            }.padding()
+        }.navigationTitle(mode=="free" ? "Free conversation" : "Speaking")
+        .task { await restore() }
+        .onDisappear { model.audio.stopAll();if !closed,conversation != .null { Task { await transition("pause") } } }
+        .confirmationDialog("End with your current result?",isPresented:$endWarning,titleVisibility:.visible) {
+            Button("End practice") { Task { await transition("end") } }
+            Button("Keep practicing",role:.cancel) {}
+        } message: { Text(mode=="guided" ? "Ending before three independent successes records an incomplete goal. Pause instead to resume later." : "Your conversation summary will be saved.") }
+    }
+    func restore() async {
+        if let saved=try? model.local.get(JSON.self,for:key) {
+            conversation=saved
+            if let path=try? model.local.get(String.self,for:"recording:\(key)"),FileManager.default.fileExists(atPath:path) { recording=URL(fileURLWithPath:path) }
+            if let id=saved["id"].string { await model.perform { conversation=try await model.api.cached("/v1/conversations/\(id)") } }
+        }
+    }
+    func start() async {
+        await model.perform {
+            conversation=try await model.api.mutate("/v1/conversations",body:.object(["mode":.string(mode),"cycle_id":cycle.map { .string($0.id) } ?? .null,"sense_id":cycle.map { .string($0.senseId) } ?? .null,"correction_intensity":.string(correction),"duration_seconds":.number(Double(minutes*60))]))
+            try model.local.put(conversation,for:key)
+        }
+    }
+    func sendAudio() async {
+        guard let recording,let id=conversation["id"].string else { return }
+        working=true;defer { working=false }
+        do { let audioKey=try await model.api.uploadAudio(recording,conversationID:id);await send(text:"",audioKey:audioKey) }
+        catch { model.message=error.localizedDescription }
+    }
+    func send(text:String,audioKey:String?) async {
+        guard let id=conversation["id"].string,let opportunity=conversation["opportunity_id"].string else { return }
+        await model.perform {
+            conversation=try await model.api.mutate("/v1/conversations/\(id)/turns",body:.object(["expected_revision":.number(Double(conversation["revision"].int ?? 0)),"opportunity_id":.string(opportunity),"text":.string(text),"audio_key":audioKey.map(JSON.string) ?? .null]),key:"turn-\(id)-\(opportunity)")
+            try model.local.put(conversation,for:key)
+            feedback=conversation["feedback"].string ?? ""
+            if !feedback.isEmpty { history.append(feedback) }
+            model.audio.discardRecording();recording=nil;manualText=""
+            if let cycle { _=try await model.refreshCycle(cycle.id) }
+        }
+    }
+    func transition(_ action:String) async {
+        model.audio.stopAll()
+        guard let id=conversation["id"].string else { return }
+        await model.perform {
+            conversation=try await model.api.mutate("/v1/conversations/\(id)/\(action)",body:.object(["expected_revision":.number(Double(conversation["revision"].int ?? 0))]))
+            try model.local.put(conversation,for:key)
+            if let cycle { _=try await model.refreshCycle(cycle.id) }
+        }
+    }
+}
+struct RecordingControls:View {
+    @ObservedObject var audio:AudioCoordinator
+    let consent:Bool
+    let working:Bool
+    let finished:(URL?) -> Void
+    @State private var failure:String?
+    var body:some View {
+        VStack(alignment:.leading) {
+            if audio.state == .recording {
+                Label("Recording · \(Int(audio.elapsed)) seconds",systemImage:"record.circle").accessibilityAddTraits(.updatesFrequently)
+                Button("Stop recording") { finished(audio.finishRecording()) }.buttonStyle(.borderedProminent)
+            } else {
+                AsyncButton(title:"Record response") { do { try await audio.beginRecording(consent:consent) } catch { failure=error.localizedDescription } }.buttonStyle(.borderedProminent).disabled(!consent || working)
+            }
+            if audio.state == .interrupted { Notice(text:"Recording paused after an interruption. Start a fresh recording or send the saved recording; no result was inferred.");Button("Use saved recording") { finished(audio.recordingURL) } }
+            if let failure { Text(failure).font(.caption) }
+        }
+    }
+}
+struct WritingScreen:View {
+    @EnvironmentObject var model:AppModel
+    let cycle:Cycle
+    @State private var text=""
+    @State private var submission=JSON.null
+    @State private var revisionOf:String?
+    @State private var saveError:String?
+    var key:String { "writing:\(cycle.id):\(revisionOf ?? "first")" }
+    var body:some View {
+        Form {
+            Section("Your writing task") { Text("Use the target meaning in a sentence or short paragraph. Give a reason, explanation, comparison, or justification.");Text("Meaning: \(model.catalog.flatMap(\.senses).first(where:{$0.id==cycle.senseId})?.meaning ?? cycle.senseId)") }
+            Section(revisionOf == nil ? "First response" : "Practice revision") {
+                TextEditor(text:$text).frame(minHeight:180).accessibilityLabel("Writing response").disabled(submission != .null)
+                if let saveError { Text(saveError).foregroundStyle(.red) }
+                Text("Your draft is saved on this device. Grading needs a connection and AI consent.").font(.caption)
+                if submission == .null {
+                    AsyncButton(title:"Submit for assessment") { await submit() }.disabled(text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty || !model.preferences.aiConsent)
+                    Button("Delete draft",role:.destructive) { do { try model.local.deleteDraft(id:key);text="" } catch { saveError=error.localizedDescription } }
+                }
+            }
+            if submission != .null {
+                if submission["assessment"] == .null {
+                    Section { Notice(text:"Assessment is pending. You can leave and return; the first submission is saved.",symbol:"clock");AsyncButton(title:"Check assessment") { await poll() } }
+                } else {
+                    let assessment=submission["assessment"]
+                    Section("Two-dimension assessment") {
+                        LabeledContent("Content and reasoning",value:"\(assessment["content_score"].int ?? 0) / 2")
+                        LabeledContent("Vocabulary usage",value:"\(assessment["usage_score"].int ?? 0) / 2")
+                        Text(assessment["feedback"].string ?? "")
+                        Text("Your first result remains unchanged if you revise.").font(.caption)
+                        Button("Write a separate revision") { revisionOf=submission["id"].string;submission = .null;try? model.local.saveDraft(id:key,text:text) }
+                        NavigationLink("Report assessment problem") { ReportScreen(resourceID:submission["id"].string ?? "",kind:"assessment") }
+                    }
+                }
+            }
+        }.navigationTitle("Writing")
+        .task { do { text=try model.local.draft(id:key);submission=(try model.local.get(JSON.self,for:"submission:\(key)")) ?? .null;if submission != .null { await poll() } } catch { saveError=error.localizedDescription } }
+        .onChange(of:text) { _,new in do { try model.local.saveDraft(id:key,text:new);saveError=nil } catch { saveError="Draft could not be saved. Free storage before leaving this screen." } }
+    }
+    func submit() async {
+        do {
+            try model.local.saveDraft(id:key,text:text)
+            submission = .object(["state":.string("pending_sync"),"operation_id":.string(key)])
+            try model.local.put(submission,for:"submission:\(key)")
+            let result=try await model.api.mutate("/v1/writing-submissions",body:.object(["cycle_id":.string(cycle.id),"text":.string(text),"revision_of":revisionOf.map(JSON.string) ?? .null]),key:key)
+            submission=result;try model.local.put(submission,for:"submission:\(key)")
+        } catch { model.message="Your first response is preserved. Synchronize to receive its assessment. \(error.localizedDescription)" }
+    }
+
+    func poll() async {
+        if submission["id"].string == nil {
+            await model.api.flush()
+            if let receipt=try? model.local.get(JSON.self,for:"ack:\(key)") { submission=receipt;try? model.local.put(receipt,for:"submission:\(key)") }
+        }
+        guard let id=submission["id"].string else { return }
+        await model.perform { submission=try await model.api.request("/v1/writing-submissions/\(id)");try model.local.put(submission,for:"submission:\(key)");_=try await model.refreshCycle(cycle.id) }
+    }
+}
+struct ReportScreen:View {
+    @EnvironmentObject var model:AppModel
+    @Environment(\.dismiss) private var dismiss
+    let resourceID:String
+    let kind:String
+    @State private var reason=""
+    var body:some View {
+        Form { Text("Explain what seems incorrect. A support operator can inspect retained evidence only under the disclosed support process.");TextEditor(text:$reason).frame(minHeight:180);AsyncButton(title:"Submit report") { await model.perform { _=try await model.api.mutate("/v1/reports",body:.object(["kind":.string(kind),"resource_id":.string(resourceID),"reason":.string(reason)]));dismiss() } }.disabled(reason.isEmpty) }.navigationTitle("Report a problem")
+    }
+}
