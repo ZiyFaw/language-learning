@@ -23,6 +23,15 @@ import UserNotifications
         preferencePending=(try? local.get(Bool.self,for:"preference-pending")) ?? false
         onboarding=(try? local.get(Bool.self,for:"onboarded")) != true
         activeCycle=try? local.get(JSON.self,for:"active-cycle")
+        hydrateAccountCache()
+    }
+    func hydrateAccountCache() {
+        plan=(try? local.get(JSON.self,for:"/v1/study-plans")) ?? .null
+        progress=(try? local.get(JSON.self,for:"/v1/progress")) ?? .null
+        if let cached=try? local.get(JSON.self,for:"/v1/catalog") {
+            if case .array = cached { catalog=(try? cached.decode([Lexeme].self)) ?? [] }
+            else { catalog=(try? cached["items"].decode([Lexeme].self)) ?? [] }
+        } else { catalog=[] }
     }
     func refresh() async {
         guard authentication.signedIn else { ready=true; return }
@@ -32,7 +41,7 @@ import UserNotifications
             preferencePending=(try? local.get(Bool.self,for:"preference-pending")) ?? false
             activeCycle=try? local.get(JSON.self,for:"active-cycle")
             onboarding=(try? local.get(Bool.self,for:"onboarded")) != true
-            catalog=[];progress = .null;plan = .null;api.refreshPending()
+            hydrateAccountCache();api.refreshPending()
         }
         busy=true; defer { busy=false; ready=true }
         await api.flush()

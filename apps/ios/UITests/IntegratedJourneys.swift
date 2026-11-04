@@ -11,7 +11,12 @@ import XCTest
         subject="ui-"+UUID().uuidString.lowercased()
         app=XCUIApplication();app.launchArguments=["--uitesting"];app.launchEnvironment["LL_UI_SUBJECT"]=subject
     }
-    override func tearDownWithError() throws { app?.terminate() }
+    override func tearDownWithError() throws {
+        if let app {
+            if testRun?.hasSucceeded == false { print("Native failure hierarchy: \(app.debugDescription)");let attachment=XCTAttachment(screenshot:app.screenshot());attachment.lifetime = .keepAlways;add(attachment) }
+            app.terminate()
+        }
+    }
     func api(_ method:String="GET",_ path:String,body:[String:Any]?=nil) async throws -> Any {
         var request=URLRequest(url:URL(string:"http://127.0.0.1:8000"+path)!)
         request.httpMethod=method;request.timeoutInterval=15

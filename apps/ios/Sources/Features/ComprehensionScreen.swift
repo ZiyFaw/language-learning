@@ -63,6 +63,7 @@ struct ComprehensionScreen:View {
                         }
                         Button("Flag and open assistance",systemImage:"flag") { warning=true }.accessibilityIdentifier("flag-item")
                     }
+                    if attempt["pending_activation"].bool==true { Notice(text:"This downloaded item is open locally. Its language and answers will synchronize in order.") }
                     if pending {
                         Notice(text:"Submission saved on this device. The canonical result is pending synchronization.",symbol:"arrow.triangle.2.circlepath")
                         Text("Provisional: \(zip(answers,currentQuestions).filter { $0.0 == $0.1.answer }.count) of 3 correct. This does not grant mastery.")
@@ -97,7 +98,7 @@ struct ComprehensionScreen:View {
                     let eligible=data["eligible_assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
                     guard let fresh=eligible.first else { throw APIProblem(code:"content_unavailable",message:"No unseen content family is available. Completed work is preserved.",retryable:false,status:0) }
                     item=fresh
-                    let started=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(item.id),"slot":.number(Double(index)),"question_language":.string(model.preferences.questionLanguage)]))
+                    let started=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(item.id),"slot":.number(Double(index)),"reserve_only":.bool(true)]))
                     try model.local.put(started,for:cacheKey)
                 }
                 try model.local.put(item,for:"asset:\(item.id)")
@@ -110,7 +111,14 @@ struct ComprehensionScreen:View {
         await model.perform {
             if preferredID == nil,let saved=try model.local.get(JSON.self,for:storageKey),let savedAsset=try model.local.get(ContentAsset.self,for:"asset:\(saved["asset_id"].string ?? "")") {
                 attempt=saved;asset=savedAsset
-                if let id=saved["id"].string,model.api.online { attempt=try await model.api.cached("/v1/attempts/\(id)") }
+                if let id=saved["id"].string,model.api.online {
+                    do {
+                        let remote=try await model.api.request("/v1/attempts/\(id)")
+                        if !(saved["pending_activation"].bool==true && remote["state"].string=="reserved") { attempt=remote }
+                    }
+                    catch let problem as APIProblem { if !problem.retryable { throw problem } }
+                    catch { /* A downloaded attempt remains usable offline. */ }
+                }
             } else {
                 let cycleData=try await model.api.cached("/v1/cycles/\(cycle.id)")
                 let available=cycleData["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
@@ -123,6 +131,7 @@ struct ComprehensionScreen:View {
                 attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot)),"question_language":.string(model.preferences.questionLanguage)]))
                 try model.local.put(selected,for:"asset:\(selected.id)")
             }
+            if attempt["state"].string=="reserved" { try await activateReserved() }
             try model.local.put(attempt,for:storageKey)
             if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
             answers=(try model.local.get([Int?].self,for:answerKey)) ?? [nil,nil,nil]
@@ -133,6 +142,18 @@ struct ComprehensionScreen:View {
                 try model.audio.play(try await model.api.fetchMedia(audio));model.audio.playbackSpeed(speed)
             }
         }
+    }
+    func activateReserved() async throws {
+        guard let asset,let id=attempt["id"].string else { return }
+        guard !model.preferencePending else { self.asset=nil;throw APIProblem(code:"preferences_pending",message:"Synchronize your changed settings before opening the next downloaded item. Started items keep their original question language.",retryable:true,status:0) }
+        let localized:[ContentAsset.Question]
+        do { localized=try asset.questions.map { try $0.localized(model.preferences.questionLanguage) } }
+        catch { self.asset=nil;throw error }
+        let body:JSON = .object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"question_language":.string(model.preferences.questionLanguage),"preference_revision":.number(Double(model.preferences.revision))])
+        attempt=try model.local.stageActivation(attempt:attempt,cacheKey:storageKey,questions:try Transport.json(localized),language:model.preferences.questionLanguage,preferenceRevision:model.preferences.revision)
+        do { attempt=try await model.api.mutate("/v1/attempts/\(id)/activate",body:body,key:"activate-"+id) }
+        catch let problem as APIProblem { if !problem.retryable { self.asset=nil;throw problem } }
+        catch { /* The queued activation is replayed before answers for this same attempt. */ }
     }
     func submit() async {
         guard let id=attempt["id"].string else { return }

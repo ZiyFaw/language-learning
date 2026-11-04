@@ -36,4 +36,12 @@ final class DomainTests:XCTestCase {
         XCTAssertEqual(score.display,"100.0%")
         XCTAssertNotEqual(score.numerator,score.denominator)
     }
+    func testDownloadedQuestionLocalizationKeepsEvidenceAndAnswerPositions() throws {
+        let question=ContentAsset.Question(id:"q",prompt:"Base",options:["A","B"],answer:1,evidence:.init(start:0,end:1,text:"x"),testsTarget:true,baseLanguage:"en",localizedVersions:["zh":.init(prompt:"本题",options:["甲","乙"])])
+        let localized=try question.localized("zh")
+        XCTAssertEqual(localized.prompt,"本题");XCTAssertEqual(localized.answer,1);XCTAssertEqual(localized.evidence,question.evidence)
+        XCTAssertEqual(question.prompt,"Base")
+        XCTAssertThrowsError(try question.localized("unreviewed"))
+    }
+
 }

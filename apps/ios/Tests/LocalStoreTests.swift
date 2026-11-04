@@ -44,4 +44,26 @@ final class LocalStoreTests:XCTestCase {
         try store.clearDownloads()
         XCTAssertEqual(try store.draft(id:"d"),"draft");XCTAssertEqual(try store.pending().count,1)
     }
+    func testReservedActivationFreezesLanguageAndPrecedesOfflineAnswers() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let reserved:JSON = .object(["id":.string("reserved"),"state":.string("reserved"),"revision":.number(0)])
+        let activated=try store.stageActivation(attempt:reserved,cacheKey:"item",questions:.array([]),language:"zh",preferenceRevision:7)
+        XCTAssertEqual(activated["revision"].int,1)
+        _=try store.enqueue(method:"POST",path:"/v1/attempts/reserved/answers",body:.object(["expected_revision":.number(1),"answers":.array([.number(0),.number(0),.number(0)])]),id:"answer-reserved")
+        try store.put("en",for:"next-question-language")
+        XCTAssertEqual(try store.get(JSON.self,for:"item")?["question_language"].string,"zh")
+        XCTAssertEqual(try store.pending().map(\.id),["activate-reserved","answer-reserved"])
+    }
+    @MainActor func testColdStartHydratesCatalogAndProgressBeforeNetwork() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let entry=Lexeme(id:"lexeme",language:"x-structural",form:"fixture",alternateForms:[],pronunciations:[],senses:[.init(id:"sense",meaning:"fixture",usagePatterns:[],common:true)],frequency:[],classifications:[])
+        try store.put([entry],for:"/v1/catalog")
+        try store.put(JSON.object(["skills":.array([.object(["sense_id":.string("sense")])])]),for:"/v1/progress")
+        try store.put(JSON.object(["state":.string("ready")]),for:"/v1/study-plans")
+        let model=AppModel(local:store)
+        XCTAssertEqual(model.catalog.first?.id,"lexeme")
+        XCTAssertEqual(model.progress["skills"].array.count,1)
+        XCTAssertEqual(model.plan["state"].string,"ready")
+    }
+
 }

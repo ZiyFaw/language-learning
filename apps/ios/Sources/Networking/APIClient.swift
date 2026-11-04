@@ -66,7 +66,12 @@ import Network
     func mutate(_ method:String,_ path:String,body:JSON,key:String?=nil) async throws -> JSON {
         guard store.account==authentication.account else { throw APIProblem(code:"account_changed",message:"Wait for your account to finish loading.",retryable:false,status:409) }
         let operation=try store.enqueue(method:method,path:path,body:body,id:key ?? UUID().uuidString)
-        refreshPending(); inFlight.insert(operation); defer { inFlight.remove(operation); refreshPending() }
+        refreshPending()
+        let queued=try store.pending(includeBlocked:true)
+        if let index=queued.firstIndex(where:{$0.id==operation}),queued.prefix(index).contains(where:{ Self.resourceKey($0.path)==Self.resourceKey(path) }) {
+            throw APIProblem(code:"causal_operation_pending",message:"This operation is saved and will synchronize after the earlier change to this activity.",retryable:true,status:0)
+        }
+        inFlight.insert(operation); defer { inFlight.remove(operation); refreshPending() }
         do {
             let result=try await request(method,path,body:body,key:operation)
             try store.acknowledge(operation,result:result)
@@ -81,19 +86,24 @@ import Network
         guard !flushing,authentication.signedIn,online,store.account==authentication.account else { return }
         flushing=true; defer { flushing=false; refreshPending() }
         do {
-            for operation in try store.pending() where !inFlight.contains(operation.id) {
+            let due=Set(try store.pending().map(\.id))
+            var waitingResources=Set<String>()
+            for operation in try store.pending(includeBlocked:true) {
+                let resource=Self.resourceKey(operation.path)
+                if operation.blocked || !due.contains(operation.id) || inFlight.contains(operation.id) { waitingResources.insert(resource);continue }
+                if waitingResources.contains(resource) { continue }
                 do {
                     let result=try await request(operation.method,operation.path,body:operation.body,key:operation.id)
                     try store.acknowledge(operation.id,result:result)
                 } catch {
                     let problem=error as? APIProblem
                     try store.fail(operation.id,retryable:problem?.retryable ?? true,code:problem?.code ?? "network_unavailable")
-                    // Keep causal order. A stale preference/episode needs explicit resolution.
-                    break
+                    waitingResources.insert(resource)
                 }
             }
         } catch { /* No learner content or credentials sent to telemetry. */ }
     }
+    private static func resourceKey(_ path:String) -> String { path.split(separator:"/").prefix(3).joined(separator:"/") }
     func refreshPending() {
         let operations=(try? store.pending(includeBlocked:true)) ?? []
         pendingCount=operations.count; conflicts=operations.filter(\.blocked)
