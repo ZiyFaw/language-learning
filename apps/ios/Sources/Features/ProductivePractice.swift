@@ -45,6 +45,9 @@ struct ConversationScreen:View {
                 } else {
                     if mode=="guided" { Text("Independent successes: \(conversation["success_count"].int ?? 0) / 3").font(.headline);Text("Assessable opportunities: \(conversation["assessable_count"].int ?? 0)").font(.caption) }
                     Text(conversation["prompt"].string ?? conversation["prompt"]["text"].string ?? "The tutor is preparing your next opportunity.").font(.title3)
+                    ForEach(conversation["last_tutor_turn"]["glosses"].object.keys.sorted(),id:\.self) { term in
+                        LabeledContent(term,value:conversation["last_tutor_turn"]["glosses"][term].string ?? "").accessibilityElement(children:.combine)
+                    }
                     AsyncButton(title:"Hear tutor prompt") { await model.perform { try model.audio.play(try await model.api.tutorSpeech(conversation:conversation)) } }
                     if !feedback.isEmpty { Notice(text:feedback) }
                     if closed {

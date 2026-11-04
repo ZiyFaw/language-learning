@@ -134,7 +134,7 @@ struct ProgressScreen:View {
                             Text(record["status"].string?.capitalized ?? "Not assessed")
                             if let due=record["due_at"].string { Text("Due: \(due)").font(.caption) }
                             if let mastered=record["mastered_at"].string { Text("Immediate mastery: \(mastered)").font(.caption) }
-                            if let delayed=record["delayed_confirmation_at"].string { Text("Delayed confirmation: \(delayed)").font(.caption) }
+                            if let delayed=record["delayed_confirmed_at"].string { Text("Delayed confirmation: \(delayed)").font(.caption) }
                         }
                     }
                 }
