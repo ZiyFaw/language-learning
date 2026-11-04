@@ -155,3 +155,18 @@ def test_paused_time_does_not_expire_guided_practice():
     assert session.state == "active" and session.successes == 1
     session = pause_speaking(session, NOW + timedelta(days=1, seconds=60))
     assert session.active_elapsed_seconds == 120
+
+
+def test_automatic_limit_after_only_uncertain_evidence_stays_pending():
+    session = SpeakingSession(id="uncertain", started_at=NOW)
+    session = commit_speaking_turn(
+        session, SpeakingTurn(id="first", opportunity_id="o1", outcome=Outcome.uncertain), NOW
+    )
+    limited = commit_speaking_turn(
+        session,
+        SpeakingTurn(id="second", opportunity_id="o2", outcome=Outcome.uncertain),
+        NOW + timedelta(seconds=480),
+    )
+    assert limited.state == "paused" and limited.result.score is None
+    voluntary = end_speaking(limited, reason="voluntary")
+    assert voluntary.state == "incomplete" and voluntary.result.score.numerator == 0

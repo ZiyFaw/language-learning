@@ -183,6 +183,12 @@ def commit_speaking_turn(session: SpeakingSession, turn: SpeakingTurn, now: date
     if session.state != "active":
         raise DomainError("paused or terminal conversation cannot accept a new turn")
     if speaking_elapsed(session, now) >= POLICY.speaking_max_seconds:
+        technical_only = session.assessable_count == 0 and (
+            any(t.outcome in (Outcome.uncertain, Outcome.invalid_prompt) for t in session.turns)
+            or turn.outcome in (Outcome.uncertain, Outcome.invalid_prompt)
+        )
+        if technical_only:
+            return pause_speaking(session, now)
         return end_speaking(session, reason="time_limit")
     effective = turn
     if turn.outcome == Outcome.correct and turn.utterance:
