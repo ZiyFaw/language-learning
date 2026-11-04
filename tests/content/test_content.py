@@ -146,3 +146,12 @@ def test_second_language_adapter_no_hsk_or_whitespace_assumption():
     pack=StructuralRTLReader()
     assert pack.direction=='rtl' and len(pack.candidates('אבג',[entry]))==2
     assert not entry.classifications and not entry.pronunciations
+
+
+def test_review_rejects_truthy_strings_and_unknown_enums():
+    _, assets = load_demo()
+    review = approved_review(assets[5])
+    with pytest.raises(ValueError): replace(review, naturalness='false')
+    with pytest.raises(ValueError): replace(review, decision='anything')
+    with pytest.raises(ValueError): replace(review, reviewer_kind='subagent')
+    with pytest.raises(ValueError): replace(review, version=True)

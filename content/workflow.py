@@ -1,5 +1,5 @@
 """Pure editorial state transitions; API supplies trusted actor roles and persists atomically."""
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Literal
 from packages.contracts import Asset
@@ -20,6 +20,20 @@ class ReviewRecord:
     question_evidence: bool
     audio_checked: bool
     findings: str
+
+    def __post_init__(self):
+        for key in ('id', 'asset_id', 'checksum', 'reviewer_id', 'findings'):
+            if not isinstance(getattr(self, key), str) or not getattr(self, key).strip():
+                raise ValueError(f'{key} must be a nonempty string')
+        if type(self.version) is not int or self.version < 1:
+            raise ValueError('version must be a positive integer')
+        if self.reviewer_kind not in ('qualified_human', 'automated'):
+            raise ValueError('invalid reviewer kind')
+        if self.decision not in ('approve', 'reject'):
+            raise ValueError('invalid review decision')
+        for key in ('naturalness', 'intended_sense', 'level', 'question_evidence', 'audio_checked'):
+            if type(getattr(self, key)) is not bool:
+                raise ValueError(f'{key} requires a boolean, not a truthy string')
 
 
 def transition(asset: Asset, action: str, actor_id: str, roles: set[str], *,
