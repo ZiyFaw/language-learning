@@ -218,3 +218,44 @@ def test_review_rejects_truthy_strings_and_unknown_enums():
         replace(review, reviewer_kind="subagent")
     with pytest.raises(ValueError):
         replace(review, version=True)
+
+
+def test_source_metadata_requires_specific_edition_and_reviewed_rights():
+    from content.sources import CurriculumImport, FrequencyDataset, ProficiencyFramework
+
+    entries, _ = load_demo()
+    frequency = FrequencyDataset(
+        id="demo-order",
+        version="1",
+        source_url="urn:fixture",
+        license_id="test",
+        license_url="urn:license",
+        attribution="test fixture",
+        redistribution_permitted=False,
+        corpus_domain="synthetic",
+        observation_period="none",
+        normalization="identity",
+        tokenizer_version="structural-v1",
+        measure="ordinal",
+        blend_method="none",
+    )
+    framework = ProficiencyFramework(
+        id="hsk-demo",
+        version="1",
+        source_url="urn:fixture",
+        license_id="test",
+        license_url="urn:license",
+        attribution="test fixture",
+        redistribution_permitted=False,
+        framework="HSK",
+        edition="unmapped-demo",
+        levels=[],
+        source_kind="unmapped",
+    )
+    assert CurriculumImport(entries=entries, frequency_datasets=[frequency], frameworks=[framework])
+    with pytest.raises(ValueError):
+        CurriculumImport(entries=entries)
+    with pytest.raises(ValueError):
+        CurriculumImport(
+            entries=entries, frequency_datasets=[frequency], frameworks=[framework], production=True
+        )

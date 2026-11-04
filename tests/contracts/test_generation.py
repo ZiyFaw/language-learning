@@ -7,7 +7,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_generated_artifacts_do_not_drift():
-    paths = [ROOT / "contracts/schemas/wire-v1.json", ROOT / "apps/ios/Generated/Wire.swift"]
+    paths = [
+        ROOT / "contracts/schemas/wire-v1.json",
+        ROOT / "apps/ios/Generated/Wire.swift",
+        ROOT / "contracts/openapi/v1.json",
+    ]
     before = [p.read_bytes() for p in paths]
     subprocess.run([sys.executable, "scripts/generate_contracts.py"], cwd=ROOT, check=True)
     assert [p.read_bytes() for p in paths] == before
