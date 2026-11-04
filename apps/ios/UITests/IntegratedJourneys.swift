@@ -167,15 +167,29 @@ import XCTest
         try tapVisible(field);field.typeText("One independent response before interruption.")
         try tapVisible(app.buttons["Submit development transcript"])
         try require(app.staticTexts["Independent successes: 1 / 3"].waitForExistence(timeout:10))
+        try require(app.staticTexts["Assessable opportunities: 1"].exists)
+        let started=try await api("GET","/v1/cycles/"+id) as! [String:Any]
+        try require(started["state"] as? String == "active","Starting guided speaking must activate its cycle")
+        try require((started["results"] as? [[String:Any]])?.isEmpty == true,"One committed use is not a terminal module result")
         app.terminate()
         try launchAndResume("speaking")
         try require(app.buttons["Resume conversation"].waitForExistence(timeout:15))
         try require(app.staticTexts["Independent successes: 1 / 3"].exists)
+        try require(app.staticTexts["Assessable opportunities: 1"].exists)
+        let record=app.buttons["Record response"]
+        try require(record.exists && !record.isEnabled,"A recovered session must require explicit resume before recording")
         let before=try await api("GET","/v1/cycles/"+id) as! [String:Any]
-        XCTAssertEqual(before["state"] as? String,"active")
+        // Pausing a conversation leaves the unfinished parent cycle active; it must
+        // neither revert to ready nor acquire an assessment from the interruption.
+        try require(before["state"] as? String == "active")
+        try require(before["required_modules"] as? [String] == ["speaking"])
+        try require((before["results"] as? [[String:Any]])?.isEmpty == true)
         try tapVisible(app.buttons["Resume conversation"])
-        try require(app.buttons["Record response"].waitForExistence(timeout:10))
+        for _ in 0..<40 where !record.isEnabled { try await Task.sleep(for:.milliseconds(250)) }
+        try require(record.isEnabled,"Explicit resume must acknowledge an active conversation before recording")
+        try require(!app.buttons["Resume conversation"].exists)
         try require(app.staticTexts["Independent successes: 1 / 3"].exists)
+        try require(app.staticTexts["Assessable opportunities: 1"].exists)
     }
 
     func testLargeTypeSettingsRemainUsableWithNamedControls() async throws {
