@@ -10,6 +10,48 @@ import { AudioUploadPanel } from "./AudioUploadPanel";
 function App() {
   const [token, setToken] = useState(""),
     [api, setAPI] = useState<AdminAPI | null>(null);
+  if (!api)
+    return (
+      <main className="signin">
+        <h1>Editorial console</h1>
+        <p>
+          Review content, manage publication, and investigate assessment
+          disputes.
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setAPI(new AdminAPI(token));
+            setToken("");
+          }}
+        >
+          <label>
+            OIDC ID token
+            <input
+              autoComplete="off"
+              type="password"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              required
+            />
+          </label>
+          <button>Connect</button>
+        </form>
+        <p>
+          Tokens stay in memory and are cleared on sign out. Roles are enforced
+          by the API.
+        </p>
+      </main>
+    );
+  return <EditorialConsole api={api} onSignOut={() => setAPI(null)} />;
+}
+function EditorialConsole({
+  api,
+  onSignOut,
+}: {
+  api: AdminAPI;
+  onSignOut: () => void;
+}) {
   const [assets, setAssets] = useState<Asset[]>([]),
     [reports, setReports] = useState<Report[]>([]),
     [selected, setSelected] = useState<Asset | null>(null);
@@ -24,6 +66,7 @@ function App() {
   const [correction, setCorrection] = useState(""),
     [filter, setFilter] = useState("all");
   const [invalidate, setInvalidate] = useState(false);
+  const [roles, setRoles] = useState<string[]>([]);
   async function reload() {
     if (!api || ["generation", "catalog", "introductions"].includes(tab))
       return;
@@ -47,8 +90,27 @@ function App() {
     }
   }
   useEffect(() => {
-    if (api) void run(reload);
+    if (api)
+      void run(async () => {
+        const session = await api.session();
+        setReviewer(session.actor_id);
+        setRoles(session.roles);
+        await reload();
+      });
   }, [api, tab]);
+  function canAct(action: string): boolean {
+    const permission: Record<string, string> = {
+      validate: "editor",
+      review: "reviewer",
+      publish: "publisher",
+      withdraw: "publisher",
+      quarantine: "support",
+    };
+    return (
+      roles.includes(permission[action]) &&
+      (action !== "review" || roles.includes("mandarin_reviewer"))
+    );
+  }
   async function act(action: string) {
     if (!api || !selected) return;
     const a = selected;
@@ -96,59 +158,12 @@ function App() {
       );
     });
   }
-  if (!api)
-    return (
-      <main className="signin">
-        <h1>Editorial console</h1>
-        <p>
-          Review content, manage publication, and investigate assessment
-          disputes.
-        </p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setAPI(new AdminAPI(token));
-            setToken("");
-          }}
-        >
-          <label>
-            OIDC ID token
-            <input
-              autoComplete="off"
-              type="password"
-              value={token}
-              onChange={(e) => setToken(e.target.value)}
-              required
-            />
-          </label>
-          <button>Connect</button>
-        </form>
-        <p>
-          Tokens stay in memory and are cleared on sign out. Roles are enforced
-          by the API.
-        </p>
-      </main>
-    );
+
   return (
     <>
       <header>
         <strong>Language learning · Editorial console</strong>
-        <button
-          onClick={() => {
-            setAPI(null);
-            setAssets([]);
-            setReports([]);
-            setSelected(null);
-            setMessage("");
-            setReason("");
-            setCorrection("");
-            setImportText("");
-            setReviewer("");
-            setChecks({});
-          }}
-        >
-          Sign out
-        </button>
+        <button onClick={onSignOut}>Sign out</button>
       </header>
       <main>
         <div className="toolbar">
@@ -160,6 +175,10 @@ function App() {
         <p>
           Production publication requires qualified human Mandarin review of the
           exact asset version. Development demos remain isolated.
+        </p>
+        <p>
+          Granted operator roles:{" "}
+          {roles.length ? roles.join(", ") : "Verifying session…"}
         </p>
         <div role="status" aria-live="polite" className="status">
           {busy ? "Working…" : message}
@@ -199,7 +218,7 @@ function App() {
         {tab === "catalog" ? (
           <CatalogPanel api={api} />
         ) : tab === "introductions" ? (
-          <IntroductionsPanel api={api} />
+          <IntroductionsPanel api={api} reviewerID={reviewer} roles={roles} />
         ) : tab === "generation" ? (
           <GenerationPanel api={api} />
         ) : tab === "assets" ? (
@@ -336,10 +355,7 @@ function App() {
                       <legend>Human editorial review</legend>
                       <label>
                         Reviewer account ID
-                        <input
-                          value={reviewer}
-                          onChange={(e) => setReviewer(e.target.value)}
-                        />
+                        <input value={reviewer} readOnly />
                       </label>
                       {[
                         "naturalness",
@@ -377,7 +393,14 @@ function App() {
                       ].map((action) => (
                         <button
                           disabled={
-                            busy || (action === "publish" && selected.demo)
+                            busy ||
+                            !canAct(action) ||
+                            (action === "publish" && selected.demo)
+                          }
+                          title={
+                            !canAct(action)
+                              ? "This action requires additional operator permissions."
+                              : undefined
                           }
                           key={action}
                           onClick={() => void act(action)}
@@ -408,7 +431,9 @@ function App() {
                 />
               </label>
               <button
-                disabled={busy || !importText.trim()}
+                disabled={
+                  busy || !importText.trim() || !roles.includes("editor")
+                }
                 onClick={() =>
                   void run(async () => {
                     await api.call("/v1/admin/assets/import", "POST", {
@@ -477,7 +502,13 @@ function App() {
                     Inspect retained evidence
                   </button>
                   <button
-                    disabled={busy || !reason.trim()}
+                    disabled={
+                      busy ||
+                      !reason.trim() ||
+                      !roles.includes("support") ||
+                      ((invalidate || !!correction.trim()) &&
+                        !roles.includes("assessment_reviewer"))
+                    }
                     onClick={() =>
                       void run(async () => {
                         await api.call(

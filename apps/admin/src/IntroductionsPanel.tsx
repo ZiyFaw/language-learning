@@ -17,11 +17,18 @@ type Introduction = {
   review?: Record<string, unknown> | null;
 };
 
-export function IntroductionsPanel({ api }: { api: AdminAPI }) {
+export function IntroductionsPanel({
+  api,
+  reviewerID,
+  roles,
+}: {
+  api: AdminAPI;
+  reviewerID: string;
+  roles: string[];
+}) {
   const [items, setItems] = useState<Introduction[]>([]);
   const [source, setSource] = useState("");
   const [reason, setReason] = useState("");
-  const [reviewer, setReviewer] = useState("");
   const [approved, setApproved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -51,7 +58,7 @@ export function IntroductionsPanel({ api }: { api: AdminAPI }) {
       setMessage("A review finding or withdrawal reason is required.");
       return;
     }
-    if (operation === "review" && (!approved || !reviewer.trim())) {
+    if (operation === "review" && (!approved || !reviewerID.trim())) {
       setMessage("Confirm the qualified review and reviewer identity.");
       return;
     }
@@ -65,7 +72,7 @@ export function IntroductionsPanel({ api }: { api: AdminAPI }) {
           ...(operation === "review"
             ? {
                 review: {
-                  reviewer_id: reviewer,
+                  reviewer_id: reviewerID,
                   checksum: item.checksum,
                   approved: true,
                   findings: reason,
@@ -99,10 +106,7 @@ export function IntroductionsPanel({ api }: { api: AdminAPI }) {
         <legend>Editorial action details</legend>
         <label>
           Reviewer account ID
-          <input
-            value={reviewer}
-            onChange={(event) => setReviewer(event.target.value)}
-          />
+          <input value={reviewerID} readOnly />
         </label>
         <label className="check">
           <input
@@ -143,7 +147,14 @@ export function IntroductionsPanel({ api }: { api: AdminAPI }) {
               {["review", "publish", "withdraw"].map((operation) => (
                 <button
                   key={operation}
-                  disabled={busy || (operation === "publish" && item.demo)}
+                  disabled={
+                    busy ||
+                    (operation === "publish" && item.demo) ||
+                    (operation === "review"
+                      ? !roles.includes("reviewer") ||
+                        !roles.includes("mandarin_reviewer")
+                      : !roles.includes("publisher"))
+                  }
                   onClick={() => void action(item, operation)}
                 >
                   {operation} introduction
@@ -170,7 +181,7 @@ export function IntroductionsPanel({ api }: { api: AdminAPI }) {
         />
       </label>
       <button
-        disabled={busy || !source.trim()}
+        disabled={busy || !source.trim() || !roles.includes("editor")}
         onClick={() =>
           void run(async () => {
             await api.call(
