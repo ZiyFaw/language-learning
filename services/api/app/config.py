@@ -13,11 +13,14 @@ class Settings:
     oidc_audience: str = ""
     oidc_jwks_url: str = ""
     demo_content: bool = True
+    structural_audio: bool = False
     admin_subjects: tuple[str, ...] = ()
     media_bucket: str = ""
     object_endpoint: str | None = None
 
     def __post_init__(self):
+        if self.structural_audio and self.environment != "test":
+            raise ValueError("Structural audio is test-only")
         if self.environment not in {"development", "test", "staging", "production"}:
             raise ValueError("invalid APP_ENV")
         if self.environment in {"staging", "production"}:
@@ -44,6 +47,7 @@ class Settings:
             oidc_audience=os.getenv("OIDC_AUDIENCE", ""),
             oidc_jwks_url=os.getenv("OIDC_JWKS_URL", ""),
             demo_content=os.getenv("DEMO_CONTENT", "true").lower() == "true",
+            structural_audio=os.getenv("ENABLE_STRUCTURAL_AUDIO", "false").lower() == "true",
             admin_subjects=tuple(filter(None, os.getenv("DEV_ADMIN_SUBJECTS", "").split(","))),
             media_bucket=os.getenv("MEDIA_BUCKET", ""),
             object_endpoint=os.getenv("OBJECT_ENDPOINT") or None,

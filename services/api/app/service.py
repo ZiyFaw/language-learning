@@ -1,7 +1,7 @@
 """Application operations. Every mutation runs under a learner lock in one transaction."""
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from fastapi import HTTPException
 from sqlalchemy import select
 from packages.contracts.models import (
@@ -105,11 +105,90 @@ def content_allowed(row, settings):
     return row.status == "published" or (settings.demo_content and row.demo and row.status != "withdrawn")
 
 
+def selection_context(session, account_id):
+    rows = session.scalars(select(ProgressRow).where(ProgressRow.account_id == account_id)).all()
+    known = {
+        skill: {row.sense_id for row in rows if row.skill == skill and row.state.get("status") == "mastered"}
+        for skill in Skill
+    }
+    exposures = session.scalars(select(ExposureRow).where(ExposureRow.account_id == account_id)).all()
+    prerequisites = {event.sense_id for event in exposures if event.kind == "introduction"}
+    prerequisites |= {row.sense_id for row in rows if row.state.get("status") == "mastered"}
+    latest = {}
+    for event in exposures:
+        if event.kind in {"consumed", "introduction"}:
+            latest[event.sense_id] = max(latest.get(event.sense_id, event.at), event.at)
+    neglected = {
+        row.sense_id
+        for row in rows
+        if row.state.get("status") == "mastered"
+        and now() - latest.get(row.sense_id, datetime.fromisoformat(row.state["mastered_at"]))
+        >= timedelta(days=7)
+    }
+    return known, prerequisites, neglected
+
+
+def eligible_assets(session, account_id, sense_id, skill, settings, *, seen_families=(), limit=1000):
+    from content.selection import select_assets
+
+    known, prerequisites, neglected = selection_context(session, account_id)
+    assets = all_assets(session)
+    profile = session.get(Profile, (account_id, "zh-Hans"))
+    language = profile.preferences["question_language"] if profile else "en"
+    assets = [
+        asset
+        for asset in assets
+        if all(
+            language == question.base_language or language in question.localized_versions
+            for question in asset.questions
+        )
+    ]
+    entries = lexemes(session)
+    ranks = {
+        sense.id: min((frequency.rank for frequency in entry.frequency), default=10**12)
+        for entry in entries
+        for sense in entry.senses
+    }
+    target_rank = ranks.get(sense_id, 10**12)
+    assets = [
+        asset
+        for asset in assets
+        if asset.provenance.get("scaffolded") == "true"
+        or all(ranks.get(support, 10**12) <= target_rank for support in asset.support_sense_ids)
+    ]
+    return select_assets(
+        assets,
+        sense_id,
+        skill,
+        seen_families=seen_families,
+        allow_demo=settings.demo_content,
+        limit=limit,
+        known_senses=known.get(Skill(skill), set()),
+        prerequisites=prerequisites,
+        maintenance_senses=neglected,
+    )
+
+
 def cycle_view(session, row, settings=None):
     assessments = latest_assessments(session, row.id)
-    assets = session.scalars(
-        select(AssetRow).where(AssetRow.sense_id == row.sense_id, AssetRow.skill.in_(row.required_modules))
-    ).all()
+    assets = []
+    attempts = session.scalars(select(AttemptRow).where(AttemptRow.cycle_id == row.id)).all()
+    seen = {session.get(AssetRow, attempt.asset_id).family_id for attempt in attempts}
+    if settings:
+        for skill in row.required_modules:
+            assets.extend(eligible_assets(session, row.account_id, row.sense_id, skill, settings))
+    else:
+        assets = [
+            asset_model(asset)
+            for asset in session.scalars(
+                select(AssetRow).where(AssetRow.sense_id == row.sense_id, AssetRow.status == "published")
+            )
+        ]
+    # Historical versions remain available for restoring committed or pending attempts.
+    historic = {
+        attempt.asset_id: asset_model(session.get(AssetRow, attempt.asset_id)) for attempt in attempts
+    }
+    all_versions = {asset.id: asset for asset in assets} | historic
     intro = session.get(IntroductionRow, row.introduction_id) if row.introduction_id else None
     introduction = (
         None
@@ -136,11 +215,9 @@ def cycle_view(session, row, settings=None):
         "state": row.state,
         "results": [r.result for r in assessments],
         "result": row.result,
-        "assets": [
-            asset_model(r).model_dump(mode="json")
-            for r in assets
-            if (content_allowed(r, settings) if settings else r.status == "published")
-        ],
+        "assets": [asset.model_dump(mode="json") for asset in all_versions.values()],
+        "eligible_assets": [asset.model_dump(mode="json") for asset in assets if asset.family_id not in seen],
+        "seen_family_ids": sorted(seen),
     }
 
 
@@ -155,6 +232,10 @@ def attempt_view(row):
         "state": row.state,
         "assisted": row.assisted,
         "canonical": row.canonical,
+        "question_language": row.question_language,
+        "questions": row.questions,
+        "replay_count": row.replay_count,
+        "playback_speed": row.playback_speed,
         "answers": row.answers,
         "score": None if row.numerator is None else {"numerator": row.numerator, "denominator": 3},
     }
@@ -320,8 +401,6 @@ class Operations:
             row.revision += 1
             return row.preferences
         if kind == "cycle.create":
-            from content.selection import eligible
-
             req = CycleCreate.model_validate(payload)
             p = Preferences.model_validate(prefs(session, actor).preferences)
             if p.revision != req.expected_preference_revision:
@@ -340,7 +419,11 @@ class Operations:
                     or state.due_at > now()
                 ):
                     fail("review_not_due", 422)
-            if not eligible(all_assets(session), req.sense_id, scope, allow_demo=self.settings.demo_content):
+            if any(
+                len(eligible_assets(session, actor.id, req.sense_id, skill, self.settings))
+                < (5 if skill in {Skill.reading, Skill.listening} else 1)
+                for skill in scope
+            ):
                 fail("content_unavailable", 422)
             active = session.scalar(
                 select(CycleRow).where(
@@ -401,6 +484,11 @@ class Operations:
                 or asset.sense_id != cycle.sense_id
             ):
                 fail("asset_unavailable", 422)
+            if asset.id not in {
+                candidate.id
+                for candidate in eligible_assets(session, actor.id, cycle.sense_id, req.skill, self.settings)
+            }:
+                fail("content_not_eligible", 422)
             attempts = session.scalars(select(AttemptRow).where(AttemptRow.cycle_id == cycle.id)).all()
             if any(a.asset_id == req.asset_id for a in attempts):
                 fail("asset_already_seen")
@@ -412,8 +500,35 @@ class Operations:
                 fail("slot_active")
             if len([a for a in attempts if a.skill == req.skill and a.assisted]) > 2:
                 fail("replacement_limit")
+            selected_language = prefs(session, actor).preferences["question_language"]
+            expected_language = getattr(req, "question_language", None)
+            if expected_language is not None and expected_language != selected_language:
+                fail("question_language_preference_conflict")
+            localized = []
+            for question in asset_model(asset).questions:
+                if selected_language == getattr(question, "base_language", "en"):
+                    localized.append(question.model_dump(mode="json"))
+                else:
+                    version = getattr(question, "localized_versions", {}).get(selected_language)
+                    if version is None:
+                        fail("question_language_unavailable", 422)
+                    localized.append(
+                        question.model_dump(mode="json")
+                        | {
+                            "prompt": version.prompt,
+                            "options": version.options,
+                            "base_language": selected_language,
+                            "localized_versions": {},
+                        }
+                    )
             row = AttemptRow(
-                account_id=actor.id, cycle_id=cycle.id, asset_id=asset.id, skill=req.skill, slot=req.slot
+                account_id=actor.id,
+                question_language=selected_language,
+                questions=localized,
+                cycle_id=cycle.id,
+                asset_id=asset.id,
+                skill=req.skill,
+                slot=req.slot,
             )
             session.add(row)
             session.add(
@@ -437,20 +552,20 @@ class Operations:
                 if row.state != "completed":
                     row.state = "assisted"
                 row.revision += 1
-                from content.selection import replacement
-
                 attempts = session.scalars(select(AttemptRow).where(AttemptRow.cycle_id == cycle.id)).all()
-                seen = {session.get(AssetRow, a.asset_id).family_id for a in attempts}
+                seen = {session.get(AssetRow, attempt.asset_id).family_id for attempt in attempts}
                 candidate = None
-                if len([a for a in attempts if a.skill == row.skill and a.assisted]) <= 2:
-                    candidate = replacement(
-                        all_assets(session),
+                if sum(attempt.assisted for attempt in attempts if attempt.skill == row.skill) <= 2:
+                    choices = eligible_assets(
+                        session,
+                        actor.id,
                         cycle.sense_id,
-                        Skill(row.skill),
+                        row.skill,
+                        self.settings,
                         seen_families=seen,
-                        replacements_used=sum(a.assisted for a in attempts if a.skill == row.skill) - 1,
-                        allow_demo=self.settings.demo_content,
+                        limit=1,
                     )
+                    candidate = choices[0] if choices else None
                 result = attempt_view(row)
                 result["replacement_asset_id"] = candidate.id if candidate else None
                 return result
@@ -460,6 +575,8 @@ class Operations:
             if asset.status == "withdrawn":
                 fail("asset_withdrawn")
             row.answers = req.answers
+            row.replay_count = getattr(req, "replay_count", 0)
+            row.playback_speed = getattr(req, "playback_speed", 1.0)
             row.numerator = sum(a == q.answer for a, q in zip(req.answers, asset.questions, strict=True))
             existing = session.scalar(
                 select(AttemptRow).where(
@@ -553,6 +670,22 @@ class Operations:
                 select(QueueRow).where(QueueRow.account_id == actor.id, QueueRow.dedup_key == key)
             )
             if existing:
+                if req.sense_id:
+                    progress = session.get(ProgressRow, (actor.id, req.sense_id, asset.skill))
+                    if progress and progress.state.get("status") == "mastered":
+                        stamp = now()
+                        session.add(
+                            ReviewRow(
+                                id=uid(),
+                                account_id=actor.id,
+                                sense_id=req.sense_id,
+                                skill=asset.skill,
+                                observation={"kind": "unknown", "received_at": stamp.isoformat()},
+                                at=stamp,
+                            )
+                        )
+                        session.flush()
+                        replay_progress(session, actor.id, req.sense_id, asset.skill)
                 return {"id": existing.id, "state": existing.state, "deduplicated": True}
             row = QueueRow(
                 account_id=actor.id,
@@ -921,11 +1054,18 @@ class Operations:
 
 def writing_view(session, row):
     job = session.scalar(select(JobRow).where(JobRow.submission_id == row.id))
+    assessment = session.scalar(
+        select(AssessmentRow)
+        .where(AssessmentRow.cycle_id == row.cycle_id, AssessmentRow.skill == "writing")
+        .order_by(AssessmentRow.revision.desc())
+        .limit(1)
+    )
     return {
         "id": row.id,
         "cycle_id": row.cycle_id,
         "state": row.state,
         "job_id": job.id if job else None,
+        "assessment_id": assessment.id if assessment else None,
         "revision_of": row.revision_of,
         "assessment": row.assessment,
     }

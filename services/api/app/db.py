@@ -7,6 +7,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    Float,
     JSON,
     String,
     Text,
@@ -118,6 +119,10 @@ class AttemptRow(Base):
     asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id"))
     skill: Mapped[str] = mapped_column(String(20))
     slot: Mapped[int] = mapped_column(Integer)
+    question_language: Mapped[str] = mapped_column(String(16), default="en")
+    questions: Mapped[list] = mapped_column(J, default=list)
+    replay_count: Mapped[int] = mapped_column(Integer, default=0)
+    playback_speed: Mapped[float] = mapped_column(Float, default=1.0)
     revision: Mapped[int] = mapped_column(Integer, default=0)
     state: Mapped[str] = mapped_column(String(30), default="active")
     assisted: Mapped[bool] = mapped_column(Boolean, default=False)
