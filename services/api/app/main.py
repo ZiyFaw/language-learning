@@ -50,6 +50,7 @@ from services.api.app.db import (
     ContentGenerationJobRow,
     ConversationRow,
     CycleRow,
+    DiagnosticRow,
     EditorialReviewRow,
     IntroductionRow,
     JobRow,
@@ -132,6 +133,7 @@ class DiagnosticAnswerBody(BaseModel):
     asset_id: str
     answers: list[int | None] | None = None
     text: str | None = Field(default=None, max_length=10000)
+    audio_key: str | None = None
 
 
 class GenerationBody(BaseModel):
@@ -383,6 +385,10 @@ def create_app(settings=None, engine=None, ai=None):
 
     def reader(request):
         actor = identity(request)
+        with sessions() as session:
+            stored = session.get(Account, actor.id)
+            if stored and stored.deleted:
+                fail("account_deleted", 403)
         return actor
 
     @app.get("/health/live")
@@ -1198,7 +1204,7 @@ def register_admin(app, mutation, reader, sessions, settings):
     async def resolve_report(report_id: str, body: AdminActionBody, request: Request):
         async def handle(session, actor):
             require(actor, "support")
-            row = session.get(ReportRow, report_id)
+            row = session.scalar(select(ReportRow).where(ReportRow.id == report_id).with_for_update())
             if not row:
                 fail("not_found", 404)
             if row.state != "open" or body.expected_revision != 0:
@@ -1367,6 +1373,45 @@ def register_media(app, mutation, reader, sessions, settings, operations):
             return {"audio_key": key, "checksum": digest}
 
         return await mutation(request, "audio.upload", {"sha256": digest}, conversation_id, handle)
+
+    @app.post("/v1/diagnostic/{diagnostic_id}/audio")
+    async def diagnostic_audio(diagnostic_id: str, request: Request):
+        mime = request.headers.get("Content-Type")
+        if mime not in {"audio/mp4", "audio/wav", "audio/mpeg"}:
+            fail("unsupported_audio_type", 415)
+        if request.headers.get("X-Microphone-Consent") != "true":
+            fail("consent_required", 403)
+        audio = await request.body()
+        if not audio or len(audio) > 8 * 1024 * 1024:
+            fail("audio_size_invalid", 413)
+        from services.api.app.media import inspect_audio, MediaStore
+
+        duration = inspect_audio(audio, mime)
+        digest = hashlib.sha256(audio).hexdigest()
+
+        async def handle(session, actor):
+            operations.require_consent(session, actor, True)
+            diagnostic = owned(session, DiagnosticRow, diagnostic_id, actor)
+            if "speaking" not in diagnostic.scope:
+                fail("module_not_required", 422)
+            if not settings.media_bucket:
+                fail("object_storage_unavailable", 503)
+            key = f"learners/{actor.id}/diagnostic-{diagnostic.id}/{digest}"
+            MediaStore(settings).put(key, audio, mime)
+            if not session.scalar(select(MediaRow).where(MediaRow.object_key == key)):
+                session.add(
+                    MediaRow(
+                        account_id=actor.id,
+                        object_key=key,
+                        mime=mime,
+                        duration_seconds=duration,
+                        checksum=digest,
+                        expires_at=now() + timedelta(hours=23, minutes=30),
+                    )
+                )
+            return {"audio_key": key, "checksum": digest}
+
+        return await mutation(request, "diagnostic.audio", {"sha256": digest}, diagnostic_id, handle)
 
     @app.post("/v1/conversations/{conversation_id}/speech")
     async def tutor_speech(conversation_id: str, body: RevisionAction, request: Request):

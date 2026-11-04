@@ -892,6 +892,28 @@ class Operations:
                         )
                     ).model_dump(mode="json")
                 else:
+                    self.require_consent(session, actor, True)
+                    key = payload.get("audio_key")
+                    if not key:
+                        fail("audio_required", 422)
+                    media = session.scalar(
+                        select(MediaRow).where(
+                            MediaRow.account_id == actor.id,
+                            MediaRow.object_key == key,
+                            MediaRow.deleted.is_(False),
+                        )
+                    )
+                    if not media or not key.startswith(f"learners/{actor.id}/diagnostic-{row.id}/"):
+                        fail("media_not_found", 404)
+                    from services.api.app.media import MediaStore
+
+                    store = MediaStore(self.settings)
+                    recognized = await self.ai.recognize(
+                        store.read(key), media.mime, duration_seconds=media.duration_seconds
+                    )
+                    text = recognized.text if recognized.usable else ""
+                    store.delete(key)
+                    media.deleted = True
                     evidence = (
                         await self.ai.assess_speaking(
                             row.id,
@@ -984,6 +1006,16 @@ class Operations:
                 ][:100]
                 context["scaffolded"] = True
                 context["support_terms_are_unassessed"] = True
+            permitted = set(context["recent_senses"])
+            if sense_id:
+                permitted.add(sense_id)
+            context["sense_catalog"] = {
+                sense.id: {"forms": [entry.form, *entry.alternate_forms], "description": sense.meaning}
+                for entry in lexemes(session)
+                for sense in entry.senses
+                if sense.id in permitted
+                or (context.get("scaffolded") and entry.form in context["allowed_vocabulary"])
+            }
             row = ConversationRow(id=uid(), account_id=actor.id, cycle_id=req.cycle_id)
             row.state = await orchestrator.start(
                 context, session_id=row.id, mode=req.mode, now=now(), duration_seconds=req.duration_seconds
@@ -994,6 +1026,12 @@ class Operations:
         row = owned(session, ConversationRow, resource_id, actor)
         if kind == "conversation.turn":
             req = TurnSubmit.model_validate(payload)
+            if (
+                self.settings.environment in {"staging", "production"}
+                and row.state["mode"] == "guided"
+                and not req.audio_key
+            ):
+                fail("audio_required", 422)
             if req.audio_key:
                 self.require_consent(session, actor, True)
                 media = session.scalar(
