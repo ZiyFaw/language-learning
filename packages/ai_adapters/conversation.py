@@ -1,0 +1,230 @@
+"""Serializable conversation transitions; storage and canonical learning commits stay in backend."""
+
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import json
+import unicodedata
+from packages.contracts import TurnSubmit, Outcome
+from .service import AIService
+from .types import ConversationConflict, ProviderError
+
+ASSESSABLE = {Outcome.correct, Outcome.incorrect, Outcome.absent, Outcome.assisted}
+
+
+def _time(now: datetime) -> datetime:
+    if now.tzinfo is None:
+        raise ValueError("A timezone-aware clock is required")
+    return now.astimezone(timezone.utc)
+
+
+def _normalized(text: str) -> str:
+    return "".join(unicodedata.normalize("NFKC", text).split()).casefold()
+
+
+def _elapsed(state: dict, now: datetime) -> float:
+    since = state.get("active_since")
+    return state.get("active_elapsed_seconds", 0) + (
+        max(0, (now - datetime.fromisoformat(since)).total_seconds()) if since else 0
+    )
+
+
+def _pause_clock(state: dict, now: datetime):
+    state["active_elapsed_seconds"] = _elapsed(state, now)
+    state["active_since"] = None
+
+
+def _sync_aliases(state: dict) -> dict:
+    state["success_count"] = state["successes"]
+    state["assessable_count"] = state["assessable"]
+    if state["mode"] == "guided" and state["state"] in {"completed", "incomplete"}:
+        state["score"] = {"numerator": min(3, state["successes"]), "denominator": max(3, state["assessable"])}
+    else:
+        state["score"] = None
+    return state
+
+
+class ConversationOrchestrator:
+    def __init__(self, service: AIService):
+        self.service = service
+
+    async def start(
+        self,
+        context: dict,
+        *,
+        session_id: str,
+        mode: str = "guided",
+        now: datetime,
+        duration_seconds: int = 480,
+    ) -> dict:
+        if mode not in {"guided", "free"}:
+            raise ValueError("Unknown conversation mode")
+        if mode == "guided" and not context.get("sense_id"):
+            raise ValueError("Guided conversation needs an intended sense")
+        context = deepcopy(context)
+        context["mode"] = mode
+        duration = min(480, duration_seconds) if mode == "guided" else min(1800, duration_seconds)
+        if duration < 30:
+            raise ValueError("Duration too short")
+        tutor = await self.service.tutor(context, [])
+        return _sync_aliases(
+            {
+                "id": session_id,
+                "mode": mode,
+                "sense_id": context.get("sense_id"),
+                "revision": 0,
+                "state": "active",
+                "opportunity_id": f"{session_id}:1",
+                "prompt": tutor.text,
+                "turns": [],
+                "successes": 0,
+                "assessable": 0,
+                "goal_achieved": False,
+                "terminal_reason": None,
+                "started_at": _time(now).isoformat(),
+                "active_since": _time(now).isoformat(),
+                "active_elapsed_seconds": 0,
+                "duration_seconds": duration,
+                "context": context,
+                "feedback": "",
+                "summary": {},
+                "model_version": tutor.model_version,
+                "last_error": None,
+                "last_tutor_turn": tutor.model_dump(),
+                "payload_hashes": {},
+                "closing_count": 0,
+            }
+        )
+
+    async def submit(self, state: dict, turn: TurnSubmit, *, now: datetime) -> dict:
+        result = deepcopy(state)
+        now = _time(now)
+        digest = hashlib.sha256(
+            json.dumps({"text": turn.text, "audio_key": turn.audio_key}, sort_keys=True).encode()
+        ).hexdigest()
+        old = result["payload_hashes"].get(turn.opportunity_id)
+        if old:
+            if old != digest:
+                raise ConversationConflict("Opportunity already committed with different content")
+            return result
+        if result["revision"] != turn.expected_revision:
+            raise ConversationConflict("Stale conversation revision")
+        if result["state"] != "active":
+            raise ConversationConflict("Conversation is not active")
+        if turn.opportunity_id != result["opportunity_id"]:
+            raise ConversationConflict("Not the current opportunity")
+        if _elapsed(result, now) >= result["duration_seconds"]:
+            return self.end(result, now=now, reason="time_limit")
+        normalized = _normalized(turn.text)
+        corrections = [
+            t["evidence"].get("suggested_correction") for t in result["turns"] if t.get("evidence")
+        ]
+        corrections = [value for value in corrections if value]
+        assisted = bool(normalized) and (
+            any(_normalized(t["text"]) == normalized for t in result["turns"])
+            or any(_normalized(value) == normalized for value in corrections)
+        )
+        try:
+            if result["mode"] == "guided":
+                evidence = await self.service.assess_speaking(
+                    turn.opportunity_id,
+                    turn.text,
+                    result["sense_id"],
+                    assisted,
+                    sense_description=result["context"].get("sense_description", ""),
+                    prompt=result["prompt"],
+                    supplied_corrections=corrections,
+                )
+                outcome = evidence.outcome
+                result["assessable"] += int(outcome in ASSESSABLE)
+                result["successes"] += int(outcome == Outcome.correct)
+                result["feedback"] = evidence.feedback
+                evidence_data = evidence.model_dump(mode="json")
+            else:
+                outcome = None
+                evidence_data = None
+                result["feedback"] = ""
+            result["turns"].append(
+                {
+                    "opportunity_id": turn.opportunity_id,
+                    "text": turn.text,
+                    "evidence": evidence_data,
+                    "at": now.isoformat(),
+                }
+            )
+            result["payload_hashes"][turn.opportunity_id] = digest
+            result["revision"] += 1
+            result["last_error"] = None
+            if result["mode"] == "guided" and result["successes"] >= 3:
+                result["goal_achieved"] = True
+                return self._close(result, "goal_achieved")
+            if result["mode"] == "free" and len(result["turns"]) >= 100:
+                return self._close(result, "turn_limit")
+            if result["mode"] == "guided" and result["assessable"] >= 8:
+                return self._close(result, "opportunity_limit")
+            tutor = await self.service.tutor(result["context"], result["turns"])
+            result["opportunity_id"] = f"{result['id']}:{len(result['turns']) + 1}"
+            result["prompt"] = tutor.text
+            result["last_tutor_turn"] = tutor.model_dump()
+        except ProviderError as exc:
+            # A validated turn remains committed if only subsequent tutoring fails.
+            # An unvalidated turn creates no failure or payload hash and is retryable.
+            if len(result["turns"]) == len(state["turns"]):
+                result["revision"] += 1
+            _pause_clock(result, now)
+            result["state"] = "paused"
+            result["last_error"] = exc.code
+        return _sync_aliases(result)
+
+    def _close(self, result: dict, reason: str) -> dict:
+        if result["state"] in {"completed", "incomplete"}:
+            return result
+        result["state"] = "completed" if result["goal_achieved"] or result["mode"] == "free" else "incomplete"
+        result["terminal_reason"] = reason
+        result["closing_count"] += 1
+        result["prompt"] = "Practice finished. Your independent work has been saved."
+        result["summary"] = {
+            "sense_ids": result["context"].get(
+                "recent_sense_ids",
+                result["context"].get("recent_senses", [result["sense_id"]] if result["sense_id"] else []),
+            ),
+            "turn_count": len(result["turns"]),
+            "formal_assessment": result["mode"] == "guided",
+            "corrections": [
+                t["evidence"]["feedback"]
+                for t in result["turns"]
+                if t["evidence"] and t["evidence"]["outcome"] in {"incorrect", "absent", "assisted"}
+            ],
+        }
+        return _sync_aliases(result)
+
+    def end(self, state: dict, *, now: datetime, pause: bool = False, reason: str = "voluntary_end") -> dict:
+        _time(now)
+        result = deepcopy(state)
+        if result["state"] in {"completed", "incomplete"}:
+            return result
+        result["revision"] += 1
+        if pause:
+            _pause_clock(result, now)
+            result["state"] = "paused"
+            result["terminal_reason"] = None
+            return _sync_aliases(result)
+        return self._close(result, reason)
+
+    async def resume(self, state: dict, *, now: datetime) -> dict:
+        _time(now)
+        result = deepcopy(state)
+        if result["state"] != "paused":
+            raise ConversationConflict("Only paused conversations resume")
+        if _elapsed(result, now) >= result["duration_seconds"]:
+            return self.end(result, now=now, reason="time_limit")
+        tutor = await self.service.tutor(result["context"], result["turns"])
+        result.update(
+            state="active",
+            active_since=now.isoformat(),
+            last_error=None,
+            prompt=tutor.text,
+            opportunity_id=f"{result['id']}:{len(result['turns']) + 1}",
+            revision=result["revision"] + 1,
+        )
+        return _sync_aliases(result)
