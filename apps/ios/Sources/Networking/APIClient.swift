@@ -11,6 +11,7 @@ import Network
     private let monitor=NWPathMonitor()
     private var inFlight=Set<String>()
     private var flushing=false
+    private var retryTask:Task<Void,Never>?
     init(authentication: Authentication, store: LocalStore) {
         self.authentication=authentication; self.store=store
         let configured=Bundle.main.object(forInfoDictionaryKey:"APIBaseURL") as? String ?? ""
@@ -21,8 +22,15 @@ import Network
         } }
         monitor.start(queue:DispatchQueue(label:"learning.network"))
         refreshPending()
+        retryTask=Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for:.seconds(5)) } catch { return }
+                guard let self else { return }
+                await self.flush()
+            }
+        }
     }
-    deinit { monitor.cancel() }
+    deinit { monitor.cancel();retryTask?.cancel() }
     func request(_ path:String) async throws -> JSON { try await request("GET",path) }
     func mutate(_ path:String,body:JSON,key:String?=nil) async throws -> JSON { try await mutate("POST",path,body:body,key:key) }
     func request(_ method:String,_ path:String,body:JSON?=nil,key:String?=nil) async throws -> JSON {
