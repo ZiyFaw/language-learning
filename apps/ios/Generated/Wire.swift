@@ -364,6 +364,12 @@ public struct QuestionWire: Codable, Sendable {
  public var `answer`: Int
  public var `evidence`: SpanWire
  public var `tests_target`: Bool?
+ public var `base_language`: String?
+ public var `localized_versions`: [String: QuestionLocalizationWire]?
+}
+public struct QuestionLocalizationWire: Codable, Sendable {
+ public var `prompt`: String
+ public var `options`: [String]
 }
 public struct QueueAddWire: Codable, Sendable {
  public var `lexeme_id`: String?

@@ -1540,12 +1540,26 @@
             "title": "Answer",
             "type": "integer"
           },
+          "base_language": {
+            "default": "en",
+            "maxLength": 16,
+            "minLength": 2,
+            "title": "Base Language",
+            "type": "string"
+          },
           "evidence": {
             "$ref": "#/components/schemas/Span"
           },
           "id": {
             "title": "Id",
             "type": "string"
+          },
+          "localized_versions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/QuestionLocalization"
+            },
+            "title": "Localized Versions",
+            "type": "object"
           },
           "options": {
             "items": {
@@ -1573,6 +1587,30 @@
           "evidence"
         ],
         "title": "Question",
+        "type": "object"
+      },
+      "QuestionLocalization": {
+        "additionalProperties": false,
+        "properties": {
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "title": "Options",
+            "type": "array"
+          },
+          "prompt": {
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt",
+          "options"
+        ],
+        "title": "QuestionLocalization",
         "type": "object"
       },
       "QueueAdd": {
