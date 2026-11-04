@@ -576,6 +576,10 @@ def create_app(settings=None, engine=None, ai=None):
     async def conversation_pause(conversation_id: str, body: RevisionAction, request: Request):
         return await mutation(request, "conversation.pause", body.model_dump(), conversation_id)
 
+    @app.post("/v1/conversations/{conversation_id}/recover", response_model=ConversationView)
+    async def conversation_recover(conversation_id: str, body: RevisionAction, request: Request):
+        return await mutation(request, "conversation.recover", body.model_dump(), conversation_id)
+
     @app.post("/v1/conversations/{conversation_id}/resume", response_model=ConversationView)
     async def conversation_resume(conversation_id: str, body: RevisionAction, request: Request):
         return await mutation(request, "conversation.resume", body.model_dump(), conversation_id)

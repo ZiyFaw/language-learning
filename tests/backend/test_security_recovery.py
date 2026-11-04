@@ -270,3 +270,123 @@ def test_editorial_session_returns_trusted_actor_identity(harness):
     session = harness.request("GET", "/v1/admin/session", headers={"Authorization": "Bearer dev:qa-admin"})
     assert session["actor_id"] == Identity("qa-admin", frozenset()).id
     assert "reviewer" in session["roles"] and "mandarin_reviewer" not in session["roles"]
+
+
+def test_restored_interrupted_conversation_preserves_failures_without_absence_penalty(harness, monkeypatch):
+    import services.api.app.service as service
+
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+    for value in ("[incorrect] earlier attempt", "我喜欢看书。"):
+        conversation = harness.request(
+            "POST",
+            f"/v1/conversations/{conversation['id']}/turns",
+            {
+                "expected_revision": conversation["revision"],
+                "opportunity_id": conversation["opportunity_id"],
+                "text": value,
+            },
+        )
+    later = now() + timedelta(days=2)
+    monkeypatch.setattr(service, "now", lambda: later)
+    recovered = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/recover",
+        {"expected_revision": conversation["revision"]},
+    )
+    assert (
+        recovered["state"] == "paused"
+        and recovered["success_count"] == 1
+        and recovered["assessable_count"] == 2
+    )
+    harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/recover",
+        {"expected_revision": conversation["revision"]},
+        expected=409,
+    )
+    conversation = harness.request(
+        "POST", f"/v1/conversations/{conversation['id']}/resume", {"expected_revision": recovered["revision"]}
+    )
+    assert conversation["state"] == "active"
+    for value in ("我喜欢茶。", "我喜欢音乐。"):
+        conversation = harness.request(
+            "POST",
+            f"/v1/conversations/{conversation['id']}/turns",
+            {
+                "expected_revision": conversation["revision"],
+                "opportunity_id": conversation["opportunity_id"],
+                "text": value,
+            },
+        )
+    assert conversation["state"] == "completed" and conversation["success_count"] == 3
+    assert conversation["assessable_count"] == 4
+    completed = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert completed["results"][0]["score"] == {"numerator": 3, "denominator": 4}
+
+
+def test_retention_preserves_guided_denominator_and_new_turn_text(harness, monkeypatch):
+    import services.api.app.service as service
+    from services.api.app.db import ConversationRow
+
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+    for value in ("[incorrect] old failed utterance", "我喜欢看书。"):
+        conversation = harness.request(
+            "POST",
+            f"/v1/conversations/{conversation['id']}/turns",
+            {
+                "expected_revision": conversation["revision"],
+                "opportunity_id": conversation["opportunity_id"],
+                "text": value,
+            },
+        )
+    conversation = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/pause",
+        {"expected_revision": conversation["revision"]},
+    )
+    later = now() + timedelta(days=35)
+    with harness.app.state.sessions.begin() as session:
+        expire_retained_data(session, clock=later)
+    with harness.app.state.sessions() as session:
+        state = session.get(ConversationRow, conversation["id"]).state
+        assert len(state["turns"]) == 2
+        assert all(not turn.get("text") for turn in state["turns"])
+        assert [turn["evidence"]["outcome"] for turn in state["turns"]] == ["incorrect", "correct"]
+    monkeypatch.setattr(service, "now", lambda: later)
+    conversation = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/resume",
+        {"expected_revision": conversation["revision"]},
+    )
+    conversation = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": conversation["revision"],
+            "opportunity_id": conversation["opportunity_id"],
+            "text": "我喜欢茶。",
+        },
+    )
+    with harness.app.state.sessions.begin() as session:
+        expire_retained_data(session, clock=later + timedelta(days=1))
+    with harness.app.state.sessions() as session:
+        state = session.get(ConversationRow, conversation["id"]).state
+        assert state["turns"][-1]["text"] == "我喜欢茶。"
+    conversation = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": conversation["revision"],
+            "opportunity_id": conversation["opportunity_id"],
+            "text": "我喜欢音乐。",
+        },
+    )
+    assert conversation["state"] == "completed" and conversation["assessable_count"] == 4
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["results"][0]["score"] == {
+        "numerator": 3,
+        "denominator": 4,
+    }

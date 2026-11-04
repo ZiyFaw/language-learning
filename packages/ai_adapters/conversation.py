@@ -22,6 +22,11 @@ def _normalized(text: str) -> str:
     return "".join(unicodedata.normalize("NFKC", text).split()).casefold()
 
 
+def utterance_fingerprint(text: str) -> str | None:
+    normalized = _normalized(text)
+    return hashlib.sha256(normalized.encode()).hexdigest() if normalized else None
+
+
 def _elapsed(state: dict, now: datetime) -> float:
     since = state.get("active_since")
     return state.get("active_elapsed_seconds", 0) + (
@@ -89,6 +94,7 @@ class ConversationOrchestrator:
                 "terminal_reason": None,
                 "started_at": _time(now).isoformat(),
                 "active_since": _time(now).isoformat(),
+                "last_observed_at": _time(now).isoformat(),
                 "active_elapsed_seconds": 0,
                 "duration_seconds": duration,
                 "context": context,
@@ -97,6 +103,7 @@ class ConversationOrchestrator:
                 "model_version": tutor.model_version,
                 "last_error": None,
                 "last_tutor_turn": tutor.model_dump(),
+                "last_tutor_at": now.isoformat(),
                 "payload_hashes": {},
                 "closing_count": 0,
             }
@@ -119,16 +126,22 @@ class ConversationOrchestrator:
             raise ConversationConflict("Conversation is not active")
         if turn.opportunity_id != result["opportunity_id"]:
             raise ConversationConflict("Not the current opportunity")
+        result["last_observed_at"] = now.isoformat()
         if _elapsed(result, now) >= result["duration_seconds"]:
             return self.end(result, now=now, reason="time_limit")
         normalized = _normalized(turn.text)
+        fingerprint = utterance_fingerprint(turn.text)
         corrections = [
             t["evidence"].get("suggested_correction") for t in result["turns"] if t.get("evidence")
         ]
         corrections = [value for value in corrections if value]
         assisted = bool(normalized) and (
-            any(_normalized(t["text"]) == normalized for t in result["turns"])
+            any(_normalized(t.get("text", "")) == normalized for t in result["turns"])
             or any(_normalized(value) == normalized for value in corrections)
+            or any(
+                fingerprint in {t.get("utterance_fingerprint"), t.get("correction_fingerprint")}
+                for t in result["turns"]
+            )
         )
         try:
             if result["mode"] == "guided":
@@ -154,6 +167,10 @@ class ConversationOrchestrator:
                 {
                     "opportunity_id": turn.opportunity_id,
                     "text": turn.text,
+                    "utterance_fingerprint": fingerprint,
+                    "correction_fingerprint": utterance_fingerprint(
+                        (evidence_data or {}).get("suggested_correction") or ""
+                    ),
                     "evidence": evidence_data,
                     "at": now.isoformat(),
                 }
@@ -177,6 +194,7 @@ class ConversationOrchestrator:
             self._fresh_opportunity(result)
             result["prompt"] = tutor.text
             result["last_tutor_turn"] = tutor.model_dump()
+            result["last_tutor_at"] = now.isoformat()
         except ProviderError as exc:
             # A validated turn remains committed if only subsequent tutoring fails.
             # An unvalidated turn creates no failure or payload hash and is retryable.
@@ -216,6 +234,15 @@ class ConversationOrchestrator:
             for turn in result["turns"]
             for observation in (turn.get("free_feedback") or {}).get("practiced_senses", [])
         ]
+        observations.extend(
+            {
+                "opportunity_id": turn["opportunity_id"],
+                "sense_id": sense_id,
+                "evidence_retention_expired": True,
+            }
+            for turn in result["turns"]
+            for sense_id in turn.get("retained_sense_ids", [])
+        )
         corrections = [
             f"{correction['explanation']} {correction['suggestion']}"
             for turn in result["turns"]
@@ -278,6 +305,23 @@ class ConversationOrchestrator:
             return _sync_aliases(result)
         return self._close(result, reason)
 
+    def recover(self, state: dict, *, now: datetime) -> dict:
+        """Pause a restored client after interruption, excluding unobserved absence."""
+        now = _time(now)
+        result = deepcopy(state)
+        if result["state"] != "active":
+            return result
+        fallback = (result.get("turns") or [{}])[-1].get("at", result["started_at"])
+        observed = datetime.fromisoformat(result.get("last_observed_at", fallback))
+        if observed > now:
+            raise ConversationConflict("Recovery predates acknowledged activity")
+        _pause_clock(result, observed)
+        result["state"] = "paused"
+        result["terminal_reason"] = None
+        result["last_error"] = "client_interrupted"
+        result["revision"] += 1
+        return _sync_aliases(result)
+
     async def resume(self, state: dict, *, now: datetime) -> dict:
         _time(now)
         result = deepcopy(state)
@@ -299,9 +343,11 @@ class ConversationOrchestrator:
         result.update(
             state="active",
             active_since=now.isoformat(),
+            last_observed_at=now.isoformat(),
             last_error=None,
             prompt=tutor.text,
             last_tutor_turn=tutor.model_dump(),
+            last_tutor_at=now.isoformat(),
             revision=result["revision"] + 1,
         )
         return _sync_aliases(result)

@@ -106,19 +106,17 @@ def expire_retained_data(session, *, clock=None, media_store=None):
         ):
             job.state = "cancelled"
             job.lease_token = None
-    for row in session.scalars(select(ConversationRow).where(ConversationRow.created_at < cutoff)):
-        state = dict(row.state)
-        state["turns"] = []
-        state["prompt"] = ""
-        state["feedback"] = ""
-        state["summary"] = {}
-        state["context"] = {}
-        state["last_tutor_turn"] = {}
-        state["payload_hashes"] = {}
-        row.state = state
-        for collection in session.scalars(select(QueueRow).where(QueueRow.conversation_id == row.id)):
-            collection.span = {"start": 0, "end": 0, "text": ""}
-        counts["conversations"] += 1
+    from packages.ai_adapters.retention import redact_conversation
+
+    for row in session.scalars(select(ConversationRow)):
+        state = redact_conversation(row.state, cutoff)
+        if state != row.state:
+            row.state = state
+            counts["conversations"] += 1
+    for collection in session.scalars(
+        select(QueueRow).where(QueueRow.conversation_id.is_not(None), QueueRow.source_at < cutoff)
+    ):
+        collection.span = {"start": 0, "end": 0, "text": ""}
     for row in session.scalars(select(OpportunityRow).where(OpportunityRow.created_at < cutoff)):
         row.evidence = row.evidence | {"evidence": [], "feedback": "", "suggested_correction": None}
         counts["evidence"] += 1
