@@ -125,11 +125,11 @@ struct ProgressScreen:View {
     @EnvironmentObject var model:AppModel
     var body:some View {
         List {
-            Section("Mastery scope") {
+            Section {
                 LabeledContent("Mastered in selected skills",value:String(model.progress["selected_mastered_senses"].int ?? model.progress["selected_mastered_senses"].array.count))
                 LabeledContent("Mastered across all four skills",value:String(model.progress["all_four_mastered_senses"].int ?? model.progress["all_four_mastered_senses"].array.count))
                 Text("Immediate success and delayed confirmation are separate evidence. Changing selected modules never awards new mastery.").font(.caption)
-            }
+            } header: { Text("Mastery scope").accessibilityIdentifier("mastery-scope") }
             ForEach(Skill.allCases) { skill in
                 Section(skill.title+(model.preferences.enabledModules.contains(skill) ? "" : " · Inactive")) {
                     let records=model.progress["skills"].array.filter { $0["skill"].string==skill.rawValue }
