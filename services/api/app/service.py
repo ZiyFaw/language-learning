@@ -155,6 +155,10 @@ def attempt_view(row):
         "state": row.state,
         "assisted": row.assisted,
         "canonical": row.canonical,
+        "question_language": row.question_language,
+        "questions": row.questions,
+        "replay_count": row.replay_count,
+        "playback_speed": row.playback_speed,
         "answers": row.answers,
         "score": None if row.numerator is None else {"numerator": row.numerator, "denominator": 3},
     }
@@ -412,8 +416,30 @@ class Operations:
                 fail("slot_active")
             if len([a for a in attempts if a.skill == req.skill and a.assisted]) > 2:
                 fail("replacement_limit")
+            selected_language = prefs(session, actor).preferences["question_language"]
+            expected_language = getattr(req, "question_language", None)
+            if expected_language is not None and expected_language != selected_language:
+                fail("question_language_preference_conflict")
+            localized = []
+            for question in asset_model(asset).questions:
+                if selected_language == getattr(question, "base_language", "en"):
+                    localized.append(question.model_dump(mode="json"))
+                else:
+                    version = getattr(question, "localized_versions", {}).get(selected_language)
+                    if version is None:
+                        fail("question_language_unavailable", 422)
+                    localized.append(
+                        question.model_dump(mode="json")
+                        | {"prompt": version.prompt, "options": version.options}
+                    )
             row = AttemptRow(
-                account_id=actor.id, cycle_id=cycle.id, asset_id=asset.id, skill=req.skill, slot=req.slot
+                account_id=actor.id,
+                question_language=selected_language,
+                questions=localized,
+                cycle_id=cycle.id,
+                asset_id=asset.id,
+                skill=req.skill,
+                slot=req.slot,
             )
             session.add(row)
             session.add(
@@ -460,6 +486,8 @@ class Operations:
             if asset.status == "withdrawn":
                 fail("asset_withdrawn")
             row.answers = req.answers
+            row.replay_count = getattr(req, "replay_count", 0)
+            row.playback_speed = getattr(req, "playback_speed", 1.0)
             row.numerator = sum(a == q.answer for a, q in zip(req.answers, asset.questions, strict=True))
             existing = session.scalar(
                 select(AttemptRow).where(

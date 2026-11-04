@@ -27,6 +27,7 @@ from packages.contracts.models import (
     ModuleResult,
     Preferences,
     PreferencesUpdate,
+    Question,
     QueueAdd,
     RevisionAction,
     SKILLS,
@@ -165,6 +166,10 @@ class AttemptView(ResourceView):
     state: str
     assisted: bool
     canonical: bool
+    question_language: str
+    questions: list[Question]
+    replay_count: int
+    playback_speed: float
     answers: list[int | None] | None
     score: Score | None
 
@@ -1051,6 +1056,14 @@ def register_admin(app, mutation, reader, sessions, settings):
                 if action in {"validate", "publish"}
                 else None
             )
+            if action in {"validate", "publish"}:
+                if any(
+                    intro.example in asset_model(row).text or asset_model(row).text in intro.example
+                    for intro in session.scalars(
+                        select(IntroductionRow).where(IntroductionRow.status == "published")
+                    )
+                ):
+                    errors = list(errors or []) + ["asset_overlaps_introduction"]
             updated, audit = transition(
                 asset_model(row),
                 action,
