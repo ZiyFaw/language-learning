@@ -279,6 +279,7 @@ class ConversationOrchestrator:
             active_since=now.isoformat(),
             last_error=None,
             prompt=tutor.text,
+            last_tutor_turn=tutor.model_dump(),
             revision=result["revision"] + 1,
         )
         return _sync_aliases(result)

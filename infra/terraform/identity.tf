@@ -77,7 +77,7 @@ resource "aws_cognito_user_pool_domain" "main" {
 
 }
 resource "aws_cognito_user_group" "operations" {
-  for_each     = toset(["editor", "reviewer", "publisher", "support", "assessment_reviewer"])
+  for_each     = toset(["editor", "reviewer", "mandarin_reviewer", "publisher", "support", "assessment_reviewer"])
   name         = each.value
   user_pool_id = aws_cognito_user_pool.main.id
   description  = "Explicitly assigned ${each.value} authorization; no implicit administrative users."
