@@ -42,9 +42,6 @@ struct SettingsView:View {
                 Toggle("Allow microphone practice",isOn:$draft.microphoneConsent)
                 Text("iOS asks for microphone permission only when you record. Turning it off preserves your history.").font(.caption)
             }
-            Section {
-                AsyncButton(title:"Save preferences") { draft.interests=interests.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty };await model.savePreferences(draft);draft=model.preferences }.accessibilityIdentifier("save-preferences")
-            }
             Section("Synchronization") {
                 Text("Preference revision \(model.preferences.revision)").accessibilityIdentifier("preference-revision")
                 AsyncButton(title:"Synchronize now") { await model.refresh() }
@@ -66,6 +63,12 @@ struct SettingsView:View {
                 Button("Sign out",role:.destructive) { if model.api.pendingCount>0 { model.message="Synchronize or resolve pending work before signing out. Signing out clears local learner data." } else { model.signOut() } }
             }
         }.navigationTitle("Settings")
+        .toolbar { ToolbarItem(placement:.confirmationAction) {
+            AsyncButton(title:"Save") {
+                draft.interests=interests.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty }
+                await model.savePreferences(draft);draft=model.preferences
+            }.accessibilityLabel("Save preferences").accessibilityIdentifier("save-preferences")
+        } }
         .task { if !initialized { draft=model.preferences;interests=draft.interests.joined(separator:", ");initialized=true };storageBytes=(try? model.local.mediaBytes()) ?? 0 }
         .confirmationDialog("Permanently delete your account?",isPresented:$deleting,titleVisibility:.visible) {
             Button("Delete account and local data",role:.destructive) { Task { await model.perform { _=try await model.api.mutate("/v1/account/deletion",body:.object([:]));model.signOut() } } }
