@@ -131,6 +131,8 @@ public struct AttemptViewWire: Codable, Sendable {
 }
 public struct CatalogImportBodyWire: Codable, Sendable {
  public var `entries`: [LexemeWire]
+ public var `frequency_datasets`: [FrequencyDatasetWire]?
+ public var `frameworks`: [ProficiencyFrameworkWire]?
 }
 public struct ClassificationWire: Codable, Sendable {
  public var `framework`: String
@@ -217,6 +219,23 @@ public struct FrequencyWire: Codable, Sendable {
  public var `rank`: Int
  public var `license`: String
  public var `source`: String
+}
+public struct FrequencyDatasetWire: Codable, Sendable {
+ public var `id`: String
+ public var `version`: String
+ public var `source_url`: String
+ public var `license_id`: String
+ public var `license_url`: String
+ public var `attribution`: String
+ public var `redistribution_permitted`: Bool
+ public var `reviewed_by`: String?
+ public var `corpus_domain`: String
+ public var `observation_period`: String
+ public var `normalization`: String
+ public var `tokenizer_version`: String
+ public var `measure`: String
+ public var `blend_method`: String
+ public var `tie_breaker`: String?
 }
 public struct GenerationBodyWire: Codable, Sendable {
  public var `brief`: [String: WireValue]
@@ -369,6 +388,20 @@ public struct PreferencesUpdateWire: Codable, Sendable {
  public var `ai_consent`: Bool?
  public var `microphone_consent`: Bool?
  public var `interests`: [String]?
+}
+public struct ProficiencyFrameworkWire: Codable, Sendable {
+ public var `id`: String
+ public var `version`: String
+ public var `source_url`: String
+ public var `license_id`: String
+ public var `license_url`: String
+ public var `attribution`: String
+ public var `redistribution_permitted`: Bool
+ public var `reviewed_by`: String?
+ public var `framework`: String
+ public var `edition`: String
+ public var `levels`: [String]
+ public var `source_kind`: String
 }
 public struct QuestionWire: Codable, Sendable {
  public var `id`: String
