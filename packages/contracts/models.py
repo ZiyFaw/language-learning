@@ -133,6 +133,7 @@ class Cycle(Wire):
 
 class CycleCreate(Wire):
     sense_id: str
+    review_skill: Skill | None = None
     expected_preference_revision: int = Field(ge=0)
 
 
