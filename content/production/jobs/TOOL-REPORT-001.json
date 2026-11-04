@@ -1,0 +1,60 @@
+{
+  "job_id": "TOOL-REPORT-001",
+  "batch_id": "TOOL-REPORT-001",
+  "role": "tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "staging/TOOL-REPORT-001/inputs.json": "9a7202fe3fe5a57d31cd9f537194e0b537447ca1e70478665e2fa7d07de4e57b"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "proposed_tools": 2,
+    "regression_tests": 1,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/TOOL-REPORT-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Not a linguistic task; do not change authored text or decide acceptance semantically.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-REPORT-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-REPORT-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-REPORT-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Replace unsafe checkpoint/report behavior. Existing tools/checkpoint.py rewrites all model review records and statuses from merely matching IDs, hardcodes four entries/2996 remaining, and calls link_families --apply. Propose safe deterministic checkpoint.py (no asset/review mutations, no review fabrication) and validate_sequences.py checking ALL taught senses, not only senses with authored assets. Keep CLI reports compatible. Dynamic regenerate entry inventory, remaining batches, current inventory, checkpoint, coverage and publication-gate from actual canonical records; staging excluded; canonical IDs/source/schema never changed by reporting. Report required/authored/mechanical/model-reviewed/accepted-draft/human-approved/missing separately, by entry/sense/pattern/modality where feasible. Preserve distinction legacy model reviewed with changes_required vs accepted. Accepted requires exact contract content_hash + revision matching independent review evidence with accepting disposition (do not trust status alone), and mechanics; quarantine never accepted. Existing reviews/model.jsonl legacy hashes may be a different projection: do not relabel them. Add new supplemental reviews under production/reviews if needed and document accepted schema rather than mutate source reviews. Mechanical pass may set only mechanical status but prefer no asset changes. Coverage counts must preserve max(12,5*S), 5 per receptive sense, 3 productive and 1 intro, scope extras. Do not reduce scope or hide missing counts. Test report idempotence, no review or asset mutations, stale review nonacceptance, no-assets taught-sense family failure, quarantine exclusion. Deliver proposed files/test/README and handoff in staging/TOOL-REPORT-001 only. Read existing validator/report/hash behavior; root integrates. Avoid changing validate.py unless a clear defect needs separate proposed patch. No agents.",
+  "worker_identity": "/root/tool_report_001"
+}
