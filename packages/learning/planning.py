@@ -131,7 +131,8 @@ def build_plan(
         if (
             candidate is None
             or candidate.suspended
-            or candidate.approved_counts.get(state.skill, 0) < 1
+            or candidate.approved_counts.get(state.skill, 0)
+            < (5 if state.skill in (Skill.listening, Skill.reading) else 1)
             or not set(candidate.prerequisite_ids).issubset(prerequisites)
         ):
             deferred[f"{state.sense_id}:{state.skill}"] = "No approved review content is currently eligible"
@@ -181,7 +182,7 @@ def build_plan(
         )
         remaining -= allocated
         per_sense[state.sense_id] = per_sense.get(state.sense_id, 0) + 1
-    reserved: set[str] = set()
+    reserved: set[str] = {work.sense_id for work in selected}
     mismatched = []
     for item in unfinished:
         cycle = item.cycle
@@ -216,7 +217,7 @@ def build_plan(
     )
     for candidate in candidates:
         if candidate.sense_id in reserved:
-            deferred[candidate.sense_id] = "An unfinished cycle already covers this sense"
+            deferred[candidate.sense_id] = "A review or unfinished cycle already covers this sense"
             continue
         if all(
             objective.get((candidate.sense_id, skill)) is not None
@@ -224,6 +225,13 @@ def build_plan(
             for skill in scope
         ):
             deferred[candidate.sense_id] = "Already mastered in the selected skills"
+            continue
+        if all(
+            objective.get((candidate.sense_id, skill)) is not None
+            and objective[(candidate.sense_id, skill)].status != "unassessed"
+            for skill in scope
+        ):
+            deferred[candidate.sense_id] = "Selected objectives already introduced; continue due review"
             continue
         eligible, reason = eligible_candidate(candidate, scope, prerequisites)
         if not eligible:
