@@ -725,6 +725,7 @@ def test_support_report_access_serializes_with_learner_erasure(harness, action):
             assert started.wait(5)
             deadline = monotonic() + 10
             while monotonic() < deadline:
+                session.execute(text("SELECT pg_stat_clear_snapshot()"))
                 waiting = session.scalar(text("""
                     SELECT count(*) FROM pg_stat_activity
                     WHERE datname = current_database() AND wait_event_type = 'Lock'
