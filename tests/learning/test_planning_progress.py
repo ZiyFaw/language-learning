@@ -171,3 +171,35 @@ def test_withdrawn_review_inventory_is_deferred_without_history_changes():
     plan = build_plan(Preferences(), NOW, [due], [candidate(approved_counts={})])
     assert not plan.work and "No approved review content" in plan.deferred["s:listening"]
     assert due.model_dump_json() == before
+
+
+def test_due_inventory_matches_receptive_episode_requirements():
+    for count in range(5):
+        plan = build_plan(
+            Preferences(enabled_modules=[Skill.reading]),
+            NOW,
+            [state(Skill.reading)],
+            [candidate(approved_counts={Skill.reading: count})],
+        )
+        assert not plan.work
+    plan = build_plan(
+        Preferences(enabled_modules=[Skill.reading]),
+        NOW,
+        [state(Skill.reading)],
+        [candidate(approved_counts={Skill.reading: 5})],
+    )
+    assert [work.kind for work in plan.work] == ["review"]
+
+
+def test_assessed_imperfect_objective_is_not_reintroduced_as_new():
+    prefs = Preferences(enabled_modules=[Skill.reading], daily_minutes=60)
+    due = state(Skill.reading)
+    plan = build_plan(prefs, NOW, [due], [candidate()])
+    assert [work.kind for work in plan.work] == ["review"]
+    future = due.model_copy(update={"next_due": NOW + timedelta(days=3)})
+    assert not build_plan(prefs, NOW, [future], [candidate()]).work
+    # A genuinely unassessed re-enabled skill can create a new selected scope.
+    prefs = Preferences(enabled_modules=[Skill.reading, Skill.speaking], daily_minutes=60)
+    plan = build_plan(prefs, NOW, [future], [candidate()])
+    assert [work.kind for work in plan.work] == ["new"]
+    assert future.review_count == due.review_count and future.next_due == NOW + timedelta(days=3)
