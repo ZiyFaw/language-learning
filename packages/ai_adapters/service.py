@@ -109,6 +109,8 @@ class AIService:
         self, submission_id: str, text: str, sense_id: str, prompt: str = "", *, sense_description: str = ""
     ) -> WritingEvidence:
         self._enabled()
+        if self.config.provider != "mock" and not sense_description:
+            raise InvalidEvidence("Live grading requires intended sense metadata")
         if not text or len(text) > 10_000:
             raise InvalidEvidence("Writing length outside permitted range")
         if self.config.provider == "mock":
@@ -155,6 +157,8 @@ class AIService:
         supplied_corrections: list[str] | None = None,
     ) -> SpeakingEvidence:
         self._enabled()
+        if self.config.provider != "mock" and not sense_description:
+            raise InvalidEvidence("Live grading requires intended sense metadata")
         if len(text) > 4000:
             raise InvalidEvidence("Speaking text too long")
         if not text.strip():
@@ -286,6 +290,12 @@ class AIService:
                 "response_format": "mp3",
             },
         )
+        if response.headers.get("content-type", "").split(";")[0] not in {
+            "audio/mpeg",
+            "audio/mp3",
+            "application/octet-stream",
+        }:
+            raise InvalidEvidence("Synthesis returned a non-audio response")
         if len(response.content) > self.config.max_audio_bytes or not response.content:
             raise InvalidEvidence("Invalid synthesis audio")
         return response.content
