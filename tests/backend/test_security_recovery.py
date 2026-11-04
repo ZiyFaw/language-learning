@@ -1,0 +1,156 @@
+import asyncio
+import io
+import wave
+from datetime import timedelta
+from uuid import uuid4
+
+import pytest
+from sqlalchemy import select, func
+from packages.contracts import WritingEvidence, Validity
+from services.api.app.auth import Identity
+from services.api.app.config import Settings
+from services.api.app.db import *
+from services.api.app.jobs import DatabaseJobStore
+from services.api.app.media import inspect_audio
+from services.api.app.privacy import expire_retained_data
+
+
+def test_production_cannot_enable_dev_identity_or_demo():
+    with pytest.raises(ValueError):
+        Settings(environment="production")
+    with pytest.raises(ValueError):
+        Settings(auth_mode="oidc")
+
+
+def test_audio_metadata_cost_bound_and_format():
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as audio:
+        audio.setnchannels(1)
+        audio.setsampwidth(2)
+        audio.setframerate(8000)
+        audio.writeframes(b"\x00\x00" * 8000)
+    assert inspect_audio(buffer.getvalue(), "audio/wav", 1) == 1
+    with pytest.raises(ValueError):
+        inspect_audio(buffer.getvalue(), "audio/mp4", 1)
+    with pytest.raises(ValueError):
+        inspect_audio(buffer.getvalue(), "audio/wav", 100)
+    with pytest.raises(ValueError):
+        inspect_audio(b"invalid audio", "audio/wav", 1)
+
+
+def test_cross_user_authorization_and_idempotency_payload(harness):
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    harness.request(
+        "GET", f"/v1/cycles/{cycle['id']}", headers={"Authorization": "Bearer dev:another"}, expected=404
+    )
+    current = harness.request("GET", "/v1/preferences")
+    key = str(uuid4())
+    body = {"expected_revision": current["revision"], "enabled_modules": []}
+    first = harness.request("PATCH", "/v1/preferences", body, key=key)
+    assert harness.request("PATCH", "/v1/preferences", body, key=key) == first
+    harness.request(
+        "PATCH", "/v1/preferences", body | {"enabled_modules": ["writing"]}, key=key, expected=409
+    )
+
+
+def test_deletion_revokes_reentry_and_erases_all_data(harness):
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    harness.request(
+        "POST", "/v1/writing-submissions", {"cycle_id": cycle["id"], "text": "Private submission"}
+    )
+    assert harness.request("GET", "/v1/account/export")["writing_submissions"]
+    deleted = harness.request("POST", "/v1/account/deletion")
+    assert deleted["state"] == "deleted"
+    harness.request("GET", "/v1/preferences", expected=403)
+    actor = Identity(harness.subject, frozenset())
+    with harness.app.state.sessions() as session:
+        assert session.get(Account, actor.id).deleted
+        assert (
+            session.scalar(
+                select(func.count()).select_from(WritingRow).where(WritingRow.account_id == actor.id)
+            )
+            == 0
+        )
+        assert (
+            session.scalar(select(func.count()).select_from(JobRow).where(JobRow.account_id == actor.id)) == 0
+        )
+
+
+def test_worker_lease_expiry_and_consent_withdrawal(harness):
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    submission = harness.request(
+        "POST", "/v1/writing-submissions", {"cycle_id": cycle["id"], "text": "My reason"}
+    )
+    store = DatabaseJobStore(harness.app.state.sessions)
+    claim = asyncio.run(store.claim("a", 60))
+    assert claim
+    assert asyncio.run(store.claim("b", 60)) is None
+    harness.preferences(["writing"], ai_consent=False)
+    evidence = asyncio.run(harness.ai.assess_writing(submission["id"], "My reason", "demo-like-sense"))
+    asyncio.run(store.complete(claim["id"], claim["lease_token"], evidence))
+    with harness.app.state.sessions() as session:
+        assert session.get(JobRow, claim["id"]).state == "cancelled"
+        assert not session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"])).all()
+
+
+def test_retention_removes_quotes_but_keeps_receipts(harness):
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    submission = harness.writing(cycle)
+    actor = Identity(harness.subject, frozenset())
+    future = now() + timedelta(days=31)
+    with harness.app.state.sessions.begin() as session:
+        expire_retained_data(session, clock=future)
+    retained = harness.request("GET", f"/v1/writing-submissions/{submission['id']}")
+    assert retained["assessment"]["evidence"] == []
+    assert retained["assessment"]["feedback"] == ""
+    with harness.app.state.sessions() as session:
+        assert session.get(WritingRow, submission["id"]).text is None
+        receipts = session.scalars(select(OperationRow).where(OperationRow.account_id == actor.id)).all()
+        assert receipts and all(r.response.get("effect_already_committed") for r in receipts)
+
+
+def test_diagnostic_estimates_never_grant_mastery(harness):
+    harness.preferences(["reading"])
+    start = harness.request("POST", "/v1/diagnostic", {"self_report": "returning"})
+    asset = start["assets"][0]
+    response = harness.request(
+        "POST",
+        f"/v1/diagnostic/{start['id']}/responses",
+        {"asset_id": asset["id"], "answers": [q["answer"] for q in asset["questions"]]},
+    )
+    assert response["estimates"]["reading"] == {"correct": 3, "total": 3}
+    assert response["mastery_granted"] is False
+    assert harness.request("GET", "/v1/progress")["skills"] == []
+
+
+def test_invalidating_mastered_assessment_replays_without_credit(harness):
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    harness.writing(cycle)
+    actor = Identity(harness.subject, frozenset())
+    with harness.app.state.sessions() as session:
+        assessment = session.scalar(select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"]))
+        assessment_id = assessment.id
+    report = harness.request(
+        "POST",
+        "/v1/reports",
+        {"kind": "assessment", "resource_id": assessment_id, "reason": "incorrect grade"},
+    )
+    harness.request(
+        "POST",
+        f"/v1/admin/reports/{report['id']}/resolve",
+        {"expected_revision": 0, "reason": "invalid evidence", "invalidate": True},
+        headers={"Authorization": "Bearer dev:qa-admin"},
+    )
+    result = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert result["result"] is None and result["state"] == "pending"
+    progress = harness.request("GET", "/v1/progress")
+    assert progress["selected_mastered_senses"] == []
+    with harness.app.state.sessions() as session:
+        history = session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"])).all()
+        assert len(history) == 2
+        assert session.get(ProgressRow, (actor.id, "demo-like-sense", "writing")).state["review_count"] == 0
