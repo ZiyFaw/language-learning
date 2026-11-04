@@ -23,6 +23,12 @@ public enum WireValue: Codable, Sendable, Equatable {
  }
  }
 }
+public struct AdminActionBodyWire: Codable, Sendable {
+ public var `expected_revision`: Int
+ public var `reason`: String?
+ public var `review`: [String: WireValue]?
+ public var `corrected_evidence`: WritingEvidenceWire?
+}
 public struct AnswerSubmitWire: Codable, Sendable {
  public var `expected_revision`: Int
  public var `answers`: [Int?]
@@ -47,11 +53,67 @@ public struct AssetWire: Codable, Sendable {
  public var `provenance`: [String: String]?
  public var `estimated_seconds`: Int?
 }
+public struct Asset-InputWire: Codable, Sendable {
+ public var `id`: String
+ public var `version`: Int
+ public var `family_id`: String
+ public var `language`: String?
+ public var `skill`: SkillWire
+ public var `sense_id`: String
+ public var `usage_pattern_id`: String
+ public var `text`: String
+ public var `questions`: [QuestionWire]?
+ public var `tokens`: [TokenWire]?
+ public var `support_sense_ids`: [String]?
+ public var `prerequisite_ids`: [String]?
+ public var `audio_key`: String?
+ public var `checksum`: String
+ public var `status`: String?
+ public var `demo`: Bool?
+ public var `provenance`: [String: String]?
+ public var `estimated_seconds`: Int?
+}
+public struct Asset-OutputWire: Codable, Sendable {
+ public var `id`: String
+ public var `version`: Int
+ public var `family_id`: String
+ public var `language`: String?
+ public var `skill`: SkillWire
+ public var `sense_id`: String
+ public var `usage_pattern_id`: String
+ public var `text`: String
+ public var `questions`: [QuestionWire]?
+ public var `tokens`: [TokenWire]?
+ public var `support_sense_ids`: [String]?
+ public var `prerequisite_ids`: [String]?
+ public var `audio_key`: String?
+ public var `checksum`: String
+ public var `status`: String?
+ public var `demo`: Bool?
+ public var `provenance`: [String: String]?
+ public var `estimated_seconds`: Int?
+}
+public struct AssetImportBodyWire: Codable, Sendable {
+ public var `asset`: Asset-InputWire
+}
 public struct AttemptCreateWire: Codable, Sendable {
  public var `cycle_id`: String
  public var `skill`: SkillWire
  public var `asset_id`: String
  public var `slot`: Int
+}
+public struct AttemptViewWire: Codable, Sendable {
+ public var `id`: String
+ public var `cycle_id`: String
+ public var `skill`: SkillWire
+ public var `asset_id`: String
+ public var `slot`: Int
+ public var `revision`: Int
+ public var `state`: String
+ public var `assisted`: Bool
+ public var `canonical`: Bool
+ public var `answers`: [Int?]?
+ public var `score`: ScoreWire?
 }
 public struct ClassificationWire: Codable, Sendable {
  public var `framework`: String
@@ -65,6 +127,20 @@ public struct ConversationCreateWire: Codable, Sendable {
  public var `sense_id`: String?
  public var `correction_intensity`: String?
  public var `duration_seconds`: Int?
+}
+public struct ConversationViewWire: Codable, Sendable {
+ public var `id`: String
+ public var `mode`: String
+ public var `cycle_id`: String?
+ public var `sense_id`: String?
+ public var `revision`: Int
+ public var `state`: String
+ public var `prompt`: String
+ public var `opportunity_id`: String
+ public var `success_count`: Int
+ public var `assessable_count`: Int
+ public var `feedback`: String
+ public var `summary`: [String: WireValue]
 }
 public struct CycleWire: Codable, Sendable {
  public var `id`: String
@@ -80,11 +156,31 @@ public struct CycleCreateWire: Codable, Sendable {
  public var `review_skill`: SkillWire?
  public var `expected_preference_revision`: Int
 }
+public struct CycleViewWire: Codable, Sendable {
+ public var `id`: String
+ public var `sense_id`: String
+ public var `required_modules`: [SkillWire]
+ public var `preference_revision`: Int
+ public var `policy_version`: String
+ public var `revision`: Int
+ public var `state`: String
+ public var `results`: [ModuleResultWire]
+ public var `result`: [String: WireValue]?
+ public var `assets`: [Asset-OutputWire]
+}
+public struct DiagnosticBodyWire: Codable, Sendable {
+ public var `self_report`: String
+}
 public struct ErrorWire: Codable, Sendable {
  public var `code`: String
  public var `message`: String
  public var `retryable`: Bool?
  public var `correlation_id`: String
+}
+public struct ExposureBodyWire: Codable, Sendable {
+ public var `sense_id`: String
+ public var `asset_id`: String?
+ public var `kind`: String
 }
 public struct FrequencyWire: Codable, Sendable {
  public var `dataset`: String
@@ -92,6 +188,9 @@ public struct FrequencyWire: Codable, Sendable {
  public var `rank`: Int
  public var `license`: String
  public var `source`: String
+}
+public struct HTTPValidationErrorWire: Codable, Sendable {
+ public var `detail`: [ValidationErrorWire]?
 }
 public struct JobWire: Codable, Sendable {
  public var `id`: String
@@ -188,6 +287,11 @@ public enum OutcomeWire: Codable, Sendable, Equatable {
  }
  }
 }
+public struct PausedPlanWire: Codable, Sendable {
+ public var `state`: String?
+ public var `cycle`: WireValue?
+ public var `score`: WireValue?
+}
 public struct PreferencesWire: Codable, Sendable {
  public var `language`: String?
  public var `enabled_modules`: [SkillWire]?
@@ -228,8 +332,17 @@ public struct QueueAddWire: Codable, Sendable {
  public var `asset_id`: String
  public var `span`: SpanWire
 }
+public struct ReportBodyWire: Codable, Sendable {
+ public var `kind`: String
+ public var `resource_id`: String
+ public var `reason`: String
+}
 public struct RevisionActionWire: Codable, Sendable {
  public var `expected_revision`: Int
+}
+public struct RevisionBodyWire: Codable, Sendable {
+ public var `expected_revision`: Int
+ public var `continue_original`: Bool?
 }
 public struct ScoreWire: Codable, Sendable {
  public var `numerator`: Int
@@ -309,6 +422,11 @@ public struct TurnSubmitWire: Codable, Sendable {
  public var `text`: String
  public var `audio_key`: String?
 }
+public struct ValidationErrorWire: Codable, Sendable {
+ public var `loc`: [WireValue]
+ public var `msg`: String
+ public var `type`: String
+}
 public enum ValidityWire: Codable, Sendable, Equatable {
  case `unassisted`
  case `assisted`
@@ -353,4 +471,12 @@ public struct WritingEvidenceWire: Codable, Sendable {
  public var `prompt_version`: String?
  public var `rubric_version`: String?
  public var `model_version`: String
+}
+public struct WritingViewWire: Codable, Sendable {
+ public var `id`: String
+ public var `cycle_id`: String
+ public var `state`: String
+ public var `job_id`: String?
+ public var `revision_of`: String?
+ public var `assessment`: WritingEvidenceWire?
 }
