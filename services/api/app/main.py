@@ -362,6 +362,8 @@ def create_app(settings=None, engine=None, ai=None):
             if old:
                 if old.payload_hash != digest:
                     fail("idempotency_conflict")
+                if old.response.get("state") == "receipt_expired" and old.response.get("effect_already_committed"):
+                    return JSONResponse(content=old.response)
                 return old.response
             if kind.startswith(("conversation.", "writing.")):
                 recent = session.scalar(
@@ -1391,7 +1393,17 @@ def register_admin(app, mutation, reader, sessions, settings):
     async def resolve_report(report_id: str, body: AdminActionBody, request: Request):
         async def handle(session, actor):
             require(actor, "support")
-            row = session.scalar(select(ReportRow).where(ReportRow.id == report_id).with_for_update())
+            row = session.get(ReportRow, report_id)
+            if not row:
+                fail("not_found", 404)
+            learner = session.scalar(select(Account).where(Account.id == row.account_id).with_for_update())
+            if not learner or learner.deleted:
+                fail("not_found", 404)
+            row = session.scalar(
+                select(ReportRow).where(ReportRow.id == report_id).with_for_update().execution_options(
+                    populate_existing=True
+                )
+            )
             if not row:
                 fail("not_found", 404)
             if row.state != "open" or body.expected_revision != 0:
@@ -1403,7 +1415,6 @@ def register_admin(app, mutation, reader, sessions, settings):
                 previous = session.get(AssessmentRow, row.resource_id)
                 if row.kind != "assessment" or not previous:
                     fail("unsupported_correction", 422)
-                session.scalar(select(Account).where(Account.id == row.account_id).with_for_update())
                 cycle = session.get(CycleRow, previous.cycle_id)
                 if body.invalidate:
                     result = ModuleResult(skill=previous.skill, validity=Validity.invalid)
@@ -1437,6 +1448,14 @@ def register_admin(app, mutation, reader, sessions, settings):
         actor = reader(request)
         require(actor, "assessment_reviewer")
         with sessions.begin() as session:
+            row = session.get(ReportRow, report_id)
+            if not row:
+                fail("not_found", 404)
+            learner = session.scalar(select(Account).where(Account.id == row.account_id).with_for_update())
+            if not learner or learner.deleted:
+                fail("not_found", 404)
+            # Deletion may have committed while acquiring the learner lock.
+            session.expire(row)
             row = session.get(ReportRow, report_id)
             if not row:
                 fail("not_found", 404)

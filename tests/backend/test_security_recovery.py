@@ -260,10 +260,10 @@ def test_retention_allowlists_all_evidence_ledgers_and_erasure_removes_history(h
             assert row.evidence["outcome"] == "correct"
             assert row.evidence["uncertainty_reason"] is None
             assert quote not in json.dumps(row.evidence)
-        assert all(
-            row.evidence == {}
-            for row in session.scalars(select(AssessmentRow).where(AssessmentRow.account_id == actor.id))
-        )
+        assessments = session.scalars(select(AssessmentRow).where(AssessmentRow.account_id == actor.id)).all()
+        assert all(quote not in json.dumps(row.evidence) for row in assessments)
+        writing_assessment = next(row for row in assessments if row.skill == "writing")
+        assert writing_assessment.evidence["model_version"] == original_assessment["model_version"]
         assert reviews == {
             row.id: row.observation
             for row in session.scalars(select(ReviewRow).where(ReviewRow.account_id == actor.id))
@@ -629,3 +629,59 @@ def test_audit_free_text_retention_applies_to_other_actors(harness):
     with harness.app.state.sessions() as session:
         assert session.get(AuditRow, old_id).reason == "retention_expired"
         assert session.get(AuditRow, fresh_id).reason == "retained current note"
+
+
+def test_retention_uses_source_age_for_corrections_and_recent_receipts(harness):
+    from copy import deepcopy
+
+    harness.preferences(["speaking", "writing"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+    conversation = harness.request(
+        "POST", f"/v1/conversations/{conversation['id']}/turns",
+        {"expected_revision": conversation["revision"], "opportunity_id": conversation["opportunity_id"],
+         "text": "喜欢 old source quote"},
+    )
+    old = now() - timedelta(days=31)
+    with harness.app.state.sessions.begin() as session:
+        state_row = session.get(ConversationRow, conversation["id"])
+        state = deepcopy(state_row.state)
+        state["turns"][0]["at"] = old.isoformat()
+        state_row.state = state
+    # The fresh response contains the old turn, like a day-29 end or resume.
+    key = str(uuid4())
+    body = {"expected_revision": conversation["revision"]}
+    path = f"/v1/conversations/{conversation['id']}/end"
+    snapshot = harness.request("POST", path, body, key=key)
+    assert "old source quote" in json.dumps(snapshot)
+    submission = harness.writing(cycle)
+    with harness.app.state.sessions.begin() as session:
+        writing = session.get(WritingRow, submission["id"])
+        writing.created_at = old
+        source = session.scalar(select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"],
+                                                             AssessmentRow.skill == "writing"))
+        corrected = deepcopy(source.evidence) | {"model_version": "corrected-model", "prompt_version": "corrected-prompt",
+                                                 "rubric_version": "corrected-rubric", "pipeline_version": "pipeline-2",
+                                                 "feedback": "old source quote"}
+        correction = AssessmentRow(account_id=source.account_id, cycle_id=source.cycle_id, skill="writing",
+                                   revision=1, result=deepcopy(source.result), evidence=corrected)
+        session.add(correction)
+    with harness.app.state.sessions.begin() as session:
+        expire_retained_data(session)
+    assert harness.request("POST", path, body, key=key) == {
+        "state": "receipt_expired", "effect_already_committed": True
+    }
+    with harness.app.state.sessions.begin() as session:
+        correction = session.scalar(select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"],
+                                                                 AssessmentRow.skill == "writing",
+                                                                 AssessmentRow.revision == 1))
+        assert "old source quote" not in json.dumps(correction.evidence)
+        assert [correction.evidence[k] for k in ("model_version", "prompt_version", "rubric_version", "pipeline_version")] == [
+            "corrected-model", "corrected-prompt", "corrected-rubric", "pipeline-2"
+        ]
+        assert "old source quote" not in json.dumps(session.get(ConversationRow, conversation["id"]).state)
+        assert session.get(OperationRow, (correction.account_id, key)).response["effect_already_committed"]
+        result = deepcopy(correction.result)
+        expire_retained_data(session, clock=now() + timedelta(days=31))
+        assert correction.result == result
+        assert correction.evidence["model_version"] == "corrected-model"

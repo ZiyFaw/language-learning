@@ -1,6 +1,6 @@
 """Data lifecycle controls, including queued work and quoted evidence."""
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 from sqlalchemy import select, delete, update, or_
 from services.api.app.db import (
     Account,
@@ -101,6 +101,23 @@ def erase_account(session, account_id, media_store=None, identity_mode="developm
     account.deletion_subject = original if identity_mode == "oidc" else None
 
 
+WRITING_METADATA = {
+    "submission_id", "content_score", "usage_score", "validity",
+    "prompt_version", "rubric_version", "model_version", "pipeline_version",
+}
+SPEAKING_METADATA = {
+    "opportunity_id", "sense_id", "outcome", "rubric_version", "model_version",
+    "prompt_version", "pipeline_version",
+}
+EXPIRED_RECEIPT = {"state": "receipt_expired", "effect_already_committed": True}
+
+
+def redact_writing_evidence(evidence):
+    return {key: value for key, value in evidence.items() if key in WRITING_METADATA} | {
+        "evidence": [], "feedback": "", "suggested_improvement": "", "error_categories": []
+    }
+
+
 def expire_retained_data(session, *, clock=None, media_store=None):
     clock = clock or now()
     cutoff = clock - timedelta(days=30)
@@ -118,20 +135,7 @@ def expire_retained_data(session, *, clock=None, media_store=None):
         if row.assessment:
             # Provider category/reason strings are free text too. Retain only the
             # outcome and version references, never unknown future quote fields.
-            row.assessment = {
-                key: value
-                for key, value in row.assessment.items()
-                if key
-                in {
-                    "submission_id",
-                    "content_score",
-                    "usage_score",
-                    "validity",
-                    "prompt_version",
-                    "rubric_version",
-                    "model_version",
-                }
-            } | {"evidence": [], "feedback": "", "suggested_improvement": "", "error_categories": []}
+            row.assessment = redact_writing_evidence(row.assessment)
         counts["submissions"] += 1
         for job in session.scalars(
             select(JobRow).where(JobRow.submission_id == row.id, JobRow.state != "completed")
@@ -140,7 +144,11 @@ def expire_retained_data(session, *, clock=None, media_store=None):
             job.lease_token = None
     from packages.ai_adapters.retention import redact_conversation
 
+    expired_opportunities = set()
     for row in session.scalars(select(ConversationRow)):
+        for turn in row.state.get("turns", []):
+            if datetime.fromisoformat(turn.get("at", row.state["started_at"])) < cutoff:
+                expired_opportunities.add(turn.get("opportunity_id"))
         state = redact_conversation(row.state, cutoff)
         if state != row.state:
             row.state = state
@@ -149,24 +157,47 @@ def expire_retained_data(session, *, clock=None, media_store=None):
         select(QueueRow).where(QueueRow.conversation_id.is_not(None), QueueRow.source_at < cutoff)
     ):
         collection.span = {"start": 0, "end": 0, "text": ""}
-    for row in session.scalars(select(OpportunityRow).where(OpportunityRow.created_at < cutoff)):
+    for row in session.scalars(select(OpportunityRow)):
+        if row.id not in expired_opportunities and row.created_at >= cutoff:
+            continue
         row.evidence = {
-            key: value
-            for key, value in row.evidence.items()
-            if key
-            in {"opportunity_id", "sense_id", "outcome", "rubric_version", "model_version", "prompt_version"}
+            key: value for key, value in row.evidence.items() if key in SPEAKING_METADATA
         } | {"evidence": [], "feedback": "", "suggested_correction": None, "uncertainty_reason": None}
         counts["evidence"] += 1
-    for row in session.scalars(select(AssessmentRow).where(AssessmentRow.created_at < cutoff)):
-        row.evidence = {}
-        counts["evidence"] += 1
+    # A correction or a delayed worker can be created long after its source submission.
+    # Missing sources are redacted conservatively; outcome and version references survive.
+    submissions = {row.id: row for row in session.scalars(select(WritingRow))}
+    for row in session.scalars(select(AssessmentRow)):
+        submission_id = row.evidence.get("submission_id")
+        source = submissions.get(submission_id) if submission_id else None
+        if submission_id and (source is None or source.created_at < cutoff):
+            row.evidence = redact_writing_evidence(row.evidence)
+            counts["evidence"] += 1
+        elif not submission_id and row.created_at < cutoff and row.evidence:
+            # Non-writing assessment evidence must not retain arbitrary free text either.
+            row.evidence = {key: value for key, value in row.evidence.items() if key in SPEAKING_METADATA}
+            counts["evidence"] += 1
     for row in session.scalars(select(ReportRow).where(ReportRow.created_at < cutoff)):
         row.reason = None
     # Arbitrary operator notes can contain quotes, independent of who authored the audit.
     session.execute(update(AuditRow).where(AuditRow.at < cutoff).values(reason="retention_expired"))
-    # Cached idempotency responses can carry retained feedback, so age them out too.
-    for row in session.scalars(select(OperationRow).where(OperationRow.created_at < cutoff)):
-        row.response = {"state": "receipt_expired", "effect_already_committed": True}
+    # Cached snapshots can contain older source content even when the operation is recent.
+    # Retire the response, not the idempotency key/hash, so retries cannot repeat effects.
+    for row in session.scalars(select(OperationRow)):
+        response = row.response
+        expired = row.created_at < cutoff
+        if isinstance(response, dict):
+            assessment = response.get("assessment")
+            submission_id = assessment.get("submission_id") if isinstance(assessment, dict) else None
+            source = submissions.get(submission_id or response.get("id"))
+            if submission_id and source is None:
+                expired = True
+            if source is not None and source.created_at < cutoff:
+                expired = True
+            if "started_at" in response and "turns" in response:
+                expired = expired or redact_conversation(response, cutoff) != response
+        if expired:
+            row.response = EXPIRED_RECEIPT.copy()
     for row in session.scalars(select(DiagnosticRow).where(DiagnosticRow.at < cutoff)):
         row.evidence = {"state": "retention_expired"}
         row.state = "retention_expired"
