@@ -688,6 +688,24 @@
     "title": "AttemptView",
     "type": "object"
   },
+  "CatalogImportBody": {
+    "properties": {
+      "entries": {
+        "items": {
+          "$ref": "#/components/schemas/Lexeme"
+        },
+        "maxItems": 1000,
+        "minItems": 1,
+        "title": "Entries",
+        "type": "array"
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "title": "CatalogImportBody",
+    "type": "object"
+  },
   "Classification": {
     "additionalProperties": false,
     "properties": {
@@ -2118,6 +2136,13 @@
   },
   "ValidationError": {
     "properties": {
+      "ctx": {
+        "title": "Context",
+        "type": "object"
+      },
+      "input": {
+        "title": "Input"
+      },
       "loc": {
         "items": {
           "anyOf": [

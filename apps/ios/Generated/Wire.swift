@@ -116,6 +116,9 @@ public struct AttemptViewWire: Codable, Sendable {
  public var `answers`: [Int?]?
  public var `score`: ScoreWire?
 }
+public struct CatalogImportBodyWire: Codable, Sendable {
+ public var `entries`: [LexemeWire]
+}
 public struct ClassificationWire: Codable, Sendable {
  public var `framework`: String
  public var `edition`: String
@@ -435,6 +438,8 @@ public struct ValidationErrorWire: Codable, Sendable {
  public var `loc`: [WireValue]
  public var `msg`: String
  public var `type`: String
+ public var `input`: WireValue?
+ public var `ctx`: [String: WireValue]?
 }
 public enum ValidityWire: Codable, Sendable, Equatable {
  case `unassisted`
