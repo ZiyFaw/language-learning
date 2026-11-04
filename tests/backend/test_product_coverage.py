@@ -430,3 +430,120 @@ def test_production_catalog_requires_rights_manifests(harness):
         )
     finally:
         object.__setattr__(settings, "environment", original_environment)
+
+
+def test_structural_audio_is_authenticated_and_cannot_enable_in_production(system_database):
+    import hashlib
+    import pytest
+    from fastapi.testclient import TestClient
+    from packages.ai_adapters.service import AIService
+    from packages.ai_adapters.types import AIConfig
+    from services.api.app.config import Settings
+    from services.api.app.main import create_app
+    from services.api.app.seed import import_catalog
+    from content.testing import load_structural_fixture
+
+    with pytest.raises(ValueError, match="test-only"):
+        Settings(environment="production", structural_audio=True)
+    url, engine = system_database
+    app = create_app(
+        Settings(database_url=url, environment="test", structural_audio=True),
+        engine=engine,
+        ai=AIService(AIConfig(environment="test", provider="mock")),
+    )
+    with app.state.sessions.begin() as session:
+        import_catalog(session, *load_structural_fixture(environment="test", enabled=True))
+    with TestClient(app) as client:
+        assert client.get("/v1/test-media/tone-v1.wav").status_code == 401
+        headers = {"Authorization": "Bearer dev:structural-test"}
+        descriptor = client.get("/v1/media/structural-test/tone-v1.wav", headers=headers).json()
+        response = client.get(descriptor["url"], headers=headers)
+        assert response.status_code == 200
+        assert descriptor["requires_authorization"] is True
+        assert hashlib.sha256(response.content).hexdigest() == descriptor["checksum"]
+        assert "not Mandarin" in descriptor["notice"]
+
+
+def test_speaking_diagnostic_uncertain_audio_never_estimates_success(harness, monkeypatch):
+    from uuid import uuid4
+    from packages.ai_adapters.types import Recognition
+    from content.testing import structural_tone_wav
+    from services.api.app.db import MediaRow
+    from sqlalchemy import select
+
+    objects = {}
+
+    class MemoryMedia:
+        def __init__(self, settings):
+            pass
+
+        def put(self, key, content, mime):
+            objects[key] = content
+
+        def read(self, key):
+            return objects[key]
+
+        def delete(self, key):
+            objects.pop(key, None)
+
+    async def recognize(audio, mime, *, duration_seconds):
+        assert mime == "audio/wav" and duration_seconds > 0
+        return Recognition(
+            text="unreliable transcript",
+            usable=False,
+            uncertainty_reason="low confidence",
+            model_version="structural-test",
+        )
+
+    monkeypatch.setattr("services.api.app.media.MediaStore", MemoryMedia)
+    monkeypatch.setattr(harness.ai, "recognize", recognize)
+    object.__setattr__(harness.app.state.settings, "media_bucket", "structural-memory")
+    harness.preferences(["speaking"], ai_consent=True, microphone_consent=True)
+    diagnostic = harness.request("POST", "/v1/diagnostic", {"self_report": "returning"})
+    audio = structural_tone_wav(environment="test", enabled=True)
+    response = harness.client.post(
+        f"/v1/diagnostic/{diagnostic['id']}/audio",
+        content=audio,
+        headers=harness.headers
+        | {"Idempotency-Key": str(uuid4()), "Content-Type": "audio/wav", "X-Microphone-Consent": "true"},
+    )
+    assert response.status_code == 200, response.text
+    key = response.json()["audio_key"]
+    result = harness.request(
+        "POST",
+        f"/v1/diagnostic/{diagnostic['id']}/responses",
+        {
+            "asset_id": diagnostic["assets"][0]["id"],
+            "audio_key": key,
+        },
+    )
+    assert result["estimates"]["speaking"]["outcome"] == "uncertain"
+    assert result["mastery_granted"] is False and not objects
+    assert harness.request("GET", "/v1/progress")["skills"] == []
+    with harness.app.state.sessions() as session:
+        assert session.scalar(select(MediaRow).where(MediaRow.object_key == key)).deleted
+
+
+def test_diagnostic_recommendation_changes_from_evidence_without_frequency_skip(harness):
+    harness.preferences(["reading"])
+    diagnostic = harness.request("POST", "/v1/diagnostic", {"self_report": "returning"})
+    assert diagnostic["recommendation"] == "confirm_returning_knowledge"
+    asset = diagnostic["assets"][0]
+    response = harness.request(
+        "POST",
+        f"/v1/diagnostic/{diagnostic['id']}/responses",
+        {
+            "asset_id": asset["id"],
+            "answers": [question["answer"] for question in asset["questions"]],
+        },
+    )
+    estimate = response["starting_estimate"]
+    assert estimate["starting_difficulty"] == "standard_foundation"
+    assert estimate["allows_frequency_skip"] is False and estimate["mastery_granted"] is False
+    assert estimate["tentative_known_objectives"] == ["demo-like-sense:reading"]
+    plan = harness.request("GET", "/v1/study-plans")
+    assert plan["starting_estimate"] == estimate
+    assert harness.request("GET", "/v1/progress")["skills"] == []
+    reset = harness.request("POST", "/v1/diagnostic", {"self_report": "returning", "start_from_zero": True})
+    assert reset["starting_estimate"]["starting_from_zero"]
+    assert reset["starting_estimate"]["tentative_known_objectives"] == []

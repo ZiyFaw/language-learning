@@ -180,3 +180,20 @@ def test_stopped_cycle_late_answer_is_saved_as_extra_practice(harness):
     current = harness.request("GET", f"/v1/cycles/{cycle['id']}")
     assert current["state"] == "incomplete" and current["result"] is None
     assert harness.request("GET", "/v1/progress")["skills"] == []
+
+
+def test_deployed_database_requires_hostname_verified_tls():
+    settings = dict(
+        environment="production",
+        auth_mode="oidc",
+        demo_content=False,
+        oidc_issuer="https://issuer.example",
+        oidc_audience="client",
+        oidc_jwks_url="https://issuer.example/keys",
+    )
+    with pytest.raises(ValueError, match="verify-full"):
+        Settings(**settings, database_url="postgresql+psycopg://server/db?sslmode=require")
+    assert (
+        Settings(**settings, database_url="postgresql+psycopg://server/db?sslmode=verify-full").environment
+        == "production"
+    )

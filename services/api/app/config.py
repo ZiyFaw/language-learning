@@ -2,6 +2,7 @@
 
 import os
 from dataclasses import dataclass
+from urllib.parse import parse_qs, urlsplit
 
 
 @dataclass(frozen=True)
@@ -28,6 +29,8 @@ class Settings:
                 raise ValueError("deployed environments require OIDC and prohibit demo content")
             if not self.database_url.startswith("postgresql"):
                 raise ValueError("PostgreSQL is required")
+            if parse_qs(urlsplit(self.database_url).query).get("sslmode") != ["verify-full"]:
+                raise ValueError("Deployed PostgreSQL connections require sslmode=verify-full")
         if self.auth_mode not in {"development", "oidc"}:
             raise ValueError("unsupported AUTH_MODE")
         if self.auth_mode == "oidc" and not all((self.oidc_issuer, self.oidc_audience, self.oidc_jwks_url)):

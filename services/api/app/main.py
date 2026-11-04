@@ -130,6 +130,7 @@ class ReportBody(BaseModel):
 
 class DiagnosticBody(BaseModel):
     self_report: Literal["beginner", "returning"]
+    start_from_zero: bool = False
 
 
 class DiagnosticAnswerBody(BaseModel):
@@ -744,9 +745,16 @@ def create_app(settings=None, engine=None, ai=None):
                     )
                 ),
             )
+            diagnostic = session.scalar(
+                select(DiagnosticRow)
+                .where(DiagnosticRow.account_id == actor.id)
+                .order_by(DiagnosticRow.at.desc())
+                .limit(1)
+            )
             planned_new = {w.sense_id for w in plan.work if w.kind == "new"}
             due = [w.model_dump(mode="json") for w in plan.work if w.kind in {"review", "relearning"}]
             return plan.model_dump(mode="json") | {
+                "starting_estimate": diagnostic.evidence.get("recommendation") if diagnostic else None,
                 "daily_minutes": p.daily_minutes,
                 "due": due,
                 "due_count": len(due),

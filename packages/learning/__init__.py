@@ -129,3 +129,17 @@ __all__ = [
     "neglected_mastered_senses",
     "sense_coverage",
 ]
+
+from .diagnostic import (
+    DiagnosticContext,
+    DiagnosticRecommendation,
+    StartingSkillEstimate,
+    estimate_starting_knowledge,
+)
+
+__all__ += [
+    "DiagnosticContext",
+    "DiagnosticRecommendation",
+    "StartingSkillEstimate",
+    "estimate_starting_knowledge",
+]
