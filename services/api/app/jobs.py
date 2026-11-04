@@ -3,7 +3,18 @@
 from datetime import timedelta
 from sqlalchemy import select, or_
 from packages.contracts import WritingEvidence, Validity
-from services.api.app.db import *
+from services.api.app.db import (
+    Account,
+    CycleRow,
+    JobRow,
+    OutboxRow,
+    Profile,
+    SenseRow,
+    WritingRow,
+    database,
+    now,
+    uid,
+)
 from services.api.app.service import record_module, finalize
 from services.api.app.config import Settings
 
@@ -27,6 +38,11 @@ class DatabaseJobStore:
                 .limit(1)
             )
             if job is None:
+                return None
+            if job.attempts >= 5:
+                job.state = "failed"
+                job.error_code = "retry_exhausted"
+                job.lease_until = None
                 return None
             submission = session.get(WritingRow, job.submission_id)
             profile = session.get(Profile, (job.account_id, "zh-Hans"))
@@ -99,7 +115,7 @@ class DatabaseJobStore:
                 result = score_writing(evidence.content_score, evidence.usage_score, evidence.validity)
                 cycle = session.get(CycleRow, submission.cycle_id)
                 record_module(session, cycle, result, evidence.model_dump(mode="json"))
-                finalize(session, cycle)
+                finalize(session, cycle, occurred_at=submission.created_at)
             session.add(
                 OutboxRow(account_id=job.account_id, resource_type="writing", resource_id=submission.id)
             )

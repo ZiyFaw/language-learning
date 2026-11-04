@@ -1,12 +1,49 @@
 """Application operations. Every mutation runs under a learner lock in one transaction."""
 
-import hashlib
 import json
-from datetime import timedelta
+from datetime import datetime
 from fastapi import HTTPException
-from sqlalchemy import select, delete
-from packages.contracts.models import *
-from services.api.app.db import *
+from sqlalchemy import select
+from packages.contracts.models import (
+    AnswerSubmit,
+    Asset,
+    AttemptCreate,
+    ConversationCreate,
+    CycleCreate,
+    Lexeme,
+    ModuleResult,
+    Outcome,
+    Preferences,
+    PreferencesUpdate,
+    QueueAdd,
+    RevisionAction,
+    Skill,
+    TurnSubmit,
+    WritingCreate,
+)
+from services.api.app.db import (
+    AssessmentRow,
+    AssetRow,
+    AttemptRow,
+    Consent,
+    ConversationRow,
+    CycleRow,
+    DiagnosticRow,
+    ExposureRow,
+    JobRow,
+    LexemeRow,
+    MediaRow,
+    OpportunityRow,
+    Profile,
+    ProgressRow,
+    QueueRow,
+    ReportRow,
+    ReviewRow,
+    SenseRow,
+    WritingRow,
+    now,
+    uid,
+)
 
 
 def fail(code, status=409):
@@ -130,7 +167,7 @@ def record_module(session, cycle, result, evidence=None, correction=False):
     return row
 
 
-def finalize(session, cycle):
+def finalize(session, cycle, occurred_at=None):
     from packages.learning import finalize_cycle
 
     rows = latest_assessments(session, cycle.id)
@@ -193,7 +230,7 @@ def finalize(session, cycle):
             skill=row.skill,
             assessment_id=row.id,
             observation=data,
-            at=previous.at if previous else stamp,
+            at=previous.at if previous else (occurred_at or stamp),
         )
         session.add(event)
         session.flush()
@@ -252,7 +289,7 @@ class Operations:
         self.settings = settings
         self.ai = ai
 
-    async def execute(self, session, actor, kind, payload, resource_id=None):
+    async def execute(self, session, actor, kind, payload, resource_id=None, event_time=None):
         if kind == "preferences.update":
             req = PreferencesUpdate.model_validate(payload)
             row = prefs(session, actor)
@@ -431,7 +468,7 @@ class Operations:
                 ]
                 result = score_receptive(Skill(row.skill), items)
                 record_module(session, cycle, result)
-                finalize(session, cycle)
+                finalize(session, cycle, occurred_at=event_time)
             return attempt_view(row)
         if kind == "exposure.create":
             sense = session.get(SenseRow, payload.get("sense_id"))
@@ -445,7 +482,7 @@ class Operations:
             session.flush()
             return {"id": row.id, "kind": row.kind}
         if kind == "queue.add":
-            from content.catalog import resolve_span, queue_key
+            from content.catalog import resolve_span
 
             req = QueueAdd.model_validate(payload)
             asset = session.get(AssetRow, req.asset_id)
@@ -673,12 +710,12 @@ class Operations:
                 "correction_intensity": req.correction_intensity,
                 "sense_description": session.get(SenseRow, sense_id).meaning if sense_id else "",
                 "allowed_vocabulary": [
-                    l.form
-                    for l in lexemes(session)
+                    entry.form
+                    for entry in lexemes(session)
                     if any(
                         s.id == sense_id
                         or any(r.sense_id == s.id and r.state.get("status") == "mastered" for r in recent)
-                        for s in l.senses
+                        for s in entry.senses
                     )
                 ],
             }
