@@ -116,6 +116,10 @@ public struct AttemptViewWire: Codable, Sendable {
  public var `state`: String
  public var `assisted`: Bool
  public var `canonical`: Bool
+ public var `question_language`: String
+ public var `questions`: [QuestionWire]
+ public var `replay_count`: Int
+ public var `playback_speed`: Double
  public var `answers`: [Int?]?
  public var `score`: ScoreWire?
 }
@@ -177,6 +181,8 @@ public struct CycleViewWire: Codable, Sendable {
  public var `results`: [ModuleResultWire]
  public var `result`: [String: WireValue]?
  public var `assets`: [Asset_OutputWire]
+ public var `eligible_assets`: [Asset_OutputWire]?
+ public var `seen_family_ids`: [String]?
  public var `introduction`: [String: WireValue]?
 }
 public struct DiagnosticAnswerBodyWire: Codable, Sendable {
@@ -524,6 +530,7 @@ public struct WritingViewWire: Codable, Sendable {
  public var `cycle_id`: String
  public var `state`: String
  public var `job_id`: String?
+ public var `assessment_id`: String?
  public var `revision_of`: String?
  public var `assessment`: WritingEvidenceWire?
 }

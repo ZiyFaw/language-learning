@@ -438,6 +438,25 @@
             "title": "Id",
             "type": "string"
           },
+          "playback_speed": {
+            "title": "Playback Speed",
+            "type": "number"
+          },
+          "question_language": {
+            "title": "Question Language",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "replay_count": {
+            "title": "Replay Count",
+            "type": "integer"
+          },
           "revision": {
             "title": "Revision",
             "type": "integer"
@@ -474,6 +493,10 @@
           "state",
           "assisted",
           "canonical",
+          "question_language",
+          "questions",
+          "replay_count",
+          "playback_speed",
           "answers",
           "score"
         ],
@@ -728,6 +751,13 @@
             "title": "Assets",
             "type": "array"
           },
+          "eligible_assets": {
+            "items": {
+              "$ref": "#/components/schemas/Asset-Output"
+            },
+            "title": "Eligible Assets",
+            "type": "array"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -781,6 +811,13 @@
           "revision": {
             "title": "Revision",
             "type": "integer"
+          },
+          "seen_family_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Seen Family Ids",
+            "type": "array"
           },
           "sense_id": {
             "title": "Sense Id",
@@ -2132,6 +2169,17 @@
               }
             ]
           },
+          "assessment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment Id"
+          },
           "cycle_id": {
             "title": "Cycle Id",
             "type": "string"
@@ -2760,6 +2808,22 @@
           }
         ],
         "summary": "Introduction Action"
+      }
+    },
+    "/v1/admin/metrics": {
+      "get": {
+        "operationId": "operational_metrics_v1_admin_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Operational Metrics"
       }
     },
     "/v1/admin/reports": {
