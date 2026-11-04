@@ -343,3 +343,13 @@ def test_live_provider_rejects_missing_sense_and_wrong_audio_content_type():
         run(service.assess_speaking("id", "text", "opaque-id"))
     with pytest.raises(InvalidEvidence):
         run(service.synthesize("你好"))
+
+
+def test_evaluation_missing_review_not_fabricated_agreement():
+    from evals.harness.metrics import report
+
+    result = report([{"expected_usage": 0, "predicted_usage": 0}], manifest={})
+    assert result["metrics"]["reviewer_disagreement"]["denominator"] == 0
+    assert result["metrics"]["reviewer_disagreement"]["rate"] is None
+    with pytest.raises(ValueError):
+        report([{"predicted_content": True}], manifest={})

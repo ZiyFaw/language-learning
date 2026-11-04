@@ -77,6 +77,7 @@ public struct CycleWire: Codable, Sendable {
 }
 public struct CycleCreateWire: Codable, Sendable {
  public var `sense_id`: String
+ public var `review_skill`: SkillWire?
  public var `expected_preference_revision`: Int
 }
 public struct ErrorWire: Codable, Sendable {

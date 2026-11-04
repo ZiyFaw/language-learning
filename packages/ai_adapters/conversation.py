@@ -38,7 +38,12 @@ def _sync_aliases(state: dict) -> dict:
     state["success_count"] = state["successes"]
     state["assessable_count"] = state["assessable"]
     if state["mode"] == "guided" and state["state"] in {"completed", "incomplete"}:
-        state["score"] = {"numerator": min(3, state["successes"]), "denominator": max(3, state["assessable"])}
+        from packages.learning import score_speaking
+
+        result = score_speaking(
+            [t["evidence"]["outcome"] for t in state["turns"] if t.get("evidence")], terminal=True
+        )
+        state["score"] = result.score.model_dump() if result.score else None
     else:
         state["score"] = None
     return state

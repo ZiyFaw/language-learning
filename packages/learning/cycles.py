@@ -143,6 +143,8 @@ class SpeakingSession(DomainModel):
     received_turns: tuple[SpeakingTurn, ...] = ()
     terminal_reason: str | None = None
     closing_transitions: int = 0
+    active_since: datetime | None = None
+    active_elapsed_seconds: float = Field(default=0, ge=0)
 
     @property
     def successes(self) -> int:
@@ -180,7 +182,7 @@ def commit_speaking_turn(session: SpeakingSession, turn: SpeakingTurn, now: date
                 raise DuplicateConflict("opportunity already assessed")
     if session.state != "active":
         raise DomainError("paused or terminal conversation cannot accept a new turn")
-    if (now - start).total_seconds() >= POLICY.speaking_max_seconds:
+    if speaking_elapsed(session, now) >= POLICY.speaking_max_seconds:
         return end_speaking(session, reason="time_limit")
     effective = turn
     if turn.outcome == Outcome.correct and turn.utterance:
@@ -213,13 +215,28 @@ def end_speaking(session: SpeakingSession, *, reason: str = "voluntary") -> Spea
     )
 
 
-def pause_speaking(session: SpeakingSession) -> SpeakingSession:
-    if session.state in ("completed", "incomplete"):
+def speaking_elapsed(session: SpeakingSession, now: datetime) -> float:
+    now = utc(now)
+    if session.state != "active":
+        return session.active_elapsed_seconds
+    active_since = utc(session.active_since or session.started_at)
+    if now < active_since:
+        raise DomainError("clock precedes current active interval")
+    return session.active_elapsed_seconds + (now - active_since).total_seconds()
+
+
+def pause_speaking(session: SpeakingSession, now: datetime) -> SpeakingSession:
+    if session.state in ("completed", "incomplete", "paused"):
         return session
-    return session.model_copy(update={"state": "paused"})
+    elapsed = speaking_elapsed(session, now)
+    return session.model_copy(
+        update={"state": "paused", "active_elapsed_seconds": elapsed, "active_since": None}
+    )
 
 
-def continue_speaking(session: SpeakingSession) -> SpeakingSession:
+def continue_speaking(session: SpeakingSession, now: datetime) -> SpeakingSession:
     if session.state != "paused":
         raise DomainError("only paused session can continue")
-    return session.model_copy(update={"state": "active"})
+    if utc(now) < utc(session.started_at):
+        raise DomainError("clock precedes conversation")
+    return session.model_copy(update={"state": "active", "active_since": utc(now)})

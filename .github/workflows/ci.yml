@@ -1,0 +1,98 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main, feat/core-application]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.8
+        env:
+          POSTGRES_USER: learner
+          POSTGRES_PASSWORD: local-development-only
+          POSTGRES_DB: backend_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd 'pg_isready -U learner -d backend_test'
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      APP_ENV: test
+      AUTH_MODE: development
+      DEMO_CONTENT: 'true'
+      DATABASE_URL: postgresql+psycopg://learner:local-development-only@localhost:5432/backend_test
+      TEST_DATABASE_URL: postgresql+psycopg://learner:local-development-only@localhost:5432/backend_test
+      UV_CACHE_DIR: /tmp/uv-cache
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - run: python -m pip install uv==0.7.8
+      - run: uv sync --frozen
+      - name: Compile and validate contracts
+        run: |
+          uv run python -m compileall -q packages services
+          uv run python scripts/generate_contracts.py
+          git diff --exit-code -- contracts apps/ios/Generated
+      - name: Migrate fresh database
+        run: uv run alembic -c services/api/alembic.ini upgrade head
+      - name: Verify migration upgrade repeat
+        run: uv run alembic -c services/api/alembic.ini upgrade head
+      - name: Python suites including PostgreSQL
+        run: uv run pytest -q --junitxml=artifacts/python-tests.xml
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: python-test-results
+          path: artifacts/
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Select Xcode 16.2
+        run: sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer
+      - name: Install XcodeGen 2.42.0
+        run: |
+          curl --fail --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o /tmp/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+          sudo install /tmp/xcodegen/xcodegen/bin/xcodegen /usr/local/bin/xcodegen
+          xcodegen --version
+      - name: Generate project
+        run: xcodegen generate --spec apps/ios/project.yml
+      - name: Build and test simulator
+        run: |
+          destination=$(python3 scripts/ops/ios_destination.py)
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -destination "$destination" -derivedDataPath /tmp/language-learning-derived -resultBundlePath /tmp/LanguageLearning.xcresult CODE_SIGNING_ALLOWED=NO test
+      - name: Upload Xcode evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ios-test-results
+          path: /tmp/LanguageLearning.xcresult
+  admin:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.15.0'
+      - run: npm ci && npm run build
+        working-directory: apps/admin
+  ci-gate:
+    if: always()
+    needs: [python, ios, admin]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every applicable job
+        env:
+          RESULTS: ${{ join(needs.*.result, ',') }}
+        run: test "$RESULTS" = 'success,success,success'

@@ -477,12 +477,35 @@
     "type": "object"
   },
   "CycleCreate": {
+    "$defs": {
+      "Skill": {
+        "enum": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "title": "Skill",
+        "type": "string"
+      }
+    },
     "additionalProperties": false,
     "properties": {
       "expected_preference_revision": {
         "minimum": 0,
         "title": "Expected Preference Revision",
         "type": "integer"
+      },
+      "review_skill": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Skill"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
       },
       "sense_id": {
         "title": "Sense Id",
