@@ -36,6 +36,7 @@ export type AudioUpload = {
   checksum: string;
   duration_seconds: number;
 };
+export type EditorialSession = { actor_id: string; roles: string[] };
 export class APIError extends Error {
   constructor(
     public status: number,
@@ -94,6 +95,9 @@ export class AdminAPI {
       "/v1/admin/assets",
     );
     return Array.isArray(data) ? data : data.assets;
+  }
+  async session(): Promise<EditorialSession> {
+    return this.call<EditorialSession>("/v1/admin/session");
   }
   async reports(): Promise<Report[]> {
     const data = await this.call<Report[] | { reports: Report[] }>(
