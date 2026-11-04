@@ -186,7 +186,7 @@ struct WritingScreen:View {
                         Text(assessment["feedback"].string ?? "")
                         Text("Your first result remains unchanged if you revise.").font(.caption)
                         Button("Write a separate revision") { revisionOf=submission["id"].string;submission = .null;try? model.local.saveDraft(id:key,text:text) }
-                        NavigationLink("Report assessment problem") { ReportScreen(resourceID:submission["id"].string ?? "",kind:"assessment") }
+                        if let assessmentID=submission["assessment_id"].string { NavigationLink("Report assessment problem") { ReportScreen(resourceID:assessmentID,kind:"assessment") } }
                     }
                 }
             }

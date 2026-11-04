@@ -28,10 +28,10 @@ import XCTest
         let preferences=try await preferences()
         _=try await api("PATCH","/v1/preferences",body:["expected_revision":preferences["revision"]!,"enabled_modules":modules,"ai_consent":true,"microphone_consent":true])
     }
-    func cycle(_ modules:[String]) async throws -> String {
+    func cycle(_ modules:[String],senseID:String="demo-like-sense") async throws -> String {
         try await configure(modules)
         let preferences=try await preferences()
-        let response=try await api("POST","/v1/cycles",body:["sense_id":"demo-like-sense","expected_preference_revision":preferences["revision"]!]) as! [String:Any]
+        let response=try await api("POST","/v1/cycles",body:["sense_id":senseID,"expected_preference_revision":preferences["revision"]!]) as! [String:Any]
         return response["id"] as! String
     }
     func launchAndResume(_ skill:String) {
@@ -93,8 +93,10 @@ import XCTest
         let replacement=app.buttons["Continue with replacement"]
         XCTAssertTrue(replacement.waitForExistence(timeout:10));replacement.tap()
         XCTAssertTrue(app.staticTexts["item-position"].waitForExistence(timeout:10))
-        app.terminate();launchAndResume("reading")
-        XCTAssertTrue(app.staticTexts["item-position"].waitForExistence(timeout:10))
+        try await finishReceptive(listening:false)
+        app.terminate();app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Progress"].waitForExistence(timeout:15));app.tabBars.buttons["Progress"].tap()
+        XCTAssertTrue(app.staticTexts["Mastery scope"].waitForExistence(timeout:10))
     }
     func testWritingSubmissionPendingFeedbackAndSeparateRevision() async throws {
         _=try await cycle(["writing"]);launchAndResume("writing")
@@ -144,6 +146,64 @@ import XCTest
         for _ in 0..<12 where !save.isHittable { app.swipeUp() }
         XCTAssertTrue(save.isHittable)
         // VoiceOver physical-device traversal remains a separate release gate.
+    }
+
+    func tapVisible(_ element:XCUIElement,up:Bool=true) {
+        XCTAssertTrue(element.waitForExistence(timeout:15))
+        for _ in 0..<12 where !element.isHittable { if up { app.swipeUp() } else { app.swipeDown() } }
+        XCTAssertTrue(element.isHittable);element.tap()
+    }
+    func finishReceptive(listening:Bool) async throws {
+        for item in 0..<3 {
+            if listening {
+                tapVisible(app.buttons["Play audio"],up:false)
+                XCTAssertTrue(app.buttons["answer-0-0"].waitForExistence(timeout:15))
+            }
+            for question in 0..<3 { tapVisible(app.buttons["answer-\(question)-0"]) }
+            tapVisible(app.buttons["Submit answers"])
+            let next=app.buttons[item<2 ? "Next item" : "Complete module"]
+            tapVisible(next)
+            if item==2 {
+                XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout:10));app.alerts.buttons["OK"].tap()
+            }
+        }
+    }
+    func testCompleteAllFourStructuralModulesAgainstRealBackend() async throws {
+        let id=try await cycle(["listening","reading","speaking","writing"],senseID:"structural-tone-sense")
+        launchAndResume("listening")
+        try await finishReceptive(listening:true)
+        app.navigationBars.buttons.firstMatch.tap()
+        tapVisible(app.buttons["cycle-module-reading"])
+        try await finishReceptive(listening:false)
+        app.navigationBars.buttons.firstMatch.tap()
+        tapVisible(app.buttons["cycle-module-speaking"])
+        tapVisible(app.buttons["Start conversation"])
+        tapVisible(app.buttons["Development text transport"])
+        for response in ["Independent structural utterance one.","A distinct structural utterance two.","Third independent structural utterance."] {
+            let field=app.descendants(matching:.any).matching(identifier:"development-transcript").firstMatch
+            tapVisible(field);field.typeText(response)
+            tapVisible(app.buttons["Submit development transcript"])
+            try await Task.sleep(for:.seconds(1))
+        }
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format:"label CONTAINS 'Practice ended'")).firstMatch.waitForExistence(timeout:10))
+        app.navigationBars.buttons.firstMatch.tap()
+        tapVisible(app.buttons["cycle-module-writing"])
+        let editor=app.textViews["Writing response"];tapVisible(editor);editor.typeText("fixture-token is appropriate because this is a structural test.")
+        tapVisible(app.buttons["Submit for assessment"])
+        for _ in 0..<20 {
+            if app.staticTexts["Content and reasoning"].exists { break }
+            let poll=app.buttons["Check assessment"]
+            if poll.waitForExistence(timeout:2) { tapVisible(poll) }
+            try await Task.sleep(for:.seconds(1))
+        }
+        XCTAssertTrue(app.staticTexts["Content and reasoning"].exists)
+        let canonical=try await api("GET","/v1/cycles/"+id) as! [String:Any]
+        XCTAssertEqual(canonical["state"] as? String,"completed")
+        XCTAssertEqual(canonical["required_modules"] as? [String],["listening","reading","speaking","writing"])
+        let result=try XCTUnwrap(canonical["result"] as? [String:Any])
+        let score=try XCTUnwrap(result["score"] as? [String:Int])
+        XCTAssertEqual(score["numerator"],score["denominator"])
+        // Synthetic tone proves transport/player/state integration, never Mandarin quality.
     }
 
 }
