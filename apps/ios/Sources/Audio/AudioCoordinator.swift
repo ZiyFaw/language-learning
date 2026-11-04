@@ -43,6 +43,7 @@ import CryptoKit
         guard consent else { throw APIProblem(code:"consent_required",message:"Enable microphone and AI processing consent before recording.",retryable:false,status:403) }
         let allowed=await AVAudioApplication.requestRecordPermission()
         guard allowed else { state = .denied; throw APIProblem(code:"microphone_denied",message:"Microphone access is off. Enable it in iOS Settings; no failed attempt was recorded.",retryable:false,status:0) }
+        guard UIApplication.shared.applicationState == .active else { throw APIProblem(code:"recording_interrupted",message:"Return to the app and resume practice before recording. No result was recorded.",retryable:true,status:0) }
         stopAll()
         let session=AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord,mode:.voiceChat,options:[.defaultToSpeaker,.allowBluetooth])

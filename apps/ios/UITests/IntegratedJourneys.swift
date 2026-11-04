@@ -142,6 +142,25 @@ import XCTest
         XCTAssertEqual(score["numerator"],2);XCTAssertEqual(score["denominator"],3)
     }
 
+    func testInterruptedSpeakingPreservesCommittedUseAndRequiresResume() async throws {
+        let id=try await cycle(["speaking"]);launchAndResume("speaking")
+        tapVisible(app.buttons["Start conversation"])
+        tapVisible(app.buttons["Development text transport"])
+        let field=app.descendants(matching:.any).matching(identifier:"development-transcript").firstMatch
+        tapVisible(field);field.typeText("One independent response before interruption.")
+        tapVisible(app.buttons["Submit development transcript"])
+        XCTAssertTrue(app.staticTexts["Independent successes: 1 / 3"].waitForExistence(timeout:10))
+        app.terminate()
+        launchAndResume("speaking")
+        XCTAssertTrue(app.buttons["Resume conversation"].waitForExistence(timeout:15))
+        XCTAssertTrue(app.staticTexts["Independent successes: 1 / 3"].exists)
+        let before=try await api("GET","/v1/cycles/"+id) as! [String:Any]
+        XCTAssertEqual(before["state"] as? String,"active")
+        tapVisible(app.buttons["Resume conversation"])
+        XCTAssertTrue(app.buttons["Record response"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts["Independent successes: 1 / 3"].exists)
+    }
+
     func testLargeTypeSettingsRemainUsableWithNamedControls() async throws {
         _=try await preferences()
         app.launchArguments += ["-UIPreferredContentSizeCategoryName","UICTContentSizeCategoryAccessibilityXXXL"]
