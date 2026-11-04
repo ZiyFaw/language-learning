@@ -75,7 +75,7 @@ struct SignInView:View {
                     Text("Learn words in context").font(.largeTitle.bold())
                     Text("Build understanding across listening, reading, speaking, and writing. Choose the skills you want to practice and keep your progress across devices.")
                     AsyncButton(title:"Sign in securely") { await model.perform { try await auth.signIn() } }.buttonStyle(.borderedProminent)
-                    Notice(text:"AI practice requires your consent. Your recordings are removed after processing or within 24 hours. You can export or delete your account from Settings.")
+                    Notice(text:"AI practice requires your consent. Uploaded assessment audio is removed from our service after processing or within 24 hours. Unsent recordings stay protected on this device until sent, deleted, or signed out. You can export or delete your account from Settings.")
                     #if DEBUG
                     DisclosureGroup("Development server account") {
                         TextField("Account ID",text:$developmentSubject).textInputAutocapitalization(.never).autocorrectionDisabled().accessibilityIdentifier("development-account")

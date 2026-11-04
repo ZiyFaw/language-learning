@@ -9,6 +9,7 @@ struct DiagnosticScreen:View {
     @State private var estimate=JSON.null
     @State private var played=false
     @State private var recording:URL?
+    @State private var recordingActive=false
     @State private var sendingAudio=false
     var assets:[ContentAsset] { diagnostic["assets"].array.compactMap { try? $0.decode(ContentAsset.self) } }
     var body:some View {
@@ -40,12 +41,12 @@ struct DiagnosticScreen:View {
                     } else if asset.skill == .speaking {
                         Text("Record a short response. Recognition uncertainty asks for another recording, never a failed assessment.")
                         RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:sendingAudio) { recording=$0 }
-                        if recording != nil { AsyncButton(title:"Check speaking") { await submitAudio(asset:asset) }.disabled(sendingAudio || !model.api.online) }
+                        if recording != nil { AsyncButton(title:"Check speaking") { await submitAudio(asset:asset) }.disabled(sendingAudio || !model.api.online || recordingActive) }
                     }
                     Button("Skip this check") { index+=1;answers=[nil,nil,nil];text="";played=false }
                 }
             } else { Section { Notice(text:"Starting check finished. Recommendations are estimates, not mastery.");JSONDetails(value:estimate) } }
-        }.navigationTitle("Starting check").onDisappear { model.audio.stopAll() }
+        }.navigationTitle("Starting check").onReceive(model.audio.$state) { recordingActive=($0 == .recording) }.onDisappear { model.audio.stopAll() }
     }
     func submitAudio(asset:ContentAsset) async {
         guard let recording,let id=diagnostic["id"].string else { return }
@@ -56,7 +57,7 @@ struct DiagnosticScreen:View {
             if estimate["state"].string=="uncertain" || estimate["retry"].bool==true {
                 model.message="The recording did not support a reliable estimate. Try again; no failure was added."
             } else { index+=1 }
-            model.audio.discardRecording();self.recording=nil
+            model.audio.discardRecording(recording);self.recording=nil
         }
     }
     func submit(asset:ContentAsset) async {

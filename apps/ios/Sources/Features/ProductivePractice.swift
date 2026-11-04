@@ -18,6 +18,7 @@ struct PracticeView:View {
 }
 struct ConversationScreen:View {
     @EnvironmentObject var model:AppModel
+    @Environment(\.scenePhase) private var scenePhase
     let cycle:Cycle?
     let mode:String
     @State private var conversation=JSON.null
@@ -27,6 +28,8 @@ struct ConversationScreen:View {
     @State private var endWarning=false
     @State private var feedback=""
     @State private var recording:URL?
+    @State private var recordingActive=false
+    @State private var recoveryRequired=false
     @State private var working=false
     @State private var history=[String]()
     var key:String { "conversation:\(cycle?.id ?? "free"):\(mode)" }
@@ -68,24 +71,28 @@ struct ConversationScreen:View {
                         }
                         if mode=="free" { Button("Start another conversation") { conversation = .null;try? model.local.put(JSON.null,for:key) } }
                     } else {
-                        if conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
-                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent && conversation["state"].string == "active",working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
+                        if recoveryRequired {
+                            Notice(text:"This session was interrupted. Reconnect to restore its committed results, then resume explicitly. No result is inferred from time away.")
+                            AsyncButton(title:"Recover interrupted session") { await restore() }
+                        }
+                        if !recoveryRequired,conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
+                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent && conversation["state"].string == "active" && !recoveryRequired,working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
                         if recording != nil {
-                            AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online)
-                            Button("Delete recording",role:.destructive) { model.audio.discardRecording();recording=nil }
+                            AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online || recordingActive || recoveryRequired)
+                            Button("Delete recording",role:.destructive) { model.audio.discardRecording(recording);recording=nil }
                         }
                         if !model.api.online { Notice(text:"Voice practice needs a connection. Recording is paused; no failure has been added.",symbol:"wifi.slash") }
                         #if DEBUG
                         DisclosureGroup("Development text transport") {
                             TextField("Synthetic transcript",text:$manualText,axis:.vertical).textInputAutocapitalization(.never).accessibilityIdentifier("development-transcript")
-                            AsyncButton(title:"Submit development transcript") { await send(text:manualText,audioKey:nil) }.disabled(manualText.isEmpty)
+                            AsyncButton(title:"Submit development transcript") { await send(text:manualText,audioKey:nil) }.disabled(manualText.isEmpty || recoveryRequired || conversation["state"].string != "active")
                             Text("Testing transport only. This is not a speech assessment.").font(.caption)
                         }
                         #endif
                         HStack {
                             AsyncButton(title:"Pause") { await transition("pause") }
                             Button("End practice") { endWarning=true }
-                        }.buttonStyle(.bordered)
+                        }.buttonStyle(.bordered).disabled(recoveryRequired)
                         if mode=="free" { AsyncButton(title:"Change topic") { await send(text:"Please suggest a different topic.",audioKey:nil) } }
                     }
                 }
@@ -93,24 +100,58 @@ struct ConversationScreen:View {
             }.padding()
         }.navigationTitle(mode=="free" ? "Free conversation" : "Speaking")
         .task { await restore() }
-        .onDisappear { model.audio.stopAll();if !closed,conversation != .null { Task { await transition("pause") } } }
+        .onReceive(model.audio.$state) { recordingActive=($0 == .recording) }
+        .onDisappear { pauseForInterruption() }
+        .onChange(of:scenePhase) { _,phase in
+            if phase == .active,recoveryRequired { Task { await restore() } }
+            else if phase != .active { pauseForInterruption() }
+        }
         .confirmationDialog("End with your current result?",isPresented:$endWarning,titleVisibility:.visible) {
             Button("End practice") { Task { await transition("end") } }
             Button("Keep practicing",role:.cancel) {}
         } message: { Text(mode=="guided" ? "Ending before three independent successes records an incomplete goal. Pause instead to resume later." : "Your conversation summary will be saved.") }
     }
     func restore() async {
-        if let saved=try? model.local.get(JSON.self,for:key) {
-            conversation=saved
-            if let path=try? model.local.get(String.self,for:"recording:\(key)"),FileManager.default.fileExists(atPath:path) { recording=URL(fileURLWithPath:path) }
-            if let id=saved["id"].string { await model.perform { conversation=try await model.api.cached("/v1/conversations/\(id)") } }
+        guard let saved=try? model.local.get(JSON.self,for:key),let id=saved["id"].string else { return }
+        conversation=saved
+        recoveryRequired=saved["state"].string=="active" || ((try? model.local.get(Bool.self,for:"recovery:"+key)) ?? false)
+        if let path=try? model.local.get(String.self,for:"recording:\(key)"),FileManager.default.fileExists(atPath:path) { recording=URL(fileURLWithPath:path) }
+        if recoveryRequired { try? model.local.put(true,for:"recovery:"+key) }
+        await model.perform {
+            await model.api.flush()
+            let path="/v1/conversations/"+id
+            let remote=try await model.api.request(path)
+            if recoveryRequired,remote["state"].string=="active" {
+                let earlier=try model.local.pending(includeBlocked:true).contains { $0.path.hasPrefix(path+"/") && $0.path != path+"/recover" }
+                guard !earlier else { throw APIProblem(code:"conversation_sync_pending",message:"Synchronize the saved turn before recovering this session. Earlier results are preserved.",retryable:true,status:0) }
+                let revision=remote["revision"].int ?? 0
+                conversation=try await model.api.mutate(path+"/recover",body:.object(["expected_revision":.number(Double(revision))]),key:"recover-\(id)-\(revision)")
+            } else {
+                conversation=remote
+                if remote["state"].string != "active" {
+                    // The authoritative pause/end already fulfils any uncertain recovery request.
+                    for operation in try model.local.pending(includeBlocked:true) where operation.path==path+"/recover" { try model.local.abandon(operation.id) }
+                    model.api.refreshPending()
+                }
+            }
+            recoveryRequired=false
+            try model.local.put(false,for:"recovery:"+key)
+            try model.local.put(conversation,for:key)
         }
+    }
+    func pauseForInterruption() {
+        model.audio.stopAll()
+        guard !closed,!recoveryRequired,conversation["state"].string=="active" else { return }
+        recoveryRequired=true
+        try? model.local.put(true,for:"recovery:"+key)
+        Task { await transition("pause") }
     }
     func start() async {
         await model.perform {
             if try model.local.pending(includeBlocked:true).contains(where:{$0.path=="/v1/conversations"}) { throw APIProblem(code:"pending_creation",message:"A conversation start is awaiting synchronization. Reconnect before starting another.",retryable:true,status:0) }
             conversation=try await model.api.mutate("/v1/conversations",body:.object(["mode":.string(mode),"cycle_id":cycle.map { .string($0.id) } ?? .null,"sense_id":cycle.map { .string($0.senseId) } ?? .null,"correction_intensity":.string(correction),"duration_seconds":.number(Double(minutes*60))]))
             try model.local.put(conversation,for:key)
+            recoveryRequired=false;try model.local.put(false,for:"recovery:"+key)
         }
     }
     func sendAudio() async {
@@ -120,13 +161,13 @@ struct ConversationScreen:View {
         catch { model.message=error.localizedDescription }
     }
     func send(text:String,audioKey:String?) async {
-        guard let id=conversation["id"].string,let opportunity=conversation["opportunity_id"].string else { return }
+        guard !recoveryRequired,conversation["state"].string=="active",let id=conversation["id"].string,let opportunity=conversation["opportunity_id"].string else { return }
         await model.perform {
             conversation=try await model.api.mutate("/v1/conversations/\(id)/turns",body:.object(["expected_revision":.number(Double(conversation["revision"].int ?? 0)),"opportunity_id":.string(opportunity),"text":.string(text),"audio_key":audioKey.map(JSON.string) ?? .null]),key:"turn-\(id)-\(opportunity)")
             try model.local.put(conversation,for:key)
             feedback=conversation["feedback"].string ?? ""
             if !feedback.isEmpty { history.append(feedback) }
-            model.audio.discardRecording();recording=nil;manualText=""
+            model.audio.discardRecording(recording);recording=nil;manualText=""
             if let cycle { _=try await model.refreshCycle(cycle.id) }
         }
     }
@@ -136,6 +177,7 @@ struct ConversationScreen:View {
         await model.perform {
             conversation=try await model.api.mutate("/v1/conversations/\(id)/\(action)",body:.object(["expected_revision":.number(Double(conversation["revision"].int ?? 0))]))
             try model.local.put(conversation,for:key)
+            recoveryRequired=false;try model.local.put(false,for:"recovery:"+key)
             if let cycle { _=try await model.refreshCycle(cycle.id) }
         }
     }
@@ -156,7 +198,7 @@ struct RecordingControls:View {
             }
             if audio.state == .interrupted { Notice(text:"Recording paused after an interruption. Start a fresh recording or send the saved recording; no result was inferred.");Button("Use saved recording") { finished(audio.recordingURL) } }
             if let failure { Text(failure).font(.caption) }
-        }
+        }.onChange(of:audio.recordingURL) { _,url in finished(url) }
     }
 }
 struct WritingScreen:View {

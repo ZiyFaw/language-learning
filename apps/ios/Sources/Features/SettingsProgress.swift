@@ -6,6 +6,7 @@ struct SettingsView:View {
     @State private var initialized=false
     @State private var interests=""
     @State private var deleting=false
+    @State private var deletingRecordings=false
     @State private var exportURL:URL?
     @State private var storageBytes=0
     var body:some View {
@@ -38,7 +39,7 @@ struct SettingsView:View {
             }
             Section("Consent") {
                 Toggle("Allow third-party AI processing",isOn:$draft.aiConsent)
-                Text("Speech and writing are sent to the configured provider to tutor and assess vocabulary use. Audio is removed after processing or within 24 hours; submissions and quoted evidence are retained for 30 days. Provider retention depends on deployment configuration.").font(.caption)
+                Text("Speech and writing are sent to the configured provider to tutor and assess vocabulary use. Uploaded assessment audio is removed from our service after processing or within 24 hours; submissions and quoted evidence are retained for 30 days. Provider retention depends on deployment configuration.").font(.caption)
                 Toggle("Allow microphone practice",isOn:$draft.microphoneConsent)
                 Text("iOS asks for microphone permission only when you record. Turning it off preserves your history.").font(.caption)
             }
@@ -50,7 +51,8 @@ struct SettingsView:View {
             Section("On this device") {
                 Text("Downloaded audio: \(ByteCountFormatter.string(fromByteCount:Int64(storageBytes),countStyle:.file))")
                 Button("Remove downloaded audio",role:.destructive) { do { try model.local.clearDownloads();storageBytes=0 } catch { model.message=error.localizedDescription } }
-                Text("Drafts and unsynchronized work are never removed by cache cleanup. Drafts remain until submitted or explicitly deleted.").font(.caption)
+                Button("Delete unsent recordings",role:.destructive) { deletingRecordings=true }
+                Text("Drafts and unsent recordings are protected on this device and excluded from cache cleanup. They remain until sent, explicitly deleted, or cleared when you sign out. Local drafts are separate from uploaded assessment retention.").font(.caption)
             }
             Section("Account and privacy") {
                 AsyncButton(title:"Export my data") { await model.perform {
@@ -70,6 +72,10 @@ struct SettingsView:View {
             }.accessibilityLabel("Save preferences").accessibilityIdentifier("save-preferences")
         } }
         .task { if !initialized { draft=model.preferences;interests=draft.interests.joined(separator:", ");initialized=true };storageBytes=(try? model.local.mediaBytes()) ?? 0 }
+        .confirmationDialog("Delete recordings saved on this device?",isPresented:$deletingRecordings,titleVisibility:.visible) {
+            Button("Delete unsent recordings",role:.destructive) { model.audio.eraseAccountRecordings(model.authentication.account) }
+            Button("Keep recordings",role:.cancel) {}
+        } message: { Text("Unsent recordings cannot be recovered after deletion. Your submitted assessments and learning history stay intact.") }
         .confirmationDialog("Permanently delete your account?",isPresented:$deleting,titleVisibility:.visible) {
             Button("Delete account and local data",role:.destructive) { Task { await model.perform { _=try await model.api.mutate("/v1/account/deletion",body:.object([:]));model.signOut() } } }
             Button("Cancel",role:.cancel) {}
@@ -119,11 +125,11 @@ struct ProgressScreen:View {
     @EnvironmentObject var model:AppModel
     var body:some View {
         List {
-            Section("Mastery scope") {
+            Section {
                 LabeledContent("Mastered in selected skills",value:String(model.progress["selected_mastered_senses"].int ?? model.progress["selected_mastered_senses"].array.count))
                 LabeledContent("Mastered across all four skills",value:String(model.progress["all_four_mastered_senses"].int ?? model.progress["all_four_mastered_senses"].array.count))
                 Text("Immediate success and delayed confirmation are separate evidence. Changing selected modules never awards new mastery.").font(.caption)
-            }
+            } header: { Text("Mastery scope").accessibilityIdentifier("mastery-scope") }
             ForEach(Skill.allCases) { skill in
                 Section(skill.title+(model.preferences.enabledModules.contains(skill) ? "" : " · Inactive")) {
                     let records=model.progress["skills"].array.filter { $0["skill"].string==skill.rawValue }

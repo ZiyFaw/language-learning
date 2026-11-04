@@ -22,7 +22,6 @@ import CryptoKit
             if reason==AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue { Task { @MainActor in self?.interrupt() } }
         })
         observers.append(NotificationCenter.default.addObserver(forName:UIApplication.didEnterBackgroundNotification,object:nil,queue:.main) { [weak self] _ in Task { @MainActor in self?.interrupt() } })
-        removeExpiredRecordings()
     }
     deinit { observers.forEach(NotificationCenter.default.removeObserver); timer?.invalidate() }
     func play(_ url:URL) throws {
@@ -44,6 +43,7 @@ import CryptoKit
         guard consent else { throw APIProblem(code:"consent_required",message:"Enable microphone and AI processing consent before recording.",retryable:false,status:403) }
         let allowed=await AVAudioApplication.requestRecordPermission()
         guard allowed else { state = .denied; throw APIProblem(code:"microphone_denied",message:"Microphone access is off. Enable it in iOS Settings; no failed attempt was recorded.",retryable:false,status:0) }
+        guard UIApplication.shared.applicationState == .active else { throw APIProblem(code:"recording_interrupted",message:"Return to the app and resume practice before recording. No result was recorded.",retryable:true,status:0) }
         stopAll()
         let session=AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord,mode:.voiceChat,options:[.defaultToSpeaker,.allowBluetooth])
@@ -72,7 +72,11 @@ import CryptoKit
         playbackFinished=false;recorder?.stop();timer?.invalidate();timer=nil;player?.stop();speech.stopSpeaking(at:.immediate);state = .idle
         try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
     }
-    func discardRecording() { if let recordingURL { try? FileManager.default.removeItem(at:recordingURL) };recordingURL=nil }
+    func discardRecording(_ savedURL:URL?=nil) {
+        let target=savedURL ?? recordingURL
+        if let target { try? FileManager.default.removeItem(at:target) }
+        if target==recordingURL { recordingURL=nil }
+    }
     nonisolated func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool) {
         Task { @MainActor in self.playbackFinished=flag;self.state = flag ? .idle : .failed("Audio playback did not finish. Retry without changing your result.") }
     }
@@ -83,9 +87,5 @@ import CryptoKit
     func eraseAccountRecordings(_ account:String) {
         stopAll();recordingURL=nil
         if let directory=try? FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings").appendingPathComponent(Self.accountFolder(account)) { try? FileManager.default.removeItem(at:directory) }
-    }
-    private func removeExpiredRecordings() {
-        guard let root=try? FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings"),let files=FileManager.default.enumerator(at:root,includingPropertiesForKeys:[.creationDateKey,.isRegularFileKey]) else { return }
-        for case let file as URL in files { if let date=try? file.resourceValues(forKeys:[.creationDateKey]).creationDate,Date().timeIntervalSince(date)>86400 { try? FileManager.default.removeItem(at:file) } }
     }
 }
