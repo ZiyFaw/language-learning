@@ -27,6 +27,7 @@ struct ConversationScreen:View {
     @State private var endWarning=false
     @State private var feedback=""
     @State private var recording:URL?
+    @State private var recordingActive=false
     @State private var working=false
     @State private var history=[String]()
     var key:String { "conversation:\(cycle?.id ?? "free"):\(mode)" }
@@ -71,8 +72,8 @@ struct ConversationScreen:View {
                         if conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
                         RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent && conversation["state"].string == "active",working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
                         if recording != nil {
-                            AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online)
-                            Button("Delete recording",role:.destructive) { model.audio.discardRecording();recording=nil }
+                            AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online || recordingActive)
+                            Button("Delete recording",role:.destructive) { model.audio.discardRecording(recording);recording=nil }
                         }
                         if !model.api.online { Notice(text:"Voice practice needs a connection. Recording is paused; no failure has been added.",symbol:"wifi.slash") }
                         #if DEBUG
@@ -93,6 +94,7 @@ struct ConversationScreen:View {
             }.padding()
         }.navigationTitle(mode=="free" ? "Free conversation" : "Speaking")
         .task { await restore() }
+        .onReceive(model.audio.$state) { recordingActive=($0 == .recording) }
         .onDisappear { model.audio.stopAll();if !closed,conversation != .null { Task { await transition("pause") } } }
         .confirmationDialog("End with your current result?",isPresented:$endWarning,titleVisibility:.visible) {
             Button("End practice") { Task { await transition("end") } }
@@ -126,7 +128,7 @@ struct ConversationScreen:View {
             try model.local.put(conversation,for:key)
             feedback=conversation["feedback"].string ?? ""
             if !feedback.isEmpty { history.append(feedback) }
-            model.audio.discardRecording();recording=nil;manualText=""
+            model.audio.discardRecording(recording);recording=nil;manualText=""
             if let cycle { _=try await model.refreshCycle(cycle.id) }
         }
     }
@@ -156,7 +158,7 @@ struct RecordingControls:View {
             }
             if audio.state == .interrupted { Notice(text:"Recording paused after an interruption. Start a fresh recording or send the saved recording; no result was inferred.");Button("Use saved recording") { finished(audio.recordingURL) } }
             if let failure { Text(failure).font(.caption) }
-        }
+        }.onChange(of:audio.recordingURL) { _,url in finished(url) }
     }
 }
 struct WritingScreen:View {
