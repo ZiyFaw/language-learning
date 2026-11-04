@@ -1514,7 +1514,7 @@ def register_media(app, mutation, reader, sessions, settings, operations):
         except ValueError:
             fail("invalid_audio_duration", 422)
         audio = await request.body()
-        if not audio or len(audio) > 8 * 1024 * 1024:
+        if not audio or len(audio) > 8_000_000:
             fail("audio_size_invalid", 413)
         from services.api.app.media import inspect_audio
 
@@ -1552,7 +1552,7 @@ def register_media(app, mutation, reader, sessions, settings, operations):
         if request.headers.get("X-Microphone-Consent") != "true":
             fail("consent_required", 403)
         audio = await request.body()
-        if not audio or len(audio) > 8 * 1024 * 1024:
+        if not audio or len(audio) > 8_000_000:
             fail("audio_size_invalid", 413)
         from services.api.app.media import inspect_audio, MediaStore
 

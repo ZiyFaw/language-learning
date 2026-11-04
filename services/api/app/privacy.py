@@ -132,6 +132,7 @@ def expire_retained_data(session, *, clock=None, media_store=None):
         row.response = {"state": "receipt_expired", "effect_already_committed": True}
     for row in session.scalars(select(DiagnosticRow).where(DiagnosticRow.at < cutoff)):
         row.evidence = {"state": "retention_expired"}
+        row.state = "retention_expired"
     return counts
 
 

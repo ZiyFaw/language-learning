@@ -995,6 +995,8 @@ class Operations:
                 self.require_consent(session, actor)
                 text = payload.get("text", "")
                 if asset.skill == Skill.writing:
+                    if not isinstance(text, str) or not text.strip():
+                        fail("text_required", 422)
                     evidence = (
                         await self.ai.assess_writing(
                             row.id,
