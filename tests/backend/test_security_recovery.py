@@ -197,3 +197,35 @@ def test_deployed_database_requires_hostname_verified_tls():
         Settings(**settings, database_url="postgresql+psycopg://server/db?sslmode=verify-full").environment
         == "production"
     )
+
+
+def test_concurrent_support_resolutions_have_one_revision_winner(harness):
+    from concurrent.futures import ThreadPoolExecutor
+
+    object.__setattr__(harness.app.state.settings, "admin_subjects", ("qa-admin", "qa-admin-2"))
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    writing = harness.writing(cycle)
+    report = harness.request(
+        "POST",
+        "/v1/reports",
+        {"kind": "assessment", "resource_id": writing["assessment_id"], "reason": "Review once"},
+    )
+
+    def resolve(subject):
+        return harness.client.post(
+            f"/v1/admin/reports/{report['id']}/resolve",
+            json={"expected_revision": 0, "reason": "Invalid evidence confirmed", "invalidate": True},
+            headers={"Authorization": f"Bearer dev:{subject}", "Idempotency-Key": str(uuid4())},
+        ).status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        statuses = list(pool.map(resolve, ["qa-admin", "qa-admin-2"]))
+    assert sorted(statuses) == [200, 409]
+    with harness.app.state.sessions() as session:
+        assert (
+            session.scalar(
+                select(func.count()).select_from(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"])
+            )
+            == 2
+        )
