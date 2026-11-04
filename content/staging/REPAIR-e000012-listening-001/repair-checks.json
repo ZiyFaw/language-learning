@@ -1,0 +1,214 @@
+{
+  "job_id": "REPAIR-e000012-listening-001",
+  "check_kind": "bounded_author_repair_checks_not_independent_model_review",
+  "produced_ids": [
+    "a-000012-listening-001",
+    "a-000012-listening-002",
+    "a-000012-listening-003"
+  ],
+  "asset_checks": [
+    {
+      "asset_id": "a-000012-listening-001",
+      "revision": 2,
+      "han_characters": 47,
+      "estimated_seconds_at_180_han_per_minute_excluding_pauses": 15.67,
+      "questions": [
+        {
+          "question_id": "q1",
+          "key": "B",
+          "unique_exact_quote": "门口有两个人",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 18,
+            "end": 24
+          },
+          "target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "key": "C",
+          "unique_exact_quote": "我去开灯",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 31,
+            "end": 35
+          },
+          "target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "key": "B",
+          "unique_exact_quote": "我先拿鞋子，再开门",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 50,
+            "end": 59
+          },
+          "target_dependent": false
+        }
+      ],
+      "field_scoped_override_count": 10,
+      "override_shape_occurrence_concatenation_and_nonoverlap": "passed",
+      "status": "author_semantic_checks_passed_not_review_acceptance"
+    },
+    {
+      "asset_id": "a-000012-listening-002",
+      "revision": 2,
+      "han_characters": 49,
+      "estimated_seconds_at_180_han_per_minute_excluding_pauses": 16.33,
+      "questions": [
+        {
+          "question_id": "q1",
+          "key": "C",
+          "unique_exact_quote": "那边有人",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 22,
+            "end": 26
+          },
+          "target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "key": "C",
+          "unique_exact_quote": "我看不清",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 16,
+            "end": 20
+          },
+          "target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "key": "A",
+          "unique_exact_quote": "我拿走，你坐吧",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 54,
+            "end": 61
+          },
+          "target_dependent": false
+        }
+      ],
+      "field_scoped_override_count": 6,
+      "override_shape_occurrence_concatenation_and_nonoverlap": "passed",
+      "status": "author_semantic_checks_passed_not_review_acceptance"
+    },
+    {
+      "asset_id": "a-000012-listening-003",
+      "revision": 2,
+      "han_characters": 52,
+      "estimated_seconds_at_180_han_per_minute_excluding_pauses": 17.33,
+      "questions": [
+        {
+          "question_id": "q1",
+          "key": "A",
+          "unique_exact_quote": "是人碰到了门",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 22,
+            "end": 28
+          },
+          "target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "key": "A",
+          "unique_exact_quote": "声音不大",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 29,
+            "end": 33
+          },
+          "target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "key": "C",
+          "unique_exact_quote": "我先看看门，再去拿水",
+          "utf16_evidence_span_for_coordinator_check": {
+            "start": 54,
+            "end": 64
+          },
+          "target_dependent": false
+        }
+      ],
+      "field_scoped_override_count": 11,
+      "override_shape_occurrence_concatenation_and_nonoverlap": "passed",
+      "status": "author_semantic_checks_passed_not_review_acceptance"
+    }
+  ],
+  "repaired_findings": [
+    {
+      "id": "L001-TD",
+      "change": "Replaced redundant wind/visitor/delivery story with a dark doorway image, a neutral location proposition 门口有两个人, and parallel 两个箱子/两个人/两个花盆 choices. No third-party human pronoun, delivery activity, visitor label or excluded alternative reveals the human category.",
+      "author_mask_test": "With the source 人 replaced by an unknown category, two boxes, two people and two flowerpots are all plausible near a doorway. Shared 两个 cannot select the human option; light and shoe actions do not identify the outside category."
+    },
+    {
+      "id": "L001-ANN",
+      "change": "Exact overrides force 两+个+人 in passage, option B and explanation; 我+去 in passage/evidence-bearing quotation in the explanation where present; 把+门口+的+鞋子 in the script. Rebuilt raw support selections and left generated annotation/support lists to coordinator."
+    },
+    {
+      "id": "L001-ROLE",
+      "change": "Questions identify speakers by audible turn order; no neighbor relationship is required. Ordinal speaker phrases get field-scoped segmentation."
+    },
+    {
+      "id": "L001-BI",
+      "change": "New scenario translation aligns with checking an image. 拿鞋子 is Take the shoes in both occurrences, including the correct action answer."
+    },
+    {
+      "id": "L002-TD",
+      "change": "Replaced absent-seat-user return/errand story with 那边有人 and a polite offer of the nearby seat. Target question contrasts person/bag/flowerpot on the opposite seat; the other bag is explicitly 这边, not 那边.",
+      "author_mask_test": "With 人 hidden in 那边有_, any of a person, bag or flowerpot could explain offering a different seat. No absent he, buying water, coming back or seat-user paraphrase remains."
+    },
+    {
+      "id": "L002-ANN",
+      "change": "有+人 is forced in passage and explanatory occurrence. 留+在+座位+上 is forced in the active option. Lexical 主人 stays whole and is editorially glossed owner; 座位 remains a seat noun."
+    },
+    {
+      "id": "L002-GRAM",
+      "change": "All bag options are active descriptions sharing the owner subject, with no 被. Removed causative 让. Added contextual 看不清 potential-complement and 坐错 result-complement scaffolds, active option ellipsis and possession/吧 support."
+    },
+    {
+      "id": "L003-TD",
+      "change": "Replaced cat correction and human-only singing with the neutral event of bumping a door. 人/树枝/球 share a plausible predicate. Sound-volume and later door/water actions do not paraphrase the source category.",
+      "author_mask_test": "With 人 hidden in 是_碰到了门, a person, a tree branch and a ball can all bump a door with a quiet sound. Checking the door afterward applies to every possibility; no 谁 or singing cue remains."
+    },
+    {
+      "id": "L003-ROLE",
+      "change": "Question 3 refers to the second audible speaker; no unheard location by the window is required."
+    },
+    {
+      "id": "L003-ANN",
+      "change": "Removed stale 第一个人/有人 distractor/window-location fields. New overrides bind 是+人 and 看看+门 and audible ordinal speaker phrases only in their exact fields. 窗 has the selected editorial window gloss, with no self-referential old-variant source claim."
+    },
+    {
+      "id": "L003-BI",
+      "change": "什么碰到了门？ / What bumped against the door? has matching category-neutral scope; all options name the same kind of event participant."
+    },
+    {
+      "id": "LB-KEY-PATTERN",
+      "change": "Independent answer positions now B/C/B, C/C/A and A/A/C, each permitting repetition; no asset forces one of each letter."
+    },
+    {
+      "id": "LB-SUPPORT",
+      "change": "Selected contextual editorial vocabulary and phrase glosses across the instructions, scripts, questions, options and explanations. These carry no dictionary source_evidence. Asset source_refs retains frozen lexical provenance only. No automatic annotation status is represented as reviewed."
+    },
+    {
+      "id": "full-payload-context",
+      "change": "Added contextual 有+什么, 有+声音 or 没有+声音 overrides only where realized. Declared ordinal, numeral/classifier instruction, question, negative, modification, result/potential, invitation and sequencing constructions across full payloads."
+    },
+    {
+      "id": "repair-003-context",
+      "change": "看看门 is brief inspection plus object, not gatekeeping 看门. 是人 is identification plus free human noun. No global split of 主人, 座位 or other lexical words."
+    }
+  ],
+  "input_hash_verified": true,
+  "assets_sha256": "7e9bc7a18d2c576b866a905e69093068f163d3a9d8ef965116f8ba4121c7e036",
+  "unresolved_issues": [],
+  "required_next_actions": [
+    "Coordinator regenerate all tokens, Chinese field annotations, evidence spans, support metadata and difficulty from these raw semantic revisions using the staged contextual annotation override tool.",
+    "Inspect generated exact token senses and selected glosses; automatic annotation remains unreviewed.",
+    "Run coordinator validation and fresh independent key-free review on exact revision-2 hashes; preserve immutable revision 1.",
+    "Verify cross-modal family overlap and learner-visible support delivery within coordinator-authorized scope. Audio remains not produced."
+  ],
+  "validation_commands_run": [
+    {
+      "command": "python -m json.tool staging/REPAIR-e000012-listening-001/handoff.json /tmp/repair-e000012-listening-001-handoff.checked.json",
+      "exit_code": 0
+    }
+  ]
+}

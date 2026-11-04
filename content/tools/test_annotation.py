@@ -65,7 +65,10 @@ class AnnotationTests(unittest.TestCase):
         fields = {tuple(f['path']): f for f in output['field_annotations']}
         self.assertEqual([t['surface'] for t in fields[('payload','common_mistakes',0,'mistake')]['tokens']], ['我','去'])
         self.assertIn(('payload','common_mistakes',0,'correction'), fields)
-        self.assertNotIn(('payload','acceptable_patterns',0), fields)
+        self.assertIn(('payload','acceptable_patterns',0), fields)
+        # Mixed models cannot vanish from coverage or become valid by mere annotation.
+        import field_coverage
+        self.assertIn('mixed_model_text', {i['code'] for i in field_coverage.check_assets([output])})
     def test_invalid_overrides(self):
         good = override(['text'], '我去', ['我','去'])
         cases = [[override(['text'], '我去', ['我','去'], 3)],

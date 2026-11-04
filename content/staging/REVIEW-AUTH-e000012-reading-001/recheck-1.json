@@ -1,0 +1,480 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-001",
+  "repair_round": 1,
+  "review_method": "nonblinded_repair_recheck",
+  "reviewer": "/root/review_auth_e000012_reading_001",
+  "overall_decision": "changes_required",
+  "accepted_draft_count": 0,
+  "changes_required_count": 6,
+  "records": [
+    {
+      "asset_id": "a-000012-reading-001",
+      "revision": 2,
+      "content_sha256": "6adbd4785fa2c9aa6468b36c10e7bbd830efeaa070e355c6c14978ba2af5f84e",
+      "validate": {
+        "content_hash": "6adbd4785fa2c9aa6468b36c10e7bbd830efeaa070e355c6c14978ba2af5f84e"
+      },
+      "decision": "changes_required",
+      "source_hash_verified": true,
+      "semantic_review": "q1 A: the sign 有人 indicates human occupancy rather than objects alone; q2 A inventory and q3 C destination are correctly non-target-dependent. Human-selecting verb distractors and inconsistent initial inventory have been removed. The later available sign gives a contextual cue but does not logically establish what the initial label counted; masking the target still leaves an object-related label possible.",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "rechecked_answer": "A",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "rechecked_answer": "A",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "rechecked_answer": "C",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        }
+      ],
+      "previous_findings": [
+        {
+          "original_finding_id": "R001-target",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R001-coherence",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R001-someone",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R001-slang",
+          "status": "partially_resolved_regression_in_new_field",
+          "note": "q3 explanation fixed; new q3 prompt still has the same slang false match."
+        }
+      ],
+      "blocking_findings": [
+        {
+          "id": "RC1-001-slang-prompt",
+          "severity": "major",
+          "path": "field_annotations[path=payload.questions.2.prompt.zh].tokens",
+          "evidence": "牌子换成“空闲”后，我去哪里？: 我去[10,12) gloss=(slang) what the ...!; oh my god!; that's insane!",
+          "finding": "The earlier 我去 false lexicalization was fixed in the explanation but recurs in the new question prompt. Here 我 is the subject and 去 is the ordinary motion verb. The slang gloss and dictionary row remain actively attached to this token.",
+          "next_action": "Add a field-specific override for q3.prompt.zh: 我[10,11) + 去[11,12). Bind e000001/e000067 respectively; remove the slang exception and its evidence from this field; regenerate dependent metadata and hash.",
+          "blocks_acceptance": true
+        }
+      ],
+      "counted_unit_review": "Free noun 人 is separately represented in intended assessed occurrences.",
+      "grammar_support_review": "Revised contextual glosses and grammar exceptions cover the principal passage and payload constructions formerly flagged. Answer explanations are explicitly post-answer feedback. The concrete wrong annotations listed here still prevent acceptance.",
+      "family_review": {
+        "content_family_id": "f-000012-reading-001",
+        "assessment": "Revisions preserve their existing families. The six practical situations remain distinguishable; no direct translation/adaptation leakage established within this inspected set."
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-002",
+      "revision": 2,
+      "content_sha256": "e6df2973467e289461d5e0325fd6883a0fb1b284d194019d8f74313aabe91e94",
+      "validate": {
+        "content_hash": "e6df2973467e289461d5e0325fd6883a0fb1b284d194019d8f74313aabe91e94"
+      },
+      "decision": "changes_required",
+      "source_hash_verified": true,
+      "semantic_review": "q1 B: 拍 can apply to every candidate and 访客 is the human folder. q2 C and q3 B are correctly general comprehension. The lists share an order, but no no-repeat or exhaustive-photo rule is stated; with 人 masked, the first photographed item could repeat a later object, so exact interpretation is still needed. No standalone target-dependence rejection is made for this version.",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "rechecked_answer": "B",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "rechecked_answer": "C",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "rechecked_answer": "B",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        }
+      ],
+      "previous_findings": [
+        {
+          "original_finding_id": "R002-human",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R002-arrival",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R002-grammar",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        }
+      ],
+      "blocking_findings": [
+        {
+          "id": "RC1-002-folder-boundary",
+          "severity": "major",
+          "path": "tokens around 分存到访客",
+          "evidence": "我把照片分存到访客、货物和车辆三个文件夹: 分存 / 到访 / 客; 到访 gloss=to pay a visit",
+          "finding": "The destination marker 到 and following folder name 访客 are incorrectly combined across a word boundary into the unrelated verb 到访. This breaks the meaning of the paragraph central to q1.",
+          "next_action": "Override the exact main-text span 到访客 into 到 + 访客 (or 分存到访客 into 分存 + 到 + 访客). Retain 到 as destination marker, 访客 as visitors, and remove the false 到访 lexical exception; regenerate support lists/difficulty/hash.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "RC1-002-save-at",
+          "severity": "major",
+          "path": "field_annotations[path=payload.questions.0.prompt.zh].tokens",
+          "evidence": "第一张照片应该存在哪个文件夹？: 存在[7,9) -> e000384",
+          "finding": "This is save/store 存 followed by locative 在, not the lexical existential verb 存在. The longest-match binding obscures the folder-storage question.",
+          "next_action": "Override 存在[7,9) into 存[7,8) + 在[8,9), select contextual save/store support and the location marker, and update metadata. An equivalent natural prompt using 存到哪个文件夹 also needs correct tokenization.",
+          "blocks_acceptance": true
+        }
+      ],
+      "counted_unit_review": "Free noun 人 is separately represented in intended assessed occurrences.",
+      "grammar_support_review": "Revised contextual glosses and grammar exceptions cover the principal passage and payload constructions formerly flagged. Answer explanations are explicitly post-answer feedback. The concrete wrong annotations listed here still prevent acceptance.",
+      "family_review": {
+        "content_family_id": "f-000012-reading-002",
+        "assessment": "Revisions preserve their existing families. The six practical situations remain distinguishable; no direct translation/adaptation leakage established within this inspected set."
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-003",
+      "revision": 2,
+      "content_sha256": "a627d7beee6a3a1113d3bb0646f5da13cd94a208e6a1b59aa9ff41a52fe72c8e",
+      "validate": {
+        "content_hash": "a627d7beee6a3a1113d3bb0646f5da13cd94a208e6a1b59aa9ff41a52fe72c8e"
+      },
+      "decision": "changes_required",
+      "source_hash_verified": true,
+      "semantic_review": "q1 C: six individuals receive one card each; three groups and two families are distinct units, not individual guest totals. Without the target noun, the membership totals of groups/families do not determine the required cards. q2 B and q3 B are correctly non-target-dependent; intention and lending direction are now aligned.",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "rechecked_answer": "C",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "rechecked_answer": "B",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "rechecked_answer": "B",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        }
+      ],
+      "previous_findings": [
+        {
+          "original_finding_id": "R003-countseg",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R003-target",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R003-equivalence",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R003-evidence",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        }
+      ],
+      "blocking_findings": [
+        {
+          "id": "RC1-003-sister",
+          "severity": "major",
+          "path": "field_annotations[path=payload.questions.1.options.0.text.zh].tokens",
+          "evidence": "带信封的姐姐。: 带信封 / 的姐[3,5) / 姐; 的姐 gloss=female taxi driver",
+          "finding": "The relative-clause linker 的 is swallowed into the unrelated colloquial noun 的姐, splitting 姐姐 and teaching a false taxi-driver meaning.",
+          "next_action": "Override the span 的姐姐[3,6) into 的[3,4) + 姐姐[4,6). Use the linker plus older-sister support, remove 的姐 candidate/evidence and regenerate dependent metadata/hash.",
+          "blocks_acceptance": true
+        }
+      ],
+      "counted_unit_review": "Literal 六+个+人 and 两+个+家庭 are separated; no false 个人 supporting entry in the counted phrase.",
+      "grammar_support_review": "Revised contextual glosses and grammar exceptions cover the principal passage and payload constructions formerly flagged. Answer explanations are explicitly post-answer feedback. The concrete wrong annotations listed here still prevent acceptance.",
+      "family_review": {
+        "content_family_id": "f-000012-reading-003",
+        "assessment": "Revisions preserve their existing families. The six practical situations remain distinguishable; no direct translation/adaptation leakage established within this inspected set."
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-004",
+      "revision": 2,
+      "content_sha256": "89a8f091c1f960b99fb95549d035dc84e8a6746225e61e3deceb7b03a1dd9d0d",
+      "validate": {
+        "content_hash": "89a8f091c1f960b99fb95549d035dc84e8a6746225e61e3deceb7b03a1dd9d0d"
+      },
+      "decision": "changes_required",
+      "source_hash_verified": true,
+      "semantic_review": "q1 B: 每人一张 allocates by two individuals, whereas the one shared table and three available maps support plausible alternative units. q2 B and q3 C are valid general comprehension. Literal 一+个+人 is now correctly separated; alone and badge cues are gone.",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "rechecked_answer": "B",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "rechecked_answer": "B",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "rechecked_answer": "C",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        }
+      ],
+      "previous_findings": [
+        {
+          "original_finding_id": "R004-countseg",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R004-replyseg",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R004-desk",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R004-human",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R004-grammar",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        }
+      ],
+      "blocking_findings": [
+        {
+          "id": "RC1-004-map-boundary",
+          "severity": "major",
+          "path": "field_annotations[path=payload.questions.0.explanation.zh].tokens",
+          "evidence": "我和小林共用桌子，但纸条按人分地图，所以要拿两张。: 分地[14,16) / 图[16,17); 分地 gloss=to distribute land",
+          "finding": "The explanation means distribute maps: 分 + 地图. The incorrect longest match instead says distribute land and tears apart 地图. This corrupts the post-answer explanation of the target-based allocation.",
+          "next_action": "Override 分地图[14,17) into 分[14,15) + 地图[15,17), provide distribute/map support, remove the false 分地 exception and supporting 图 caused by it, and regenerate metadata/hash.",
+          "blocks_acceptance": true
+        }
+      ],
+      "counted_unit_review": "Literal 一+个+人 is separated; 每+人 is the allocation unit and no alone gloss is attached.",
+      "grammar_support_review": "Revised contextual glosses and grammar exceptions cover the principal passage and payload constructions formerly flagged. Answer explanations are explicitly post-answer feedback. The concrete wrong annotations listed here still prevent acceptance.",
+      "family_review": {
+        "content_family_id": "f-000012-reading-004",
+        "assessment": "Revisions preserve their existing families. The six practical situations remain distinguishable; no direct translation/adaptation leakage established within this inspected set."
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-005",
+      "revision": 2,
+      "content_sha256": "70198aa1daf7ffb15909f6e8bd2b3454bebe7af27f6b9968b3ee168111252a39",
+      "validate": {
+        "content_hash": "70198aa1daf7ffb15909f6e8bd2b3454bebe7af27f6b9968b3ee168111252a39"
+      },
+      "decision": "changes_required",
+      "source_hash_verified": true,
+      "semantic_review": "q1 A remains the unique best answer, but the >4 shortcut and sibling English target translation block its true target-dependence claim. q2 C and q3 A match the stated sequence/location. The free 人 label and 四+个+人 now have correct contextual segmentation.",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "rechecked_answer": "A",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "rechecked_answer": "C",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "rechecked_answer": "A",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        }
+      ],
+      "previous_findings": [
+        {
+          "original_finding_id": "R005-human",
+          "status": "partially_resolved_new_target_shortcut",
+          "note": "Contrived bag/category options removed; new numerical and sibling-translation shortcuts still block valid target assessment."
+        },
+        {
+          "original_finding_id": "R005-equivalence",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R005-grammar",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        }
+      ],
+      "blocking_findings": [
+        {
+          "id": "RC1-005-numeric-shortcut",
+          "severity": "major",
+          "path": "text; payload.questions[0].options; payload.questions[2].prompt.en",
+          "evidence": "门口有四个人等候，其他的还没到。; q1 options 六把 / 三把 / 四把; q3 English Where are the four people waiting?",
+          "finding": "Four participants are already waiting and others have not arrived, so the required total exceeds four. Six is the only offered answer above four; the learner need not interpret 人：六 or distinguish humans from groups. Moreover, q3 directly translates 四个人 as four people, exposing the target lexical phrase within the same visible question set. Thus q1 target_dependent=true still fails the intended assessment boundary.",
+          "next_action": "Remove the lower-bound shortcut: omit the arrivals count or make it lower than at least two plausible registered totals. Replace the sibling q3 phrase that translates 人 with a general sequence/location item. Rerun the target-masking check on all pre-answer passage/question/option material; marking q1 false alone would leave no valid target-dependent item.",
+          "blocks_acceptance": true
+        }
+      ],
+      "counted_unit_review": "四+个+人 and 每+个+参加者 are separated; 人：六 is the intended form label, but the item is shortcut-solvable.",
+      "grammar_support_review": "Revised contextual glosses and grammar exceptions cover the principal passage and payload constructions formerly flagged. Answer explanations are explicitly post-answer feedback. The concrete wrong annotations listed here still prevent acceptance.",
+      "family_review": {
+        "content_family_id": "f-000012-reading-005",
+        "assessment": "Revisions preserve their existing families. The six practical situations remain distinguishable; no direct translation/adaptation leakage established within this inspected set."
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-006",
+      "revision": 2,
+      "content_sha256": "cbc2149df548018221d7f2cb3df8cd827f50e8e0e5594bb0f4654cc826bb57b8",
+      "validate": {
+        "content_hash": "cbc2149df548018221d7f2cb3df8cd827f50e8e0e5594bb0f4654cc826bb57b8"
+      },
+      "decision": "changes_required",
+      "source_hash_verified": true,
+      "semantic_review": "q1 C: both the human and kitten rest, so resting/waking selection no longer eliminates the nonhuman alternative; 人 is needed to choose the window-side phone. q2 A and q3 C are correctly non-target-dependent. English number commitments are removed. The revised muting wording is understandable with the supplied contextual scaffold.",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "rechecked_answer": "C",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "rechecked_answer": "A",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "rechecked_answer": "C",
+          "answer_supported": true,
+          "exact_unique_evidence_span": true,
+          "declared_target_dependent": false
+        }
+      ],
+      "previous_findings": [
+        {
+          "original_finding_id": "R006-human",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R006-number",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        },
+        {
+          "original_finding_id": "R006-grammar",
+          "status": "resolved_by_rewrite_or_reannotation",
+          "note": "Original faulty content or annotation removed; revised contextual interpretation checked."
+        }
+      ],
+      "blocking_findings": [
+        {
+          "id": "RC1-006-what-linker",
+          "severity": "major",
+          "path": "field_annotations[path=payload.questions.0.prompt.zh].tokens",
+          "evidence": "我先关掉什么的声音？: 什么的[4,7) gloss=and so on; and so forth; and what not",
+          "finding": "什么 is the interrogative what and 的 links the sound to its source. This is not the sentence-final/example-listing expression 什么的 meaning and so on. The incorrect dictionary gloss remains attached to the question.",
+          "next_action": "Override 什么的[4,7) into 什么[4,6) + 的[6,7), bind the question word and modifier linker, and remove the unrelated 什么的 candidate/evidence. Regenerate dependent metadata/hash.",
+          "blocks_acceptance": true
+        }
+      ],
+      "counted_unit_review": "Free noun 人 is separately represented in intended assessed occurrences.",
+      "grammar_support_review": "Revised contextual glosses and grammar exceptions cover the principal passage and payload constructions formerly flagged. Answer explanations are explicitly post-answer feedback. The concrete wrong annotations listed here still prevent acceptance.",
+      "family_review": {
+        "content_family_id": "f-000012-reading-006",
+        "assessment": "Revisions preserve their existing families. The six practical situations remain distinguishable; no direct translation/adaptation leakage established within this inspected set."
+      }
+    }
+  ],
+  "shared_previous_findings": [
+    {
+      "original_finding_id": "COMMON-answer-order",
+      "status": "resolved",
+      "evidence": "Revised key triples AAC, BCB, CBB, BBC, ACA, CAC; the old one-of-each A/B/C rule is absent."
+    },
+    {
+      "original_finding_id": "COMMON-question-support",
+      "status": "substantially_resolved",
+      "evidence": "Revised question words, quantity units, time/location and relevant main/payload constructions receive explicit contextual scaffolds; no prior specific omitted-construction finding survives unchanged."
+    },
+    {
+      "original_finding_id": "COMMON-gloss-selection",
+      "status": "partially_resolved",
+      "evidence": "Instruction and author contextual gloss lists are concise, and editorial glosses no longer inherit unrelated rows. However automatically retrieved false-candidate glosses persist in the newly identified fields; the exact blockers list them."
+    }
+  ],
+  "checks_performed": [
+    "Verified both full-source SHA256 values against assignment and all six revision-2 content hashes against validate.content_hash definition.",
+    "Read all six repaired Chinese passages, bilingual prompts/options/explanations, declared target rationales and grammar scaffolds.",
+    "Compared every prior per-asset finding with the revised semantic fields and compact tokenizations/bindings.",
+    "Used authorized full source records for exact false-match offsets, glosses and evidence lookups.",
+    "Confirmed all 18 proposed answers are uniquely supported and all evidence quotations have exact unique spans; this did not determine acceptance.",
+    "Reviewed numeral/classifier/free-noun boundaries and old/new target-dependence shortcuts, including all visible sibling questions."
+  ],
+  "original_phase_A_sha256": "231ec2d89e530c9a6e1861ac58f9686f1953b01fb4f79710c98d6b5002ce2d19",
+  "original_phase_B_sha256": "cd8c8a65065c33d772c41fbb9a1caf499cb752e6d87dc4571424aa4dd1daa3e7",
+  "original_phase_A_B_untouched": true,
+  "human_approved": false,
+  "publication_approved": false,
+  "canonical_edits": false,
+  "next_action": "Repair the six new annotation spans and the seating assessment shortcut, regenerate metadata/hashes, validate and independently recheck exact revised records."
+}

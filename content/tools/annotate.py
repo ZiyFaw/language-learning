@@ -5,13 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def u16(s):return len(s.encode('utf-16-le'))//2
 def rows(p):return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
 def write(p,rs):p.write_text(''.join(json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n' for r in rs))
-def chinese_fields(x,path=()):
- if isinstance(x,dict):
-  for k,v in x.items():
-   if isinstance(v,str) and (k in ('zh','meaning_zh') or k in ('mistake','correction') and len(path)>=3 and path[-3:-1]==('payload','common_mistakes') and type(path[-1]) is int and any('\u3400'<=c<='\u9fff' for c in v)):yield list(path+(k,)),v
-   elif isinstance(v,(list,dict)):yield from chinese_fields(v,path+(k,))
- elif isinstance(x,list):
-  for k,v in enumerate(x):yield from chinese_fields(v,path+(k,))
+from field_coverage import chinese_fields
 def prepare_overrides(asset, fields):
  """Validate every override and return code-point spans keyed by field path."""
  overrides=asset.get('annotation_overrides',[])

@@ -1,0 +1,56 @@
+{
+  "job_id": "REPAIR-e000012-listening-001",
+  "worker": "/root/repair_e000012_listening_001",
+  "produced_ids": [
+    "a-000012-listening-001",
+    "a-000012-listening-002",
+    "a-000012-listening-003"
+  ],
+  "revision": 2,
+  "lineage": "Each asset supersedes its own <id>@1; original author and reviewer paths unchanged.",
+  "families": [
+    {
+      "id": "f-000012-listening-001",
+      "asset_id": "a-000012-listening-001",
+      "scenario": {
+        "zh": "查看门外的画面",
+        "en": "Checking the image from outside the door"
+      },
+      "relationship": "Repair/adaptation of the same original family; no claim of cross-modal distinctness without coordinator comparison."
+    },
+    {
+      "id": "f-000012-listening-002",
+      "asset_id": "a-000012-listening-002",
+      "scenario": {
+        "zh": "询问对面的座位",
+        "en": "Asking about the opposite seat"
+      },
+      "relationship": "Repair/adaptation of the same original family; no claim of cross-modal distinctness without coordinator comparison."
+    },
+    {
+      "id": "f-000012-listening-003",
+      "asset_id": "a-000012-listening-003",
+      "scenario": {
+        "zh": "院子里的轻响",
+        "en": "A quiet sound in the yard"
+      },
+      "relationship": "Repair/adaptation of the same original family; no claim of cross-modal distinctness without coordinator comparison."
+    }
+  ],
+  "checks": {
+    "file": "staging/REPAIR-e000012-listening-001/repair-checks.json",
+    "result": "All bounded semantic-author and structure/quote/override checks passed; no annotation, validator or independent acceptance claim.",
+    "handoff_json_parse": "passed, python -m json.tool, exit 0"
+  },
+  "output_sha256": {
+    "assets.jsonl": "7e9bc7a18d2c576b866a905e69093068f163d3a9d8ef965116f8ba4121c7e036",
+    "repair-checks.json": "f407e2aeab9a3bcf73736db05cab27c884d3b24e058280c5a7582af5e8340943"
+  },
+  "unresolved_issues": [],
+  "limitations": [
+    "No audio produced or listened to; rate/duration is an authoring estimate.",
+    "No independent model review, human approval or publication approval.",
+    "Automatic annotation and serving-time scaffold completeness require coordinator verification."
+  ],
+  "next_step": "Root assembles and annotates these exact revision-2 semantic records, validates, then obtains fresh blind review of the changed hashes."
+}

@@ -1,0 +1,11 @@
+{
+  "context": "validate.py currently checks any supplied annotations but only requires a nonempty list for speaking, so missing Chinese model fields pass. No review or status approval may be manufactured.",
+  "author_change": "Fresh speaking revision3 will have acceptable_patterns Chinese-only strings and bilingual acceptable_pattern_examples; root needs actual string path coverage for both. Author is supplying overrides for both sets.",
+  "source_examples": [
+    "staging/REPAIR-e000012-speaking-001/assets.jsonl (legacy mixed acceptable_patterns; expect strict deficiency)",
+    "batches/production-e000012/assets.jsonl (accepted non-speaking records should be unchanged/pass)"
+  ],
+  "deliverables": "Own staging/TOOL-FIELDS-001/ only. Proposed field_coverage.py and annotate.py remain uninstalled until root review.",
+  "output_api": "check_assets(list_of_assets) -> list of issue dicts. discover_fields(asset) or chinese_fields(container,path) deterministic documented.",
+  "review_status": "Mechanical checks only; annotations remain provisional until real independent review."
+}

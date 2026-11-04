@@ -1,0 +1,61 @@
+{
+  "job_id": "AUTH-e000012-speaking-001",
+  "worker_identity": "/root/auth_e000012_speaking_001",
+  "produced_ids": [
+    "a-000012-speaking-001",
+    "a-000012-speaking-002",
+    "a-000012-speaking-003"
+  ],
+  "outputs": [
+    "assets.jsonl",
+    "author-checks.json",
+    "handoff.json"
+  ],
+  "output_sha256": {
+    "assets.jsonl": "5f4174b3541789b01abf00dd4ad71a2bd6492dd4c4f44e0229717dd448ae3818",
+    "author-checks.json": "ee1c3a7a1caeffbf938961041979c80ed932eacec8e7032c3b6107a27cf8ead9"
+  },
+  "hash_note": "Snapshot at author handoff; concurrent/later coordinator annotations can supersede assets hash. Handoff excludes a self-referential hash.",
+  "checks": {
+    "author_check_file": "author-checks.json",
+    "passed": 10,
+    "failed": 0,
+    "canonical_validation": "pending_coordinator",
+    "model_review": "pending",
+    "human_review": "pending"
+  },
+  "families": [
+    {
+      "id": "f-000012-speaking-001",
+      "asset_id": "a-000012-speaking-001",
+      "description": "Window observation: colleague cannot see outside; learner identifies human figures and reports separate gate/tree groups."
+    },
+    {
+      "id": "f-000012-speaking-002",
+      "asset_id": "a-000012-speaking-002",
+      "description": "Community rest-area help: volunteer identifies human recipients and counts separate water/chair requests."
+    },
+    {
+      "id": "f-000012-speaking-003",
+      "asset_id": "a-000012-speaking-003",
+      "description": "Group activity planning: organizer identifies human participants and reports separate painting/singing head counts."
+    }
+  ],
+  "cross_modal_overlap_note": "Productive scenario choices follow supplied family guidance; author did not inspect other modalities. Coordinator confirms separation against full planner.",
+  "unresolved_issues": [],
+  "integration_notes": [
+    "Reannotate speaking-003 payload.opportunities[0].zh: 谁参加这个活动？先不说数量。",
+    "Reannotate speaking-003 payload.acceptable_patterns[0]: 人参加。 / 人参加这个活动。",
+    "Author support glosses are contextual starting points; coordinator completes segmentation and support for every Chinese field.",
+    "Scaffold declared grammar exceptions before practice; no learner mastery is presumed."
+  ],
+  "exact_next_step": "Coordinator completes Chinese field annotations and derived metadata, runs canonical validation, then initiates fresh independent review. Author stops edits at this handoff.",
+  "restrictions_observed": {
+    "no_agents": true,
+    "no_git": true,
+    "no_remote_writes": true,
+    "no_paid_apis": true,
+    "no_audio": true,
+    "no_canonical_edits": true
+  }
+}

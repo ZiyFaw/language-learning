@@ -1,0 +1,147 @@
+{
+  "job_id": "REVIEW-PROD-WRITING-001",
+  "round": 2,
+  "review_type": "independent_linguistic_model_recheck",
+  "reviewer_identity": "/root/review_prod_writing_001",
+  "source": "staging/COORD-PROD-REPAIR-001/round2/assets.jsonl",
+  "source_sha256": "0510f199cbbe651d802486a5bf832fe13185ff935012d739aaf46d86d3e1c7c8",
+  "scope": "Bounded final recheck of writing003 revision3 against reviewed revision2: clarified Chinese grammar sentence, English equivalence, regenerated changed-field tokens/gloss exceptions and derived support metadata. No fresh receptive blind-solve claim. Earlier acceptance records remain untouched.",
+  "asset_id": "a-000012-writing-003",
+  "revision": 3,
+  "content_sha256": "a80934d0f069f5af8b77bfdd892fdf3bc90a023d236b06b0000b06720f0ddc97",
+  "hash_verified_with": "tools.validate.content_hash(full exact annotated source object)",
+  "decision": "accepted_draft",
+  "resolved_findings": [
+    {
+      "finding_id": "PW003-R1-literal-frame",
+      "status": "resolved",
+      "evidence": "payload.grammar_support.zh now ends “不用”后面加动词，表示不需要做这件事。 Quotation marks identify 不用 as the expression being explained, and 后面加动词 explicitly places the action verb after it. This agrees with the unchanged English explanation 不用 + a verb means that the action is not required here."
+    }
+  ],
+  "checks": {
+    "revision_lineage": "revision3 supersedes a-000012-writing-003@2 and cites recheck-1.json.",
+    "semantic_boundary": "Only the prescribed Chinese grammar-support sentence changed, apart from revision/lineage and its regenerated annotation/support metadata. Task, assessed target 人, reason requirements, reference and both independent rubric dimensions are unchanged.",
+    "changed_tokens": [
+      {
+        "surface": "“",
+        "start": 44,
+        "end": 45,
+        "entry_id": null,
+        "gloss": null
+      },
+      {
+        "surface": "不用",
+        "start": 45,
+        "end": 47,
+        "entry_id": "e001055",
+        "gloss": null
+      },
+      {
+        "surface": "”",
+        "start": 47,
+        "end": 48,
+        "entry_id": null,
+        "gloss": null
+      },
+      {
+        "surface": "后面",
+        "start": 48,
+        "end": 50,
+        "entry_id": "e001650",
+        "gloss": null
+      },
+      {
+        "surface": "加",
+        "start": 50,
+        "end": 51,
+        "entry_id": "e000736",
+        "gloss": null
+      },
+      {
+        "surface": "动词",
+        "start": 51,
+        "end": 53,
+        "entry_id": null,
+        "gloss": "verb"
+      },
+      {
+        "surface": "，",
+        "start": 53,
+        "end": 54,
+        "entry_id": null,
+        "gloss": null
+      },
+      {
+        "surface": "表示",
+        "start": 54,
+        "end": 56,
+        "entry_id": "e000280",
+        "gloss": null
+      },
+      {
+        "surface": "不",
+        "start": 56,
+        "end": 57,
+        "entry_id": "e000011",
+        "gloss": null
+      },
+      {
+        "surface": "需要",
+        "start": 57,
+        "end": 59,
+        "entry_id": "e000123",
+        "gloss": null
+      },
+      {
+        "surface": "做",
+        "start": 59,
+        "end": 60,
+        "entry_id": "e000080",
+        "gloss": null
+      },
+      {
+        "surface": "这",
+        "start": 60,
+        "end": 61,
+        "entry_id": "e000016",
+        "gloss": null
+      },
+      {
+        "surface": "件",
+        "start": 61,
+        "end": 62,
+        "entry_id": "e000894",
+        "gloss": null
+      },
+      {
+        "surface": "事",
+        "start": 62,
+        "end": 63,
+        "entry_id": "e000165",
+        "gloss": null
+      },
+      {
+        "surface": "。",
+        "start": 63,
+        "end": 64,
+        "entry_id": null,
+        "gloss": null
+      }
+    ],
+    "tokenization": "Changed field reviewed in full; UTF-16 token slices and concatenated coverage verified. Quoted 不用 is e001055; 后面 e001650 means after in the expression; 加 e000736 means add/place; 动词 has contextual verb gloss. Remaining 表示不需要做这件事 correctly explains lack of necessity. No idiomatic needless-to-say reading or former add-no-verb ambiguity remains.",
+    "support_metadata": "e001650 added to field/global supporting entries, required support vocabulary and frequency exceptions. Existing bilingual English access explains the whole construction; rank is not presumed knowledge. Canonical passage difficulty is appropriately unchanged.",
+    "previous_repairs_preserved": "Canonical text tokens/gloss exceptions and all other Chinese field annotations are byte-equivalent as JSON values to reviewed revision2, including literal 不用 + 说 + 人数 in expectations.",
+    "validation": "Full JSON parsed; exact source hash computed; revision/lineage checked; changed-field UTF-16 spans and coverage checked; untouched fields compared against revision2."
+  },
+  "findings": [],
+  "remaining_blocking_repairs": [],
+  "earlier_acceptance_record_sha256": {
+    "staging/REVIEW-PROD-WRITING-001/review.json": "cdbb5eff642fcdf30c7242b469fa8b7f5176ea14d5489943430f1c2c145c5087",
+    "staging/REVIEW-PROD-WRITING-001/handoff.json": "fb661f1353f078d288c53fdd4972dfc54bfbbc551b944c2abe73f17bb247baf9",
+    "staging/REVIEW-PROD-WRITING-001/recheck-1.json": "80a1b67c8b0d0561fff2956b08807a478f4ed52ba6f9fc5fc568b162e66b894f",
+    "staging/REVIEW-PROD-WRITING-001/recheck-handoff.json": "0d3988533d297cdd143f3962039cb9089dfc436cbc95ba853ff133086ed9021e"
+  },
+  "human_approved": false,
+  "publication_approved": false,
+  "pending_gates": "This accepts the exact revision3 as a model-reviewed draft. Qualified human editorial/pronunciation review, rights clearance and any required audio workflow remain separate; no human or publication approval is asserted."
+}

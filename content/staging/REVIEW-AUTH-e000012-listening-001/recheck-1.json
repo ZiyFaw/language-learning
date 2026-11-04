@@ -1,0 +1,613 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-001",
+  "reviewer": "/root/review_auth_e000012_listening_001",
+  "review_method": "nonblinded_repair_recheck",
+  "repair_round": 1,
+  "is_fresh_blind_solve": false,
+  "input_sha256": "4a2c321ba17ee061455b24204900407ffc83617bc408a79cb836746582bf742e",
+  "hash_method": "SHA256 UTF-8 compact sorted JSON excluding only status and review_refs.",
+  "source_hashes": {
+    "staging/REPAIR-e000012-listening-001/assets.jsonl": "99606bfff9f7f5318f304da5a2be246899533e46c0c276e77fe30386566bd485",
+    "staging/REPAIR-e000012-listening-004/assets.jsonl": "5d5c50e19514595f222cf40f0e5f61950d93d4f22b4d50597b58ef051045c634"
+  },
+  "summary": {
+    "assets_reviewed": 6,
+    "accepted_draft": 2,
+    "changes_required": 4,
+    "target_dependence_q1_repaired": "6/6",
+    "evidence_exact_unique": "18/18",
+    "reviewed_answers_match_keys": "18/18",
+    "exact_hashes_verified": "6/6",
+    "human_approved": false,
+    "publication_approved": false
+  },
+  "assets": [
+    {
+      "id": "a-000012-listening-001",
+      "revision": 2,
+      "content_sha256": "6aada5fa76c68b176b7cd8e6f19cb4786a0c1d6c8d03b7472583264171992cac",
+      "decision": "accepted_draft",
+      "highest_severity": null,
+      "findings": [],
+      "target_dependence": {
+        "q1": true,
+        "q2": false,
+        "q3": false,
+        "rationale": "All three q1 alternatives are 两个 + noun. A dark image, distance from a door, turning on a light and moving shoes do not determine whether the observed entities are people, boxes or flowerpots. 人 is needed to identify B; neither the numeral nor classifier discriminates the options."
+      },
+      "question_checks": [
+        {
+          "id": "q1",
+          "reviewed_answer": "B",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "门口有两个人",
+          "evidence_span": {
+            "start": 18,
+            "end": 24
+          },
+          "quote_exact_unique": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "reviewed_answer": "C",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "我去开灯",
+          "evidence_span": {
+            "start": 31,
+            "end": 35
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "reviewed_answer": "B",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "我先拿鞋子，再开门",
+          "evidence_span": {
+            "start": 50,
+            "end": 59
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        }
+      ],
+      "sense_and_patterns": "Ordinary 人 person/people core is realized and explicitly token-bound to e000012. Numeral+个+人 is realized in 001/005, with numeral and general classifier scaffolded. No 位/名 substitution or alone interpretation is taught.",
+      "repairs_confirmed": [
+        "Category-revealing paraphrases and exclusive-human predicates removed.",
+        "Speaker-order references or impersonal questions replace unspoken role referents.",
+        "Old wrong 我去/我等/把门/到了/个人/有人 segmentation patterns are removed or contextually split in the revised fields.",
+        "One-of-each key constraint removed: this exact asset key vector is B,C,B.",
+        "Questions, options and explanations have explicit contextual grammar scaffolds; 002 passive distractors were removed."
+      ],
+      "naturalness_bilingual_and_register": "Script and intended answers are coherent and natural for a fully scaffolded dialogue. Prompts/options align except for the exact issue listed above, where applicable. Receptive-only options/helpers/passengers/personnel may be more formal or lexically advanced than the target and are explicitly scaffolded.",
+      "annotation_check": {
+        "full_record_read": true,
+        "semantic_projection_equals_full_fields": true,
+        "all_token_surface_spans_checked": true,
+        "all_nonwhitespace_characters_covered": true,
+        "chinese_field_count": 17,
+        "target_main_tokens": 1,
+        "known_token_entry_senses": "Contextually inspected from supplied bindings; no blanket assertion that every automatic entry has a separately verified full sense inventory."
+      },
+      "difficulty_check": {
+        "han_characters": 47,
+        "within_45_to_90": true,
+        "estimated_seconds": 15.67,
+        "status": "Scaffolded draft; no actual learner vocabulary mastery or audio timing assumed. Remaining annotation defects, if listed, require derived metadata recomputation."
+      },
+      "content_family_id": "f-000012-listening-001",
+      "family_check": "No duplicate translation/adaptation within these six revised listening contexts; cross-modal planner comparison remains coordinator responsibility.",
+      "draft_scope": "Independent model draft review only; no human/publication/audio approval."
+    },
+    {
+      "id": "a-000012-listening-002",
+      "revision": 2,
+      "content_sha256": "2f703f0e0d98d90af1a5dfe3a7ed6ad5704d38492e6d0b0307d1ba738c9447c1",
+      "decision": "changes_required",
+      "highest_severity": "minor",
+      "findings": [
+        {
+          "id": "R1-L002-BI",
+          "severity": "minor",
+          "category": "bilingual_option_scope",
+          "evidence": {
+            "path": "payload.questions[2].options[1].text",
+            "zh": "留在座位上",
+            "en": "Leave it on the seat",
+            "question": "包的主人接着要怎么做？ / What will the bag owner do next?",
+            "problem": "With the owner as the subject, the Chinese can mean that the owner remains on the seat. It does not explicitly express leaving the bag there, which is the intended English action. The grammar scaffold calls this an active owner-subject description but supplies no omitted-object marker."
+          },
+          "next_action": "Change Chinese option B to 把包留在座位上 (and explicitly scaffold 把), or replace both languages with a simpler unambiguous parallel distractor such as 拿着包 / Hold the bag. Regenerate that field annotation and any support/grammar/difficulty metadata. The key remains A."
+        }
+      ],
+      "target_dependence": {
+        "q1": true,
+        "q2": false,
+        "q3": false,
+        "rationale": "The opposite seat can have a person, bag or flowerpot; permission to sit on this side is compatible with each alternative. The bag on this side is explicitly separate. The absent-passenger pronoun/return and q2 human paraphrase are removed. q1 now requires the human noun in 那边有人."
+      },
+      "question_checks": [
+        {
+          "id": "q1",
+          "reviewed_answer": "C",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "那边有人",
+          "evidence_span": {
+            "start": 22,
+            "end": 26
+          },
+          "quote_exact_unique": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "reviewed_answer": "C",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "我看不清",
+          "evidence_span": {
+            "start": 16,
+            "end": 20
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "reviewed_answer": "A",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "我拿走，你坐吧",
+          "evidence_span": {
+            "start": 54,
+            "end": 61
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        }
+      ],
+      "sense_and_patterns": "Ordinary 人 person/people core is realized and explicitly token-bound to e000012. Numeral+个+人 is realized in 001/005, with numeral and general classifier scaffolded. No 位/名 substitution or alone interpretation is taught.",
+      "repairs_confirmed": [
+        "Category-revealing paraphrases and exclusive-human predicates removed.",
+        "Speaker-order references or impersonal questions replace unspoken role referents.",
+        "Old wrong 我去/我等/把门/到了/个人/有人 segmentation patterns are removed or contextually split in the revised fields.",
+        "One-of-each key constraint removed: this exact asset key vector is C,C,A.",
+        "Questions, options and explanations have explicit contextual grammar scaffolds; 002 passive distractors were removed."
+      ],
+      "naturalness_bilingual_and_register": "Script and intended answers are coherent and natural for a fully scaffolded dialogue. Prompts/options align except for the exact issue listed above, where applicable. Receptive-only options/helpers/passengers/personnel may be more formal or lexically advanced than the target and are explicitly scaffolded.",
+      "annotation_check": {
+        "full_record_read": true,
+        "semantic_projection_equals_full_fields": true,
+        "all_token_surface_spans_checked": true,
+        "all_nonwhitespace_characters_covered": true,
+        "chinese_field_count": 17,
+        "target_main_tokens": 1,
+        "known_token_entry_senses": "Contextually inspected from supplied bindings; no blanket assertion that every automatic entry has a separately verified full sense inventory."
+      },
+      "difficulty_check": {
+        "han_characters": 49,
+        "within_45_to_90": true,
+        "estimated_seconds": 16.33,
+        "status": "Scaffolded draft; no actual learner vocabulary mastery or audio timing assumed. Remaining annotation defects, if listed, require derived metadata recomputation."
+      },
+      "content_family_id": "f-000012-listening-002",
+      "family_check": "No duplicate translation/adaptation within these six revised listening contexts; cross-modal planner comparison remains coordinator responsibility.",
+      "draft_scope": "Independent model draft review only; no human/publication/audio approval."
+    },
+    {
+      "id": "a-000012-listening-003",
+      "revision": 2,
+      "content_sha256": "2d87a1decebf69ceb602fb26fc0d6574474cc795ff32a31be79ce1ab7d111f6d",
+      "decision": "accepted_draft",
+      "highest_severity": null,
+      "findings": [],
+      "target_dependence": {
+        "q1": true,
+        "q2": false,
+        "q3": false,
+        "rationale": "A person, branch or ball can each bump against a door and make a quiet sound. Singing, cat denial and the 谁 prompt cue are gone. Checking the door and getting water do not independently identify the source. q1 now requires 人."
+      },
+      "question_checks": [
+        {
+          "id": "q1",
+          "reviewed_answer": "A",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "是人碰到了门",
+          "evidence_span": {
+            "start": 22,
+            "end": 28
+          },
+          "quote_exact_unique": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "reviewed_answer": "A",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "声音不大",
+          "evidence_span": {
+            "start": 29,
+            "end": 33
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "reviewed_answer": "C",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "我先看看门，再去拿水",
+          "evidence_span": {
+            "start": 54,
+            "end": 64
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        }
+      ],
+      "sense_and_patterns": "Ordinary 人 person/people core is realized and explicitly token-bound to e000012. Numeral+个+人 is realized in 001/005, with numeral and general classifier scaffolded. No 位/名 substitution or alone interpretation is taught.",
+      "repairs_confirmed": [
+        "Category-revealing paraphrases and exclusive-human predicates removed.",
+        "Speaker-order references or impersonal questions replace unspoken role referents.",
+        "Old wrong 我去/我等/把门/到了/个人/有人 segmentation patterns are removed or contextually split in the revised fields.",
+        "One-of-each key constraint removed: this exact asset key vector is A,A,C.",
+        "Questions, options and explanations have explicit contextual grammar scaffolds; 002 passive distractors were removed."
+      ],
+      "naturalness_bilingual_and_register": "Script and intended answers are coherent and natural for a fully scaffolded dialogue. Prompts/options align except for the exact issue listed above, where applicable. Receptive-only options/helpers/passengers/personnel may be more formal or lexically advanced than the target and are explicitly scaffolded.",
+      "annotation_check": {
+        "full_record_read": true,
+        "semantic_projection_equals_full_fields": true,
+        "all_token_surface_spans_checked": true,
+        "all_nonwhitespace_characters_covered": true,
+        "chinese_field_count": 17,
+        "target_main_tokens": 1,
+        "known_token_entry_senses": "Contextually inspected from supplied bindings; no blanket assertion that every automatic entry has a separately verified full sense inventory."
+      },
+      "difficulty_check": {
+        "han_characters": 52,
+        "within_45_to_90": true,
+        "estimated_seconds": 17.33,
+        "status": "Scaffolded draft; no actual learner vocabulary mastery or audio timing assumed. Remaining annotation defects, if listed, require derived metadata recomputation."
+      },
+      "content_family_id": "f-000012-listening-003",
+      "family_check": "No duplicate translation/adaptation within these six revised listening contexts; cross-modal planner comparison remains coordinator responsibility.",
+      "draft_scope": "Independent model draft review only; no human/publication/audio approval."
+    },
+    {
+      "id": "a-000012-listening-004",
+      "revision": 2,
+      "content_sha256": "f43692d5e65681080c65d774dc842b325939ce9cd5718366b09cead981fb68c1",
+      "decision": "changes_required",
+      "highest_severity": "minor",
+      "findings": [
+        {
+          "id": "R1-L004-MY",
+          "severity": "minor",
+          "category": "contextual_gloss",
+          "evidence": {
+            "path": "text",
+            "start": 3,
+            "end": 5,
+            "surface": "我的",
+            "gloss": "mine",
+            "context": "我的车门打不开",
+            "problem": "The phrase is prenominal my car door, whereas mine is a standalone English possessive. The same surface was correctly mine in asset002 是我的, but this is a different syntactic context."
+          },
+          "next_action": "Use contextual my in asset004 payload.author_support_glosses and this token/exception, or split 我+的 and keep the possessive-linker scaffold. Leave asset002 是我的 correctly glossed mine. Reassemble and return the changed exact hash."
+        }
+      ],
+      "target_dependence": {
+        "q1": true,
+        "q2": false,
+        "q3": false,
+        "rationale": "An inability to repair today could follow from missing tools, helpers or available parking; tomorrow timing and placement do not select the resource category. Understanding 人 in 缺人 distinguishes helpers. Staffing scope is now explicit and does not depend on a contradiction about a helper physical location."
+      },
+      "question_checks": [
+        {
+          "id": "q1",
+          "reviewed_answer": "B",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "店里缺人",
+          "evidence_span": {
+            "start": 18,
+            "end": 22
+          },
+          "quote_exact_unique": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "reviewed_answer": "B",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "车先放在门口",
+          "evidence_span": {
+            "start": 23,
+            "end": 29
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "reviewed_answer": "A",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "早上九点来",
+          "evidence_span": {
+            "start": 51,
+            "end": 56
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        }
+      ],
+      "sense_and_patterns": "Ordinary 人 person/people core is realized and explicitly token-bound to e000012. Numeral+个+人 is realized in 001/005, with numeral and general classifier scaffolded. No 位/名 substitution or alone interpretation is taught.",
+      "repairs_confirmed": [
+        "Category-revealing paraphrases and exclusive-human predicates removed.",
+        "Speaker-order references or impersonal questions replace unspoken role referents.",
+        "Old wrong 我去/我等/把门/到了/个人/有人 segmentation patterns are removed or contextually split in the revised fields.",
+        "One-of-each key constraint removed: this exact asset key vector is B,B,A.",
+        "Questions, options and explanations have explicit contextual grammar scaffolds; 002 passive distractors were removed."
+      ],
+      "naturalness_bilingual_and_register": "Script and intended answers are coherent and natural for a fully scaffolded dialogue. Prompts/options align except for the exact issue listed above, where applicable. Receptive-only options/helpers/passengers/personnel may be more formal or lexically advanced than the target and are explicitly scaffolded.",
+      "annotation_check": {
+        "full_record_read": true,
+        "semantic_projection_equals_full_fields": true,
+        "all_token_surface_spans_checked": true,
+        "all_nonwhitespace_characters_covered": true,
+        "chinese_field_count": 17,
+        "target_main_tokens": 1,
+        "known_token_entry_senses": "Contextually inspected from supplied bindings; no blanket assertion that every automatic entry has a separately verified full sense inventory."
+      },
+      "difficulty_check": {
+        "han_characters": 54,
+        "within_45_to_90": true,
+        "estimated_seconds": 18.0,
+        "status": "Scaffolded draft; no actual learner vocabulary mastery or audio timing assumed. Remaining annotation defects, if listed, require derived metadata recomputation."
+      },
+      "content_family_id": "f-000012-listening-004",
+      "family_check": "No duplicate translation/adaptation within these six revised listening contexts; cross-modal planner comparison remains coordinator responsibility.",
+      "draft_scope": "Independent model draft review only; no human/publication/audio approval."
+    },
+    {
+      "id": "a-000012-listening-005",
+      "revision": 2,
+      "content_sha256": "0b1ced766b03e35f8989e8b46abfdb242e428f0bb60aed3106e3b9307787592e",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "findings": [
+        {
+          "id": "R1-L005-LITERAL",
+          "severity": "major",
+          "category": "unselected_dictionary_senses",
+          "evidence": {
+            "path": "text",
+            "start": 54,
+            "end": 57,
+            "surface": "开后门",
+            "gloss": "to open the back door; fig. under the counter; to do a secret or dishonest deal; to let sth in by the back door",
+            "claim_type": "retrieved_gloss_candidates",
+            "problem": "The literal back-door instruction still carries irrelevant corruption/secret-deal senses as unresolved learner support. This leaves the original contextual-scaffold requirement unresolved even though the literal meaning appears first."
+          },
+          "next_action": "Select a contextual editorial gloss open the back door for the entire phrase, or override 开+后门 and use the existing literal open/back door glosses. Remove the figurative candidate exception for this occurrence, rebuild derived metadata and submit its new exact revision/hash. No script/key change is needed."
+        }
+      ],
+      "target_dependence": {
+        "q1": true,
+        "q2": false,
+        "q3": false,
+        "rationale": "A vehicle can bring luggage, food or passengers, and its parked location, building door and key information do not identify the load. 三+个 alone is compatible with nonhuman counts; 人 supplies the human category for passengers. No getting-out/waiting/pronoun paraphrase determines q1 independently."
+      },
+      "question_checks": [
+        {
+          "id": "q1",
+          "reviewed_answer": "C",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "三个人",
+          "evidence_span": {
+            "start": 15,
+            "end": 18
+          },
+          "quote_exact_unique": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "reviewed_answer": "A",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "车停在树下",
+          "evidence_span": {
+            "start": 19,
+            "end": 24
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "reviewed_answer": "A",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "在桌上",
+          "evidence_span": {
+            "start": 49,
+            "end": 52
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        }
+      ],
+      "sense_and_patterns": "Ordinary 人 person/people core is realized and explicitly token-bound to e000012. Numeral+个+人 is realized in 001/005, with numeral and general classifier scaffolded. No 位/名 substitution or alone interpretation is taught.",
+      "repairs_confirmed": [
+        "Category-revealing paraphrases and exclusive-human predicates removed.",
+        "Speaker-order references or impersonal questions replace unspoken role referents.",
+        "Old wrong 我去/我等/把门/到了/个人/有人 segmentation patterns are removed or contextually split in the revised fields.",
+        "One-of-each key constraint removed: this exact asset key vector is C,A,A.",
+        "Questions, options and explanations have explicit contextual grammar scaffolds; 002 passive distractors were removed."
+      ],
+      "naturalness_bilingual_and_register": "Script and intended answers are coherent and natural for a fully scaffolded dialogue. Prompts/options align except for the exact issue listed above, where applicable. Receptive-only options/helpers/passengers/personnel may be more formal or lexically advanced than the target and are explicitly scaffolded.",
+      "annotation_check": {
+        "full_record_read": true,
+        "semantic_projection_equals_full_fields": true,
+        "all_token_surface_spans_checked": true,
+        "all_nonwhitespace_characters_covered": true,
+        "chinese_field_count": 17,
+        "target_main_tokens": 1,
+        "known_token_entry_senses": "Contextually inspected from supplied bindings; no blanket assertion that every automatic entry has a separately verified full sense inventory."
+      },
+      "difficulty_check": {
+        "han_characters": 51,
+        "within_45_to_90": true,
+        "estimated_seconds": 17.0,
+        "status": "Scaffolded draft; no actual learner vocabulary mastery or audio timing assumed. Remaining annotation defects, if listed, require derived metadata recomputation."
+      },
+      "content_family_id": "f-000012-listening-005",
+      "family_check": "No duplicate translation/adaptation within these six revised listening contexts; cross-modal planner comparison remains coordinator responsibility.",
+      "draft_scope": "Independent model draft review only; no human/publication/audio approval."
+    },
+    {
+      "id": "a-000012-listening-006",
+      "revision": 2,
+      "content_sha256": "91e88b6760aca8cdbdf52f91156c3c1b71d767a53505fd4fa1c59f83cde5468d",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "findings": [
+        {
+          "id": "R1-L006-TIME",
+          "severity": "major",
+          "category": "contextual_segmentation",
+          "evidence": {
+            "occurrences": [
+              {
+                "path": "text",
+                "start": 58,
+                "end": 61,
+                "surface": "十分钟"
+              },
+              {
+                "path": "payload.questions[2].options[2].text.zh",
+                "start": 0,
+                "end": 3,
+                "surface": "十分钟"
+              },
+              {
+                "path": "payload.questions[2].explanation.zh",
+                "start": 3,
+                "end": 6,
+                "surface": "十分钟"
+              }
+            ],
+            "current_tokens": [
+              {
+                "surface": "十分",
+                "entry_id": "e000723"
+              },
+              {
+                "surface": "钟",
+                "entry_id": "e002710"
+              }
+            ],
+            "problem": "Ten minutes is 十 + 分钟, not the degree adverb 十分 plus clock/bell 钟. The main answer-bearing time expression and its matching choice/explanation are all misbound."
+          },
+          "next_action": "Add field-scoped overrides splitting all three occurrences into 十+分钟; resolve/gloss ten and minute(s) contextually. Rebuild supporting/required vocabulary, token offsets, exceptions and derived difficulty. Keep the intended ten-minute key C. No script rewrite is needed."
+        }
+      ],
+      "target_dependence": {
+        "q1": true,
+        "q2": false,
+        "q3": false,
+        "rationale": "Remaining goods, running machinery or people upstairs are all compatible with the independent window/light checklist and delayed door-lock plan. The human washing/coming-out paraphrases are gone. Human presence is supplied by 人 in 还有人. 人员 remains a complete lexical option noun and is not falsely counted as the bare target."
+      },
+      "question_checks": [
+        {
+          "id": "q1",
+          "reviewed_answer": "C",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "还有人",
+          "evidence_span": {
+            "start": 14,
+            "end": 17
+          },
+          "quote_exact_unique": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "reviewed_answer": "A",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "先关窗，十分钟后",
+          "evidence_span": {
+            "start": 54,
+            "end": 62
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "reviewed_answer": "C",
+          "authored_key_matches_reviewed_answer": true,
+          "evidence_quote": "十分钟后再检查一次",
+          "evidence_span": {
+            "start": 58,
+            "end": 67
+          },
+          "quote_exact_unique": true,
+          "target_dependent": false
+        }
+      ],
+      "sense_and_patterns": "Ordinary 人 person/people core is realized and explicitly token-bound to e000012. Numeral+个+人 is realized in 001/005, with numeral and general classifier scaffolded. No 位/名 substitution or alone interpretation is taught.",
+      "repairs_confirmed": [
+        "Category-revealing paraphrases and exclusive-human predicates removed.",
+        "Speaker-order references or impersonal questions replace unspoken role referents.",
+        "Old wrong 我去/我等/把门/到了/个人/有人 segmentation patterns are removed or contextually split in the revised fields.",
+        "One-of-each key constraint removed: this exact asset key vector is C,A,C.",
+        "Questions, options and explanations have explicit contextual grammar scaffolds; 002 passive distractors were removed."
+      ],
+      "naturalness_bilingual_and_register": "Script and intended answers are coherent and natural for a fully scaffolded dialogue. Prompts/options align except for the exact issue listed above, where applicable. Receptive-only options/helpers/passengers/personnel may be more formal or lexically advanced than the target and are explicitly scaffolded.",
+      "annotation_check": {
+        "full_record_read": true,
+        "semantic_projection_equals_full_fields": true,
+        "all_token_surface_spans_checked": true,
+        "all_nonwhitespace_characters_covered": true,
+        "chinese_field_count": 17,
+        "target_main_tokens": 1,
+        "known_token_entry_senses": "Contextually inspected from supplied bindings; no blanket assertion that every automatic entry has a separately verified full sense inventory."
+      },
+      "difficulty_check": {
+        "han_characters": 55,
+        "within_45_to_90": true,
+        "estimated_seconds": 18.33,
+        "status": "Scaffolded draft; no actual learner vocabulary mastery or audio timing assumed. Remaining annotation defects, if listed, require derived metadata recomputation."
+      },
+      "content_family_id": "f-000012-listening-006",
+      "family_check": "No duplicate translation/adaptation within these six revised listening contexts; cross-modal planner comparison remains coordinator responsibility.",
+      "draft_scope": "Independent model draft review only; no human/publication/audio approval."
+    }
+  ],
+  "nonblocking_annotation_note": {
+    "asset_id": "a-000012-listening-004",
+    "path": "payload.questions[1].options[1].text.zh",
+    "text": "店门口",
+    "note": "Current 店门+口 decomposition can be read as shop-door opening, but the intended lexical entrance is clearer with 店+门口 or a contextual whole-phrase shop entrance gloss. This is a support improvement; the explicit 我的=mine mismatch is the separate acceptance blocker."
+  },
+  "global_checks": [
+    "New keys are B/C/B, C/C/A, A/A/C, B/B/A, C/A/A and C/A/C: repeated positions remove the old exactly-one-of-each invariant. No fixed option cycle identified in this repaired packet.",
+    "All full source records have revision 2 and explicit lineage superseding their own revision1.",
+    "All semantic projection fields equal the corresponding full annotated records; all six content hashes match.",
+    "All canonical texts equal newline-joined turns. All main and 17 Chinese fields per asset were checked for surface/span integrity and non-whitespace coverage.",
+    "Evidence quotes all match unique exact canonical substrings, including quote boundaries that extend beyond a shorter repeated phrase where necessary.",
+    "Source references are used as lexical target provenance; no dictionary endorsement of the generated scripts is inferred."
+  ],
+  "preserved_original_artifacts": {
+    "answers_A.json": "da4117d6928ff5e569a195a18702c61209e7696257a80af27dcc475fdebbb9aa",
+    "review.json": "7550adfb59f9a77a8797c030a7a280ffa8a527e0c0b230b9b23fb644fb3bf6f9",
+    "handoff.json": "386f80a85be865d4c78d52b7a8c07243547a91eb091226b20c0ba6217e505b04"
+  },
+  "limitations": [
+    "Recheck is nonblinded and follows an earlier independent solve; it must not be labeled a new independent blind answer set.",
+    "No audio produced: pronunciation, intelligibility, actual duration and stress/voice cues still need separate review.",
+    "No human, learner-validation, publication or rights approval is provided.",
+    "Cross-modal family reservation/leakage and serving-time scaffold delivery were not checked against materials outside the authorized packet.",
+    "Full non-target dictionary sense inventories were not available; target meaning, supplied contextual glosses and identified contextual segmentation were reviewed, without blanket semantic acceptance of all automatic matches."
+  ],
+  "next_action": "Retain accepted draft decisions only for the exact hashes of 001 and 003. Repair the four listed issues, regenerate affected annotations/support metadata and hashes, and submit the changed records for a targeted nonblinded recheck. Preserve Phase A/B artifacts."
+}

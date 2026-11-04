@@ -1,0 +1,98 @@
+{
+  "job_id": "AUTH-e000012-writing-001",
+  "worker_identity": "/root/auth_e000012_writing_001",
+  "produced_ids": [
+    "a-000012-writing-001",
+    "a-000012-writing-002",
+    "a-000012-writing-003"
+  ],
+  "produced_outputs": {
+    "writing": 3,
+    "questions": 0,
+    "handoff": 1
+  },
+  "output_paths": [
+    "staging/AUTH-e000012-writing-001/assets.jsonl",
+    "staging/AUTH-e000012-writing-001/author-checks.json",
+    "staging/AUTH-e000012-writing-001/handoff.json"
+  ],
+  "output_sha256": {
+    "staging/AUTH-e000012-writing-001/assets.jsonl": "33bbde6921793c983788a0bd8203d0982e8e6c8e8b237c77b21503924ae96fdb",
+    "staging/AUTH-e000012-writing-001/author-checks.json": "38c34f20165a37b5cf7496464351fa60027aea101cea35fa3b03745ffd84d378"
+  },
+  "hash_scope": "The handoff itself is excluded to avoid a self-referential hash.",
+  "scenarios": [
+    {
+      "asset_id": "a-000012-writing-001",
+      "content_family_id": "f-000012-writing-001",
+      "scenario": "A shared craft room needs a rule separating stored boxes from the passage used by people.",
+      "causal_structure": "Explain a spatial rule through physical obstruction and access.",
+      "assessed_patterns": [
+        "p000009"
+      ],
+      "human_reference": "人 as people walking through the room.",
+      "cross_modal_overlap_status": "Coordinator comparison pending; distinctness is not asserted solely from the family ID."
+    },
+    {
+      "asset_id": "a-000012-writing-002",
+      "content_family_id": "f-000012-writing-002",
+      "scenario": "Four participants choose seats while planning a walking route from a shared paper map.",
+      "causal_structure": "Justify seating through access to a common visual resource and joint discussion.",
+      "assessed_patterns": [
+        "p000009",
+        "p000010"
+      ],
+      "human_reference": "四个人 literally counts four human participants with numeral + 个 + 人; no alone reading.",
+      "cross_modal_overlap_status": "Coordinator comparison pending; distinctness is not asserted solely from the family ID."
+    },
+    {
+      "asset_id": "a-000012-writing-003",
+      "content_family_id": "f-000012-writing-003",
+      "scenario": "Visitors at a park entrance have new path questions after rain, but an automatic notice only repeats fixed hours.",
+      "causal_structure": "Explain a need for responsive human help through the limits of a fixed notice.",
+      "assessed_patterns": [
+        "p000009"
+      ],
+      "human_reference": "人 as a human helper or human visitors, with a meaningful free-noun use required.",
+      "cross_modal_overlap_status": "Coordinator comparison pending; distinctness is not asserted solely from the family ID."
+    }
+  ],
+  "scoring_contract": {
+    "dimensions": [
+      "content",
+      "usage"
+    ],
+    "scale": [
+      0,
+      1,
+      2
+    ],
+    "absent_required_reason_content": 0,
+    "stated_thin_or_unclear_reason_may_receive_content": 1,
+    "unrelated_grammar": "No third dimension; target usage is assessed independently of content."
+  },
+  "source_scope": "cedict-20261103 supports the frozen lexical meaning/classifier evidence only. All situations, references, criteria and support wording are authored development material, not source-endorsed or approved gold.",
+  "checks": {
+    "report": "staging/AUTH-e000012-writing-001/author-checks.json",
+    "count": 15,
+    "failed": 0,
+    "canonical_annotation_run": false,
+    "canonical_validation_run": false,
+    "receptive_question_checks": "Not applicable: this writing job produces no questions."
+  },
+  "review_state": {
+    "mechanical": "pending_coordinator_assembly",
+    "model_review": "pending",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "unresolved_issues": [],
+  "remaining_required_work": [
+    "Coordinator adds tokens, all Chinese field annotations, gloss bindings, evidence/derived measurements and difficulty.",
+    "Coordinator checks family overlap against the other modalities and confirms explicit support coverage.",
+    "Coordinator runs canonical validation, then supplies a fresh reviewer a key-free projection before revealing hidden reference/scoring material.",
+    "Model review and human review remain pending; no publication or canonical acceptance is claimed."
+  ],
+  "next_step": "Read these three staged semantic records into coordinator assembly; preserve text exactly during annotation, bind p000009 for all three and p000010 only for 002, validate the assembled records, and route a key-free writing-task projection to a fresh reviewer before reference disclosure.",
+  "author_state": "Handoff complete; author will not edit owned outputs further."
+}

@@ -1,0 +1,60 @@
+{
+  "job_id": "TOOL-FIELDS-001",
+  "batch_id": "TOOL-FIELDS-001",
+  "role": "tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/annotate.py": "e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/checkpoint.py": "3fd624a5d5b6bd28fabb97d2a9db6a64974401015a54433a0c0b24aeb5778cd6",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "staging/TOOL-FIELDS-001/inputs.json": "711dafbce7a07e3a7b45682652b597ba2e527d8f4df0975a0556f42646bba6aa"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "tooling_files": 4,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/TOOL-FIELDS-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-FIELDS-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-FIELDS-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-FIELDS-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Close observed Chinese payload annotation coverage hole without changing existing validator/hash mid-flight. Deliver under own staging proposed field_coverage.py, annotate.py patch/replacement, test_field_coverage.py, README.md/handoff. Shared pure enumeration of Chinese learner payload fields: existing zh/meaning_zh, Chinese common_mistakes[].mistake/correction, plus Chinese strings in speaking acceptable_patterns (array indices). English metalinguistic fields not Chinese text; prose mixtures in acceptable_patterns should fail clearly or require prior author separation, not silently skip. Chinese explicit model strings annotated by actual path even when same text in bilingual example. Include nested bilingual situation cards, reserve opportunities via zh recursion. Do not scan turn.text separately (canonical script already covers) or annotation/source metadata. All required paths must appear exactly once and text match; duplicates, missing, unknown paths fail. Validate exact UTF16 spans/coverage via independent pure checker or existing utilities, without making linguistic claims. Pure check_assets(assets) returns standard issues list of {asset_id,code,severity,message}. CLI --root/--batch supports file or directory; read-only unless --report explicit (only local) and exit nonzero on invalid. Provide annotation enumeration integration compatible with current per-asset overrides so future Chinese-only acceptable_patterns can be forced. Test omission despite nonempty fields, skipped examples, mixed English exclusion, nested cards, duplicate/stale paths, emoji UTF16, valid empty canonical speaking with complete payload. No canonical writes or validator/checkpoint changes. List baseline strict deficiencies separately; do not repair old assets or claim them valid. Root will install/check fresh outputs before acceptance and report missing legacy coverage honestly. No agents/network.",
+  "worker_identity": "/root/tool_fields_001",
+  "reserved_id_fields": []
+}

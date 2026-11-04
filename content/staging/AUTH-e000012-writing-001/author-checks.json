@@ -1,0 +1,127 @@
+{
+  "job_id": "AUTH-e000012-writing-001",
+  "scope": "Local author checks only. No independent semantic/model review or acceptance is represented. Canonical annotate.py and CLI validate.py were not run.",
+  "checks": [
+    {
+      "check": "exact_allocated_ids_and_quantity",
+      "result": "passed",
+      "detail": "Exactly the three allocated IDs appear, in allocated order."
+    },
+    {
+      "check": "target_and_type",
+      "result": "passed",
+      "detail": "Every record is writing for the frozen entry/sense."
+    },
+    {
+      "check": "pattern_ids_within_assignment",
+      "result": "passed",
+      "detail": "Only assigned p000009/p000010 are claimed; p000010 is claimed only on task 002."
+    },
+    {
+      "check": "canonical_reference_identity",
+      "result": "passed",
+      "detail": "Every nonempty canonical text equals the hidden reference_response."
+    },
+    {
+      "check": "reference_target_surface",
+      "result": "passed",
+      "detail": "All references contain 人; the only counted-human reference is the explicitly scaffolded 四个人 in 002. Surface presence alone does not establish target correctness."
+    },
+    {
+      "check": "two_scoring_dimensions",
+      "result": "passed",
+      "detail": "Each record has content and usage guidance with 0/1/2 only; no third scoring field is authored."
+    },
+    {
+      "check": "reason_and_visibility_fields",
+      "result": "passed",
+      "detail": "The zero-content rule explicitly covers an absent reason; references are marked post_submission_only."
+    },
+    {
+      "check": "writing_payload_completeness",
+      "result": "passed",
+      "detail": "All contract-required writing fields are present."
+    },
+    {
+      "check": "bilingual_visible_instructions",
+      "result": "passed",
+      "detail": "Instructions, tasks, expectations and grammar support have nonempty English/Chinese fields."
+    },
+    {
+      "check": "distinct_family_ids",
+      "result": "passed",
+      "detail": "Three distinct family IDs; cross-modal family independence remains a coordinator check."
+    },
+    {
+      "check": "support_and_grammar_declarations",
+      "result": "passed",
+      "detail": "Context glosses and explicit grammar scaffold declarations are supplied; no learner knowledge is presumed."
+    },
+    {
+      "check": "pending_statuses",
+      "result": "passed",
+      "detail": "No assembly, model, human or publication acceptance is claimed."
+    },
+    {
+      "check": "no_derived_annotations",
+      "result": "passed",
+      "detail": "Coordinator-owned annotations and measurements are omitted."
+    },
+    {
+      "check": "frozen_input_hashes",
+      "result": "passed",
+      "detail": [
+        {
+          "path": "manifests/sources.json",
+          "matches": true
+        },
+        {
+          "path": "schemas/asset.schema.json",
+          "matches": true
+        },
+        {
+          "path": "schemas/contract.md",
+          "matches": true
+        },
+        {
+          "path": "manifests/foundation.json",
+          "matches": true
+        },
+        {
+          "path": "tools/validate.py",
+          "matches": true
+        },
+        {
+          "path": "production/frozen/e000012-v1.json",
+          "matches": true
+        },
+        {
+          "path": "production/author-policy.md",
+          "matches": true
+        },
+        {
+          "path": "staging/AUTH-e000012-writing-001/inputs.json",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "check": "author_semantic_schema_projection",
+      "result": "passed",
+      "detail": {
+        "excluded_coordinator_requirements": [
+          "tokens",
+          "supporting_entry_ids",
+          "glossed_exceptions",
+          "difficulty"
+        ],
+        "errors": [],
+        "scope": "Local author-field shape only; this is not canonical validation."
+      }
+    }
+  ],
+  "local_failed_checks": 0,
+  "model_review": "pending",
+  "human_review": "pending",
+  "publication": "draft"
+}

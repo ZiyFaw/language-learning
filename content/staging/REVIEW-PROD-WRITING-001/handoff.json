@@ -1,0 +1,94 @@
+{
+  "job_id": "REVIEW-PROD-WRITING-001",
+  "worker_identity": "/root/review_prod_writing_001",
+  "state": "changes_required",
+  "outputs": [
+    "staging/REVIEW-PROD-WRITING-001/review.json",
+    "staging/REVIEW-PROD-WRITING-001/handoff.json"
+  ],
+  "assets_reviewed": 4,
+  "accepted_draft_count": 1,
+  "changes_required_count": 3,
+  "asset_decisions": [
+    {
+      "asset_id": "a-000012-writing-001",
+      "revision": 1,
+      "content_sha256": "fe63fb7e9bcde16646f47a0530103e90c852cbf12af472cb2729845b811114d0",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-writing-002",
+      "revision": 1,
+      "content_sha256": "ac4fb5e54ac06644c65c6d619b1e228e3ea2bf151bd759b1655f5aa18c60ce01",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000012-writing-003",
+      "revision": 1,
+      "content_sha256": "525c4654f8a266f87f18821beff93e01bab456a1a178a0791d6d36252df2307d",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-introduction-001",
+      "revision": 1,
+      "content_sha256": "0d7dd86937e7dd6c58dd1ec5ebc6c500985a2b85824441260de7c28ad06082e1",
+      "decision": "changes_required"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "PW001-human-route",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-writing-001"
+      ],
+      "evidence": "staging/AUTH-e000012-writing-001/assets.jsonl:1; text token a-000012-writing-001-t5 人从[7,9); payload.task.zh token field1-t28 人从[41,43); payload.expectations.zh token field2-t9 人从[12,14); each gloss=retinue; hangers-on.",
+      "next_action": "Preserve prose and add contextual split overrides for all three spans: text 人[7,8)→e000012 and 从[8,9)→e000054; payload.task.zh 人[41,42) and 从[42,43); payload.expectations.zh 人[12,13) and 从[13,14). Explain 从 as from/through the route. Remove the retinue gloss and rebuild glossed_exceptions, support IDs and difficulty metadata. Bind any renewed review to the repaired revision and validate.content_hash."
+    },
+    {
+      "id": "PW001-refer-use",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-writing-001"
+      ],
+      "evidence": "staging/AUTH-e000012-writing-001/assets.jsonl:1; payload.expectations.zh: “人”指使用房间的人。; field2-t22 指使[31,33) gloss=to incite; to prompt (sb to do sth), followed by 用[33,34).",
+      "next_action": "Override 指使用[31,34) as 指[31,32)→e000575 (refer to) + 使用[32,34)→e000136 (use). Preserve the sentence. Remove the incitement gloss from this field and rebuild derived annotations/support metadata."
+    },
+    {
+      "id": "PW003-no-headcount",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-writing-003"
+      ],
+      "evidence": "staging/AUTH-e000012-writing-001/assets.jsonl:3; payload.expectations.zh final clause 不用说人数。; field2-t30 不用说[42,45) gloss=needless to say; it goes without saying.",
+      "next_action": "Split 不用说[42,45) as 不用[42,44), contextual gloss do not need to, plus 说[44,45)→e000025, contextual say/state. Retain 人数[45,47)→e000962. Supply the literal 不用 + verb frame in bilingual grammar support or its explicit instructional scaffold declaration; regenerate field gloss exceptions and derived metadata."
+    },
+    {
+      "id": "PI001-planting-context",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-introduction-001"
+      ],
+      "evidence": "staging/AUTH-e000012-introduction-001/assets.jsonl:1; text t4 种花[3,5), instructions.zh field0-t13 种花[18,20), payload.example.zh field2-t4 种花[3,5); all gloss=to grow flowers; (dialect) to vaccinate; (dialect) to grow cotton. payload.usage_notes[2] explicitly teaches 种 (plant) + 花 (flowers), and author_support_glosses supplies these two pieces.",
+      "next_action": "Add contextual overrides for 种花 in all three paths, with 种[3,4)/花[4,5) in text and example, and 种[18,19)/花[19,20) in instructions. Bind to valid entries if available or use the existing contextual glosses to plant; zhòng in this sentence and flowers; huā. Remove vaccination/cotton gloss candidates from realized annotations and regenerate derived support metadata. Keep the correct sentence, translation and pinyin."
+    },
+    {
+      "id": "PI001-cue-gloss",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-introduction-001"
+      ],
+      "evidence": "staging/AUTH-e000012-introduction-001/assets.jsonl:1; instructions.zh 借助英文提示; field0-t8 提示[11,13) has an unselected verb/noun list: to point out; to remind ...; suggestion; tip; reminder; notice.",
+      "next_action": "Narrow this occurrence to contextual noun gloss cues; help (the English support). Do not present unrelated reminder/notice senses as this instruction’s interpretation."
+    }
+  ],
+  "next_action": "Repair the listed contextual annotations in a separately authorized author/coordinator pass; increment/rebind affected immutable revisions and hashes, rerun mechanical validation, and independently re-review repaired content. Writing-002 is accepted as a model-reviewed draft at its exact listed hash.",
+  "human_approval": false,
+  "publication_approval": false,
+  "validation": [
+    "All six envelope input hashes match.",
+    "All four full annotated source content hashes match via tools.validate.content_hash.",
+    "Compact semantic projections match exact source fields.",
+    "Output JSON parse checks completed."
+  ]
+}

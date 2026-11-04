@@ -1,0 +1,63 @@
+{
+  "job_id": "AUTH-e000012-listening-007",
+  "produced_asset_ids": [
+    "a-000012-listening-007",
+    "a-000012-listening-008",
+    "a-000012-listening-009"
+  ],
+  "produced_counts": {
+    "listening": 3,
+    "questions": 9,
+    "handoff": 1
+  },
+  "output_files": [
+    {
+      "path": "staging/AUTH-e000012-listening-007/assets.jsonl",
+      "sha256": "95ac30ca8974a4454a2c3387d64f410d72b9dd3da0143a470cd9cb64d15cc0f0"
+    },
+    {
+      "path": "staging/AUTH-e000012-listening-007/author-checks.json",
+      "sha256": "b33c75cd9d334d7b2f574da078a4c546c0b00d18c263e81fbd7dd495db832f15"
+    }
+  ],
+  "checks_performed": [
+    "exact three allocated IDs and families",
+    "three questions per listening asset",
+    "bilingual prompts, options and explanations; A/B/C key membership",
+    "three distinct exact unique quotations per asset",
+    "newline joined turns and known speaker IDs",
+    "45–90 Han local script budget and 180 Han/min estimated timing",
+    "free noun 人 realization with p000009 only",
+    "no target-form/English alignment in pre-answer questions or options",
+    "field-scoped override shape, surface occurrence and concatenation",
+    "all pre-answer text/question/option material explicitly inventoried and masking rationale written"
+  ],
+  "actual_result": "All stated local assertions passed. Mechanical integration, blind semantic review and human review remain pending.",
+  "families": [
+    {
+      "asset_id": "a-000012-listening-007",
+      "family_id": "f-000012-listening-007",
+      "description": "Rehearsal diagnosis of how a cardboard stage panel was moved; distinguish manual propulsion from two operating mechanisms, then manage audible sound."
+    },
+    {
+      "asset_id": "a-000012-listening-008",
+      "family_id": "f-000012-listening-008",
+      "description": "Packing-yard referent selection: choose one of identical boxes by the adjacent entity, move it behind a vehicle, then seal a different box."
+    },
+    {
+      "asset_id": "a-000012-listening-009",
+      "family_id": "f-000012-listening-009",
+      "description": "Household biscuit sorting: apply an intended-consumer restriction to a serving plan, defer opening another box, and mark the first box to avoid confusion."
+    }
+  ],
+  "source_scope": "Frozen cedict-20261103 evidence for 人 s000006 only; generated dialogue, contextual glosses and grammatical scaffolds are editorial, not dictionary quotations.",
+  "unresolved_issues": [],
+  "next_step": "Coordinator assembles derived tokens, field annotations, exact evidence spans, supporting entries and 180-Han/min duration. Verify field-scoped override decisions and contextual gloss selection, run mechanical validation, then give a fresh reviewer a key-free projection for blind solving and target-masking review. Do not expose explanations, keys or author-checks to the blind solver.",
+  "status": {
+    "generation": "authored",
+    "mechanical": "pending",
+    "model_review": "pending",
+    "human_review": "pending",
+    "publication": "draft"
+  }
+}

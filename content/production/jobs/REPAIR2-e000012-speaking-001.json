@@ -1,0 +1,82 @@
+{
+  "job_id": "REPAIR2-e000012-speaking-001",
+  "batch_id": "REPAIR2-e000012-speaking-001",
+  "role": "linguistic_repair",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "production/author-policy.md": "7034ff21940e87066159837b18d75cdbb43b7d5d5e3f1489e763b314bc171e9a",
+    "staging/REPAIR-e000012-speaking-001/assets.jsonl": "88b5c75cae5d09bd8cf06b36d6d33c8fa67f8579c84d35fc332168f39f920ccb",
+    "staging/REVIEW-PROD-SPEAKING-001/review.json": "302eccee5b903a2f66933576ff7b57796bad721c75a7b60197f436780ba46e59",
+    "staging/REPAIR2-e000012-speaking-001/inputs.json": "2d2b37c71988e800d8cb218201412d79ee281d0e0f869aaaf06cdbe208ce0b81"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-speaking-001",
+    "a-000012-speaking-002",
+    "a-000012-speaking-003"
+  ],
+  "required_outputs": {
+    "speaking": 3,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/REPAIR2-e000012-speaking-001/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 5664,
+      "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+      "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REPAIR2-e000012-speaking-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REPAIR2-e000012-speaking-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REPAIR2-e000012-speaking-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Repair all three speaking briefs using exact supplied independent review findings, revision2 ->3. This is first repair after independent speaking review (earlier revision was mechanical format repair). Preserve all source files. Fix each targeted annotation boundary with field-scoped overrides and natural bilingual wording; repair awkward models without adding unscaffolded target grammar. Models remain hidden until after learner attempt; scoring stays application-owned, assisted repeats never independent. Coordinator also found unequal Chinese/English situation information: current Chinese opportunity prompts lack the essential scene/card details present in English. Provide bilingual instructions and structured situation cards with digits/brief labels so Chinese-only flow has the same information without displaying a full Mandarin answer. Do not infer app image support; text/digits only. Make acceptable_patterns strings contain Chinese models only; move English commentary to separately named English metadata. Add bilingual equivalent model examples under acceptable_pattern_examples [{zh,en}] so their complete Chinese payload can be annotated without English letters being treated as Chinese. Preserve intended counts, task-specific vs ungrammatical mistake distinctions, and no classifier alternatives. Add required numeral scaffold for reserve situations. All additional Chinese instructions/prompts/examples must remain natural and covered by local overrides when needed. Write semantic assets.jsonl,repair-checks.json,handoff.json only under own staging; root recomputes all derived data and fresh recheck follows. No canonical/schema/registry edits or agents.",
+  "worker_identity": "/root/repair2_e000012_speaking_001",
+  "reserved_id_fields": []
+}

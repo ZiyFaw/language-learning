@@ -1,0 +1,67 @@
+{
+  "job_id": "REVIEW-LEX-0005",
+  "status": "completed_changes_required",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "review_path": "staging/REVIEW-LEX-0005/review.json",
+  "review_sha256": "fbb8bc22bcc1fccdb357acb25ce99761d3fecb0087096052b4c583c968633636",
+  "reviewed_output_hashes": {
+    "staging/LEX-0005/lexicon.jsonl": "349e4c275942a84f1e0ab5857398117d55cd881bda6fd0e30fa928219384be62",
+    "staging/LEX-0005/senses.jsonl": "0067447fde9b71b51a8fb98c4900559b1eb2d8038ac450a79295b2247b8c556d",
+    "staging/LEX-0005/patterns.jsonl": "1abc69c4e1d00ec5f699c24fc93dad284df9adca85846dfcf236491b953ebc0c",
+    "staging/LEX-0005/pronunciations.jsonl": "652a06c178b519fd75233c5d672a364e6c9b4d962df9c9592369b7f383e8596f",
+    "staging/LEX-0005/freeze-proposal.json": "6a799b569e2768d4e370e9fbb04c55b19b5cd28fc80883c81c0f7dbde31aa4d2"
+  },
+  "all_input_and_evidence_hashes_verified": true,
+  "reviewed_record_revisions": {
+    "e000007": 1,
+    "s000046": 1,
+    "s000047": 1,
+    "s000048": 1,
+    "s000049": 1,
+    "p000081": 1,
+    "p000082": 1,
+    "p000083": 1,
+    "pr000025": 1
+  },
+  "entry_decisions": {
+    "e000007": "changes_required"
+  },
+  "sense_decisions": {
+    "s000046": "changes_required",
+    "s000047": "changes_required",
+    "s000048": "frozen_for_draft",
+    "s000049": "blocked_deferred"
+  },
+  "pattern_decisions": {
+    "p000081": "frozen_for_draft",
+    "p000082": "changes_required_reparent_only",
+    "p000083": "frozen_for_draft"
+  },
+  "pronunciation_decisions": {
+    "pr000025": "frozen_for_draft"
+  },
+  "unresolved_issues": [
+    {
+      "id": "RL5-01",
+      "severity": "major",
+      "affected_ids": [
+        "e000007",
+        "s000046",
+        "s000047",
+        "p000082"
+      ],
+      "evidence": "staging/LEX-0005/senses.jsonl: s000046 and s000047 both have curriculum_status=taught_draft, separate POS/objective_kind values and separate pattern ownership; both cite the identical located-at gloss. lexicon.jsonl acknowledges that they are two location objectives sharing one meaning, while freeze-proposal.json lists both as sense_id objectives.",
+      "finding": "The prose correctly distinguishes one semantic cluster from two constructions, but the active taught sense inventory still persists the two constructions as separate taught senses. No separate semantic contrast beyond predicate versus adjunct function is identified.",
+      "next_action": "Keep one active location sense s000046 with patterns p000081 and p000082; broaden its sense wording. Preserve the allocated s000047 audit trail without counting it as another taught lexical sense. Update lexicon sense links, pronunciation sense links and freeze proposal/accounting consistently. Increment changed record revisions and rehash changed outputs before targeted review.",
+      "requires_new_external_evidence": false,
+      "human_approval_required": false
+    }
+  ],
+  "next_action": "Repair single location-sense ownership and all references; submit changed record revisions/hashes for targeted verification. No new grammar source or human approval is needed for the accepted bounded constructions.",
+  "canonical_edits": false,
+  "human_approval": null,
+  "written_files": [
+    "staging/REVIEW-LEX-0005/review.json",
+    "staging/REVIEW-LEX-0005/handoff.json"
+  ]
+}

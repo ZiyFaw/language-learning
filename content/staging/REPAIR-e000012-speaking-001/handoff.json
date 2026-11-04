@@ -1,0 +1,59 @@
+{
+  "job_id": "REPAIR-e000012-speaking-001",
+  "produced_ids": [
+    "a-000012-speaking-001",
+    "a-000012-speaking-002",
+    "a-000012-speaking-003"
+  ],
+  "revision": 2,
+  "source_path": "staging/AUTH-e000012-speaking-001/assets.jsonl",
+  "source_sha256": "5f4174b3541789b01abf00dd4ad71a2bd6492dd4c4f44e0229717dd448ae3818",
+  "outputs": [
+    "assets.jsonl",
+    "author-checks.json",
+    "handoff.json"
+  ],
+  "output_sha256": {
+    "assets.jsonl": "df59ab6ea66db24b3a69009a970851a5279b522c5b9548a3f96ff57ce54d78d0",
+    "author-checks.json": "e21332c5be9cff3ce2496893a877a0d5d8fcdb4a7f964fe9ea88db726bf611b2"
+  },
+  "hash_note": "Handoff excludes its own self-referential hash.",
+  "checks": {
+    "passed": 13,
+    "failed": 0,
+    "override_count": 28,
+    "canonical_validation": "pending_coordinator",
+    "model_review": "pending",
+    "human_review": "pending"
+  },
+  "changes": [
+    "Replaced all nine mixed or abstract common_mistakes entries with concrete Chinese learner examples and Chinese corrections; English-only note_en and issue_type preserve grammatical/task distinctions.",
+    "Preserved all three scenarios, openings, opportunities, acceptable patterns and application-owned scoring/termination policy, including latest speaking003 wording.",
+    "Added 28 field-scoped contextual boundary overrides and local support glosses; the alone expression remains whole and supplies no free-noun counting evidence.",
+    "Removed calculated annotations and support/difficulty measures; revision2 supersedes each initial unreviewed revision1 without modifying it."
+  ],
+  "families": [
+    {
+      "asset_id": "a-000012-speaking-001",
+      "content_family_id": "f-000012-speaking-001",
+      "scenario": "Window observer reports separate visible human groups."
+    },
+    {
+      "asset_id": "a-000012-speaking-002",
+      "content_family_id": "f-000012-speaking-002",
+      "scenario": "Volunteer reports people needing practical help and water/chair head counts."
+    },
+    {
+      "asset_id": "a-000012-speaking-003",
+      "content_family_id": "f-000012-speaking-003",
+      "scenario": "Co-organizer reports painting/singing participant counts."
+    }
+  ],
+  "unresolved_issues": [],
+  "integration_notes": [
+    "Overrides use only exact field paths supported by the staged annotator. Acceptable-pattern template strings retain their original format and are outside its automatic Chinese-field discovery.",
+    "Correction examples and immediate repetitions are assisted, never independent learner successes.",
+    "All annotations/grammar-support integration and fresh independent linguistic review remain coordinator work."
+  ],
+  "exact_next_step": "Coordinator assembles revision2, applies scoped overrides while annotating all supported Chinese fields, validates, and obtains fresh independent review. Author stops edits after this handoff."
+}

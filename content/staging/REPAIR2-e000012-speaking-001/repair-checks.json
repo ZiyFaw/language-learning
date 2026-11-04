@@ -1,0 +1,173 @@
+{
+  "job_id": "REPAIR2-e000012-speaking-001",
+  "checks": [
+    {
+      "check": "allocated_ids_and_count",
+      "result": "passed",
+      "detail": "Exactly the three allocated speaking IDs, in allocation order."
+    },
+    {
+      "check": "revision_and_lineage",
+      "result": "passed",
+      "detail": "All records are revision 3 and supersede their exact revision-2 IDs."
+    },
+    {
+      "check": "target_family_source_preserved",
+      "result": "passed",
+      "detail": "Frozen targets, patterns, family IDs, source references, empty canonical text and grammar prerequisite IDs preserved."
+    },
+    {
+      "check": "review_status_honest",
+      "result": "passed",
+      "detail": "No mechanical/model/human approval fabricated."
+    },
+    {
+      "check": "required_bilingual_speaking_payload",
+      "result": "passed",
+      "detail": "All required semantic speaking fields and bilingual core objects present."
+    },
+    {
+      "check": "three_fresh_opportunities_and_reserve",
+      "result": "passed",
+      "detail": "Each asset has three fresh initial scenes and one explicitly supported fresh reserve scene, all with equivalent zh/en text cards."
+    },
+    {
+      "check": "a-000012-speaking-001_card_count_equivalence",
+      "result": "passed",
+      "detail": "Initial and reserve counts [2, 4, 3]; digits and brief labels supply information without full Mandarin answers."
+    },
+    {
+      "check": "a-000012-speaking-002_card_count_equivalence",
+      "result": "passed",
+      "detail": "Initial and reserve counts [3, 2, 4]; digits and brief labels supply information without full Mandarin answers."
+    },
+    {
+      "check": "a-000012-speaking-003_card_count_equivalence",
+      "result": "passed",
+      "detail": "Initial and reserve counts [4, 3, 2]; digits and brief labels supply information without full Mandarin answers."
+    },
+    {
+      "check": "pure_chinese_hidden_model_strings",
+      "result": "passed",
+      "detail": "acceptable_patterns contains only Chinese model responses and punctuation; English commentary moved to acceptable_pattern_notes_en."
+    },
+    {
+      "check": "bilingual_model_alignment",
+      "result": "passed",
+      "detail": "Every hidden model string has its own equivalent zh/en example for complete Chinese annotation."
+    },
+    {
+      "check": "models_post_attempt_only",
+      "result": "passed",
+      "detail": "Models/corrections remain hidden until the corresponding first learner attempt."
+    },
+    {
+      "check": "reviewed_bad_instruction_removed",
+      "result": "passed",
+      "detail": "SPK-R2-01/02: natural 回答 instruction, equivalent word/sentence support and no memorization requirement."
+    },
+    {
+      "check": "natural_activity_models",
+      "result": "passed",
+      "detail": "SPK-R2-06: natural uncounted presence first opportunity and group-count models/corrections; no awkward activity complements."
+    },
+    {
+      "check": "reserve_numeral_scaffold",
+      "result": "passed",
+      "detail": "SPK-R2-07: 三 for 001 and 四 for 002 explicitly available; reserve 003 also supports 两/散步."
+    },
+    {
+      "check": "scoring_authority_preserved",
+      "result": "passed",
+      "detail": "Application owns counting/termination. Immediate repetitions, corrections and prompted completions remain assisted."
+    },
+    {
+      "check": "mistake_distinctions_preserved",
+      "result": "passed",
+      "detail": "Grammatical but task-inappropriate/elliptical responses remain distinct from malformed phrases and ungrammatical counted plurals."
+    },
+    {
+      "check": "no_classifier_alternatives",
+      "result": "passed",
+      "detail": "No classifier alternative introduced in authored instructions, models or scenes."
+    },
+    {
+      "check": "exact_override_scope_occurrence_and_nonoverlap",
+      "result": "passed",
+      "detail": "82 overrides validated for exact field existence, indexed occurrence, pieces concatenation and non-overlap, including both hidden model representations."
+    },
+    {
+      "check": "source_inputs_unchanged",
+      "result": "passed",
+      "detail": "Every input hash in the job envelope still matches, including input packet and revision-2 source assets."
+    },
+    {
+      "check": "fresh_disk_source_snapshot_comparison",
+      "result": "passed",
+      "detail": "Compared all target/family/source fields, mistake issue-type distinctions and application-owned closing strategy against original revision-2 records freshly reread from unchanged inputs.json."
+    },
+    {
+      "check": "handoff_json_tool_parse",
+      "result": "passed",
+      "detail": "python -m json.tool staging/REPAIR2-e000012-speaking-001/handoff.json exited 0."
+    }
+  ],
+  "finding_disposition": [
+    {
+      "id": "SPK-R2-01",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "SPK-R2-02",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "SPK-R2-03",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "SPK-R2-04",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "SPK-R2-05",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "SPK-R2-06",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "SPK-R2-07",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "ROOT-SPK-BILINGUAL-001",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    },
+    {
+      "id": "ROOT-SPK-ANNOTATION-002",
+      "repair_status": "authored_pending_reannotation_and_independent_review"
+    }
+  ],
+  "input_sha256": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "production/author-policy.md": "7034ff21940e87066159837b18d75cdbb43b7d5d5e3f1489e763b314bc171e9a",
+    "staging/REPAIR-e000012-speaking-001/assets.jsonl": "88b5c75cae5d09bd8cf06b36d6d33c8fa67f8579c84d35fc332168f39f920ccb",
+    "staging/REVIEW-PROD-SPEAKING-001/review.json": "302eccee5b903a2f66933576ff7b57796bad721c75a7b60197f436780ba46e59",
+    "staging/REPAIR2-e000012-speaking-001/inputs.json": "2d2b37c71988e800d8cb218201412d79ee281d0e0f869aaaf06cdbe208ce0b81"
+  },
+  "output_sha256": {
+    "assets.jsonl": "16f01ae3602e0df006a42f313759d00f1338fe8751138ffd63a78fab2216590c"
+  },
+  "unresolved_issues": [],
+  "limitations": [
+    "Semantic/local override checks only; no annotate.main or validate CLI run.",
+    "Coordinator must recompute strict Chinese field coverage, tokens, UTF-16 spans and all derived scaffold/support/difficulty metadata; bare acceptable_patterns strings require enumerator coverage.",
+    "Fresh independent review and human approval remain pending."
+  ]
+}

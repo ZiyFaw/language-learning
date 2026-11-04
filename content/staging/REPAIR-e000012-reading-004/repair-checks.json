@@ -1,0 +1,223 @@
+{
+  "job_id": "REPAIR-e000012-reading-004",
+  "phase": "author_repair_round_1",
+  "review_reference": "staging/REVIEW-AUTH-e000012-reading-001/review.json",
+  "checks_scope": "Local semantic-shape, bilingual presence, key alignment, exact unique evidence, override shape/path/occurrence/non-overlap and editorial-support-span checks only. No canonical annotation, validation or independent review run.",
+  "assets_sha256": "dee4c33511070828a080265f846036e8a081b20f57035abd9ebf44b9b8e5320e",
+  "input_hashes": {
+    "inputs.json": "18eb9027e83d9a1c649a736384acd9d25ac9f4cf0f99858798bccf8db45bf033",
+    "production/jobs/REPAIR-e000012-reading-004.json": "f0d63961e8cd88fd645a5e0ae24aaf8116e9b9c263b26e5f17062e4fff9118e0",
+    "review.json": "cd8c8a65065c33d772c41fbb9a1caf499cb752e6d87dc4571424aa4dd1daa3e7",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420"
+  },
+  "results": [
+    {
+      "asset_id": "a-000012-reading-004",
+      "revision": 2,
+      "han_count": 64,
+      "question_keys": "BBC",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "unique_exact_evidence": true,
+          "start_codepoints": 0,
+          "end_codepoints": 35,
+          "target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "unique_exact_evidence": true,
+          "start_codepoints": 48,
+          "end_codepoints": 62,
+          "target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "unique_exact_evidence": true,
+          "start_codepoints": 62,
+          "end_codepoints": 75,
+          "target_dependent": false
+        }
+      ],
+      "scoped_annotation_overrides_checked": 18,
+      "supported_chinese_prose_fields": 18,
+      "support_span_coverage": "Every non-target Han character occurs within an editorial support or named-entity surface. This author check does not validate later tokenization or entry/sense selection.",
+      "content_hash": "fe86198b9e7d42d517b84a83591a9e60cd087f5a9d4b3cc19b01ae87713d6cfd"
+    },
+    {
+      "asset_id": "a-000012-reading-005",
+      "revision": 2,
+      "han_count": 67,
+      "question_keys": "ACA",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "unique_exact_evidence": true,
+          "start_codepoints": 0,
+          "end_codepoints": 53,
+          "target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "unique_exact_evidence": true,
+          "start_codepoints": 53,
+          "end_codepoints": 66,
+          "target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "unique_exact_evidence": true,
+          "start_codepoints": 20,
+          "end_codepoints": 36,
+          "target_dependent": false
+        }
+      ],
+      "scoped_annotation_overrides_checked": 17,
+      "supported_chinese_prose_fields": 18,
+      "support_span_coverage": "Every non-target Han character occurs within an editorial support or named-entity surface. This author check does not validate later tokenization or entry/sense selection.",
+      "content_hash": "8971190ff05c529a8416247780ea4b21ceee960f88243e707e03452b3210807e"
+    },
+    {
+      "asset_id": "a-000012-reading-006",
+      "revision": 2,
+      "han_count": 72,
+      "question_keys": "CAC",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "unique_exact_evidence": true,
+          "start_codepoints": 0,
+          "end_codepoints": 69,
+          "target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "unique_exact_evidence": true,
+          "start_codepoints": 19,
+          "end_codepoints": 37,
+          "target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "unique_exact_evidence": true,
+          "start_codepoints": 69,
+          "end_codepoints": 82,
+          "target_dependent": false
+        }
+      ],
+      "scoped_annotation_overrides_checked": 3,
+      "supported_chinese_prose_fields": 18,
+      "support_span_coverage": "Every non-target Han character occurs within an editorial support or named-entity surface. This author check does not validate later tokenization or entry/sense selection.",
+      "content_hash": "75f88b0237678c2260daaed7b44e5de71a604890937c9394fffefa1dc3cb3156"
+    }
+  ],
+  "proposed_finding_resolutions": [
+    {
+      "finding_id": "R004-countseg",
+      "repair": "Every remaining literal 一个人 is scoped as 一 + 个 + 人; 一个人 is not given an alone gloss. Derived legacy annotations are excluded.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R004-replyseg",
+      "repair": "Removed the purpose 来回答 explanation and its false 来回 boundary; the new explanation uses the supported ongoing pointing construction.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R004-desk",
+      "repair": "台上 is scoped 台 + 上, and 台 has editorial service desk support; no on-stage row is included in the raw repair.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R004-human",
+      "repair": "Replaced animate-object identification with per-person map allocation, contrasting two visitors, one shared table and three maps in stock.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R004-grammar",
+      "repair": "Removed unscaffolded passive 被 and purpose 来; the replacement payload grammar is explicitly supported.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R005-human",
+      "repair": "Replaced bag-as-human fiction with a realistic registration form, competing registered/group/current-arrival counts and chair preparation.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R005-equivalence",
+      "repair": "All revised Chinese/English prompts ask the same seat-count, sequence or location question.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R005-grammar",
+      "repair": "Removed 因为 and completed-action 了 from options; added explicit support for all replacement form/classifier/negation/time/question constructions.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R006-human",
+      "repair": "Both Xiaolin and a kitten rest with eyes closed; the target 人 selects the human and determines which adjacent device to mute. No animate-only alternative is used.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R006-number",
+      "repair": "The scene establishes one named human and one kitten. English explanations use Xiaolin and singular human reference; no unsupported plural resting people remains.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "R006-grammar",
+      "repair": "Removed passive 被, modal 会, 因为 and 为了; scaffolded replacement relative modifiers, location, state 着, sequence and time questions.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "COMMON-answer-order",
+      "repair": "Question keys BBC / ACA / CAC each repeat a letter, removing the per-passage A/B/C permutation constraint.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "COMMON-question-support",
+      "repair": "Audited instructions, scenario and every prompt/option/explanation; explicit wh-question support and all realized non-SVO constructions are supplied. No 吗 question remains.",
+      "acceptance": "pending independent review"
+    },
+    {
+      "finding_id": "COMMON-gloss-selection",
+      "repair": "Support glosses are concise editorial contextual decisions, including 语法=grammar, 提示=help/tip and 台=service desk. Root must honor them when choosing derived contextual support; no dictionary row is asserted for these choices.",
+      "acceptance": "pending independent review"
+    }
+  ],
+  "contextual-decisions": {
+    "scope": "Only actual matching Chinese fields and occurrences are overridden. Numeral/classifier and unit boundaries are editorial contextual segmentation decisions, not human or model-review approval.",
+    "removed_source_attachment": "Raw repairs contain no old source_evidence on contextual glosses. CEDICT remains only the frozen lexical target reference.",
+    "gloss_selection": "All author_support_glosses are editorial. Existing dictionary candidate rows must not be used as evidence for a different contextual meaning."
+  },
+  "author_target_masking_checks": [
+    {
+      "asset_id": "a-000012-reading-004",
+      "question_id": "q1",
+      "method": "Author counterfactual semantic analysis, not a blind solve or independent review. Mask all free 人 while retaining the non-target scaffolds.",
+      "analysis": "The notice supplies the only allocation unit: 每 + 人. There are two named visitors, one shared table, and three maps in stock. The intended human unit yields two; the plausible table and stock interpretations yield one and three. Non-target glosses explain 每 and numbers without translating the assessed 人. Removing 人 leaves the unit unresolved; no standing/badge cue decides it."
+    },
+    {
+      "asset_id": "a-000012-reading-005",
+      "question_id": "q1",
+      "method": "Author counterfactual semantic analysis, not a blind solve or independent review. Mask all free 人 while retaining the non-target scaffolds.",
+      "analysis": "The form records three groups and six humans, while four are currently at the entrance. The practical seat requirement is for all registered participants. 人 must identify the human count in the form; otherwise three groups, four arrivals and six unspecified units remain competing counts. The answer is not stated as a chair number. The other two questions are general comprehension."
+    },
+    {
+      "asset_id": "a-000012-reading-006",
+      "question_id": "q1",
+      "method": "Author counterfactual semantic analysis, not a blind solve or independent review. Mask all free 人 while retaining the non-target scaffolds.",
+      "analysis": "Both Xiaolin and a kitten are explicitly resting with closed eyes, and both nearby devices can make noise. Only 人 selects the human among those resting; this identifies the window and thus the phone. No waking verb eliminates the kitten, no answer says human rather than object, and the phone is not named in the muting clause. Masking 人 leaves phone versus television unresolved. The other questions are general location/time comprehension."
+    }
+  ],
+  "checks_passed": true,
+  "annotation_review": "pending coordinator assembly and independent review",
+  "unresolved_issues": []
+}

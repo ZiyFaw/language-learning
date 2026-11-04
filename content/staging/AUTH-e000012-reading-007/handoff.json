@@ -1,0 +1,114 @@
+{
+  "job_id": "AUTH-e000012-reading-007",
+  "batch_id": "AUTH-e000012-reading-007",
+  "worker_identity": "/root/auth_e000012_reading_007",
+  "produced_asset_ids": [
+    "a-000012-reading-007",
+    "a-000012-reading-008",
+    "a-000012-reading-009"
+  ],
+  "produced_family_ids": [
+    "f-000012-reading-007",
+    "f-000012-reading-008",
+    "f-000012-reading-009"
+  ],
+  "produced_counts": {
+    "reading": 3,
+    "questions": 9
+  },
+  "scenario_families": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "family_id": "f-000012-reading-007",
+      "situation": "A ferry-entrance diagram separately routes a traveler and a suitcase; a stable phone photograph preserves wind-shaken instructions.",
+      "causal_structure": "Interpret a category-specific route and coordinate two entities; a known bag route does not decide the traveler route.",
+      "exclusion_comparison": "Does not involve an arriving vehicle carrying people/goods, a counted seating arrangement, an occupancy sign, a photo-folder classification, or distributed per-person supplies."
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "family_id": "f-000012-reading-008",
+      "situation": "A street drawing for a younger brother has human figures taller than a bus; the artist uses a real street photograph before gifting it.",
+      "causal_structure": "Use human physical scale to choose a corrective visual proportion, rather than extract a count or classify the subject of a photograph.",
+      "exclusion_comparison": "No photo sorting, group seating, human staffing, or garden planting. The photograph is a reference for scale correction."
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "family_id": "f-000012-reading-009",
+      "situation": "A landscape photographer pauses after a route sign reports human presence, because the intended composition contains only mountains and clouds.",
+      "causal_structure": "Infer an interference risk to a photographic goal, then compare route choices while time allows.",
+      "exclusion_comparison": "No door camera, noise-source test, room occupancy rule, box-moving anchor, intended biscuit recipient, or photo-folder sorting."
+    }
+  ],
+  "actual_checks": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "han_characters": 74,
+      "question_count": 3,
+      "keys": [
+        "B",
+        "C",
+        "A"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "han_characters": 74,
+      "question_count": 3,
+      "keys": [
+        "C",
+        "A",
+        "A"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "han_characters": 68,
+      "question_count": 3,
+      "keys": [
+        "A",
+        "C",
+        "B"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    }
+  ],
+  "output_sha256": {
+    "assets.jsonl": "e7e19d7e7cc148faa6dc6f1bf910605518f9776d4228e02db54a6253cc7a2780",
+    "author-checks.json": "76e5dc9132f4525410a1f9fdbd2ef6c1340ef72c2c9c0015b0aea02e3c3a568e"
+  },
+  "annotation_notes": [
+    "Semantic output intentionally omits tokens, supporting_entry_ids, glossed_exceptions, difficulty measurements, field annotations and evidence spans; coordinator supplies them.",
+    "Apply only the field-scoped 三个人 and 有人 splits supplied in annotation_overrides. Do not globally split lexical compounds.",
+    "All full English passage translations, answer keys, explanations and evidence quotations require post-answer visibility.",
+    "Use authored contextual English glosses as editorial support with no transferred dictionary evidence.",
+    "Both free-noun 人 and literal numeral+个+人 refer to depicted humans in reading008; no additional lexical sense is asserted."
+  ],
+  "unresolved_issues": [],
+  "review_status": {
+    "mechanical": "pending_coordinator_validation",
+    "model_review": "pending_fresh_reviewer",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "next_step": "Coordinator assembles support bindings, UTF-16 annotations and evidence spans; run canonical mechanical validation, then supply a fresh reviewer with the complete key-free pre-answer projection before revealing keys. Fresh reviewer should blind-solve all nine questions and inspect the recorded all-material target masking and family exclusions. No author acceptance is asserted."
+}

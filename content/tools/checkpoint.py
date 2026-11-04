@@ -47,6 +47,17 @@ def main():
     legacy = read_jsonl(root / 'reviews/model.jsonl'); supplemental = read_jsonl(root / 'production/reviews/model-acceptance.jsonl'); humans = read_jsonl(root / 'reviews/human.jsonl')
     # Validator writes only reports/mechanical.json. Run publication first so the final mechanical report is draft.
     pub = validator.run(root, publication=True); draft = validator.run(root)
+    # A supplied annotation list does not establish coverage of every required
+    # Chinese payload path. Keep this check separate from the pinned base
+    # validator so active jobs retain their actual input version.
+    field_checker = root / 'tools/field_coverage.py'
+    field_issues = load(field_checker).check_assets(assets) if field_checker.exists() else []
+    write_json(root / 'reports/field-coverage.json', {'checker': 'tools/field_coverage.py' if field_checker.exists() else None, 'issue_count': len(field_issues), 'affected_assets': sorted({i['asset_id'] for i in field_issues}), 'issues': field_issues})
+    for report in (pub, draft):
+        report['issues'].extend(field_issues)
+        report['supplemental_field_coverage'] = {'checked': field_checker.exists(), 'issue_count': len(field_issues)}
+        report['mechanical_checks_passed'] = report['mechanical_checks_passed'] and not field_issues
+    write_json(root / 'reports/mechanical.json', draft)
     invalid = {i['asset_id'] for i in draft['issues'] if i.get('severity') == 'error'}
     flags = [evidence_flags(a, invalid, legacy, supplemental, humans, validator) for a in assets]
     def stats(group):

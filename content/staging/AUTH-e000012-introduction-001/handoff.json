@@ -1,0 +1,55 @@
+{
+  "job_id": "AUTH-e000012-introduction-001",
+  "produced_ids": [
+    "a-000012-introduction-001"
+  ],
+  "output_files": [
+    "staging/AUTH-e000012-introduction-001/assets.jsonl",
+    "staging/AUTH-e000012-introduction-001/author-checks.json"
+  ],
+  "output_sha256s": {
+    "assets.jsonl": "f2a72a184aedbc65af962536a37aaa88facf075721b67d8852885afafa637d81",
+    "author-checks.json": "d478b6f64d42424fe6de49d4b8039a89386b7c1a04419c095686dff413bd4103"
+  },
+  "actual_checks": {
+    "exact_allocated_ids_and_quantity": true,
+    "entry_sense_and_type": true,
+    "frozen_patterns_only_and_realized": true,
+    "example_matches_canonical_text": true,
+    "required_introduction_payload": true,
+    "bilingual_instructions_and_example": true,
+    "non_target_example_words_scaffolded": true,
+    "numeral_classifier_grammar_explicitly_scaffolded": true,
+    "no_classifier_substitution_or_alone_example": true,
+    "target_pinyin_matches_frozen_rén": true,
+    "review_states_pending": true,
+    "question_key_option_alignment": "not_applicable_introduction_no_questions",
+    "unique_exact_evidence_quotes": "not_applicable_introduction_no_questions"
+  },
+  "families": [
+    {
+      "content_family_id": "f-000012-introduction-001",
+      "scenario": "Garden illustration: three people planting flowers. Expository introduction of human reference and a three-person count phrase; no reason-selection plot.",
+      "introduction_exclusion": "Reserve the three-people-planting-flowers garden scene against receptive/productive retellings.",
+      "relationship": "New authored development example; dictionary evidence supports lexical meaning and citation pronunciation, not the fictional scene."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "intro-pronunciation-001",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-introduction-001"
+      ],
+      "evidence": "payload.example.pinyin and payload.pronunciation_notes: contextual neutral-tone ge is editorial; frozen source gives citation ge4 only.",
+      "next_action": "Independent language reviewer should verify full example pinyin, including neutral-tone ge and zhòng for planting."
+    }
+  ],
+  "status": {
+    "mechanical": "pending",
+    "model_review": "pending",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "next_step": "Coordinator assembles annotations, support metadata and derived measures, validates the assembled asset, checks family overlap, and obtains independent model review; human review and publication remain pending."
+}

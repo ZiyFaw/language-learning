@@ -1,0 +1,131 @@
+{
+  "job_id": "REVIEW-PROD-WRITING-001",
+  "round": 1,
+  "review_type": "independent_linguistic_model_recheck",
+  "reviewer_identity": "/root/review_prod_writing_001",
+  "original_review": "staging/REVIEW-PROD-WRITING-001/review.json",
+  "original_review_sha256": "cdbb5eff642fcdf30c7242b469fa8b7f5176ea14d5489943430f1c2c145c5087",
+  "original_review_preserved": true,
+  "source": "staging/COORD-PROD-REPAIR-001/assets.jsonl",
+  "source_sha256": "ba80c528f09717755e868de23998d727bf177536ad478518149d61a7a8db9a16",
+  "scope": "Complete three repaired revision2 records plus full semantic diff against previously reviewed originals. All realized Chinese fields, token bindings, gloss exceptions, grammar support and derived support metadata rechecked. This is a productive/introduction repair recheck, without a fresh receptive blind-solve claim.",
+  "assets_rechecked": 3,
+  "recheck_accepted_draft_count": 2,
+  "recheck_changes_required_count": 1,
+  "overall_decision": "changes_required",
+  "assets": [
+    {
+      "asset_id": "a-000012-writing-001",
+      "revision": 2,
+      "content_sha256": "dbcab754edf17543691e70457cafc8c873b67657ba2b34a3eac2d84a182976db",
+      "hash_verified_with": "tools.validate.content_hash(full exact annotated source object)",
+      "decision": "accepted_draft",
+      "source_line": 1,
+      "prior_findings": [
+        {
+          "finding_id": "PW001-human-route",
+          "status": "resolved",
+          "evidence": "text 人[7,8)→e000012 / 从[8,9)→e000054; payload.task.zh 人[41,42) / 从[42,43); payload.expectations.zh 人[12,13) / 从[13,14). All three compositional route analyses now match the intended meaning. No retinue/hangers-on exceptions remain."
+        },
+        {
+          "finding_id": "PW001-refer-use",
+          "status": "resolved",
+          "evidence": "payload.expectations.zh 指[31,32)→e000575 + 使用[32,34)→e000136. The incite interpretation is removed; supporting vocabulary now includes e000575."
+        }
+      ],
+      "findings": [],
+      "recheck_scope": {
+        "complete_semantic_record_read": true,
+        "all_Chinese_field_tokenizations_bindings_gloss_exceptions_reviewed": true,
+        "derived_support_and_difficulty_metadata_reviewed": true,
+        "semantic_diff_from_original": "Only revision/lineage/annotation repairs and prescribed support additions changed. Original task, target, rubric, reference, instructions and family remain semantically unchanged.",
+        "rubric_and_reference": "Two independent 0–2 dimensions remain intact; no reason content0, thin stated reason content1; post-submission reference unchanged. No extra grammar scoring dimension.",
+        "scaffolds": "Repaired tokens match the supplied contextual support; no remaining draft defect found. Entry rank is still a reference profile rather than learner mastery.",
+        "blindness": "Productive/introduction recheck; no receptive blind-solve or fresh-blindness claim."
+      }
+    },
+    {
+      "asset_id": "a-000012-writing-003",
+      "revision": 2,
+      "content_sha256": "979662bf36f392a165bd3b27da8f47c8f3d45715c10ea79298a9ef581cac509a",
+      "hash_verified_with": "tools.validate.content_hash(full exact annotated source object)",
+      "decision": "changes_required",
+      "source_line": 2,
+      "prior_findings": [
+        {
+          "finding_id": "PW003-no-headcount",
+          "status": "resolved_for_original_segmentation_defect",
+          "evidence": "payload.expectations.zh 不用[42,44)→e001055 + 说[44,45)→e000025 + 人数[45,47)→e000962; no needless-to-say exception remains. English grammar support correctly explains 不用 + a verb. The new Chinese grammar explanation introduces a separate ambiguity listed below."
+        }
+      ],
+      "findings": [
+        {
+          "id": "PW003-R1-literal-frame",
+          "severity": "major",
+          "affected_ids": [
+            "a-000012-writing-003"
+          ],
+          "evidence": "staging/COORD-PROD-REPAIR-001/assets.jsonl:2; revision2; payload.grammar_support.zh newly ends 不用加动词，表示不需要做这件事。; field token spans 不用[44,46), 加[46,47), 动词[47,49). English support says 不用 + a verb means that the action is not required here.",
+          "finding": "Without quotation or an explicit formula sign, 不用加动词 reads naturally as there is no need to add a verb. This can reverse the intended instruction to follow 不用 with an action and conflicts with the otherwise correct English frame.",
+          "next_action": "Replace only that Chinese final sentence with “不用”后面加动词，表示不需要做这件事。 (alternatively the explicit formula 不用＋动词：表示不需要做这件事。). Regenerate the full field annotations, contextual support and derived vocabulary/difficulty metadata; increment the affected revision and rebind validate.content_hash. Recheck the newly realized Chinese tokens and the bilingual explanation.",
+          "blocks_acceptance": true
+        }
+      ],
+      "recheck_scope": {
+        "complete_semantic_record_read": true,
+        "all_Chinese_field_tokenizations_bindings_gloss_exceptions_reviewed": true,
+        "derived_support_and_difficulty_metadata_reviewed": true,
+        "semantic_diff_from_original": "Only revision/lineage/annotation repairs and prescribed support additions changed. Original task, target, rubric, reference, instructions and family remain semantically unchanged.",
+        "rubric_and_reference": "Two independent 0–2 dimensions remain intact; no reason content0, thin stated reason content1; post-submission reference unchanged. No extra grammar scoring dimension.",
+        "scaffolds": "Contextual repair bindings and author support are adequate, except the listed new Chinese explanation ambiguity.",
+        "blindness": "Productive/introduction recheck; no receptive blind-solve or fresh-blindness claim."
+      }
+    },
+    {
+      "asset_id": "a-000012-introduction-001",
+      "revision": 2,
+      "content_sha256": "80cce7da3cbe8e060fa31d88cbff45ea0918f05cdcf39f0727a445ec9ec3392f",
+      "hash_verified_with": "tools.validate.content_hash(full exact annotated source object)",
+      "decision": "accepted_draft",
+      "source_line": 3,
+      "prior_findings": [
+        {
+          "finding_id": "PI001-planting-context",
+          "status": "resolved",
+          "evidence": "text and payload.example.zh 种[3,4)→e000394 + 花[4,5)→e000868; instructions.zh 种[18,19) + 花[19,20). Existing author glosses select plant/zhòng and flowers/huā. Vaccination/cotton candidates no longer appear in realized tokens/exceptions; support metadata includes both entries."
+        },
+        {
+          "finding_id": "PI001-cue-gloss",
+          "status": "resolved",
+          "evidence": "instructions.zh 提示[11,13) now has contextual noun gloss cues; help (the English support here), with editorial rather than dictionary quotation provenance."
+        }
+      ],
+      "findings": [],
+      "recheck_scope": {
+        "complete_semantic_record_read": true,
+        "all_Chinese_field_tokenizations_bindings_gloss_exceptions_reviewed": true,
+        "derived_support_and_difficulty_metadata_reviewed": true,
+        "semantic_diff_from_original": "Only revision/lineage/annotation repairs and prescribed support additions changed. Original task, target, rubric, reference, instructions and family remain semantically unchanged.",
+        "rubric_and_reference": "Meaning, counting/SVO explanation, rén and zhòng, citation gè versus contextual ge, three-person translation and no-mastery statement remain correct. Human pronunciation approval remains pending.",
+        "scaffolds": "Repaired tokens match the supplied contextual support; no remaining draft defect found. Entry rank is still a reference profile rather than learner mastery.",
+        "blindness": "Productive/introduction recheck; no receptive blind-solve or fresh-blindness claim."
+      }
+    }
+  ],
+  "carried_forward_assets": [
+    {
+      "asset_id": "a-000012-writing-002",
+      "revision": 1,
+      "content_sha256": "ac4fb5e54ac06644c65c6d619b1e228e3ea2bf151bd759b1655f5aa18c60ce01",
+      "decision": "accepted_draft",
+      "basis": "Unchanged exact original hash verified; carries forward initial independent review, not a new revision review."
+    }
+  ],
+  "current_set_counts": {
+    "accepted_draft": 3,
+    "changes_required": 1
+  },
+  "human_approved": false,
+  "publication_approved": false,
+  "pending_gates": "Qualified human editorial/pronunciation review, rights clearance and any required audio workflow remain outside this model draft acceptance; no approval or measured audio claim is issued."
+}

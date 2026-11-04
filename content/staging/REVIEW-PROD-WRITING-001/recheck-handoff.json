@@ -1,0 +1,59 @@
+{
+  "job_id": "REVIEW-PROD-WRITING-001",
+  "round": 1,
+  "worker_identity": "/root/review_prod_writing_001",
+  "state": "changes_required",
+  "outputs": [
+    "staging/REVIEW-PROD-WRITING-001/recheck-1.json",
+    "staging/REVIEW-PROD-WRITING-001/recheck-handoff.json"
+  ],
+  "original_review_preserved": true,
+  "source": "staging/COORD-PROD-REPAIR-001/assets.jsonl",
+  "source_sha256": "ba80c528f09717755e868de23998d727bf177536ad478518149d61a7a8db9a16",
+  "asset_decisions": [
+    {
+      "asset_id": "a-000012-writing-001",
+      "revision": 2,
+      "content_sha256": "dbcab754edf17543691e70457cafc8c873b67657ba2b34a3eac2d84a182976db",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000012-writing-003",
+      "revision": 2,
+      "content_sha256": "979662bf36f392a165bd3b27da8f47c8f3d45715c10ea79298a9ef581cac509a",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-introduction-001",
+      "revision": 2,
+      "content_sha256": "80cce7da3cbe8e060fa31d88cbff45ea0918f05cdcf39f0727a445ec9ec3392f",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000012-writing-002",
+      "revision": 1,
+      "content_sha256": "ac4fb5e54ac06644c65c6d619b1e228e3ea2bf151bd759b1655f5aa18c60ce01",
+      "decision": "accepted_draft",
+      "basis": "Unchanged exact original hash verified; carries forward initial independent review, not a new revision review."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "PW003-R1-literal-frame",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-writing-003"
+      ],
+      "evidence": "staging/COORD-PROD-REPAIR-001/assets.jsonl:2; revision2; payload.grammar_support.zh newly ends 不用加动词，表示不需要做这件事。; field token spans 不用[44,46), 加[46,47), 动词[47,49). English support says 不用 + a verb means that the action is not required here.",
+      "next_action": "Replace only that Chinese final sentence with “不用”后面加动词，表示不需要做这件事。 (alternatively the explicit formula 不用＋动词：表示不需要做这件事。). Regenerate the full field annotations, contextual support and derived vocabulary/difficulty metadata; increment the affected revision and rebind validate.content_hash. Recheck the newly realized Chinese tokens and the bilingual explanation."
+    }
+  ],
+  "human_approval": false,
+  "publication_approval": false,
+  "validation": [
+    "Parsed all repaired records and output JSON.",
+    "Computed exact full-source hashes with tools.validate.content_hash.",
+    "Verified revision2 lineage to matching @1 assets.",
+    "Verified unchanged writing002@1 hash and original review preservation."
+  ]
+}

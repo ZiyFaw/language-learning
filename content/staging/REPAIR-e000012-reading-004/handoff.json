@@ -1,0 +1,63 @@
+{
+  "job_id": "REPAIR-e000012-reading-004",
+  "produced_ids": [
+    "a-000012-reading-004",
+    "a-000012-reading-005",
+    "a-000012-reading-006"
+  ],
+  "revision": 2,
+  "supersedes": [
+    "a-000012-reading-004@1",
+    "a-000012-reading-005@1",
+    "a-000012-reading-006@1"
+  ],
+  "outputs": {
+    "assets.jsonl": {
+      "sha256": "dee4c33511070828a080265f846036e8a081b20f57035abd9ebf44b9b8e5320e",
+      "records": 3
+    },
+    "repair-checks.json": {
+      "sha256": "c0fc357c7064e51c19658142487cfed02583a0abe2ee7d79a66e81ac578f7776"
+    }
+  },
+  "questions": 9,
+  "scenarios": [
+    {
+      "asset_id": "a-000012-reading-004",
+      "content_family_id": "f-000012-reading-004",
+      "scenario": "Library visitors share one table; a per-person map notice contrasts the people, table and stock units. Directions and returning maps remain secondary."
+    },
+    {
+      "asset_id": "a-000012-reading-005",
+      "content_family_id": "f-000012-reading-005",
+      "scenario": "Reading club registration distinguishes groups, registered humans and current arrivals for seat preparation; reading/discussion order and restoration remain secondary."
+    },
+    {
+      "asset_id": "a-000012-reading-006",
+      "content_family_id": "f-000012-reading-006",
+      "scenario": "Veterinary waiting area contains a resting human and resting kitten, each beside a different noise source; 人 resolves which device is muted."
+    }
+  ],
+  "actual_checks": "See repair-checks.json: allocated IDs/revisions/lineage, 3x3 bilingual questions/options, unique exact quotations, 50–110 Han range, independent answer positions, scoped overrides and non-target support-span coverage all passed local author checks. No independent blind solve, canonical annotation or CLI validation was run.",
+  "reviewed_findings": [
+    "R004-countseg",
+    "R004-replyseg",
+    "R004-desk",
+    "R004-human",
+    "R004-grammar",
+    "R005-human",
+    "R005-equivalence",
+    "R005-grammar",
+    "R006-human",
+    "R006-number",
+    "R006-grammar",
+    "COMMON-answer-order",
+    "COMMON-question-support",
+    "COMMON-gloss-selection"
+  ],
+  "annotation_review": "pending; root must regenerate tokens/field_annotations/evidence spans/support metadata and inspect contextual entry/sense selection",
+  "unresolved_issues": [],
+  "next_step": "Root assembles revision 2 beside immutable revision 1, applies staged contextual override annotator, selects editorial glosses without unrelated dictionary evidence, verifies all literal counts as numeral + 个 + 人 linked to e000012, regenerates derived coverage/evidence, then commissions fresh independent key-free solving and target-masking review before acceptance.",
+  "human_approval": false,
+  "publication_approval": false
+}

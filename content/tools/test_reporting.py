@@ -44,7 +44,7 @@ class ReportingTests(unittest.TestCase):
             for name in ('data','manifests','schemas','batches','reviews'):
                 shutil.copytree(ROOT / name, root / name)
             (root / 'tools').mkdir()
-            for source in (ROOT / 'tools/validate.py', HERE / 'checkpoint.py', HERE / 'validate_sequences.py'):
+            for source in (ROOT / 'tools/validate.py', HERE / 'checkpoint.py', HERE / 'validate_sequences.py', HERE / 'field_coverage.py'):
                 shutil.copy(source, root / 'tools' / source.name)
             def digest(paths):
                 return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
@@ -59,5 +59,9 @@ class ReportingTests(unittest.TestCase):
             result = json.loads((root/'reports/checkpoint.json').read_text())
             self.assertFalse(result['authored_scope_complete'])
             self.assertGreater(result['unresolved_sense_inventory_entries'], 0)
+            strict = json.loads((root/'reports/field-coverage.json').read_text())
+            self.assertEqual(strict['checker'], 'tools/field_coverage.py')
+            self.assertGreater(strict['issue_count'], 0)
+            self.assertFalse(json.loads((root/'reports/mechanical.json').read_text())['mechanical_checks_passed'])
 
 if __name__ == '__main__': unittest.main()
