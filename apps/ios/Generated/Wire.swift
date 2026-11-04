@@ -54,7 +54,7 @@ public struct AssetWire: Codable, Sendable {
  public var `provenance`: [String: String]?
  public var `estimated_seconds`: Int?
 }
-public struct Asset-InputWire: Codable, Sendable {
+public struct Asset_InputWire: Codable, Sendable {
  public var `id`: String
  public var `version`: Int
  public var `family_id`: String
@@ -74,7 +74,7 @@ public struct Asset-InputWire: Codable, Sendable {
  public var `provenance`: [String: String]?
  public var `estimated_seconds`: Int?
 }
-public struct Asset-OutputWire: Codable, Sendable {
+public struct Asset_OutputWire: Codable, Sendable {
  public var `id`: String
  public var `version`: Int
  public var `family_id`: String
@@ -95,7 +95,7 @@ public struct Asset-OutputWire: Codable, Sendable {
  public var `estimated_seconds`: Int?
 }
 public struct AssetImportBodyWire: Codable, Sendable {
- public var `asset`: Asset-InputWire
+ public var `asset`: Asset_InputWire
 }
 public struct AttemptCreateWire: Codable, Sendable {
  public var `cycle_id`: String
@@ -170,7 +170,7 @@ public struct CycleViewWire: Codable, Sendable {
  public var `state`: String
  public var `results`: [ModuleResultWire]
  public var `result`: [String: WireValue]?
- public var `assets`: [Asset-OutputWire]
+ public var `assets`: [Asset_OutputWire]
 }
 public struct DiagnosticAnswerBodyWire: Codable, Sendable {
  public var `asset_id`: String

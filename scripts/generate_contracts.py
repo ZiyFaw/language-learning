@@ -1,5 +1,6 @@
 """Regenerate schemas and Codable wire types; do not hand-edit outputs."""
 
+import re
 import inspect
 import json
 import sys
@@ -52,9 +53,20 @@ for schema in schemas.values():
     all_types.update(schema.get("$defs", {}))
 
 
+def wire_name(name):
+    identifier = re.sub(r"[^A-Za-z0-9_]", "_", name)
+    if identifier[0].isdigit():
+        identifier = "Model_" + identifier
+    return identifier + "Wire"
+
+
+if len({wire_name(name) for name in all_types}) != len(all_types):
+    raise ValueError("Schema names collide after Swift identifier normalization")
+
+
 def typename(spec):
     if "$ref" in spec:
-        return spec["$ref"].split("/")[-1] + "Wire"
+        return wire_name(spec["$ref"].split("/")[-1])
     if "anyOf" in spec:
         choices = [x for x in spec["anyOf"] if x.get("type") != "null"]
         return (
@@ -81,7 +93,7 @@ def typename(spec):
 
 for name, schema in sorted(all_types.items()):
     if "enum" in schema:
-        swift += f"public enum {name}Wire: Codable, Sendable, Equatable {{\n"
+        swift += f"public enum {wire_name(name)}: Codable, Sendable, Equatable {{\n"
         for value in schema["enum"]:
             swift += f" case `{value}`\n"
         swift += " case unknown(String)\n public init(from decoder: Decoder) throws {\n let v = try decoder.singleValueContainer().decode(String.self)\n switch v {\n"
@@ -92,7 +104,7 @@ for name, schema in sorted(all_types.items()):
             swift += f' case .`{value}`: try c.encode("{value}")\n'
         swift += " case .unknown(let v): try c.encode(v)\n }\n }\n}\n"
         continue
-    swift += f"public struct {name}Wire: Codable, Sendable {{\n"
+    swift += f"public struct {wire_name(name)}: Codable, Sendable {{\n"
     for field, spec in schema.get("properties", {}).items():
         nullable = any(x.get("type") == "null" for x in spec.get("anyOf", []))
         optional = "?" if field not in schema.get("required", []) or nullable else ""

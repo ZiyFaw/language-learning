@@ -39,3 +39,13 @@ def test_swift_nullable_array_element_generation():
     text = (ROOT / "apps/ios/Generated/Wire.swift").read_text()
     assert "var `answers`: [Int?]" in text
     assert "case unknown(String)" in text
+
+
+def test_generated_swift_type_identifiers_are_legal_and_unique():
+    import re
+
+    source = (ROOT / "apps/ios/Generated/Wire.swift").read_text()
+    names = re.findall(r"public (?:struct|enum) ([^:]+):", source)
+    assert names and len(names) == len(set(names))
+    assert all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name) for name in names)
+    assert "Asset-InputWire" not in source
