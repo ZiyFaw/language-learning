@@ -307,7 +307,7 @@ class ConversationCreate(Wire):
     mode: Literal["guided", "free"]
     cycle_id: str | None = None
     sense_id: str | None = None
-    correction_intensity: Literal["low", "normal", "high"] = "normal"
+    correction_intensity: Literal["none", "low", "normal", "high"] = "normal"
     duration_seconds: int = Field(default=480, ge=30, le=1800)
 
 
