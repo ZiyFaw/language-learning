@@ -21,7 +21,7 @@ jobs:
           POSTGRES_DB: backend_test
         ports: ['5432:5432']
         options: >-
-          --health-cmd 'pg_isready -U learner -d backend_test'
+          --health-cmd pg_isready
           --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       APP_ENV: test
@@ -67,8 +67,14 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Select Xcode 16.2
-        run: sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer
+      - name: Select Xcode 16.4
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+      - name: Record native toolchain and simulator inventory
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcrun simctl list runtimes
+          xcrun simctl list devices available
       - name: Install XcodeGen 2.42.0
         run: |
           curl --fail --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o /tmp/xcodegen.zip
