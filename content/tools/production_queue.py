@@ -100,7 +100,7 @@ def content_hash(asset):
     return hashlib.sha256(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 def blind(assets):
-    if not isinstance(assets,list) or not 3 <= len(assets) <= 6: fail('blind batch must contain 3–6 assets')
+    if not isinstance(assets,list) or not 1 <= len(assets) <= 6: fail('blind batch must contain 1–6 assets')
     result=[]
     for a in assets:
         if not isinstance(a,dict) or a.get('type') not in ('reading','listening') or not isinstance(a.get('id'),str) or type(a.get('revision')) is not int or a['revision'] < 1: fail('invalid receptive asset')

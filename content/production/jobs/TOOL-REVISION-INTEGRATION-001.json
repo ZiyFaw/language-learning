@@ -1,0 +1,71 @@
+{
+  "job_id": "TOOL-REVISION-INTEGRATION-001",
+  "batch_id": "TOOL-REVISION-INTEGRATION-001",
+  "role": "tooling_revision_and_family_reporting",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/integrate_drafts.py": "910adcad1a46a983d5325b3eb621807f2dddc4bb3c8131508ae72bf841839f8f",
+    "tools/production_queue.py": "77e33afb98b7b3f9dee8562ceac8cb2e70dea368276d03b5c966429d04c97ac5",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/validate_sequences.py": "61c4c03868781a95635b78585f38fe9a311a1784e5d16fe189d61bf2fab30b3a",
+    "tools/test_integration.py": "a069c881bdbe012840a05adcb0f5e2db234157b6096dad7586ca3978812697b2",
+    "tools/test_reporting.py": "906544d864b86ccc5ea0efb855c4e485033147bad6081364636fc28b0fbbc64e",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "staging/TOOL-REVISION-INTEGRATION-001/inputs.json": "de3640336137b24be495852690101d2f8414ef4ba50b5c386c47fd741a824d8a"
+  },
+  "entry_ids": [
+    "e000027"
+  ],
+  "sense_ids": [
+    "s000009"
+  ],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "revision_integrate.py": 1,
+    "test_revision_integrate.py": 1,
+    "validate_sequences.py": 1,
+    "test_primary_sequences.py": 1,
+    "README.md": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/TOOL-REVISION-INTEGRATION-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "Only exact provided regression decisions; no new linguistic interpretations",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Ambiguity remains explicit; global replacements forbidden. Reuse actual validator, not a weaker fast-path.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-REVISION-INTEGRATION-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-REVISION-INTEGRATION-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-REVISION-INTEGRATION-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Propose a guarded canonical revision integration helper and separate initial-primary family reporting mode without weakening existing publication/reserve gates. Full details in packet. Own staging only.",
+  "worker_identity": "/root/tool_revision_integration_001",
+  "reserved_id_fields": [],
+  "state": "authoring"
+}

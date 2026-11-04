@@ -60,6 +60,11 @@ class ReportingTests(unittest.TestCase):
             self.assertEqual(before, digest(protected))
             self.assertEqual(first, digest(list((root/'reports').rglob('*')) + [root/'manifests/entry-inventory.jsonl',root/'manifests/remaining-batches.json',root/'manifests/current-asset-inventory.jsonl']))
             result = json.loads((root/'reports/checkpoint.json').read_text())
+            # No exact acceptance ledger was copied into this fixture. Legacy
+            # passed status labels must not become current model-review counts.
+            self.assertGreater(sum(result['unverified_model_review_status_observations'].values()), 0)
+            self.assertEqual(sum(result['model_reviewed'].values()), 0)
+            self.assertEqual(sum(result['accepted_draft'].values()), 0)
             self.assertFalse(result['authored_scope_complete'])
             self.assertGreater(result['unresolved_sense_inventory_entries'], 0)
             entry_states = {r['id']: r.get('sense_inventory_status') for r in map(json.loads, (root/'data/lexicon.jsonl').read_text().splitlines())}
@@ -72,6 +77,10 @@ class ReportingTests(unittest.TestCase):
             self.assertFalse(json.loads((root/'reports/mechanical.json').read_text())['mechanical_checks_passed'])
             gate = json.loads((root/'reports/publication-gate.json').read_text())
             seq = json.loads((root/'reports/sequence-coverage.json').read_text())
+            primary = json.loads((root/'reports/initial-cycle-coverage.json').read_text())
+            self.assertEqual(primary['diagnostic'], 'initial_primary_availability')
+            self.assertFalse(primary['replacement_readiness_approved'])
+            self.assertNotIn('diagnostic', seq)
             self.assertEqual(gate['family_reservation_complete'], seq['passed'])
             self.assertFalse(gate['scope_complete'])
 

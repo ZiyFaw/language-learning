@@ -97,7 +97,9 @@ class QueueTest(unittest.TestCase):
             a['type']='listening'; a['payload']['speakers']=[{'id':'S1','role':'customer','answer':'LEAK'}]; a['payload']['turns']=[{'speaker':'S1','text':'passage','answer':'LEAK'}]
         packet=q.blind(assets)
         self.assertEqual(packet['assets'][0]['turns'],[{'speaker':'S1','text':'passage'}]); self.assertNotIn('LEAK',json.dumps(packet))
-        with self.assertRaises(ValueError): q.blind(assets[:2])
+        single=q.blind(assets[:1]); self.assertEqual(len(single['assets']),1); self.assertNotIn('LEAK',json.dumps(single))
+        self.assertEqual(len(q.blind(assets[:2])['assets']),2)
+        with self.assertRaises(ValueError): q.blind([])
         with self.assertRaises(ValueError): q.blind(assets*3)
 
 if __name__=='__main__': unittest.main()

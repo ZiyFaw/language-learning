@@ -1,0 +1,156 @@
+{
+  "job_id": "REPAIR-WE-FAMILY-001",
+  "checked_at": "2026-11-04T16:34:32.219904+00:00",
+  "check_kind": "bounded_author_local_checks_not_independent_review",
+  "asset_ids": [
+    "a-000027-listening-002"
+  ],
+  "semantic_content_sha256_before_root_assembly": "f7a9b6c563a49439726e2166a9488ca180ebd4b10f3f49b832c3129d5e8eaeeb",
+  "checks": [
+    {
+      "check": "allocated_id_quantity_and_revision",
+      "result": "passed",
+      "detail": {
+        "ids": [
+          "a-000027-listening-002"
+        ],
+        "revision": 2,
+        "quantity": 1
+      }
+    },
+    {
+      "check": "frozen_target_scope",
+      "result": "passed",
+      "detail": "One object-position target occurrence: 船员先教我们穿救生衣."
+    },
+    {
+      "check": "immutable_predecessor_link",
+      "result": "passed",
+      "detail": {
+        "predecessor_content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+        "source": "batches/e000027-listening-001/assets.jsonl"
+      }
+    },
+    {
+      "check": "relevant_pinned_inputs",
+      "result": "passed",
+      "detail": {
+        "production/frozen/e000027-v1.json": {
+          "actual": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+          "expected": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9"
+        },
+        "production/author-policy-0.4.md": {
+          "actual": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+          "expected": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e"
+        },
+        "production/components/receptive-directions-v1.json": {
+          "actual": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+          "expected": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4"
+        },
+        "staging/REPAIR-WE-FAMILY-001/inputs.json": {
+          "actual": "8f7a8aee9ab2bd9fc3ff55ae25feda4e987e21f662cdb2aab86b94c5c3d1f3ad",
+          "expected": "8f7a8aee9ab2bd9fc3ff55ae25feda4e987e21f662cdb2aab86b94c5c3d1f3ad"
+        },
+        "batches/e000027-listening-001/assets.jsonl": {
+          "actual": "2ca68441247e6fb60a30a64213fe50a414627118b5e558af70949c7d33dc28e8",
+          "expected": "2ca68441247e6fb60a30a64213fe50a414627118b5e558af70949c7d33dc28e8"
+        }
+      }
+    },
+    {
+      "check": "new_allocated_family",
+      "result": "passed",
+      "detail": "f-000027-listening-002-r2"
+    },
+    {
+      "check": "bilingual_three_question_structure",
+      "result": "passed",
+      "detail": {
+        "question_ids": [
+          "q1",
+          "q2",
+          "q3"
+        ],
+        "answer_positions": [
+          "B",
+          "C",
+          "A"
+        ]
+      }
+    },
+    {
+      "check": "unique_exact_quotes",
+      "result": "passed",
+      "detail": [
+        {
+          "question": "q1",
+          "quote": "船员先教我们穿救生衣",
+          "count": 1
+        },
+        {
+          "question": "q2",
+          "quote": "还没有。",
+          "count": 1
+        },
+        {
+          "question": "q3",
+          "quote": "请先穿上，再扣好带子。",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "check": "turn_canonical_alignment",
+      "result": "passed",
+      "detail": {
+        "turns": 4,
+        "speakers": 2
+      }
+    },
+    {
+      "check": "exact_listening_component",
+      "result": "passed",
+      "detail": {
+        "component_id": "directions-listening-001",
+        "component_sha256": "29cd2ed12bd0db8055931d504481a021cee00bd17da0d80e910f7dea761117ea"
+      }
+    },
+    {
+      "check": "duration_estimate_no_audio",
+      "result": "passed",
+      "detail": {
+        "han_characters": 46,
+        "rate_han_per_second": 3,
+        "estimated_seconds_excluding_pauses": 15.33,
+        "measurement_status": "estimate_only"
+      }
+    },
+    {
+      "check": "derived_fields_left_for_root",
+      "result": "passed",
+      "detail": "Root must assemble annotations, supporting IDs, evidence offsets and derived difficulty/duration before schema validation."
+    },
+    {
+      "check": "scoped_overrides_resolve",
+      "result": "passed",
+      "detail": "Seven explicit canonical/discovered Chinese field boundaries; none on quotes, turns, English provenance or pronunciation notes."
+    },
+    {
+      "check": "author_target_masking_inspection",
+      "result": "passed",
+      "detail": "Author inspection only: without the target, no separate plural group statement identifies the responder plus another person. q1 does not privilege the questioner as that person; no gender, spelling or exact membership question."
+    },
+    {
+      "check": "family_repair_author_inspection",
+      "result": "passed",
+      "detail": "New domain is onboard predeparture safety instruction; avoid list from packet inspected. Required direction uses 录音 only as a generic recording instruction. Family freshness still needs independent review."
+    }
+  ],
+  "overall": "passed_local_author_checks",
+  "not_run": [
+    "Annotation",
+    "legacy CLI validator",
+    "independent model review"
+  ],
+  "unresolved_issues": []
+}

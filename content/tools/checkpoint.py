@@ -84,7 +84,10 @@ def main():
     for entry in entries:
         eid = entry['id']; row = by_entry[eid]; sids = [s['id'] for s in senses if s.get('entry_id') == eid and s.get('curriculum_status') not in ('deferred', 'excluded')]
         pids = [p['id'] for p in patterns if p.get('sense_id') in sids and p.get('curriculum_status') not in ('deferred', 'excluded')]
-        rows.append({'entry_id': eid, 'form': entry.get('canonical_form'), 'rank': entry.get('frequency', {}).get('teaching_order_rank'), 'sense_ids': sids, 'pattern_ids': pids, 'sense_inventory_status': entry.get('sense_inventory_status', 'unresolved') if sids else 'unresolved', 'required_lower_bound': row['required'], 'rule': 'per receptive modality max(12,5*S), >=5 per taught sense; productive 3 and introduction 1 per sense'})
+        quotas = scope['quotas']
+        rule = '; '.join(f"{kind} max({quotas[kind + '_per_entry']},{quotas[kind + '_per_sense']}*S)" for kind in ('listening', 'reading'))
+        rule += f"; speaking {quotas['speaking_per_sense']}, writing {quotas['writing_per_sense']}, introduction {quotas['introduction_per_sense']} per taught sense; additional requirements retained"
+        rows.append({'entry_id': eid, 'form': entry.get('canonical_form'), 'rank': entry.get('frequency', {}).get('teaching_order_rank'), 'sense_ids': sids, 'pattern_ids': pids, 'sense_inventory_status': entry.get('sense_inventory_status', 'unresolved') if sids else 'unresolved', 'required_lower_bound': row['required'], 'rule': rule, 'coverage_policy_version': scope.get('coverage_policy_version', 'authored-coverage-0.1.0')})
     unresolved = [r['entry_id'] for r in rows if not r['sense_ids']]
     batches = [{'batch_id': f'LEX-NEXT-{i // args.batch_size + 1:03d}', 'dataset_version': scope.get('dataset_version'), 'source_registry': 'manifests/sources.json', 'entry_ids': unresolved[i:i + args.batch_size], 'sense_ids': None, 'usage_pattern_ids': None, 'state': 'lexical_research_required_before_authoring', 'next_action': 'Adjudicate senses and constructions; allocate IDs and freeze an authoring envelope.'} for i in range(0, len(unresolved), args.batch_size)]
     write_jsonl(root / 'manifests/entry-inventory.jsonl', rows)
@@ -92,6 +95,8 @@ def main():
     write_jsonl(root / 'manifests/current-asset-inventory.jsonl', [{**{k: a.get(k) for k in ('id', 'revision', 'type', 'entry_id', 'sense_id', 'pattern_ids', 'content_family_id', 'status')}, 'reporting': flags[i]} for i, a in sorted(enumerate(assets), key=lambda item: item[1].get('id', ''))])
     family_links = json.loads((root / 'manifests/family-links.json').read_text(encoding='utf-8'))
     seq = sequence.check(senses, assets, family_links); write_json(root / 'reports/sequence-coverage.json', seq)
+    primary = sequence.check(senses, assets, family_links, primary_only=True)
+    write_json(root / 'reports/initial-cycle-coverage.json', primary)
     if not seq['passed']:
         coverage['authored_scope_complete'] = False
     measures = {}
@@ -110,7 +115,17 @@ def main():
     for row in coverage['patterns']:
         row['evidence_counts'] = {kind: stats([i for i,a in enumerate(assets) if row['pattern_id'] in a.get('pattern_ids', []) and a.get('type') == kind]) for kind in KINDS}
     summary = {k: v for k,v in coverage.items() if k not in ('per_entry', 'patterns', 'unresolved_lexical_record_ids')}
+    # Legacy status labels are observations, not exact-content review evidence.
+    summary['unverified_model_review_status_observations'] = summary.pop('model_reviewed_status', {})
+    summary['model_reviewed'] = {kind: measures[kind]['model_reviewed'] for kind in KINDS}
+    summary['accepted_draft'] = {kind: measures[kind]['accepted_draft'] for kind in KINDS}
     summary.update(dataset_version=scope.get('dataset_version'), core_assets=len(assets), remaining_lexical_batches=len(batches), remaining_entries_needing_sense_research=len(unresolved), unresolved_lexical_records=len(coverage.get('unresolved_lexical_record_ids', [])), family_reservation_checks=seq['checks_count'], family_reservation_passed=seq['passed_count'], modalities=measures, per_entry=coverage['per_entry'], patterns=coverage['patterns'], publication_approved=False)
+    summary['coverage_policy_version'] = scope.get('coverage_policy_version', 'authored-coverage-0.1.0')
+    summary['production_phase'] = scope.get('production_phase', 'full_bank')
+    summary['receptive_serving_policy'] = scope.get('receptive_serving_policy')
+    summary['initial_primary_cycle_checks'] = primary['checks_count']
+    summary['initial_primary_cycle_passed'] = primary['passed_count']
+    summary['initial_primary_cycle_complete'] = primary['passed']
     write_json(root / 'reports/checkpoint.json', summary)
     issue_counts = dict(sorted(Counter(i['code'] for i in pub['issues'] if i.get('severity') == 'error').items()))
     gate = {'command': 'python tools/validate.py --publication', 'actual_exit_code': 0 if pub['mechanical_checks_passed'] and pub['coverage']['authored_scope_complete'] else 1, 'publication_approved': False, 'asset_count': len(assets), 'issue_counts': issue_counts, 'human_approvals': sum(f['human_approved'] for f in flags), 'scope_complete': bool(pub['coverage']['authored_scope_complete'] and not unresolved_inventory), 'meaning': 'Observational validator result; publication approval requires a separate decision.'}
@@ -123,6 +138,7 @@ def main():
     lines = ['# Coverage checkpoint', '', 'Counts are observational. Missing is based on authored slots; sense and pattern deficits are listed separately in checkpoint.json. Requirements are lower bounds while sense inventories remain unresolved.', '', '| Modality | Required | Authored | Mechanical | Model reviewed | Accepted draft | Human approved | Missing |', '|---|---:|---:|---:|---:|---:|---:|---:|']
     for kind, row in measures.items(): lines.append('| ' + kind + ' | ' + ' | '.join(str(row[k]) for k in ('required', 'authored', 'mechanical', 'model_reviewed', 'accepted_draft', 'human_approved', 'missing')) + ' |')
     lines.extend(['', f"Taught-sense family reservations: {seq['passed_count']}/{seq['checks_count']} passed. {len(unresolved)} entries have no taught sense allocation. Publication is not approved.", '', 'Model reviewed requires an independent record bound to the exact current content hash. Legacy model review observations are reported separately in checkpoint.json and do not contribute to this column or accepted drafts. See checkpoint.json for per-entry, per-sense and pattern evidence counts.'])
+    lines.extend(['', f"Separate initial-primary diagnostic: {primary['passed_count']}/{primary['checks_count']} passed. This checks three receptive families per enabled modality; it does not establish the two replacement families or release readiness."])
     (root / 'reports/coverage.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(json.dumps({'assets': len(assets), 'remaining_entries': len(unresolved), 'missing_lower_bound': sum(row['missing'] for row in measures.values())}))
 

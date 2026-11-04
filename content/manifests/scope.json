@@ -17,10 +17,10 @@
     10000
   ],
   "quotas": {
-    "listening_per_entry": 12,
-    "reading_per_entry": 12,
-    "listening_per_sense": 5,
-    "reading_per_sense": 5,
+    "listening_per_entry": 3,
+    "reading_per_entry": 3,
+    "listening_per_sense": 3,
+    "reading_per_sense": 3,
     "speaking_per_sense": 3,
     "writing_per_sense": 3,
     "introduction_per_sense": 1
@@ -32,7 +32,7 @@
     "rubric_examples": 9
   },
   "source_pin_status": "pinned_for_draft_production",
-  "sense_inventory_status": "11_entries_with_draft_objectives_2989_without; all_inventories_require_final_adjudication",
+  "sense_inventory_status": "12_entries_with_draft_objectives_2988_without; all_inventories_require_final_adjudication",
   "human_approval": "not_obtained",
   "audio": "excluded",
   "frequency_dataset_version": "wordfreq-3.1.1-large-zh",
@@ -49,7 +49,8 @@
     "e000005",
     "e000006",
     "e000007",
-    "e000008"
+    "e000008",
+    "e000009"
   ],
   "active_taught_sense_ids": [
     "s000001",
@@ -67,7 +68,11 @@
     "s000048",
     "s000061",
     "s000062",
-    "s000065"
+    "s000065",
+    "s000081",
+    "s000082",
+    "s000084",
+    "s000090"
   ],
   "extra_requirements": [
     {
@@ -87,5 +92,18 @@
       "reason": "Fresh writing family after introduction, receptive practice and speaking"
     }
   ],
-  "asset_association_policy": "This draft interchange authors one primary assessed sense per asset. Required/missing counts are target-asset slots under that policy. Future genuine multi-target assets may reduce unique authored files only with explicit assessment evidence for every target; supporting appearances never satisfy quotas."
+  "asset_association_policy": "This draft interchange authors one primary assessed sense per asset. Required/missing counts are target-asset slots under that policy. Future genuine multi-target assets may reduce unique authored files only with explicit assessment evidence for every target; supporting appearances never satisfy quotas.",
+  "coverage_policy_version": "authored-coverage-0.2.0",
+  "production_phase": "initial-three-receptive-per-taught-sense",
+  "receptive_serving_policy": {
+    "primary_families_per_enabled_modality": 3,
+    "replacement_families_per_enabled_modality": 2,
+    "status": "unchanged_release_dependency",
+    "meaning": "Three authored core assets per taught sense are the initial production target. Runtime freshness/replacement readiness still requires five eligible distinct families. Do not claim equivalent replacement coverage from three total assets."
+  },
+  "quota_revision_authorization": {
+    "date": "2026-11-04",
+    "instruction": "User requested reducing listening and reading examples from 12 to 3 for now",
+    "interpretation": "Three per taught sense, preserving selected common senses and pattern obligations; no global reduction to one sense per entry"
+  }
 }

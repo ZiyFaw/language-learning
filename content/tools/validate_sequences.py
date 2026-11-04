@@ -57,7 +57,7 @@ def resolve_families(assets, manifest):
     return {alias: find(alias) for alias in sorted(parent)}, issues
 
 
-def check(senses, assets, family_links=None, prior_exposed_family_ids=None):
+def check(senses, assets, family_links=None, prior_exposed_family_ids=None, *, primary_only=False):
     manifest = family_links if family_links is not None else {'edges': []}
     aliases, issues = resolve_families(assets, manifest)
     resolve = lambda family: aliases.get(family, family)
@@ -70,7 +70,7 @@ def check(senses, assets, family_links=None, prior_exposed_family_ids=None):
         families = {m: sorted({resolve(a['content_family_id']) for a in group if a.get('type') == m and a.get('content_family_id')} - intro - prior) for m in MODULES}
         for n in range(1, len(MODULES) + 1):
             for subset in itertools.combinations(MODULES, n):
-                slots = [(m, k) for m in subset for k in range(5 if m in ('reading', 'listening') else 1)]
+                slots = [(m, k) for m in subset for k in range((3 if primary_only else 5) if m in ('reading', 'listening') else 1)]
                 assigned = {}
                 def match(slot, seen):
                     for family in families[slot[0]]:
@@ -84,7 +84,12 @@ def check(senses, assets, family_links=None, prior_exposed_family_ids=None):
                 for slot in slots:
                     match(slot, set())
                 checks.append({'sense_id': sid, 'modules': list(subset), 'passed': len(assigned) == len(slots), 'required_family_slots': len(slots), 'reserved': len(assigned), 'intro_families_excluded': sorted(intro), 'prior_families_excluded': sorted(prior), 'reservation': [{'module': slot[0], 'slot': slot[1], 'family_id': family} for family, slot in sorted(assigned.items())]})
-    return {'version': 'family-reservation-0.3.0', 'family_links_version': manifest.get('version'), 'family_resolution_complete': not issues, 'family_resolution_issues': issues, 'interpretation': 'Structural draft feasibility only; three primary and two replacement families per receptive module and one family per productive module. Introduction and supplied prior-exposure families are excluded. Empty history is a structural first-cycle assumption, not learner history. Runtime must resolve and reserve families. No semantic or publication approval.', 'checks': checks, 'checks_count': len(checks), 'passed_count': sum(x['passed'] for x in checks), 'passed': bool(checks) and not issues and all(x['passed'] for x in checks), 'publication_approved': False}
+    result = {'version': 'family-reservation-0.4.0', 'family_links_version': manifest.get('version'), 'family_resolution_complete': not issues, 'family_resolution_issues': issues, 'interpretation': 'Structural draft feasibility only; three primary and two replacement families per receptive module and one family per productive module. Introduction and supplied prior-exposure families are excluded. Empty history is a structural first-cycle assumption, not learner history. Runtime must resolve and reserve families. No semantic or publication approval.', 'checks': checks, 'checks_count': len(checks), 'passed_count': sum(x['passed'] for x in checks), 'passed': bool(checks) and not issues and all(x['passed'] for x in checks), 'publication_approved': False}
+    if primary_only:
+        result['interpretation'] = 'Initial primary availability diagnostic only: three families per receptive module and one per productive module. Introduction and supplied prior-exposure families are excluded. Empty history is a structural first-cycle assumption. No replacement readiness, semantic or publication approval.'
+        result['diagnostic'] = 'initial_primary_availability'
+        result['replacement_readiness_approved'] = False
+    return result
 
 
 def main():

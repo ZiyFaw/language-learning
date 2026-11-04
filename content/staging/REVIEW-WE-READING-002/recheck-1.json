@@ -1,0 +1,76 @@
+{
+  "job_id": "REVIEW-WE-READING-002",
+  "reviewer_identity": "/root/review_we_reading_002",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "2b95b46005da030d36c7e5b0ab583e047cb1ffa812d355e6c300389fac728bb5",
+  "source_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "production/author-policy-0.3.md": "4069a1e2dbac549f5b2ff415218e21bfb78cfdac07b54359fda9740b2c9a879d",
+    "staging/AUTH-e000027-reading-001/assets.jsonl": "618c66b2cbe91463f93c3ca3f27a30ab6dda931b27cce82a5dc5bfc951baffe8",
+    "staging/REVIEW-AUTH-e000027-reading-001/review.json": "eb10ec680800316c8e231b8e4c7b6204b9cad5f3905b71fff98061a05bd4ff62",
+    "staging/REPAIR-e000027-reading-001/inputs.json": "a2a6c280035368454c1d654040f584ed228a3b3f7a7c4580664fa9b0748a222b",
+    "production/jobs/REPAIR-e000027-reading-001.json": "4cd498b7163955ae53126e400197f9181df4a75356b2be3ac43c05576f412016",
+    "staging/REPAIR-e000027-reading-001/assets.jsonl": "687d0aab9b96b5a2725554e115f994860d2daf042adb51ba5f54ec136f42e92b",
+    "tools/production_queue.py": "77e33afb98b7b3f9dee8562ceac8cb2e70dea368276d03b5c966429d04c97ac5",
+    "staging/REVIEW-WE-READING-002/inputs.json": "9191ba6d233827134be0b1fcf98d1102bb804da775b769f5f3fb9f8daf0a4026",
+    "staging/COORD-WE-READING-003/assets.jsonl": "f9fa9892e17d5b097361b556ab6fb48cae93e5e701c1e93027946cc3d2401851",
+    "staging/REVIEW-WE-READING-002/assignment.json": "8e0780d133d8ea495b6f38cf4a7bd18a107bd6a57529438d3ee8a605b336343b",
+    "staging/REVIEW-WE-READING-002/recheck-1-inputs.json": "3e6e464965d5b0e905cd828de3fc2a9b3ac7625293bc3f005e0b3f93d5d0e5a0",
+    "staging/REVIEW-WE-READING-002/answers_A.json": "1e4e65a4dc785961c823481f183f8b0b7380a927b2d90f381cf43f23429f68dd",
+    "staging/REVIEW-WE-READING-002/phase-B-assignment.json": "2e0f45d673f77a18234e8143d061781a227a8e51871b769b35d505a758f094e1",
+    "staging/REVIEW-WE-READING-002/review.json": "770ebefa04f32a890b578baa45dfd3d63bb19ba8a1da6a4317bc1f98bc65eb1b",
+    "staging/REVIEW-WE-READING-002/recheck-1-assignment.json": "2b95b46005da030d36c7e5b0ab583e047cb1ffa812d355e6c300389fac728bb5",
+    "staging/COORD-WE-READING-003/preflight-v1.json": "42f328f22d81220e404cdc476098ff338b33be81089c32ae8ac4ca2dffd0ce58"
+  },
+  "review_type": "nonblinded_repair_recheck",
+  "reviewed_at": "2026-11-04T16:17:48Z",
+  "assets": [
+    {
+      "asset_id": "a-000027-reading-003",
+      "revision": 3,
+      "content_sha256": "3460d2b99563bd883fa333b149405ce68e0d3b05679887321164b4e974424ce2",
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_findings": [
+        {
+          "id": "WE-R003-M01",
+          "resolution": "The asset-local support glossary now supplies 看 = look at; inspect (the replacement room). This correctly explains 晚上再看新房间 while preserving the existing 看/e000068 binding. It adds explicit support without assuming foundation-word mastery or revealing the assessed first-person plural answer."
+        }
+      ],
+      "checks": {
+        "predecessor_revision": 2,
+        "predecessor_content_sha256": "d334840bca13d765f5d5088cab862a30a7072c6a5425d8177097a645c4b647b9",
+        "lineage_valid": true,
+        "exact_requested_gloss_appended": true,
+        "all_prior_glosses_unchanged": true,
+        "semantic_fields_unchanged_except_requested_local_gloss": true,
+        "text_questions_keys_explanations_grammar_unchanged": true,
+        "annotation_bindings_and_offsets_unchanged_and_valid": true,
+        "annotation_records_verified": 18,
+        "tokens_verified": 170,
+        "evidence_spans_valid": 3,
+        "review_refs_reset_to_empty": true,
+        "contextual_result": "look at; inspect is natural for seeing the replacement room. The unchanged first-person plural possessive assessment and prior accepted Mandarin/bilingual judgments carry forward; no regression found in this focused repair."
+      }
+    }
+  ],
+  "checks": {
+    "input_pins_verified": 20,
+    "prior_phase_A_phase_B_and_review_pins_unchanged": true,
+    "compact_packet_matches_full_source_binding_streams": true,
+    "content_hash_excludes_only_status_and_review_refs": true,
+    "preflight_report_inspected_and_passed": true,
+    "mechanical_validator_rerun": false,
+    "fresh_blind_solve_performed": false,
+    "canonical_assets_modified": false
+  },
+  "scope": "Focused, nonblinded recheck of the exact reviewer-directed 看 support repair and revision/lineage/review-reference metadata. All other source fields, including regenerated annotation data, are field-identical to the reviewed predecessor. Prior A/B outputs and original review remain intact. No full-bank repeat or new approval claim.",
+  "human_approved": false,
+  "publication_approved": false
+}

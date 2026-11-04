@@ -1,0 +1,39 @@
+{
+  "job_id": "REPAIR-WE-FAMILY-001",
+  "worker_identity": "/root/repair_we_family_001",
+  "completed_at": "2026-11-04T16:34:32.219904+00:00",
+  "repair_revision_count": 1,
+  "produced_assets": [
+    {
+      "id": "a-000027-listening-002",
+      "revision": 2,
+      "content_family_id": "f-000027-listening-002-r2",
+      "semantic_content_sha256_before_root_assembly": "f7a9b6c563a49439726e2166a9488ca180ebd4b10f3f49b832c3129d5e8eaeeb"
+    }
+  ],
+  "output_sha256s": {
+    "staging/REPAIR-WE-FAMILY-001/assets.jsonl": "4cf6d139d32d46420a1c312e3f4667e5726dacd8b4c21c58f1eeec3abfa53316",
+    "staging/REPAIR-WE-FAMILY-001/repair-checks.json": "d24eb3da21d9a0ebc00955533f2316bc8f47c151c1b11ae0e2fd100f35e857e3"
+  },
+  "actual_checks": {
+    "report": "staging/REPAIR-WE-FAMILY-001/repair-checks.json",
+    "result": "passed_local_author_checks",
+    "han_characters": 46,
+    "estimated_seconds_excluding_pauses": 15.33
+  },
+  "family_repair": {
+    "finding_id": "REVIEW-FAMILY-e000027-001-link-01",
+    "predecessor": "a-000027-listening-002@1",
+    "predecessor_content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+    "predecessor_source": "batches/e000027-listening-001/assets.jsonl",
+    "new_scenario": "Two passengers discuss a boat that has not departed. A crew member teaches life-jacket use; the procedure is putting it on, fastening the straps, and keeping it on after departure.",
+    "quantity_rationale": "Exactly one revision repairs the precise cross-modal scenario finding. No quota or reserve assets were generated."
+  },
+  "unresolved_issues": [],
+  "next_action": "Root assembles annotations, scoped segmentation, evidence offsets and duration/difficulty; runs targeted mechanical validation; sends this one repaired asset for fresh independent key-free review before revealing keys. Preserve revision 1 and its historical review; bind any new acceptance to assembled revision 2 content hash. Do not widen the batch merely to satisfy a 3–6 asset packet default.",
+  "review_state": {
+    "independent_model_review": "pending",
+    "human_review": "pending",
+    "publication": "draft"
+  }
+}

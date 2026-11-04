@@ -1,0 +1,21 @@
+{
+  "job_id": "TOOL-REVISION-INTEGRATION-001",
+  "state": "completed_proposal",
+  "output_hashes": {
+    "revision_integrate.py": "3498e04d5220d96df624e5859220ad47ae82b6fc570e7a425f5f5245c6df2f55",
+    "test_revision_integrate.py": "5314f02a8401d739c87684d54e818fc41d29d39398aab4ff2b65d61345c025d5",
+    "validate_sequences.py": "85761bfd2a0ab66cc793937ed56f7348d19a8af9ce12a823ba1770f06e42b23f",
+    "test_primary_sequences.py": "4b80f4df7f2a7e56e0da39dc9c21258b628503f94f2d14c7e2efeb5fbb0a95cd",
+    "README.md": "a276141f4cba9ba9d0c3142dabd1b6d1d0ea8d4e7cbd8e949542a390e60d9cd4"
+  },
+  "tests": [
+    "python -m unittest discover -s staging/TOOL-REVISION-INTEGRATION-001 -p test_*.py -v: 10 passed",
+    "python -m unittest tools/test_integration.py tools/test_reporting.py: 13 passed",
+    "existing tools/test_reporting.py with sequence module replaced in memory by staged proposal: 3 passed"
+  ],
+  "unresolved_issues": [],
+  "notes": [
+    "No canonical content or production tools changed.",
+    "Proposal requires real independent review and current frozen pins before any revision can be integrated."
+  ]
+}

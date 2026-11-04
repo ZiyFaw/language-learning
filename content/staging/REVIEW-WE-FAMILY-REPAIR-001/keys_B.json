@@ -1,0 +1,3204 @@
+{
+  "assets": [
+    {
+      "id": "a-000027-listening-002",
+      "revision": 2,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000027",
+      "sense_id": "s000009",
+      "pattern_ids": [
+        "p000016"
+      ],
+      "content_family_id": "f-000027-listening-002-r2",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "船现在开了吗？\n还没有。船员先教我们穿救生衣。\n救生衣怎么穿？\n请先穿上，再扣好带子。开船以后，也不要脱下救生衣。",
+      "instructions": {
+        "zh": "听录音，回答三个问题。",
+        "en": "Listen to the recording and answer the three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "船上，开船前的救生衣教学。",
+          "en": "On board a boat: life-jacket instruction before departure."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "船员教谁穿救生衣？",
+              "en": "Who does the crew member teach to put on a life jacket?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "只有回答的人",
+                  "en": "Only the person answering"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "回答的人和至少另一个人",
+                  "en": "The person answering and at least one other person"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "只有问问题的人",
+                  "en": "Only the person asking the questions"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "“我们”是“教”的对象，包括回答的人和至少另一个人。",
+              "en": "The object pronoun includes the person answering and at least one other person. The other members are not identified."
+            },
+            "evidence_quote": "船员先教我们穿救生衣",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 12,
+              "end": 22
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "船现在开了吗？",
+              "en": "Has the boat set off now?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "已经开了",
+                  "en": "It has already set off"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "不知道",
+                  "en": "It is not known"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "还没有开",
+                  "en": "It has not set off yet"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "回答是“还没有”，船还没有开。",
+              "en": "The reply is “not yet,” so the boat has not set off."
+            },
+            "evidence_quote": "还没有。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 8,
+              "end": 12
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "穿上救生衣以后，再做什么？",
+              "en": "What comes next after putting on the life jacket?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "扣好带子",
+                  "en": "Fasten the straps securely"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "脱下救生衣",
+                  "en": "Take off the life jacket"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "开船",
+                  "en": "Set off in the boat"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "先穿上救生衣，再扣好带子。",
+              "en": "Put on the life jacket first, then fasten the straps securely."
+            },
+            "evidence_quote": "请先穿上，再扣好带子。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 32,
+              "end": 43
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "questioner",
+            "role": "A passenger asking about departure and how to put on a life jacket."
+          },
+          {
+            "id": "responder",
+            "role": "A passenger answering; the crew member is referred to but does not speak in this recording."
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "questioner",
+            "text": "船现在开了吗？"
+          },
+          {
+            "speaker": "responder",
+            "text": "还没有。船员先教我们穿救生衣。"
+          },
+          {
+            "speaker": "questioner",
+            "text": "救生衣怎么穿？"
+          },
+          {
+            "speaker": "responder",
+            "text": "请先穿上，再扣好带子。开船以后，也不要脱下救生衣。"
+          }
+        ],
+        "delivery_notes": [
+          "Use two distinct natural conversational voices; do not imply gender from the voices.",
+          "Read at about 180 Han characters per minute (3 Han per second), with natural sentence and turn pauses. Any duration is an estimate excluding pauses.",
+          "Read only the four turns. Do not add names, a group synonym, a translation, or a paraphrase of the target pronoun.",
+          "The crew instruction is reported by the responder; a crew voice or sound effects must not be added."
+        ],
+        "pronunciation_notes": [
+          "Citation target pronunciation is wǒmen / wo3 men5, with neutral-tone men; contextual realization is unresolved pending later audio review.",
+          "Use natural connected speech and phrasing. The source supplies no measured contextual pitch or duration; do not force a full dipping third tone in every context."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "named_entities": [],
+        "grammar_exceptions": [
+          {
+            "construction": "teach + person object + action phrase",
+            "explanation": "In the target sentence, the person taught follows 教, and 穿救生衣 names the skill being taught. This is local support for the frozen object pattern, not a new canonical pattern.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "verb + 上 / 下",
+            "explanation": "穿上 means put on; 脱下 means take off. The garment is omitted after 穿上 because the life jacket is already the topic.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "verb + 好",
+            "explanation": "扣好 means fasten securely, with the fastening completed. 好 is a result complement here.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "先 action, 再 action",
+            "explanation": "先 marks the first step and 再 the following step.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "event + 以后; 也不要 + action",
+            "explanation": "开船以后 means after the boat sets off; 也不要 maintains the instruction not to remove the jacket under that later condition.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "还没有; 已经 verb 了",
+            "explanation": "还没有 answers that the asked-about departure has not happened yet; 已经开了 means it has already happened. The short negative reply omits the understood departure verb.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "verb phrase + 的 + 人; 至少另一个人; 只有 + person",
+            "explanation": "回答的人 is the person answering; 问问题的人 is the person asking questions. 至少另一个人 means at least one additional person; 只有 restricts reference to only the following person.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          }
+        ],
+        "author_support_glosses": [
+          {
+            "surface": "船",
+            "gloss": "boat"
+          },
+          {
+            "surface": "开",
+            "gloss": "set off; depart, of the boat here"
+          },
+          {
+            "surface": "了",
+            "gloss": "marks the change or completed departure being asked about here"
+          },
+          {
+            "surface": "吗",
+            "gloss": "turns a statement into a yes/no question"
+          },
+          {
+            "surface": "还",
+            "gloss": "still; yet in the negative reply here"
+          },
+          {
+            "surface": "没有",
+            "gloss": "have not; not yet before the departure verb here"
+          },
+          {
+            "surface": "船员",
+            "gloss": "crew member"
+          },
+          {
+            "surface": "先",
+            "gloss": "first; before the next step"
+          },
+          {
+            "surface": "教",
+            "gloss": "teach a person how to do something"
+          },
+          {
+            "surface": "穿",
+            "gloss": "wear; put on clothing"
+          },
+          {
+            "surface": "救生衣",
+            "gloss": "life jacket"
+          },
+          {
+            "surface": "怎么",
+            "gloss": "how"
+          },
+          {
+            "surface": "请",
+            "gloss": "please"
+          },
+          {
+            "surface": "穿上",
+            "gloss": "put on, with 上 marking putting the garment onto the body"
+          },
+          {
+            "surface": "上",
+            "gloss": "onto the body after 穿 here"
+          },
+          {
+            "surface": "再",
+            "gloss": "then; next in a sequence"
+          },
+          {
+            "surface": "扣",
+            "gloss": "fasten; buckle"
+          },
+          {
+            "surface": "好",
+            "gloss": "securely; with the fastening completed, after 扣 here"
+          },
+          {
+            "surface": "带子",
+            "gloss": "straps on the life jacket here"
+          },
+          {
+            "surface": "开船",
+            "gloss": "set off in the boat"
+          },
+          {
+            "surface": "以后",
+            "gloss": "after"
+          },
+          {
+            "surface": "也",
+            "gloss": "also; still under the later condition here"
+          },
+          {
+            "surface": "不要",
+            "gloss": "do not; an instruction against an action"
+          },
+          {
+            "surface": "不",
+            "gloss": "not"
+          },
+          {
+            "surface": "要",
+            "gloss": "want or intend; in 不要 here, part of a prohibition"
+          },
+          {
+            "surface": "脱",
+            "gloss": "take off clothing"
+          },
+          {
+            "surface": "下",
+            "gloss": "off, after 脱 here"
+          },
+          {
+            "surface": "脱下",
+            "gloss": "take off"
+          },
+          {
+            "surface": "听",
+            "gloss": "listen"
+          },
+          {
+            "surface": "录音",
+            "gloss": "recording"
+          },
+          {
+            "surface": "回答",
+            "gloss": "answer; reply"
+          },
+          {
+            "surface": "三",
+            "gloss": "three"
+          },
+          {
+            "surface": "个",
+            "gloss": "general classifier; used with questions or people here"
+          },
+          {
+            "surface": "三个",
+            "gloss": "three, with the general classifier"
+          },
+          {
+            "surface": "问题",
+            "gloss": "question"
+          },
+          {
+            "surface": "谁",
+            "gloss": "who"
+          },
+          {
+            "surface": "只",
+            "gloss": "only"
+          },
+          {
+            "surface": "只有",
+            "gloss": "only; no one besides the following person here"
+          },
+          {
+            "surface": "的",
+            "gloss": "links a description to a noun, as in the person who answers"
+          },
+          {
+            "surface": "人",
+            "gloss": "person"
+          },
+          {
+            "surface": "和",
+            "gloss": "and"
+          },
+          {
+            "surface": "至少",
+            "gloss": "at least"
+          },
+          {
+            "surface": "另",
+            "gloss": "another; additional"
+          },
+          {
+            "surface": "一",
+            "gloss": "one"
+          },
+          {
+            "surface": "问",
+            "gloss": "ask"
+          },
+          {
+            "surface": "现在",
+            "gloss": "now"
+          },
+          {
+            "surface": "已经",
+            "gloss": "already"
+          },
+          {
+            "surface": "知道",
+            "gloss": "know"
+          },
+          {
+            "surface": "是",
+            "gloss": "be; is"
+          },
+          {
+            "surface": "对象",
+            "gloss": "person receiving an action; grammatical object here"
+          },
+          {
+            "surface": "包括",
+            "gloss": "include"
+          },
+          {
+            "surface": "做",
+            "gloss": "do"
+          },
+          {
+            "surface": "什么",
+            "gloss": "what"
+          },
+          {
+            "surface": "船上",
+            "gloss": "on board the boat"
+          },
+          {
+            "surface": "前",
+            "gloss": "before"
+          },
+          {
+            "surface": "教学",
+            "gloss": "teaching; instruction"
+          }
+        ],
+        "directions_component": {
+          "id": "directions-listening-001",
+          "revision": 1,
+          "source": "production/components/receptive-directions-v1.json",
+          "component_sha256": "29cd2ed12bd0db8055931d504481a021cee00bd17da0d80e910f7dea761117ea"
+        },
+        "family_description": "Two passengers discuss a boat that has not departed. A crew member teaches life-jacket use; the procedure is putting it on, fastening the straps, and keeping it on after departure.",
+        "authoring_provenance": {
+          "target_evidence": "Frozen CC-CEDICT line 43946 supports only the first-person plural lexical core; this fictional dialogue and its assessment are original editorial development content.",
+          "target_masking_check": "Masking the sole target occurrence leaves no independent speaker-inclusive plural paraphrase, named pair, exact group size, or group-membership statement. q1 requires both inclusion of the responder and at least one additional person.",
+          "listener_membership": "The questioner is not privileged as the additional member. No item asks whether the addressee or the crew member is included.",
+          "assessment_visibility": "Keys, explanations, evidence quotes and author metadata are post-answer/internal. Supply local non-target support before practice without translating the assessed pronoun or supplying a passage translation.",
+          "family_repair_basis": "REVIEW-FAMILY-e000027-001-link-01 identified material scenario similarity between listening-002@1 and reading-002@2. This replacement changes the domain, roles, causal sequence and factual questions; the historical accepted-draft reviews do not approve revision 2."
+        },
+        "estimated_seconds": 15.33
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-negation-bu",
+        "g-negation-mei",
+        "g-possessive-de",
+        "g-question-ma",
+        "g-question-word",
+        "g-aspect-le"
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": "a-000027-listening-002@1",
+        "predecessor_content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+        "predecessor_source": "batches/e000027-listening-001/assets.jsonl",
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0",
+        "repair_job_id": "REPAIR-WE-FAMILY-001"
+      },
+      "annotation_overrides": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "surface": "我们",
+          "occurrence": 1,
+          "pieces": [
+            "我们"
+          ],
+          "reason": "Preserve the frozen first-person plural pronoun as one lexical unit in object position.",
+          "review_reference": "production/frozen/e000027-v1.json; production/author-policy-0.4.md; local author decision pending independent review"
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "surface": "我们",
+          "occurrence": 1,
+          "pieces": [
+            "我们"
+          ],
+          "reason": "Preserve the frozen pronoun in the post-answer explanation.",
+          "review_reference": "production/frozen/e000027-v1.json; production/author-policy-0.4.md; local author decision pending independent review"
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "surface": "另一个人",
+          "occurrence": 1,
+          "pieces": [
+            "另",
+            "一",
+            "个",
+            "人"
+          ],
+          "reason": "Literal additional person: modifier, numeral, classifier and person noun; no idiom intended.",
+          "review_reference": "production/frozen/e000027-v1.json; production/author-policy-0.4.md; local author decision pending independent review"
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "surface": "另一个人",
+          "occurrence": 1,
+          "pieces": [
+            "另",
+            "一",
+            "个",
+            "人"
+          ],
+          "reason": "Literal additional person: modifier, numeral, classifier and person noun; no idiom intended.",
+          "review_reference": "production/frozen/e000027-v1.json; production/author-policy-0.4.md; local author decision pending independent review"
+        },
+        {
+          "field_path": [
+            "text"
+          ],
+          "surface": "扣好",
+          "occurrence": 1,
+          "pieces": [
+            "扣",
+            "好"
+          ],
+          "reason": "Fasten plus result complement: fastening completed securely, with local grammar support.",
+          "review_reference": "production/frozen/e000027-v1.json; production/author-policy-0.4.md; local author decision pending independent review"
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "surface": "扣好",
+          "occurrence": 1,
+          "pieces": [
+            "扣",
+            "好"
+          ],
+          "reason": "Fasten plus result complement: fastening completed securely, with local grammar support.",
+          "review_reference": "production/frozen/e000027-v1.json; production/author-policy-0.4.md; local author decision pending independent review"
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          "surface": "扣好",
+          "occurrence": 1,
+          "pieces": [
+            "扣",
+            "好"
+          ],
+          "reason": "Fasten plus result complement: fastening completed securely, with local grammar support.",
+          "review_reference": "production/frozen/e000027-v1.json; production/author-policy-0.4.md; local author decision pending independent review"
+        }
+      ],
+      "tokens": [
+        {
+          "id": "a-000027-listening-002-t1",
+          "surface": "船",
+          "start": 0,
+          "end": 1,
+          "entry_id": "e001990",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t2",
+          "surface": "现在",
+          "start": 1,
+          "end": 3,
+          "entry_id": "e000076",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t3",
+          "surface": "开",
+          "start": 3,
+          "end": 4,
+          "entry_id": "e000267",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t4",
+          "surface": "了",
+          "start": 4,
+          "end": 5,
+          "entry_id": "e000008",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t5",
+          "surface": "吗",
+          "start": 5,
+          "end": 6,
+          "entry_id": "e000026",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t6",
+          "surface": "？",
+          "start": 6,
+          "end": 7,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t7",
+          "surface": "还",
+          "start": 8,
+          "end": 9,
+          "entry_id": "e000037",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t8",
+          "surface": "没有",
+          "start": 9,
+          "end": 11,
+          "entry_id": "e000036",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t9",
+          "surface": "。",
+          "start": 11,
+          "end": 12,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t10",
+          "surface": "船员",
+          "start": 12,
+          "end": 14,
+          "entry_id": null,
+          "gloss": "crew member",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t11",
+          "surface": "先",
+          "start": 14,
+          "end": 15,
+          "entry_id": "e000488",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t12",
+          "surface": "教",
+          "start": 15,
+          "end": 16,
+          "entry_id": "e001072",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t13",
+          "surface": "我们",
+          "start": 16,
+          "end": 18,
+          "entry_id": "e000027",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t14",
+          "surface": "穿",
+          "start": 18,
+          "end": 19,
+          "entry_id": "e000777",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t15",
+          "surface": "救生衣",
+          "start": 19,
+          "end": 22,
+          "entry_id": null,
+          "gloss": "life jacket",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t16",
+          "surface": "。",
+          "start": 22,
+          "end": 23,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t17",
+          "surface": "救生衣",
+          "start": 24,
+          "end": 27,
+          "entry_id": null,
+          "gloss": "life jacket",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t18",
+          "surface": "怎么",
+          "start": 27,
+          "end": 29,
+          "entry_id": "e000084",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t19",
+          "surface": "穿",
+          "start": 29,
+          "end": 30,
+          "entry_id": "e000777",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t20",
+          "surface": "？",
+          "start": 30,
+          "end": 31,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t21",
+          "surface": "请",
+          "start": 32,
+          "end": 33,
+          "entry_id": "e000175",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t22",
+          "surface": "先",
+          "start": 33,
+          "end": 34,
+          "entry_id": "e000488",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t23",
+          "surface": "穿上",
+          "start": 34,
+          "end": 36,
+          "entry_id": null,
+          "gloss": "put on, with 上 marking putting the garment onto the body",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t24",
+          "surface": "，",
+          "start": 36,
+          "end": 37,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t25",
+          "surface": "再",
+          "start": 37,
+          "end": 38,
+          "entry_id": "e000127",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t26",
+          "surface": "扣",
+          "start": 38,
+          "end": 39,
+          "entry_id": null,
+          "gloss": "fasten; buckle",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t27",
+          "surface": "好",
+          "start": 39,
+          "end": 40,
+          "entry_id": "e000057",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t28",
+          "surface": "带子",
+          "start": 40,
+          "end": 42,
+          "entry_id": null,
+          "gloss": "straps on the life jacket here",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t29",
+          "surface": "。",
+          "start": 42,
+          "end": 43,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t30",
+          "surface": "开船",
+          "start": 43,
+          "end": 45,
+          "entry_id": null,
+          "gloss": "set off in the boat",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t31",
+          "surface": "以后",
+          "start": 45,
+          "end": 47,
+          "entry_id": "e000408",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t32",
+          "surface": "，",
+          "start": 47,
+          "end": 48,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t33",
+          "surface": "也",
+          "start": 48,
+          "end": 49,
+          "entry_id": "e000013",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t34",
+          "surface": "不要",
+          "start": 49,
+          "end": 51,
+          "entry_id": "e000212",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t35",
+          "surface": "脱下",
+          "start": 51,
+          "end": 53,
+          "entry_id": null,
+          "gloss": "take off",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t36",
+          "surface": "救生衣",
+          "start": 53,
+          "end": 56,
+          "entry_id": null,
+          "gloss": "life jacket",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000027-listening-002-t37",
+          "surface": "。",
+          "start": 56,
+          "end": 57,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        }
+      ],
+      "glossed_exceptions": [
+        {
+          "surface": "船员",
+          "gloss": "crew member",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 92902,
+              "source_row": "船員 船员 [chuan2 yuan2] /sailor/crew member/",
+              "row_sha256": "223b93aca0d286a415403d59039356efd4d2656f2c8f7624743a99275b2d82c7",
+              "traditional": "船員",
+              "simplified": "船员",
+              "pinyin_numbered": "chuan2 yuan2",
+              "glosses": [
+                "sailor",
+                "crew member"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "救生衣",
+          "gloss": "life jacket",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 50755,
+              "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+              "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+              "traditional": "救生衣",
+              "simplified": "救生衣",
+              "pinyin_numbered": "jiu4 sheng1 yi1",
+              "glosses": [
+                "life jacket",
+                "life vest"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "救生衣",
+          "gloss": "life jacket",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 50755,
+              "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+              "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+              "traditional": "救生衣",
+              "simplified": "救生衣",
+              "pinyin_numbered": "jiu4 sheng1 yi1",
+              "glosses": [
+                "life jacket",
+                "life vest"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "穿上",
+          "gloss": "put on, with 上 marking putting the garment onto the body",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 82318,
+              "source_row": "穿上 穿上 [chuan1 shang5] /to put on (clothes etc)/",
+              "row_sha256": "e40c18563a1906a0a6e646be63a5f1be9216b766ed415b11d70e4361314d71c4",
+              "traditional": "穿上",
+              "simplified": "穿上",
+              "pinyin_numbered": "chuan1 shang5",
+              "glosses": [
+                "to put on (clothes etc)"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "扣",
+          "gloss": "fasten; buckle",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 45084,
+              "source_row": "扣 扣 [kou4] /to fasten/to button/button/buckle/knot/to arrest/to confiscate/to deduct (money)/discount/to knock/to smash, spike or dunk (a ball)/to cover (with a bowl etc)/(fig.) to tag a label on sb/(Tw) (loanword) code/",
+              "row_sha256": "1ea2fda6e4c54ddafabd2693704c39398ddb50a4790341f95413d0f70be1875e",
+              "traditional": "扣",
+              "simplified": "扣",
+              "pinyin_numbered": "kou4",
+              "glosses": [
+                "to fasten",
+                "to button",
+                "button",
+                "buckle",
+                "knot",
+                "to arrest",
+                "to confiscate",
+                "to deduct (money)",
+                "discount",
+                "to knock",
+                "to smash, spike or dunk (a ball)",
+                "to cover (with a bowl etc)",
+                "(fig.) to tag a label on sb",
+                "(Tw) (loanword) code"
+              ]
+            },
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 111677,
+              "source_row": "釦 扣 [kou4] /button/",
+              "row_sha256": "07a233f73f02842103782685f553c673dad7a5b7e39ed6e9841d2e056c8286d7",
+              "traditional": "釦",
+              "simplified": "扣",
+              "pinyin_numbered": "kou4",
+              "glosses": [
+                "button"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "带子",
+          "gloss": "straps on the life jacket here",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 37490,
+              "source_row": "帶子 带子 [dai4 zi5] /belt; band; ribbon; strap; girdle/(coll.) audio or video tape/Farrer's scallop (Chlamys farreri)/comb pen shell (Atrina pectinata)/",
+              "row_sha256": "ce5963c751eb5442eecd78a7bea02612c057ad7065a048e68930de615027db42",
+              "traditional": "帶子",
+              "simplified": "带子",
+              "pinyin_numbered": "dai4 zi5",
+              "glosses": [
+                "belt; band; ribbon; strap; girdle",
+                "(coll.) audio or video tape",
+                "Farrer's scallop (Chlamys farreri)",
+                "comb pen shell (Atrina pectinata)"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "开船",
+          "gloss": "set off in the boat",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 113875,
+              "source_row": "開船 开船 [kai1 chuan2] /to set sail/",
+              "row_sha256": "1bca5e662a47f7db05fbfb3fd95cda075f45742571369cc9b6a5a19050601d98",
+              "traditional": "開船",
+              "simplified": "开船",
+              "pinyin_numbered": "kai1 chuan2",
+              "glosses": [
+                "to set sail"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "脱下",
+          "gloss": "take off",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 90789,
+              "source_row": "脫下 脱下 [tuo1 xia4] /to take off (clothing)/",
+              "row_sha256": "4251685386c17709354d624ebb5e840ca624c68b006e34b350b1d89134b20a2c",
+              "traditional": "脫下",
+              "simplified": "脱下",
+              "pinyin_numbered": "tuo1 xia4",
+              "glosses": [
+                "to take off (clothing)"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "救生衣",
+          "gloss": "life jacket",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 50755,
+              "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+              "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+              "traditional": "救生衣",
+              "simplified": "救生衣",
+              "pinyin_numbered": "jiu4 sheng1 yi1",
+              "glosses": [
+                "life jacket",
+                "life vest"
+              ]
+            }
+          ]
+        }
+      ],
+      "field_annotations": [
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "text": "听录音，回答三个问题。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field0-t1",
+              "surface": "听",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000218",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field0-t2",
+              "surface": "录音",
+              "start": 1,
+              "end": 3,
+              "entry_id": "e004293",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field0-t3",
+              "surface": "，",
+              "start": 3,
+              "end": 4,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field0-t4",
+              "surface": "回答",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e001142",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field0-t5",
+              "surface": "三个",
+              "start": 6,
+              "end": 8,
+              "entry_id": null,
+              "gloss": "three, with the general classifier",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field0-t6",
+              "surface": "问题",
+              "start": 8,
+              "end": 10,
+              "entry_id": "e000063",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field0-t7",
+              "surface": "。",
+              "start": 10,
+              "end": 11,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000063",
+            "e000218",
+            "e001142",
+            "e004293"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "三个",
+              "gloss": "three, with the general classifier",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "text": "船上，开船前的救生衣教学。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field1-t1",
+              "surface": "船上",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "on board the boat",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field1-t2",
+              "surface": "，",
+              "start": 2,
+              "end": 3,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field1-t3",
+              "surface": "开船",
+              "start": 3,
+              "end": 5,
+              "entry_id": null,
+              "gloss": "set off in the boat",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field1-t4",
+              "surface": "前",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000119",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field1-t5",
+              "surface": "的",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field1-t6",
+              "surface": "救生衣",
+              "start": 7,
+              "end": 10,
+              "entry_id": null,
+              "gloss": "life jacket",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field1-t7",
+              "surface": "教学",
+              "start": 10,
+              "end": 12,
+              "entry_id": "e001482",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field1-t8",
+              "surface": "。",
+              "start": 12,
+              "end": 13,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000119",
+            "e001482"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "船上",
+              "gloss": "on board the boat",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            },
+            {
+              "surface": "开船",
+              "gloss": "set off in the boat",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 113875,
+                  "source_row": "開船 开船 [kai1 chuan2] /to set sail/",
+                  "row_sha256": "1bca5e662a47f7db05fbfb3fd95cda075f45742571369cc9b6a5a19050601d98",
+                  "traditional": "開船",
+                  "simplified": "开船",
+                  "pinyin_numbered": "kai1 chuan2",
+                  "glosses": [
+                    "to set sail"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "救生衣",
+              "gloss": "life jacket",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 50755,
+                  "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+                  "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+                  "traditional": "救生衣",
+                  "simplified": "救生衣",
+                  "pinyin_numbered": "jiu4 sheng1 yi1",
+                  "glosses": [
+                    "life jacket",
+                    "life vest"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          "text": "船员教谁穿救生衣？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field2-t1",
+              "surface": "船员",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "crew member",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field2-t2",
+              "surface": "教",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e001072",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field2-t3",
+              "surface": "谁",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000146",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field2-t4",
+              "surface": "穿",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000777",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field2-t5",
+              "surface": "救生衣",
+              "start": 5,
+              "end": 8,
+              "entry_id": null,
+              "gloss": "life jacket",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field2-t6",
+              "surface": "？",
+              "start": 8,
+              "end": 9,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000146",
+            "e000777",
+            "e001072"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "船员",
+              "gloss": "crew member",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 92902,
+                  "source_row": "船員 船员 [chuan2 yuan2] /sailor/crew member/",
+                  "row_sha256": "223b93aca0d286a415403d59039356efd4d2656f2c8f7624743a99275b2d82c7",
+                  "traditional": "船員",
+                  "simplified": "船员",
+                  "pinyin_numbered": "chuan2 yuan2",
+                  "glosses": [
+                    "sailor",
+                    "crew member"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "救生衣",
+              "gloss": "life jacket",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 50755,
+                  "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+                  "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+                  "traditional": "救生衣",
+                  "simplified": "救生衣",
+                  "pinyin_numbered": "jiu4 sheng1 yi1",
+                  "glosses": [
+                    "life jacket",
+                    "life vest"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "只有回答的人",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field3-t1",
+              "surface": "只有",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000228",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field3-t2",
+              "surface": "回答",
+              "start": 2,
+              "end": 4,
+              "entry_id": "e001142",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field3-t3",
+              "surface": "的",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field3-t4",
+              "surface": "人",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000012",
+            "e000228",
+            "e001142"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "回答的人和至少另一个人",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field4-t1",
+              "surface": "回答",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e001142",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t2",
+              "surface": "的",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t3",
+              "surface": "人",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t4",
+              "surface": "和",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000009",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t5",
+              "surface": "至少",
+              "start": 5,
+              "end": 7,
+              "entry_id": "e000846",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t6",
+              "surface": "另",
+              "start": 7,
+              "end": 8,
+              "entry_id": "e000332",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t7",
+              "surface": "一",
+              "start": 8,
+              "end": 9,
+              "entry_id": "e000051",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t8",
+              "surface": "个",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e000039",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field4-t9",
+              "surface": "人",
+              "start": 10,
+              "end": 11,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000009",
+            "e000012",
+            "e000039",
+            "e000051",
+            "e000332",
+            "e000846",
+            "e001142"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "只有问问题的人",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field5-t1",
+              "surface": "只有",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000228",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field5-t2",
+              "surface": "问",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000273",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field5-t3",
+              "surface": "问题",
+              "start": 3,
+              "end": 5,
+              "entry_id": "e000063",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field5-t4",
+              "surface": "的",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field5-t5",
+              "surface": "人",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000012",
+            "e000063",
+            "e000228",
+            "e000273"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "text": "“我们”是“教”的对象，包括回答的人和至少另一个人。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field6-t1",
+              "surface": "“",
+              "start": 0,
+              "end": 1,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t2",
+              "surface": "我们",
+              "start": 1,
+              "end": 3,
+              "entry_id": "e000027",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t3",
+              "surface": "”",
+              "start": 3,
+              "end": 4,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t4",
+              "surface": "是",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000006",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t5",
+              "surface": "“",
+              "start": 5,
+              "end": 6,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t6",
+              "surface": "教",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e001072",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t7",
+              "surface": "”",
+              "start": 7,
+              "end": 8,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t8",
+              "surface": "的",
+              "start": 8,
+              "end": 9,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t9",
+              "surface": "对象",
+              "start": 9,
+              "end": 11,
+              "entry_id": "e001347",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t10",
+              "surface": "，",
+              "start": 11,
+              "end": 12,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t11",
+              "surface": "包括",
+              "start": 12,
+              "end": 14,
+              "entry_id": "e000173",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t12",
+              "surface": "回答",
+              "start": 14,
+              "end": 16,
+              "entry_id": "e001142",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t13",
+              "surface": "的",
+              "start": 16,
+              "end": 17,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t14",
+              "surface": "人",
+              "start": 17,
+              "end": 18,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t15",
+              "surface": "和",
+              "start": 18,
+              "end": 19,
+              "entry_id": "e000009",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t16",
+              "surface": "至少",
+              "start": 19,
+              "end": 21,
+              "entry_id": "e000846",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t17",
+              "surface": "另",
+              "start": 21,
+              "end": 22,
+              "entry_id": "e000332",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t18",
+              "surface": "一",
+              "start": 22,
+              "end": 23,
+              "entry_id": "e000051",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t19",
+              "surface": "个",
+              "start": 23,
+              "end": 24,
+              "entry_id": "e000039",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t20",
+              "surface": "人",
+              "start": 24,
+              "end": 25,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field6-t21",
+              "surface": "。",
+              "start": 25,
+              "end": 26,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000006",
+            "e000009",
+            "e000012",
+            "e000039",
+            "e000051",
+            "e000173",
+            "e000332",
+            "e000846",
+            "e001072",
+            "e001142",
+            "e001347"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          "text": "船现在开了吗？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field7-t1",
+              "surface": "船",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e001990",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field7-t2",
+              "surface": "现在",
+              "start": 1,
+              "end": 3,
+              "entry_id": "e000076",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field7-t3",
+              "surface": "开",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000267",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field7-t4",
+              "surface": "了",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000008",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field7-t5",
+              "surface": "吗",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000026",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field7-t6",
+              "surface": "？",
+              "start": 6,
+              "end": 7,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000008",
+            "e000026",
+            "e000076",
+            "e000267",
+            "e001990"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "已经开了",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field8-t1",
+              "surface": "已经",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000088",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field8-t2",
+              "surface": "开",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000267",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field8-t3",
+              "surface": "了",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000008",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000008",
+            "e000088",
+            "e000267"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "不知道",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field9-t1",
+              "surface": "不知",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e001456",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field9-t2",
+              "surface": "道",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000321",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000321",
+            "e001456"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "还没有开",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field10-t1",
+              "surface": "还",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000037",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field10-t2",
+              "surface": "没有",
+              "start": 1,
+              "end": 3,
+              "entry_id": "e000036",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field10-t3",
+              "surface": "开",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000267",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000036",
+            "e000037",
+            "e000267"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          "text": "回答是“还没有”，船还没有开。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field11-t1",
+              "surface": "回答",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e001142",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t2",
+              "surface": "是",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000006",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t3",
+              "surface": "“",
+              "start": 3,
+              "end": 4,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t4",
+              "surface": "还",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000037",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t5",
+              "surface": "没有",
+              "start": 5,
+              "end": 7,
+              "entry_id": "e000036",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t6",
+              "surface": "”",
+              "start": 7,
+              "end": 8,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t7",
+              "surface": "，",
+              "start": 8,
+              "end": 9,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t8",
+              "surface": "船",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e001990",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t9",
+              "surface": "还",
+              "start": 10,
+              "end": 11,
+              "entry_id": "e000037",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t10",
+              "surface": "没有",
+              "start": 11,
+              "end": 13,
+              "entry_id": "e000036",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t11",
+              "surface": "开",
+              "start": 13,
+              "end": 14,
+              "entry_id": "e000267",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field11-t12",
+              "surface": "。",
+              "start": 14,
+              "end": 15,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000006",
+            "e000036",
+            "e000037",
+            "e000267",
+            "e001142",
+            "e001990"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          "text": "穿上救生衣以后，再做什么？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field12-t1",
+              "surface": "穿上",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "put on, with 上 marking putting the garment onto the body",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field12-t2",
+              "surface": "救生衣",
+              "start": 2,
+              "end": 5,
+              "entry_id": null,
+              "gloss": "life jacket",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field12-t3",
+              "surface": "以后",
+              "start": 5,
+              "end": 7,
+              "entry_id": "e000408",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field12-t4",
+              "surface": "，",
+              "start": 7,
+              "end": 8,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field12-t5",
+              "surface": "再",
+              "start": 8,
+              "end": 9,
+              "entry_id": "e000127",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field12-t6",
+              "surface": "做",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e000080",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field12-t7",
+              "surface": "什么",
+              "start": 10,
+              "end": 12,
+              "entry_id": "e000045",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field12-t8",
+              "surface": "？",
+              "start": 12,
+              "end": 13,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000045",
+            "e000080",
+            "e000127",
+            "e000408"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "穿上",
+              "gloss": "put on, with 上 marking putting the garment onto the body",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 82318,
+                  "source_row": "穿上 穿上 [chuan1 shang5] /to put on (clothes etc)/",
+                  "row_sha256": "e40c18563a1906a0a6e646be63a5f1be9216b766ed415b11d70e4361314d71c4",
+                  "traditional": "穿上",
+                  "simplified": "穿上",
+                  "pinyin_numbered": "chuan1 shang5",
+                  "glosses": [
+                    "to put on (clothes etc)"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "救生衣",
+              "gloss": "life jacket",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 50755,
+                  "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+                  "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+                  "traditional": "救生衣",
+                  "simplified": "救生衣",
+                  "pinyin_numbered": "jiu4 sheng1 yi1",
+                  "glosses": [
+                    "life jacket",
+                    "life vest"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "扣好带子",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field13-t1",
+              "surface": "扣",
+              "start": 0,
+              "end": 1,
+              "entry_id": null,
+              "gloss": "fasten; buckle",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field13-t2",
+              "surface": "好",
+              "start": 1,
+              "end": 2,
+              "entry_id": "e000057",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field13-t3",
+              "surface": "带子",
+              "start": 2,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "straps on the life jacket here",
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000057"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "扣",
+              "gloss": "fasten; buckle",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 45084,
+                  "source_row": "扣 扣 [kou4] /to fasten/to button/button/buckle/knot/to arrest/to confiscate/to deduct (money)/discount/to knock/to smash, spike or dunk (a ball)/to cover (with a bowl etc)/(fig.) to tag a label on sb/(Tw) (loanword) code/",
+                  "row_sha256": "1ea2fda6e4c54ddafabd2693704c39398ddb50a4790341f95413d0f70be1875e",
+                  "traditional": "扣",
+                  "simplified": "扣",
+                  "pinyin_numbered": "kou4",
+                  "glosses": [
+                    "to fasten",
+                    "to button",
+                    "button",
+                    "buckle",
+                    "knot",
+                    "to arrest",
+                    "to confiscate",
+                    "to deduct (money)",
+                    "discount",
+                    "to knock",
+                    "to smash, spike or dunk (a ball)",
+                    "to cover (with a bowl etc)",
+                    "(fig.) to tag a label on sb",
+                    "(Tw) (loanword) code"
+                  ]
+                },
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 111677,
+                  "source_row": "釦 扣 [kou4] /button/",
+                  "row_sha256": "07a233f73f02842103782685f553c673dad7a5b7e39ed6e9841d2e056c8286d7",
+                  "traditional": "釦",
+                  "simplified": "扣",
+                  "pinyin_numbered": "kou4",
+                  "glosses": [
+                    "button"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "带子",
+              "gloss": "straps on the life jacket here",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 37490,
+                  "source_row": "帶子 带子 [dai4 zi5] /belt; band; ribbon; strap; girdle/(coll.) audio or video tape/Farrer's scallop (Chlamys farreri)/comb pen shell (Atrina pectinata)/",
+                  "row_sha256": "ce5963c751eb5442eecd78a7bea02612c057ad7065a048e68930de615027db42",
+                  "traditional": "帶子",
+                  "simplified": "带子",
+                  "pinyin_numbered": "dai4 zi5",
+                  "glosses": [
+                    "belt; band; ribbon; strap; girdle",
+                    "(coll.) audio or video tape",
+                    "Farrer's scallop (Chlamys farreri)",
+                    "comb pen shell (Atrina pectinata)"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "脱下救生衣",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field14-t1",
+              "surface": "脱下",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "take off",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field14-t2",
+              "surface": "救生衣",
+              "start": 2,
+              "end": 5,
+              "entry_id": null,
+              "gloss": "life jacket",
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [],
+          "glossed_exceptions": [
+            {
+              "surface": "脱下",
+              "gloss": "take off",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 90789,
+                  "source_row": "脫下 脱下 [tuo1 xia4] /to take off (clothing)/",
+                  "row_sha256": "4251685386c17709354d624ebb5e840ca624c68b006e34b350b1d89134b20a2c",
+                  "traditional": "脫下",
+                  "simplified": "脱下",
+                  "pinyin_numbered": "tuo1 xia4",
+                  "glosses": [
+                    "to take off (clothing)"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "救生衣",
+              "gloss": "life jacket",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 50755,
+                  "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+                  "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+                  "traditional": "救生衣",
+                  "simplified": "救生衣",
+                  "pinyin_numbered": "jiu4 sheng1 yi1",
+                  "glosses": [
+                    "life jacket",
+                    "life vest"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "开船",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field15-t1",
+              "surface": "开船",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "set off in the boat",
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [],
+          "glossed_exceptions": [
+            {
+              "surface": "开船",
+              "gloss": "set off in the boat",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 113875,
+                  "source_row": "開船 开船 [kai1 chuan2] /to set sail/",
+                  "row_sha256": "1bca5e662a47f7db05fbfb3fd95cda075f45742571369cc9b6a5a19050601d98",
+                  "traditional": "開船",
+                  "simplified": "开船",
+                  "pinyin_numbered": "kai1 chuan2",
+                  "glosses": [
+                    "to set sail"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          "text": "先穿上救生衣，再扣好带子。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000027-listening-002-field16-t1",
+              "surface": "先",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000488",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t2",
+              "surface": "穿上",
+              "start": 1,
+              "end": 3,
+              "entry_id": null,
+              "gloss": "put on, with 上 marking putting the garment onto the body",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t3",
+              "surface": "救生衣",
+              "start": 3,
+              "end": 6,
+              "entry_id": null,
+              "gloss": "life jacket",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t4",
+              "surface": "，",
+              "start": 6,
+              "end": 7,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t5",
+              "surface": "再",
+              "start": 7,
+              "end": 8,
+              "entry_id": "e000127",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t6",
+              "surface": "扣",
+              "start": 8,
+              "end": 9,
+              "entry_id": null,
+              "gloss": "fasten; buckle",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t7",
+              "surface": "好",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e000057",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t8",
+              "surface": "带子",
+              "start": 10,
+              "end": 12,
+              "entry_id": null,
+              "gloss": "straps on the life jacket here",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000027-listening-002-field16-t9",
+              "surface": "。",
+              "start": 12,
+              "end": 13,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000057",
+            "e000127",
+            "e000488"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "穿上",
+              "gloss": "put on, with 上 marking putting the garment onto the body",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 82318,
+                  "source_row": "穿上 穿上 [chuan1 shang5] /to put on (clothes etc)/",
+                  "row_sha256": "e40c18563a1906a0a6e646be63a5f1be9216b766ed415b11d70e4361314d71c4",
+                  "traditional": "穿上",
+                  "simplified": "穿上",
+                  "pinyin_numbered": "chuan1 shang5",
+                  "glosses": [
+                    "to put on (clothes etc)"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "救生衣",
+              "gloss": "life jacket",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 50755,
+                  "source_row": "救生衣 救生衣 [jiu4 sheng1 yi1] /life jacket/life vest/",
+                  "row_sha256": "656dea60ddfc87c4f02de6b04151534041165ebec1533a430d03a7322b93ad2b",
+                  "traditional": "救生衣",
+                  "simplified": "救生衣",
+                  "pinyin_numbered": "jiu4 sheng1 yi1",
+                  "glosses": [
+                    "life jacket",
+                    "life vest"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "扣",
+              "gloss": "fasten; buckle",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 45084,
+                  "source_row": "扣 扣 [kou4] /to fasten/to button/button/buckle/knot/to arrest/to confiscate/to deduct (money)/discount/to knock/to smash, spike or dunk (a ball)/to cover (with a bowl etc)/(fig.) to tag a label on sb/(Tw) (loanword) code/",
+                  "row_sha256": "1ea2fda6e4c54ddafabd2693704c39398ddb50a4790341f95413d0f70be1875e",
+                  "traditional": "扣",
+                  "simplified": "扣",
+                  "pinyin_numbered": "kou4",
+                  "glosses": [
+                    "to fasten",
+                    "to button",
+                    "button",
+                    "buckle",
+                    "knot",
+                    "to arrest",
+                    "to confiscate",
+                    "to deduct (money)",
+                    "discount",
+                    "to knock",
+                    "to smash, spike or dunk (a ball)",
+                    "to cover (with a bowl etc)",
+                    "(fig.) to tag a label on sb",
+                    "(Tw) (loanword) code"
+                  ]
+                },
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 111677,
+                  "source_row": "釦 扣 [kou4] /button/",
+                  "row_sha256": "07a233f73f02842103782685f553c673dad7a5b7e39ed6e9841d2e056c8286d7",
+                  "traditional": "釦",
+                  "simplified": "扣",
+                  "pinyin_numbered": "kou4",
+                  "glosses": [
+                    "button"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "带子",
+              "gloss": "straps on the life jacket here",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 37490,
+                  "source_row": "帶子 带子 [dai4 zi5] /belt; band; ribbon; strap; girdle/(coll.) audio or video tape/Farrer's scallop (Chlamys farreri)/comb pen shell (Atrina pectinata)/",
+                  "row_sha256": "ce5963c751eb5442eecd78a7bea02612c057ad7065a048e68930de615027db42",
+                  "traditional": "帶子",
+                  "simplified": "带子",
+                  "pinyin_numbered": "dai4 zi5",
+                  "glosses": [
+                    "belt; band; ribbon; strap; girdle",
+                    "(coll.) audio or video tape",
+                    "Farrer's scallop (Chlamys farreri)",
+                    "comb pen shell (Atrina pectinata)"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supporting_entry_ids": [
+        "e000005",
+        "e000006",
+        "e000008",
+        "e000009",
+        "e000012",
+        "e000013",
+        "e000026",
+        "e000036",
+        "e000037",
+        "e000039",
+        "e000045",
+        "e000051",
+        "e000057",
+        "e000063",
+        "e000076",
+        "e000080",
+        "e000084",
+        "e000088",
+        "e000119",
+        "e000127",
+        "e000146",
+        "e000173",
+        "e000175",
+        "e000212",
+        "e000218",
+        "e000228",
+        "e000267",
+        "e000273",
+        "e000321",
+        "e000332",
+        "e000408",
+        "e000488",
+        "e000777",
+        "e000846",
+        "e001072",
+        "e001142",
+        "e001347",
+        "e001456",
+        "e001482",
+        "e001990",
+        "e004293"
+      ],
+      "required_known_vocabulary": [
+        "e000005",
+        "e000006",
+        "e000008",
+        "e000009",
+        "e000012",
+        "e000013",
+        "e000026",
+        "e000036",
+        "e000037",
+        "e000039",
+        "e000045",
+        "e000051",
+        "e000057",
+        "e000063",
+        "e000076",
+        "e000080",
+        "e000084",
+        "e000088",
+        "e000119",
+        "e000127",
+        "e000146",
+        "e000173",
+        "e000175",
+        "e000212",
+        "e000218",
+        "e000228",
+        "e000267",
+        "e000273",
+        "e000321",
+        "e000332",
+        "e000408",
+        "e000488",
+        "e000777",
+        "e000846",
+        "e001072",
+        "e001142",
+        "e001347",
+        "e001456",
+        "e001482",
+        "e001990",
+        "e004293"
+      ],
+      "frequency_support_exceptions": [
+        {
+          "entry_id": "e000036",
+          "teaching_order_rank": 34,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000037",
+          "teaching_order_rank": 35,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000039",
+          "teaching_order_rank": 37,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000045",
+          "teaching_order_rank": 43,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000051",
+          "teaching_order_rank": 49,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000057",
+          "teaching_order_rank": 55,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000063",
+          "teaching_order_rank": 61,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000076",
+          "teaching_order_rank": 74,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000080",
+          "teaching_order_rank": 78,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000084",
+          "teaching_order_rank": 82,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000088",
+          "teaching_order_rank": 86,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000119",
+          "teaching_order_rank": 117,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000127",
+          "teaching_order_rank": 125,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000146",
+          "teaching_order_rank": 144,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000173",
+          "teaching_order_rank": 171,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000175",
+          "teaching_order_rank": 173,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000212",
+          "teaching_order_rank": 210,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000218",
+          "teaching_order_rank": 216,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000228",
+          "teaching_order_rank": 226,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000267",
+          "teaching_order_rank": 266,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000273",
+          "teaching_order_rank": 272,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000321",
+          "teaching_order_rank": 320,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000332",
+          "teaching_order_rank": 331,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000408",
+          "teaching_order_rank": 407,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000488",
+          "teaching_order_rank": 487,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000777",
+          "teaching_order_rank": 776,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000846",
+          "teaching_order_rank": 845,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001072",
+          "teaching_order_rank": 1072,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001142",
+          "teaching_order_rank": 1142,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001347",
+          "teaching_order_rank": 1347,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001456",
+          "teaching_order_rank": 1456,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001482",
+          "teaching_order_rank": 1482,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001990",
+          "teaching_order_rank": 1990,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e004293",
+          "teaching_order_rank": 4293,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        }
+      ],
+      "difficulty": {
+        "reference_profile_id": "foundation-scaffolded-v1",
+        "mode": "scaffolded",
+        "han_characters": 46,
+        "estimated_seconds": 15.33,
+        "reference_non_target_familiar_ratio": 0.2143,
+        "assumptions": [
+          "180 Han/minute; pauses and actual audio unverified",
+          "Dictionary longest-match is provisional; ambiguous senses/names require editorial review",
+          "Familiarity ratio assumes foundation entries known for reference profile only, not actual learners",
+          "Chinese prompts/questions have independent field annotations; gloss candidates must be selected and taught before serving"
+        ],
+        "annotation_status": "automatic_requires_context_review"
+      }
+    }
+  ]
+}

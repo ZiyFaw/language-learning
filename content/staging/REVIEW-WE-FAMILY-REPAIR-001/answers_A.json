@@ -1,0 +1,41 @@
+{
+  "job_id": "REVIEW-WE-FAMILY-REPAIR-001",
+  "worker_identity": "/root/review_we_family_repair_001",
+  "blind_input_sha256": "523f05c037979057fe1c24760c0917e17d35c934c7de60c29db1eed965e8588c",
+  "assets": [
+    {
+      "asset_id": "a-000027-listening-002",
+      "input_revision": 2,
+      "input_content_sha256": "5bc8d143be397f84f100a2540ad573033558718d106e1d4c88e1c0cdaff6e31c",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "In 船员先教我们穿救生衣, 我们 refers to the responder together with at least one other person. Neither the recording nor the speaker descriptions establishes whether the questioner belongs to that group, and B does not require that inference. The other options incorrectly restrict instruction to one person. This question depends on interpreting 我们."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "The direct answer to 船现在开了吗？ is 还没有, so the boat has not set off yet. The later 开船以后 describes a future circumstance in this context. This answer does not depend on interpreting 我们."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "请先穿上，再扣好带子 explicitly orders putting on the life jacket first and securely fastening the straps next. Taking it off is prohibited after departure. This answer does not depend on interpreting 我们."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "phase-a-target-dependence-01",
+          "severity": "major",
+          "affected_ids": [
+            "a-000027-listening-002/q2",
+            "a-000027-listening-002/q3"
+          ],
+          "evidence": "q2 is answered by 还没有; q3 is answered by 请先穿上，再扣好带子. Both remain fully answerable if 我们 is removed or replaced with another grammatical recipient expression.",
+          "next_action": "In Phase B, check these questions against the product requirement for genuine target dependence and the distinction between the primary assessed sense and ancillary comprehension. If every scored question must depend on the primary sense, revise q2 and q3 to require interpretation of 我们 and re-run blind review."
+        }
+      ]
+    }
+  ]
+}

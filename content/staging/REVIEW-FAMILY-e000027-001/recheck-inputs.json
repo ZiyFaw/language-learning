@@ -1,0 +1,191 @@
+{
+  "method": "focused_nonblinded_family_recheck",
+  "new_record": {
+    "asset": {
+      "id": "a-000027-listening-002",
+      "revision": 2,
+      "type": "listening",
+      "text": "船现在开了吗？\n还没有。船员先教我们穿救生衣。\n救生衣怎么穿？\n请先穿上，再扣好带子。开船以后，也不要脱下救生衣。",
+      "entry_id": "e000027",
+      "sense_id": "s000009",
+      "pattern_ids": [
+        "p000016"
+      ],
+      "content_family_id": "f-000027-listening-002-r2",
+      "lineage": {
+        "supersedes": "a-000027-listening-002@1",
+        "predecessor_content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+        "predecessor_source": "batches/e000027-listening-001/assets.jsonl",
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0",
+        "repair_job_id": "REPAIR-WE-FAMILY-001"
+      },
+      "payload": {
+        "scenario": {
+          "zh": "船上，开船前的救生衣教学。",
+          "en": "On board a boat: life-jacket instruction before departure."
+        },
+        "speakers": [
+          {
+            "id": "questioner",
+            "role": "A passenger asking about departure and how to put on a life jacket."
+          },
+          {
+            "id": "responder",
+            "role": "A passenger answering; the crew member is referred to but does not speak in this recording."
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "questioner",
+            "text": "船现在开了吗？"
+          },
+          {
+            "speaker": "responder",
+            "text": "还没有。船员先教我们穿救生衣。"
+          },
+          {
+            "speaker": "questioner",
+            "text": "救生衣怎么穿？"
+          },
+          {
+            "speaker": "responder",
+            "text": "请先穿上，再扣好带子。开船以后，也不要脱下救生衣。"
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "船员教谁穿救生衣？",
+              "en": "Who does the crew member teach to put on a life jacket?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "只有回答的人",
+                  "en": "Only the person answering"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "回答的人和至少另一个人",
+                  "en": "The person answering and at least one other person"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "只有问问题的人",
+                  "en": "Only the person asking the questions"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "“我们”是“教”的对象，包括回答的人和至少另一个人。",
+              "en": "The object pronoun includes the person answering and at least one other person. The other members are not identified."
+            },
+            "evidence_quote": "船员先教我们穿救生衣",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 12,
+              "end": 22
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "船现在开了吗？",
+              "en": "Has the boat set off now?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "已经开了",
+                  "en": "It has already set off"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "不知道",
+                  "en": "It is not known"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "还没有开",
+                  "en": "It has not set off yet"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "回答是“还没有”，船还没有开。",
+              "en": "The reply is “not yet,” so the boat has not set off."
+            },
+            "evidence_quote": "还没有。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 8,
+              "end": 12
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "穿上救生衣以后，再做什么？",
+              "en": "What comes next after putting on the life jacket?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "扣好带子",
+                  "en": "Fasten the straps securely"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "脱下救生衣",
+                  "en": "Take off the life jacket"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "开船",
+                  "en": "Set off in the boat"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "先穿上救生衣，再扣好带子。",
+              "en": "Put on the life jacket first, then fasten the straps securely."
+            },
+            "evidence_quote": "请先穿上，再扣好带子。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 32,
+              "end": 43
+            }
+          }
+        ]
+      }
+    },
+    "content_sha256": "5bc8d143be397f84f100a2540ad573033558718d106e1d4c88e1c0cdaff6e31c",
+    "source": "staging/REPAIR-WE-FAMILY-001/assets.jsonl",
+    "source_sha256": "d6abedca00af81156111b2b9e1b7ad883b298ae277b474b9f3a5593d5ea29d6e"
+  },
+  "prior_full_audit": "staging/REVIEW-FAMILY-e000027-001/family-review.json",
+  "prior_unchanged_story_packet": "staging/REVIEW-FAMILY-e000027-001/inputs-family.json",
+  "changes": "Entire prior radio/reporter/photo plot replaced with boat safety; new family f-000027-listening-002-r2. Do not carry old link by stable asset ID alone. Compare new scene to other12 unchanged semantic records.",
+  "existing_edge": "family-edge-0017 applies current canonical old revision1; new revision remains staging pending linguistic review. Recommend whether it should be retired on integration or replaced with another relation."
+}
