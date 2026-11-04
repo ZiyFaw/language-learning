@@ -66,7 +66,7 @@ struct ConversationScreen:View {
                         if mode=="free" { Button("Start another conversation") { conversation = .null;try? model.local.put(JSON.null,for:key) } }
                     } else {
                         if conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
-                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
+                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent && conversation["state"].string == "active",working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
                         if recording != nil {
                             AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online)
                             Button("Delete recording",role:.destructive) { model.audio.discardRecording();recording=nil }
@@ -105,6 +105,7 @@ struct ConversationScreen:View {
     }
     func start() async {
         await model.perform {
+            if try model.local.pending(includeBlocked:true).contains(where:{$0.path=="/v1/conversations"}) { throw APIProblem(code:"pending_creation",message:"A conversation start is awaiting synchronization. Reconnect before starting another.",retryable:true,status:0) }
             conversation=try await model.api.mutate("/v1/conversations",body:.object(["mode":.string(mode),"cycle_id":cycle.map { .string($0.id) } ?? .null,"sense_id":cycle.map { .string($0.senseId) } ?? .null,"correction_intensity":.string(correction),"duration_seconds":.number(Double(minutes*60))]))
             try model.local.put(conversation,for:key)
         }
