@@ -3273,6 +3273,27 @@
         "summary": "Resolve Report"
       }
     },
+    "/v1/admin/session": {
+      "get": {
+        "operationId": "editorial_session_v1_admin_session_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Editorial Session"
+      }
+    },
     "/v1/attempts": {
       "post": {
         "operationId": "create_attempt_v1_attempts_post",
