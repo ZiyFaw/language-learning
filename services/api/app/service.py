@@ -979,8 +979,6 @@ class Operations:
                         store.read(key), media.mime, duration_seconds=media.duration_seconds
                     )
                     text = recognized.text if recognized.usable else ""
-                    store.delete(key)
-                    media.deleted = True
                     evidence = (
                         await self.ai.assess_speaking(
                             row.id,
@@ -990,6 +988,8 @@ class Operations:
                             prompt=asset.text,
                         )
                     ).model_dump(mode="json")
+                    store.delete(key)
+                    media.deleted = True
             row.evidence = row.evidence | {"responses": row.evidence["responses"] | {asset.skill: evidence}}
             row.state = "estimated"
             return {
@@ -1105,6 +1105,9 @@ class Operations:
         row = owned(session, ConversationRow, resource_id, actor)
         if kind == "conversation.turn":
             req = TurnSubmit.model_validate(payload)
+            if row.state["revision"] != req.expected_revision:
+                fail("revision_conflict")
+            media = None
             if (
                 self.settings.environment in {"staging", "production"}
                 and row.state["mode"] == "guided"
@@ -1129,9 +1132,10 @@ class Operations:
                     audio, media.mime, duration_seconds=media.duration_seconds
                 )
                 req = req.model_copy(update={"text": recognition.text if recognition.usable else ""})
+            row.state = await orchestrator.submit(row.state, req, now=now())
+            if media:
                 MediaStore(self.settings).delete(req.audio_key)
                 media.deleted = True
-            row.state = await orchestrator.submit(row.state, req, now=now())
             for turn in row.state.get("turns", []):
                 evidence = turn.get("evidence")
                 if evidence:
