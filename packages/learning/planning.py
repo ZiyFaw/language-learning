@@ -123,6 +123,21 @@ def build_plan(
         for r in reviews
         if r.skill in scope and r.status != "mastered" and r.next_due is not None and utc(r.next_due) <= now
     ]
+    deferred: dict[str, str] = {}
+    inventory = {c.sense_id: c for c in candidates}
+    eligible_due = []
+    for state in due:
+        candidate = inventory.get(state.sense_id)
+        if (
+            candidate is None
+            or candidate.suspended
+            or candidate.approved_counts.get(state.skill, 0) < 1
+            or not set(candidate.prerequisite_ids).issubset(prerequisites)
+        ):
+            deferred[f"{state.sense_id}:{state.skill}"] = "No approved review content is currently eligible"
+        else:
+            eligible_due.append(state)
+    due = eligible_due
     due.sort(
         key=lambda r: (
             -(now - utc(r.next_due or now)).total_seconds(),
@@ -134,7 +149,6 @@ def build_plan(
     )
     due_seconds = len(due) * POLICY.review_seconds
     selected: list[PlannedWork] = []
-    deferred: dict[str, str] = {}
     remaining = budget
     per_sense: dict[str, int] = {}
     for state in due:
