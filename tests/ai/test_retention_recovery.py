@@ -88,3 +88,25 @@ def test_current_conversation_redaction_is_noop_and_old_active_session_is_recove
     state = run(engine.resume(state, now=NOW + timedelta(days=31)))
     state = submit(engine, state, "private response", NOW + timedelta(days=31))
     assert state["turns"][-1]["evidence"]["outcome"] == "assisted"
+
+
+def test_free_summary_expires_quotes_but_preserves_observed_sense_history():
+    engine = ConversationOrchestrator(AIService())
+    state = run(
+        engine.start(
+            {"sense_catalog": {"drink": {"forms": ["喝"], "description": "drink"}}},
+            session_id="free",
+            mode="free",
+            now=NOW,
+        )
+    )
+    state = submit(engine, state, "我喝水[incorrect]")
+    state = engine.end(state, now=NOW)
+    state = redact_conversation(state, NOW + timedelta(days=1))
+    assert "我喝水" not in json.dumps(state, ensure_ascii=False)
+    assert state["summary"]["sense_ids"] == ["drink"]
+    assert state["summary"]["corrections"] == []
+    assert state["summary"]["observations"][0]["evidence_retention_expired"]
+    assert "evidence" not in state["summary"]["observations"][0]
+    assert not state["summary"]["feedback_pending"]
+    assert state["score"] is None

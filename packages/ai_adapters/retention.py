@@ -77,7 +77,11 @@ def redact_conversation(state: dict, cutoff: datetime) -> dict:
     if result.get("turns") and result["turns"][-1]["opportunity_id"] in expired_ids:
         result["feedback"] = ""
     summary = result.get("summary") or {}
-    if summary:
+    if summary and expired_ids:
+        summary["feedback_pending"] = any(turn.get("feedback_pending") for turn in result.get("turns", []))
+        summary["feedback_retention_expired"] = any(
+            turn.get("feedback_retention_expired") for turn in result.get("turns", [])
+        )
         summary["corrections"] = [
             f"{correction['explanation']} {correction['suggestion']}"
             for turn in result.get("turns", [])
