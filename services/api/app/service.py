@@ -435,10 +435,12 @@ class Operations:
                     AttemptRow.canonical.is_(True),
                 )
             )
-            row.canonical = existing is None
+            row.canonical = existing is None and cycle.state not in {"incomplete", "completed"}
             row.state = "completed"
             row.revision += 1
             session.flush()
+            if not row.canonical:
+                return attempt_view(row)
             scored = session.scalars(
                 select(AttemptRow).where(
                     AttemptRow.cycle_id == cycle.id,
@@ -802,8 +804,9 @@ class Operations:
             ]
             result = score_speaking(outcomes, terminal=True)
             cycle = owned(session, CycleRow, row.cycle_id, actor)
-            record_module(session, cycle, result)
-            finalize(session, cycle)
+            if cycle.state != "incomplete":
+                record_module(session, cycle, result)
+                finalize(session, cycle)
         return conversation_view(row)
 
 
