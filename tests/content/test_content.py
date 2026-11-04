@@ -143,7 +143,7 @@ def test_publication_role_and_qualified_human_gate():
         reviewed, "publish", "publisher", {"publisher"}, review=human, validation_errors=[]
     )
     assert published.status == "published" and asset.status == "validated"
-    stale = replace(human, version=2)
+    stale = replace(human, version=human.version + 1)
     with pytest.raises(ValueError):
         transition(reviewed, "publish", "publisher", {"publisher"}, review=stale, validation_errors=[])
     with pytest.raises(ValueError):
@@ -270,3 +270,21 @@ def test_unannotated_words_cannot_inflate_familiarity():
     asset.checksum = asset_checksum(asset)
     assert "incomplete_token_annotations" in validate_asset(asset, entries)
     assert familiar_token_ratio(asset, {"demo-like-sense"}) == (0.0, {"[unannotated text]"})
+
+
+def test_localized_demo_questions_preserve_answer_positions_and_versioning():
+    entries, assets = load_demo()
+    receptive = [asset for asset in assets if asset.questions]
+    assert len(receptive) == 10
+    for asset in receptive:
+        assert asset.version == 2 and asset.id.endswith("-v2")
+        for question in asset.questions:
+            assert question.base_language == "en" and "zh" in question.localized_versions
+            assert len(question.localized_versions["zh"].options) == len(question.options)
+            assert question.answer == 0
+    candidate = receptive[0].model_copy(update={"demo": False}, deep=True)
+    candidate.questions[0].localized_versions = {}
+    assert "missing_required_question_localization" in validate_asset(candidate, entries, require_audio=False)
+    old_checksum = candidate.checksum
+    candidate.questions[1].localized_versions["zh"].prompt += "test-change"
+    assert asset_checksum(candidate) != old_checksum

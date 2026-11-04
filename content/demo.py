@@ -5,6 +5,41 @@ from packages.language_packs.text import utf16_span
 from content.validation import asset_checksum
 
 
+# Generated development translations, not qualified human-reviewed equivalents.
+_ZH_QUESTIONS = {
+    "What does Xiaolin like?": ("小林喜欢什么？", ["茶", "咖啡"]),
+    "When does he drink tea?": ("他什么时候喝茶？", ["早上", "晚上"]),
+    "What did he buy today?": ("他今天买了什么？", ["绿茶", "牛奶"]),
+    "What does Xiaowang like?": ("小王喜欢什么？", ["看书", "跑步"]),
+    "Where does he go on weekends?": ("他周末去哪里？", ["图书馆", "机场"]),
+    "How many books did he borrow?": ("他借了几本书？", ["两本", "三本"]),
+    "What does the sister like?": ("姐姐喜欢什么？", ["音乐", "足球"]),
+    "When does she listen?": ("她什么时候听音乐？", ["晚上", "早上"]),
+    "What does she want today?": ("她今天想听什么？", ["一首新歌", "一本新书"]),
+    "Why does the speaker like the park?": ("说话的人为什么喜欢公园？", ["那里很安静", "那里很贵"]),
+    "When will they go?": ("他们什么时候去？", ["周日", "周一"]),
+    "Who will join?": ("谁会一起去？", ["朋友", "老师"]),
+    "What does Dad like?": ("爸爸喜欢什么？", ["做饭", "画画"]),
+    "What does he make today?": ("他今天做什么？", ["面条", "米饭"]),
+    "Where do they eat?": ("他们在哪里吃饭？", ["在家", "在学校"]),
+    "What color does Xiaoli like?": ("小李喜欢什么颜色？", ["红色", "蓝色"]),
+    "What did she choose?": ("她选了什么？", ["衣服", "鞋子"]),
+    "When will she wear it?": ("她什么时候穿这件衣服？", ["明天", "昨天"]),
+    "What does the brother like?": ("弟弟喜欢什么？", ["游泳", "唱歌"]),
+    "When does he go?": ("他什么时候去？", ["星期六", "星期二"]),
+    "Who takes him?": ("谁带他去？", ["妈妈", "爸爸"]),
+    "Why do they like this shop?": ("他们为什么喜欢这家店？", ["服务很好", "没有顾客"]),
+    "How busy is it today?": ("今天店里人多吗？", ["人很多", "没有人"]),
+    "How long did they wait?": ("他们等了多长时间？", ["十分钟", "一个小时"]),
+    "What does the teacher like?": ("老师喜欢什么？", ["花", "汽车"]),
+    "Who gave the flowers?": ("谁送了花？", ["学生", "邻居"]),
+    "Where are the flowers?": ("花在哪里？", ["桌子上", "床底下"]),
+    "Why does the speaker like cycling to work?": ("说话的人为什么喜欢骑车上班？", ["很方便", "天气不好"]),
+    "What is the weather today?": ("今天天气怎么样？", ["下雨", "晴天"]),
+    "How do they travel today?": ("今天怎么去上班？", ["坐公共汽车", "骑自行车"]),
+}
+
+
 def load_demo() -> tuple[list[Lexeme], list[Asset]]:
     provenance = {
         "source": "original generated development examples, 2026-11-04",
@@ -146,8 +181,8 @@ def load_demo() -> tuple[list[Lexeme], list[Asset]]:
         skill = Skill.listening if i < 5 else Skill.reading
         target_start = text.index(entry.form)
         asset = Asset(
-            id=f"demo-{skill.value}-{i % 5 + 1}",
-            version=1,
+            id=f"demo-{skill.value}-{i % 5 + 1}-v2",
+            version=2,
             family_id=f"demo-family-{i + 1}",
             skill=skill,
             sense_id="demo-like-sense",
@@ -161,6 +196,9 @@ def load_demo() -> tuple[list[Lexeme], list[Asset]]:
                     answer=0,
                     evidence=utf16_span(text, 0, len(text)),
                     tests_target=j == 0,
+                    localized_versions={
+                        "zh": {"prompt": _ZH_QUESTIONS[p][0], "options": _ZH_QUESTIONS[p][1]}
+                    },
                 )
                 for j, (p, o) in enumerate([(p1, o1), (p2, o2), (p3, o3)])
             ],
@@ -175,7 +213,7 @@ def load_demo() -> tuple[list[Lexeme], list[Asset]]:
             checksum="",
             status="published",
             demo=True,
-            provenance=provenance,
+            provenance={**provenance, "localization_version": "generated-zh-v1-unreviewed"},
             audio_key=None,
             estimated_seconds=120,
         )

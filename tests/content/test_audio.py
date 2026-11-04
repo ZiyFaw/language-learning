@@ -32,7 +32,7 @@ def test_audio_production_makes_new_draft_never_approval():
         produce_audio_draft(
             source,
             new_asset_id="demo-listening-audio-v2",
-            new_version=2,
+            new_version=source.version + 1,
             provider=provider,
             storage=storage,
             voice="test-voice",
@@ -40,12 +40,12 @@ def test_audio_production_makes_new_draft_never_approval():
             inspect=lambda data, mime: 20,
         )
     )
-    assert source.audio_key is None and source.version == 1
+    assert source.audio_key is None and source.version == 2
     assert draft.status == "draft" and draft.family_id == source.family_id
     assert draft.provenance["audio_review"] == "pending-qualified-human"
     assert draft.provenance["audio_duration_seconds"] == "20"
     assert draft.checksum == asset_checksum(draft)
-    assert draft.audio_key.startswith("content/demo-listening-audio-v2/v2/")
+    assert draft.audio_key.startswith(f"content/demo-listening-audio-v2/v{source.version + 1}/")
     assert storage.objects[draft.audio_key][1] == "audio/mpeg"
     assert provider.text == source.text
 
@@ -72,7 +72,7 @@ def test_audio_requires_distinct_version_and_rejects_invalid_duration():
             produce_audio_draft(
                 source,
                 new_asset_id="new",
-                new_version=2,
+                new_version=source.version + 1,
                 provider=Provider(),
                 storage=storage,
                 voice="voice",
