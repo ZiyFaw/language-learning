@@ -83,7 +83,57 @@ def upgrade():
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index(op.f("ix_usage_patterns_sense_id"), "usage_patterns", ["sense_id"], unique=False)
-    # ### end Alembic commands ###
+    # Populate new relationships from the frozen v1 transport snapshot on upgrades.
+    connection = op.get_bind()
+    for row in connection.execute(sa.text("SELECT id, attributes FROM lexemes")).mappings():
+        entry = row["attributes"]
+        for form in {entry["form"], *entry.get("alternate_forms", [])}:
+            connection.execute(
+                sa.text(
+                    "INSERT INTO lexical_forms (lexeme_id,form,canonical) VALUES (:lexeme,:form,:canonical)"
+                ),
+                {"lexeme": row["id"], "form": form, "canonical": form == entry["form"]},
+            )
+        for value in entry.get("pronunciations", []):
+            connection.execute(
+                sa.text(
+                    "INSERT INTO pronunciations (lexeme_id,pronunciation) VALUES (:lexeme,:value) ON CONFLICT DO NOTHING"
+                ),
+                {"lexeme": row["id"], "value": value},
+            )
+        for sense in entry.get("senses", []):
+            for pattern in sense["usage_patterns"]:
+                connection.execute(
+                    sa.text("INSERT INTO usage_patterns (id,sense_id) VALUES (:id,:sense)"),
+                    {"id": pattern, "sense": sense["id"]},
+                )
+        for frequency in entry.get("frequency", []):
+            dataset = f"{frequency['dataset']}:{frequency['version']}"
+            connection.execute(
+                sa.text(
+                    "INSERT INTO frequency_datasets (id,name,version,license,source) VALUES (:id,:name,:version,:license,:source) ON CONFLICT DO NOTHING"
+                ),
+                {
+                    "id": dataset,
+                    "name": frequency["dataset"],
+                    "version": frequency["version"],
+                    "license": frequency["license"],
+                    "source": frequency["source"],
+                },
+            )
+            connection.execute(
+                sa.text(
+                    "INSERT INTO frequency_entries (dataset_id,lexeme_id,rank) VALUES (:dataset,:lexeme,:rank)"
+                ),
+                {"dataset": dataset, "lexeme": row["id"], "rank": frequency["rank"]},
+            )
+        for mapping in entry.get("classifications", []):
+            connection.execute(
+                sa.text(
+                    "INSERT INTO classification_mappings (lexeme_id,framework,edition,level,source) VALUES (:lexeme,:framework,:edition,:level,:source)"
+                ),
+                {"lexeme": row["id"], **mapping},
+            )
 
 
 def downgrade():
