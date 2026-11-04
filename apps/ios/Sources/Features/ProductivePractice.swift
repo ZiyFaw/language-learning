@@ -39,7 +39,7 @@ struct ConversationScreen:View {
                 }
                 if conversation == .null {
                     Text(mode=="free" ? "Let the tutor suggest a topic from your recent learning." : "Use the target meaning independently in three distinct opportunities.")
-                    Picker("Correction intensity",selection:$correction) { Text("Light").tag("low");Text("Normal").tag("normal");Text("Detailed").tag("high") }
+                    Picker("Correction intensity",selection:$correction) { Text("None").tag("none");Text("Light").tag("low");Text("Normal").tag("normal");Text("Detailed").tag("high") }
                     Stepper("Session: \(minutes) minutes",value:$minutes,in:1...30)
                     AsyncButton(title:"Start conversation") { await start() }.buttonStyle(.borderedProminent).disabled(!model.api.online || !model.preferences.aiConsent)
                 } else {

@@ -130,15 +130,17 @@ import Network
         guard account==authentication.account,account==store.account,(response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cancelled) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
     }
-    func uploadAudio(_ url:URL,conversationID:String) async throws -> String {
+    func uploadAudio(_ url:URL,conversationID:String) async throws -> String { try await uploadAudio(url,resourcePath:"conversations/"+conversationID) }
+    func uploadDiagnosticAudio(_ url:URL,diagnosticID:String) async throws -> String { try await uploadAudio(url,resourcePath:"diagnostic/"+diagnosticID) }
+    private func uploadAudio(_ url:URL,resourcePath:String) async throws -> String {
         let data=try Data(contentsOf:url)
         guard data.count<=8_388_608 else { throw APIProblem(code:"recording_too_large",message:"Please record a shorter response.",retryable:false,status:413) }
         let requestAccount=authentication.account
         guard requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Wait for your account to finish loading.",retryable:false,status:409) }
-        let uploadCacheKey="audio-upload:"+conversationID+":"+url.lastPathComponent
+        let uploadCacheKey="audio-upload:"+resourcePath+":"+url.lastPathComponent
         let uploadKey=(try store.get(String.self,for:uploadCacheKey)) ?? UUID().uuidString
         try store.put(uploadKey,for:uploadCacheKey)
-        var request=URLRequest(url:baseURL.appendingPathComponent("v1/conversations/\(conversationID)/audio"))
+        var request=URLRequest(url:baseURL.appendingPathComponent("v1/\(resourcePath)/audio"))
         request.httpMethod="POST"; request.timeoutInterval=60
         request.setValue("Bearer \(try await authentication.accessToken())",forHTTPHeaderField:"Authorization")
         guard requestAccount==authentication.account,requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Account changed before upload.",retryable:false,status:409) }
