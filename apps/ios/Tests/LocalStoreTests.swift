@@ -154,5 +154,34 @@ final class LocalStoreTests:XCTestCase {
         XCTAssertFalse(try store.conversationCreationPending(key:key))
         XCTAssertNotEqual(try store.stageConversation(key:key,body:.object(["mode":.string("free")])),operation)
     }
+    func testExpiredCreationReceiptWithIDRequiresAuthoritativeRecovery() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let key="conversation:cycle:guided"
+        let operation=try store.stageConversation(key:key,body:.object(["mode":.string("guided")]))
+        let receipt:JSON = .object(["state":.string("receipt_expired"),"effect_already_committed":.bool(true),"id":.string("existing")])
+        try store.acknowledge(operation,result:receipt)
+        let restarted=try LocalStore(directory:directory);restarted.useAccount("A")
+        XCTAssertEqual(try restarted.restoreConversationCreation(key:key,interrupted:false),receipt)
+        XCTAssertEqual(try restarted.get(Bool.self,for:"recovery:"+key),true)
+        XCTAssertFalse(try restarted.conversationCreationPending(key:key))
+        XCTAssertFalse(try restarted.conversationCreationReceiptMissingID(key:key))
+    }
+    func testLegacyExpiredCreationCanBeForgottenAndNextActiveSessionRequiresRecovery() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let key="conversation:cycle:guided"
+        let operation=try store.stageConversation(key:key,body:.object(["mode":.string("guided")]))
+        try store.acknowledge(operation,result:.object(["state":.string("receipt_expired"),"effect_already_committed":.bool(true)]))
+        let restarted=try LocalStore(directory:directory);restarted.useAccount("A")
+        XCTAssertNil(try restarted.restoreConversationCreation(key:key,interrupted:true))
+        XCTAssertTrue(try restarted.conversationCreationReceiptMissingID(key:key))
+        try restarted.forgetExpiredConversationCreation(key:key)
+        XCTAssertFalse(try restarted.conversationCreationPending(key:key))
+        XCTAssertTrue(try restarted.pending(includeBlocked:true).isEmpty)
+        XCTAssertNil(try restarted.get(JSON.self,for:"ack:"+operation))
+        let next=try restarted.stageConversation(key:key,body:.object(["mode":.string("guided")]))
+        try restarted.acknowledge(next,result:.object(["id":.string("existing"),"state":.string("active")]))
+        XCTAssertNotNil(try restarted.restoreConversationCreation(key:key,interrupted:false))
+        XCTAssertEqual(try restarted.get(Bool.self,for:"recovery:"+key),true)
+    }
 
 }

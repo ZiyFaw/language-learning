@@ -30,6 +30,7 @@ struct ConversationScreen:View {
     @State private var recording:URL?
     @State private var recordingActive=false
     @State private var recoveryRequired=false
+    @State private var expiredCreationMissingID=false
     @State private var working=false
     @State private var history=[String]()
     var key:String { "conversation:\(cycle?.id ?? "free"):\(mode)" }
@@ -44,7 +45,14 @@ struct ConversationScreen:View {
                     Text(mode=="free" ? "Let the tutor suggest a topic from your recent learning." : "Use the target meaning independently in three distinct opportunities.")
                     Picker("Correction intensity",selection:$correction) { Text("None").tag("none");Text("Light").tag("low");Text("Normal").tag("normal");Text("Detailed").tag("high") }
                     Stepper("Session: \(minutes) minutes",value:$minutes,in:1...30)
-                    AsyncButton(title:"Start conversation") { await start() }.buttonStyle(.borderedProminent).disabled(!model.api.online || !model.preferences.aiConsent)
+                    if expiredCreationMissingID {
+                        Notice(text:"An earlier conversation was started, but its saved receipt has expired. Its results are preserved. Starting again may create another free conversation.")
+                        Button("Continue without the old receipt") {
+                            do { try model.local.forgetExpiredConversationCreation(key:key);expiredCreationMissingID=false }
+                            catch { model.message=error.localizedDescription }
+                        }
+                    }
+                    AsyncButton(title:"Start conversation") { await start() }.buttonStyle(.borderedProminent).disabled(!model.api.online || !model.preferences.aiConsent || expiredCreationMissingID)
                 } else {
                     if mode=="guided" { Text("Independent successes: \(conversation["success_count"].int ?? 0) / 3").font(.headline);Text("Assessable opportunities: \(conversation["assessable_count"].int ?? 0)").font(.caption) }
                     Text(conversation["prompt"].string ?? conversation["prompt"]["text"].string ?? "The tutor is preparing your next opportunity.").font(.title3)
@@ -115,8 +123,12 @@ struct ConversationScreen:View {
     func restore() async {
         if (try? model.local.conversationCreationPending(key:key)) == true {
             await model.api.flush()
-            do { _=try model.local.restoreConversationCreation(key:key,interrupted:true) }
+            do {
+                _=try model.local.restoreConversationCreation(key:key,interrupted:true)
+                expiredCreationMissingID=try model.local.conversationCreationReceiptMissingID(key:key)
+            }
             catch { model.message=error.localizedDescription;return }
+            if expiredCreationMissingID { return }
         }
         guard let saved=try? model.local.get(JSON.self,for:key),let id=saved["id"].string else { return }
         conversation=saved
@@ -170,8 +182,14 @@ struct ConversationScreen:View {
             let body:JSON = .object(["mode":.string(mode),"cycle_id":cycle.map { .string($0.id) } ?? .null,"sense_id":cycle.map { .string($0.senseId) } ?? .null,"correction_intensity":.string(correction),"duration_seconds":.number(Double(minutes*60))])
             let operation=try model.local.stageConversation(key:key,body:body)
             _=try await model.api.mutate("/v1/conversations",body:body,key:operation)
-            guard let saved=try model.local.restoreConversationCreation(key:key,interrupted:false) else { throw APIProblem(code:"creation_pending",message:"The conversation is saved and awaiting synchronization.",retryable:true,status:0) }
-            conversation=saved;recoveryRequired=false
+            guard let saved=try model.local.restoreConversationCreation(key:key,interrupted:false) else {
+                expiredCreationMissingID=try model.local.conversationCreationReceiptMissingID(key:key)
+                if expiredCreationMissingID { return }
+                throw APIProblem(code:"creation_pending",message:"The conversation is saved and awaiting synchronization.",retryable:true,status:0)
+            }
+            conversation=saved
+            recoveryRequired=(try model.local.get(Bool.self,for:"recovery:"+key)) ?? false
+            if recoveryRequired { await restore() }
         }
     }
     func sendAudio() async {

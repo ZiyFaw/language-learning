@@ -87,6 +87,26 @@ final class LocalStore: @unchecked Sendable {
         }
     }
     func conversationCreationPending(key:String) throws -> Bool { try get(String.self,for:"creation:"+key) != nil }
+    func conversationCreationReceiptMissingID(key:String) throws -> Bool {
+        guard let operation=try get(String.self,for:"creation:"+key),let receipt=try get(JSON.self,for:"ack:"+operation) else { return false }
+        return receipt["state"].string == "receipt_expired" && receipt["id"].string == nil
+    }
+    /// Older expired receipts lack an ID. Explicitly forgetting one never replays it;
+    /// a later guided start may find the old session and must still recover it.
+    func forgetExpiredConversationCreation(key:String) throws {
+        try database.write { db in
+            let marker=scoped("creation:"+key)
+            guard let data=try Data.fetchOne(db,sql:"SELECT payload FROM cache WHERE key=?",arguments:[marker]) else { return }
+            let operation=try Transport.decoder.decode(String.self,from:data)
+            let ack=scoped("ack:"+operation)
+            guard let bytes=try Data.fetchOne(db,sql:"SELECT payload FROM cache WHERE key=?",arguments:[ack]) else { return }
+            let receipt=try Transport.decoder.decode(JSON.self,from:bytes)
+            guard receipt["state"].string == "receipt_expired",receipt["id"].string == nil else { return }
+            let flag=try Transport.encoder.encode(true)
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped("creation-recovery:"+key),flag,Date().timeIntervalSince1970])
+            try db.execute(sql:"DELETE FROM cache WHERE key IN (?,?)",arguments:[marker,ack])
+        }
+    }
     /// Promote an acknowledged creation and its recovery marker in one transaction.
     func restoreConversationCreation(key:String,interrupted:Bool) throws -> JSON? {
         try database.write { db in
@@ -95,11 +115,15 @@ final class LocalStore: @unchecked Sendable {
             let operation=try Transport.decoder.decode(String.self,from:operationBytes)
             guard let receipt=try Data.fetchOne(db,sql:"SELECT payload FROM cache WHERE key=?",arguments:[scoped("ack:"+operation)]) else { return nil }
             let conversation=try Transport.decoder.decode(JSON.self,from:receipt)
+            if conversation["state"].string == "receipt_expired",conversation["id"].string == nil { return nil }
             guard conversation["id"].string != nil else { throw APIProblem(code:"invalid_creation_receipt",message:"The saved conversation could not be restored.",retryable:false,status:0) }
-            let recovery=try Transport.encoder.encode(interrupted && conversation["state"].string == "active")
+            let flagKey=scoped("creation-recovery:"+key)
+            let flag=try Data.fetchOne(db,sql:"SELECT payload FROM cache WHERE key=?",arguments:[flagKey])
+            let forced=try flag.map { try Transport.decoder.decode(Bool.self,from:$0) } ?? false
+            let recovery=try Transport.encoder.encode(conversation["state"].string == "receipt_expired" || ((interrupted || forced) && conversation["state"].string == "active"))
             try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped(key),receipt,Date().timeIntervalSince1970])
             try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped("recovery:"+key),recovery,Date().timeIntervalSince1970])
-            try db.execute(sql:"DELETE FROM cache WHERE key IN (?,?)",arguments:[marker,scoped("ack:"+operation)])
+            try db.execute(sql:"DELETE FROM cache WHERE key IN (?,?,?)",arguments:[marker,scoped("ack:"+operation),flagKey])
             return conversation
         }
     }
