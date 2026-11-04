@@ -48,3 +48,7 @@ uv run python -m content.audio_worker listening-draft.json \
 ```
 
 The command refuses mock synthesis and existing output receipts. Import the resulting draft through the admin API, validate its stored audio dependency, then obtain qualified human pronunciation, timing, clipping, transcript alignment and question review. Live synthesis/storage verification remains blocked until approved resources exist; unit tests inject a structural byte payload and do not claim Mandarin audio quality.
+
+## Question localization
+
+English is the base question language for the demo, with generated `zh` variants. Every variant preserves option count and answer positions; no translation carries an independent answer key. Production Mandarin receptive bundles require both forms, and all text/options are included in the reviewed checksum. Any changed translation requires a new asset version and review. Demo receptive additions use v2 IDs so importing does not rewrite earlier attempts. Backend delivery freezes question language when an attempt starts; subsequent preference changes apply to new attempts.
