@@ -1,8 +1,9 @@
 """Regenerate schemas and Codable wire types; do not hand-edit outputs."""
-import inspect, json
+import inspect, json, sys
 from pathlib import Path
-from packages.contracts import models
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from packages.contracts import models
 output = root / 'contracts/schemas'
 output.mkdir(parents=True, exist_ok=True)
 schemas = {}
