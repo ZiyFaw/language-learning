@@ -10,6 +10,8 @@ If optional feedback fails after a free utterance is received, the utterance and
 
 Opportunity IDs use a persisted sequence separate from the count of assessed turns. Every resumed fresh prompt advances this sequence, including a grading outage before any assessment was committed. This prevents a native retry from reusing an earlier HTTP idempotency key whose acknowledged result was a paused session. Legacy states initialize the counter from their last issued opportunity ID.
 
+If the automatic time safeguard is reached after only uncertain recognition or invalid prompts, with no attributable assessment, the sitting pauses without a score. Its technically unusable time is retained separately; explicit resume begins a fresh active-time budget. A voluntary confirmed end still records the documented incomplete result, and an automatic time limit after valid responses retains their partial score. The safeguard never converts recognition failure alone into failed vocabulary evidence.
+
 Writing returns only content and usage scores, each 0–2, exact UTF-16 evidence, feedback and a suggested improvement. Invalid evidence is a recoverable provider error. The worker takes immutable submission IDs; it never rewrites a first submission into a revision. `WritingWorker` requires a store with:
 
 - `claim(worker_id, lease_seconds) -> {id, lease_token, payload: {id, text, sense_id, prompt, sense_description}} | None`

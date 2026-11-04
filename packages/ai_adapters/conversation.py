@@ -249,6 +249,28 @@ class ConversationOrchestrator:
         if result["state"] in {"completed", "incomplete"}:
             return result
         result["revision"] += 1
+        if (
+            reason == "time_limit"
+            and result["mode"] == "guided"
+            and result["assessable"] == 0
+            and result["turns"]
+            and all(
+                turn.get("evidence", {}).get("outcome") in {"uncertain", "invalid_prompt"}
+                for turn in result["turns"]
+            )
+        ):
+            # An unusable sitting is a technical interruption, not a failed vocabulary assessment.
+            # Explicit resume begins a fresh active-time budget; voluntary end still keeps its
+            # documented incomplete result. Retain excluded turns for an auditable explanation.
+            result["technical_elapsed_seconds"] = result.get("technical_elapsed_seconds", 0) + _elapsed(
+                result, now
+            )
+            result["active_elapsed_seconds"] = 0
+            result["active_since"] = None
+            result["state"] = "paused"
+            result["terminal_reason"] = None
+            result["last_error"] = "assessment_unavailable"
+            return _sync_aliases(result)
         if pause:
             _pause_clock(result, now)
             result["state"] = "paused"
