@@ -170,7 +170,7 @@ def test_deleted_account_cannot_read_or_empty_sync(harness):
     harness.preferences(["reading"])
     harness.request("POST", "/v1/account/deletion")
     harness.request("GET", "/v1/catalog", expected=403)
-    harness.request("POST", "/v1/sync", {"device_id": "device", "operations": []}, expected=403)
+    harness.request("POST", "/v1/sync", {"operations": []}, expected=403)
 
 
 def test_reserved_items_activate_using_acknowledged_preferences(harness):
@@ -218,19 +218,18 @@ def test_reserved_items_activate_using_acknowledged_preferences(harness):
     operation = {
         "id": str(uuid4()),
         "kind": "attempt.activate",
+        "device_id": "offline",
         "resource_id": reserved[1]["id"],
         "expected_revision": 0,
         "client_time": datetime.now(timezone.utc).isoformat(),
         "payload": {"question_language": "en", "preference_revision": english["revision"]},
     }
-    reply = harness.request("POST", "/v1/sync", {"device_id": "offline", "operations": [operation]})
+    reply = harness.request("POST", "/v1/sync", {"operations": [operation]})
     acknowledgement = reply["acknowledgements"][0]
     assert acknowledgement["state"] == "acknowledged"
     assert acknowledgement["result"]["question_language"] == "en"
     assert (
-        harness.request("POST", "/v1/sync", {"device_id": "offline", "operations": [operation]})[
-            "acknowledgements"
-        ][0]
+        harness.request("POST", "/v1/sync", {"operations": [operation]})["acknowledgements"][0]
         == acknowledgement
     )
     harness.preferences(["reading"], question_language="fr")
@@ -239,3 +238,195 @@ def test_reserved_items_activate_using_acknowledged_preferences(harness):
     )
     assert harness.request("GET", f"/v1/attempts/{reserved[2]['id']}")["state"] == "reserved"
     assert harness.request("GET", f"/v1/attempts/{first['id']}")["questions"] == first["questions"]
+
+
+def test_free_conversation_observes_only_uttered_senses_without_learning_credit(harness):
+    harness.preferences([], ai_consent=True)
+    conversation = harness.request("POST", "/v1/conversations", {"mode": "free"})
+    conversation = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": conversation["revision"],
+            "opportunity_id": conversation["opportunity_id"],
+            "text": "我喜欢看书。",
+        },
+    )
+    conversation = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/end",
+        {
+            "expected_revision": conversation["revision"],
+        },
+    )
+    assert conversation["summary"]["sense_ids"] == ["demo-like-sense"]
+    assert harness.request("GET", "/v1/progress")["skills"] == []
+
+
+def test_content_prerequisites_and_familiarity_cannot_be_bypassed(harness):
+    from uuid import uuid4
+    from services.api.app.db import AssetRow
+    from services.api.app.service import asset_model
+    from content.validation import asset_checksum
+
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    source = next(a for a in cycle["eligible_assets"] if a["skill"] == "reading")
+    for changes in ({"prerequisite_ids": ["demo-tea-sense"]}, {"provenance": {}}):
+        with harness.app.state.sessions.begin() as session:
+            original = asset_model(session.get(AssetRow, source["id"]))
+            candidate = original.model_copy(update={"id": str(uuid4()), "family_id": str(uuid4()), **changes})
+            candidate = candidate.model_copy(update={"checksum": asset_checksum(candidate)})
+            session.add(
+                AssetRow(
+                    id=candidate.id,
+                    family_id=candidate.family_id,
+                    version=candidate.version,
+                    sense_id=candidate.sense_id,
+                    skill=candidate.skill,
+                    demo=True,
+                    status="published",
+                    payload=candidate.model_dump(mode="json"),
+                )
+            )
+        harness.request(
+            "POST",
+            "/v1/attempts",
+            {"cycle_id": cycle["id"], "asset_id": candidate.id, "skill": "reading", "slot": 0},
+            expected=422,
+        )
+
+
+def test_unknown_collection_reopens_later_mastery_even_when_queue_exists(harness):
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    asset = next(a for a in cycle["eligible_assets"] if a["skill"] == "reading")
+    token = next(token for token in asset["tokens"] if "demo-like-sense" in token["sense_ids"])
+    body = {
+        "asset_id": asset["id"],
+        "span": token["span"],
+        "lexeme_id": "demo-like",
+        "sense_id": "demo-like-sense",
+    }
+    collected = harness.request("POST", "/v1/vocabulary-queue", body)
+    harness.finish(cycle)
+    assert "demo-like-sense" in harness.request("GET", "/v1/progress")["selected_mastered_senses"]
+    repeated = harness.request("POST", "/v1/vocabulary-queue", body)
+    assert repeated["id"] == collected["id"] and repeated["deduplicated"]
+    assert harness.request("GET", "/v1/progress")["skills"][0]["status"] == "relearning"
+
+
+def test_withdrawal_releases_active_slot_without_assistance(harness):
+    from uuid import uuid4
+    from services.api.app.db import AssetRow
+    from services.api.app.service import asset_model
+    from content.validation import asset_checksum
+
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    source = next(a for a in cycle["eligible_assets"] if a["skill"] == "reading")
+    with harness.app.state.sessions.begin() as session:
+        candidate = asset_model(session.get(AssetRow, source["id"])).model_copy(
+            update={"id": str(uuid4()), "family_id": str(uuid4())}
+        )
+        candidate = candidate.model_copy(update={"checksum": asset_checksum(candidate)})
+        session.add(
+            AssetRow(
+                id=candidate.id,
+                family_id=candidate.family_id,
+                version=candidate.version,
+                sense_id=candidate.sense_id,
+                skill=candidate.skill,
+                demo=True,
+                status="published",
+                payload=candidate.model_dump(mode="json"),
+            )
+        )
+    attempt = harness.start_attempt(cycle, candidate.model_dump(mode="json"), 0)
+    harness.request(
+        "POST",
+        f"/v1/admin/assets/{candidate.id}/quarantine",
+        {"expected_revision": 0, "reason": "unsafe content investigation"},
+        headers={"Authorization": "Bearer dev:qa-admin"},
+    )
+    unavailable = harness.request("GET", f"/v1/attempts/{attempt['id']}")
+    assert unavailable["state"] == "unavailable" and unavailable["assisted"] is False
+    replacement = harness.start_attempt(cycle, source, 0)
+    assert replacement["state"] == "active"
+
+
+def test_editor_cannot_publish_private_audio_reference(harness):
+    from uuid import uuid4
+
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    asset = cycle["assets"][0] | {
+        "id": str(uuid4()),
+        "status": "draft",
+        "audio_key": "learners/other/private-recording",
+    }
+    harness.request(
+        "POST",
+        "/v1/admin/assets/import",
+        {"asset": asset},
+        headers={"Authorization": "Bearer dev:qa-admin"},
+        expected=422,
+    )
+    harness.request(
+        "POST",
+        "/v1/admin/introductions",
+        {
+            "id": str(uuid4()),
+            "sense_id": "demo-like-sense",
+            "version": 1,
+            "example": "Independent introduction",
+            "pronunciation_audio_key": "learners/other/private-recording",
+            "provenance": {"source": "original", "license": "project-development-only"},
+        },
+        headers={"Authorization": "Bearer dev:qa-admin"},
+        expected=422,
+    )
+    harness.request("GET", "/v1/media/learners/other/private-recording", expected=404)
+
+
+def test_production_catalog_requires_rights_manifests(harness):
+    from content.demo import load_demo
+
+    entry = load_demo()[0][0].model_dump(mode="json")
+    settings = harness.app.state.settings
+    original_environment = settings.environment
+    object.__setattr__(settings, "environment", "production")
+    try:
+        harness.request(
+            "POST",
+            "/v1/admin/catalog/import",
+            {"entries": [entry]},
+            headers={"Authorization": "Bearer dev:qa-admin"},
+            expected=422,
+        )
+        manifest = {
+            "id": "demo-order",
+            "version": "1",
+            "source_url": "https://example.invalid/source",
+            "license_id": "project-development-only",
+            "license_url": "https://example.invalid/license",
+            "attribution": "Original structural test",
+            "redistribution_permitted": False,
+            "reviewed_by": "human-reviewer",
+            "corpus_domain": "test",
+            "observation_period": "test",
+            "normalization": "none",
+            "tokenizer_version": "1",
+            "measure": "count",
+            "blend_method": "none",
+        }
+        entry["classifications"] = []
+        harness.request(
+            "POST",
+            "/v1/admin/catalog/import",
+            {"entries": [entry], "frequency_datasets": [manifest]},
+            headers={"Authorization": "Bearer dev:qa-admin"},
+            expected=422,
+        )
+    finally:
+        object.__setattr__(settings, "environment", original_environment)

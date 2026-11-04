@@ -416,3 +416,13 @@ class IntroductionRow(Base):
     review: Mapped[dict | None] = mapped_column(J, nullable=True)
     revision: Mapped[int] = mapped_column(Integer, default=0)
     __table_args__ = (UniqueConstraint("sense_id", "version"),)
+
+
+class SourceManifestRow(Base):
+    __tablename__ = "source_manifests"
+    kind: Mapped[str] = mapped_column(String(30), primary_key=True)
+    source_id: Mapped[str] = mapped_column(String(150), primary_key=True)
+    version: Mapped[str] = mapped_column(String(100), primary_key=True)
+    payload: Mapped[dict] = mapped_column(J)
+    reviewed_actor_id: Mapped[str] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
