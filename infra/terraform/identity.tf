@@ -62,6 +62,12 @@ resource "aws_cognito_user_pool_client" "ios" {
   access_token_validity                = 15
   id_token_validity                    = 15
   refresh_token_validity               = 30
+  # OAuth code/PKCE refreshes rotate credentials; the legacy refresh auth flow is incompatible.
+  explicit_auth_flows = ["ALLOW_USER_SRP_AUTH"]
+  refresh_token_rotation {
+    feature                    = "ENABLED"
+    retry_grace_period_seconds = 10
+  }
   token_validity_units {
     access_token  = "minutes"
     id_token      = "minutes"
