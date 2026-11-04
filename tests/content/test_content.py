@@ -229,7 +229,7 @@ def test_source_metadata_requires_specific_edition_and_reviewed_rights():
         id="demo-order",
         version="1",
         source_url="urn:fixture",
-        license_id="test",
+        license_id="project-development-only",
         license_url="urn:license",
         attribution="test fixture",
         redistribution_permitted=False,
@@ -244,7 +244,7 @@ def test_source_metadata_requires_specific_edition_and_reviewed_rights():
         id="hsk-demo",
         version="1",
         source_url="urn:fixture",
-        license_id="test",
+        license_id="project-development-only",
         license_url="urn:license",
         attribution="test fixture",
         redistribution_permitted=False,
@@ -288,3 +288,66 @@ def test_localized_demo_questions_preserve_answer_positions_and_versioning():
     old_checksum = candidate.checksum
     candidate.questions[1].localized_versions["zh"].prompt += "test-change"
     assert asset_checksum(candidate) != old_checksum
+
+
+def test_source_manifests_reject_blank_rights_and_duplicate_versions():
+    from content.sources import SourceRecord, CurriculumImport, FrequencyDataset
+
+    with pytest.raises(ValueError):
+        SourceRecord(
+            id="source",
+            version="1",
+            source_url="urn:test",
+            license_id=" ",
+            license_url="urn:license",
+            attribution="test",
+            redistribution_permitted=True,
+        )
+    with pytest.raises(ValueError):
+        SourceRecord(
+            id="source",
+            version="1",
+            source_url="urn:test",
+            license_id="test",
+            license_url="urn:license",
+            attribution="test",
+            redistribution_permitted="yes",
+        )
+    entries, _ = load_demo()
+    entry = entries[0].model_copy(update={"classifications": []})
+    source = FrequencyDataset(
+        id="demo-order",
+        version="1",
+        source_url="urn:test",
+        license_id="project-development-only",
+        license_url="urn:license",
+        attribution="test",
+        redistribution_permitted=False,
+        corpus_domain="synthetic",
+        observation_period="none",
+        normalization="none",
+        tokenizer_version="1",
+        measure="ordinal",
+        blend_method="none",
+    )
+    with pytest.raises(ValueError):
+        CurriculumImport(entries=[entry], frequency_datasets=[source, source])
+    source.license_id = "different-license"
+    with pytest.raises(ValueError):
+        CurriculumImport(entries=[entry], frequency_datasets=[source])
+
+
+def test_editorial_asset_cannot_republish_private_learner_audio():
+    entries, assets = load_demo()
+    asset = assets[0].model_copy(
+        update={"audio_key": "learners/another-account/private-recording"}, deep=True
+    )
+    asset.checksum = asset_checksum(asset)
+    issues = validate_asset(asset, entries, available_audio_keys=[asset.audio_key])
+    assert "audio_missing" not in issues
+    assert "invalid_audio_namespace" in issues
+    asset.audio_key = "content/reviewed/clip.mp3"
+    asset.checksum = asset_checksum(asset)
+    assert "invalid_audio_namespace" not in validate_asset(
+        asset, entries, available_audio_keys=[asset.audio_key]
+    )

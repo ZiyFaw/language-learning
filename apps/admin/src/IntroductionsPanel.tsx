@@ -1,0 +1,182 @@
+import { useEffect, useState } from "react";
+import { AdminAPI } from "./api";
+
+type Introduction = {
+  id: string;
+  sense_id: string;
+  version: number;
+  example: string;
+  status: string;
+  revision: number;
+  checksum: string;
+  demo: boolean;
+};
+
+export function IntroductionsPanel({ api }: { api: AdminAPI }) {
+  const [items, setItems] = useState<Introduction[]>([]);
+  const [source, setSource] = useState("");
+  const [reason, setReason] = useState("");
+  const [reviewer, setReviewer] = useState("");
+  const [approved, setApproved] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  async function load() {
+    setItems(await api.call<Introduction[]>("/v1/admin/introductions"));
+  }
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setMessage("");
+    try {
+      await action();
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Introduction operation failed.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  useEffect(() => {
+    void run(load);
+  }, [api]);
+  async function action(item: Introduction, operation: string) {
+    if (!reason.trim()) {
+      setMessage("A review finding or withdrawal reason is required.");
+      return;
+    }
+    if (operation === "review" && (!approved || !reviewer.trim())) {
+      setMessage("Confirm the qualified review and reviewer identity.");
+      return;
+    }
+    await run(async () => {
+      await api.call(
+        `/v1/admin/introductions/${encodeURIComponent(item.id)}/${operation}`,
+        "POST",
+        {
+          expected_revision: item.revision,
+          reason,
+          ...(operation === "review"
+            ? {
+                review: {
+                  reviewer_id: reviewer,
+                  checksum: item.checksum,
+                  approved: true,
+                  findings: reason,
+                },
+              }
+            : {}),
+        },
+      );
+      await load();
+      setMessage(`Introduction ${operation} saved.`);
+    });
+  }
+  return (
+    <section>
+      <div className="toolbar">
+        <h2>Dedicated introductions</h2>
+        <button disabled={busy} onClick={() => void run(load)}>
+          Refresh introductions
+        </button>
+      </div>
+      <p>
+        Introduction examples teach the target before assessment and must not
+        reuse an assessed passage. Viewing an introduction records exposure
+        only. Qualified Mandarin review and publication roles are enforced by
+        the server.
+      </p>
+      <div role="status" aria-live="polite">
+        {busy ? "Working…" : message}
+      </div>
+      <fieldset>
+        <legend>Editorial action details</legend>
+        <label>
+          Reviewer account ID
+          <input
+            value={reviewer}
+            onChange={(event) => setReviewer(event.target.value)}
+          />
+        </label>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={approved}
+            onChange={(event) => setApproved(event.target.checked)}
+          />
+          I have completed the qualified human review of the selected immutable
+          example.
+        </label>
+        <label>
+          Findings or withdrawal reason
+          <textarea
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+          />
+        </label>
+      </fieldset>
+      <ul>
+        {items.map((item) => (
+          <li key={item.id}>
+            <h3>
+              {item.id} · v{item.version}
+            </h3>
+            <p>
+              {item.status} · {item.sense_id}
+              {item.demo ? " · Unreviewed development demo" : ""}
+            </p>
+            <p className="passage">{item.example}</p>
+            <details>
+              <summary>Immutable checksum</summary>
+              <code>{item.checksum}</code>
+            </details>
+            <div className="actions">
+              {["review", "publish", "withdraw"].map((operation) => (
+                <button
+                  key={operation}
+                  disabled={busy || (operation === "publish" && item.demo)}
+                  onClick={() => void action(item, operation)}
+                >
+                  {operation} introduction
+                </button>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {!items.length && (
+        <p>No dedicated introduction versions are available.</p>
+      )}
+      <h3>Import a new introduction version</h3>
+      <label>
+        Introduction JSON
+        <textarea
+          rows={9}
+          value={source}
+          onChange={(event) => setSource(event.target.value)}
+          placeholder={
+            '{"id":"intro-version-id","sense_id":"sense-id","version":1,"example":"...","demo":false,"provenance":{"source":"...","license":"..."}}'
+          }
+        />
+      </label>
+      <button
+        disabled={busy || !source.trim()}
+        onClick={() =>
+          void run(async () => {
+            await api.call(
+              "/v1/admin/introductions",
+              "POST",
+              JSON.parse(source),
+            );
+            setSource("");
+            await load();
+            setMessage("Introduction draft imported; review remains required.");
+          })
+        }
+      >
+        Import introduction draft
+      </button>
+    </section>
+  );
+}

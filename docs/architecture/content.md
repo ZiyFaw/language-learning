@@ -52,3 +52,9 @@ The command refuses mock synthesis and existing output receipts. Import the resu
 ## Question localization
 
 English is the base question language for the demo, with generated `zh` variants. Every variant preserves option count and answer positions; no translation carries an independent answer key. Production Mandarin receptive bundles require both forms, and all text/options are included in the reviewed checksum. Any changed translation requires a new asset version and review. Demo receptive additions use v2 IDs so importing does not rewrite earlier attempts. Backend delivery freezes question language when an attempt starts; subsequent preference changes apply to new attempts.
+
+## Administrative security review
+
+The final review checked actual integrated import/publication/withdrawal, source rights, assessment correction, privacy and identity behavior. Content-owned fixes reject blank/ambiguous source records, duplicate dataset editions, mismatched frequency licenses and arbitrary truthy rights claims; production API integration is owned by the backend. Asset validation rejects audio references outside `content/` so a publisher cannot expose a private `learners/` recording through curriculum delivery. The exact guarded structural tone key remains a test-only demo exception.
+
+The admin console now includes catalog source metadata import, dedicated introduction operations, safe validation issue display and explicit assessment invalidation. Server ownership/roles/revisions remain authoritative. Backend-owned review findings include tombstone enforcement on protected reads, persisted reviewed source manifests, private audio namespace enforcement for introductions/media delivery, and affected-assessment investigation when content is withdrawn. Those findings require backend tests and are not considered passed merely because the interface exposes a control.
