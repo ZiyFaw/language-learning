@@ -111,4 +111,48 @@ final class LocalStoreTests:XCTestCase {
         XCTAssertEqual(try restarted.pending(includeBlocked:true).first?.body,original)
     }
 
+    func testLostConversationCreationResponseRestoresReceiptAfterRelaunchAndFlush() throws {
+        for mode in ["guided","free"] {
+            let key="conversation:\(mode):\(mode)"
+            let body:JSON = .object(["mode":.string(mode)])
+            let store=try LocalStore(directory:directory);store.useAccount("A")
+            let operation=try store.stageConversation(key:key,body:body)
+            let restarted=try LocalStore(directory:directory);restarted.useAccount("A")
+            XCTAssertEqual(try restarted.pending(includeBlocked:true).first(where:{$0.id==operation})?.body,body)
+            XCTAssertTrue(try restarted.conversationCreationPending(key:key))
+            XCTAssertNil(try restarted.restoreConversationCreation(key:key,interrupted:true))
+            // Simulate a successful outbox flush after the original response was lost.
+            let receipt:JSON = .object(["id":.string("server-"+mode),"state":.string("active"),"revision":.number(1)])
+            try restarted.acknowledge(operation,result:receipt)
+            let relaunched=try LocalStore(directory:directory);relaunched.useAccount("A")
+            XCTAssertEqual(try relaunched.restoreConversationCreation(key:key,interrupted:true),receipt)
+            XCTAssertEqual(try relaunched.get(JSON.self,for:key),receipt)
+            XCTAssertEqual(try relaunched.get(Bool.self,for:"recovery:"+key),true)
+            XCTAssertFalse(try relaunched.conversationCreationPending(key:key))
+            XCTAssertTrue(try relaunched.pending(includeBlocked:true).isEmpty)
+            XCTAssertNil(try relaunched.get(JSON.self,for:"ack:"+operation))
+        }
+    }
+
+    func testConversationCreationReceiptCannotCrossAccounts() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let key="conversation:free:free"
+        let operation=try store.stageConversation(key:key,body:.object(["mode":.string("free")]))
+        try store.acknowledge(operation,result:.object(["id":.string("private"),"state":.string("active")]))
+        store.useAccount("B")
+        XCTAssertFalse(try store.conversationCreationPending(key:key))
+        XCTAssertNil(try store.restoreConversationCreation(key:key,interrupted:true))
+        store.useAccount("A")
+        XCTAssertEqual(try store.restoreConversationCreation(key:key,interrupted:true)?["id"].string,"private")
+    }
+    func testAbandoningFailedConversationCreationAllowsNewStart() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let key="conversation:free:free"
+        let operation=try store.stageConversation(key:key,body:.object(["mode":.string("free")]))
+        try store.fail(operation,retryable:false,code:"rejected")
+        try store.abandon(operation)
+        XCTAssertFalse(try store.conversationCreationPending(key:key))
+        XCTAssertNotEqual(try store.stageConversation(key:key,body:.object(["mode":.string("free")])),operation)
+    }
+
 }

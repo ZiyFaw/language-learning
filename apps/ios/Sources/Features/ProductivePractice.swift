@@ -79,7 +79,7 @@ struct ConversationScreen:View {
                         if !recoveryRequired,conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
                         RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent && conversation["state"].string == "active" && !recoveryRequired,working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
                         if recording != nil {
-                            AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online || recordingActive || recoveryRequired)
+                            AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online || recordingActive || recoveryRequired || conversation["state"].string != "active")
                             Button("Delete recording",role:.destructive) { model.audio.discardRecording(recording);recording=nil }
                         }
                         if !model.api.online { Notice(text:"Voice practice needs a connection. Recording is paused; no failure has been added.",symbol:"wifi.slash") }
@@ -113,6 +113,11 @@ struct ConversationScreen:View {
         } message: { Text(mode=="guided" ? "Ending before three independent successes records an incomplete goal. Pause instead to resume later." : "Your conversation summary will be saved.") }
     }
     func restore() async {
+        if (try? model.local.conversationCreationPending(key:key)) == true {
+            await model.api.flush()
+            do { _=try model.local.restoreConversationCreation(key:key,interrupted:true) }
+            catch { model.message=error.localizedDescription;return }
+        }
         guard let saved=try? model.local.get(JSON.self,for:key),let id=saved["id"].string else { return }
         conversation=saved
         recoveryRequired=saved["state"].string=="active" || ((try? model.local.get(Bool.self,for:"recovery:"+key)) ?? false)
@@ -153,15 +158,24 @@ struct ConversationScreen:View {
         Task { await transition("pause") }
     }
     func start() async {
+        if (try? model.local.conversationCreationPending(key:key)) == true {
+            await restore()
+            if conversation != .null { return }
+        }
         await model.perform {
+            if try model.local.conversationCreationPending(key:key) {
+                throw APIProblem(code:"pending_creation",message:"A conversation start is awaiting synchronization. Reconnect to restore it before starting another.",retryable:true,status:0)
+            }
             if try model.local.pending(includeBlocked:true).contains(where:{$0.path=="/v1/conversations"}) { throw APIProblem(code:"pending_creation",message:"A conversation start is awaiting synchronization. Reconnect before starting another.",retryable:true,status:0) }
-            conversation=try await model.api.mutate("/v1/conversations",body:.object(["mode":.string(mode),"cycle_id":cycle.map { .string($0.id) } ?? .null,"sense_id":cycle.map { .string($0.senseId) } ?? .null,"correction_intensity":.string(correction),"duration_seconds":.number(Double(minutes*60))]))
-            try model.local.put(conversation,for:key)
-            recoveryRequired=false;try model.local.put(false,for:"recovery:"+key)
+            let body:JSON = .object(["mode":.string(mode),"cycle_id":cycle.map { .string($0.id) } ?? .null,"sense_id":cycle.map { .string($0.senseId) } ?? .null,"correction_intensity":.string(correction),"duration_seconds":.number(Double(minutes*60))])
+            let operation=try model.local.stageConversation(key:key,body:body)
+            _=try await model.api.mutate("/v1/conversations",body:body,key:operation)
+            guard let saved=try model.local.restoreConversationCreation(key:key,interrupted:false) else { throw APIProblem(code:"creation_pending",message:"The conversation is saved and awaiting synchronization.",retryable:true,status:0) }
+            conversation=saved;recoveryRequired=false
         }
     }
     func sendAudio() async {
-        guard let recording,let id=conversation["id"].string else { return }
+        guard !recoveryRequired,conversation["state"].string == "active",let recording,let id=conversation["id"].string else { return }
         working=true;defer { working=false }
         do { let audioKey=try await model.api.uploadAudio(recording,conversationID:id);await send(text:"",audioKey:audioKey) }
         catch { model.message=error.localizedDescription }
