@@ -261,6 +261,10 @@ class Deployer:
                 image,
             ):
                 raise ValueError("Rollback must use an existing immutable digest in the approved registry")
+        # Validate both scheduled workers before changing either running service. This
+        # preflight also applies when a failed deployment invokes rollback automatically.
+        for kind in SCHEDULED:
+            self.schedule(kind)
         for kind in ("api", "worker"):
             self.ecs.update_service(cluster=self.config.cluster, service=kind, taskDefinition=previous[kind])
         for kind in SCHEDULED:
