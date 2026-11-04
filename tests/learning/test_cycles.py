@@ -8,6 +8,7 @@ from packages.learning import (
     SpeakingSession,
     SpeakingTurn,
     commit_speaking_turn,
+    continue_speaking,
     end_speaking,
     new_cycle,
     pause_speaking,
@@ -115,7 +116,7 @@ def test_technical_pause_never_scores_zero_voluntary_exit_does():
     session = SpeakingSession(id="c", started_at=NOW)
     uncertain = SpeakingTurn(id="1", opportunity_id="1", outcome=Outcome.uncertain)
     session = commit_speaking_turn(session, uncertain, NOW)
-    assert pause_speaking(session).result.score is None
+    assert pause_speaking(session, NOW).result.score is None
     assert end_speaking(session).result.score.numerator == 0
     with pytest.raises(DomainError):
         end_speaking(session, reason="network_failure")
@@ -140,3 +141,17 @@ def test_opportunity_limit_and_elapsed_limit():
         NOW + timedelta(seconds=480),
     )
     assert expired.terminal_reason == "time_limit" and expired.successes == 0
+
+
+def test_paused_time_does_not_expire_guided_practice():
+    session = SpeakingSession(id="c", started_at=NOW)
+    session = pause_speaking(session, NOW + timedelta(seconds=60))
+    session = continue_speaking(session, NOW + timedelta(days=1))
+    session = commit_speaking_turn(
+        session,
+        SpeakingTurn(id="t", opportunity_id="o", outcome=Outcome.correct),
+        NOW + timedelta(days=1, seconds=30),
+    )
+    assert session.state == "active" and session.successes == 1
+    session = pause_speaking(session, NOW + timedelta(days=1, seconds=60))
+    assert session.active_elapsed_seconds == 120

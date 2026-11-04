@@ -155,3 +155,11 @@ def test_reminders_respect_acknowledged_preferences_disabled_skills_and_local_qu
     )
     empty = prefs.model_copy(update={"enabled_modules": []})
     assert not should_remind(empty, NOW + timedelta(hours=2), reviews, acknowledged_revision=1)
+
+
+def test_mixed_frequency_versions_fail_closed():
+    import pytest
+    from packages.learning import DomainError
+
+    with pytest.raises(DomainError):
+        build_plan(Preferences(), NOW, [], [candidate(), candidate("other", frequency_version="2")])
