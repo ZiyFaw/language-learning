@@ -9,10 +9,10 @@ RUN --mount=type=secret,id=proxy_ca \
 FROM python:3.12.14-slim-bookworm AS runtime
 RUN useradd --create-home --uid 10001 app
 WORKDIR /app
-COPY --from=build /app/.venv /app/.venv
-COPY packages packages
-COPY services services
-COPY content content
+COPY --from=build --chown=app:app /app/.venv /app/.venv
+COPY --chown=app:app packages packages
+COPY --chown=app:app services services
+COPY --chown=app:app content content
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 APP_ENV=production AUTH_MODE=oidc
 USER 10001
 EXPOSE 8000
