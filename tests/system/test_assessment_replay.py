@@ -140,3 +140,99 @@ def test_subsequent_review_uses_fsrs_instead_of_initial_cycle_days(harness, monk
         review_event = next(row for row in events if row.cycle_id == review["id"])
         assert first_event.observation["initial_cycle"] is True
         assert review_event.observation["initial_cycle"] is False
+
+
+def test_quote_expiry_preserves_corrected_replay_and_later_invalidation(harness):
+    """Content erasure cannot alter scores or prevent outcome-only review replay."""
+    from services.api.app.db import ProgressRow, WritingRow, now
+    from services.api.app.privacy import expire_retained_data
+    from services.api.app.service import replay_progress
+
+    harness.preferences(["listening", "reading", "speaking", "writing"], ai_consent=True)
+    harness.ai.config.mock_writing_scores = (0, 0)
+    cycle = harness.cycle()
+    harness.receptive(cycle, "listening")
+    harness.receptive(cycle, "reading")
+    harness.speaking(cycle)
+    submission = harness.writing(cycle)
+    report = _report(harness, _assessment(harness, cycle["id"], "writing"))
+    correction = submission["assessment"] | {"content_score": 2, "usage_score": 2}
+    harness.request(
+        "POST",
+        f"/v1/admin/reports/{report['id']}/resolve",
+        {
+            "expected_revision": 0,
+            "reason": "Reviewed structural outcome correction before expiry",
+            "corrected_evidence": correction,
+        },
+        headers={"Authorization": "Bearer dev:qa-admin"},
+    )
+    final = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert final["result"]["score"] == {"numerator": 1, "denominator": 1}
+    actor = Identity(harness.subject, frozenset())
+    expiry_clock = now() + timedelta(days=35)
+    with harness.app.state.sessions.begin() as session:
+        original_states = {
+            row.skill: row.state
+            for row in session.scalars(select(ProgressRow).where(ProgressRow.account_id == actor.id))
+        }
+        original_events = {
+            row.id: row.observation
+            for row in session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"]))
+        }
+        expire_retained_data(session, clock=expiry_clock)
+    with harness.app.state.sessions.begin() as session:
+        assert session.get(WritingRow, submission["id"]).text is None
+        assessments = session.scalars(
+            select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"])
+        ).all()
+        assert all(row.evidence == {} for row in assessments)
+        retained_events = {
+            row.id: row.observation
+            for row in session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"]))
+        }
+        assert retained_events == original_events
+        for skill in cycle["required_modules"]:
+            replay_progress(session, actor.id, cycle["sense_id"], skill)
+        session.flush()
+        rebuilt = {
+            row.skill: row.state
+            for row in session.scalars(select(ProgressRow).where(ProgressRow.account_id == actor.id))
+        }
+        assert rebuilt == original_states
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}") == final
+
+    # Expired quotes cannot be regraded, but a disputed outcome may still be invalidated.
+    report = _report(harness, _assessment(harness, cycle["id"], "writing"))
+    harness.request(
+        "POST",
+        f"/v1/admin/reports/{report['id']}/resolve",
+        {
+            "expected_revision": 0,
+            "reason": "Cannot reassess an expired submission",
+            "corrected_evidence": correction,
+        },
+        expected=422,
+        headers={"Authorization": "Bearer dev:qa-admin"},
+    )
+    harness.request(
+        "POST",
+        f"/v1/admin/reports/{report['id']}/resolve",
+        {
+            "expected_revision": 0,
+            "reason": "Withdraw unsupported structural assessment",
+            "invalidate": True,
+        },
+        headers={"Authorization": "Bearer dev:qa-admin"},
+    )
+    pending = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert pending["required_modules"] == cycle["required_modules"]
+    assert pending["state"] == "pending" and pending["result"] is None
+    progress = harness.request("GET", "/v1/progress")
+    assert progress["selected_mastered_senses"] == progress["all_four_mastered_senses"] == []
+    states = {row["skill"]: row for row in progress["skills"]}
+    assert states["writing"]["review_count"] == 0 and states["writing"]["status"] == "unassessed"
+    assert all(states[skill]["review_count"] == 1 for skill in ("listening", "reading", "speaking"))
+    with harness.app.state.sessions.begin() as session:
+        expire_retained_data(session, clock=expiry_clock)
+    assert harness.request("GET", "/v1/progress") == progress
