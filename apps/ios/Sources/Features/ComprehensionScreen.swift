@@ -19,7 +19,7 @@ struct ComprehensionScreen:View {
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:20) {
-                Text("Item \(slot+1) of 3").font(.headline)
+                Text("Item \(slot+1) of 3").font(.headline).accessibilityIdentifier("item-position")
                 if let asset {
                     if asset.demo { Notice(text:"Development material · not approved for learning pilots") }
                     if skill == .listening && !assisted {
@@ -35,7 +35,7 @@ struct ComprehensionScreen:View {
                         Picker("Playback speed",selection:$speed) { Text("0.75×").tag(Float(0.75));Text("1×").tag(Float(1));Text("1.25×").tag(Float(1.25)) }.pickerStyle(.segmented)
                     } else { Text(asset.text).font(.body).textSelection(.enabled) }
                     if assisted {
-                        Notice(text:"Assistance has been recorded. This item cannot become fresh, unassisted evidence. Continue to a replacement even if you save no words.")
+                        Notice(text:"Assistance has been recorded. This item cannot become fresh, unassisted evidence. Continue to a replacement even if you save no words.").accessibilityIdentifier("assistance-state")
                         Button("Select vocabulary") { showCollection=true }
                         AsyncButton(title:"Continue with replacement") { await replacement() }
                     } else {
@@ -70,7 +70,7 @@ struct ComprehensionScreen:View {
                 } else { ContentUnavailableView("Practice pending",systemImage:"clock",description:Text("No eligible item is currently available. Your completed work is preserved."));AsyncButton(title:"Retry") { await load() } }
             }.padding()
         }.navigationTitle(skill.title)
-        .task { await load() }
+        .task { slot=(try? model.local.get(Int.self,for:"position:\(cycle.id):\(skill.rawValue)")) ?? 0;await load() }
         .onDisappear { model.audio.stopAll() }
         .alert("Open assistance?",isPresented:$warning) {
             Button("Cancel",role:.cancel) {}
@@ -143,7 +143,7 @@ struct ComprehensionScreen:View {
         await load(preferredID:replacement)
     }
     func next() async {
-        if slot<2 { slot+=1;attempt = .null;asset=nil;answers=[nil,nil,nil];played=false;pending=false;await load() }
+        if slot<2 { slot+=1;try? model.local.put(slot,for:"position:\(cycle.id):\(skill.rawValue)");attempt = .null;asset=nil;answers=[nil,nil,nil];played=false;pending=false;await load() }
         else { await model.perform { _=try await model.refreshCycle(cycle.id) };model.message="Module saved. Return to your cycle to continue." }
     }
 }

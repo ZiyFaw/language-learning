@@ -38,6 +38,7 @@ struct SettingsView:View {
                 AsyncButton(title:"Save preferences") { draft.interests=interests.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty };await model.savePreferences(draft);draft=model.preferences }.accessibilityIdentifier("save-preferences")
             }
             Section("Synchronization") {
+                Text("Preference revision \(model.preferences.revision)").accessibilityIdentifier("preference-revision")
                 AsyncButton(title:"Synchronize now") { await model.refresh() }
                 NavigationLink("Resolve pending operations (\(model.api.pendingCount))") { SyncScreen() }
             }

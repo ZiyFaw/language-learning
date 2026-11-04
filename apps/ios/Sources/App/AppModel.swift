@@ -45,6 +45,7 @@ import UserNotifications
                 try local.put(remote,for:"preferences"); try local.put(false,for:"preference-pending")
             }
             plan=try await api.cached("/v1/study-plans")
+            if activeCycle == nil,let resumable=plan["cycles"].array.first { activeCycle=resumable;try local.put(resumable,for:"active-cycle") }
             let entries=try await api.cached("/v1/catalog")
             catalog=try (entries.array.isEmpty ? entries["items"] : entries).decode([Lexeme].self)
             progress=try await api.cached("/v1/progress")
