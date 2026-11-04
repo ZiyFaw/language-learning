@@ -163,17 +163,56 @@ def eligible_assets(session, account_id, sense_id, skill, settings, *, seen_fami
         if asset.provenance.get("scaffolded") == "true"
         or all(ranks.get(support, 10**12) <= target_rank for support in asset.support_sense_ids)
     ]
-    return select_assets(
+    selected = select_assets(
         assets,
         sense_id,
         skill,
         seen_families=seen_families,
         allow_demo=settings.demo_content,
-        limit=limit,
+        limit=len(assets),
         known_senses=known.get(Skill(skill), set()),
         prerequisites=prerequisites,
         maintenance_senses=neglected,
     )
+    diagnostic = session.scalar(
+        select(DiagnosticRow)
+        .where(DiagnosticRow.account_id == account_id)
+        .order_by(DiagnosticRow.at.desc())
+        .limit(1)
+    )
+    if diagnostic:
+        estimates = diagnostic.evidence.get("recommendation", {}).get("skill_estimates", [])
+        estimate = next((value for value in estimates if value["skill"] == skill), None)
+        if estimate:
+            scaffolded = estimate["recommended_difficulty"] == "scaffolded_foundation"
+            selected.sort(
+                key=lambda asset: (
+                    -len(neglected & set(asset.support_sense_ids)),
+                    (asset.provenance.get("scaffolded") == "true") != scaffolded,
+                )
+            )
+    return selected[:limit]
+
+
+def diagnostic_recommendation(session, row):
+    from packages.learning import DiagnosticContext, estimate_starting_knowledge
+
+    contexts = {}
+    for asset_id in row.evidence["asset_ids"]:
+        asset = asset_model(session.get(AssetRow, asset_id))
+        contexts[asset.skill] = DiagnosticContext(
+            sense_id=asset.sense_id,
+            family_id=asset.family_id,
+            prerequisite_ids=tuple(asset.prerequisite_ids),
+            target_tested=True,
+        )
+    return estimate_starting_knowledge(
+        row.evidence["responses"],
+        row.scope,
+        row.evidence["self_report"],
+        contexts=contexts,
+        start_from_zero=row.evidence.get("start_from_zero", False),
+    ).model_dump(mode="json")
 
 
 def cycle_view(session, row, settings=None):
@@ -887,20 +926,16 @@ class Operations:
             if payload.get("self_report") not in {"beginner", "returning"}:
                 fail("invalid_diagnostic", 422)
             p = Preferences.model_validate(prefs(session, actor).preferences)
-            assets = all_assets(session)
             selected = []
             for skill in p.enabled_modules:
-                candidate = next(
-                    (
-                        a
-                        for a in assets
-                        if a.skill == skill
-                        and (a.status == "published" and (self.settings.demo_content or not a.demo))
-                    ),
-                    None,
-                )
-                if candidate:
-                    selected.append(candidate)
+                candidates = [
+                    asset
+                    for entry in lexemes(session)
+                    for sense in entry.senses
+                    for asset in eligible_assets(session, actor.id, sense.id, skill, self.settings, limit=1)
+                ]
+                if candidates:
+                    selected.append(candidates[0])
             row = DiagnosticRow(
                 account_id=actor.id,
                 scope=[s.value for s in p.enabled_modules],
@@ -908,20 +943,28 @@ class Operations:
                 state="started" if selected else "unavailable",
                 evidence={
                     "self_report": payload["self_report"],
+                    "start_from_zero": payload.get("start_from_zero", False),
+                    "question_language": p.question_language,
                     "asset_ids": [a.id for a in selected],
                     "responses": {},
                 },
             )
             session.add(row)
             session.flush()
+            recommendation = diagnostic_recommendation(session, row)
+            row.evidence = row.evidence | {"recommendation": recommendation}
             return {
                 "id": row.id,
                 "state": row.state,
                 "self_report": payload["self_report"],
                 "mastery_granted": False,
                 "enabled_modules": row.scope,
-                "assets": [a.model_dump(mode="json") for a in selected],
-                "recommendation": "begin_with_approved_foundation",
+                "assets": [
+                    a.model_dump(mode="json") | {"questions": localize_questions(a, p.question_language)}
+                    for a in selected
+                ],
+                "recommendation": recommendation["recommendation"],
+                "starting_estimate": recommendation,
             }
         if kind == "diagnostic.response":
             row = owned(session, DiagnosticRow, resource_id, actor)
@@ -992,10 +1035,14 @@ class Operations:
                     media.deleted = True
             row.evidence = row.evidence | {"responses": row.evidence["responses"] | {asset.skill: evidence}}
             row.state = "estimated"
+            recommendation = diagnostic_recommendation(session, row)
+            row.evidence = row.evidence | {"recommendation": recommendation}
             return {
                 "id": row.id,
                 "state": row.state,
                 "estimates": row.evidence["responses"],
+                "recommendation": recommendation["recommendation"],
+                "starting_estimate": recommendation,
                 "mastery_granted": False,
                 "scope": row.scope,
             }

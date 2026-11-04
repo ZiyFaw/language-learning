@@ -522,3 +522,28 @@ def test_speaking_diagnostic_uncertain_audio_never_estimates_success(harness, mo
     assert harness.request("GET", "/v1/progress")["skills"] == []
     with harness.app.state.sessions() as session:
         assert session.scalar(select(MediaRow).where(MediaRow.object_key == key)).deleted
+
+
+def test_diagnostic_recommendation_changes_from_evidence_without_frequency_skip(harness):
+    harness.preferences(["reading"])
+    diagnostic = harness.request("POST", "/v1/diagnostic", {"self_report": "returning"})
+    assert diagnostic["recommendation"] == "confirm_returning_knowledge"
+    asset = diagnostic["assets"][0]
+    response = harness.request(
+        "POST",
+        f"/v1/diagnostic/{diagnostic['id']}/responses",
+        {
+            "asset_id": asset["id"],
+            "answers": [question["answer"] for question in asset["questions"]],
+        },
+    )
+    estimate = response["starting_estimate"]
+    assert estimate["starting_difficulty"] == "standard_foundation"
+    assert estimate["allows_frequency_skip"] is False and estimate["mastery_granted"] is False
+    assert estimate["tentative_known_objectives"] == ["demo-like-sense:reading"]
+    plan = harness.request("GET", "/v1/study-plans")
+    assert plan["starting_estimate"] == estimate
+    assert harness.request("GET", "/v1/progress")["skills"] == []
+    reset = harness.request("POST", "/v1/diagnostic", {"self_report": "returning", "start_from_zero": True})
+    assert reset["starting_estimate"]["starting_from_zero"]
+    assert reset["starting_estimate"]["tentative_known_objectives"] == []
