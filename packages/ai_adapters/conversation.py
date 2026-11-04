@@ -160,6 +160,11 @@ class ConversationOrchestrator:
             result["payload_hashes"][turn.opportunity_id] = digest
             result["revision"] += 1
             result["last_error"] = None
+            if result["mode"] == "free":
+                # Persist the utterance even when optional feedback fails. Resume retries this observation,
+                # rather than requiring another recording or adding a duplicate conversation turn.
+                result["turns"][-1]["feedback_pending"] = True
+                await self._observe_free_turn(result, result["turns"][-1])
             if result["mode"] == "guided" and result["successes"] >= 3:
                 result["goal_achieved"] = True
                 return self._close(result, "goal_achieved")
@@ -181,6 +186,14 @@ class ConversationOrchestrator:
             result["last_error"] = exc.code
         return _sync_aliases(result)
 
+    async def _observe_free_turn(self, result: dict, turn: dict):
+        observation = await self.service.free_feedback(turn["text"], result["context"])
+        turn["free_feedback"] = observation.model_dump(mode="json")
+        turn["feedback_pending"] = False
+        result["feedback"] = "\n".join(
+            f"{correction.explanation} {correction.suggestion}" for correction in observation.corrections
+        )
+
     def _close(self, result: dict, reason: str) -> dict:
         if result["state"] in {"completed", "incomplete"}:
             return result
@@ -188,18 +201,35 @@ class ConversationOrchestrator:
         result["terminal_reason"] = reason
         result["closing_count"] += 1
         result["prompt"] = "Practice finished. Your independent work has been saved."
+        observations = [
+            {"opportunity_id": turn["opportunity_id"], **observation}
+            for turn in result["turns"]
+            for observation in (turn.get("free_feedback") or {}).get("practiced_senses", [])
+        ]
+        corrections = [
+            f"{correction['explanation']} {correction['suggestion']}"
+            for turn in result["turns"]
+            for correction in (turn.get("free_feedback") or {}).get("corrections", [])
+        ]
+        if result["mode"] == "guided":
+            corrections = [
+                turn["evidence"]["feedback"]
+                for turn in result["turns"]
+                if turn.get("evidence") and turn["evidence"]["outcome"] in {"incorrect", "absent", "assisted"}
+            ]
         result["summary"] = {
-            "sense_ids": result["context"].get(
-                "recent_sense_ids",
-                result["context"].get("recent_senses", [result["sense_id"]] if result["sense_id"] else []),
+            "sense_ids": list(dict.fromkeys(observation["sense_id"] for observation in observations))
+            if result["mode"] == "free"
+            else list(
+                dict.fromkeys(
+                    turn["evidence"]["sense_id"] for turn in result["turns"] if turn.get("evidence")
+                )
             ),
             "turn_count": len(result["turns"]),
             "formal_assessment": result["mode"] == "guided",
-            "corrections": [
-                t["evidence"]["feedback"]
-                for t in result["turns"]
-                if t["evidence"] and t["evidence"]["outcome"] in {"incorrect", "absent", "assisted"}
-            ],
+            "corrections": list(dict.fromkeys(corrections)),
+            "observations": observations,
+            "feedback_pending": any(turn.get("feedback_pending") for turn in result["turns"]),
         }
         return _sync_aliases(result)
 
@@ -223,6 +253,15 @@ class ConversationOrchestrator:
             raise ConversationConflict("Only paused conversations resume")
         if _elapsed(result, now) >= result["duration_seconds"]:
             return self.end(result, now=now, reason="time_limit")
+        if result["mode"] == "free":
+            try:
+                for turn in result["turns"]:
+                    if turn.get("feedback_pending"):
+                        await self._observe_free_turn(result, turn)
+            except ProviderError as exc:
+                result["last_error"] = exc.code
+                result["revision"] += 1
+                return _sync_aliases(result)
         tutor = await self.service.tutor(result["context"], result["turns"])
         result.update(
             state="active",
