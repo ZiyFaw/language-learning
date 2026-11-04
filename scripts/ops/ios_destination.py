@@ -1,4 +1,5 @@
 """Select an available iOS 18 iPhone without assuming a simulator's device name."""
+
 import json
 import subprocess
 

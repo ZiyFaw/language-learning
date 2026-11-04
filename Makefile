@@ -10,7 +10,7 @@ dev-down:
 migrate:
 	$(UV) run alembic -c services/api/alembic.ini upgrade head
 seed-demo:
-	APP_ENV=development DEMO_CONTENT=true $(UV) run python -m services.api.app.seed
+	APP_ENV=development DEMO_CONTENT=true $(UV) run python -m services.api.app.seed --demo
 dev:
 	$(UV) run uvicorn services.api.app.main:create_app --factory --host 127.0.0.1 --port 8000 --reload
 worker:
