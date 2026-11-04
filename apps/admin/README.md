@@ -7,3 +7,7 @@ The content library imports draft Asset JSON, shows immutable text/question evid
 The disputes tab requires support access; corrected evidence additionally requires assessment reviewer access. A correction is sent as the complete WritingEvidence contract, never an arbitrary client-computed score. Retained evidence reads are audited. Other fields and outcomes remain server controlled.
 
 `npm run build` runs TypeScript and Vite; `npm test` checks request/error behavior and editorial checklist validation. These checks do not substitute for browser journeys or qualified human content review.
+
+The Vocabulary metadata tab searches the canonical catalog and imports complete frequency/framework source manifests alongside lexical entries. The server forces source-rights validation for deployed environments; client JSON cannot disable it. The Introductions tab imports dedicated teaching examples and exposes qualified review, publication and withdrawal without reusing assessed passages. The disputes tab supports explicit invalidation as well as a corrected writing assessment; both require assessment-reviewer authority and replay downstream progress.
+
+Validation issue codes are displayed when an asset needs repair. A valid draft does not imply qualified language review. Publication permits only `content/` audio object keys; learner recordings must never be republished as curriculum audio. The guarded structural tone key is a test-only exception.

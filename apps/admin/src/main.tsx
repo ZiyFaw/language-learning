@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { AdminAPI, Asset, Report, validateReview } from "./api";
 import "./style.css";
 import { GenerationPanel } from "./GenerationPanel";
+import { CatalogPanel } from "./CatalogPanel";
+import { IntroductionsPanel } from "./IntroductionsPanel";
 function App() {
   const [token, setToken] = useState(""),
     [api, setAPI] = useState<AdminAPI | null>(null);
@@ -19,8 +21,10 @@ function App() {
     [tab, setTab] = useState("assets");
   const [correction, setCorrection] = useState(""),
     [filter, setFilter] = useState("all");
+  const [invalidate, setInvalidate] = useState(false);
   async function reload() {
-    if (!api || tab === "generation") return;
+    if (!api || ["generation", "catalog", "introductions"].includes(tab))
+      return;
     if (tab === "reports") {
       setReports(await api.reports());
       return;
@@ -73,7 +77,7 @@ function App() {
       findings: reason,
     };
     await run(async () => {
-      await api.call(
+      const result = await api.call<{ validation_errors?: string[] }>(
         `/v1/admin/assets/${encodeURIComponent(a.id)}/${action}`,
         "POST",
         {
@@ -83,7 +87,11 @@ function App() {
         },
       );
       await reload();
-      setMessage(`Action ${action} saved.`);
+      setMessage(
+        result.validation_errors?.length
+          ? `Validation needs changes: ${result.validation_errors.join(", ")}`
+          : `Action ${action} saved.`,
+      );
     });
   }
   if (!api)
@@ -150,6 +158,18 @@ function App() {
         </div>
         <nav aria-label="Operations">
           <button
+            aria-pressed={tab === "catalog"}
+            onClick={() => setTab("catalog")}
+          >
+            Vocabulary metadata
+          </button>
+          <button
+            aria-pressed={tab === "introductions"}
+            onClick={() => setTab("introductions")}
+          >
+            Introductions
+          </button>
+          <button
             aria-pressed={tab === "assets"}
             onClick={() => setTab("assets")}
           >
@@ -168,7 +188,11 @@ function App() {
             Assessment disputes ({reports.length})
           </button>
         </nav>
-        {tab === "generation" ? (
+        {tab === "catalog" ? (
+          <CatalogPanel api={api} />
+        ) : tab === "introductions" ? (
+          <IntroductionsPanel api={api} />
+        ) : tab === "generation" ? (
           <GenerationPanel api={api} />
         ) : tab === "assets" ? (
           <>
@@ -368,10 +392,20 @@ function App() {
               Corrections preserve the original assessment and replay canonical
               progress.
             </p>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={invalidate}
+                onChange={(event) => setInvalidate(event.target.checked)}
+              />
+              Invalidate the assessment instead of assigning a corrected grade.
+              Preserve its evidence and replay affected progress.
+            </label>
             <label>
               Corrected WritingEvidence JSON (optional)
               <textarea
                 value={correction}
+                disabled={invalidate}
                 onChange={(e) => setCorrection(e.target.value)}
               />
             </label>
@@ -412,7 +446,8 @@ function App() {
                           {
                             expected_revision: r.revision ?? 0,
                             reason,
-                            ...(correction.trim()
+                            invalidate,
+                            ...(correction.trim() && !invalidate
                               ? { corrected_evidence: JSON.parse(correction) }
                               : {}),
                           },

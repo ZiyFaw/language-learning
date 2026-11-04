@@ -89,6 +89,9 @@ def validate_asset(
             errors.append("unknown_token_reference")
     if not asset.demo and not complete_token_coverage(asset):
         errors.append("incomplete_token_annotations")
+    if asset.audio_key and not asset.audio_key.startswith("content/"):
+        if not (asset.demo and asset.audio_key == "structural-test/tone-v1.wav"):
+            errors.append("invalid_audio_namespace")
     if asset.skill == Skill.listening and require_audio:
         if not asset.audio_key or asset.audio_key not in set(available_audio_keys):
             errors.append("audio_missing")
