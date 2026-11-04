@@ -876,14 +876,15 @@ class Operations:
             if existing:
                 return {"id": existing.id, "state": existing.state, "deduplicated": True}
             entry = Lexeme.model_validate(session.get(LexemeRow, sense.lexeme_id).attributes)
-            source = next(
+            source_turn = next(
                 (
-                    turn.get("text", "")
+                    turn
                     for turn in state.get("turns", [])
                     if any(form in turn.get("text", "") for form in [entry.form, *entry.alternate_forms])
                 ),
                 None,
             )
+            source = source_turn.get("text", "") if source_turn else None
             from packages.language_packs.text import utf16_span
 
             span = (
@@ -897,6 +898,9 @@ class Operations:
                 lexeme_id=sense.lexeme_id,
                 sense_id=sense.id,
                 conversation_id=conversation.id,
+                source_at=datetime.fromisoformat(source_turn["at"])
+                if source_turn and source_turn.get("at")
+                else now(),
                 asset_id=None,
                 span=span,
                 state="queued",
@@ -1202,11 +1206,12 @@ class Operations:
             req = RevisionAction.model_validate(payload)
             if row.state["revision"] != req.expected_revision:
                 fail("revision_conflict")
-            row.state = (
-                await orchestrator.resume(row.state, now=now())
-                if kind == "conversation.resume"
-                else orchestrator.end(row.state, now=now(), pause=kind == "conversation.pause")
-            )
+            if kind == "conversation.recover":
+                row.state = orchestrator.recover(row.state, now=now())
+            elif kind == "conversation.resume":
+                row.state = await orchestrator.resume(row.state, now=now())
+            else:
+                row.state = orchestrator.end(row.state, now=now(), pause=kind == "conversation.pause")
         session.flush()
         if row.cycle_id and row.state.get("state") in {"completed", "incomplete"}:
             from packages.learning import score_speaking

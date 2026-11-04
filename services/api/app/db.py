@@ -214,6 +214,7 @@ class QueueRow(Base):
         ForeignKey("conversations.id", ondelete="CASCADE"), nullable=True
     )
     span: Mapped[dict] = mapped_column(J)
+    source_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     state: Mapped[str] = mapped_column(String(30), default="queued")
     __table_args__ = (UniqueConstraint("account_id", "dedup_key"),)
 
