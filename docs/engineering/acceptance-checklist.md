@@ -1,6 +1,6 @@
 # Product acceptance checklist
 
-Original acceptance wording from product v1.1 §18. E01–E06 refer to [the board evidence ledger](board.md). “Verified” is limited to the stated environment and fixture; live Mandarin, native, device and operational gates remain explicit.
+Original acceptance wording from product v1.1 §18. E01–E07 refer to [the board evidence ledger](board.md). “Verified” is limited to the stated environment and fixture; live Mandarin, native, device and operational gates remain explicit.
 
 | ID | Requirement | Acceptance | Implementation / evidence | State |
 |---|---|---|---|---|
@@ -38,4 +38,4 @@ Original acceptance wording from product v1.1 §18. E01–E06 refer to [the boar
 | A32 | No modules enabled | Structured practice and its reminders pause; no cycle or score is created; free conversation remains available | Empty scope no-cycle/no-score; free mode independent; reminder policy tests | Server E01; native reminders E05/B05 |
 | A33 | Preference changes | New work uses current settings; existing cycles retain their required set and history, including failed results | test_preferences_cannot_erase_failed_required_module; snapshot and resume choice | Server E01; native E05 pending |
 | A34 | Reactivation and mastery | Due history survives disabling; reactivation respects workload limits; a subset cannot claim all-four-skill mastery | test_disable_and_reenable_preserves_due_state; budget/mastery tests | Verified E01 |
-| A35 | Recovery | A backup restores successfully and the team can recover a failed assessment queue | Worker lease expiry/recovery tests pass; local restore drill and RDS PITR measurement pending | Queue E01; restore unverified B03 |
+| A35 | Recovery | A backup restores successfully and the team can recover a failed assessment queue | Worker lease expiry/recovery tests; actual local restore33tables/Alembic0005 in6.436s | Queue E01/local restore E07; staging PITR/RPO/RTO B03 |
