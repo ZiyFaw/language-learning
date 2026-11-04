@@ -59,7 +59,9 @@ def upgrade():
         ),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.add_column("accounts", sa.Column("deletion_state", sa.String(length=30), nullable=False))
+    op.add_column(
+        "accounts", sa.Column("deletion_state", sa.String(length=30), nullable=False, server_default="none")
+    )
     op.add_column("accounts", sa.Column("deletion_subject", sa.String(length=250), nullable=True))
     # ### end Alembic commands ###
 
