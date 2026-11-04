@@ -31,6 +31,10 @@ run "private_encrypted_defaults" {
     error_message = "Qualified human review requires a separately assignable Mandarin reviewer role."
   }
   assert {
+    condition     = aws_cognito_user_pool_client.ios.refresh_token_rotation[0].feature == "ENABLED" && aws_cognito_user_pool_client.ios.refresh_token_rotation[0].retry_grace_period_seconds <= 10 && !contains(aws_cognito_user_pool_client.ios.explicit_auth_flows, "ALLOW_REFRESH_TOKEN_AUTH")
+    error_message = "Native OAuth sessions must rotate refresh tokens with bounded retry grace."
+  }
+  assert {
     condition     = aws_lb.internal.internal && !aws_db_instance.main.publicly_accessible && aws_db_instance.main.storage_encrypted
     error_message = "Runtime/database must be private and encrypted."
   }
