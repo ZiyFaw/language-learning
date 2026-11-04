@@ -195,6 +195,7 @@ public struct DiagnosticAnswerBodyWire: Codable, Sendable {
  public var `asset_id`: String
  public var `answers`: [Int?]?
  public var `text`: String?
+ public var `audio_key`: String?
 }
 public struct DiagnosticBodyWire: Codable, Sendable {
  public var `self_report`: String

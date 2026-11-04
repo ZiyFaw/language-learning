@@ -876,6 +876,17 @@
             "title": "Asset Id",
             "type": "string"
           },
+          "audio_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Key"
+          },
           "text": {
             "anyOf": [
               {
@@ -4239,6 +4250,59 @@
           }
         ],
         "summary": "Diagnostic"
+      }
+    },
+    "/v1/diagnostic/{diagnostic_id}/audio": {
+      "post": {
+        "operationId": "diagnostic_audio_v1_diagnostic__diagnostic_id__audio_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "diagnostic_id",
+            "required": true,
+            "schema": {
+              "title": "Diagnostic Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Diagnostic Audio"
       }
     },
     "/v1/diagnostic/{diagnostic_id}/responses": {
