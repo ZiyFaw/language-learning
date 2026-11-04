@@ -1,0 +1,123 @@
+import Foundation
+import GRDB
+import CryptoKit
+
+/// SQLite is local durability, never canonical learning authority.
+final class LocalStore: @unchecked Sendable {
+    private let database: DatabaseQueue
+    let directory: URL
+    private(set) var account="signed-out"
+    private var namespace:String { SHA256.hash(data:Data(account.utf8)).map { String(format:"%02x",$0) }.joined()+":" }
+    private func scoped(_ key:String) -> String { namespace+key }
+    func useAccount(_ account:String) { self.account=account }
+
+    init(directory: URL? = nil) throws {
+        let root = try directory ?? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("LanguageLearning", isDirectory: true)
+        self.directory = root
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true, attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+        database = try DatabaseQueue(path: root.appendingPathComponent("learning.sqlite").path)
+        var migrator = DatabaseMigrator()
+        migrator.registerMigration("v1") { db in
+            try db.execute(sql: "CREATE TABLE cache (key TEXT PRIMARY KEY, payload BLOB NOT NULL, updated REAL NOT NULL)")
+            try db.execute(sql: "CREATE TABLE drafts (id TEXT PRIMARY KEY, text TEXT NOT NULL, updated REAL NOT NULL)")
+            try db.execute(sql: "CREATE TABLE outbox (id TEXT PRIMARY KEY, method TEXT NOT NULL, path TEXT NOT NULL, payload BLOB NOT NULL, created REAL NOT NULL, retry_at REAL NOT NULL, retries INTEGER NOT NULL DEFAULT 0, error TEXT, blocked INTEGER NOT NULL DEFAULT 0)")
+            try db.execute(sql: "CREATE TABLE media (key TEXT PRIMARY KEY, filename TEXT NOT NULL, checksum TEXT NOT NULL, size INTEGER NOT NULL)")
+        }
+        migrator.registerMigration("v2-account-partition") { db in
+            try db.execute(sql:"ALTER TABLE outbox ADD COLUMN owner TEXT NOT NULL DEFAULT 'quarantined-legacy'")
+        }
+        try migrator.migrate(database)
+        account=Keychain.read()?.subject ?? "signed-out"
+        var values = URLResourceValues(); values.isExcludedFromBackup = true
+        var excluded = root; try excluded.setResourceValues(values)
+    }
+    func put<T: Encodable>(_ value: T, for key: String) throws {
+        let bytes = try Transport.encoder.encode(value)
+        try database.write { db in try db.execute(sql: "INSERT INTO cache VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated", arguments: [scoped(key),bytes,Date().timeIntervalSince1970]) }
+    }
+    func get<T: Decodable>(_ type: T.Type, for key: String) throws -> T? {
+        let bytes = try database.read { db in try Data.fetchOne(db, sql: "SELECT payload FROM cache WHERE key=?", arguments: [scoped(key)]) }
+        return try bytes.map { try Transport.decoder.decode(type, from: $0) }
+    }
+    func saveDraft(id: String, text: String) throws {
+        try database.write { db in try db.execute(sql: "INSERT INTO drafts VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET text=excluded.text,updated=excluded.updated", arguments: [scoped(id),text,Date().timeIntervalSince1970]) }
+    }
+    func draft(id: String) throws -> String {
+        try database.read { db in try String.fetchOne(db, sql: "SELECT text FROM drafts WHERE id=?", arguments: [scoped(id)]) ?? "" }
+    }
+    func deleteDraft(id: String) throws { try database.write { db in try db.execute(sql: "DELETE FROM drafts WHERE id=?", arguments: [scoped(id)]) } }
+    /// Persist before transmission; the same ID is used after uncertainty/restart.
+    func enqueue(method: String, path: String, body: JSON, id: String = UUID().uuidString) throws -> String {
+        let bytes=try Transport.encoder.encode(body)
+        try database.write { db in
+            if let row=try Row.fetchOne(db, sql:"SELECT method,path,payload FROM outbox WHERE id=?",arguments:[scoped(id)]) {
+                let oldBytes: Data=row["payload"]; let oldMethod:String=row["method"]; let oldPath:String=row["path"]
+                guard oldBytes == bytes, oldMethod == method, oldPath == path else { throw APIProblem(code:"idempotency_conflict",message:"This operation ID already has different content.",retryable:false,status:409) }
+            } else { try db.execute(sql:"INSERT INTO outbox(id,method,path,payload,created,retry_at,owner) VALUES(?,?,?,?,?,?,?)",arguments:[scoped(id),method,path,bytes,Date().timeIntervalSince1970,0,account]) }
+        }
+        return id
+    }
+    func stageAssistance(attempt:JSON,cacheKey:String,attemptID:String,revision:Int) throws {
+        var marked=attempt.object;marked["assisted"] = .bool(true)
+        let payload=try Transport.encoder.encode(JSON.object(["expected_revision":.number(Double(revision))]))
+        let cached=try Transport.encoder.encode(JSON.object(marked))
+        try database.write { db in
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped(cacheKey),cached,Date().timeIntervalSince1970])
+            try db.execute(sql:"INSERT OR IGNORE INTO outbox(id,method,path,payload,created,retry_at,owner) VALUES(?,?,?,?,?,?,?)",arguments:[scoped("assist-"+attemptID),"POST","/v1/attempts/\(attemptID)/assistance",payload,Date().timeIntervalSince1970,0,account])
+        }
+    }
+    struct Pending: Sendable { let id: String; let method: String; let path: String; let body: JSON; let retries: Int; let blocked: Bool; let error: String? }
+    func pending(includeBlocked: Bool = false) throws -> [Pending] {
+        try database.read { db in
+            try Row.fetchAll(db, sql:"SELECT * FROM outbox WHERE owner=? AND (? OR blocked=0) AND (? OR retry_at<=?) ORDER BY created",arguments:[account,includeBlocked,includeBlocked,Date().timeIntervalSince1970]).map { row in
+                let bytes: Data=row["payload"]
+                let storedID:String=row["id"]
+                return Pending(id:String(storedID.dropFirst(namespace.count)),method:row["method"],path:row["path"],body:try JSONDecoder().decode(JSON.self,from:bytes),retries:row["retries"],blocked:row["blocked"],error:row["error"])
+            }
+        }
+    }
+    func acknowledge(_ id: String, result: JSON) throws {
+        // Store acknowledgement and remove operation in the same SQLite transaction.
+        let bytes=try Transport.encoder.encode(result)
+        try database.write { db in
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped("ack:\(id)"),bytes,Date().timeIntervalSince1970])
+            try db.execute(sql:"DELETE FROM outbox WHERE id=?",arguments:[scoped(id)])
+        }
+    }
+    func fail(_ id: String, retryable: Bool, code: String) throws {
+        try database.write { db in
+            let retry=try Int.fetchOne(db,sql:"SELECT retries FROM outbox WHERE id=?",arguments:[scoped(id)]) ?? 0
+            let delay=min(3600.0,pow(2,Double(min(retry,10))) * 2)
+            try db.execute(sql:"UPDATE outbox SET retries=retries+1,retry_at=?,error=?,blocked=? WHERE id=?",arguments:[Date().timeIntervalSince1970+delay,code,!retryable,scoped(id)])
+        }
+    }
+    func retry(_ id: String) throws { try database.write { db in try db.execute(sql:"UPDATE outbox SET blocked=0,retry_at=0 WHERE id=?",arguments:[scoped(id)]) } }
+    func abandon(_ id: String) throws { try database.write { db in try db.execute(sql:"DELETE FROM outbox WHERE id=?",arguments:[scoped(id)]) } }
+    func storeMedia(key: String, data: Data, expectedChecksum: String) throws -> URL {
+        let digest=SHA256.hash(data:data).map { String(format:"%02x",$0) }.joined()
+        guard digest == expectedChecksum else { throw APIProblem(code:"checksum_mismatch",message:"The download was incomplete. Please download it again.",retryable:true,status:0) }
+        let filename=namespace.replacingOccurrences(of:":",with:"-")+digest+".media"; let target=directory.appendingPathComponent(filename)
+        try data.write(to:target,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication])
+        try database.write { db in try db.execute(sql:"INSERT OR REPLACE INTO media VALUES(?,?,?,?)",arguments:[scoped(key),filename,digest,data.count]) }
+        return target
+    }
+    func mediaURL(key: String) throws -> URL? {
+        guard let filename=try database.read({ db in try String.fetchOne(db,sql:"SELECT filename FROM media WHERE key=?",arguments:[scoped(key)]) }) else { return nil }
+        let url=directory.appendingPathComponent(filename)
+        return FileManager.default.fileExists(atPath:url.path) ? url : nil
+    }
+    func mediaBytes() throws -> Int { try database.read { db in try Int.fetchOne(db,sql:"SELECT COALESCE(SUM(size),0) FROM media WHERE key LIKE ?",arguments:[namespace+"%"] ) ?? 0 } }
+    func clearDownloads() throws {
+        // Drafts, attempts, and the outbox are deliberately not eligible for eviction.
+        let names=try database.read { db in try String.fetchAll(db,sql:"SELECT filename FROM media WHERE key LIKE ?",arguments:[namespace+"%"] ) }
+        for name in names { try? FileManager.default.removeItem(at:directory.appendingPathComponent(name)) }
+        try database.write { db in try db.execute(sql:"DELETE FROM media WHERE key LIKE ?",arguments:[namespace+"%"] ) }
+    }
+    func erase() throws {
+        try clearDownloads()
+        try database.write { db in try db.execute(sql:"DELETE FROM cache WHERE key LIKE ?",arguments:[namespace+"%"])
+            try db.execute(sql:"DELETE FROM drafts WHERE id LIKE ?",arguments:[namespace+"%"])
+            try db.execute(sql:"DELETE FROM outbox WHERE owner=?",arguments:[account]) }
+        try database.writeWithoutTransaction { db in try db.execute(sql:"VACUUM") }
+    }
+}
