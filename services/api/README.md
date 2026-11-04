@@ -43,3 +43,11 @@ uv run ruff check services/api tests/backend
 ```
 
 The PostgreSQL harness creates a unique temporary schema, applies the actual migrations, loads explicit demo fixtures, and drops only that schema. Missing PostgreSQL causes an explicit skip rather than a SQLite success claim. Integration evidence must report skips separately.
+
+Offline downloads reserve immutable assets with `POST /v1/attempts` and `reserve_only: true`. A reservation has no question-language snapshot. Starting it uses `POST /v1/attempts/{id}/activate` with its expected revision; online activation uses current preferences. Offline activation includes the acknowledged `preference_revision` and `question_language`, verified against immutable preference history. Pending local preference changes must synchronize before a new offline item begins. Answering an already started item never changes its language or scoring denominator.
+
+Diagnostic responses return a conservative `starting_estimate`, including uncertainty and scaffolding recommendations. These estimates never create review events, grant mastery, satisfy untested prerequisites, or skip frequency-ranked vocabulary. Speaking diagnostics require consented audio references and treat unusable transcription as uncertain.
+
+Editorial audio upload is `POST /v1/admin/media` with authenticated editor role and raw supported audio bytes. The server validates container duration and stores a checksum-addressed `content/` object. Draft playback uses `GET /v1/admin/media/{key}` with editorial authorization and an existing asset/introduction reference. Editorial content cannot refer to learner recordings. Catalog imports accept explicit `frequency_datasets` and `frameworks`; deployed environments enforce reviewed redistribution rights, and source manifests cannot be replaced in place. Withdrawal releases unsubmitted reservations without assistance penalties and sends affected completed assessments to the support investigation queue.
+
+Deployed database URLs must specify `sslmode=verify-full`; supply the trusted CA through `PGSSLROOTCERT`. Local development and isolated PostgreSQL tests retain their local connection settings.

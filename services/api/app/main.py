@@ -939,7 +939,8 @@ def register_admin(app, mutation, reader, sessions, settings):
     @app.get("/v1/admin/introductions")
     def introductions_get(request: Request):
         actor = reader(request)
-        require(actor, "editor")
+        if not actor.roles & {"editor", "reviewer", "publisher", "support"}:
+            fail("forbidden", 403)
         with sessions() as session:
             return [
                 {
@@ -954,6 +955,68 @@ def register_admin(app, mutation, reader, sessions, settings):
                 }
                 for row in session.scalars(select(IntroductionRow))
             ]
+
+    @app.get("/v1/admin/media/{key:path}")
+    def editorial_media(key: str, request: Request):
+        actor = reader(request)
+        if not actor.roles & {"editor", "reviewer", "publisher", "support"}:
+            fail("forbidden", 403)
+        if not key.startswith("content/"):
+            fail("not_found", 404)
+        with sessions.begin() as session:
+            referenced = (
+                any(asset.audio_key == key for asset in all_assets(session))
+                or session.scalar(
+                    select(IntroductionRow).where(IntroductionRow.pronunciation_audio_key == key).limit(1)
+                )
+                is not None
+            )
+            if not referenced:
+                fail("not_found", 404)
+            if not settings.media_bucket:
+                fail("object_storage_unavailable", 503)
+            from services.api.app.media import MediaStore
+
+            descriptor = MediaStore(settings).url(key)
+            session.add(
+                AuditRow(
+                    actor_id=actor.id, action="editorial.audio.read", resource_id=key, reason="content review"
+                )
+            )
+            return descriptor
+
+    @app.post("/v1/admin/media")
+    async def editorial_audio_upload(request: Request):
+        mime = request.headers.get("Content-Type")
+        if mime not in {"audio/mp4", "audio/wav", "audio/mpeg"}:
+            fail("unsupported_audio_type", 415)
+        audio = await request.body()
+        if not audio or len(audio) > 8_000_000:
+            fail("audio_size_invalid", 413)
+        from services.api.app.media import inspect_audio, MediaStore
+
+        duration = inspect_audio(audio, mime)
+        digest = hashlib.sha256(audio).hexdigest()
+        extension = {"audio/mp4": "m4a", "audio/wav": "wav", "audio/mpeg": "mp3"}[mime]
+        key = f"content/{digest}.{extension}"
+
+        async def handle(session, actor):
+            require(actor, "editor")
+            if not settings.media_bucket:
+                fail("object_storage_unavailable", 503)
+            store = MediaStore(settings)
+            store.put(key, audio, mime)
+            session.add(
+                AuditRow(
+                    actor_id=actor.id,
+                    action="editorial.audio.upload",
+                    resource_id=key,
+                    reason="immutable checksum-addressed audio",
+                )
+            )
+            return {"audio_key": key, "checksum": digest, "duration_seconds": duration}
+
+        return await mutation(request, "admin.audio.upload", {"sha256": digest, "mime": mime}, key, handle)
 
     @app.post("/v1/admin/introductions")
     async def introduction_import(body: IntroductionImportBody, request: Request):
