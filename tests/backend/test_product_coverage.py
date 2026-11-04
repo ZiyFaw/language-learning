@@ -403,7 +403,9 @@ def test_editorial_introduction_list_preserves_audio_provenance_and_review(harne
         "provenance": {"source": "synthetic-fixture", "license": "project-development-only"},
     }
     created = harness.request("POST", "/v1/admin/introductions", body, headers=headers)
-    harness.request("POST", "/v1/admin/introductions", body | {"id": str(uuid4())}, headers=headers, expected=409)
+    harness.request(
+        "POST", "/v1/admin/introductions", body | {"id": str(uuid4())}, headers=headers, expected=409
+    )
     harness.request("GET", "/v1/admin/introductions", expected=403)
     listed = next(
         r for r in harness.request("GET", "/v1/admin/introductions", headers=headers) if r["id"] == body["id"]

@@ -125,7 +125,9 @@ def test_writing_start_activates_cycle_once_and_revision_does_not_reopen_it(harn
     assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["revision"] == stopped["revision"]
     # This test does not run a worker; do not leave queued jobs for another test's worker.
     with harness.app.state.sessions.begin() as session:
-        for job in session.scalars(select(JobRow).where(JobRow.account_id == Identity(harness.subject, frozenset()).id)):
+        for job in session.scalars(
+            select(JobRow).where(JobRow.account_id == Identity(harness.subject, frozenset()).id)
+        ):
             job.state = "cancelled"
 
 
@@ -642,9 +644,13 @@ def test_retention_uses_source_age_for_corrections_and_recent_receipts(harness):
     cycle = harness.cycle()
     conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
     conversation = harness.request(
-        "POST", f"/v1/conversations/{conversation['id']}/turns",
-        {"expected_revision": conversation["revision"], "opportunity_id": conversation["opportunity_id"],
-         "text": "喜欢 old source quote"},
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": conversation["revision"],
+            "opportunity_id": conversation["opportunity_id"],
+            "text": "喜欢 old source quote",
+        },
     )
     old = now() - timedelta(days=31)
     with harness.app.state.sessions.begin() as session:
@@ -662,27 +668,46 @@ def test_retention_uses_source_age_for_corrections_and_recent_receipts(harness):
     with harness.app.state.sessions.begin() as session:
         writing = session.get(WritingRow, submission["id"])
         writing.created_at = old
-        source = session.scalar(select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"],
-                                                             AssessmentRow.skill == "writing"))
-        corrected = deepcopy(source.evidence) | {"model_version": "corrected-model", "prompt_version": "corrected-prompt",
-                                                 "rubric_version": "corrected-rubric", "pipeline_version": "pipeline-2",
-                                                 "feedback": "old source quote"}
-        correction = AssessmentRow(account_id=source.account_id, cycle_id=source.cycle_id, skill="writing",
-                                   revision=1, result=deepcopy(source.result), evidence=corrected)
+        source = session.scalar(
+            select(AssessmentRow).where(
+                AssessmentRow.cycle_id == cycle["id"], AssessmentRow.skill == "writing"
+            )
+        )
+        corrected = deepcopy(source.evidence) | {
+            "model_version": "corrected-model",
+            "prompt_version": "corrected-prompt",
+            "rubric_version": "corrected-rubric",
+            "pipeline_version": "pipeline-2",
+            "feedback": "old source quote",
+        }
+        correction = AssessmentRow(
+            account_id=source.account_id,
+            cycle_id=source.cycle_id,
+            skill="writing",
+            revision=1,
+            result=deepcopy(source.result),
+            evidence=corrected,
+        )
         session.add(correction)
     with harness.app.state.sessions.begin() as session:
         expire_retained_data(session)
     assert harness.request("POST", path, body, key=key) == {
-        "state": "receipt_expired", "effect_already_committed": True
+        "state": "receipt_expired",
+        "effect_already_committed": True,
     }
     with harness.app.state.sessions.begin() as session:
-        correction = session.scalar(select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"],
-                                                                 AssessmentRow.skill == "writing",
-                                                                 AssessmentRow.revision == 1))
+        correction = session.scalar(
+            select(AssessmentRow).where(
+                AssessmentRow.cycle_id == cycle["id"],
+                AssessmentRow.skill == "writing",
+                AssessmentRow.revision == 1,
+            )
+        )
         assert "old source quote" not in json.dumps(correction.evidence)
-        assert [correction.evidence[k] for k in ("model_version", "prompt_version", "rubric_version", "pipeline_version")] == [
-            "corrected-model", "corrected-prompt", "corrected-rubric", "pipeline-2"
-        ]
+        assert [
+            correction.evidence[k]
+            for k in ("model_version", "prompt_version", "rubric_version", "pipeline_version")
+        ] == ["corrected-model", "corrected-prompt", "corrected-rubric", "pipeline-2"]
         assert "old source quote" not in json.dumps(session.get(ConversationRow, conversation["id"]).state)
         assert session.get(OperationRow, (correction.account_id, key)).response["effect_already_committed"]
         result = deepcopy(correction.result)
@@ -704,8 +729,15 @@ def test_support_report_access_serializes_with_learner_erasure(harness, action):
     actor = Identity(harness.subject, frozenset())
     report_id = str(uuid4())
     with harness.app.state.sessions.begin() as session:
-        session.add(ReportRow(id=report_id, account_id=actor.id, kind="assessment",
-                              resource_id="synthetic-assessment", reason="private report quote"))
+        session.add(
+            ReportRow(
+                id=report_id,
+                account_id=actor.id,
+                kind="assessment",
+                resource_id="synthetic-assessment",
+                reason="private report quote",
+            )
+        )
     started = Event()
 
     def support_access():
@@ -714,7 +746,8 @@ def test_support_report_access_serializes_with_learner_erasure(harness, action):
         if action == "inspect":
             return harness.client.get(f"/v1/admin/reports/{report_id}", headers=headers)
         return harness.client.post(
-            f"/v1/admin/reports/{report_id}/resolve", headers=headers | {"Idempotency-Key": str(uuid4())},
+            f"/v1/admin/reports/{report_id}/resolve",
+            headers=headers | {"Idempotency-Key": str(uuid4())},
             json={"expected_revision": 0, "reason": "private support quote"},
         )
 
@@ -726,11 +759,13 @@ def test_support_report_access_serializes_with_learner_erasure(harness, action):
             deadline = monotonic() + 10
             while monotonic() < deadline:
                 session.execute(text("SELECT pg_stat_clear_snapshot()"))
-                waiting = session.scalar(text("""
+                waiting = session.scalar(
+                    text("""
                     SELECT count(*) FROM pg_stat_activity
                     WHERE datname = current_database() AND wait_event_type = 'Lock'
                       AND query ILIKE '%accounts%' AND pid <> pg_backend_pid()
-                """))
+                """)
+                )
                 if waiting:
                     break
                 sleep(0.02)
@@ -755,31 +790,35 @@ def test_expired_conversation_creation_receipt_preserves_only_resource_id(harnes
     assert replay == {"id": first["id"], "state": "receipt_expired", "effect_already_committed": True}
     with harness.app.state.sessions() as session:
         actor = Identity(harness.subject, frozenset())
-        assert session.scalar(select(func.count()).select_from(ConversationRow).where(
-            ConversationRow.account_id == actor.id
-        )) == 1
+        assert (
+            session.scalar(
+                select(func.count())
+                .select_from(ConversationRow)
+                .where(ConversationRow.account_id == actor.id)
+            )
+            == 1
+        )
 
 
-def test_retention_waits_for_inflight_conversation_mutation(harness):
+def test_retention_skips_busy_accounts_and_retries(harness):
     from concurrent.futures import ThreadPoolExecutor
     from copy import deepcopy
-    from threading import Event
-    from time import monotonic, sleep
-    from sqlalchemy import text
 
     harness.preferences(["speaking"], ai_consent=True)
     cycle = harness.cycle()
     conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
     conversation = harness.request(
-        "POST", f"/v1/conversations/{conversation['id']}/turns",
-        {"expected_revision": conversation["revision"], "opportunity_id": conversation["opportunity_id"],
-         "text": "喜欢 private source"},
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": conversation["revision"],
+            "opportunity_id": conversation["opportunity_id"],
+            "text": "喜欢 private source",
+        },
     )
     actor = Identity(harness.subject, frozenset())
-    started = Event()
 
     def sweep():
-        started.set()
         with harness.app.state.sessions.begin() as session:
             expire_retained_data(session)
 
@@ -790,21 +829,8 @@ def test_retention_waits_for_inflight_conversation_mutation(harness):
             state = deepcopy(row.state)
             state["turns"][0]["at"] = (now() - timedelta(days=31)).isoformat()
             row.state = state
-            future = pool.submit(sweep)
-            assert started.wait(5)
-            deadline = monotonic() + 10
-            while monotonic() < deadline:
-                session.execute(text("SELECT pg_stat_clear_snapshot()"))
-                waiting = session.scalar(text("""
-                    SELECT count(*) FROM pg_stat_activity
-                    WHERE datname = current_database() AND wait_event_type = 'Lock'
-                      AND query ILIKE '%accounts%' AND pid <> pg_backend_pid()
-                """))
-                if waiting:
-                    break
-                sleep(0.02)
-            assert waiting, "retention did not wait for the in-flight mutation"
-        future.result(timeout=10)
+            pool.submit(sweep).result(timeout=10)
+        pool.submit(sweep).result(timeout=10)
     with harness.app.state.sessions() as session:
         state = session.get(ConversationRow, conversation["id"]).state
         assert "private source" not in json.dumps(state)

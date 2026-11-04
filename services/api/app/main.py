@@ -362,7 +362,9 @@ def create_app(settings=None, engine=None, ai=None):
             if old:
                 if old.payload_hash != digest:
                     fail("idempotency_conflict")
-                if old.response.get("state") == "receipt_expired" and old.response.get("effect_already_committed"):
+                if old.response.get("state") == "receipt_expired" and old.response.get(
+                    "effect_already_committed"
+                ):
                     return JSONResponse(content=old.response)
                 return old.response
             if kind.startswith(("conversation.", "writing.")):
@@ -1405,9 +1407,10 @@ def register_admin(app, mutation, reader, sessions, settings):
             if not learner or learner.deleted:
                 fail("not_found", 404)
             row = session.scalar(
-                select(ReportRow).where(ReportRow.id == report_id).with_for_update().execution_options(
-                    populate_existing=True
-                )
+                select(ReportRow)
+                .where(ReportRow.id == report_id)
+                .with_for_update()
+                .execution_options(populate_existing=True)
             )
             if not row:
                 fail("not_found", 404)

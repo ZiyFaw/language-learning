@@ -102,19 +102,33 @@ def erase_account(session, account_id, media_store=None, identity_mode="developm
 
 
 WRITING_METADATA = {
-    "submission_id", "content_score", "usage_score", "validity",
-    "prompt_version", "rubric_version", "model_version", "pipeline_version",
+    "submission_id",
+    "content_score",
+    "usage_score",
+    "validity",
+    "prompt_version",
+    "rubric_version",
+    "model_version",
+    "pipeline_version",
 }
 SPEAKING_METADATA = {
-    "opportunity_id", "sense_id", "outcome", "rubric_version", "model_version",
-    "prompt_version", "pipeline_version",
+    "opportunity_id",
+    "sense_id",
+    "outcome",
+    "rubric_version",
+    "model_version",
+    "prompt_version",
+    "pipeline_version",
 }
 EXPIRED_RECEIPT = {"state": "receipt_expired", "effect_already_committed": True}
 
 
 def redact_writing_evidence(evidence):
     return {key: value for key, value in evidence.items() if key in WRITING_METADATA} | {
-        "evidence": [], "feedback": "", "suggested_improvement": "", "error_categories": []
+        "evidence": [],
+        "feedback": "",
+        "suggested_improvement": "",
+        "error_categories": [],
     }
 
 
@@ -122,19 +136,24 @@ def expire_retained_data(session, *, clock=None, media_store=None):
     clock = clock or now()
     cutoff = clock - timedelta(days=30)
     counts = {"audio": 0, "submissions": 0, "conversations": 0, "evidence": 0}
-    # Mutations and worker completion lock the owning account first. Wait for them
-    # before reading source rows so they cannot restore old text after this sweep.
-    # Stable ordering limits conflicts between concurrent sweeps.
-    session.scalars(select(Account.id).order_by(Account.id).with_for_update()).all()
+    # Skip busy accounts so a sweep never deadlocks with support transactions that
+    # lock multiple accounts. Their data remains for the next scheduled sweep.
+    account_ids = session.scalars(
+        select(Account.id).order_by(Account.id).with_for_update(skip_locked=True)
+    ).all()
     for row in session.scalars(
-        select(MediaRow).where(MediaRow.expires_at <= clock, MediaRow.deleted.is_(False))
+        select(MediaRow).where(
+            MediaRow.account_id.in_(account_ids), MediaRow.expires_at <= clock, MediaRow.deleted.is_(False)
+        )
     ):
         if media_store is None:
             continue
         media_store.delete(row.object_key)
         row.deleted = True
         counts["audio"] += 1
-    for row in session.scalars(select(WritingRow).where(WritingRow.created_at < cutoff)):
+    for row in session.scalars(
+        select(WritingRow).where(WritingRow.account_id.in_(account_ids), WritingRow.created_at < cutoff)
+    ):
         row.text = None
         if row.assessment:
             # Provider category/reason strings are free text too. Retain only the
@@ -149,7 +168,7 @@ def expire_retained_data(session, *, clock=None, media_store=None):
     from packages.ai_adapters.retention import redact_conversation
 
     expired_opportunities = set()
-    for row in session.scalars(select(ConversationRow)):
+    for row in session.scalars(select(ConversationRow).where(ConversationRow.account_id.in_(account_ids))):
         for turn in row.state.get("turns", []):
             if datetime.fromisoformat(turn.get("at", row.state["started_at"])) < cutoff:
                 expired_opportunities.add(turn.get("opportunity_id"))
@@ -158,20 +177,30 @@ def expire_retained_data(session, *, clock=None, media_store=None):
             row.state = state
             counts["conversations"] += 1
     for collection in session.scalars(
-        select(QueueRow).where(QueueRow.conversation_id.is_not(None), QueueRow.source_at < cutoff)
+        select(QueueRow).where(
+            QueueRow.account_id.in_(account_ids),
+            QueueRow.conversation_id.is_not(None),
+            QueueRow.source_at < cutoff,
+        )
     ):
         collection.span = {"start": 0, "end": 0, "text": ""}
-    for row in session.scalars(select(OpportunityRow)):
+    for row in session.scalars(select(OpportunityRow).where(OpportunityRow.account_id.in_(account_ids))):
         if row.id not in expired_opportunities and row.created_at >= cutoff:
             continue
-        row.evidence = {
-            key: value for key, value in row.evidence.items() if key in SPEAKING_METADATA
-        } | {"evidence": [], "feedback": "", "suggested_correction": None, "uncertainty_reason": None}
+        row.evidence = {key: value for key, value in row.evidence.items() if key in SPEAKING_METADATA} | {
+            "evidence": [],
+            "feedback": "",
+            "suggested_correction": None,
+            "uncertainty_reason": None,
+        }
         counts["evidence"] += 1
     # A correction or a delayed worker can be created long after its source submission.
     # Missing sources are redacted conservatively; outcome and version references survive.
-    submissions = {row.id: row for row in session.scalars(select(WritingRow))}
-    for row in session.scalars(select(AssessmentRow)):
+    submissions = {
+        row.id: row
+        for row in session.scalars(select(WritingRow).where(WritingRow.account_id.in_(account_ids)))
+    }
+    for row in session.scalars(select(AssessmentRow).where(AssessmentRow.account_id.in_(account_ids))):
         submission_id = row.evidence.get("submission_id")
         source = submissions.get(submission_id) if submission_id else None
         if submission_id and (source is None or source.created_at < cutoff):
@@ -181,13 +210,15 @@ def expire_retained_data(session, *, clock=None, media_store=None):
             # Non-writing assessment evidence must not retain arbitrary free text either.
             row.evidence = {key: value for key, value in row.evidence.items() if key in SPEAKING_METADATA}
             counts["evidence"] += 1
-    for row in session.scalars(select(ReportRow).where(ReportRow.created_at < cutoff)):
+    for row in session.scalars(
+        select(ReportRow).where(ReportRow.account_id.in_(account_ids), ReportRow.created_at < cutoff)
+    ):
         row.reason = None
     # Arbitrary operator notes can contain quotes, independent of who authored the audit.
     session.execute(update(AuditRow).where(AuditRow.at < cutoff).values(reason="retention_expired"))
     # Cached snapshots can contain older source content even when the operation is recent.
     # Retire the response, not the idempotency key/hash, so retries cannot repeat effects.
-    for row in session.scalars(select(OperationRow)):
+    for row in session.scalars(select(OperationRow).where(OperationRow.account_id.in_(account_ids))):
         response = row.response
         expired = row.created_at < cutoff
         if isinstance(response, dict):
@@ -208,13 +239,22 @@ def expire_retained_data(session, *, clock=None, media_store=None):
                 isinstance(response, dict)
                 and response.get("id")
                 and (
-                    ("started_at" in response and response.get("revision") == 0 and response.get("turns") == [])
-                    or (response.get("state") == "receipt_expired" and response.get("effect_already_committed"))
+                    (
+                        "started_at" in response
+                        and response.get("revision") == 0
+                        and response.get("turns") == []
+                    )
+                    or (
+                        response.get("state") == "receipt_expired"
+                        and response.get("effect_already_committed")
+                    )
                 )
             ):
                 receipt["id"] = response["id"]
             row.response = receipt
-    for row in session.scalars(select(DiagnosticRow).where(DiagnosticRow.at < cutoff)):
+    for row in session.scalars(
+        select(DiagnosticRow).where(DiagnosticRow.account_id.in_(account_ids), DiagnosticRow.at < cutoff)
+    ):
         row.evidence = {"state": "retention_expired"}
         row.state = "retention_expired"
     return counts
