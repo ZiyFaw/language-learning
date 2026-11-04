@@ -351,6 +351,46 @@
         "title": "AssetImportBody",
         "type": "object"
       },
+      "AttemptActivate": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "preference_revision": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Revision"
+          },
+          "question_language": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Language"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "title": "AttemptActivate",
+        "type": "object"
+      },
       "AttemptCreate": {
         "additionalProperties": false,
         "properties": {
@@ -3067,6 +3107,71 @@
           }
         ],
         "summary": "Get Attempt"
+      }
+    },
+    "/v1/attempts/{attempt_id}/activate": {
+      "post": {
+        "operationId": "activate_attempt_v1_attempts__attempt_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "attempt_id",
+            "required": true,
+            "schema": {
+              "title": "Attempt Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttemptActivate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Activate Attempt"
       }
     },
     "/v1/attempts/{attempt_id}/answers": {
