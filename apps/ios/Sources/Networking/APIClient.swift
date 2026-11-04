@@ -95,7 +95,10 @@ import Network
         let account=authentication.account
         let escaped=key.addingPercentEncoding(withAllowedCharacters:.urlPathAllowed) ?? key
         let descriptor=try await request("/v1/media/\(escaped)")
-        guard let raw=descriptor["url"].string,let url=URL(string:raw),url.scheme=="https",let checksum=descriptor["checksum"].string else { throw APIProblem(code:"media_unavailable",message:"Audio is not available. Your activity is still pending.",retryable:true,status:0) }
+        guard let raw=descriptor["url"].string,let url=URL(string:raw),let checksum=descriptor["checksum"].string else { throw APIProblem(code:"media_unavailable",message:"Audio is not available. Your activity is still pending.",retryable:true,status:0) }
+        #if !DEBUG
+        guard url.scheme=="https" else { throw URLError(.secureConnectionFailed) }
+        #endif
         let (data,response)=try await URLSession.shared.data(from:url)
         guard account==authentication.account,account==store.account,(response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cannotLoadFromNetwork) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
