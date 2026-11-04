@@ -229,3 +229,44 @@ def test_concurrent_support_resolutions_have_one_revision_winner(harness):
             )
             == 2
         )
+
+
+def test_provider_pause_resumes_with_fresh_opportunity_and_stable_receipt(harness):
+    harness.preferences(["speaking"], ai_consent=True)
+    conversation = harness.request(
+        "POST", "/v1/conversations", {"mode": "guided", "cycle_id": harness.cycle()["id"]}
+    )
+    key = "turn-" + conversation["id"] + "-" + conversation["opportunity_id"]
+    original = {
+        "expected_revision": conversation["revision"],
+        "opportunity_id": conversation["opportunity_id"],
+        "text": "[timeout]",
+    }
+    paused = harness.request("POST", f"/v1/conversations/{conversation['id']}/turns", original, key=key)
+    assert paused["state"] == "paused"
+    resumed = harness.request(
+        "POST", f"/v1/conversations/{conversation['id']}/resume", {"expected_revision": paused["revision"]}
+    )
+    assert resumed["opportunity_id"] != conversation["opportunity_id"]
+    accepted = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": resumed["revision"],
+            "opportunity_id": resumed["opportunity_id"],
+            "text": "我喜欢看书。",
+        },
+        key="turn-" + conversation["id"] + "-" + resumed["opportunity_id"],
+    )
+    assert accepted["success_count"] == 1
+    assert (
+        harness.request("POST", f"/v1/conversations/{conversation['id']}/turns", original, key=key) == paused
+    )
+    assert harness.request("GET", f"/v1/conversations/{conversation['id']}")["success_count"] == 1
+
+
+def test_editorial_session_returns_trusted_actor_identity(harness):
+    harness.request("GET", "/v1/admin/session", expected=403)
+    session = harness.request("GET", "/v1/admin/session", headers={"Authorization": "Bearer dev:qa-admin"})
+    assert session["actor_id"] == Identity("qa-admin", frozenset()).id
+    assert "reviewer" in session["roles"] and "mandarin_reviewer" not in session["roles"]
