@@ -750,6 +750,7 @@ def test_expired_conversation_creation_receipt_preserves_only_resource_id(harnes
     first = harness.request("POST", "/v1/conversations", body, key=key)
     with harness.app.state.sessions.begin() as session:
         expire_retained_data(session, clock=now() + timedelta(days=31))
+        expire_retained_data(session, clock=now() + timedelta(days=32))
     replay = harness.request("POST", "/v1/conversations", body, key=key)
     assert replay == {"id": first["id"], "state": "receipt_expired", "effect_already_committed": True}
     with harness.app.state.sessions() as session:
