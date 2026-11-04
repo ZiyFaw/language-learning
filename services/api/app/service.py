@@ -697,6 +697,14 @@ class Operations:
                     fail("cycle_required", 422)
                 cycle = owned(session, CycleRow, req.cycle_id, actor)
                 self.require_module(session, cycle, Skill.speaking)
+                existing = session.scalar(
+                    select(ConversationRow)
+                    .where(ConversationRow.cycle_id == cycle.id, ConversationRow.account_id == actor.id)
+                    .order_by(ConversationRow.created_at)
+                    .limit(1)
+                )
+                if existing:
+                    return conversation_view(existing)
                 sense_id = cycle.sense_id
             else:
                 sense_id = req.sense_id
@@ -719,6 +727,19 @@ class Operations:
                     )
                 ],
             }
+            if req.mode == "free" and not context["allowed_vocabulary"]:
+                approved_senses = {
+                    asset.sense_id
+                    for asset in all_assets(session)
+                    if asset.status == "published" and (self.settings.demo_content or not asset.demo)
+                }
+                context["allowed_vocabulary"] = [
+                    entry.form
+                    for entry in lexemes(session)
+                    if any(sense.id in approved_senses for sense in entry.senses)
+                ][:100]
+                context["scaffolded"] = True
+                context["support_terms_are_unassessed"] = True
             row = ConversationRow(id=uid(), account_id=actor.id, cycle_id=req.cycle_id)
             row.state = await orchestrator.start(
                 context, session_id=row.id, mode=req.mode, now=now(), duration_seconds=req.duration_seconds
