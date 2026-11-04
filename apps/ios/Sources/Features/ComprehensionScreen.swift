@@ -110,6 +110,7 @@ struct ComprehensionScreen:View {
                 try model.local.put(selected,for:"asset:\(selected.id)")
             }
             try model.local.put(attempt,for:storageKey)
+            if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
             answers=(try model.local.get([Int?].self,for:"answers:\(storageKey)")) ?? [nil,nil,nil]
             assisted=attempt["assisted"].bool ?? false
             played=(try model.local.get(Bool.self,for:"played:\(attempt["id"].string ?? storageKey)")) ?? false
@@ -125,6 +126,7 @@ struct ComprehensionScreen:View {
             // Fixed attempt-specific key prevents repeated taps/offline replay from rewriting the first answer.
             attempt=try await model.api.mutate("/v1/attempts/\(id)/answers",body:.object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"answers":.array(answers.map { $0.map { .number(Double($0)) } ?? .null })]),key:"answer-\(id)")
             try model.local.put(attempt,for:storageKey);pending=false
+            if let asset { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("consumed")]),key:"consumed-"+id) }
             _=try await model.refreshCycle(cycle.id)
         } catch { pending=true;model.message=error.localizedDescription }
     }
