@@ -1,0 +1,39 @@
+{
+  "commit": "df85ec7bfd44437cdd89685917a00c67ffb99178",
+  "verified_at": "2026-11-04T17:00:54.426536+00:00",
+  "method": "Fresh git archive of committed content; materialize and checksum sources/shards, recompute checkpoint; compare exact report/inventory hashes with working checkpoint. No untracked workspace files copied.",
+  "checks": [
+    {
+      "command": [
+        "tools/materialize.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All committed shards materialized and checksums verified.\nPermitted source snapshot restored and checksum verified."
+    },
+    {
+      "command": [
+        "tools/checkpoint.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"asset_count\": 177, \"mechanical_checks_passed\": false, \"publication_requested\": true}\n{\"authored_scope_complete\": false, \"issue_count\": 795, \"generated\": {\"listening\": 63, \"reading\": 64, \"writing\": 22, \"introduction\": 7, \"speaking\": 21}}\n{\"asset_count\": 177, \"mechanical_checks_passed\": true, \"publication_requested\": false}\n{\"authored_scope_complete\": false, \"issue_count\": 0, \"generated\": {\"listening\": 63, \"reading\": 64, \"writing\": 22, \"introduction\": 7, \"speaking\": 21}}\n{\"assets\": 177, \"remaining_entries\": 2988, \"missing_lower_bound\": 39013}"
+    }
+  ],
+  "matching_hashes": {
+    "reports/checkpoint.json": "880df9874d9e42d2aa09aede00e73ba9cc676a0cbc1e56c2409a6f7a3e89a47c",
+    "reports/coverage.md": "53c6a6e9d4d3c95f1f9ac99acb472836e99c4e4b92efda1fe97d4b84f6a16013",
+    "reports/initial-cycle-coverage.json": "27f6b633dc98e9f39a0ded6cd2ef7eb7729205104627c5e52c40becb06f14ac5",
+    "reports/sequence-coverage.json": "1a6b16242122abc675f9b00476155a6e954ef863a1e7521bcd03e675be5c807b",
+    "reports/publication-gate.json": "8ec0334d2a8ba1815ecd8ffb686d61607829ae70ba97ad189461ac5d08b9ba29",
+    "reports/field-coverage.json": "c97adf16a51a1a146aaa8c767fe6a7a72e1fefdc59049a4da0c520bf78213f24",
+    "manifests/entry-inventory.jsonl": "55f121976fdb2f2667c7848bbc2f08e6679d609d031e6696ef45ab0609c5bd8d",
+    "manifests/current-asset-inventory.jsonl": "26541ed4d769d4bbf08788da432cbd7340c244b7259bca6176c8b672957e86ed"
+  },
+  "counts": {
+    "assets": 177,
+    "current_accepted": 44,
+    "remaining_authored_slots": 39013,
+    "human_approved": 0,
+    "audio": 0
+  },
+  "publication_approved": false
+}
