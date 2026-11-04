@@ -53,7 +53,14 @@ struct ConversationScreen:View {
                         else {
                             ForEach(conversation["summary"]["corrections"].array.compactMap(\.string),id:\.self) { Text($0) }
                             ForEach(conversation["summary"]["sense_ids"].array.compactMap(\.string),id:\.self) { senseID in
-                                if let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) { NavigationLink("Review \(entry.form)") { LexemeScreen(entry:entry) } }
+                                if let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) {
+                                    NavigationLink("Review \(entry.form)") { LexemeScreen(entry:entry) }
+                                    AsyncButton(title:"Collect \(entry.form)") { await model.perform {
+                                        guard let id=conversation["id"].string else { return }
+                                        _=try await model.api.mutate("/v1/conversations/\(id)/collect",body:.object(["sense_id":.string(senseID)]))
+                                        model.message="Vocabulary saved from this conversation."
+                                    } }
+                                }
                             }
                         }
                         if mode=="free" { Button("Start another conversation") { conversation = .null;try? model.local.put(JSON.null,for:key) } }
