@@ -171,3 +171,32 @@ def test_invalid_time_policy_and_identity_fail_closed():
 def test_replay_permutation_property(order):
     events = [observation(f"e{i}", i * 3, score=(i + 1, 9)) for i in range(4)]
     assert replay_review_events([events[i] for i in order]) == replay_review_events(events)
+
+
+def test_consecutive_again_intervention_reduces_pressure_and_resets():
+    failures = [observation(f"failure{i}", i, score=(0, 9)) for i in range(3)]
+    state = replay_review_events(failures)
+    assert state.consecutive_lapses == 3 and state.intervention_recommended
+    assert state.next_due == failures[-1].occurred_at + timedelta(days=1)
+    uncertain = observation(
+        "uncertain", 4, result=ModuleResult(skill=Skill.reading, validity=Validity.uncertain)
+    )
+    passive = observation("exposure", 5, kind="exposure", result=None)
+    unchanged = replay_review_events(failures + [uncertain, passive])
+    assert unchanged == state
+    # Disablement/missed time creates no event; a later valid Hard result resets only the streak.
+    hard = observation("hard", 30, score=(6, 9))
+    recovered = replay_review_events(failures + [hard])
+    assert recovered.consecutive_lapses == 0 and not recovered.intervention_recommended
+    assert recovered.lapse_count == 3 and recovered.review_count == 4
+    assert recovered.next_due == datetime.fromisoformat(recovered.card["due"])
+
+
+def test_previous_serialized_state_defaults_consecutive_lapses_for_compatibility():
+    state = replay_review_events([observation(score=(0, 9))])
+    old = state.model_dump(mode="json")
+    del old["consecutive_lapses"]
+    restored = type(state).model_validate(old)
+    assert restored.consecutive_lapses == 0 and restored.lapse_count == 1
+    # Full replay recovers the exact streak from retained canonical events.
+    assert replay_review_events([observation(score=(0, 9))]).consecutive_lapses == 1

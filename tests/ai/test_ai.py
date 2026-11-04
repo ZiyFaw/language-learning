@@ -92,11 +92,54 @@ def test_failures_copying_uncertain_and_early_exit():
 
 def test_provider_failure_is_pause_not_failure():
     engine, state = session()
+    failed_opportunity = state["opportunity_id"]
     state = submit(engine, state, "[timeout]")
     assert state["state"] == "paused" and state["assessable"] == 0 and state["score"] is None
     state = run(engine.resume(state, now=NOW))
+    assert state["opportunity_id"] != failed_opportunity
     state = submit(engine, state, "fresh")
     assert state["successes"] == 1
+
+
+def test_repeated_outages_and_pauses_never_reuse_request_opportunity_ids():
+    engine, state = session()
+    seen = {state["opportunity_id"]}
+    for _ in range(3):
+        state = submit(engine, state, "[timeout]")
+        state = run(engine.resume(state, now=NOW))
+        assert state["opportunity_id"] not in seen
+        seen.add(state["opportunity_id"])
+    state = engine.end(state, now=NOW, pause=True)
+    state = run(engine.resume(state, now=NOW))
+    assert state["opportunity_id"] not in seen
+    assert state["assessable"] == state["successes"] == 0 and state["turns"] == []
+    # Existing persisted sessions migrate their counter from their last issued opportunity.
+    del state["opportunity_sequence"]
+    old_id = state["opportunity_id"]
+    state = engine.end(state, now=NOW, pause=True)
+    state = run(engine.resume(state, now=NOW))
+    assert state["opportunity_id"] != old_id
+
+
+def test_resumed_prompt_keeps_its_own_explicit_glosses():
+    from packages.ai_adapters.types import TutorTurn
+
+    class GlossedTutor(AIService):
+        calls = 0
+
+        async def tutor(self, context, previous_turns):
+            self.calls += 1
+            return TutorTurn(
+                text=f"Prompt {self.calls}",
+                glosses={f"term{self.calls}": "explanation"},
+                model_version="test",
+            )
+
+    engine, state = session(GlossedTutor())
+    state = engine.end(state, now=NOW, pause=True)
+    state = run(engine.resume(state, now=NOW))
+    assert state["last_tutor_turn"]["text"] == state["prompt"] == "Prompt 2"
+    assert state["last_tutor_turn"]["glosses"] == {"term2": "explanation"}
 
 
 def test_safeguards_and_free_mode():

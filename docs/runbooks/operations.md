@@ -33,3 +33,17 @@ Replay the identical operation ID only with the identical payload. A revision co
 CI macOS build artifacts are unsigned simulator test evidence. TestFlight requires an Apple team, signed archive, app identifiers, processing disclosures and App Store Connect credentials. Before pilot delivery validate VoiceOver, Dynamic Type, Chinese selection alternatives, IME composition, microphone denial, phone interruptions, Bluetooth/headphone changes, low storage, connectivity loss and timezone/quiet-hour reminders on a physical device. No simulator result substitutes for audio quality evidence.
 
 Do not publish publicly. Require private-pilot content, reviewed real-provider evaluation, privacy, restore and accessibility gates before any ordinary learner pilot. Delayed retention requires the multi-week observation period.
+
+## Executable isolated local fixture restore
+
+Quiesce any local fixture writers for the duration of the comparison. For the root-managed disposable container/database used during this implementation, run:
+
+```bash
+python scripts/ops/local_restore_drill.py \
+  --container language-learning-postgres \
+  --source backend_test \
+  --execute-local-fixture-drill \
+  --report artifacts/local-restore.json
+```
+
+The script uses PostgreSQL's `pg_dump` and `pg_restore` inside the explicitly named local container. It creates a unique `ll_restore_<uuid>` database, verifies public table counts and Alembic revision, drops only that generated database, and removes the temporary dump. It never drops or writes the source. The report contains counts/version/timing, not learner text. Only synthetic fixture databases are allowed. A successful logical restore does not establish RDS PITR, backup-erasure behavior or the proposed production RPO/RTO.

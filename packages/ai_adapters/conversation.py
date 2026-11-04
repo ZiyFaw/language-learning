@@ -80,6 +80,7 @@ class ConversationOrchestrator:
                 "revision": 0,
                 "state": "active",
                 "opportunity_id": f"{session_id}:1",
+                "opportunity_sequence": 1,
                 "prompt": tutor.text,
                 "turns": [],
                 "successes": 0,
@@ -173,7 +174,7 @@ class ConversationOrchestrator:
             if result["mode"] == "guided" and result["assessable"] >= 8:
                 return self._close(result, "opportunity_limit")
             tutor = await self.service.tutor(result["context"], result["turns"])
-            result["opportunity_id"] = f"{result['id']}:{len(result['turns']) + 1}"
+            self._fresh_opportunity(result)
             result["prompt"] = tutor.text
             result["last_tutor_turn"] = tutor.model_dump()
         except ProviderError as exc:
@@ -193,6 +194,15 @@ class ConversationOrchestrator:
         result["feedback"] = "\n".join(
             f"{correction.explanation} {correction.suggestion}" for correction in observation.corrections
         )
+
+    @staticmethod
+    def _fresh_opportunity(result: dict):
+        # A failed provider call may still have an acknowledged HTTP operation receipt. A fresh
+        # prompt must get a new ID even if no response was assessable, so native idempotency keys
+        # cannot accidentally replay that old paused response forever.
+        sequence = result.get("opportunity_sequence", int(result["opportunity_id"].rsplit(":", 1)[-1]))
+        result["opportunity_sequence"] = sequence + 1
+        result["opportunity_id"] = f"{result['id']}:{sequence + 1}"
 
     def _close(self, result: dict, reason: str) -> dict:
         if result["state"] in {"completed", "incomplete"}:
@@ -263,12 +273,13 @@ class ConversationOrchestrator:
                 result["revision"] += 1
                 return _sync_aliases(result)
         tutor = await self.service.tutor(result["context"], result["turns"])
+        self._fresh_opportunity(result)
         result.update(
             state="active",
             active_since=now.isoformat(),
             last_error=None,
             prompt=tutor.text,
-            opportunity_id=f"{result['id']}:{len(result['turns']) + 1}",
+            last_tutor_turn=tutor.model_dump(),
             revision=result["revision"] + 1,
         )
         return _sync_aliases(result)

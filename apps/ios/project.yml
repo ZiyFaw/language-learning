@@ -22,8 +22,8 @@ targets:
     sources:
       - Sources
       - Generated
-    resources:
-      - Resources
+      - path: Resources
+        buildPhase: resources
     dependencies:
       - package: GRDB
     info:
@@ -59,9 +59,10 @@ targets:
   LanguageLearningTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests]
-    resources:
-      - ../../contracts/fixtures
+    sources:
+      - Tests
+      - path: ../../contracts/fixtures
+        buildPhase: resources
     dependencies:
       - target: LanguageLearning
     settings:

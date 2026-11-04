@@ -88,7 +88,7 @@ struct LexemeScreen:View {
         List {
             Section {
                 Text(entry.form).font(.largeTitle.bold());if model.preferences.pinyinEnabled { Text(entry.pronunciations.joined(separator:" · ")) }
-                Button("Hear pronunciation",systemImage:"speaker.wave.2") { model.audio.dictionaryPronunciation(entry.form) }
+                Button("Hear pronunciation",systemImage:"speaker.wave.2") { if !model.audio.dictionaryPronunciation(entry.form) { model.message="A Mandarin dictionary voice is not available on this device." } }
                 if !entry.alternateForms.isEmpty { Text("Other forms: \(entry.alternateForms.joined(separator:", "))") }
             }
             ForEach(entry.senses) { sense in

@@ -34,10 +34,11 @@ import CryptoKit
     func pausePlayback() { player?.pause(); state = .paused }
     func replay() { playbackFinished=false;player?.currentTime=0; player?.play(); state = .playing }
     func playbackSpeed(_ speed:Float) { player?.enableRate=true; player?.rate=max(0.5,min(1.5,speed)) }
-    func dictionaryPronunciation(_ text:String) {
+    @discardableResult func dictionaryPronunciation(_ text:String) -> Bool {
         stopAll()
-        let utterance=AVSpeechUtterance(string:text); utterance.voice=AVSpeechSynthesisVoice(language:"zh-CN"); utterance.rate=0.42
-        speech.speak(utterance)
+        guard let voice=AVSpeechSynthesisVoice(language:"zh-CN") else { state = .failed("Mandarin voice unavailable on this device");return false }
+        let utterance=AVSpeechUtterance(string:text);utterance.voice=voice;utterance.rate=0.42
+        speech.speak(utterance);return true
     }
     func beginRecording(consent:Bool) async throws {
         guard consent else { throw APIProblem(code:"consent_required",message:"Enable microphone and AI processing consent before recording.",retryable:false,status:403) }

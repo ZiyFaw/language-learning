@@ -13,6 +13,8 @@ COPY --from=build --chown=app:app /app/.venv /app/.venv
 COPY --chown=app:app packages packages
 COPY --chown=app:app services services
 COPY --chown=app:app content content
+COPY --chown=app:app scripts/ops/certificates/rds-global-bundle.pem /app/certificates/rds-global-bundle.pem
+ENV PGSSLROOTCERT="/app/certificates/rds-global-bundle.pem"
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 APP_ENV=production AUTH_MODE=oidc
 USER 10001
 EXPOSE 8000

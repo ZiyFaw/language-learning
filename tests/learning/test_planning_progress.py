@@ -203,3 +203,37 @@ def test_assessed_imperfect_objective_is_not_reintroduced_as_new():
     plan = build_plan(prefs, NOW, [future], [candidate()])
     assert [work.kind for work in plan.work] == ["new"]
     assert future.review_count == due.review_count and future.next_due == NOW + timedelta(days=3)
+
+
+def test_intervention_reduces_same_sense_work_and_marks_action():
+    history = [
+        state(Skill.reading, intervention_recommended=True, consecutive_lapses=3),
+        state(Skill.writing),
+    ]
+    plan = build_plan(
+        Preferences(enabled_modules=[Skill.reading, Skill.writing], daily_minutes=60),
+        NOW,
+        history,
+        [candidate()],
+    )
+    assert len(plan.work) == 1 and plan.work[0].intervention
+    assert "easier context" in plan.work[0].reason
+    assert "Spread repeated work" in plan.deferred["s:writing"]
+
+
+def test_frequency_goal_caps_new_work_but_not_due_or_requested_exceptions():
+    prefs = Preferences(enabled_modules=[Skill.reading], goal_frequency=3000, daily_minutes=60)
+    plan = build_plan(prefs, NOW, [], [candidate("edge", 3000), candidate("outside", 3001)])
+    assert [work.sense_id for work in plan.work] == ["edge"]
+    assert plan.deferred["outside"] == "Outside your selected frequency target"
+    requested = build_plan(
+        prefs,
+        NOW,
+        [],
+        [candidate("rare", 5000, learner_requested=True)],
+        introduced_count=4,
+        collected_introduced_count=0,
+    )
+    assert requested.work[0].sense_id == "rare"
+    due = build_plan(prefs, NOW, [state(Skill.reading, id="rare")], [candidate("rare", 5000)])
+    assert due.work[0].kind == "review" and due.work[0].sense_id == "rare"

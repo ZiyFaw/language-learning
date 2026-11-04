@@ -1,61 +1,75 @@
 # Execution board
 
-States: Completed, Active, Ready, Blocked, Remaining. No remote gates passed.
+Updated 2026-11-04. This records engineering work and evidence, not a claim that the product is pilot ready. Product rules remain the imported v1.1 baseline; technical choices and exceptions are in `docs/decisions`. [Private repository](https://github.com/ZiyFaw/language-learning) · [implementation PR #1](https://github.com/ZiyFaw/language-learning/pull/1).
 
-|Package|State|Evidence/dependency|
-|---|---|---|
-|REPO-01|Blocked|GitHub createRepository permission
-|REPO-02|Active|Local baseline; remote acceptance pending
-|REPO-03|Active|Local baseline; remote acceptance pending
-|CONTRACT-01|Active|Local baseline; remote acceptance pending
-|CONTRACT-02|Active|Local baseline; remote acceptance pending
-|CONTRACT-03|Active|Local baseline; remote acceptance pending
-|BACKEND-01|Remaining|See authoritative dependency table
-|BACKEND-02|Remaining|See authoritative dependency table
-|BACKEND-03|Remaining|See authoritative dependency table
-|CORE-01|Remaining|See authoritative dependency table
-|CORE-02|Remaining|See authoritative dependency table
-|CORE-03|Remaining|See authoritative dependency table
-|IOS-01|Remaining|See authoritative dependency table
-|IOS-02|Remaining|See authoritative dependency table
-|IOS-03|Remaining|See authoritative dependency table
-|CATALOG-01|Remaining|See authoritative dependency table
-|CONTENT-01|Remaining|See authoritative dependency table
-|AI-01|Remaining|See authoritative dependency table
-|AI-02|Remaining|See authoritative dependency table
-|OPS-01|Remaining|See authoritative dependency table
-|OPS-02|Remaining|See authoritative dependency table
-|CONTENT-02|Remaining|See authoritative dependency table
-|CORE-04|Remaining|See authoritative dependency table
-|AI-03|Remaining|See authoritative dependency table
-|AI-04|Remaining|See authoritative dependency table
-|IOS-04|Remaining|See authoritative dependency table
-|IOS-05|Remaining|See authoritative dependency table
-|IOS-06|Remaining|See authoritative dependency table
-|IOS-07|Remaining|See authoritative dependency table
-|IOS-08|Remaining|See authoritative dependency table
-|INTEGRATE-01|Remaining|See authoritative dependency table
-|PLAN-01|Remaining|See authoritative dependency table
-|PLAN-02|Remaining|See authoritative dependency table
-|AI-05|Remaining|See authoritative dependency table
-|AI-06|Remaining|See authoritative dependency table
-|AI-07|Remaining|See authoritative dependency table
-|AI-08|Remaining|See authoritative dependency table
-|PLAN-03|Remaining|See authoritative dependency table
-|IOS-09|Remaining|See authoritative dependency table
-|IOS-10|Remaining|See authoritative dependency table
-|ADMIN-01|Remaining|See authoritative dependency table
-|ADMIN-02|Remaining|See authoritative dependency table
-|CONTENT-03|Remaining|See authoritative dependency table
-|SYNC-01|Remaining|See authoritative dependency table
-|IOS-11|Remaining|See authoritative dependency table
-|PRIVACY-01|Remaining|See authoritative dependency table
-|QA-01|Remaining|See authoritative dependency table
-|OPS-03|Remaining|See authoritative dependency table
-|QA-02|Remaining|See authoritative dependency table
-|DATA-01|Remaining|See authoritative dependency table
-|DATA-02|Remaining|See authoritative dependency table
-|EVAL-01|Remaining|See authoritative dependency table
-|PILOT-01|Remaining|See authoritative dependency table
-|RELEASE-01|Remaining|See authoritative dependency table
-|RELEASE-02|Remaining|See authoritative dependency table
+States: **Completed** means the package gate is met; **Ready** means implementation is integrated and applicable local checks pass, awaiting final PR/CI acceptance; **Active** means implementation or suitable-environment verification is underway; **Blocked** identifies a named unavailable acceptance dependency. No package is closed merely because a mock or screen exists. There are 55 packages below, with deferred F24/F25 excluded from core scope.
+
+Evidence ledger (rerun after subsequent code changes):
+
+- **E01** — Linux Python3.12/PostgreSQL16 suite: `SYSTEM_DATABASE_URL=… TEST_DATABASE_URL=… uv run pytest -q --junitxml=artifacts/python-tests.xml`, **138 passed, 0 failures/errors/skips**, XML timestamp `2026-11-04T07:03:45.386695+00:00`. Tests include real migrated PostgreSQL schemas, all16 selections, concurrency, privacy, content and deterministic/provider-double checks. This clean run does not validate newer commits automatically. A later XML at `2026-11-04T07:14:14.493927+00:00` records **166 collected, 164 passed, 2 failed, 0 skipped**: deleted-account empty sync and reserved-item activation fixtures currently receive422. Owners are correcting their contract expectations; rerun before claiming the current head is green.
+- **E02** — Admin `npm test` **3 passed** and production build; coordinator browser authorization check captured in `artifacts/admin-authorization.png`. Broader human accessibility testing remains open.
+- **E03** — Updated locked dependency environment audited with pip-audit: **0 known vulnerabilities** at the recorded run; Ruff, formatting and contract-model mypy checks passed. This is not a guarantee against unknown vulnerabilities.
+- **E04** — Terraform1.10.5 validation and **4 mocked-provider plans passed**. No real AWS plan, apply, deployment or recovery has occurred.
+- **E05** — Actual macOS GitHub Actions is available and running on PR #1. Xcode16.4/iOS18.5 replaces unavailable16.2 runtime. The actual native app **compiled successfully**; the recorded run then failed two unit cases and integrated UI startup. Fixes are prepared and native tests are **in progress, not passed**. Integrated UI uses real PostgreSQL/API, deterministic AI and a clearly labeled test-only tone.
+- **E06** — First image startup failed because root-owned0600 sources were unreadable. After COPY ownership fix93677bb, coordinator rebuilt image digest prefix`sha256:79aeffe` and confirmed **uid10001 `/health/ready` returned ready**; scoped smoke container removed. The later pinned RDS trust bundle needs inclusion in the final image build.
+- **E07** — Actual isolated local logical restore **passed**: 33 fixture tables, Alembic0005,6.436seconds; `artifacts/local-restore.json`. Source unchanged, generated target and temporary dump removed. This does not establish staging PITR or production RPO/RTO.
+
+G0 remote privacy is verified, but CI/protection acceptance remains open. G1 Python contracts are checked; native decoding remains E05. G2/G3 stay open until current regression fixes and integrated native tests pass. G4–G6 require real services, reviewed content, device, operational and pilot evidence.
+
+| Package | State | Implementation | Evidence | Next action / blocker |
+|---|---|---|---|---|
+| [REPO-01](https://github.com/ZiyFaw/language-learning/issues/2) | Completed | Private ZiyFaw/language-learning; immutable repository ID 1445234196 | Owner/private metadata verified; initial README preserved | Continue changes through PR #1 |
+| [REPO-02](https://github.com/ZiyFaw/language-learning/issues/3) | Ready | AGENTS.md, source-manifest.json, imported full v1.1 documents, ownership and issue templates | E01; original source hashes preserved | Merge reviewed implementation PR |
+| [REPO-03](https://github.com/ZiyFaw/language-learning/issues/5) | Blocked | .github/workflows/ci.yml; 55 package issues; scripts/ops/github_bootstrap.py | CI runs on PR #1; repository settings and protection APIs return403 | Finish CI; owner applies available branch controls using authorized interface |
+| [CONTRACT-01](https://github.com/ZiyFaw/language-learning/issues/4) | Ready | packages/contracts/models.py; contracts/schemas; contracts/openapi; docs/engineering/contracts.md | E01 tests/contracts; all16 selections and schema drift | Merge after current integrated checks |
+| [CONTRACT-02](https://github.com/ZiyFaw/language-learning/issues/7) | Ready | packages/contracts/models.py; contracts/schemas; contracts/openapi; docs/engineering/contracts.md | E01 tests/contracts; all16 selections and schema drift | Merge after current integrated checks |
+| [CONTRACT-03](https://github.com/ZiyFaw/language-learning/issues/8) | Active | scripts/generate_contracts.py; scripts/export_openapi.py; apps/ios/Generated; shared fixtures | E01 Python compatibility tests; native GeneratedContractTests implemented | Pass native fixture decoding in E05 |
+| [BACKEND-01](https://github.com/ZiyFaw/language-learning/issues/6) | Ready | services/api/app/{main,config,db}.py; services/api/migrations | E01 actual PostgreSQL migrated schema and transaction tests | Merge after current CI |
+| [BACKEND-02](https://github.com/ZiyFaw/language-learning/issues/9) | Ready | services/api/app/{main,config,db}.py; services/api/migrations | E01 actual PostgreSQL migrated schema and transaction tests | Merge after current CI |
+| [BACKEND-03](https://github.com/ZiyFaw/language-learning/issues/14) | Ready | services/api/app/auth.py; revision-checked preference and consent operations | E01 negative authorization/production-config/tenant tests | Live managed OIDC deployment remains B03 |
+| [CORE-01](https://github.com/ZiyFaw/language-learning/issues/13) | Ready | packages/learning/{scoring,scheduler,progress,policy}.py; pinned FSRS adapter | E01 exact boundaries, all16 scopes, deterministic replay, distinct exposure/mastery/retention | Merge; later policy calibration requires pilot evidence |
+| [CORE-02](https://github.com/ZiyFaw/language-learning/issues/11) | Ready | packages/learning/{scoring,scheduler,progress,policy}.py; pinned FSRS adapter | E01 exact boundaries, all16 scopes, deterministic replay, distinct exposure/mastery/retention | Merge; later policy calibration requires pilot evidence |
+| [CORE-03](https://github.com/ZiyFaw/language-learning/issues/12) | Ready | packages/learning/{scoring,scheduler,progress,policy}.py; pinned FSRS adapter | E01 exact boundaries, all16 scopes, deterministic replay, distinct exposure/mastery/retention | Merge; later policy calibration requires pilot evidence |
+| [IOS-01](https://github.com/ZiyFaw/language-learning/issues/10) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [IOS-02](https://github.com/ZiyFaw/language-learning/issues/18) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [IOS-03](https://github.com/ZiyFaw/language-learning/issues/16) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [CATALOG-01](https://github.com/ZiyFaw/language-learning/issues/15) | Ready | content/{catalog,validation,selection}.py; packages/language_packs; API persistence | E01 versioned HSK/ranking, Unicode spans, inventory/family/withdrawal/selection tests | Production rights/review remain B04 |
+| [CONTENT-01](https://github.com/ZiyFaw/language-learning/issues/19) | Ready | content/{catalog,validation,selection}.py; packages/language_packs; API persistence | E01 versioned HSK/ranking, Unicode spans, inventory/family/withdrawal/selection tests | Production rights/review remain B04 |
+| [AI-01](https://github.com/ZiyFaw/language-learning/issues/20) | Ready | packages/ai_adapters; services/workers; services/api/app/jobs.py; evals/harness | E01 structured contracts, uncertainty, correction, close-once, durable leases and metrics tests | Do not equate mock evidence with live grading quality |
+| [AI-02](https://github.com/ZiyFaw/language-learning/issues/17) | Ready | packages/ai_adapters; services/workers; services/api/app/jobs.py; evals/harness | E01 structured contracts, uncertainty, correction, close-once, durable leases and metrics tests | Do not equate mock evidence with live grading quality |
+| [OPS-01](https://github.com/ZiyFaw/language-learning/issues/22) | Ready | Dockerfile, compose.yaml, Makefile, .env.example, scripts/ops | E06 actual nonroot image readiness passed; E07 local fixture restore passed | Rebuild final image with pinned public RDS trust; merge after current CI |
+| [OPS-02](https://github.com/ZiyFaw/language-learning/issues/21) | Ready | infra/{bootstrap,terraform,environments}; .terraform.lock.hcl | E04 validate and4 mock-provider plans passed | Real AWS plan/apply remains B03; no provisioned resource claimed |
+| [CONTENT-02](https://github.com/ZiyFaw/language-learning/issues/24) | Ready | content/{catalog,validation,selection}.py; packages/language_packs; API persistence | E01 versioned HSK/ranking, Unicode spans, inventory/family/withdrawal/selection tests | Production rights/review remain B04 |
+| [CORE-04](https://github.com/ZiyFaw/language-learning/issues/26) | Ready | packages/learning/cycles.py; services/api/app/{service,progress}.py | E01 real PG complete scopes, immutable failed results, assistance and concurrent retry | Native end-to-end gate remains E05 |
+| [AI-03](https://github.com/ZiyFaw/language-learning/issues/25) | Ready | packages/ai_adapters; services/workers; services/api/app/jobs.py; evals/harness | E01 structured contracts, uncertainty, correction, close-once, durable leases and metrics tests | Do not equate mock evidence with live grading quality |
+| [AI-04](https://github.com/ZiyFaw/language-learning/issues/23) | Ready | packages/ai_adapters; services/workers; services/api/app/jobs.py; evals/harness | E01 structured contracts, uncertainty, correction, close-once, durable leases and metrics tests | Do not equate mock evidence with live grading quality |
+| [IOS-04](https://github.com/ZiyFaw/language-learning/issues/29) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [IOS-05](https://github.com/ZiyFaw/language-learning/issues/30) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [IOS-06](https://github.com/ZiyFaw/language-learning/issues/32) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [IOS-07](https://github.com/ZiyFaw/language-learning/issues/28) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [IOS-08](https://github.com/ZiyFaw/language-learning/issues/31) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [INTEGRATE-01](https://github.com/ZiyFaw/language-learning/issues/27) | Active | Native integrated journeys + backend system acceptance fixtures | E01 backend all16 scopes pass; full native four-skill structural journey prepared | Pass E05; synthetic tone is not Mandarin audio validation |
+| [PLAN-01](https://github.com/ZiyFaw/language-learning/issues/33) | Ready | packages/learning/planning.py, progress.py; API study-plans/diagnostic/progress | E01 budget/reactivation/frequency/familiarity/diagnostic and exposure tests | Native planning/progress journey verification remains E05 |
+| [PLAN-02](https://github.com/ZiyFaw/language-learning/issues/34) | Ready | packages/learning/planning.py, progress.py; API study-plans/diagnostic/progress | E01 budget/reactivation/frequency/familiarity/diagnostic and exposure tests | Native planning/progress journey verification remains E05 |
+| [AI-05](https://github.com/ZiyFaw/language-learning/issues/35) | Blocked | Real configurable HTTP recognition/tutor/TTS/grading adapters, evidence validation, timeouts and kill switch | E01 provider contract tests with controlled HTTP doubles; no live credentials used | B03 approved provider access + B04 reviewed held-out benchmark |
+| [AI-06](https://github.com/ZiyFaw/language-learning/issues/38) | Blocked | Real configurable HTTP recognition/tutor/TTS/grading adapters, evidence validation, timeouts and kill switch | E01 provider contract tests with controlled HTTP doubles; no live credentials used | B03 approved provider access + B04 reviewed held-out benchmark |
+| [AI-07](https://github.com/ZiyFaw/language-learning/issues/37) | Blocked | Real configurable HTTP recognition/tutor/TTS/grading adapters, evidence validation, timeouts and kill switch | E01 provider contract tests with controlled HTTP doubles; no live credentials used | B03 approved provider access + B04 reviewed held-out benchmark |
+| [AI-08](https://github.com/ZiyFaw/language-learning/issues/36) | Blocked | Guided/free orchestrator mode separation; recent-learning topic context, correction intensity | E01 free-mode termination and no-mastery tests; native UI implemented | Live conversation latency/quality and native journey still unverified |
+| [PLAN-03](https://github.com/ZiyFaw/language-learning/issues/39) | Ready | packages/learning/planning.py, progress.py; API study-plans/diagnostic/progress | E01 budget/reactivation/frequency/familiarity/diagnostic and exposure tests | Native planning/progress journey verification remains E05 |
+| [IOS-09](https://github.com/ZiyFaw/language-learning/issues/41) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [IOS-10](https://github.com/ZiyFaw/language-learning/issues/42) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [ADMIN-01](https://github.com/ZiyFaw/language-learning/issues/43) | Ready | apps/admin; API editorial roles, review/publication/withdrawal and assessment disputes | E01 negative publication/auth/correction tests; E02 admin tests and browser check | Human production review remains B04; merge after CI |
+| [ADMIN-02](https://github.com/ZiyFaw/language-learning/issues/44) | Ready | apps/admin; API editorial roles, review/publication/withdrawal and assessment disputes | E01 negative publication/auth/correction tests; E02 admin tests and browser check | Human production review remains B04; merge after CI |
+| [CONTENT-03](https://github.com/ZiyFaw/language-learning/issues/40) | Ready | content/{generation,jobs,worker,audio,audio_worker}.py; API generation leases and approval records | E01 approved-job gate, retry/lease, audio draft/version, human-publication barriers | Real generation/audio review remains B03/B04 |
+| [SYNC-01](https://github.com/ZiyFaw/language-learning/issues/45) | Ready | API operation ledger/revision conflicts/outbox; immutable receipt and correction replay | E01 real PG concurrent-device/idempotency/preference-set cases | Native restart/offline/reconciliation verification remains E05 |
+| [IOS-11](https://github.com/ZiyFaw/language-learning/issues/50) | Active | apps/ios/Sources; generated clients; GRDB; native Tests and UITests | Native implementation integrated; E05 macOS build/tests in progress | Resolve actual Xcode/Swift/UI failures; device-specific checks remain B05 |
+| [PRIVACY-01](https://github.com/ZiyFaw/language-learning/issues/46) | Blocked | services/api/app/privacy.py, media.py; retention task; account export/deletion; Keychain/cache erasure | E01 DB expiry/deletion, object-version cleanup contracts, redacted telemetry; no live provider/backup erasure verification | B03 live identity/storage/provider lifecycle plus B05 local-device verification |
+| [QA-01](https://github.com/ZiyFaw/language-learning/issues/49) | Active | apps/ios/{Tests,UITests}; system acceptance; large-type/selection/reminder tests | E01 server acceptance pass; E05 native checks in progress | Complete native tests, then B05 physical accessibility/audio checklist |
+| [OPS-03](https://github.com/ZiyFaw/language-learning/issues/48) | Blocked | Private infrastructure, immutable task images, retention schedule and operational runbooks | E04 mock plans; no cloud resources provisioned; local recovery drill pending | B03 approved cloud account/region/budget/access and measured restoration |
+| [QA-02](https://github.com/ZiyFaw/language-learning/issues/47) | Blocked | tests/backend, tests/system, tests/telemetry; dependency audit; recovery runbook | E01 security/tenancy/retention/concurrency pass; E03 audit0; staging SLO/load/restore unmeasured | Run defined staging load/recovery checks after B03 and native/device checks |
+| [DATA-01](https://github.com/ZiyFaw/language-learning/issues/51) | Blocked | content/sources.py; source-rights validation/provenance and versioned import; small labeled demo | E01 structural provenance/version tests; no reviewed production source ranking imported | B04 select approved licensed frequency/lexical/HSK editions |
+| [DATA-02](https://github.com/ZiyFaw/language-learning/issues/52) | Blocked | Controlled pipeline; isolated generated demo and test-only structural-tone fixture | E01 demo cannot publish as production; no qualified Mandarin sign-off | B04 qualified human review and sufficient approved per-sense replacement inventory |
+| [EVAL-01](https://github.com/ZiyFaw/language-learning/issues/53) | Blocked | evals/harness, rubrics and structural manifests; explicit release gate calculations | E01 metrics tests reject mock/unreviewed evidence as release success | B04 held-out reviewed Mandarin samples; B03 actual provider benchmark |
+| [PILOT-01](https://github.com/ZiyFaw/language-learning/issues/56) | Blocked | Pilot readiness and measurement requirements retained in source plan/runbooks | No ordinary learners recruited; no delayed-retention study claimed | Pass G5, appoint human owners, run multi-week private observation |
+| [RELEASE-01](https://github.com/ZiyFaw/language-learning/issues/55) | Blocked | .github/workflows/private-distribution.yml; scripts/ops/archive_ios.sh; private distribution runbook | Shell/YAML checks only; no signed IPA/TestFlight upload | B06 approved Apple credentials, privacy disclosures and G5 evidence |
+| [RELEASE-02](https://github.com/ZiyFaw/language-learning/issues/54) | Blocked | Source release checklist; private-by-default architecture; no public release automation executed | No release/pilot approval or production deployment claimed | Complete pilot, policy freeze and release readiness before distribution |

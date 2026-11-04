@@ -27,6 +27,10 @@ variables {
 run "private_encrypted_defaults" {
   command = plan
   assert {
+    condition     = contains(keys(aws_cognito_user_group.operations), "mandarin_reviewer")
+    error_message = "Qualified human review requires a separately assignable Mandarin reviewer role."
+  }
+  assert {
     condition     = aws_lb.internal.internal && !aws_db_instance.main.publicly_accessible && aws_db_instance.main.storage_encrypted
     error_message = "Runtime/database must be private and encrypted."
   }

@@ -1,31 +1,31 @@
-# Requirement traceability
+# Requirement-to-implementation traceability
 
-Source: product v1.1 sections 3 and 18. Status remains unverified until integrated checks.
+Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in [acceptance-checklist.md](acceptance-checklist.md). Package source paths and status are in [board.md](board.md). E01–E06 are bounded evidence, not interchangeable quality claims.
 
-|Requirement|Implementation|Validation|Status|
+| Feature | Packages | Implementation | Validation and remaining gate |
 |---|---|---|---|
-|F01|Pending|Pending|Remaining|
-|F02|Pending|Pending|Remaining|
-|F03|Pending|Pending|Remaining|
-|F04|Pending|Pending|Remaining|
-|F05|Pending|Pending|Remaining|
-|F06|Pending|Pending|Remaining|
-|F07|Pending|Pending|Remaining|
-|F08|Pending|Pending|Remaining|
-|F09|Pending|Pending|Remaining|
-|F10|Pending|Pending|Remaining|
-|F11|Pending|Pending|Remaining|
-|F12|Pending|Pending|Remaining|
-|F13|Pending|Pending|Remaining|
-|F14|Pending|Pending|Remaining|
-|F15|Pending|Pending|Remaining|
-|F16|Pending|Pending|Remaining|
-|F17|Pending|Pending|Remaining|
-|F18|Pending|Pending|Remaining|
-|F19|Pending|Pending|Remaining|
-|F20|Pending|Pending|Remaining|
-|F21|Pending|Pending|Remaining|
-|F22|Pending|Pending|Remaining|
-|F23|Pending|Pending|Remaining|
-|F24|Pending|Pending|Deferred|
-|F25|Pending|Pending|Deferred|
+| F01 | BACKEND-03, IOS-04, IOS-09 | Preferences and onboarding; services/api/app/service.py; SettingsProgress.swift | E01 server defaults/set revisions/all16; E05 native pending |
+| F02 | PLAN-03, IOS-09 | planning.py diagnostic estimates; DiagnosticScreen.swift | E01 no invented mastery; E05 pending |
+| F03 | CATALOG-01, CONTENT-02, IOS-04 | catalog.py; lexicon search and TodayVocabulary.swift | E01 versioned sources/filter contracts; E05 pending |
+| F04 | CATALOG-01, IOS-04 | Sense/usage/pronunciation schema; vocabulary skill detail | E01 distinct senses/coverage; E05 pending |
+| F05 | CORE-02, PLAN-01 | FSRS bridge, budget-aware planning, immutable plan scope | E01 deterministic time/history/reactivation; E05 pending |
+| F06 | CORE-04, IOS-04 | Introduction endpoint/card and exposure records | E01 exposure-only integration; E05 pending |
+| F07 | CONTENT-02, CORE-04, IOS-05 | ComprehensionScreen.swift, audio coordinator, nine-answer assessment | E01 server; E05 test-tone journey pending; B04/B05 Mandarin/audio quality |
+| F08 | CONTENT-02, CORE-04, IOS-06 | Visible passage/question flow and canonical responses | E01 server; E05 native; B04 reviewed comprehension quality |
+| F09 | CONTENT-02, IOS-05, IOS-06 | UTF16 selection, vocabulary queue, replacement and dedup | E01 Unicode/replacement/queue; E05 native pending |
+| F10 | AI-03, AI-06, IOS-07 | Turn ledger, correction controls, three-success close, audio workflow | E01 mocked orchestration; E05 native; B03/B04 live quality |
+| F11 | AI-04, AI-07, IOS-08 | Durable first-writing submission/revision worker, two-axis rubric | E01 evidence/worker tests; E05 native; B03/B04 live grader |
+| F12 | CORE-01..04, IOS-09 | Exact scoped scores, scheduler, disabled-history preservation | E01 all scopes/boundaries; E05 native display |
+| F13 | PLAN-02, CONTENT-02 | Context selection and served/consumed/assessed distinctions | E01 exposure and maintenance tests |
+| F14 | AI-08, IOS-10 | Free conversation context, intensity incl off, independent termination | E01 mock-mode separation; E05 native; B03 real provider |
+| F15 | CORE-03, PLAN-02, IOS-09 | Per-sense/skill, selected/all-four, frequency and HSK reporting | E01 backend coverage; E05 native |
+| F16 | SYNC-01, IOS-02 | Canonical operation ledger plus GRDB drafts/outbox/account isolation | E01 PostgreSQL conflicts; E05 persistence/restart |
+| F17 | IOS-11 | Checksummed bundle/media cache, offline responses, pending writing | Native implementation; E05 offline/reconnect acceptance pending |
+| F18 | IOS-03, QA-01 | Dynamic Type/VoiceOver labels and selectable-span alternatives | E05 large-type test pending; B05 physical assistive technology |
+| F19 | BACKEND-03, PRIVACY-01, QA-02 | OIDC/Keychain/consent/export/deletion/retention | E01 local lifecycle; B03 real identity/storage/provider and B05 devices |
+| F20 | CONTENT-01..03, ADMIN-01 | Import/generation/validation/human review/publish/withdraw controls | E01 publication and jobs; E02 admin; B04 actual qualified approval |
+| F21 | ADMIN-02, AI-07 | Dispute, retained evidence and audited invalidation/replay | E01 correction tests; E02 admin; B03 live regrade |
+| F22 | IOS-09 | Opt-in local timezone/quiet-hours reminders from acknowledged due state | E01 policy tests; E05/B05 native notifications pending |
+| F23 | CATALOG-01, CONTRACT | Language-pack interfaces plus Mandarin and structural second adapter | E01 no whitespace/HSK assumption tests |
+| F24 | Deferred | Handwriting/pronunciation/exam modes | No core completion dependency |
+| F25 | Deferred | Subscriptions/billing/commercial features | No purchase or billing implementation required |

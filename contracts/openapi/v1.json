@@ -351,6 +351,46 @@
         "title": "AssetImportBody",
         "type": "object"
       },
+      "AttemptActivate": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "preference_revision": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Revision"
+          },
+          "question_language": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Language"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "title": "AttemptActivate",
+        "type": "object"
+      },
       "AttemptCreate": {
         "additionalProperties": false,
         "properties": {
@@ -509,6 +549,7 @@
         "type": "object"
       },
       "CatalogImportBody": {
+        "additionalProperties": false,
         "properties": {
           "entries": {
             "items": {
@@ -517,6 +558,20 @@
             "maxItems": 1000,
             "minItems": 1,
             "title": "Entries",
+            "type": "array"
+          },
+          "frameworks": {
+            "items": {
+              "$ref": "#/components/schemas/ProficiencyFramework"
+            },
+            "title": "Frameworks",
+            "type": "array"
+          },
+          "frequency_datasets": {
+            "items": {
+              "$ref": "#/components/schemas/FrequencyDataset"
+            },
+            "title": "Frequency Datasets",
             "type": "array"
           }
         },
@@ -876,6 +931,17 @@
             "title": "Asset Id",
             "type": "string"
           },
+          "audio_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Key"
+          },
           "text": {
             "anyOf": [
               {
@@ -904,6 +970,11 @@
             ],
             "title": "Self Report",
             "type": "string"
+          },
+          "start_from_zero": {
+            "default": false,
+            "title": "Start From Zero",
+            "type": "boolean"
           }
         },
         "required": [
@@ -980,6 +1051,96 @@
           "source"
         ],
         "title": "Frequency",
+        "type": "object"
+      },
+      "FrequencyDataset": {
+        "additionalProperties": false,
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "blend_method": {
+            "title": "Blend Method",
+            "type": "string"
+          },
+          "corpus_domain": {
+            "title": "Corpus Domain",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "license_id": {
+            "title": "License Id",
+            "type": "string"
+          },
+          "license_url": {
+            "title": "License Url",
+            "type": "string"
+          },
+          "measure": {
+            "title": "Measure",
+            "type": "string"
+          },
+          "normalization": {
+            "title": "Normalization",
+            "type": "string"
+          },
+          "observation_period": {
+            "title": "Observation Period",
+            "type": "string"
+          },
+          "redistribution_permitted": {
+            "title": "Redistribution Permitted",
+            "type": "boolean"
+          },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "tie_breaker": {
+            "default": "stable lexical ID",
+            "title": "Tie Breaker",
+            "type": "string"
+          },
+          "tokenizer_version": {
+            "title": "Tokenizer Version",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "source_url",
+          "license_id",
+          "license_url",
+          "attribution",
+          "redistribution_permitted",
+          "corpus_domain",
+          "observation_period",
+          "normalization",
+          "tokenizer_version",
+          "measure",
+          "blend_method"
+        ],
+        "title": "FrequencyDataset",
         "type": "object"
       },
       "GenerationBody": {
@@ -1573,6 +1734,84 @@
           "expected_revision"
         ],
         "title": "PreferencesUpdate",
+        "type": "object"
+      },
+      "ProficiencyFramework": {
+        "additionalProperties": false,
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "edition": {
+            "title": "Edition",
+            "type": "string"
+          },
+          "framework": {
+            "title": "Framework",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "levels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Levels",
+            "type": "array"
+          },
+          "license_id": {
+            "title": "License Id",
+            "type": "string"
+          },
+          "license_url": {
+            "title": "License Url",
+            "type": "string"
+          },
+          "redistribution_permitted": {
+            "title": "Redistribution Permitted",
+            "type": "boolean"
+          },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By"
+          },
+          "source_kind": {
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "source_url",
+          "license_id",
+          "license_url",
+          "attribution",
+          "redistribution_permitted",
+          "framework",
+          "edition",
+          "levels",
+          "source_kind"
+        ],
+        "title": "ProficiencyFramework",
         "type": "object"
       },
       "Question": {
@@ -2816,6 +3055,82 @@
         "summary": "Introduction Action"
       }
     },
+    "/v1/admin/media": {
+      "post": {
+        "operationId": "editorial_audio_upload_v1_admin_media_post",
+        "parameters": [
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Editorial Audio Upload"
+      }
+    },
+    "/v1/admin/media/{key}": {
+      "get": {
+        "operationId": "editorial_media_v1_admin_media__key__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Editorial Media"
+      }
+    },
     "/v1/admin/metrics": {
       "get": {
         "operationId": "operational_metrics_v1_admin_metrics_get",
@@ -3056,6 +3371,71 @@
           }
         ],
         "summary": "Get Attempt"
+      }
+    },
+    "/v1/attempts/{attempt_id}/activate": {
+      "post": {
+        "operationId": "activate_attempt_v1_attempts__attempt_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "attempt_id",
+            "required": true,
+            "schema": {
+              "title": "Attempt Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttemptActivate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Activate Attempt"
       }
     },
     "/v1/attempts/{attempt_id}/answers": {
@@ -4239,6 +4619,59 @@
           }
         ],
         "summary": "Diagnostic"
+      }
+    },
+    "/v1/diagnostic/{diagnostic_id}/audio": {
+      "post": {
+        "operationId": "diagnostic_audio_v1_diagnostic__diagnostic_id__audio_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "diagnostic_id",
+            "required": true,
+            "schema": {
+              "title": "Diagnostic Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Diagnostic Audio"
       }
     },
     "/v1/diagnostic/{diagnostic_id}/responses": {

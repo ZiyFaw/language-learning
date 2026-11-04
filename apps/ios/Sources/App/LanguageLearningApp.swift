@@ -13,11 +13,18 @@ import SwiftUI
             #endif
             let store=try LocalStore()
             #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--uitesting") { try store.put(true,for:"onboarded") }
+            if ProcessInfo.processInfo.arguments.contains("--uitesting"),let subject=ProcessInfo.processInfo.environment["LL_UI_SUBJECT"] { store.useAccount("development|"+subject);try store.put(true,for:"onboarded") }
             #endif
             _model=State(initialValue:AppModel(local:store));storageFailure=nil
         }
-        catch { _model=State(initialValue:nil);storageFailure="Local storage could not open. Free device storage and reopen the app. Practice is disabled until data can be saved." }
+        catch {
+            _model=State(initialValue:nil)
+            #if DEBUG
+            storageFailure="Initialization failed: \((error as NSError).domain) code \((error as NSError).code). Practice is disabled until credentials and local data can be saved."
+            #else
+            storageFailure="Local storage could not open. Free device storage and reopen the app. Practice is disabled until data can be saved."
+            #endif
+        }
     }
     var body:some Scene {
         WindowGroup {
