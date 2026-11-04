@@ -32,8 +32,16 @@ def redact_conversation(state: dict, cutoff: datetime) -> dict:
             turn["evidence"] = {
                 key: value
                 for key, value in evidence.items()
-                if key in {"opportunity_id", "sense_id", "outcome", "model_version", "prompt_version"}
-            } | {"evidence": [], "feedback": "", "suggested_correction": None}
+                if key
+                in {
+                    "opportunity_id",
+                    "sense_id",
+                    "outcome",
+                    "rubric_version",
+                    "model_version",
+                    "prompt_version",
+                }
+            } | {"evidence": [], "feedback": "", "suggested_correction": None, "uncertainty_reason": None}
         feedback = turn.pop("free_feedback", None)
         if feedback:
             turn["retained_sense_ids"] = [item["sense_id"] for item in feedback.get("practiced_senses", [])]

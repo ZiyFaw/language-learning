@@ -110,3 +110,22 @@ def test_free_summary_expires_quotes_but_preserves_observed_sense_history():
     assert "evidence" not in state["summary"]["observations"][0]
     assert not state["summary"]["feedback_pending"]
     assert state["score"] is None
+
+
+def test_expired_uncertain_evidence_keeps_version_refs_without_provider_free_text():
+    engine, state = start()
+    state = submit(engine, state, "[uncertain] private response")
+    evidence = state["turns"][0]["evidence"]
+    evidence["uncertainty_reason"] = "Unable to understand: private response"
+    evidence["rubric_version"] = "historical-rubric"
+    evidence["prompt_version"] = "historical-prompt"
+    evidence["extra_provider_comment"] = "private response"
+    expected_versions = {key: evidence[key] for key in ("rubric_version", "model_version", "prompt_version")}
+    redacted = redact_conversation(state, NOW + timedelta(days=1))
+    retained = redacted["turns"][0]["evidence"]
+    assert "private response" not in json.dumps(redacted)
+    assert {key: retained[key] for key in expected_versions} == expected_versions
+    assert retained["outcome"] == "uncertain" and retained["uncertainty_reason"] is None
+    assert redacted["assessable"] == 0 and redacted["successes"] == 0
+    assert redacted["score"] is None
+    assert redact_conversation(redacted, NOW + timedelta(days=1)) == redacted
