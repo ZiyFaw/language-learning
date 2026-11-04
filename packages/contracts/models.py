@@ -66,7 +66,11 @@ class Preferences(Wire):
     timezone: str = "UTC"
     daily_minutes: int = Field(default=20, ge=1, le=180)
     question_language: str = "en"
-    script: str = "Hans"
+    script: Literal["Hans", "Hant"] = "Hans"
+    goal_frequency: Literal[3000, 5000, 10000] = 3000
+    pinyin_enabled: bool = True
+    audio_speed: float = Field(default=1.0, ge=0.5, le=1.5)
+    autoplay_audio: bool = False
     reminders: bool = False
     quiet_start: int = Field(default=22, ge=0, le=23)
     quiet_end: int = Field(default=8, ge=0, le=23)
@@ -93,6 +97,13 @@ class PreferencesUpdate(Wire):
     timezone: str | None = None
     question_language: str | None = None
     reminders: bool | None = None
+    quiet_start: int | None = Field(default=None, ge=0, le=23)
+    quiet_end: int | None = Field(default=None, ge=0, le=23)
+    script: Literal["Hans", "Hant"] | None = None
+    goal_frequency: Literal[3000, 5000, 10000] | None = None
+    pinyin_enabled: bool | None = None
+    audio_speed: float | None = Field(default=None, ge=0.5, le=1.5)
+    autoplay_audio: bool | None = None
     ai_consent: bool | None = None
     microphone_consent: bool | None = None
     interests: list[str] | None = None

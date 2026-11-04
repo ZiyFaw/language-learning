@@ -312,6 +312,10 @@ public struct PreferencesWire: Codable, Sendable {
  public var `daily_minutes`: Int?
  public var `question_language`: String?
  public var `script`: String?
+ public var `goal_frequency`: Int?
+ public var `pinyin_enabled`: Bool?
+ public var `audio_speed`: Double?
+ public var `autoplay_audio`: Bool?
  public var `reminders`: Bool?
  public var `quiet_start`: Int?
  public var `quiet_end`: Int?
@@ -326,6 +330,13 @@ public struct PreferencesUpdateWire: Codable, Sendable {
  public var `timezone`: String?
  public var `question_language`: String?
  public var `reminders`: Bool?
+ public var `quiet_start`: Int?
+ public var `quiet_end`: Int?
+ public var `script`: String?
+ public var `goal_frequency`: Int?
+ public var `pinyin_enabled`: Bool?
+ public var `audio_speed`: Double?
+ public var `autoplay_audio`: Bool?
  public var `ai_consent`: Bool?
  public var `microphone_consent`: Bool?
  public var `interests`: [String]?

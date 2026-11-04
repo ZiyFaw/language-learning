@@ -1448,6 +1448,18 @@
         "title": "Ai Consent",
         "type": "boolean"
       },
+      "audio_speed": {
+        "default": 1.0,
+        "maximum": 1.5,
+        "minimum": 0.5,
+        "title": "Audio Speed",
+        "type": "number"
+      },
+      "autoplay_audio": {
+        "default": false,
+        "title": "Autoplay Audio",
+        "type": "boolean"
+      },
       "daily_minutes": {
         "default": 20,
         "maximum": 180.0,
@@ -1461,6 +1473,16 @@
         },
         "title": "Enabled Modules",
         "type": "array"
+      },
+      "goal_frequency": {
+        "default": 3000,
+        "enum": [
+          3000,
+          5000,
+          10000
+        ],
+        "title": "Goal Frequency",
+        "type": "integer"
       },
       "interests": {
         "items": {
@@ -1478,6 +1500,11 @@
       "microphone_consent": {
         "default": false,
         "title": "Microphone Consent",
+        "type": "boolean"
+      },
+      "pinyin_enabled": {
+        "default": true,
+        "title": "Pinyin Enabled",
         "type": "boolean"
       },
       "question_language": {
@@ -1512,6 +1539,10 @@
       },
       "script": {
         "default": "Hans",
+        "enum": [
+          "Hans",
+          "Hant"
+        ],
         "title": "Script",
         "type": "string"
       },
@@ -1537,6 +1568,30 @@
           }
         ],
         "title": "Ai Consent"
+      },
+      "audio_speed": {
+        "anyOf": [
+          {
+            "maximum": 1.5,
+            "minimum": 0.5,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Audio Speed"
+      },
+      "autoplay_audio": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Autoplay Audio"
       },
       "daily_minutes": {
         "anyOf": [
@@ -1570,6 +1625,22 @@
         "title": "Expected Revision",
         "type": "integer"
       },
+      "goal_frequency": {
+        "anyOf": [
+          {
+            "enum": [
+              3000,
+              5000,
+              10000
+            ],
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Goal Frequency"
+      },
       "interests": {
         "anyOf": [
           {
@@ -1595,6 +1666,17 @@
         ],
         "title": "Microphone Consent"
       },
+      "pinyin_enabled": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Pinyin Enabled"
+      },
       "question_language": {
         "anyOf": [
           {
@@ -1606,6 +1688,32 @@
         ],
         "title": "Question Language"
       },
+      "quiet_end": {
+        "anyOf": [
+          {
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Quiet End"
+      },
+      "quiet_start": {
+        "anyOf": [
+          {
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Quiet Start"
+      },
       "reminders": {
         "anyOf": [
           {
@@ -1616,6 +1724,21 @@
           }
         ],
         "title": "Reminders"
+      },
+      "script": {
+        "anyOf": [
+          {
+            "enum": [
+              "Hans",
+              "Hant"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Script"
       },
       "timezone": {
         "anyOf": [
