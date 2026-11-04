@@ -8,6 +8,8 @@ struct DiagnosticScreen:View {
     @State private var text=""
     @State private var estimate=JSON.null
     @State private var played=false
+    @State private var recording:URL?
+    @State private var sendingAudio=false
     var assets:[ContentAsset] { diagnostic["assets"].array.compactMap { try? $0.decode(ContentAsset.self) } }
     var body:some View {
         Form {
@@ -35,11 +37,27 @@ struct DiagnosticScreen:View {
                     } else if asset.skill == .writing {
                         TextEditor(text:$text).frame(minHeight:150).accessibilityLabel("Diagnostic writing response")
                         AsyncButton(title:"Check writing") { await submit(asset:asset) }.disabled(text.isEmpty || !model.preferences.aiConsent)
-                    } else if asset.skill == .speaking { Text("Use a guided speaking cycle for an attributable voice assessment. This optional starting check can be skipped.") }
+                    } else if asset.skill == .speaking {
+                        Text("Record a short response. Recognition uncertainty asks for another recording, never a failed assessment.")
+                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:sendingAudio) { recording=$0 }
+                        if recording != nil { AsyncButton(title:"Check speaking") { await submitAudio(asset:asset) }.disabled(sendingAudio || !model.api.online) }
+                    }
                     Button("Skip this check") { index+=1;answers=[nil,nil,nil];text="";played=false }
                 }
             } else { Section { Notice(text:"Starting check finished. Recommendations are estimates, not mastery.");JSONDetails(value:estimate) } }
         }.navigationTitle("Starting check").onDisappear { model.audio.stopAll() }
+    }
+    func submitAudio(asset:ContentAsset) async {
+        guard let recording,let id=diagnostic["id"].string else { return }
+        sendingAudio=true;defer { sendingAudio=false }
+        await model.perform {
+            let key=try await model.api.uploadDiagnosticAudio(recording,diagnosticID:id)
+            estimate=try await model.api.mutate("/v1/diagnostic/\(id)/responses",body:.object(["asset_id":.string(asset.id),"audio_key":.string(key)]))
+            if estimate["state"].string=="uncertain" || estimate["retry"].bool==true {
+                model.message="The recording did not support a reliable estimate. Try again; no failure was added."
+            } else { index+=1 }
+            model.audio.discardRecording();self.recording=nil
+        }
     }
     func submit(asset:ContentAsset) async {
         guard let id=diagnostic["id"].string else { return }
