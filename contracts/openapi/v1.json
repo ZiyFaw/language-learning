@@ -18,6 +18,11 @@
             "title": "Expected Revision",
             "type": "integer"
           },
+          "invalidate": {
+            "default": false,
+            "title": "Invalidate",
+            "type": "boolean"
+          },
           "reason": {
             "default": "",
             "title": "Reason",
@@ -730,6 +735,52 @@
         "title": "CycleView",
         "type": "object"
       },
+      "DiagnosticAnswerBody": {
+        "properties": {
+          "answers": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
+          },
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "title": "DiagnosticAnswerBody",
+        "type": "object"
+      },
       "DiagnosticBody": {
         "properties": {
           "self_report": {
@@ -815,6 +866,20 @@
           "source"
         ],
         "title": "Frequency",
+        "type": "object"
+      },
+      "GenerationBody": {
+        "properties": {
+          "brief": {
+            "additionalProperties": true,
+            "title": "Brief",
+            "type": "object"
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "title": "GenerationBody",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -2067,6 +2132,142 @@
         "summary": "Admin Action"
       }
     },
+    "/v1/admin/generation-jobs": {
+      "get": {
+        "operationId": "generation_jobs_v1_admin_generation_jobs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Generation Jobs"
+      },
+      "post": {
+        "operationId": "generation_create_v1_admin_generation_jobs_post",
+        "parameters": [
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Generation Create"
+      }
+    },
+    "/v1/admin/generation-jobs/{job_id}/approve": {
+      "post": {
+        "operationId": "generation_approve_v1_admin_generation_jobs__job_id__approve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminActionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Generation Approve"
+      }
+    },
     "/v1/admin/reports": {
       "get": {
         "operationId": "admin_reports_v1_admin_reports_get",
@@ -2086,6 +2287,48 @@
           }
         ],
         "summary": "Admin Reports"
+      }
+    },
+    "/v1/admin/reports/{report_id}": {
+      "get": {
+        "operationId": "inspect_report_v1_admin_reports__report_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "title": "Report Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Inspect Report"
       }
     },
     "/v1/admin/reports/{report_id}/resolve": {
@@ -2441,6 +2684,22 @@
                 }
               ],
               "title": "Max Rank"
+            }
+          },
+          {
+            "in": "query",
+            "name": "learning_status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Learning Status"
             }
           }
         ],
@@ -2870,6 +3129,69 @@
         "summary": "Conversation Resume"
       }
     },
+    "/v1/conversations/{conversation_id}/speech": {
+      "post": {
+        "operationId": "tutor_speech_v1_conversations__conversation_id__speech_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Tutor Speech"
+      }
+    },
     "/v1/conversations/{conversation_id}/turns": {
       "post": {
         "operationId": "conversation_turn_v1_conversations__conversation_id__turns_post",
@@ -3290,6 +3612,69 @@
           }
         ],
         "summary": "Diagnostic"
+      }
+    },
+    "/v1/diagnostic/{diagnostic_id}/responses": {
+      "post": {
+        "operationId": "diagnostic_response_v1_diagnostic__diagnostic_id__responses_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "diagnostic_id",
+            "required": true,
+            "schema": {
+              "title": "Diagnostic Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticAnswerBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Diagnostic Response"
       }
     },
     "/v1/exposures": {

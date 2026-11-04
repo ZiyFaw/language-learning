@@ -16,6 +16,11 @@
         "title": "Expected Revision",
         "type": "integer"
       },
+      "invalidate": {
+        "default": false,
+        "title": "Invalidate",
+        "type": "boolean"
+      },
       "reason": {
         "default": "",
         "title": "Reason",
@@ -1036,6 +1041,52 @@
     "title": "CycleView",
     "type": "object"
   },
+  "DiagnosticAnswerBody": {
+    "properties": {
+      "answers": {
+        "anyOf": [
+          {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Answers"
+      },
+      "asset_id": {
+        "title": "Asset Id",
+        "type": "string"
+      },
+      "text": {
+        "anyOf": [
+          {
+            "maxLength": 10000,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Text"
+      }
+    },
+    "required": [
+      "asset_id"
+    ],
+    "title": "DiagnosticAnswerBody",
+    "type": "object"
+  },
   "DiagnosticBody": {
     "properties": {
       "self_report": {
@@ -1150,6 +1201,20 @@
       "source"
     ],
     "title": "Frequency",
+    "type": "object"
+  },
+  "GenerationBody": {
+    "properties": {
+      "brief": {
+        "additionalProperties": true,
+        "title": "Brief",
+        "type": "object"
+      }
+    },
+    "required": [
+      "brief"
+    ],
+    "title": "GenerationBody",
     "type": "object"
   },
   "HTTPValidationError": {

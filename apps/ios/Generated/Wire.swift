@@ -28,6 +28,7 @@ public struct AdminActionBodyWire: Codable, Sendable {
  public var `reason`: String?
  public var `review`: [String: WireValue]?
  public var `corrected_evidence`: WritingEvidenceWire?
+ public var `invalidate`: Bool?
 }
 public struct AnswerSubmitWire: Codable, Sendable {
  public var `expected_revision`: Int
@@ -168,6 +169,11 @@ public struct CycleViewWire: Codable, Sendable {
  public var `result`: [String: WireValue]?
  public var `assets`: [Asset-OutputWire]
 }
+public struct DiagnosticAnswerBodyWire: Codable, Sendable {
+ public var `asset_id`: String
+ public var `answers`: [Int?]?
+ public var `text`: String?
+}
 public struct DiagnosticBodyWire: Codable, Sendable {
  public var `self_report`: String
 }
@@ -188,6 +194,9 @@ public struct FrequencyWire: Codable, Sendable {
  public var `rank`: Int
  public var `license`: String
  public var `source`: String
+}
+public struct GenerationBodyWire: Codable, Sendable {
+ public var `brief`: [String: WireValue]
 }
 public struct HTTPValidationErrorWire: Codable, Sendable {
  public var `detail`: [ValidationErrorWire]?
