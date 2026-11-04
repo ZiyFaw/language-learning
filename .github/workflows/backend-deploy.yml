@@ -1,0 +1,71 @@
+name: Private backend deployment
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Existing approved private environment
+        type: choice
+        options: [staging, production]
+        required: true
+      mode:
+        description: Promote this checked commit or restore previous application task digests
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
+      rollback_run_id:
+        description: Prior deployment workflow run containing the previous-task receipt (rollback only)
+        type: string
+        default: ''
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: backend-${{ inputs.environment }}
+  cancel-in-progress: false
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    environment: ${{ inputs.environment }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEPLOY_CONFIG_JSON: ${{ vars.DEPLOY_CONFIG_JSON }}
+      DEPLOY_ENVIRONMENT: ${{ inputs.environment }}
+      DEPLOY_MODE: ${{ inputs.mode }}
+      ROLLBACK_RUN_ID: ${{ inputs.rollback_run_id }}
+      UV_CACHE_DIR: /tmp/uv-cache-deploy
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Require passing CI on exact source commit
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion > /tmp/prior-ci.json
+          python3 -c 'import json; runs=json.load(open("/tmp/prior-ci.json")); assert any(x["conclusion"] == "success" for x in runs), "No successful full CI on this commit"'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.14'
+      - run: python -m pip install uv==0.7.8 && uv sync --frozen
+      - name: Validate protected environment configuration
+        run: |
+          uv run python -c 'import json,os; from scripts.ops.deploy_backend import DeploymentConfig; DeploymentConfig.parse(json.loads(os.environ["DEPLOY_CONFIG_JSON"]),os.environ["DEPLOY_ENVIRONMENT"])'
+      - name: Retrieve prior deployment receipt
+        if: inputs.mode == 'rollback'
+        run: |
+          python3 -c 'import os; assert os.environ["ROLLBACK_RUN_ID"].isdigit(), "Rollback run ID must be numeric"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ROLLBACK_RUN_ID" > /tmp/rollback-run.json
+          python3 -c 'import json; r=json.load(open("/tmp/rollback-run.json")); assert r["path"] == ".github/workflows/backend-deploy.yml", "Receipt must come from backend deployment workflow"'
+          gh run download "$ROLLBACK_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "backend-deployment-$DEPLOY_ENVIRONMENT-$ROLLBACK_RUN_ID" --dir /tmp/rollback-receipt
+      - name: Build once, migrate, promote immutable digests and verify private readiness
+        if: inputs.mode == 'deploy'
+        run: uv run python scripts/ops/deploy_backend.py deploy --environment "$DEPLOY_ENVIRONMENT" --report artifacts/deployment.json
+      - name: Restore recorded previous application digests
+        if: inputs.mode == 'rollback'
+        run: uv run python scripts/ops/deploy_backend.py rollback --environment "$DEPLOY_ENVIRONMENT" --receipt /tmp/rollback-receipt/deployment.json --report artifacts/deployment.json
+      - name: Preserve deployment or rollback receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backend-deployment-${{ inputs.environment }}-${{ github.run_id }}
+          path: artifacts/deployment.json
+          retention-days: 30

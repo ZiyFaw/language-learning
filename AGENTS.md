@@ -1,0 +1,5 @@
+# Engineering rules
+Read docs/product/specification-v1.1.md and docs/engineering/implementation-plan-v1.1.md plus your assignment. User implementation authorization supersedes the earlier planning-only restriction: small labeled demo content is allowed; production requires qualified human review.
+Work only in your assigned worktree and paths. Coordinator owns packages/contracts, generated artifacts, root dependencies and locks. Backend owns the single Alembic history. iOS owns Xcode composition and SPM locks. Delivery owns CI; AI owns Terraform and infrastructure after the explicit ownership transfer. Propose contract changes to coordinator before consuming them.
+Use Python 3.12 and uv; `uv run pytest` for Python checks. No provider or client may grant mastery; deterministic learning code owns rules, backend owns persisted authority. No secrets or learner data in source/logs. No remote publishing or infrastructure apply.
+Handoff: branch, commit, paths, behavior, commands and actual results, unresolved dependencies, next integration action. Do not claim iOS build, live provider quality, or human Mandarin review from Linux/mock checks.

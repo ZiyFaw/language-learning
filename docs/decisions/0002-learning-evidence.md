@@ -1,0 +1,9 @@
+# ADR 0002: Canonical evidence and review projections
+
+Accepted, policy 1.1.0. The product requires exact selected-module scores, preserved failures, and distinct exposure versus retrieval evidence. We use rational components and a cycle's immutable required-module tuple; current preferences filter future allocation only. Empty preferences create no structured cycle. Due-skill reviews may explicitly request one currently enabled, due skill without changing preferences.
+
+PostgreSQL commits raw attempt identity, versioned assessments and canonical review events transactionally. Learner-scoped locking, unique episode identities and request hashes provide one logical effect across retries and conflicting devices. Network delivery is at least once. First-submission results survive assistance, revisions and preference changes. Corrected assessments preserve lineage and deterministically replay affected projections, including other skills when a cycle-level mastery classification changes.
+
+FSRS 6.1.1 is pinned behind the pure learning interface with pinned parameters, deterministic clocks and fuzzing disabled. Initial 1/3/7-day policy dates are provisional product defaults, distinct from subsequent FSRS estimates. Supporting exposure cannot update scheduler memory. Immediate mastery requires valid exact perfect evidence in the assessed scope; all-four coverage and delayed new-context confirmation are separate.
+
+Alternatives rejected: averaging current settings would allow erasing a failed denominator; last-write-wins progress would duplicate or erase learning effects; using model confidence as mastery would bypass evidence validity. Compatibility: existing cycles and policy references must remain readable, and any scoring/policy change requires a new policy version plus replay decision. Correctness tests must cover every module subset, exact thresholds, late events, corrections and reactivation.
