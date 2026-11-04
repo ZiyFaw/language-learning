@@ -55,6 +55,7 @@ struct ConversationScreen:View {
                     if !feedback.isEmpty { Notice(text:feedback) }
                     if closed {
                         Notice(text:mode=="guided" ? "Practice ended. Earlier failed or assisted opportunities remain in your result." : "Conversation ended. Your formal mastery state is unchanged.",symbol:"checkmark.circle")
+                        if conversation["summary"]["feedback_pending"].bool==true || conversation["summary"]["feedback_retention_expired"].bool==true { Notice(text:"Some conversation feedback is unavailable. Your recorded learning results are unchanged.") }
                         if let summary=conversation["summary"].string { Text(summary) }
                         else {
                             ForEach(conversation["summary"]["corrections"].array.compactMap(\.string),id:\.self) { Text($0) }
@@ -121,6 +122,11 @@ struct ConversationScreen:View {
             await model.api.flush()
             let path="/v1/conversations/"+id
             let remote=try await model.api.request(path)
+            if recoveryRequired {
+                // Recovery supersedes uncertain pause/resume controls, never learner turns or an explicit end.
+                for operation in try model.local.pending(includeBlocked:true) where operation.path==path+"/pause" || operation.path==path+"/resume" { try model.local.abandon(operation.id) }
+                model.api.refreshPending()
+            }
             if recoveryRequired,remote["state"].string=="active" {
                 let earlier=try model.local.pending(includeBlocked:true).contains { $0.path.hasPrefix(path+"/") && $0.path != path+"/recover" }
                 guard !earlier else { throw APIProblem(code:"conversation_sync_pending",message:"Synchronize the saved turn before recovering this session. Earlier results are preserved.",retryable:true,status:0) }
