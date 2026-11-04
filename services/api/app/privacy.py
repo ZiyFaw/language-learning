@@ -220,9 +220,10 @@ def expire_retained_data(session, *, clock=None, media_store=None):
             if (
                 isinstance(response, dict)
                 and response.get("id")
-                and "started_at" in response
-                and response.get("revision") == 0
-                and response.get("turns") == []
+                and (
+                    ("started_at" in response and response.get("revision") == 0 and response.get("turns") == [])
+                    or (response.get("state") == "receipt_expired" and response.get("effect_already_committed"))
+                )
             ):
                 receipt["id"] = response["id"]
             row.response = receipt
