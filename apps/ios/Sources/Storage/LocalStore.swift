@@ -116,10 +116,16 @@ final class LocalStore: @unchecked Sendable {
         try database.write { db in try db.execute(sql:"INSERT OR REPLACE INTO media VALUES(?,?,?,?)",arguments:[scoped(key),filename,digest,data.count]) }
         return target
     }
-    func mediaURL(key: String) throws -> URL? {
-        guard let filename=try database.read({ db in try String.fetchOne(db,sql:"SELECT filename FROM media WHERE key=?",arguments:[scoped(key)]) }) else { return nil }
+    func mediaURL(key:String) throws -> URL? {
+        guard let row=try database.read({ db in try Row.fetchOne(db,sql:"SELECT filename,checksum FROM media WHERE key=?",arguments:[scoped(key)]) }) else { return nil }
+        let filename:String=row["filename"];let expected:String=row["checksum"]
         let url=directory.appendingPathComponent(filename)
-        return FileManager.default.fileExists(atPath:url.path) ? url : nil
+        guard let data=try? Data(contentsOf:url),SHA256.hash(data:data).map({String(format:"%02x",$0)}).joined()==expected else {
+            try? FileManager.default.removeItem(at:url)
+            try database.write { db in try db.execute(sql:"DELETE FROM media WHERE key=?",arguments:[scoped(key)]) }
+            return nil
+        }
+        return url
     }
     func mediaBytes() throws -> Int { try database.read { db in try Int.fetchOne(db,sql:"SELECT COALESCE(SUM(size),0) FROM media WHERE key LIKE ?",arguments:[namespace+"%"] ) ?? 0 } }
     func clearDownloads() throws {

@@ -1,4 +1,5 @@
 import XCTest
+import CryptoKit
 @testable import LanguageLearning
 
 final class LocalStoreTests:XCTestCase {
@@ -64,6 +65,17 @@ final class LocalStoreTests:XCTestCase {
         XCTAssertEqual(model.catalog.first?.id,"lexeme")
         XCTAssertEqual(model.progress["skills"].array.count,1)
         XCTAssertEqual(model.plan["state"].string,"ready")
+    }
+
+    func testCorruptedCachedAudioIsEvictedWithoutLosingDrafts() throws {
+        let store=try LocalStore(directory:directory)
+        let content=Data("audio fixture".utf8)
+        let digest=SHA256.hash(data:content).map { String(format:"%02x",$0) }.joined()
+        let url=try store.storeMedia(key:"fixture",data:content,expectedChecksum:digest)
+        try store.saveDraft(id:"d",text:"Keep this")
+        try Data("corrupt".utf8).write(to:url)
+        XCTAssertNil(try store.mediaURL(key:"fixture"))
+        XCTAssertEqual(try store.draft(id:"d"),"Keep this")
     }
 
 }
