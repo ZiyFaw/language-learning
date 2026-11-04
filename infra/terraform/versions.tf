@@ -47,7 +47,7 @@ locals {
     api        = ["uvicorn", "services.api.app.main:create_app", "--factory", "--no-access-log", "--host", "0.0.0.0", "--port", "8000"]
     worker     = ["python", "-m", "services.workers"]
     retention  = ["python", "-m", "services.api.app.privacy"]
-    generation = ["python", "-m", "content.worker"]
+    generation = ["python", "-m", "content.worker", "--once"]
     migration  = ["alembic", "-c", "services/api/alembic.ini", "upgrade", "head"]
 
   }

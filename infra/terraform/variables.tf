@@ -128,3 +128,8 @@ variable "alarm_actions" {
   default     = []
   description = "Approved existing SNS notification topic ARNs. Empty until operational recipients are configured."
 }
+variable "ai_text_model" {
+  type        = string
+  default     = "gpt-4.1-mini-2025-04-14"
+  description = "Provisional candidate; configure only an evaluated model before live pilot use."
+}

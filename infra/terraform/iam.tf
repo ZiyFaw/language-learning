@@ -61,6 +61,7 @@ resource "aws_iam_role_policy" "task" {
       { Effect = "Allow", Action = ["s3:ListBucket", "s3:ListBucketVersions"], Resource = aws_s3_bucket.media.arn, Condition = { StringLike = { "s3:prefix" = ["learners/*", "content/*"] } } },
       { Effect = "Allow", Action = ["sqs:SendMessage"], Resource = aws_sqs_queue.jobs.arn }
       ] : statement if each.key == "api"], [for statement in [
+      { Effect = "Allow", Action = ["cognito-idp:AdminUserGlobalSignOut", "cognito-idp:AdminDeleteUser"], Resource = aws_cognito_user_pool.main.arn },
       { Effect = "Allow", Action = ["s3:DeleteObject", "s3:DeleteObjectVersion"], Resource = "${aws_s3_bucket.media.arn}/learners/*" },
       { Effect = "Allow", Action = ["s3:ListBucket", "s3:ListBucketVersions"], Resource = aws_s3_bucket.media.arn, Condition = { StringLike = { "s3:prefix" = ["learners/*"] } } }
       ] : statement if each.key == "retention"], [for statement in [
