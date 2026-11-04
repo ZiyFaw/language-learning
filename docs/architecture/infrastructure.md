@@ -8,7 +8,7 @@ Application/worker/migration images must include SHA256 digests. Images use the 
 
 ## State and credentials
 
-Terraform 1.10.5 and AWS provider 5.94.0 are pinned. `infra/bootstrap` can create an encrypted private versioned state bucket and optional account GitHub OIDC provider; reuse existing approved resources where available. Backend examples use native S3 state lockfiles and distinct keys. Bootstrap and any apply are separate reviewed operations and incur resource costs.
+Terraform 1.10.5 and AWS provider 6.20.0 are pinned. Provider 5.94.0 lacked Cognito refresh-token rotation; the upgrade and compatibility boundary are recorded in [ADR 0004](../decisions/0004-identity-token-rotation.md). `infra/bootstrap` can create an encrypted private versioned state bucket and optional account GitHub OIDC provider; reuse existing approved resources where available. Backend examples use native S3 state lockfiles and distinct keys. Bootstrap and any apply are separate reviewed operations and incur resource costs.
 
 Application secrets are empty Secrets Manager resources: database connection URL, migration database URL and provider API key. Terraform never accepts their values. Populate them through the approved secret-management process. Use separate PostgreSQL roles: application role only required table DML; migration role owns schema DDL. The RDS master password is managed by AWS and its secret is not granted to application tasks. PostgreSQL URLs must use `sslmode=verify-full` and the current RDS trust roots in the image. No secret or state file belongs in Git.
 
