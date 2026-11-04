@@ -64,27 +64,24 @@ def test_conversation_collection_retains_source_deduplicates_and_does_not_score(
 
 
 def test_versioned_media_erasure_preserves_other_keys_and_bucket_encryption():
-    class Paginator:
-        def paginate(self, **kwargs):
-            yield {
-                "Versions": [
-                    {"Key": "learners/a/clip", "VersionId": "v1"},
-                    {"Key": "learners/a/clip-extra", "VersionId": "v2"},
-                ],
-                "DeleteMarkers": [{"Key": "learners/a/clip", "VersionId": "marker"}],
-            }
-
     class Client:
         def __init__(self):
             self.deleted = []
             self.upload = None
+            self.versions = [
+                {"Key": "learners/a/clip", "VersionId": "v1"},
+                {"Key": "learners/a/clip-extra", "VersionId": "v2"},
+            ]
+            self.markers = [{"Key": "learners/a/clip", "VersionId": "marker"}]
 
-        def get_paginator(self, name):
-            assert name == "list_object_versions"
-            return Paginator()
+        def list_object_versions(self, **kwargs):
+            return {"Versions": self.versions, "DeleteMarkers": self.markers}
 
         def delete_objects(self, **kwargs):
-            self.deleted.extend(kwargs["Delete"]["Objects"])
+            objects = kwargs["Delete"]["Objects"]
+            self.deleted.extend(objects)
+            self.versions = [row for row in self.versions if row not in objects]
+            self.markers = [row for row in self.markers if row not in objects]
             return {}
 
         def put_object(self, **kwargs):
@@ -96,6 +93,9 @@ def test_versioned_media_erasure_preserves_other_keys_and_bucket_encryption():
     store.put("learners/a/clip", b"audio")
     assert "ServerSideEncryption" not in store.client.upload
     store.delete("learners/a/clip")
+    store.delete("learners/a/clip")
+    assert store.client.markers == []
+    assert store.client.versions == [{"Key": "learners/a/clip-extra", "VersionId": "v2"}]
     assert store.client.deleted == [
         {"Key": "learners/a/clip", "VersionId": "v1"},
         {"Key": "learners/a/clip", "VersionId": "marker"},
@@ -660,3 +660,32 @@ def test_neglected_mastered_support_is_prioritized_in_delivered_content(harness)
         )
         assert selected[0].id == candidate.id
         session.rollback()
+
+
+def test_media_erasure_restarts_first_page_and_handles_null_version():
+    class Client:
+        def __init__(self):
+            self.versions = [
+                {"Key": "learners/a/audio", "VersionId": str(index)} for index in range(1001)
+            ] + [{"Key": "learners/a/audio", "VersionId": "null"}]
+            self.list_calls = 0
+            self.delete_calls = 0
+
+        def list_object_versions(self, **kwargs):
+            self.list_calls += 1
+            assert kwargs["MaxKeys"] == 1000
+            return {"Versions": self.versions[:1000], "IsTruncated": len(self.versions) > 1000}
+
+        def delete_objects(self, **kwargs):
+            self.delete_calls += 1
+            deleting = {row["VersionId"] for row in kwargs["Delete"]["Objects"]}
+            self.versions = [row for row in self.versions if row["VersionId"] not in deleting]
+            return {}
+
+    store = MediaStore.__new__(MediaStore)
+    store.bucket = "test"
+    store.client = Client()
+    store.delete("learners/a/audio")
+    store.delete("learners/a/audio")
+    assert store.client.versions == []
+    assert store.client.delete_calls == 2 and store.client.list_calls == 4

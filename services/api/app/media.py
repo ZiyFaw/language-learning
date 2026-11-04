@@ -29,23 +29,22 @@ class MediaStore:
         # Erasure includes every historical version and delete marker, not merely the visible object.
         if not key.startswith("learners/"):
             raise ValueError("learner erasure must not remove immutable production content")
-        paginator = self.client.get_paginator("list_object_versions")
-        found = False
-        for page in paginator.paginate(Bucket=self.bucket, Prefix=key):
+        # Restart at the first page after each delete. Pagination markers may reference a
+        # version just removed, and an exact key sorts before any longer prefix matches.
+        while True:
+            page = self.client.list_object_versions(Bucket=self.bucket, Prefix=key, MaxKeys=1000)
             objects = [
                 {"Key": item["Key"], "VersionId": item["VersionId"]}
                 for item in [*page.get("Versions", []), *page.get("DeleteMarkers", [])]
                 if item["Key"] == key
             ]
-            for start in range(0, len(objects), 1000):
-                found = True
-                result = self.client.delete_objects(
-                    Bucket=self.bucket, Delete={"Objects": objects[start : start + 1000], "Quiet": True}
-                )
-                if result.get("Errors"):
-                    raise RuntimeError("object_version_deletion_failed")
-        if not found:
-            self.client.delete_object(Bucket=self.bucket, Key=key)
+            if not objects:
+                return
+            result = self.client.delete_objects(
+                Bucket=self.bucket, Delete={"Objects": objects, "Quiet": True}
+            )
+            if result.get("Errors"):
+                raise RuntimeError("object_version_deletion_failed")
 
     def url(self, key):
         head = self.client.head_object(Bucket=self.bucket, Key=key)

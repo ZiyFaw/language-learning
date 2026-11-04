@@ -390,3 +390,70 @@ def test_retention_preserves_guided_denominator_and_new_turn_text(harness, monke
         "numerator": 3,
         "denominator": 4,
     }
+
+
+def test_account_erasure_removes_cross_actor_support_notes(harness):
+    from services.api.app.db import AuditRow
+
+    harness.preferences(["writing"], ai_consent=True)
+    submission = harness.writing(harness.cycle())
+    report = harness.request(
+        "POST",
+        "/v1/reports",
+        {"kind": "assessment", "resource_id": submission["assessment_id"], "reason": "Private quoted text"},
+    )
+    harness.request(
+        "POST",
+        f"/v1/admin/reports/{report['id']}/resolve",
+        {"expected_revision": 0, "reason": "Operator repeats private quoted text"},
+        headers={"Authorization": "Bearer dev:qa-admin"},
+    )
+    with harness.app.state.sessions.begin() as session:
+        session.add(
+            AuditRow(
+                actor_id=Identity("qa-admin", frozenset()).id,
+                action="assessment.note",
+                resource_id=submission["assessment_id"],
+                reason="Another private quote",
+            )
+        )
+        ids = session.scalars(
+            select(AuditRow.id).where(AuditRow.resource_id.in_([report["id"], submission["assessment_id"]]))
+        ).all()
+    harness.request("POST", "/v1/account/deletion")
+    with harness.app.state.sessions() as session:
+        rows = session.scalars(select(AuditRow).where(AuditRow.id.in_(ids))).all()
+        assert rows and all(row.reason == "learner_data_erased" for row in rows)
+        assert all(row.resource_id == "erased_learner_resource" for row in rows)
+
+
+def test_audit_free_text_retention_applies_to_other_actors(harness):
+    from services.api.app.db import AuditRow
+
+    harness.preferences([])
+    old_id, fresh_id = str(uuid4()), str(uuid4())
+    with harness.app.state.sessions.begin() as session:
+        session.add(
+            AuditRow(
+                id=old_id,
+                actor_id="support-operator",
+                action="report.resolve",
+                resource_id="old-report",
+                reason="old private quote",
+                at=now() - timedelta(days=31),
+            )
+        )
+        session.add(
+            AuditRow(
+                id=fresh_id,
+                actor_id="support-operator",
+                action="report.resolve",
+                resource_id="fresh-report",
+                reason="retained current note",
+                at=now(),
+            )
+        )
+        expire_retained_data(session)
+    with harness.app.state.sessions() as session:
+        assert session.get(AuditRow, old_id).reason == "retention_expired"
+        assert session.get(AuditRow, fresh_id).reason == "retained current note"

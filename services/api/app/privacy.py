@@ -1,7 +1,7 @@
 """Data lifecycle controls, including queued work and quoted evidence."""
 
 from datetime import timedelta
-from sqlalchemy import select, delete
+from sqlalchemy import select, delete, update, or_
 from services.api.app.db import (
     Account,
     AssessmentRow,
@@ -72,6 +72,23 @@ def erase_account(session, account_id, media_store=None, identity_mode="developm
         raise RuntimeError("object_storage_unavailable")
     for row in media:
         media_store.delete(row.object_key)
+    # A support actor can quote this learner while resolving or inspecting their evidence.
+    # Capture ownership through live rows before erasing those references, retaining only
+    # non-content action/timestamp/operator audit metadata.
+    resource_tables = [table for table in PERSONAL_TABLES if hasattr(table, "id")]
+    session.execute(
+        update(AuditRow)
+        .where(
+            or_(
+                AuditRow.resource_id == account_id,
+                *(
+                    AuditRow.resource_id.in_(select(table.id).where(table.account_id == account_id))
+                    for table in resource_tables
+                ),
+            )
+        )
+        .values(reason="learner_data_erased", resource_id="erased_learner_resource")
+    )
     session.execute(delete(AuditRow).where(AuditRow.actor_id == account_id))
     # Keep only a one-way identity tombstone to reject still-valid OIDC tokens.
     account = session.get(Account, account_id)
@@ -125,6 +142,8 @@ def expire_retained_data(session, *, clock=None, media_store=None):
         counts["evidence"] += 1
     for row in session.scalars(select(ReportRow).where(ReportRow.created_at < cutoff)):
         row.reason = None
+    # Arbitrary operator notes can contain quotes, independent of who authored the audit.
+    session.execute(update(AuditRow).where(AuditRow.at < cutoff).values(reason="retention_expired"))
     # Cached idempotency responses can carry retained feedback, so age them out too.
     for row in session.scalars(select(OperationRow).where(OperationRow.created_at < cutoff)):
         row.response = {"state": "receipt_expired", "effect_already_committed": True}
