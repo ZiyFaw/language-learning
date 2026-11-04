@@ -2,7 +2,7 @@
 
 import argparse
 from services.api.app.config import Settings
-from services.api.app.db import AssetRow, LexemeRow, SenseRow, database
+from services.api.app.db import AssetRow, IntroductionRow, LexemeRow, SenseRow, database
 
 
 def import_catalog(session, entries, assets):
@@ -31,6 +31,33 @@ def import_catalog(session, entries, assets):
     session.flush()
     for entry in entries:
         persist_lexical_relations(session, entry)
+    if any(
+        entry.id == "demo-like" and entry.provenance.get("license") == "project-development-only"
+        for entry in entries
+    ):
+        # Dedicated generated example; never reuse any assessed content family.
+        import hashlib
+
+        example = "我喜欢这本书，因为它很有意思。"
+        if session.get(IntroductionRow, "demo-like-introduction-v1") is None:
+            session.add(
+                IntroductionRow(
+                    id="demo-like-introduction-v1",
+                    sense_id="demo-like-sense",
+                    version=1,
+                    example=example,
+                    checksum=hashlib.sha256(example.encode()).hexdigest(),
+                    status="published",
+                    demo=True,
+                    provenance={
+                        "source": "original generated development introduction,2026-11-04",
+                        "license": "project-development-only",
+                        "human_review": "not-reviewed",
+                        "family_id": "demo-introduction-like-v1",
+                    },
+                )
+            )
+            session.flush()
     for asset in assets:
         existing = session.get(AssetRow, asset.id)
         if existing and existing.payload != asset.model_dump(mode="json"):

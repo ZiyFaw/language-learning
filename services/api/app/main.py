@@ -50,6 +50,7 @@ from services.api.app.db import (
     ConversationRow,
     CycleRow,
     EditorialReviewRow,
+    IntroductionRow,
     JobRow,
     LexemeRow,
     MediaRow,
@@ -83,6 +84,22 @@ from services.api.app.service import (
     writing_view,
 )
 from services.api.app.privacy import export_account, erase_account
+
+
+class IntroductionImportBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str
+    sense_id: str
+    version: int = Field(ge=1)
+    example: str = Field(min_length=1, max_length=2000)
+    pronunciation_audio_key: str | None = None
+    demo: bool = True
+    provenance: dict[str, str]
+
+
+class ConversationCollectBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sense_id: str
 
 
 class RevisionBody(BaseModel):
@@ -162,6 +179,7 @@ class CycleView(ResourceView):
     results: list[ModuleResult]
     result: dict | None
     assets: list[Asset]
+    introduction: dict | None = None
 
 
 class ConversationView(ResourceView):
@@ -498,6 +516,7 @@ def create_app(settings=None, engine=None, ai=None):
                     "lexeme_id": r.lexeme_id,
                     "sense_id": r.sense_id,
                     "asset_id": r.asset_id,
+                    "conversation_id": r.conversation_id,
                     "span": r.span,
                     "state": r.state,
                 }
@@ -513,6 +532,10 @@ def create_app(settings=None, engine=None, ai=None):
         actor = reader(request)
         with sessions() as session:
             return conversation_view(owned(session, ConversationRow, conversation_id, actor))
+
+    @app.post("/v1/conversations/{conversation_id}/collect")
+    async def conversation_collect(conversation_id: str, body: ConversationCollectBody, request: Request):
+        return await mutation(request, "conversation.collect", body.model_dump(), conversation_id)
 
     @app.post("/v1/conversations/{conversation_id}/turns", response_model=ConversationView)
     async def conversation_turn(conversation_id: str, body: TurnSubmit, request: Request):
@@ -571,7 +594,10 @@ def create_app(settings=None, engine=None, ai=None):
                     selected.append(sense)
                 if set(SKILLS) <= mastered:
                     all_four.append(sense)
-            return {
+            from services.api.app.progress import coverage_summary
+
+            coverage = coverage_summary(session, actor, p, rows)
+            return coverage | {
                 "skills": [
                     r.state
                     | {"revision": r.revision, "due_at": r.due_at, "active": r.skill in p.enabled_modules}
@@ -790,6 +816,108 @@ def register_admin(app, mutation, reader, sessions, settings):
                 asset_model(r).model_dump(mode="json") | {"revision": r.revision}
                 for r in session.scalars(select(AssetRow))
             ]
+
+    @app.get("/v1/admin/introductions")
+    def introductions_get(request: Request):
+        actor = reader(request)
+        require(actor, "editor")
+        with sessions() as session:
+            return [
+                {
+                    "id": row.id,
+                    "sense_id": row.sense_id,
+                    "version": row.version,
+                    "example": row.example,
+                    "status": row.status,
+                    "revision": row.revision,
+                    "checksum": row.checksum,
+                    "demo": row.demo,
+                }
+                for row in session.scalars(select(IntroductionRow))
+            ]
+
+    @app.post("/v1/admin/introductions")
+    async def introduction_import(body: IntroductionImportBody, request: Request):
+        async def handle(session, actor):
+            require(actor, "editor")
+            if not session.get(SenseRow, body.sense_id):
+                fail("sense_not_found", 422)
+            if session.get(IntroductionRow, body.id):
+                fail("immutable_introduction_exists")
+            if not body.provenance.get("source") or not body.provenance.get("license"):
+                fail("provenance_required", 422)
+            checksum = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
+            row = IntroductionRow(**body.model_dump(), checksum=checksum, status="draft")
+            session.add(row)
+            session.flush()
+            session.add(
+                AuditRow(
+                    actor_id=actor.id,
+                    action="introduction.import",
+                    resource_id=row.id,
+                    reason="dedicated introduction draft",
+                )
+            )
+            return {"id": row.id, "state": row.status, "revision": row.revision, "checksum": row.checksum}
+
+        return await mutation(request, "admin.introduction.import", body.model_dump(), handler=handle)
+
+    @app.post("/v1/admin/introductions/{introduction_id}/{action}")
+    async def introduction_action(introduction_id: str, action: str, body: AdminActionBody, request: Request):
+        async def handle(session, actor):
+            row = session.scalar(
+                select(IntroductionRow).where(IntroductionRow.id == introduction_id).with_for_update()
+            )
+            if not row:
+                fail("not_found", 404)
+            revision(row, body.expected_revision)
+            if action == "review":
+                require(actor, "reviewer")
+                require(actor, "mandarin_reviewer")
+                review = body.review or {}
+                if (
+                    row.status != "draft"
+                    or review.get("reviewer_id") != actor.id
+                    or review.get("checksum") != row.checksum
+                    or review.get("approved") is not True
+                ):
+                    fail("qualified_review_required", 422)
+                if any(
+                    row.example in asset.text or asset.text in row.example for asset in all_assets(session)
+                ):
+                    fail("introduction_overlaps_assessment", 422)
+                row.status = "reviewed"
+                row.review = review
+            elif action == "publish":
+                require(actor, "publisher")
+                if row.status != "reviewed" or row.demo or not row.review:
+                    fail("reviewed_production_introduction_required", 422)
+                if any(
+                    row.example in asset.text or asset.text in row.example for asset in all_assets(session)
+                ):
+                    fail("introduction_overlaps_assessment", 422)
+                row.status = "published"
+            elif action == "withdraw":
+                require(actor, "publisher")
+                if not body.reason:
+                    fail("reason_required", 422)
+                row.status = "withdrawn"
+            else:
+                fail("unsupported_operation", 422)
+            row.revision += 1
+            session.add(
+                AuditRow(
+                    actor_id=actor.id,
+                    action=f"introduction.{action}",
+                    resource_id=row.id,
+                    reason=body.reason or action,
+                )
+            )
+            return {"id": row.id, "state": row.status, "revision": row.revision}
+
+        return await mutation(
+            request, f"admin.introduction.{action}", body.model_dump(), introduction_id, handle
+        )
 
     @app.post("/v1/admin/catalog/import")
     async def catalog_import(body: CatalogImportBody, request: Request):
@@ -1137,7 +1265,7 @@ def register_media(app, mutation, reader, sessions, settings, operations):
                 MediaRow(
                     account_id=actor.id,
                     object_key=key,
-                    expires_at=now() + timedelta(hours=24),
+                    expires_at=now() + timedelta(hours=23, minutes=30),
                     mime=request.headers["Content-Type"],
                     duration_seconds=duration,
                     checksum=digest,
@@ -1174,7 +1302,7 @@ def register_media(app, mutation, reader, sessions, settings, operations):
                         mime="audio/mpeg",
                         duration_seconds=0,
                         checksum=digest,
-                        expires_at=now() + timedelta(hours=24),
+                        expires_at=now() + timedelta(hours=23, minutes=30),
                     )
                 )
             return store.url(key) | {"audio_key": key, "checksum": digest}

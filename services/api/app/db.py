@@ -99,6 +99,7 @@ class CycleRow(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     account_id: Mapped[str] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
     sense_id: Mapped[str] = mapped_column(ForeignKey("senses.id"))
+    introduction_id: Mapped[str | None] = mapped_column(ForeignKey("introductions.id"), nullable=True)
     language: Mapped[str] = mapped_column(String(30), default="zh-Hans")
     preference_revision: Mapped[int] = mapped_column(Integer)
     required_modules: Mapped[list] = mapped_column(J)
@@ -194,7 +195,10 @@ class QueueRow(Base):
     dedup_key: Mapped[str] = mapped_column(String(300))
     lexeme_id: Mapped[str | None] = mapped_column(ForeignKey("lexemes.id"), nullable=True)
     sense_id: Mapped[str | None] = mapped_column(ForeignKey("senses.id"), nullable=True)
-    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id"))
+    asset_id: Mapped[str | None] = mapped_column(ForeignKey("assets.id"), nullable=True)
+    conversation_id: Mapped[str | None] = mapped_column(
+        ForeignKey("conversations.id", ondelete="CASCADE"), nullable=True
+    )
     span: Mapped[dict] = mapped_column(J)
     state: Mapped[str] = mapped_column(String(30), default="queued")
     __table_args__ = (UniqueConstraint("account_id", "dedup_key"),)
@@ -382,3 +386,19 @@ class ClassificationRow(Base):
     edition: Mapped[str] = mapped_column(String(100), primary_key=True)
     level: Mapped[str | None] = mapped_column(String(100), nullable=True)
     source: Mapped[str] = mapped_column(Text)
+
+
+class IntroductionRow(Base):
+    __tablename__ = "introductions"
+    id: Mapped[str] = mapped_column(String(150), primary_key=True)
+    sense_id: Mapped[str] = mapped_column(ForeignKey("senses.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    example: Mapped[str] = mapped_column(Text)
+    pronunciation_audio_key: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    checksum: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(30), default="draft")
+    demo: Mapped[bool] = mapped_column(Boolean, default=True)
+    provenance: Mapped[dict] = mapped_column(J)
+    review: Mapped[dict | None] = mapped_column(J, nullable=True)
+    revision: Mapped[int] = mapped_column(Integer, default=0)
+    __table_args__ = (UniqueConstraint("sense_id", "version"),)
