@@ -31,4 +31,4 @@ check-contracts: generate-contracts
 	git diff --exit-code -- contracts apps/ios/Generated
 ios:
 	xcodegen generate --spec apps/ios/project.yml
-	xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -destination "$$(python3 scripts/ops/ios_destination.py)" CODE_SIGNING_ALLOWED=NO test
+	xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -destination "$$(python3 scripts/ops/ios_destination.py)" CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES DEVELOPMENT_TEAM='' test

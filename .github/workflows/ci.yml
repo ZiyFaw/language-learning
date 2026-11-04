@@ -108,7 +108,7 @@ jobs:
       - name: Build and test simulator
         run: |
           destination=$(python3 scripts/ops/ios_destination.py)
-          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -destination "$destination" -derivedDataPath /tmp/language-learning-derived -resultBundlePath /tmp/LanguageLearning.xcresult CODE_SIGNING_ALLOWED=NO test
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -destination "$destination" -derivedDataPath /tmp/language-learning-derived -resultBundlePath /tmp/LanguageLearning.xcresult CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES DEVELOPMENT_TEAM='' test
       - name: Print native test result summary
         if: always()
         run: |
