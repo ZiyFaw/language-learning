@@ -251,11 +251,14 @@ class AttemptCreate(Wire):
     skill: Skill
     asset_id: str
     slot: int = Field(ge=0, le=2)
+    question_language: str | None = Field(default=None, min_length=2, max_length=16)
 
 
 class AnswerSubmit(Wire):
     expected_revision: int = Field(ge=0)
     answers: list[int | None] = Field(min_length=3, max_length=3)
+    replay_count: int = Field(default=0, ge=0, le=10000)
+    playback_speed: float = Field(default=1.0, ge=0.5, le=1.5)
 
 
 class RevisionAction(Wire):

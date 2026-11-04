@@ -33,6 +33,8 @@ public struct AdminActionBodyWire: Codable, Sendable {
 public struct AnswerSubmitWire: Codable, Sendable {
  public var `expected_revision`: Int
  public var `answers`: [Int?]
+ public var `replay_count`: Int?
+ public var `playback_speed`: Double?
 }
 public struct AssetWire: Codable, Sendable {
  public var `id`: String
@@ -102,6 +104,7 @@ public struct AttemptCreateWire: Codable, Sendable {
  public var `skill`: SkillWire
  public var `asset_id`: String
  public var `slot`: Int
+ public var `question_language`: String?
 }
 public struct AttemptViewWire: Codable, Sendable {
  public var `id`: String
@@ -124,6 +127,9 @@ public struct ClassificationWire: Codable, Sendable {
  public var `edition`: String
  public var `level`: String?
  public var `source`: String
+}
+public struct ConversationCollectBodyWire: Codable, Sendable {
+ public var `sense_id`: String
 }
 public struct ConversationCreateWire: Codable, Sendable {
  public var `mode`: String
@@ -171,6 +177,7 @@ public struct CycleViewWire: Codable, Sendable {
  public var `results`: [ModuleResultWire]
  public var `result`: [String: WireValue]?
  public var `assets`: [Asset_OutputWire]
+ public var `introduction`: [String: WireValue]?
 }
 public struct DiagnosticAnswerBodyWire: Codable, Sendable {
  public var `asset_id`: String
@@ -203,6 +210,15 @@ public struct GenerationBodyWire: Codable, Sendable {
 }
 public struct HTTPValidationErrorWire: Codable, Sendable {
  public var `detail`: [ValidationErrorWire]?
+}
+public struct IntroductionImportBodyWire: Codable, Sendable {
+ public var `id`: String
+ public var `sense_id`: String
+ public var `version`: Int
+ public var `example`: String
+ public var `pronunciation_audio_key`: String?
+ public var `demo`: Bool?
+ public var `provenance`: [String: String]
 }
 public struct JobWire: Codable, Sendable {
  public var `id`: String
