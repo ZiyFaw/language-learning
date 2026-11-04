@@ -16,6 +16,7 @@ struct ComprehensionScreen:View {
     @State private var speed:Float=1
     @State private var replayCount=0
     var currentQuestions:[ContentAsset.Question] { (try? attempt["questions"].decode([ContentAsset.Question].self)) ?? asset?.questions ?? [] }
+    var answerKey:String { "answers:"+(attempt["id"].string ?? storageKey) }
     var storageKey:String { "item:\(cycle.id):\(skill.rawValue):\(slot)" }
     var body:some View {
         ScrollView {
@@ -46,7 +47,7 @@ struct ComprehensionScreen:View {
                                 VStack(alignment:.leading,spacing:8) {
                                     Text(question.prompt).font(.headline)
                                     ForEach(Array(question.options.enumerated()),id:\.offset) { option,text in
-                                        Button { answers[index]=option;try? model.local.put(answers,for:"answers:\(storageKey)") } label: {
+                                        Button { answers[index]=option;try? model.local.put(answers,for:answerKey) } label: {
                                             HStack(alignment:.top) { Image(systemName:answers[index]==option ? "checkmark.circle.fill" : "circle");Text(text);Spacer() }.padding(8)
                                         }.buttonStyle(.plain).disabled(attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")").accessibilityIdentifier("answer-\(index)-\(option)")
                                     }
@@ -85,12 +86,17 @@ struct ComprehensionScreen:View {
     }
     func downloadModule() async {
         await model.perform {
-            let data=try await model.api.request("/v1/cycles/\(cycle.id)")
-            let assets=data["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
-            guard assets.count>=3 else { throw APIProblem(code:"content_unavailable",message:"This module has insufficient eligible items for a download.",retryable:false,status:0) }
-            for (index,item) in assets.prefix(3).enumerated() {
+            for index in 0..<3 {
                 let cacheKey="item:\(cycle.id):\(skill.rawValue):\(index)"
-                if (try model.local.get(JSON.self,for:cacheKey)) == nil {
+                let data=try await model.api.request("/v1/cycles/\(cycle.id)")
+                let all=data["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }
+                let item:ContentAsset
+                if let reserved=try model.local.get(JSON.self,for:cacheKey),let existing=all.first(where:{$0.id==reserved["asset_id"].string}) {
+                    item=existing
+                } else {
+                    let eligible=data["eligible_assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
+                    guard let fresh=eligible.first else { throw APIProblem(code:"content_unavailable",message:"No unseen content family is available. Completed work is preserved.",retryable:false,status:0) }
+                    item=fresh
                     let started=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(item.id),"slot":.number(Double(index)),"question_language":.string(model.preferences.questionLanguage)]))
                     try model.local.put(started,for:cacheKey)
                 }
@@ -108,7 +114,10 @@ struct ComprehensionScreen:View {
             } else {
                 let cycleData=try await model.api.cached("/v1/cycles/\(cycle.id)")
                 let available=cycleData["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
-                let selected=preferredID.flatMap { id in available.first { $0.id==id } } ?? (available.indices.contains(slot) ? available[slot] : nil)
+                let eligible=cycleData["eligible_assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
+                let selected:ContentAsset?
+                if let preferredID { selected=available.first { $0.id==preferredID } }
+                else { selected=eligible.first }
                 guard let selected else { asset=nil;return }
                 asset=selected
                 attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot)),"question_language":.string(model.preferences.questionLanguage)]))
@@ -116,7 +125,7 @@ struct ComprehensionScreen:View {
             }
             try model.local.put(attempt,for:storageKey)
             if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
-            answers=(try model.local.get([Int?].self,for:"answers:\(storageKey)")) ?? [nil,nil,nil]
+            answers=(try model.local.get([Int?].self,for:answerKey)) ?? [nil,nil,nil]
             assisted=attempt["assisted"].bool ?? false
             replayCount=(try model.local.get(Int.self,for:"replays:\(attempt["id"].string ?? storageKey)")) ?? 0
             played=(try model.local.get(Bool.self,for:"played:\(attempt["id"].string ?? storageKey)")) ?? false
