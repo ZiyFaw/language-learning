@@ -186,7 +186,15 @@ def test_quote_expiry_preserves_corrected_replay_and_later_invalidation(harness)
         assessments = session.scalars(
             select(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"])
         ).all()
-        assert all(row.evidence == {} for row in assessments)
+        for row in assessments:
+            if row.skill == "writing":
+                assert row.evidence["evidence"] == []
+                assert row.evidence["feedback"] == ""
+                assert row.evidence["model_version"] == correction["model_version"]
+                assert row.evidence["prompt_version"] == correction["prompt_version"]
+                assert row.evidence["pipeline_version"] == correction["pipeline_version"]
+            else:
+                assert row.evidence == {}
         retained_events = {
             row.id: row.observation
             for row in session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"]))
