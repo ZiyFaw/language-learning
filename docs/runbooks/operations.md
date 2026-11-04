@@ -62,3 +62,29 @@ The script uses PostgreSQL's `pg_dump` and `pg_restore` inside the explicitly na
 Recorded local result: `artifacts/local-restore.json` passed 35 tables at head 0008 in 19.239 seconds, with source/restored full-row fingerprints and counts equal and source rows unchanged. The source contained 2 synthetic accounts, 1 cycle, 6 attempts, 4 assessments, 4 review events, 4 progress rows, 3 opportunities and 1 writing submission. The generated target and temporary dump were removed. This is local synthetic logical-restore evidence; cloud PITR, backup erasure and measured RPO/RTO remain B03/B09 in the engineering blockers.
 
 Storage erasure interoperability is recorded separately in `artifacts/storage-contract.json`: all five Moto5.1.4 HTTP checks passed, including repeated erasure leaving no delete markers and adjacent-prefix protection. The current PostgreSQL suite also covers quoted-evidence expiry in duplicate ledgers/receipts, source-age-aware corrections, cross-actor support-note erasure and retention/deletion concurrency. Live provider-held data, backup expiration and cloud IAM/KMS behavior still require the deployed policy and staging checks.
+
+## Reproduce the local HTTP storage check
+
+In a separate terminal, start the small emulator on loopback; do not run this alongside another service on port4566:
+
+```bash
+UV_CACHE_DIR=/tmp/uv-cache uv tool run --from 'moto[server]==5.1.4' \
+  moto_server -H 127.0.0.1 -p 4566
+```
+
+From the repository root with the frozen environment installed, configure only the disposable emulator bucket and run the probe:
+
+```bash
+export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+.venv/bin/python - <<'PY'
+import boto3
+s3 = boto3.client('s3', endpoint_url='http://127.0.0.1:4566')
+bucket = 'language-learning-development'
+s3.create_bucket(Bucket=bucket)
+s3.put_bucket_versioning(Bucket=bucket, VersioningConfiguration={'Status': 'Enabled'})
+PY
+.venv/bin/python scripts/ops/verify_storage.py \
+  --endpoint http://127.0.0.1:4566 --report artifacts/storage-contract.json
+```
+
+Require five passed checks. The probe removes only its unique synthetic learner objects and verifies that repeated erasure leaves no versions or delete markers. Stop the emulator process after local checks; this procedure neither uses live AWS nor establishes cloud deletion guarantees.
