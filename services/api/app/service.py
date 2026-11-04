@@ -843,6 +843,9 @@ class Operations:
             session.flush()
             job = JobRow(account_id=actor.id, submission_id=row.id)
             session.add(job)
+            if cycle.state == "ready" and not req.revision_of:
+                cycle.state = "active"
+                cycle.revision += 1
             session.flush()
             return writing_view(session, row)
         if kind == "conversation.collect":
@@ -1086,6 +1089,9 @@ class Operations:
                     fail("cycle_required", 422)
                 cycle = owned(session, CycleRow, req.cycle_id, actor)
                 self.require_module(session, cycle, Skill.speaking)
+                if cycle.state == "ready":
+                    cycle.state = "active"
+                    cycle.revision += 1
                 existing = session.scalar(
                     select(ConversationRow)
                     .where(ConversationRow.cycle_id == cycle.id, ConversationRow.account_id == actor.id)

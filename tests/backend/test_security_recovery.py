@@ -1,5 +1,6 @@
 import asyncio
 import io
+import json
 import wave
 from datetime import timedelta
 from uuid import uuid4
@@ -11,8 +12,10 @@ from services.api.app.config import Settings
 from services.api.app.db import (
     Account,
     AssessmentRow,
+    ConversationRow,
     JobRow,
     OperationRow,
+    OpportunityRow,
     ProgressRow,
     ReviewRow,
     WritingRow,
@@ -104,6 +107,41 @@ def test_worker_lease_expiry_and_consent_withdrawal(harness):
         assert not session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"])).all()
 
 
+def test_writing_start_activates_cycle_once_and_revision_does_not_reopen_it(harness):
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    key = str(uuid4())
+    body = {"cycle_id": cycle["id"], "text": "My reason"}
+    submission = harness.request("POST", "/v1/writing-submissions", body, key=key)
+    active = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert active["state"] == "active" and active["revision"] == cycle["revision"] + 1
+    assert harness.request("POST", "/v1/writing-submissions", body, key=key) == submission
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["revision"] == active["revision"]
+    stopped = harness.request(
+        "POST", f"/v1/cycles/{cycle['id']}/stop", {"expected_revision": active["revision"]}
+    )
+    harness.request("POST", "/v1/writing-submissions", body | {"revision_of": submission["id"]})
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["state"] == "incomplete"
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["revision"] == stopped["revision"]
+
+
+def test_guided_activity_does_not_reopen_stopped_cycle(harness):
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+    active = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    stopped = harness.request(
+        "POST", f"/v1/cycles/{cycle['id']}/stop", {"expected_revision": active["revision"]}
+    )
+    harness.request(
+        "POST", f"/v1/conversations/{conversation['id']}/end", {"expected_revision": conversation["revision"]}
+    )
+    final = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert final["state"] == "incomplete" and final["revision"] == stopped["revision"]
+    assert final["results"] == []
+    harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]}, expected=409)
+
+
 def test_retention_removes_quotes_but_keeps_receipts(harness):
     harness.preferences(["writing"], ai_consent=True)
     cycle = harness.cycle()
@@ -119,6 +157,111 @@ def test_retention_removes_quotes_but_keeps_receipts(harness):
         assert session.get(WritingRow, submission["id"]).text is None
         receipts = session.scalars(select(OperationRow).where(OperationRow.account_id == actor.id)).all()
         assert receipts and all(r.response.get("effect_already_committed") for r in receipts)
+
+
+def test_retention_allowlists_all_evidence_ledgers_and_erasure_removes_history(harness):
+    """Category/reason strings may contain provider quotes, not just stable codes."""
+    from copy import deepcopy
+    from services.api.app.privacy import PERSONAL_TABLES
+
+    harness.preferences(["speaking", "writing"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.speaking(cycle)
+    submission = harness.writing(cycle)
+    actor = Identity(harness.subject, frozenset())
+    old = now() - timedelta(days=31)
+    quote = "synthetic-private-provider-quote"
+    with harness.app.state.sessions.begin() as session:
+        writing = session.get(WritingRow, submission["id"])
+        writing.created_at = old
+        original_assessment = deepcopy(writing.assessment)
+        writing.assessment = writing.assessment | {
+            "error_categories": [quote],
+            "unexpected_provider_detail": quote,
+        }
+        fresh_id = str(uuid4())
+        session.add(
+            WritingRow(
+                id=fresh_id,
+                account_id=actor.id,
+                cycle_id=cycle["id"],
+                revision_of=writing.id,
+                text="fresh retained submission",
+                state="completed",
+                assessment=deepcopy(writing.assessment),
+            )
+        )
+        speaking = session.get(ConversationRow, conversation["id"])
+        state = deepcopy(speaking.state)
+        state["started_at"] = old.isoformat()
+        state["last_tutor_at"] = old.isoformat()
+        for turn in state["turns"]:
+            turn["at"] = old.isoformat()
+            turn["evidence"]["uncertainty_reason"] = quote
+            turn["evidence"]["unexpected_provider_detail"] = quote
+        speaking.state = state
+        for row in session.scalars(select(OpportunityRow).where(OpportunityRow.account_id == actor.id)):
+            row.created_at = old
+            row.evidence = row.evidence | {"uncertainty_reason": quote, "unexpected_provider_detail": quote}
+        for row in session.scalars(select(AssessmentRow).where(AssessmentRow.account_id == actor.id)):
+            row.created_at = old
+            row.evidence = row.evidence | {"error_categories": [quote], "uncertainty_reason": quote}
+        for row in session.scalars(select(OperationRow).where(OperationRow.account_id == actor.id)):
+            row.created_at = old
+        reviews = {
+            row.id: deepcopy(row.observation)
+            for row in session.scalars(select(ReviewRow).where(ReviewRow.account_id == actor.id))
+        }
+        progress = {
+            row.skill: deepcopy(row.state)
+            for row in session.scalars(select(ProgressRow).where(ProgressRow.account_id == actor.id))
+        }
+    with harness.app.state.sessions.begin() as session:
+        expire_retained_data(session)
+    retained = harness.request("GET", f"/v1/writing-submissions/{submission['id']}")["assessment"]
+    assert retained["error_categories"] == []
+    assert "unexpected_provider_detail" not in retained
+    for key in (
+        "submission_id",
+        "content_score",
+        "usage_score",
+        "validity",
+        "model_version",
+        "rubric_version",
+    ):
+        assert retained[key] == original_assessment[key]
+    with harness.app.state.sessions() as session:
+        assert session.get(WritingRow, fresh_id).assessment["error_categories"] == [quote]
+        assert session.get(WritingRow, fresh_id).text == "fresh retained submission"
+        state = session.get(ConversationRow, conversation["id"]).state
+        assert state["successes"] == state["assessable"] == 3
+        assert quote not in json.dumps(state)
+        for row in session.scalars(select(OpportunityRow).where(OpportunityRow.account_id == actor.id)):
+            assert row.evidence["outcome"] == "correct"
+            assert row.evidence["uncertainty_reason"] is None
+            assert quote not in json.dumps(row.evidence)
+        assert all(
+            row.evidence == {}
+            for row in session.scalars(select(AssessmentRow).where(AssessmentRow.account_id == actor.id))
+        )
+        assert reviews == {
+            row.id: row.observation
+            for row in session.scalars(select(ReviewRow).where(ReviewRow.account_id == actor.id))
+        }
+        assert progress == {
+            row.skill: row.state
+            for row in session.scalars(select(ProgressRow).where(ProgressRow.account_id == actor.id))
+        }
+    exported = harness.request("GET", "/v1/account/export")
+    exported["writing_submissions"] = [r for r in exported["writing_submissions"] if r["id"] != fresh_id]
+    assert quote not in json.dumps(exported)
+    harness.request("POST", "/v1/account/deletion")
+    with harness.app.state.sessions() as session:
+        for table in PERSONAL_TABLES:
+            assert (
+                session.scalar(select(func.count()).select_from(table).where(table.account_id == actor.id))
+                == 0
+            )
 
 
 def test_diagnostic_estimates_never_grant_mastery(harness):
@@ -278,6 +421,14 @@ def test_restored_interrupted_conversation_preserves_failures_without_absence_pe
     harness.preferences(["speaking"], ai_consent=True)
     cycle = harness.cycle()
     conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+    active_cycle = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert active_cycle["state"] == "active"
+    assert active_cycle["revision"] == cycle["revision"] + 1
+    assert (
+        harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+        == conversation
+    )
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["revision"] == active_cycle["revision"]
     for value in ("[incorrect] earlier attempt", "我喜欢看书。"):
         conversation = harness.request(
             "POST",
@@ -300,6 +451,7 @@ def test_restored_interrupted_conversation_preserves_failures_without_absence_pe
         and recovered["success_count"] == 1
         and recovered["assessable_count"] == 2
     )
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["state"] == "active"
     harness.request(
         "POST",
         f"/v1/conversations/{conversation['id']}/recover",
