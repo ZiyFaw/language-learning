@@ -48,6 +48,7 @@ class PlannedWork(DomainModel):
     cycle_id: str | None = None
     frequency_rank: int | None = None
     maintenance_senses: tuple[str, ...] = ()
+    intervention: bool = False
 
 
 class StudyPlan(DomainModel):
@@ -152,11 +153,12 @@ def build_plan(
     selected: list[PlannedWork] = []
     remaining = budget
     per_sense: dict[str, int] = {}
+    intervening_senses = {r.sense_id for r in due if r.intervention_recommended}
     for state in due:
         if remaining < min_slice_seconds:
             deferred[f"{state.sense_id}:{state.skill}"] = "Due work exceeds this sitting's time budget"
             continue
-        if per_sense.get(state.sense_id, 0) >= 2:
+        if per_sense.get(state.sense_id, 0) >= (1 if state.sense_id in intervening_senses else 2):
             deferred[f"{state.sense_id}:{state.skill}"] = "Spread repeated work across sittings"
             continue
         # Repeated lapses change the recommendation rather than multiplying repetitions.
@@ -178,6 +180,7 @@ def build_plan(
                 estimated_seconds=allocated,
                 total_remaining_seconds=POLICY.review_seconds,
                 reason=reason,
+                intervention=state.intervention_recommended,
             )
         )
         remaining -= allocated
@@ -216,6 +219,9 @@ def build_plan(
         key=lambda c: (c.frequency_rank, -len(set(c.support_sense_ids) & neglected), c.lexeme_id, c.sense_id),
     )
     for candidate in candidates:
+        if candidate.frequency_rank > preferences.goal_frequency and not candidate.learner_requested:
+            deferred[candidate.sense_id] = "Outside your selected frequency target"
+            continue
         if candidate.sense_id in reserved:
             deferred[candidate.sense_id] = "A review or unfinished cycle already covers this sense"
             continue

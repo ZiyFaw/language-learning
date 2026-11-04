@@ -101,6 +101,7 @@ class LearningState(DomainModel):
     last_score: dict | None = None
     review_count: int = 0
     lapse_count: int = 0
+    consecutive_lapses: int = 0
     mastered_at: datetime | None = None
     mastery_milestones: tuple[datetime, ...] = ()
     mastery_family_ids: tuple[str, ...] = ()
@@ -186,6 +187,8 @@ def apply_review(state: LearningState, event: ReviewObservation) -> LearningStat
     mastered_at = state.mastered_at
     confirmed = state.delayed_confirmed_at
     lapse_count = state.lapse_count
+    consecutive_lapses = state.consecutive_lapses + 1 if rating == "Again" else 0
+    intervention = consecutive_lapses >= POLICY.repeated_lapse_threshold
     if event.initial_cycle:
         assert event.cycle_classification is not None
         interval = initial_interval(event.cycle_classification)
@@ -214,6 +217,10 @@ def apply_review(state: LearningState, event: ReviewObservation) -> LearningStat
             confirmed = confirmed or when
         if event.context_family_id and event.context_family_id not in families:
             families = families + (event.context_family_id,)
+    if intervention:
+        # Repeated valid failures change the intervention, not the historical score.
+        # One day both reduces minute-scale repetition and respects the weak-skill bound.
+        due = when + timedelta(days=1)
     return state.model_copy(
         update={
             "status": status,
@@ -223,13 +230,14 @@ def apply_review(state: LearningState, event: ReviewObservation) -> LearningStat
             "last_score": result.score.model_dump(),
             "review_count": state.review_count + 1,
             "lapse_count": lapse_count,
+            "consecutive_lapses": consecutive_lapses,
             "mastered_at": mastered_at,
             "mastery_milestones": milestones,
             "mastery_family_ids": families,
             "delayed_confirmed_at": confirmed,
             "applied_episode_ids": state.applied_episode_ids + (event.episode_id,),
             "applied_event_ids": state.applied_event_ids + (event.id,),
-            "intervention_recommended": lapse_count >= POLICY.repeated_lapse_threshold,
+            "intervention_recommended": intervention,
         }
     )
 
