@@ -22,6 +22,13 @@ keychain="$signing_dir/signing.keychain-db"
 keychain_password="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 profile_path=''
 cleanup() {
+  python3 - <<'PY_CLEANUP'
+import json, os, subprocess
+from pathlib import Path
+saved=Path(os.environ['LL_SIGNING_DIR'])/'keychain-search-list.json'
+if saved.exists():
+    subprocess.run(['security','list-keychains','-d','user','-s',*json.loads(saved.read_text())],check=False)
+PY_CLEANUP
   security delete-keychain "$keychain" >/dev/null 2>&1 || true
   if [ -n "$profile_path" ]; then rm -f "$profile_path"; fi
   rm -rf "$signing_dir"
@@ -34,7 +41,20 @@ root=Path(os.environ['LL_SIGNING_DIR'])
 for key,name in [('SIGNING_CERTIFICATE_BASE64','certificate.p12'),('PROVISIONING_PROFILE_BASE64','profile.mobileprovision')]:
     (root/name).write_bytes(base64.b64decode(os.environ[key],validate=True))
 PY
+python3 - <<'PY_SAVE'
+import json,os,shlex,subprocess
+from pathlib import Path
+keys=shlex.split(subprocess.check_output(['security','list-keychains','-d','user'],text=True))
+(Path(os.environ['LL_SIGNING_DIR'])/'keychain-search-list.json').write_text(json.dumps(keys))
+PY_SAVE
 security create-keychain -p "$keychain_password" "$keychain"
+python3 - <<'PY_ADD'
+import json,os,subprocess
+from pathlib import Path
+root=Path(os.environ['LL_SIGNING_DIR'])
+keys=json.loads((root/'keychain-search-list.json').read_text())
+subprocess.run(['security','list-keychains','-d','user','-s',str(root/'signing.keychain-db'),*keys],check=True)
+PY_ADD
 security set-keychain-settings -lut 21600 "$keychain"
 security unlock-keychain -p "$keychain_password" "$keychain"
 security import "$signing_dir/certificate.p12" -P "$SIGNING_CERTIFICATE_PASSWORD" -k "$keychain" -T /usr/bin/codesign -T /usr/bin/security
@@ -53,6 +73,7 @@ options={'method':'app-store-connect','teamID':os.environ['APPLE_TEAM_ID'],'sign
 (Path(os.environ['LL_SIGNING_DIR'])/'ExportOptions.plist').write_bytes(plistlib.dumps(options))
 PY
 xcodegen generate --spec apps/ios/project.yml
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" apps/ios/Info.plist
 xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -configuration Release -destination 'generic/platform=iOS' -archivePath "$signing_dir/LanguageLearning.xcarchive" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY='Apple Distribution' PROVISIONING_PROFILE_SPECIFIER="$profile_name" OTHER_CODE_SIGN_FLAGS="--keychain $keychain" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" API_BASE_URL="$API_BASE_URL" OIDC_AUTHORIZE_URL="$OIDC_AUTHORIZE_URL" OIDC_TOKEN_URL="$OIDC_TOKEN_URL" OIDC_CLIENT_ID="$OIDC_CLIENT_ID" archive
 mkdir -p artifacts/distribution
 xcodebuild -exportArchive -archivePath "$signing_dir/LanguageLearning.xcarchive" -exportOptionsPlist "$signing_dir/ExportOptions.plist" -exportPath artifacts/distribution
