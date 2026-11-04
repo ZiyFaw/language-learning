@@ -8,6 +8,7 @@ from packages.contracts.models import (
     AnswerSubmit,
     Asset,
     AttemptCreate,
+    AttemptActivate,
     ConversationCreate,
     CycleCreate,
     Lexeme,
@@ -36,6 +37,7 @@ from services.api.app.db import (
     MediaRow,
     OpportunityRow,
     Profile,
+    PreferenceSnapshot,
     ProgressRow,
     QueueRow,
     ReportRow,
@@ -86,6 +88,11 @@ def prefs(session, actor, language="zh-Hans"):
         )
         session.add(row)
         session.flush()
+        session.add(
+            PreferenceSnapshot(
+                account_id=actor.id, language=language, revision=0, preferences=row.preferences
+            )
+        )
     return row
 
 
@@ -219,6 +226,27 @@ def cycle_view(session, row, settings=None):
         "eligible_assets": [asset.model_dump(mode="json") for asset in assets if asset.family_id not in seen],
         "seen_family_ids": sorted(seen),
     }
+
+
+def localize_questions(asset, language):
+    localized = []
+    for question in asset.questions:
+        if language == question.base_language:
+            localized.append(question.model_dump(mode="json"))
+            continue
+        version = question.localized_versions.get(language)
+        if version is None:
+            fail("question_language_unavailable", 422)
+        localized.append(
+            question.model_dump(mode="json")
+            | {
+                "prompt": version.prompt,
+                "options": version.options,
+                "base_language": language,
+                "localized_versions": {},
+            }
+        )
+    return localized
 
 
 def attempt_view(row):
@@ -399,6 +427,14 @@ class Operations:
                     session.add(Consent(account_id=actor.id, kind=name, granted=changed[name]))
             row.preferences = value.model_dump(mode="json")
             row.revision += 1
+            session.add(
+                PreferenceSnapshot(
+                    account_id=actor.id,
+                    language=row.language,
+                    revision=row.revision,
+                    preferences=row.preferences,
+                )
+            )
             return row.preferences
         if kind == "cycle.create":
             req = CycleCreate.model_validate(payload)
@@ -475,7 +511,11 @@ class Operations:
         if kind == "attempt.create":
             req = AttemptCreate.model_validate(payload)
             cycle = owned(session, CycleRow, req.cycle_id, actor)
-            self.require_module(session, cycle, req.skill)
+            if req.reserve_only:
+                if req.skill not in cycle.required_modules or cycle.state in {"incomplete", "completed"}:
+                    fail("cycle_not_reservable")
+            else:
+                self.require_module(session, cycle, req.skill)
             asset = session.get(AssetRow, req.asset_id)
             if (
                 not asset
@@ -496,7 +536,7 @@ class Operations:
             if asset.family_id in families:
                 fail("family_already_seen")
             same = [a for a in attempts if a.skill == req.skill and a.slot == req.slot]
-            if any(a.state == "active" for a in same):
+            if any(a.state in {"active", "reserved"} for a in same):
                 fail("slot_active")
             if len([a for a in attempts if a.skill == req.skill and a.assisted]) > 2:
                 fail("replacement_limit")
@@ -504,26 +544,11 @@ class Operations:
             expected_language = getattr(req, "question_language", None)
             if expected_language is not None and expected_language != selected_language:
                 fail("question_language_preference_conflict")
-            localized = []
-            for question in asset_model(asset).questions:
-                if selected_language == getattr(question, "base_language", "en"):
-                    localized.append(question.model_dump(mode="json"))
-                else:
-                    version = getattr(question, "localized_versions", {}).get(selected_language)
-                    if version is None:
-                        fail("question_language_unavailable", 422)
-                    localized.append(
-                        question.model_dump(mode="json")
-                        | {
-                            "prompt": version.prompt,
-                            "options": version.options,
-                            "base_language": selected_language,
-                            "localized_versions": {},
-                        }
-                    )
+            localized = [] if req.reserve_only else localize_questions(asset_model(asset), selected_language)
             row = AttemptRow(
                 account_id=actor.id,
-                question_language=selected_language,
+                state="reserved" if req.reserve_only else "active",
+                question_language="" if req.reserve_only else selected_language,
                 questions=localized,
                 cycle_id=cycle.id,
                 asset_id=asset.id,
@@ -541,6 +566,34 @@ class Operations:
             cycle.state = "active"
             cycle.revision += 1
             session.flush()
+            return attempt_view(row)
+        if kind == "attempt.activate":
+            req = AttemptActivate.model_validate(payload)
+            row = owned(session, AttemptRow, resource_id, actor)
+            revision(row, req.expected_revision)
+            if row.state != "reserved":
+                fail("attempt_not_reserved")
+            cycle = owned(session, CycleRow, row.cycle_id, actor)
+            self.require_module(session, cycle, row.skill)
+            asset = session.get(AssetRow, row.asset_id)
+            if not content_allowed(asset, self.settings):
+                fail("asset_unavailable", 422)
+            current = prefs(session, actor)
+            selected = current.preferences
+            if req.preference_revision is not None:
+                snapshot = session.get(
+                    PreferenceSnapshot, (actor.id, current.language, req.preference_revision)
+                )
+                if not snapshot:
+                    fail("preference_revision_unknown")
+                selected = snapshot.preferences
+            language = selected["question_language"]
+            if req.question_language is not None and req.question_language != language:
+                fail("question_language_preference_conflict")
+            row.questions = localize_questions(asset_model(asset), language)
+            row.question_language = language
+            row.state = "active"
+            row.revision += 1
             return attempt_view(row)
         if kind in {"attempt.answers", "attempt.assistance"}:
             row = owned(session, AttemptRow, resource_id, actor)

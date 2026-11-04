@@ -54,6 +54,15 @@ class Profile(Base):
     preferences: Mapped[dict] = mapped_column(J)
 
 
+class PreferenceSnapshot(Base):
+    __tablename__ = "preference_snapshots"
+    account_id: Mapped[str] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    language: Mapped[str] = mapped_column(String(30), primary_key=True)
+    revision: Mapped[int] = mapped_column(Integer, primary_key=True)
+    preferences: Mapped[dict] = mapped_column(J)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class Consent(Base):
     __tablename__ = "consents"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)

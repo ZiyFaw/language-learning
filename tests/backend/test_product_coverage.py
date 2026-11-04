@@ -171,3 +171,71 @@ def test_deleted_account_cannot_read_or_empty_sync(harness):
     harness.request("POST", "/v1/account/deletion")
     harness.request("GET", "/v1/catalog", expected=403)
     harness.request("POST", "/v1/sync", {"device_id": "device", "operations": []}, expected=403)
+
+
+def test_reserved_items_activate_using_acknowledged_preferences(harness):
+    from datetime import datetime, timezone
+    from uuid import uuid4
+
+    english = harness.preferences(["reading"], question_language="en")
+    cycle = harness.cycle()
+    assets = [asset for asset in cycle["eligible_assets"] if asset["skill"] == "reading"]
+    reserved = []
+    for slot, asset in enumerate(assets[:3]):
+        reserved.append(
+            harness.request(
+                "POST",
+                "/v1/attempts",
+                {
+                    "cycle_id": cycle["id"],
+                    "asset_id": asset["id"],
+                    "skill": "reading",
+                    "slot": slot,
+                    "reserve_only": True,
+                },
+            )
+        )
+    assert all(item["state"] == "reserved" and item["questions"] == [] for item in reserved)
+    chinese = harness.preferences(["reading"], question_language="zh")
+    first = harness.request(
+        "POST",
+        f"/v1/attempts/{reserved[0]['id']}/activate",
+        {
+            "expected_revision": 0,
+        },
+    )
+    assert first["revision"] == 1 and first["question_language"] == "zh"
+    harness.request(
+        "POST",
+        f"/v1/attempts/{reserved[1]['id']}/activate",
+        {
+            "expected_revision": 0,
+            "preference_revision": chinese["revision"],
+            "question_language": "en",
+        },
+        expected=409,
+    )
+    operation = {
+        "id": str(uuid4()),
+        "kind": "attempt.activate",
+        "resource_id": reserved[1]["id"],
+        "expected_revision": 0,
+        "client_time": datetime.now(timezone.utc).isoformat(),
+        "payload": {"question_language": "en", "preference_revision": english["revision"]},
+    }
+    reply = harness.request("POST", "/v1/sync", {"device_id": "offline", "operations": [operation]})
+    acknowledgement = reply["acknowledgements"][0]
+    assert acknowledgement["state"] == "acknowledged"
+    assert acknowledgement["result"]["question_language"] == "en"
+    assert (
+        harness.request("POST", "/v1/sync", {"device_id": "offline", "operations": [operation]})[
+            "acknowledgements"
+        ][0]
+        == acknowledgement
+    )
+    harness.preferences(["reading"], question_language="fr")
+    harness.request(
+        "POST", f"/v1/attempts/{reserved[2]['id']}/activate", {"expected_revision": 0}, expected=422
+    )
+    assert harness.request("GET", f"/v1/attempts/{reserved[2]['id']}")["state"] == "reserved"
+    assert harness.request("GET", f"/v1/attempts/{first['id']}")["questions"] == first["questions"]
