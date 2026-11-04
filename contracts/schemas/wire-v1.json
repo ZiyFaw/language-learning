@@ -1,0 +1,1808 @@
+{
+  "AnswerSubmit": {
+    "additionalProperties": false,
+    "properties": {
+      "answers": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Answers",
+        "type": "array"
+      },
+      "expected_revision": {
+        "minimum": 0,
+        "title": "Expected Revision",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "expected_revision",
+      "answers"
+    ],
+    "title": "AnswerSubmit",
+    "type": "object"
+  },
+  "Asset": {
+    "$defs": {
+      "Question": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "minimum": 0,
+            "title": "Answer",
+            "type": "integer"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Span"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "title": "Options",
+            "type": "array"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "tests_target": {
+            "default": false,
+            "title": "Tests Target",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "prompt",
+          "options",
+          "answer",
+          "evidence"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "Skill": {
+        "enum": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "title": "Skill",
+        "type": "string"
+      },
+      "Span": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Span",
+        "type": "object"
+      },
+      "Token": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "lexeme_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Lexeme Ids",
+            "type": "array"
+          },
+          "sense_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sense Ids",
+            "type": "array"
+          },
+          "span": {
+            "$ref": "#/$defs/Span"
+          }
+        },
+        "required": [
+          "id",
+          "span"
+        ],
+        "title": "Token",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "audio_key": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Audio Key"
+      },
+      "checksum": {
+        "title": "Checksum",
+        "type": "string"
+      },
+      "demo": {
+        "default": true,
+        "title": "Demo",
+        "type": "boolean"
+      },
+      "estimated_seconds": {
+        "default": 120,
+        "exclusiveMinimum": 0,
+        "title": "Estimated Seconds",
+        "type": "integer"
+      },
+      "family_id": {
+        "title": "Family Id",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "language": {
+        "default": "zh-Hans",
+        "title": "Language",
+        "type": "string"
+      },
+      "prerequisite_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Prerequisite Ids",
+        "type": "array"
+      },
+      "provenance": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Provenance",
+        "type": "object"
+      },
+      "questions": {
+        "items": {
+          "$ref": "#/$defs/Question"
+        },
+        "title": "Questions",
+        "type": "array"
+      },
+      "sense_id": {
+        "title": "Sense Id",
+        "type": "string"
+      },
+      "skill": {
+        "$ref": "#/$defs/Skill"
+      },
+      "status": {
+        "default": "draft",
+        "enum": [
+          "draft",
+          "validated",
+          "reviewed",
+          "published",
+          "withdrawn"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "support_sense_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Support Sense Ids",
+        "type": "array"
+      },
+      "text": {
+        "title": "Text",
+        "type": "string"
+      },
+      "tokens": {
+        "items": {
+          "$ref": "#/$defs/Token"
+        },
+        "title": "Tokens",
+        "type": "array"
+      },
+      "usage_pattern_id": {
+        "title": "Usage Pattern Id",
+        "type": "string"
+      },
+      "version": {
+        "minimum": 1,
+        "title": "Version",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "id",
+      "version",
+      "family_id",
+      "skill",
+      "sense_id",
+      "usage_pattern_id",
+      "text",
+      "checksum"
+    ],
+    "title": "Asset",
+    "type": "object"
+  },
+  "AttemptCreate": {
+    "$defs": {
+      "Skill": {
+        "enum": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "title": "Skill",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "asset_id": {
+        "title": "Asset Id",
+        "type": "string"
+      },
+      "cycle_id": {
+        "title": "Cycle Id",
+        "type": "string"
+      },
+      "skill": {
+        "$ref": "#/$defs/Skill"
+      },
+      "slot": {
+        "maximum": 2,
+        "minimum": 0,
+        "title": "Slot",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "cycle_id",
+      "skill",
+      "asset_id",
+      "slot"
+    ],
+    "title": "AttemptCreate",
+    "type": "object"
+  },
+  "Classification": {
+    "additionalProperties": false,
+    "properties": {
+      "edition": {
+        "title": "Edition",
+        "type": "string"
+      },
+      "framework": {
+        "title": "Framework",
+        "type": "string"
+      },
+      "level": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Level"
+      },
+      "source": {
+        "title": "Source",
+        "type": "string"
+      }
+    },
+    "required": [
+      "framework",
+      "edition",
+      "source"
+    ],
+    "title": "Classification",
+    "type": "object"
+  },
+  "ConversationCreate": {
+    "additionalProperties": false,
+    "properties": {
+      "correction_intensity": {
+        "default": "normal",
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ],
+        "title": "Correction Intensity",
+        "type": "string"
+      },
+      "cycle_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Cycle Id"
+      },
+      "duration_seconds": {
+        "default": 480,
+        "maximum": 1800,
+        "minimum": 30,
+        "title": "Duration Seconds",
+        "type": "integer"
+      },
+      "mode": {
+        "enum": [
+          "guided",
+          "free"
+        ],
+        "title": "Mode",
+        "type": "string"
+      },
+      "sense_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Sense Id"
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "title": "ConversationCreate",
+    "type": "object"
+  },
+  "Cycle": {
+    "$defs": {
+      "Lifecycle": {
+        "enum": [
+          "ready",
+          "active",
+          "paused",
+          "pending",
+          "completed",
+          "incomplete",
+          "unavailable"
+        ],
+        "title": "Lifecycle",
+        "type": "string"
+      },
+      "Skill": {
+        "enum": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "title": "Skill",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "policy_version": {
+        "default": "1.1.0",
+        "title": "Policy Version",
+        "type": "string"
+      },
+      "preference_revision": {
+        "title": "Preference Revision",
+        "type": "integer"
+      },
+      "required_modules": {
+        "items": {
+          "$ref": "#/$defs/Skill"
+        },
+        "title": "Required Modules",
+        "type": "array"
+      },
+      "revision": {
+        "default": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "sense_id": {
+        "title": "Sense Id",
+        "type": "string"
+      },
+      "state": {
+        "$ref": "#/$defs/Lifecycle",
+        "default": "ready"
+      }
+    },
+    "required": [
+      "id",
+      "sense_id",
+      "required_modules",
+      "preference_revision"
+    ],
+    "title": "Cycle",
+    "type": "object"
+  },
+  "CycleCreate": {
+    "additionalProperties": false,
+    "properties": {
+      "expected_preference_revision": {
+        "minimum": 0,
+        "title": "Expected Preference Revision",
+        "type": "integer"
+      },
+      "sense_id": {
+        "title": "Sense Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sense_id",
+      "expected_preference_revision"
+    ],
+    "title": "CycleCreate",
+    "type": "object"
+  },
+  "Error": {
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "title": "Code",
+        "type": "string"
+      },
+      "correlation_id": {
+        "title": "Correlation Id",
+        "type": "string"
+      },
+      "message": {
+        "title": "Message",
+        "type": "string"
+      },
+      "retryable": {
+        "default": false,
+        "title": "Retryable",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "code",
+      "message",
+      "correlation_id"
+    ],
+    "title": "Error",
+    "type": "object"
+  },
+  "Frequency": {
+    "additionalProperties": false,
+    "properties": {
+      "dataset": {
+        "title": "Dataset",
+        "type": "string"
+      },
+      "license": {
+        "title": "License",
+        "type": "string"
+      },
+      "rank": {
+        "exclusiveMinimum": 0,
+        "title": "Rank",
+        "type": "integer"
+      },
+      "source": {
+        "title": "Source",
+        "type": "string"
+      },
+      "version": {
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "dataset",
+      "version",
+      "rank",
+      "license",
+      "source"
+    ],
+    "title": "Frequency",
+    "type": "object"
+  },
+  "Job": {
+    "additionalProperties": false,
+    "properties": {
+      "attempts": {
+        "default": 0,
+        "title": "Attempts",
+        "type": "integer"
+      },
+      "error_code": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Error Code"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "result_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Result Id"
+      },
+      "state": {
+        "enum": [
+          "queued",
+          "running",
+          "pending",
+          "completed",
+          "failed",
+          "cancelled"
+        ],
+        "title": "State",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "state"
+    ],
+    "title": "Job",
+    "type": "object"
+  },
+  "Lexeme": {
+    "$defs": {
+      "Classification": {
+        "additionalProperties": false,
+        "properties": {
+          "edition": {
+            "title": "Edition",
+            "type": "string"
+          },
+          "framework": {
+            "title": "Framework",
+            "type": "string"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Level"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "framework",
+          "edition",
+          "source"
+        ],
+        "title": "Classification",
+        "type": "object"
+      },
+      "Frequency": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "license": {
+            "title": "License",
+            "type": "string"
+          },
+          "rank": {
+            "exclusiveMinimum": 0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset",
+          "version",
+          "rank",
+          "license",
+          "source"
+        ],
+        "title": "Frequency",
+        "type": "object"
+      },
+      "Sense": {
+        "additionalProperties": false,
+        "properties": {
+          "common": {
+            "default": true,
+            "title": "Common",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          },
+          "usage_patterns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Usage Patterns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "meaning",
+          "usage_patterns"
+        ],
+        "title": "Sense",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "alternate_forms": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Alternate Forms",
+        "type": "array"
+      },
+      "classifications": {
+        "items": {
+          "$ref": "#/$defs/Classification"
+        },
+        "title": "Classifications",
+        "type": "array"
+      },
+      "form": {
+        "title": "Form",
+        "type": "string"
+      },
+      "frequency": {
+        "items": {
+          "$ref": "#/$defs/Frequency"
+        },
+        "title": "Frequency",
+        "type": "array"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "language": {
+        "title": "Language",
+        "type": "string"
+      },
+      "pronunciations": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Pronunciations",
+        "type": "array"
+      },
+      "provenance": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Provenance",
+        "type": "object"
+      },
+      "senses": {
+        "items": {
+          "$ref": "#/$defs/Sense"
+        },
+        "title": "Senses",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "language",
+      "form",
+      "senses",
+      "provenance"
+    ],
+    "title": "Lexeme",
+    "type": "object"
+  },
+  "ModuleResult": {
+    "$defs": {
+      "Score": {
+        "additionalProperties": false,
+        "properties": {
+          "denominator": {
+            "exclusiveMinimum": 0,
+            "title": "Denominator",
+            "type": "integer"
+          },
+          "numerator": {
+            "minimum": 0,
+            "title": "Numerator",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "numerator",
+          "denominator"
+        ],
+        "title": "Score",
+        "type": "object"
+      },
+      "Skill": {
+        "enum": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "title": "Skill",
+        "type": "string"
+      },
+      "Validity": {
+        "enum": [
+          "unassisted",
+          "assisted",
+          "uncertain",
+          "invalid"
+        ],
+        "title": "Validity",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "score": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Score"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "skill": {
+        "$ref": "#/$defs/Skill"
+      },
+      "target_tested": {
+        "default": true,
+        "title": "Target Tested",
+        "type": "boolean"
+      },
+      "terminal": {
+        "default": false,
+        "title": "Terminal",
+        "type": "boolean"
+      },
+      "validity": {
+        "$ref": "#/$defs/Validity",
+        "default": "unassisted"
+      },
+      "writing_usage": {
+        "anyOf": [
+          {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Writing Usage"
+      }
+    },
+    "required": [
+      "skill"
+    ],
+    "title": "ModuleResult",
+    "type": "object"
+  },
+  "Preferences": {
+    "$defs": {
+      "Skill": {
+        "enum": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "title": "Skill",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "ai_consent": {
+        "default": false,
+        "title": "Ai Consent",
+        "type": "boolean"
+      },
+      "daily_minutes": {
+        "default": 20,
+        "maximum": 180,
+        "minimum": 1,
+        "title": "Daily Minutes",
+        "type": "integer"
+      },
+      "enabled_modules": {
+        "items": {
+          "$ref": "#/$defs/Skill"
+        },
+        "title": "Enabled Modules",
+        "type": "array"
+      },
+      "interests": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20,
+        "title": "Interests",
+        "type": "array"
+      },
+      "language": {
+        "default": "zh-Hans",
+        "title": "Language",
+        "type": "string"
+      },
+      "microphone_consent": {
+        "default": false,
+        "title": "Microphone Consent",
+        "type": "boolean"
+      },
+      "question_language": {
+        "default": "en",
+        "title": "Question Language",
+        "type": "string"
+      },
+      "quiet_end": {
+        "default": 8,
+        "maximum": 23,
+        "minimum": 0,
+        "title": "Quiet End",
+        "type": "integer"
+      },
+      "quiet_start": {
+        "default": 22,
+        "maximum": 23,
+        "minimum": 0,
+        "title": "Quiet Start",
+        "type": "integer"
+      },
+      "reminders": {
+        "default": false,
+        "title": "Reminders",
+        "type": "boolean"
+      },
+      "revision": {
+        "default": 0,
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "script": {
+        "default": "Hans",
+        "title": "Script",
+        "type": "string"
+      },
+      "timezone": {
+        "default": "UTC",
+        "title": "Timezone",
+        "type": "string"
+      }
+    },
+    "title": "Preferences",
+    "type": "object"
+  },
+  "PreferencesUpdate": {
+    "$defs": {
+      "Skill": {
+        "enum": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "title": "Skill",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "ai_consent": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Ai Consent"
+      },
+      "daily_minutes": {
+        "anyOf": [
+          {
+            "maximum": 180,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Daily Minutes"
+      },
+      "enabled_modules": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/$defs/Skill"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Enabled Modules"
+      },
+      "expected_revision": {
+        "minimum": 0,
+        "title": "Expected Revision",
+        "type": "integer"
+      },
+      "interests": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Interests"
+      },
+      "microphone_consent": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Microphone Consent"
+      },
+      "question_language": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Question Language"
+      },
+      "reminders": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Reminders"
+      },
+      "timezone": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Timezone"
+      }
+    },
+    "required": [
+      "expected_revision"
+    ],
+    "title": "PreferencesUpdate",
+    "type": "object"
+  },
+  "Question": {
+    "$defs": {
+      "Span": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Span",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "minimum": 0,
+        "title": "Answer",
+        "type": "integer"
+      },
+      "evidence": {
+        "$ref": "#/$defs/Span"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "options": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "title": "Options",
+        "type": "array"
+      },
+      "prompt": {
+        "title": "Prompt",
+        "type": "string"
+      },
+      "tests_target": {
+        "default": false,
+        "title": "Tests Target",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "prompt",
+      "options",
+      "answer",
+      "evidence"
+    ],
+    "title": "Question",
+    "type": "object"
+  },
+  "QueueAdd": {
+    "$defs": {
+      "Span": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Span",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "asset_id": {
+        "title": "Asset Id",
+        "type": "string"
+      },
+      "lexeme_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Lexeme Id"
+      },
+      "sense_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Sense Id"
+      },
+      "span": {
+        "$ref": "#/$defs/Span"
+      }
+    },
+    "required": [
+      "asset_id",
+      "span"
+    ],
+    "title": "QueueAdd",
+    "type": "object"
+  },
+  "RevisionAction": {
+    "additionalProperties": false,
+    "properties": {
+      "expected_revision": {
+        "minimum": 0,
+        "title": "Expected Revision",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "expected_revision"
+    ],
+    "title": "RevisionAction",
+    "type": "object"
+  },
+  "Score": {
+    "additionalProperties": false,
+    "properties": {
+      "denominator": {
+        "exclusiveMinimum": 0,
+        "title": "Denominator",
+        "type": "integer"
+      },
+      "numerator": {
+        "minimum": 0,
+        "title": "Numerator",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "numerator",
+      "denominator"
+    ],
+    "title": "Score",
+    "type": "object"
+  },
+  "Sense": {
+    "additionalProperties": false,
+    "properties": {
+      "common": {
+        "default": true,
+        "title": "Common",
+        "type": "boolean"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "meaning": {
+        "title": "Meaning",
+        "type": "string"
+      },
+      "usage_patterns": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Usage Patterns",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "meaning",
+      "usage_patterns"
+    ],
+    "title": "Sense",
+    "type": "object"
+  },
+  "Span": {
+    "additionalProperties": false,
+    "properties": {
+      "end": {
+        "minimum": 0,
+        "title": "End",
+        "type": "integer"
+      },
+      "start": {
+        "minimum": 0,
+        "title": "Start",
+        "type": "integer"
+      },
+      "text": {
+        "title": "Text",
+        "type": "string"
+      }
+    },
+    "required": [
+      "start",
+      "end",
+      "text"
+    ],
+    "title": "Span",
+    "type": "object"
+  },
+  "SpeakingEvidence": {
+    "$defs": {
+      "Outcome": {
+        "enum": [
+          "correct",
+          "incorrect",
+          "absent",
+          "assisted",
+          "uncertain",
+          "invalid_prompt"
+        ],
+        "title": "Outcome",
+        "type": "string"
+      },
+      "Span": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Span",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "evidence": {
+        "items": {
+          "$ref": "#/$defs/Span"
+        },
+        "title": "Evidence",
+        "type": "array"
+      },
+      "feedback": {
+        "default": "",
+        "title": "Feedback",
+        "type": "string"
+      },
+      "model_version": {
+        "default": "mock-v1",
+        "title": "Model Version",
+        "type": "string"
+      },
+      "opportunity_id": {
+        "title": "Opportunity Id",
+        "type": "string"
+      },
+      "outcome": {
+        "$ref": "#/$defs/Outcome"
+      },
+      "rubric_version": {
+        "default": "1.1.0",
+        "title": "Rubric Version",
+        "type": "string"
+      },
+      "sense_id": {
+        "title": "Sense Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "opportunity_id",
+      "sense_id",
+      "outcome"
+    ],
+    "title": "SpeakingEvidence",
+    "type": "object"
+  },
+  "SyncOperation": {
+    "additionalProperties": false,
+    "properties": {
+      "client_time": {
+        "format": "date-time",
+        "title": "Client Time",
+        "type": "string"
+      },
+      "device_id": {
+        "title": "Device Id",
+        "type": "string"
+      },
+      "expected_revision": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Expected Revision"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "kind": {
+        "title": "Kind",
+        "type": "string"
+      },
+      "payload": {
+        "additionalProperties": true,
+        "title": "Payload",
+        "type": "object"
+      },
+      "resource_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Resource Id"
+      }
+    },
+    "required": [
+      "id",
+      "device_id",
+      "kind",
+      "payload",
+      "client_time"
+    ],
+    "title": "SyncOperation",
+    "type": "object"
+  },
+  "SyncRequest": {
+    "$defs": {
+      "SyncOperation": {
+        "additionalProperties": false,
+        "properties": {
+          "client_time": {
+            "format": "date-time",
+            "title": "Client Time",
+            "type": "string"
+          },
+          "device_id": {
+            "title": "Device Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expected Revision"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          },
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Resource Id"
+          }
+        },
+        "required": [
+          "id",
+          "device_id",
+          "kind",
+          "payload",
+          "client_time"
+        ],
+        "title": "SyncOperation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Cursor"
+      },
+      "operations": {
+        "items": {
+          "$ref": "#/$defs/SyncOperation"
+        },
+        "maxItems": 100,
+        "title": "Operations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "operations"
+    ],
+    "title": "SyncRequest",
+    "type": "object"
+  },
+  "Token": {
+    "$defs": {
+      "Span": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Span",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "lexeme_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Lexeme Ids",
+        "type": "array"
+      },
+      "sense_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Sense Ids",
+        "type": "array"
+      },
+      "span": {
+        "$ref": "#/$defs/Span"
+      }
+    },
+    "required": [
+      "id",
+      "span"
+    ],
+    "title": "Token",
+    "type": "object"
+  },
+  "TurnSubmit": {
+    "additionalProperties": false,
+    "properties": {
+      "audio_key": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Audio Key"
+      },
+      "expected_revision": {
+        "title": "Expected Revision",
+        "type": "integer"
+      },
+      "opportunity_id": {
+        "title": "Opportunity Id",
+        "type": "string"
+      },
+      "text": {
+        "maxLength": 4000,
+        "title": "Text",
+        "type": "string"
+      }
+    },
+    "required": [
+      "expected_revision",
+      "opportunity_id",
+      "text"
+    ],
+    "title": "TurnSubmit",
+    "type": "object"
+  },
+  "WritingCreate": {
+    "additionalProperties": false,
+    "properties": {
+      "cycle_id": {
+        "title": "Cycle Id",
+        "type": "string"
+      },
+      "revision_of": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Revision Of"
+      },
+      "text": {
+        "maxLength": 10000,
+        "minLength": 1,
+        "title": "Text",
+        "type": "string"
+      }
+    },
+    "required": [
+      "cycle_id",
+      "text"
+    ],
+    "title": "WritingCreate",
+    "type": "object"
+  },
+  "WritingEvidence": {
+    "$defs": {
+      "Span": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Span",
+        "type": "object"
+      },
+      "Validity": {
+        "enum": [
+          "unassisted",
+          "assisted",
+          "uncertain",
+          "invalid"
+        ],
+        "title": "Validity",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "content_score": {
+        "maximum": 2,
+        "minimum": 0,
+        "title": "Content Score",
+        "type": "integer"
+      },
+      "evidence": {
+        "items": {
+          "$ref": "#/$defs/Span"
+        },
+        "title": "Evidence",
+        "type": "array"
+      },
+      "feedback": {
+        "title": "Feedback",
+        "type": "string"
+      },
+      "model_version": {
+        "title": "Model Version",
+        "type": "string"
+      },
+      "rubric_version": {
+        "default": "1.1.0",
+        "title": "Rubric Version",
+        "type": "string"
+      },
+      "submission_id": {
+        "title": "Submission Id",
+        "type": "string"
+      },
+      "usage_score": {
+        "maximum": 2,
+        "minimum": 0,
+        "title": "Usage Score",
+        "type": "integer"
+      },
+      "validity": {
+        "$ref": "#/$defs/Validity",
+        "default": "unassisted"
+      }
+    },
+    "required": [
+      "submission_id",
+      "content_score",
+      "usage_score",
+      "feedback",
+      "model_version"
+    ],
+    "title": "WritingEvidence",
+    "type": "object"
+  }
+}
