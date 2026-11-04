@@ -13,6 +13,12 @@ This record describes the native lane. The coordinator's CI runs are the authori
 
 The structural audio case uses `structural-tone-sense`, never a Mandarin lesson. It requires `APP_ENV=test` and `ENABLE_STRUCTURAL_AUDIO=true`. A passed structural journey establishes transport and lifecycle behavior only.
 
+## Actual macOS evidence
+
+GitHub Actions [run 41791860517](https://github.com/ZiyFaw/language-learning/actions/runs/41791860517), integrated commit `21fde67`, built the native application with Xcode 16.4 on the iOS 18 simulator. All 18 unit tests passed, including rotating refresh concurrency, generated fixture decoding, UTF-16 boundaries, account isolation, cold-start cache hydration, and reserved-item activation ordering.
+
+The full four-module structural cycle, speaking early termination, writing worker assessment and large Dynamic Type UI journeys passed against real FastAPI/PostgreSQL. The overall job failed: settings automation tapped a SwiftUI row wrapper instead of the nested native switch; a progress-header selector mismatched automatic uppercase rendering; the first async assertion failure leaked work into later tests. Commit `9d7c365` fixes these test interactions and contains async failures, retaining all original server assertions and adding progress-scope checks. A new integrated run of the latest source remains required. This run did not verify subsequent local-recording retention or interrupted-conversation recovery changes.
+
 ## External verification gates
 
 - A successful macOS Xcode build/test run of the final integrated commit is required. CI initially exposed generated Swift identifier errors; these are owned and corrected by the contract generator, not by hand-editing generated code.
