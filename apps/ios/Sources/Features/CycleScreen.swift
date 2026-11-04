@@ -13,7 +13,7 @@ struct CycleScreen:View {
                 Section("Learning scope") { Text(cycle.scopeLabel);Text("This cycle uses your choices from revision \(cycle.preferenceRevision).").font(.caption) }
                 Section("Introduction") {
                     Text(entry?.form ?? cycle.senseId).font(.largeTitle)
-                    Text(entry?.pronunciations.joined(separator:" · ") ?? "")
+                    if model.preferences.pinyinEnabled { Text(entry?.pronunciations.joined(separator:" · ") ?? "") }
                     Text(entry?.senses.first(where:{$0.id==cycle.senseId})?.meaning ?? "")
                     if let text=raw["introduction"]["example"].string { Text(text) }
                     Button("Hear pronunciation",systemImage:"speaker.wave.2") { if let entry { model.audio.dictionaryPronunciation(entry.form) } }
