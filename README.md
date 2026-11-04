@@ -42,11 +42,14 @@ make test-domain
 export SYSTEM_DATABASE_URL="postgresql+psycopg://learner:local-development-only@127.0.0.1:55432/language_learning"
 export TEST_DATABASE_URL="$SYSTEM_DATABASE_URL"
 make test-api
+uv run pytest tests/system -q
 make check
 ```
 
 API and system tests require **both** `SYSTEM_DATABASE_URL` and `TEST_DATABASE_URL` pointing to a disposable PostgreSQL database. Without the required system variable, some local tests skip; a skipped suite is not successful API verification. CI rejects skipped required system journeys. Never point test/reset commands at learner data. See [the execution board](docs/engineering/board.md), [acceptance checklist](docs/engineering/acceptance-checklist.md), and [external blockers](docs/engineering/blockers.md) for actual status. A passing Python suite does not establish a native build, physical-device audio quality or real AI grading quality.
 
-Current recorded evidence: 192 Python tests passed with real PostgreSQL and zero skips, three admin tests passed, and Terraform validation plus four mock plans passed. Container readiness as uid10001 and an isolated local restore also passed. The current Python regression suite is green; native compilation and all18 native unit tests passed, while integrated UI journey failures are still being fixed. These are historical, bounded checks; see the timestamped execution board for current status.
+Integration source `d907289ee14271ea5ca96d91e2849e713d4eeac2` passed **246 Python tests with real PostgreSQL and zero skips in 45.737 seconds**, including the representative-data 0001→0004→0008 migration/backfill regression. Seven admin tests, TypeScript/Vite build, ten current-API browser checks, Terraform runtime/bootstrap validation and five mocked checks, a zero-known-vulnerability audit, and five HTTP storage-emulator checks passed. The built image ran as uid10001 with readiness ready. A populated 35-table local restore at migration 0008 passed with full-row fingerprints and an unchanged source.
+
+Current runtime-source macOS [CI run 41840732600](https://github.com/ZiyFaw/language-learning/actions/runs/41840732600) is in progress; Python/admin/infrastructure jobs passed and iOS remains pending. The previous completed run 41837509029 passed 21 native units and 8 of 9 UI journeys, exposing a backend cycle-state defect now fixed in source. Fresh/repeated migrations and the representative-data upgrade regression passed in the full local suite. PR #1 remains a draft; final CI/review and merge are pending. See [the evidence ledger](docs/engineering/board.md) for exact sources, artifacts and limits.
 
 No public deployment is enabled by this repository. Infrastructure code prepares private staging and production; provisioning requires approved cloud access and budget. Human Mandarin review, held-out evaluation, accessibility/audio device checks and a delayed-retention pilot remain release gates.
