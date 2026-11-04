@@ -798,3 +798,39 @@ def test_expired_conversation_creation_receipt_preserves_only_resource_id(harnes
             )
             == 1
         )
+
+
+def test_retention_skips_busy_accounts_and_retries(harness):
+    from concurrent.futures import ThreadPoolExecutor
+    from copy import deepcopy
+
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.request("POST", "/v1/conversations", {"mode": "guided", "cycle_id": cycle["id"]})
+    conversation = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": conversation["revision"],
+            "opportunity_id": conversation["opportunity_id"],
+            "text": "喜欢 private source",
+        },
+    )
+    actor = Identity(harness.subject, frozenset())
+
+    def sweep():
+        with harness.app.state.sessions.begin() as session:
+            expire_retained_data(session)
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with harness.app.state.sessions.begin() as session:
+            session.scalar(select(Account).where(Account.id == actor.id).with_for_update())
+            row = session.get(ConversationRow, conversation["id"])
+            state = deepcopy(row.state)
+            state["turns"][0]["at"] = (now() - timedelta(days=31)).isoformat()
+            row.state = state
+            pool.submit(sweep).result(timeout=10)
+        pool.submit(sweep).result(timeout=10)
+    with harness.app.state.sessions() as session:
+        state = session.get(ConversationRow, conversation["id"]).state
+        assert "private source" not in json.dumps(state)
