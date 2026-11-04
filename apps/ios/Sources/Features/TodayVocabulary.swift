@@ -32,9 +32,12 @@ struct TodayView:View {
                 Section("New vocabulary") {
                     let candidates=model.plan["candidates"].array.compactMap { try? $0.decode(Lexeme.self) }
                     if candidates.isEmpty { Text("No suitable new content is ready. Continue existing work or try free conversation.") }
-                    ForEach(candidates) { lexeme in
-                        if let sense=lexeme.senses.first {
-                            AsyncButton(title:"Learn \(lexeme.form) · \(sense.meaning)") { await model.start(senseID:sense.id);showCycle=model.activeCycle != nil }
+                    ForEach(Array(model.plan["work"].array.filter { $0["kind"].string=="new" }.enumerated()),id:\.offset) { _,work in
+                        if let senseID=work["sense_id"].string,let lexeme=candidates.first(where:{$0.senses.contains(where:{$0.id==senseID})}),let sense=lexeme.senses.first(where:{$0.id==senseID}) {
+                            VStack(alignment:.leading) {
+                                AsyncButton(title:"Learn \(lexeme.form) · \(sense.meaning)") { await model.start(senseID:senseID);showCycle=model.activeCycle != nil }
+                                Text("About \(max(1,(work["estimated_seconds"].int ?? 60)/60)) minutes in this sitting").font(.caption)
+                            }
                         }
                     }
                 }

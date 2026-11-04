@@ -15,6 +15,8 @@ struct ComprehensionScreen:View {
     @State private var pending=false
     @State private var speed:Float=1
     @State private var replayCount=0
+    var currentQuestions:[ContentAsset.Question] { (try? attempt["questions"].decode([ContentAsset.Question].self)) ?? asset?.questions ?? [] }
+    var answerKey:String { "answers:"+(attempt["id"].string ?? storageKey) }
     var storageKey:String { "item:\(cycle.id):\(skill.rawValue):\(slot)" }
     var body:some View {
         ScrollView {
@@ -27,8 +29,9 @@ struct ComprehensionScreen:View {
                         HStack {
                             AsyncButton(title:played ? "Replay audio" : "Play audio") { await model.perform {
                                 guard let key=asset.audioKey else { throw APIProblem(code:"audio_unavailable",message:"This development asset has no reviewed Mandarin audio. Listening remains pending.",retryable:false,status:0) }
-                                let url=try await model.api.fetchMedia(key);try model.audio.play(url);model.audio.playbackSpeed(speed);played=true;replayCount+=1
-                                try model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)")
+                                let url=try await model.api.fetchMedia(key);try model.audio.play(url);model.audio.playbackSpeed(speed);if played { replayCount+=1 }
+                                try model.local.put(replayCount,for:"replays:\(attempt["id"].string ?? storageKey)")
+
                             } }
                             Button("Pause audio") { model.audio.pausePlayback() }
                         }.buttonStyle(.bordered)
@@ -40,13 +43,13 @@ struct ComprehensionScreen:View {
                         AsyncButton(title:"Continue with replacement") { await replacement() }
                     } else {
                         if skill == .reading || played {
-                            ForEach(Array(asset.questions.prefix(3).enumerated()),id:\.element.id) { index,question in
+                            ForEach(Array(currentQuestions.prefix(3).enumerated()),id:\.element.id) { index,question in
                                 VStack(alignment:.leading,spacing:8) {
                                     Text(question.prompt).font(.headline)
                                     ForEach(Array(question.options.enumerated()),id:\.offset) { option,text in
-                                        Button { answers[index]=option;try? model.local.put(answers,for:"answers:\(storageKey)") } label: {
+                                        Button { answers[index]=option;try? model.local.put(answers,for:answerKey) } label: {
                                             HStack(alignment:.top) { Image(systemName:answers[index]==option ? "checkmark.circle.fill" : "circle");Text(text);Spacer() }.padding(8)
-                                        }.buttonStyle(.plain).disabled(attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")")
+                                        }.buttonStyle(.plain).disabled(attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")").accessibilityIdentifier("answer-\(index)-\(option)")
                                     }
                                 }
                             }
@@ -62,7 +65,7 @@ struct ComprehensionScreen:View {
                     }
                     if pending {
                         Notice(text:"Submission saved on this device. The canonical result is pending synchronization.",symbol:"arrow.triangle.2.circlepath")
-                        Text("Provisional: \(zip(answers,asset.questions).filter { $0.0 == $0.1.answer }.count) of 3 correct. This does not grant mastery.")
+                        Text("Provisional: \(zip(answers,currentQuestions).filter { $0.0 == $0.1.answer }.count) of 3 correct. This does not grant mastery.")
                         AsyncButton(title:slot<2 ? "Continue downloaded practice" : "Finish offline practice") { await next() }
                     }
                     AsyncButton(title:"Download module for offline practice") { await downloadModule() }
@@ -72,6 +75,9 @@ struct ComprehensionScreen:View {
         }.navigationTitle(skill.title)
         .task { speed=Float(model.preferences.audioSpeed);slot=(try? model.local.get(Int.self,for:"position:\(cycle.id):\(skill.rawValue)")) ?? 0;await load() }
         .onDisappear { model.audio.stopAll() }
+        .onReceive(model.audio.$playbackFinished) { finished in
+            if finished,skill == .listening,asset != nil { played=true;try? model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)") }
+        }
         .alert("Open assistance?",isPresented:$warning) {
             Button("Cancel",role:.cancel) {}
             Button("Continue") { Task { await reveal() } }
@@ -80,13 +86,18 @@ struct ComprehensionScreen:View {
     }
     func downloadModule() async {
         await model.perform {
-            let data=try await model.api.request("/v1/cycles/\(cycle.id)")
-            let assets=data["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
-            guard assets.count>=3 else { throw APIProblem(code:"content_unavailable",message:"This module has insufficient eligible items for a download.",retryable:false,status:0) }
-            for (index,item) in assets.prefix(3).enumerated() {
+            for index in 0..<3 {
                 let cacheKey="item:\(cycle.id):\(skill.rawValue):\(index)"
-                if (try model.local.get(JSON.self,for:cacheKey)) == nil {
-                    let started=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(item.id),"slot":.number(Double(index))]))
+                let data=try await model.api.request("/v1/cycles/\(cycle.id)")
+                let all=data["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }
+                let item:ContentAsset
+                if let reserved=try model.local.get(JSON.self,for:cacheKey),let existing=all.first(where:{$0.id==reserved["asset_id"].string}) {
+                    item=existing
+                } else {
+                    let eligible=data["eligible_assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
+                    guard let fresh=eligible.first else { throw APIProblem(code:"content_unavailable",message:"No unseen content family is available. Completed work is preserved.",retryable:false,status:0) }
+                    item=fresh
+                    let started=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(item.id),"slot":.number(Double(index)),"question_language":.string(model.preferences.questionLanguage)]))
                     try model.local.put(started,for:cacheKey)
                 }
                 try model.local.put(item,for:"asset:\(item.id)")
@@ -103,20 +114,23 @@ struct ComprehensionScreen:View {
             } else {
                 let cycleData=try await model.api.cached("/v1/cycles/\(cycle.id)")
                 let available=cycleData["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
-                let selected=preferredID.flatMap { id in available.first { $0.id==id } } ?? (available.indices.contains(slot) ? available[slot] : nil)
+                let eligible=cycleData["eligible_assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
+                let selected:ContentAsset?
+                if let preferredID { selected=available.first { $0.id==preferredID } }
+                else { selected=eligible.first }
                 guard let selected else { asset=nil;return }
                 asset=selected
-                attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot))]))
+                attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot)),"question_language":.string(model.preferences.questionLanguage)]))
                 try model.local.put(selected,for:"asset:\(selected.id)")
             }
             try model.local.put(attempt,for:storageKey)
             if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
-            answers=(try model.local.get([Int?].self,for:"answers:\(storageKey)")) ?? [nil,nil,nil]
+            answers=(try model.local.get([Int?].self,for:answerKey)) ?? [nil,nil,nil]
             assisted=attempt["assisted"].bool ?? false
+            replayCount=(try model.local.get(Int.self,for:"replays:\(attempt["id"].string ?? storageKey)")) ?? 0
             played=(try model.local.get(Bool.self,for:"played:\(attempt["id"].string ?? storageKey)")) ?? false
             if skill == .listening,model.preferences.autoplayAudio,!played,!assisted,let audio=asset?.audioKey {
-                try model.audio.play(try await model.api.fetchMedia(audio));model.audio.playbackSpeed(speed);played=true
-                try model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)")
+                try model.audio.play(try await model.api.fetchMedia(audio));model.audio.playbackSpeed(speed)
             }
         }
     }
@@ -124,7 +138,7 @@ struct ComprehensionScreen:View {
         guard let id=attempt["id"].string else { return }
         do {
             // Fixed attempt-specific key prevents repeated taps/offline replay from rewriting the first answer.
-            attempt=try await model.api.mutate("/v1/attempts/\(id)/answers",body:.object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"answers":.array(answers.map { $0.map { .number(Double($0)) } ?? .null })]),key:"answer-\(id)")
+            attempt=try await model.api.mutate("/v1/attempts/\(id)/answers",body:.object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"answers":.array(answers.map { $0.map { .number(Double($0)) } ?? .null }),"replay_count":.number(Double(replayCount)),"playback_speed":.number(Double(speed))]),key:"answer-\(id)")
             try model.local.put(attempt,for:storageKey);pending=false
             if let asset { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("consumed")]),key:"consumed-"+id) }
             _=try await model.refreshCycle(cycle.id)

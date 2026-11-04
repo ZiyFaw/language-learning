@@ -3,7 +3,7 @@
 import re
 from collections.abc import Iterable
 from packages.contracts import Span, SpeakingEvidence, WritingEvidence, Outcome, Validity
-from .types import InvalidEvidence
+from .types import InvalidEvidence, FreeFeedback
 
 
 def utf16_length(text: str) -> int:
@@ -49,6 +49,32 @@ def validate_speaking(
     if evidence.outcome == Outcome.correct and not evidence.evidence:
         raise InvalidEvidence("Correct speaking requires attributable spans")
     return evidence
+
+
+def validate_free_feedback(text: str, feedback: FreeFeedback, context: dict) -> FreeFeedback:
+    """Ground informal observations in exact utterance spans and the provided catalog."""
+    catalog = context.get("sense_catalog", {})
+    seen = set()
+    for observation in feedback.practiced_senses:
+        sense = catalog.get(observation.sense_id)
+        if not sense or observation.sense_id in seen:
+            raise InvalidEvidence("Unrecognized or duplicate practiced sense")
+        validate_spans(text, [observation.evidence])
+        if not any(form and form in observation.evidence.text for form in sense.get("forms", [])):
+            raise InvalidEvidence("Practiced sense is not present in its quoted evidence")
+        seen.add(observation.sense_id)
+    for correction in feedback.corrections:
+        validate_spans(text, [correction.evidence])
+    intensity = context.get("correction_intensity", "normal")
+    if intensity not in {"none", "low", "normal", "high"}:
+        raise InvalidEvidence("Unknown correction intensity")
+    if intensity == "none":
+        feedback.corrections = []
+    elif intensity == "low":
+        feedback.corrections = [c for c in feedback.corrections if c.severity == "meaning"][:1]
+    elif intensity == "normal":
+        feedback.corrections = feedback.corrections[:2]
+    return feedback
 
 
 def unfamiliar_terms(text: str, allowed: Iterable[str]) -> list[str]:

@@ -264,6 +264,7 @@ class AttemptCreate(Wire):
     asset_id: str
     slot: int = Field(ge=0, le=2)
     question_language: str | None = Field(default=None, min_length=2, max_length=16)
+    reserve_only: bool = False
 
 
 class AnswerSubmit(Wire):
@@ -275,6 +276,11 @@ class AnswerSubmit(Wire):
 
 class RevisionAction(Wire):
     expected_revision: int = Field(ge=0)
+
+
+class AttemptActivate(RevisionAction):
+    question_language: str | None = Field(default=None, min_length=2, max_length=16)
+    preference_revision: int | None = Field(default=None, ge=0)
 
 
 class SpeakingEvidence(Wire):
@@ -307,7 +313,7 @@ class ConversationCreate(Wire):
     mode: Literal["guided", "free"]
     cycle_id: str | None = None
     sense_id: str | None = None
-    correction_intensity: Literal["low", "normal", "high"] = "normal"
+    correction_intensity: Literal["none", "low", "normal", "high"] = "normal"
     duration_seconds: int = Field(default=480, ge=30, le=1800)
 
 

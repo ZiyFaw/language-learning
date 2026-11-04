@@ -39,7 +39,7 @@ struct ConversationScreen:View {
                 }
                 if conversation == .null {
                     Text(mode=="free" ? "Let the tutor suggest a topic from your recent learning." : "Use the target meaning independently in three distinct opportunities.")
-                    Picker("Correction intensity",selection:$correction) { Text("Light").tag("low");Text("Normal").tag("normal");Text("Detailed").tag("high") }
+                    Picker("Correction intensity",selection:$correction) { Text("None").tag("none");Text("Light").tag("low");Text("Normal").tag("normal");Text("Detailed").tag("high") }
                     Stepper("Session: \(minutes) minutes",value:$minutes,in:1...30)
                     AsyncButton(title:"Start conversation") { await start() }.buttonStyle(.borderedProminent).disabled(!model.api.online || !model.preferences.aiConsent)
                 } else {
@@ -53,13 +53,20 @@ struct ConversationScreen:View {
                         else {
                             ForEach(conversation["summary"]["corrections"].array.compactMap(\.string),id:\.self) { Text($0) }
                             ForEach(conversation["summary"]["sense_ids"].array.compactMap(\.string),id:\.self) { senseID in
-                                if let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) { NavigationLink("Review \(entry.form)") { LexemeScreen(entry:entry) } }
+                                if let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) {
+                                    NavigationLink("Review \(entry.form)") { LexemeScreen(entry:entry) }
+                                    AsyncButton(title:"Collect \(entry.form)") { await model.perform {
+                                        guard let id=conversation["id"].string else { return }
+                                        _=try await model.api.mutate("/v1/conversations/\(id)/collect",body:.object(["sense_id":.string(senseID)]))
+                                        model.message="Vocabulary saved from this conversation."
+                                    } }
+                                }
                             }
                         }
                         if mode=="free" { Button("Start another conversation") { conversation = .null;try? model.local.put(JSON.null,for:key) } }
                     } else {
                         if conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
-                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
+                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent && conversation["state"].string == "active",working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
                         if recording != nil {
                             AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online)
                             Button("Delete recording",role:.destructive) { model.audio.discardRecording();recording=nil }
@@ -98,6 +105,7 @@ struct ConversationScreen:View {
     }
     func start() async {
         await model.perform {
+            if try model.local.pending(includeBlocked:true).contains(where:{$0.path=="/v1/conversations"}) { throw APIProblem(code:"pending_creation",message:"A conversation start is awaiting synchronization. Reconnect before starting another.",retryable:true,status:0) }
             conversation=try await model.api.mutate("/v1/conversations",body:.object(["mode":.string(mode),"cycle_id":cycle.map { .string($0.id) } ?? .null,"sense_id":cycle.map { .string($0.senseId) } ?? .null,"correction_intensity":.string(correction),"duration_seconds":.number(Double(minutes*60))]))
             try model.local.put(conversation,for:key)
         }
@@ -179,7 +187,7 @@ struct WritingScreen:View {
                         Text(assessment["feedback"].string ?? "")
                         Text("Your first result remains unchanged if you revise.").font(.caption)
                         Button("Write a separate revision") { revisionOf=submission["id"].string;submission = .null;try? model.local.saveDraft(id:key,text:text) }
-                        NavigationLink("Report assessment problem") { ReportScreen(resourceID:submission["id"].string ?? "",kind:"assessment") }
+                        if let assessmentID=submission["assessment_id"].string { NavigationLink("Report assessment problem") { ReportScreen(resourceID:assessmentID,kind:"assessment") } }
                     }
                 }
             }

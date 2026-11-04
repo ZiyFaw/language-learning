@@ -99,12 +99,18 @@ public struct Asset_OutputWire: Codable, Sendable {
 public struct AssetImportBodyWire: Codable, Sendable {
  public var `asset`: Asset_InputWire
 }
+public struct AttemptActivateWire: Codable, Sendable {
+ public var `expected_revision`: Int
+ public var `question_language`: String?
+ public var `preference_revision`: Int?
+}
 public struct AttemptCreateWire: Codable, Sendable {
  public var `cycle_id`: String
  public var `skill`: SkillWire
  public var `asset_id`: String
  public var `slot`: Int
  public var `question_language`: String?
+ public var `reserve_only`: Bool?
 }
 public struct AttemptViewWire: Codable, Sendable {
  public var `id`: String
@@ -116,6 +122,10 @@ public struct AttemptViewWire: Codable, Sendable {
  public var `state`: String
  public var `assisted`: Bool
  public var `canonical`: Bool
+ public var `question_language`: String
+ public var `questions`: [QuestionWire]
+ public var `replay_count`: Int
+ public var `playback_speed`: Double
  public var `answers`: [Int?]?
  public var `score`: ScoreWire?
 }
@@ -177,6 +187,8 @@ public struct CycleViewWire: Codable, Sendable {
  public var `results`: [ModuleResultWire]
  public var `result`: [String: WireValue]?
  public var `assets`: [Asset_OutputWire]
+ public var `eligible_assets`: [Asset_OutputWire]?
+ public var `seen_family_ids`: [String]?
  public var `introduction`: [String: WireValue]?
 }
 public struct DiagnosticAnswerBodyWire: Codable, Sendable {
@@ -524,6 +536,7 @@ public struct WritingViewWire: Codable, Sendable {
  public var `cycle_id`: String
  public var `state`: String
  public var `job_id`: String?
+ public var `assessment_id`: String?
  public var `revision_of`: String?
  public var `assessment`: WritingEvidenceWire?
 }

@@ -77,6 +77,7 @@ import UserNotifications
     func start(senseID:String,reviewSkill:Skill?=nil) async {
         guard !preferences.paused,!preferencePending else { message="Synchronize your selected modules before starting a new cycle."; return }
         await perform {
+            if try self.local.pending(includeBlocked:true).contains(where:{$0.path=="/v1/cycles"}) { throw APIProblem(code:"pending_creation",message:"A cycle start is awaiting synchronization. Reconnect before creating another.",retryable:true,status:0) }
             let cycle=try await self.api.mutate("/v1/cycles",body:.object(["sense_id":.string(senseID),"expected_preference_revision":.number(Double(self.preferences.revision)),"review_skill":reviewSkill.map { .string($0.rawValue) } ?? .null]))
             try self.local.put(cycle,for:"active-cycle"); self.activeCycle=cycle
         }

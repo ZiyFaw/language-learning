@@ -11,6 +11,7 @@ import Network
     private let monitor=NWPathMonitor()
     private var inFlight=Set<String>()
     private var flushing=false
+    private var retryTask:Task<Void,Never>?
     init(authentication: Authentication, store: LocalStore) {
         self.authentication=authentication; self.store=store
         let configured=Bundle.main.object(forInfoDictionaryKey:"APIBaseURL") as? String ?? ""
@@ -21,8 +22,15 @@ import Network
         } }
         monitor.start(queue:DispatchQueue(label:"learning.network"))
         refreshPending()
+        retryTask=Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for:.seconds(5)) } catch { return }
+                guard let self else { return }
+                await self.flush()
+            }
+        }
     }
-    deinit { monitor.cancel() }
+    deinit { monitor.cancel();retryTask?.cancel() }
     func request(_ path:String) async throws -> JSON { try await request("GET",path) }
     func mutate(_ path:String,body:JSON,key:String?=nil) async throws -> JSON { try await mutate("POST",path,body:body,key:key) }
     func request(_ method:String,_ path:String,body:JSON?=nil,key:String?=nil) async throws -> JSON {
@@ -99,7 +107,13 @@ import Network
         #if !DEBUG
         guard url.scheme=="https" else { throw URLError(.secureConnectionFailed) }
         #endif
-        let (data,response)=try await URLSession.shared.data(from:url)
+        var mediaRequest=URLRequest(url:url)
+        if descriptor["requires_authorization"].bool==true {
+            guard url.scheme==baseURL.scheme,url.host==baseURL.host,url.port==baseURL.port else { throw URLError(.userAuthenticationRequired) }
+            mediaRequest.setValue("Bearer \(try await authentication.accessToken())",forHTTPHeaderField:"Authorization")
+        }
+        guard account==authentication.account,account==store.account else { throw URLError(.cancelled) }
+        let (data,response)=try await URLSession.shared.data(for:mediaRequest)
         guard account==authentication.account,account==store.account,(response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cannotLoadFromNetwork) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
     }
@@ -116,15 +130,17 @@ import Network
         guard account==authentication.account,account==store.account,(response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cancelled) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
     }
-    func uploadAudio(_ url:URL,conversationID:String) async throws -> String {
+    func uploadAudio(_ url:URL,conversationID:String) async throws -> String { try await uploadAudio(url,resourcePath:"conversations/"+conversationID) }
+    func uploadDiagnosticAudio(_ url:URL,diagnosticID:String) async throws -> String { try await uploadAudio(url,resourcePath:"diagnostic/"+diagnosticID) }
+    private func uploadAudio(_ url:URL,resourcePath:String) async throws -> String {
         let data=try Data(contentsOf:url)
         guard data.count<=8_388_608 else { throw APIProblem(code:"recording_too_large",message:"Please record a shorter response.",retryable:false,status:413) }
         let requestAccount=authentication.account
         guard requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Wait for your account to finish loading.",retryable:false,status:409) }
-        let uploadCacheKey="audio-upload:"+conversationID+":"+url.lastPathComponent
+        let uploadCacheKey="audio-upload:"+resourcePath+":"+url.lastPathComponent
         let uploadKey=(try store.get(String.self,for:uploadCacheKey)) ?? UUID().uuidString
         try store.put(uploadKey,for:uploadCacheKey)
-        var request=URLRequest(url:baseURL.appendingPathComponent("v1/conversations/\(conversationID)/audio"))
+        var request=URLRequest(url:baseURL.appendingPathComponent("v1/\(resourcePath)/audio"))
         request.httpMethod="POST"; request.timeoutInterval=60
         request.setValue("Bearer \(try await authentication.accessToken())",forHTTPHeaderField:"Authorization")
         guard requestAccount==authentication.account,requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Account changed before upload.",retryable:false,status:409) }
