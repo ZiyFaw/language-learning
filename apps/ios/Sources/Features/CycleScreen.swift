@@ -28,7 +28,7 @@ struct CycleScreen:View {
                         let result=raw["results"].array.first { $0["skill"].string==skill.rawValue }
                         Button { selected=skill } label: {
                             HStack { Label(skill.title,systemImage:skill.symbol);Spacer();Text(result?["terminal"].bool==true ? "Assessed" : "Continue").foregroundStyle(.secondary) }
-                        }.disabled(!introductionSeen || previousPending(skill,cycle:cycle))
+                        }.disabled(!introductionSeen || previousPending(skill,cycle:cycle)).accessibilityIdentifier("cycle-module-\(skill.rawValue)")
                     }
                 }
                 if raw["result"] != .null { Section("Result for \(cycle.scopeLabel)") { ResultSummary(result:raw["result"]);Text("An immediate result is separate from delayed retention.").font(.caption) } }

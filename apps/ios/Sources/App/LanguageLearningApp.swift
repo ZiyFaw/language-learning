@@ -4,7 +4,18 @@ import SwiftUI
     @State private var model:AppModel?
     private let storageFailure:String?
     init() {
-        do { let store=try LocalStore();_model=State(initialValue:AppModel(local:store));storageFailure=nil }
+        do {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--uitesting"),let subject=ProcessInfo.processInfo.environment["LL_UI_SUBJECT"] {
+                Keychain.clear();try Keychain.save(.init(subject:"development|"+subject,accessToken:"dev:"+subject,expiresAt:Date().addingTimeInterval(86400)))
+            }
+            #endif
+            let store=try LocalStore()
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--uitesting") { try store.put(true,for:"onboarded") }
+            #endif
+            _model=State(initialValue:AppModel(local:store));storageFailure=nil
+        }
         catch { _model=State(initialValue:nil);storageFailure="Local storage could not open. Free device storage and reopen the app. Practice is disabled until data can be saved." }
     }
     var body:some Scene {

@@ -50,7 +50,13 @@ struct ConversationScreen:View {
                     if closed {
                         Notice(text:mode=="guided" ? "Practice ended. Earlier failed or assisted opportunities remain in your result." : "Conversation ended. Your formal mastery state is unchanged.",symbol:"checkmark.circle")
                         if let summary=conversation["summary"].string { Text(summary) }
-                        else { JSONDetails(value:conversation["summary"]) }
+                        else {
+                            ForEach(conversation["summary"]["corrections"].array.compactMap(\.string),id:\.self) { Text($0) }
+                            ForEach(conversation["summary"]["sense_ids"].array.compactMap(\.string),id:\.self) { senseID in
+                                if let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) { NavigationLink("Review \(entry.form)") { LexemeScreen(entry:entry) } }
+                            }
+                        }
+                        if mode=="free" { Button("Start another conversation") { conversation = .null;try? model.local.put(JSON.null,for:key) } }
                     } else {
                         if conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
                         RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
@@ -61,7 +67,7 @@ struct ConversationScreen:View {
                         if !model.api.online { Notice(text:"Voice practice needs a connection. Recording is paused; no failure has been added.",symbol:"wifi.slash") }
                         #if DEBUG
                         DisclosureGroup("Development text transport") {
-                            TextField("Synthetic transcript",text:$manualText,axis:.vertical).textInputAutocapitalization(.never)
+                            TextField("Synthetic transcript",text:$manualText,axis:.vertical).textInputAutocapitalization(.never).accessibilityIdentifier("development-transcript")
                             AsyncButton(title:"Submit development transcript") { await send(text:manualText,audioKey:nil) }.disabled(manualText.isEmpty)
                             Text("Testing transport only. This is not a speech assessment.").font(.caption)
                         }
