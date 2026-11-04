@@ -66,10 +66,25 @@ final class LocalStore: @unchecked Sendable {
             try db.execute(sql:"INSERT OR IGNORE INTO outbox(id,method,path,payload,created,retry_at,owner) VALUES(?,?,?,?,?,?,?)",arguments:[scoped("assist-"+attemptID),"POST","/v1/attempts/\(attemptID)/assistance",payload,Date().timeIntervalSince1970,0,account])
         }
     }
+    func stageActivation(attempt:JSON,cacheKey:String,questions:JSON,language:String,preferenceRevision:Int) throws -> JSON {
+        guard let id=attempt["id"].string,attempt["state"].string=="reserved" else { throw APIProblem(code:"invalid_activation",message:"This item is already started.",retryable:false,status:409) }
+        let revision=attempt["revision"].int ?? 0
+        var active=attempt.object
+        active["state"] = .string("active");active["revision"] = .number(Double(revision+1));active["questions"] = questions
+        active["question_language"] = .string(language);active["preference_revision"] = .number(Double(preferenceRevision));active["pending_activation"] = .bool(true)
+        let body:JSON = .object(["expected_revision":.number(Double(revision)),"question_language":.string(language),"preference_revision":.number(Double(preferenceRevision))])
+        let bytes=try Transport.encoder.encode(body)
+        let cached=try Transport.encoder.encode(JSON.object(active))
+        try database.write { db in
+            try db.execute(sql:"INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated",arguments:[scoped(cacheKey),cached,Date().timeIntervalSince1970])
+            try db.execute(sql:"INSERT INTO outbox(id,method,path,payload,created,retry_at,owner) VALUES(?,?,?,?,?,?,?)",arguments:[scoped("activate-"+id),"POST","/v1/attempts/\(id)/activate",bytes,Date().timeIntervalSince1970,0,account])
+        }
+        return .object(active)
+    }
     struct Pending: Sendable { let id: String; let method: String; let path: String; let body: JSON; let retries: Int; let blocked: Bool; let error: String? }
     func pending(includeBlocked: Bool = false) throws -> [Pending] {
         try database.read { db in
-            try Row.fetchAll(db, sql:"SELECT * FROM outbox WHERE owner=? AND (? OR blocked=0) AND (? OR retry_at<=?) ORDER BY created",arguments:[account,includeBlocked,includeBlocked,Date().timeIntervalSince1970]).map { row in
+            try Row.fetchAll(db, sql:"SELECT * FROM outbox WHERE owner=? AND (? OR blocked=0) AND (? OR retry_at<=?) ORDER BY rowid",arguments:[account,includeBlocked,includeBlocked,Date().timeIntervalSince1970]).map { row in
                 let bytes: Data=row["payload"]
                 let storedID:String=row["id"]
                 return Pending(id:String(storedID.dropFirst(namespace.count)),method:row["method"],path:row["path"],body:try JSONDecoder().decode(JSON.self,from:bytes),retries:row["retries"],blocked:row["blocked"],error:row["error"])

@@ -69,13 +69,22 @@ struct TextSpan: Codable, Equatable, Sendable {
     let start: Int
     let end: Int
     let text: String
-    static func selection(in text: String, range: NSRange) -> TextSpan? {
-        guard range.length > 0, let swiftRange = Range(range, in: text) else { return nil }
-        return .init(start: range.location, end: range.location + range.length, text: String(text[swiftRange]))
+    static func selection(in text:String,range:NSRange) -> TextSpan? {
+        let units=Array(text.utf16)
+        guard range.location>=0,range.length>0,range.location<=units.count,range.length<=units.count-range.location else { return nil }
+        let end=range.location+range.length
+        func boundary(_ index:Int) -> Bool {
+            guard index>0,index<units.count else { return true }
+            return !((0xD800...0xDBFF).contains(units[index-1]) && (0xDC00...0xDFFF).contains(units[index]))
+        }
+        guard boundary(range.location),boundary(end),let swiftRange=Range(range,in:text) else { return nil }
+        let selected=String(text[swiftRange])
+        guard selected.utf16.count==range.length else { return nil }
+        return .init(start:range.location,end:end,text:selected)
     }
-    func valid(in source: String) -> Bool {
-        guard start >= 0, end >= start, let range = Range(NSRange(location: start, length: end-start), in: source) else { return false }
-        return String(source[range]) == text
+    func valid(in source:String) -> Bool {
+        guard start>=0,end>start,let resolved=Self.selection(in:source,range:NSRange(location:start,length:end-start)) else { return false }
+        return resolved==self
     }
 }
 struct ContentAsset: Codable, Identifiable, Sendable {

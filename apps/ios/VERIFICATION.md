@@ -20,6 +20,6 @@ The structural audio case uses `structural-tone-sense`, never a Mandarin lesson.
 - Configured Cognito/Sign in with Apple authorization and refresh, real recognition/tutoring/synthesis/grading, qualified Mandarin-reviewed content and language-quality evaluation.
 - TestFlight signing/distribution, deployment privacy terms and production collection/retention disclosure review.
 
-## Remaining compatibility consideration
+## Download activation
 
-Downloaded receptive material currently reserves canonical attempt IDs and freezes their question-language snapshot. A distinction between reservation and first opening is needed if changing question language after a download must retarget unopened reserved items. The current client never rewrites an existing attempt or its answer history. This limitation is reported to the coordinator; it is not a passed product acceptance criterion.
+Downloads reserve canonical IDs without starting the questions. Opening a reserved item selects a reviewed downloaded locale against an acknowledged preference revision, then atomically queues activation and freezes the local snapshot. The outbox replays activation before answers for the same attempt. A pending preference change must synchronize before another reserved item is opened; started items retain their original language. Missing downloaded translations defer the item instead of silently changing its language.
