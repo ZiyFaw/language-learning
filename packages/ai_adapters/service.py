@@ -84,7 +84,7 @@ class AIService:
                     if response.status_code >= 400:
                         raise ProviderUnavailable("Provider rejected request")
                     return response
-                except (httpx.TimeoutException, httpx.NetworkError) as exc:
+                except httpx.TransportError as exc:
                     if attempt == 0:
                         await asyncio.sleep(0.05)
                         continue

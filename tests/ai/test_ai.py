@@ -302,6 +302,33 @@ def test_worker_success_timeout_and_duplicate_delivery():
     assert not store.done and store.retries[0][2] == "provider_unavailable"
 
 
+def test_http_protocol_disconnect_pauses_conversation_and_retries_durable_writing():
+    requests = []
+
+    def disconnected(request):
+        requests.append(request.url.path)
+        raise httpx.RemoteProtocolError("Server disconnected before response")
+
+    service = AIService(
+        AIConfig(provider="openai", api_key="test-placeholder"),
+        transport=httpx.MockTransport(disconnected),
+    )
+    engine, state = session()
+    state["context"]["sense_description"] = "catalog meaning"
+    engine.service = service
+    paused = submit(engine, state, "private learner response")
+    assert paused["state"] == "paused" and paused["last_error"] == "provider_unavailable"
+    assert paused["turns"] == [] and paused["payload_hashes"] == {}
+    assert paused["assessable"] == paused["successes"] == 0 and paused["score"] is None
+    assert len(requests) == 2  # One bounded retry, not an unhandled server error.
+
+    store = Store("private learner writing")
+    store.job["payload"]["sense_description"] = "catalog meaning"
+    assert run(WritingWorker(store, service).run_once())
+    assert store.done == [] and store.retries == [("j", "lease", "provider_unavailable")]
+    assert len(requests) == 4
+
+
 def test_eval_empty_and_mock_cannot_pass_release():
     assert rate(0, 0).rate is None
     rows = [
