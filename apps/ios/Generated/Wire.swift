@@ -201,6 +201,7 @@ public struct DiagnosticAnswerBodyWire: Codable, Sendable {
 }
 public struct DiagnosticBodyWire: Codable, Sendable {
  public var `self_report`: String
+ public var `start_from_zero`: Bool?
 }
 public struct ErrorWire: Codable, Sendable {
  public var `code`: String
