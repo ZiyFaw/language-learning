@@ -310,3 +310,23 @@ def test_audio_contract_limits_recognition_uncertainty_and_synthesis():
     assert not run(AIService().recognize(b"fixture", duration_seconds=1)).usable
     with pytest.raises(ProviderUnavailable):
         run(AIService().synthesize("你好"))
+
+
+def test_async_database_store_is_awaited():
+    class AsyncStore(Store):
+        async def claim(self, worker_id, lease_seconds=60):
+            return super().claim(worker_id, lease_seconds)
+
+        async def complete(self, job_id, lease, result):
+            super().complete(job_id, lease, result)
+
+        async def retry(self, job_id, lease, error_code):
+            super().retry(job_id, lease, error_code)
+
+    store = AsyncStore()
+    worker = WritingWorker(store, AIService())
+    assert run(worker.run_once())
+    assert len(store.done) == 1
+    store = AsyncStore("[timeout]")
+    assert run(WritingWorker(store, AIService()).run_once())
+    assert len(store.retries) == 1
