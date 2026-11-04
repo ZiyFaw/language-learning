@@ -197,7 +197,18 @@ def expire_retained_data(session, *, clock=None, media_store=None):
             if "started_at" in response and "turns" in response:
                 expired = expired or redact_conversation(response, cutoff) != response
         if expired:
-            row.response = EXPIRED_RECEIPT.copy()
+            receipt = EXPIRED_RECEIPT.copy()
+            # A new conversation's initial response identifies its canonical resource.
+            # Keep only its ID so clients can recover it without creating another session.
+            if (
+                isinstance(response, dict)
+                and response.get("id")
+                and "started_at" in response
+                and response.get("revision") == 0
+                and response.get("turns") == []
+            ):
+                receipt["id"] = response["id"]
+            row.response = receipt
     for row in session.scalars(select(DiagnosticRow).where(DiagnosticRow.at < cutoff)):
         row.evidence = {"state": "retention_expired"}
         row.state = "retention_expired"

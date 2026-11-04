@@ -740,3 +740,20 @@ def test_support_report_access_serializes_with_learner_erasure(harness, action):
     with harness.app.state.sessions() as session:
         assert session.get(ReportRow, report_id) is None
         assert not session.scalars(select(AuditRow).where(AuditRow.resource_id == report_id)).all()
+
+
+def test_expired_conversation_creation_receipt_preserves_only_resource_id(harness):
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    key = str(uuid4())
+    body = {"mode": "guided", "cycle_id": cycle["id"]}
+    first = harness.request("POST", "/v1/conversations", body, key=key)
+    with harness.app.state.sessions.begin() as session:
+        expire_retained_data(session, clock=now() + timedelta(days=31))
+    replay = harness.request("POST", "/v1/conversations", body, key=key)
+    assert replay == {"id": first["id"], "state": "receipt_expired", "effect_already_committed": True}
+    with harness.app.state.sessions() as session:
+        actor = Identity(harness.subject, frozenset())
+        assert session.scalar(select(func.count()).select_from(ConversationRow).where(
+            ConversationRow.account_id == actor.id
+        )) == 1
