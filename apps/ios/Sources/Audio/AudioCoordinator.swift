@@ -3,11 +3,12 @@ import AVFoundation
 import UIKit
 import CryptoKit
 
-@MainActor final class AudioCoordinator: NSObject, ObservableObject, AVAudioRecorderDelegate {
+@MainActor final class AudioCoordinator: NSObject, ObservableObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate {
     enum State: Equatable { case idle, playing, recording, paused, interrupted, denied, failed(String) }
     @Published var state:State = .idle
     @Published var recordingURL:URL?
     @Published var elapsed:TimeInterval=0
+    @Published var playbackFinished=false
     private var player:AVAudioPlayer?
     private var recorder:AVAudioRecorder?
     private var observers=[NSObjectProtocol]()
@@ -28,10 +29,10 @@ import CryptoKit
         stopAll()
         try AVAudioSession.sharedInstance().setCategory(.playback,mode:.spokenAudio)
         try AVAudioSession.sharedInstance().setActive(true)
-        player=try AVAudioPlayer(contentsOf:url); player?.prepareToPlay(); player?.play(); state = .playing
+        player=try AVAudioPlayer(contentsOf:url);player?.delegate=self;playbackFinished=false; player?.prepareToPlay(); player?.play(); state = .playing
     }
     func pausePlayback() { player?.pause(); state = .paused }
-    func replay() { player?.currentTime=0; player?.play(); state = .playing }
+    func replay() { playbackFinished=false;player?.currentTime=0; player?.play(); state = .playing }
     func playbackSpeed(_ speed:Float) { player?.enableRate=true; player?.rate=max(0.5,min(1.5,speed)) }
     func dictionaryPronunciation(_ text:String) {
         stopAll()
@@ -67,10 +68,13 @@ import CryptoKit
         // The conversation remains paused; this is never an incorrect response.
     }
     func stopAll() {
-        recorder?.stop();timer?.invalidate();timer=nil;player?.stop();speech.stopSpeaking(at:.immediate);state = .idle
+        playbackFinished=false;recorder?.stop();timer?.invalidate();timer=nil;player?.stop();speech.stopSpeaking(at:.immediate);state = .idle
         try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
     }
     func discardRecording() { if let recordingURL { try? FileManager.default.removeItem(at:recordingURL) };recordingURL=nil }
+    nonisolated func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool) {
+        Task { @MainActor in self.playbackFinished=flag;self.state = flag ? .idle : .failed("Audio playback did not finish. Retry without changing your result.") }
+    }
     nonisolated func audioRecorderDidFinishRecording(_ recorder:AVAudioRecorder,successfully flag:Bool) {
         Task { @MainActor in self.timer?.invalidate();self.timer=nil;self.state=flag ? .paused : .failed("Recording interrupted. Try again; no score was changed.") }
     }

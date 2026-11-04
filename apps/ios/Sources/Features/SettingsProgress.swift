@@ -139,9 +139,35 @@ struct ProgressScreen:View {
                     }
                 }
             }
+            Section("Exposure and assessment") {
+                ForEach(Array(model.progress["exposure_coverage"].array.enumerated()),id:\.offset) { _,entry in
+                    VStack(alignment:.leading) {
+                        Text(entry["sense_id"].string ?? "Meaning")
+                        Text("Served \(entry["served_count"].int ?? 0) · Exposed \(entry["exposed_count"].int ?? 0) · Assessed \(entry["assessed_count"].int ?? 0)").font(.caption)
+                    }
+                }
+            }
             Section("Coverage") {
-                JSONDetails(value:model.progress["frequency_coverage"])
-                JSONDetails(value:model.progress["hsk_coverage"])
+                ForEach(Array(model.progress["frequency_coverage"].array.enumerated()),id:\.offset) { _,dataset in
+                    VStack(alignment:.leading,spacing:6) {
+                        Text("\(dataset["dataset"].string ?? "Frequency dataset") · \(dataset["version"].string ?? "")").font(.headline)
+                        ForEach(dataset["selected_skill_coverage"].object.keys.sorted(),id:\.self) { band in
+                            let selected=dataset["selected_skill_coverage"][band]
+                            let all=dataset["all_four_skill_coverage"][band]
+                            Text("Top \(band): \(selected["known"].int ?? 0) / \(selected["total"].int ?? 0) selected-skill entries; \(all["known"].int ?? 0) across all four")
+                        }
+                        Text(dataset["denominator"].string ?? "Imported catalog coverage").font(.caption)
+                    }
+                }
+                ForEach(Array(model.progress["hsk_coverage"].array.enumerated()),id:\.offset) { _,edition in
+                    VStack(alignment:.leading,spacing:6) {
+                        Text("HSK \(edition["edition"].string ?? "Unmapped")").font(.headline)
+                        ForEach(edition["levels"].object.keys.sorted(),id:\.self) { level in
+                            let counts=edition["levels"][level]
+                            Text("\(level): \(counts["selected_skills_mastered"].int ?? 0) / \(counts["catalog_entries"].int ?? 0) selected-skill entries; \(counts["all_four_mastered"].int ?? 0) across all four")
+                        }
+                    }
+                }
                 Text("Coverage counts use the selected dataset and HSK edition. They are not proficiency certificates.").font(.caption)
             }
         }.navigationTitle("Progress").refreshable { await model.refresh() }
