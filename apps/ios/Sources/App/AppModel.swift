@@ -66,10 +66,10 @@ import UserNotifications
             await refresh()
         } catch { message="Settings are saved on this device and awaiting synchronization. \(error.localizedDescription)" }
     }
-    func start(senseID:String) async {
+    func start(senseID:String,reviewSkill:Skill?=nil) async {
         guard !preferences.paused,!preferencePending else { message="Synchronize your selected modules before starting a new cycle."; return }
         await perform {
-            let cycle=try await self.api.mutate("/v1/cycles",body:.object(["sense_id":.string(senseID),"expected_preference_revision":.number(Double(self.preferences.revision))]))
+            let cycle=try await self.api.mutate("/v1/cycles",body:.object(["sense_id":.string(senseID),"expected_preference_revision":.number(Double(self.preferences.revision)),"review_skill":reviewSkill.map { .string($0.rawValue) } ?? .null]))
             try self.local.put(cycle,for:"active-cycle"); self.activeCycle=cycle
         }
     }
@@ -81,7 +81,7 @@ import UserNotifications
     func cycleAction(_ action:String) async {
         guard let cycle=activeCycle,let id=cycle["id"].string else { return }
         await perform {
-            let result=try await self.api.mutate("/v1/cycles/\(id)/\(action)",body:.object(["expected_revision":.number(Double(cycle["revision"].int ?? 0))]))
+            let result=try await self.api.mutate("/v1/cycles/\(id)/\(action)",body:.object(action=="resume" ? ["expected_revision":.number(Double(cycle["revision"].int ?? 0)),"continue_original":.bool(true)] : ["expected_revision":.number(Double(cycle["revision"].int ?? 0))]))
             self.activeCycle=action=="stop" ? nil : result
             try self.local.put(self.activeCycle,for:"active-cycle")
         }

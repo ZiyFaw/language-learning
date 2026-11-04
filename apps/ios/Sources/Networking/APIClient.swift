@@ -99,16 +99,36 @@ import Network
         guard (response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cannotLoadFromNetwork) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
     }
+    func tutorSpeech(conversation:JSON) async throws -> URL {
+        guard let id=conversation["id"].string else { throw URLError(.badURL) }
+        let descriptor=try await mutate("/v1/conversations/\(id)/speech",body:.object(["expected_revision":.number(Double(conversation["revision"].int ?? 0))]),key:"speech-\(id)-\(conversation["revision"].int ?? 0)")
+        guard let key=descriptor["audio_key"].string,let raw=descriptor["url"].string,let url=URL(string:raw),let checksum=descriptor["checksum"].string else { throw URLError(.cannotParseResponse) }
+        #if !DEBUG
+        guard url.scheme=="https" else { throw URLError(.secureConnectionFailed) }
+        #endif
+        if let local=try store.mediaURL(key:key) { return local }
+        let account=authentication.account
+        let (data,response)=try await URLSession.shared.data(from:url)
+        guard account==authentication.account,account==store.account,(response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cancelled) }
+        return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
+    }
     func uploadAudio(_ url:URL,conversationID:String) async throws -> String {
         let data=try Data(contentsOf:url)
-        guard data.count<=10_485_760 else { throw APIProblem(code:"recording_too_large",message:"Please record a shorter response.",retryable:false,status:413) }
+        guard data.count<=8_388_608 else { throw APIProblem(code:"recording_too_large",message:"Please record a shorter response.",retryable:false,status:413) }
+        let requestAccount=authentication.account
+        guard requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Wait for your account to finish loading.",retryable:false,status:409) }
+        let uploadCacheKey="audio-upload:"+conversationID+":"+url.lastPathComponent
+        let uploadKey=(try store.get(String.self,for:uploadCacheKey)) ?? UUID().uuidString
+        try store.put(uploadKey,for:uploadCacheKey)
         var request=URLRequest(url:baseURL.appendingPathComponent("v1/conversations/\(conversationID)/audio"))
         request.httpMethod="POST"; request.timeoutInterval=60
         request.setValue("Bearer \(try await authentication.accessToken())",forHTTPHeaderField:"Authorization")
+        guard requestAccount==authentication.account,requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Account changed before upload.",retryable:false,status:409) }
         request.setValue("audio/mp4",forHTTPHeaderField:"Content-Type")
         request.setValue("true",forHTTPHeaderField:"X-Microphone-Consent")
-        request.setValue(UUID().uuidString,forHTTPHeaderField:"Idempotency-Key")
+        request.setValue(uploadKey,forHTTPHeaderField:"Idempotency-Key")
         let (result,response)=try await URLSession.shared.upload(for:request,from:data)
+        guard requestAccount==authentication.account,requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Account changed during upload. Reopen your own session.",retryable:false,status:409) }
         guard let http=response as? HTTPURLResponse,(200..<300).contains(http.statusCode) else { throw APIProblem(code:"audio_upload_pending",message:"Recording saved. Audio upload could not finish; retry while connected.",retryable:true,status:503) }
         let json=try JSONDecoder().decode(JSON.self,from:result)
         guard let key=json["audio_key"].string else { throw URLError(.cannotParseResponse) }

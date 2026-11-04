@@ -44,14 +44,15 @@ struct ConversationScreen:View {
                 } else {
                     if mode=="guided" { Text("Independent successes: \(conversation["success_count"].int ?? 0) / 3").font(.headline);Text("Assessable opportunities: \(conversation["assessable_count"].int ?? 0)").font(.caption) }
                     Text(conversation["prompt"].string ?? conversation["prompt"]["text"].string ?? "The tutor is preparing your next opportunity.").font(.title3)
-                    if let audio=conversation["audio_key"].string { AsyncButton(title:"Play tutor audio") { await model.perform { try model.audio.play(try await model.api.fetchMedia(audio)) } } }
+                    AsyncButton(title:"Hear tutor prompt") { await model.perform { try model.audio.play(try await model.api.tutorSpeech(conversation:conversation)) } }
                     if !feedback.isEmpty { Notice(text:feedback) }
                     if closed {
                         Notice(text:mode=="guided" ? "Practice ended. Earlier failed or assisted opportunities remain in your result." : "Conversation ended. Your formal mastery state is unchanged.",symbol:"checkmark.circle")
                         if let summary=conversation["summary"].string { Text(summary) }
                         else { JSONDetails(value:conversation["summary"]) }
                     } else {
-                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:working) { recording=$0 }
+                        if conversation["state"].string=="paused" { AsyncButton(title:"Resume conversation") { await transition("resume") } }
+                        RecordingControls(audio:model.audio,consent:model.preferences.aiConsent && model.preferences.microphoneConsent,working:working) { recording=$0;try? model.local.put($0?.path,for:"recording:\(key)") }
                         if recording != nil {
                             AsyncButton(title:"Send recording") { await sendAudio() }.disabled(working || !model.api.online)
                             Button("Delete recording",role:.destructive) { model.audio.discardRecording();recording=nil }
@@ -84,6 +85,7 @@ struct ConversationScreen:View {
     func restore() async {
         if let saved=try? model.local.get(JSON.self,for:key) {
             conversation=saved
+            if let path=try? model.local.get(String.self,for:"recording:\(key)"),FileManager.default.fileExists(atPath:path) { recording=URL(fileURLWithPath:path) }
             if let id=saved["id"].string { await model.perform { conversation=try await model.api.cached("/v1/conversations/\(id)") } }
         }
     }

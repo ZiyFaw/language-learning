@@ -22,7 +22,10 @@ struct TodayView:View {
                 let due=model.plan["due"].array
                 if due.isEmpty { Text("No active-skill reviews are due.") }
                 ForEach(Array(due.enumerated()),id:\.offset) { _,item in
-                    VStack(alignment:.leading) { Text(item["sense_id"].string ?? "Review");Text(item["skill"].string?.capitalized ?? "Practice").font(.caption);Text(item["reason"].string ?? "A short review helps check what you remember.").font(.caption) }
+                    VStack(alignment:.leading) { Text(item["sense_id"].string ?? "Review");Text(item["required_modules"].array.compactMap(\.string).joined(separator:", ").capitalized).font(.caption);Text(item["reason"].string ?? "A short review helps check what you remember.").font(.caption) }
+                    if let senseID=item["sense_id"].string,let name=item["required_modules"].array.first?.string,let skill=Skill(rawValue:name) {
+                        AsyncButton(title:"Start short review") { await model.start(senseID:senseID,reviewSkill:skill);showCycle=model.activeCycle != nil }
+                    }
                 }
             }
             if !model.preferences.paused {

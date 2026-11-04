@@ -48,7 +48,7 @@ struct SettingsView:View {
             }
             Section("Account and privacy") {
                 AsyncButton(title:"Export my data") { await model.perform {
-                    let result=try await model.api.mutate("/v1/account/export",body:.object([:]))
+                    let result=try await model.api.request("/v1/account/export")
                     let destination=FileManager.default.temporaryDirectory.appendingPathComponent("learning-export.json")
                     try Transport.encoder.encode(result).write(to:destination,options:[.atomic,.completeFileProtection]);exportURL=destination
                 } }
