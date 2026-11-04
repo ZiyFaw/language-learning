@@ -243,3 +243,91 @@ def test_schedule_rejects_network_capacity_and_identity_drift_before_mutation(dr
     with pytest.raises(ValueError, match="Schedule must"):
         deployer.replace_schedule_task("retention", config.task_definitions["retention"])
     assert updates == []
+
+
+@pytest.mark.parametrize("drifted_kind", ["retention", "generation"])
+def test_rollback_preflights_both_schedules_before_any_service_mutation(drifted_kind):
+    config = DeploymentConfig.parse(raw_config(), "staging")
+    events = []
+    deployer = Deployer.__new__(Deployer)
+    deployer.config = config
+    deployer.services = lambda: {}
+    deployer.ecs = SimpleNamespace(
+        describe_task_definition=lambda **kwargs: {
+            "taskDefinition": {
+                "containerDefinitions": [
+                    {"image": config.registry + "/language-learning-staging-worker@sha256:" + "a" * 64}
+                ]
+            }
+        },
+        update_service=lambda **kwargs: events.append("update:" + kwargs["service"]),
+    )
+
+    def get_schedule(**kwargs):
+        kind = kwargs["Name"].removeprefix(config.cluster + "-")
+        events.append("read:" + kind)
+        schedule = private_schedule(config)
+        schedule["Name"] = kwargs["Name"]
+        schedule["Target"]["EcsParameters"]["TaskDefinitionArn"] = config.task_definitions[kind]
+        if kind == drifted_kind:
+            schedule["Target"]["EcsParameters"]["NetworkConfiguration"]["awsvpcConfiguration"][
+                "AssignPublicIp"
+            ] = "ENABLED"
+        return schedule
+
+    deployer.scheduler = SimpleNamespace(
+        get_schedule=get_schedule,
+        update_schedule=lambda **kwargs: events.append("update:schedule"),
+    )
+    receipt = {
+        "repository": "ZiyFaw/language-learning",
+        "environment": "staging",
+        "previous": {
+            kind: config.task_definitions[kind] for kind in ("api", "worker", "retention", "generation")
+        },
+    }
+    with pytest.raises(ValueError, match="Schedule must retain the configured private networking"):
+        deployer.rollback(receipt)
+    assert events == ["read:retention"] + (["read:generation"] if drifted_kind == "generation" else [])
+
+
+def test_automatic_rollback_rejects_schedule_drift_without_partial_service_rollback(tmp_path):
+    deployer = RecordingDeployer()
+    drifted = False
+
+    def get_schedule(**kwargs):
+        kind = kwargs["Name"].removeprefix(deployer.config.cluster + "-")
+        schedule = private_schedule(deployer.config)
+        schedule["Target"]["EcsParameters"]["TaskDefinitionArn"] = deployer.config.task_definitions[kind]
+        if drifted and kind == "generation":
+            schedule["Target"]["EcsParameters"]["TaskCount"] = 10
+        return schedule
+
+    def task_definition(**kwargs):
+        kind = next(
+            k for k, arn in deployer.config.task_definitions.items() if arn == kwargs["taskDefinition"]
+        )
+        task = definition(deployer.config, kind)
+        task["containerDefinitions"][0]["image"] = (
+            deployer.config.registry + "/language-learning-staging-worker@sha256:" + "a" * 64
+        )
+        return {"taskDefinition": task}
+
+    def unhealthy(expected=None):
+        nonlocal drifted
+        drifted = True
+        raise RuntimeError("unhealthy rollout")
+
+    deployer.scheduler = SimpleNamespace(get_schedule=get_schedule)
+    deployer.ecs.describe_task_definition = task_definition
+    deployer.schedule = lambda kind: Deployer.schedule(deployer, kind)
+    deployer.rollback = lambda receipt: Deployer.rollback(deployer, receipt)
+    deployer.check_health = unhealthy
+    report = tmp_path / "receipt.json"
+    with pytest.raises(ValueError, match="Schedule must retain the existing single-task Fargate capacity"):
+        deployer.deploy("a" * 40, "123", report)
+    assert [event for event in deployer.events if event.startswith("update:")] == [
+        "update:api",
+        "update:worker",
+    ]  # Only the initial rollout; rollback rejected drift before changing services again.
+    assert '"state": "rollout_failed"' in report.read_text()
