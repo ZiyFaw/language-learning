@@ -5,144 +5,216 @@ from packages.language_packs.text import utf16_span, slice_utf16, MandarinPack, 
 from content.demo import load_demo
 from content.catalog import Catalog, resolve_span, queue_key
 from content.selection import eligible, select_assets, replacement
-from content.validation import validate_asset, asset_checksum, familiar_token_ratio
+from content.validation import validate_asset, asset_checksum
 from content.workflow import ReviewRecord, transition, release_manifest
 from content.generation import GenerationBrief, generate_candidate
 
 
 def test_demo_separation_and_inventory():
     lexemes, assets = load_demo()
-    assert not eligible(assets,'demo-like-sense',list(Skill))
-    assert eligible(assets,'demo-like-sense',list(Skill),allow_demo=True)
-    assert not eligible(assets,'demo-like-sense',[],allow_demo=True)
-    assert all(validate_asset(a,lexemes,require_audio=False) == [] for a in assets)
-    assert validate_asset(assets[0],lexemes) == ['audio_missing']
-    with pytest.raises(ValueError): release_manifest(assets,release_id='production')
-    assert release_manifest(assets,release_id='demo',allow_demo=True)['demo']
+    assert not eligible(assets, "demo-like-sense", list(Skill))
+    assert eligible(assets, "demo-like-sense", list(Skill), allow_demo=True)
+    assert not eligible(assets, "demo-like-sense", [], allow_demo=True)
+    assert all(validate_asset(a, lexemes, require_audio=False) == [] for a in assets)
+    assert validate_asset(assets[0], lexemes) == ["audio_missing"]
+    with pytest.raises(ValueError):
+        release_manifest(assets, release_id="production")
+    assert release_manifest(assets, release_id="demo", allow_demo=True)["demo"]
 
 
 def test_replacements_exclude_every_seen_family_and_stop_at_limit():
     _, assets = load_demo()
-    initial=select_assets(assets,'demo-like-sense',Skill.reading,allow_demo=True)
-    seen={a.family_id for a in initial}
-    first=replacement(assets,'demo-like-sense',Skill.reading,seen,0,allow_demo=True)
+    initial = select_assets(assets, "demo-like-sense", Skill.reading, allow_demo=True)
+    seen = {a.family_id for a in initial}
+    first = replacement(assets, "demo-like-sense", Skill.reading, seen, 0, allow_demo=True)
     assert first and first.family_id not in seen
     seen.add(first.family_id)
-    second=replacement(assets,'demo-like-sense',Skill.reading,seen,1,allow_demo=True)
+    second = replacement(assets, "demo-like-sense", Skill.reading, seen, 1, allow_demo=True)
     assert second and second.family_id not in seen
-    assert replacement(assets,'demo-like-sense',Skill.reading,seen,2,allow_demo=True) is None
-    changed=[a.model_copy(update={'status':'withdrawn'}) for a in assets]
-    assert not select_assets(changed,'demo-like-sense',Skill.reading,allow_demo=True)
+    assert replacement(assets, "demo-like-sense", Skill.reading, seen, 2, allow_demo=True) is None
+    changed = [a.model_copy(update={"status": "withdrawn"}) for a in assets]
+    assert not select_assets(changed, "demo-like-sense", Skill.reading, allow_demo=True)
 
 
 def test_required_module_eligibility_does_not_require_disabled_modules():
-    _, assets=load_demo()
-    only_reading=[a for a in assets if a.skill==Skill.reading]
-    assert eligible(only_reading,'demo-like-sense',[Skill.reading],allow_demo=True)
-    assert not eligible(only_reading,'demo-like-sense',[Skill.reading,Skill.listening],allow_demo=True)
+    _, assets = load_demo()
+    only_reading = [a for a in assets if a.skill == Skill.reading]
+    assert eligible(only_reading, "demo-like-sense", [Skill.reading], allow_demo=True)
+    assert not eligible(only_reading, "demo-like-sense", [Skill.reading, Skill.listening], allow_demo=True)
 
 
 def test_unicode_candidates_and_unresolved_span_preserved():
-    lexemes,assets=load_demo()
-    text='🙂我喜歡茶e\u0301'
-    span=utf16_span(text,2,4)
-    assert span.start==3 and span.text=='喜歡'
-    assert slice_utf16(text,span.start,span.end)==span.text
-    with pytest.raises(ValueError): slice_utf16(text,0,1)
-    found=MandarinPack().candidates(text,lexemes)
-    assert any(c.lexeme_id=='demo-like' and c.span.text=='喜歡' for c in found)
-    asset=assets[0]
-    pos=asset.text.index('喜欢')
-    selected=utf16_span(asset.text,pos,pos+2)
-    assert resolve_span(asset,selected,lexemes)[0]['sense_id']=='demo-like-sense'
-    unresolved=utf16_span(asset.text,0,2)
-    assert resolve_span(asset,unresolved,lexemes)==[]
-    assert queue_key('demo-like','demo-like-sense',asset_id='a',span=selected)==queue_key(
-        'demo-like','demo-like-sense',asset_id='b',span=selected)
-    assert queue_key(None,None,asset_id='a',span=unresolved)!=queue_key(None,None,asset_id='b',span=unresolved)
+    lexemes, assets = load_demo()
+    text = "🙂我喜歡茶e\u0301"
+    span = utf16_span(text, 2, 4)
+    assert span.start == 3 and span.text == "喜歡"
+    assert slice_utf16(text, span.start, span.end) == span.text
+    with pytest.raises(ValueError):
+        slice_utf16(text, 0, 1)
+    found = MandarinPack().candidates(text, lexemes)
+    assert any(c.lexeme_id == "demo-like" and c.span.text == "喜歡" for c in found)
+    asset = assets[0]
+    pos = asset.text.index("喜欢")
+    selected = utf16_span(asset.text, pos, pos + 2)
+    assert resolve_span(asset, selected, lexemes)[0]["sense_id"] == "demo-like-sense"
+    unresolved = utf16_span(asset.text, 0, 2)
+    assert resolve_span(asset, unresolved, lexemes) == []
+    assert queue_key("demo-like", "demo-like-sense", asset_id="a", span=selected) == queue_key(
+        "demo-like", "demo-like-sense", asset_id="b", span=selected
+    )
+    assert queue_key(None, None, asset_id="a", span=unresolved) != queue_key(
+        None, None, asset_id="b", span=unresolved
+    )
 
 
 def test_catalog_rank_and_script_changes_preserve_identity_and_hsk_edition():
-    entries,_=load_demo()
-    catalog=Catalog(entries)
-    old=entries[0]
-    updated=old.model_copy(deep=True)
-    updated.frequency[0].rank=100
-    updated.form='喜歡'
+    entries, _ = load_demo()
+    catalog = Catalog(entries)
+    old = entries[0]
+    updated = old.model_copy(deep=True)
+    updated.frequency[0].rank = 100
+    updated.form = "喜歡"
     catalog.import_lexemes([updated])
-    assert catalog.lexemes[old.id].senses[0].id==old.senses[0].id
-    assert catalog.search('xihuan')[0].id==old.id
-    assert catalog.search(hsk_edition='unmapped-demo')[0].classifications[0].level is None
-    assert catalog.search(hsk_edition='invented')==[]
-    assert catalog.search(dataset='demo-order',max_rank=20)==[]
+    assert catalog.lexemes[old.id].senses[0].id == old.senses[0].id
+    assert catalog.search("xihuan")[0].id == old.id
+    assert catalog.search(hsk_edition="unmapped-demo")[0].classifications[0].level is None
+    assert catalog.search(hsk_edition="invented") == []
+    assert catalog.search(dataset="demo-order", max_rank=20) == []
 
 
 def test_structure_errors_and_tampered_checksum():
-    entries,assets=load_demo()
-    asset=assets[5].model_copy(deep=True)
-    asset.questions[0].answer=999
-    asset.questions[0].evidence=Span(start=0,end=2,text='wrong')
-    asset.usage_pattern_id='wrong'
-    asset.sense_id='missing'
-    issues=validate_asset(asset,entries)
-    assert {'answer_out_of_range','invalid_question_evidence','checksum_mismatch','missing_target_sense'} <= set(issues)
-    asset=assets[5].model_copy(deep=True)
-    asset.tokens[0].sense_ids=['missing']
-    assert 'unknown_token_reference' in validate_asset(asset,entries)
+    entries, assets = load_demo()
+    asset = assets[5].model_copy(deep=True)
+    asset.questions[0].answer = 999
+    asset.questions[0].evidence = Span(start=0, end=2, text="wrong")
+    asset.usage_pattern_id = "wrong"
+    asset.sense_id = "missing"
+    issues = validate_asset(asset, entries)
+    assert {
+        "answer_out_of_range",
+        "invalid_question_evidence",
+        "checksum_mismatch",
+        "missing_target_sense",
+    } <= set(issues)
+    asset = assets[5].model_copy(deep=True)
+    asset.tokens[0].sense_ids = ["missing"]
+    assert "unknown_token_reference" in validate_asset(asset, entries)
 
 
 def approved_review(asset):
-    return ReviewRecord('review-1',asset.id,asset.version,asset.checksum,'human-1','qualified_human',
-        'approve',True,True,True,True,True,'Reviewed by a qualified human in a test fixture only.')
+    return ReviewRecord(
+        "review-1",
+        asset.id,
+        asset.version,
+        asset.checksum,
+        "human-1",
+        "qualified_human",
+        "approve",
+        True,
+        True,
+        True,
+        True,
+        True,
+        "Reviewed by a qualified human in a test fixture only.",
+    )
 
 
 def test_publication_role_and_qualified_human_gate():
-    entries,assets=load_demo()
-    asset=assets[5].model_copy(update={'status':'draft','demo':False},deep=True)
-    asset.checksum=asset_checksum(asset)
-    with pytest.raises(PermissionError): transition(asset,'validate','intruder',set(),validation_errors=[])
-    with pytest.raises(ValueError): transition(asset,'validate','editor',{'editor'})
-    asset,audit=transition(asset,'validate','editor',{'editor'},validation_errors=validate_asset(asset,entries))
-    assert audit['before']=='draft' and asset.status=='validated'
-    human=approved_review(asset)
-    automated=replace(human,reviewer_kind='automated')
-    with pytest.raises(ValueError): transition(asset,'review','human-1',{'reviewer'},review=automated)
-    with pytest.raises(PermissionError): transition(asset,'review','human-1',{'reviewer'},review=human)
-    reviewed,_=transition(asset,'review','human-1',{'reviewer','mandarin_reviewer'},review=human)
-    published,_=transition(reviewed,'publish','publisher',{'publisher'},review=human,validation_errors=[])
-    assert published.status=='published' and asset.status=='validated'
-    stale=replace(human,version=2)
-    with pytest.raises(ValueError): transition(reviewed,'publish','publisher',{'publisher'},review=stale,validation_errors=[])
-    with pytest.raises(ValueError): transition(published,'validate','editor',{'editor'},validation_errors=[])
-    withdrawn,audit=transition(published,'quarantine','support',{'support'},reason='Defective answer key')
-    assert withdrawn.status=='withdrawn' and published.status=='published'
-    assert audit['reason']=='Defective answer key'
+    entries, assets = load_demo()
+    asset = assets[5].model_copy(update={"status": "draft", "demo": False}, deep=True)
+    asset.checksum = asset_checksum(asset)
+    with pytest.raises(PermissionError):
+        transition(asset, "validate", "intruder", set(), validation_errors=[])
+    with pytest.raises(ValueError):
+        transition(asset, "validate", "editor", {"editor"})
+    asset, audit = transition(
+        asset, "validate", "editor", {"editor"}, validation_errors=validate_asset(asset, entries)
+    )
+    assert audit["before"] == "draft" and asset.status == "validated"
+    human = approved_review(asset)
+    automated = replace(human, reviewer_kind="automated")
+    with pytest.raises(ValueError):
+        transition(asset, "review", "human-1", {"reviewer"}, review=automated)
+    with pytest.raises(PermissionError):
+        transition(asset, "review", "human-1", {"reviewer"}, review=human)
+    reviewed, _ = transition(asset, "review", "human-1", {"reviewer", "mandarin_reviewer"}, review=human)
+    published, _ = transition(
+        reviewed, "publish", "publisher", {"publisher"}, review=human, validation_errors=[]
+    )
+    assert published.status == "published" and asset.status == "validated"
+    stale = replace(human, version=2)
+    with pytest.raises(ValueError):
+        transition(reviewed, "publish", "publisher", {"publisher"}, review=stale, validation_errors=[])
+    with pytest.raises(ValueError):
+        transition(published, "validate", "editor", {"editor"}, validation_errors=[])
+    withdrawn, audit = transition(
+        published, "quarantine", "support", {"support"}, reason="Defective answer key"
+    )
+    assert withdrawn.status == "withdrawn" and published.status == "published"
+    assert audit["reason"] == "Defective answer key"
 
 
 def test_demo_cannot_be_published_by_production_pipeline():
-    _,assets=load_demo()
-    asset=assets[5].model_copy(update={'status':'reviewed'})
-    with pytest.raises(ValueError): transition(asset,'publish','publisher',{'publisher'},review=approved_review(asset),validation_errors=[])
+    _, assets = load_demo()
+    asset = assets[5].model_copy(update={"status": "reviewed"})
+    with pytest.raises(ValueError):
+        transition(
+            asset, "publish", "publisher", {"publisher"}, review=approved_review(asset), validation_errors=[]
+        )
 
 
 def test_generation_requires_approved_job_and_cannot_publish():
-    entries,assets=load_demo()
-    asset=assets[5].model_copy(update={'status':'draft'})
-    brief=GenerationBrief(id='brief',version=1,sense_id=asset.sense_id,usage_pattern_id=asset.usage_pattern_id,
-        skill=asset.skill,scenario='original',allowed_lexeme_ids=['demo-like'],prerequisite_ids=[],
-        max_characters=100,approved_job_id='job',source_license='project-development-only')
+    entries, assets = load_demo()
+    asset = assets[5].model_copy(update={"status": "draft"})
+    brief = GenerationBrief(
+        id="brief",
+        version=1,
+        sense_id=asset.sense_id,
+        usage_pattern_id=asset.usage_pattern_id,
+        skill=asset.skill,
+        scenario="original",
+        allowed_lexeme_ids=["demo-like"],
+        prerequisite_ids=[],
+        max_characters=100,
+        approved_job_id="job",
+        source_license="project-development-only",
+    )
+
     class Generator:
-        def generate(self,brief): return asset.model_dump(mode='json')
-    with pytest.raises(PermissionError): generate_candidate(brief,Generator(),entries,approved_jobs=set())
-    candidate,issues=generate_candidate(brief,Generator(),entries,approved_jobs={'job'})
-    assert candidate.status=='draft' and issues==[]
-    asset.status='published'
-    with pytest.raises(ValueError): generate_candidate(brief,Generator(),entries,approved_jobs={'job'})
+        def generate(self, brief):
+            return asset.model_dump(mode="json")
+
+    with pytest.raises(PermissionError):
+        generate_candidate(brief, Generator(), entries, approved_jobs=set())
+    candidate, issues = generate_candidate(brief, Generator(), entries, approved_jobs={"job"})
+    assert candidate.status == "draft" and issues == []
+    asset.status = "published"
+    with pytest.raises(ValueError):
+        generate_candidate(brief, Generator(), entries, approved_jobs={"job"})
 
 
 def test_second_language_adapter_no_hsk_or_whitespace_assumption():
-    entry=Lexeme(id='rtl',language='x-rtl-fixture',form='אב',alternate_forms=['אבג'],
-        senses=[Sense(id='sense',meaning='structural',usage_patterns=[])],provenance={'source':'fixture','license':'test'})
-    pack=StructuralRTLReader()
-    assert pack.direction=='rtl' and len(pack.candidates('אבג',[entry]))==2
+    entry = Lexeme(
+        id="rtl",
+        language="x-rtl-fixture",
+        form="אב",
+        alternate_forms=["אבג"],
+        senses=[Sense(id="sense", meaning="structural", usage_patterns=[])],
+        provenance={"source": "fixture", "license": "test"},
+    )
+    pack = StructuralRTLReader()
+    assert pack.direction == "rtl" and len(pack.candidates("אבג", [entry])) == 2
     assert not entry.classifications and not entry.pronunciations
+
+
+def test_review_rejects_truthy_strings_and_unknown_enums():
+    _, assets = load_demo()
+    review = approved_review(assets[5])
+    with pytest.raises(ValueError):
+        replace(review, naturalness="false")
+    with pytest.raises(ValueError):
+        replace(review, decision="anything")
+    with pytest.raises(ValueError):
+        replace(review, reviewer_kind="subagent")
+    with pytest.raises(ValueError):
+        replace(review, version=True)
