@@ -61,4 +61,43 @@ describe("admin API", () => {
       fetcher.mock.calls[1][1].headers["Idempotency-Key"],
     );
   });
+  it("authorizes editorial audio without sending credentials to object storage", async () => {
+    const fetcher = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        url: "https://private-storage.example/audio?signature=short-lived",
+      }),
+    });
+    vi.stubGlobal("fetch", fetcher);
+    const api = new AdminAPI("operator-secret");
+    expect(await api.editorialAudioURL("content/draft/audio.mp3")).toBe(
+      "https://private-storage.example/audio?signature=short-lived",
+    );
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(fetcher.mock.calls[0][0]).toBe(
+      "/v1/admin/media/content/draft/audio.mp3",
+    );
+    expect(fetcher.mock.calls[0][1].headers.Authorization).toBe(
+      "Bearer operator-secret",
+    );
+    await expect(
+      api.editorialAudioURL("learners/private/recording.mp3"),
+    ).rejects.toThrow("content collection");
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
+  it("rejects nonsecure or executable editorial playback URLs", async () => {
+    const fetcher = vi.fn();
+    vi.stubGlobal("fetch", fetcher);
+    const api = new AdminAPI("operator-secret");
+    for (const url of [
+      "javascript:alert(1)",
+      "http://untrusted.example/audio",
+      "https://user:secret@storage.example/audio",
+    ]) {
+      fetcher.mockResolvedValue({ ok: true, json: async () => ({ url }) });
+      await expect(
+        api.editorialAudioURL("content/draft/audio.mp3"),
+      ).rejects.toThrow("unsupported playback URL");
+    }
+  });
 });
