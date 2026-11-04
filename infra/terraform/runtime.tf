@@ -184,7 +184,7 @@ resource "aws_iam_role_policy" "scheduler" {
   policy = jsonencode({
     Version = "2012-10-17", Statement = [
       {
-        Effect = "Allow", Action = ["ecs:RunTask"], Resource = [aws_ecs_task_definition.tasks["retention"].arn, aws_ecs_task_definition.tasks["generation"].arn], Condition = {
+        Effect = "Allow", Action = ["ecs:RunTask"], Resource = [for name in ["retention", "generation"] : "arn:${local.partition}:ecs:${var.region}:${local.account}:task-definition/${local.name}-${name}:*"], Condition = {
           ArnEquals = {
             "ecs:cluster" = aws_ecs_cluster.main.arn
           }

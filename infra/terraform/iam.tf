@@ -95,7 +95,7 @@ resource "aws_iam_role_policy" "deployment" {
         Effect = "Allow", Action = ["ecs:UpdateService", "ecs:DescribeServices"], Resource = [aws_ecs_service.api.id, aws_ecs_service.worker.id]
       },
       {
-        Effect = "Allow", Action = ["ecs:RunTask"], Resource = [for task in aws_ecs_task_definition.tasks : task.arn], Condition = {
+        Effect = "Allow", Action = ["ecs:RunTask"], Resource = "arn:${local.partition}:ecs:${var.region}:${local.account}:task-definition/${local.name}-migration:*", Condition = {
           ArnEquals = {
             "ecs:cluster" = aws_ecs_cluster.main.arn
           }
@@ -110,6 +110,44 @@ resource "aws_iam_role_policy" "deployment" {
       },
       {
         Effect = "Allow", Action = ["ecs:DescribeTasks"], Resource = "arn:${local.partition}:ecs:${var.region}:${local.account}:task/${aws_ecs_cluster.main.name}/*"
+      },
+      {
+        Effect = "Allow", Action = ["ecs:DescribeTaskDefinition", "ecs:TagResource"], Resource = [for name in keys(local.task_images) : "arn:${local.partition}:ecs:${var.region}:${local.account}:task-definition/${local.name}-${name}:*"]
+      },
+      {
+        # ECS does not support resource-level authorization for registration. Required request
+        # tags plus narrowly scoped PassRole restrict this operation to this release identity.
+        Effect = "Allow", Action = ["ecs:RegisterTaskDefinition"], Resource = "*", Condition = {
+          StringEquals = {
+            "aws:RequestTag/Project"      = "language-learning"
+            "aws:RequestTag/Environment"  = var.environment
+            "aws:RequestTag/RepositoryID" = "1445234196"
+            "aws:RequestTag/ManagedBy"    = "GitHubActions"
+          }
+          "ForAllValues:StringEquals" = {
+            "aws:TagKeys" = ["Project", "Environment", "RepositoryID", "ManagedBy"]
+          }
+        }
+      },
+      {
+        # ECR authorization tokens have no resource-level ARN; repository operations below do.
+        Effect = "Allow", Action = ["ecr:GetAuthorizationToken"], Resource = "*"
+      },
+      {
+        Effect = "Allow", Action = ["ecr:BatchCheckLayerAvailability", "ecr:GetDownloadUrlForLayer", "ecr:BatchGetImage", "ecr:InitiateLayerUpload", "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage", "ecr:DescribeImages"], Resource = [for repository in aws_ecr_repository.images : repository.arn]
+      },
+      {
+        Effect = "Allow", Action = ["scheduler:GetSchedule", "scheduler:UpdateSchedule"], Resource = [for schedule in aws_scheduler_schedule.maintenance : schedule.arn]
+      },
+      {
+        Effect = "Allow", Action = ["elasticloadbalancing:DescribeTargetHealth"], Resource = aws_lb_target_group.api.arn
+      },
+      {
+        Effect = "Allow", Action = ["iam:PassRole"], Resource = aws_iam_role.scheduler.arn, Condition = {
+          StringEquals = {
+            "iam:PassedToService" = "scheduler.amazonaws.com"
+          }
+        }
       }
     ]
   })

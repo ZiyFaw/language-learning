@@ -1,4 +1,46 @@
-mock_provider "aws" {}
+mock_provider "aws" {
+  # Computed values must satisfy downstream AWS provider format validation even though every
+  # resource is fabricated. These are reserved example identifiers, never live AWS resources.
+  mock_resource "aws_kms_key" {
+    defaults = { arn = "arn:aws:kms:us-east-1:123456789012:key/00000000-0000-0000-0000-000000000000", key_id = "00000000-0000-0000-0000-000000000000" }
+  }
+  mock_resource "aws_cognito_user_pool" {
+    defaults = { id = "us-east-1_TestPool", arn = "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_TestPool" }
+  }
+  mock_resource "aws_lb" {
+    defaults = { arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/test/0000000000000000" }
+  }
+  mock_resource "aws_lb_target_group" {
+    defaults = { arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/test/0000000000000000" }
+  }
+  mock_resource "aws_iam_role" {
+    defaults = { arn = "arn:aws:iam::123456789012:role/language-learning-staging-test" }
+  }
+  mock_resource "aws_ecs_cluster" {
+    defaults = { arn = "arn:aws:ecs:us-east-1:123456789012:cluster/language-learning-staging" }
+  }
+  mock_resource "aws_ecs_task_definition" {
+    defaults = { arn = "arn:aws:ecs:us-east-1:123456789012:task-definition/language-learning-staging-test:1" }
+  }
+  mock_resource "aws_ecs_service" {
+    defaults = { id = "arn:aws:ecs:us-east-1:123456789012:service/language-learning-staging/test" }
+  }
+  mock_resource "aws_sqs_queue" {
+    defaults = { arn = "arn:aws:sqs:us-east-1:123456789012:language-learning-staging-test" }
+  }
+  mock_resource "aws_secretsmanager_secret" {
+    defaults = { arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:language-learning-staging-test-000000" }
+  }
+  mock_resource "aws_ecr_repository" {
+    defaults = { arn = "arn:aws:ecr:us-east-1:123456789012:repository/language-learning-staging-test" }
+  }
+  mock_resource "aws_s3_bucket" {
+    defaults = { arn = "arn:aws:s3:::language-learning-staging-test" }
+  }
+  mock_resource "aws_scheduler_schedule" {
+    defaults = { arn = "arn:aws:scheduler:us-east-1:123456789012:schedule/default/language-learning-staging-test" }
+  }
+}
 override_data {
   target = data.aws_availability_zones.available
   values = { names = ["us-east-1a", "us-east-1b"] }
@@ -93,4 +135,19 @@ run "reject_shared_environment" {
     environment = "shared"
   }
   expect_failures = [var.environment]
+}
+run "deployment_policy_scoping" {
+  # The provider is mocked globally: this applies only fabricated resources in Terraform's
+  # isolated test state, without AWS credentials or API calls. Computed ARNs become known.
+  command = apply
+  assert {
+    condition = alltrue([
+      for statement in jsondecode(aws_iam_role_policy.deployment.policy).Statement :
+      try(statement.Resource != "*", true) || (
+        statement.Action == ["ecr:GetAuthorizationToken"] ||
+        (statement.Action == ["ecs:RegisterTaskDefinition"] && try(statement.Condition.StringEquals["aws:RequestTag/RepositoryID"], "") == "1445234196")
+      )
+    ])
+    error_message = "Deployment wildcard authorization is limited to required ECR authentication and tagged ECS registration."
+  }
 }

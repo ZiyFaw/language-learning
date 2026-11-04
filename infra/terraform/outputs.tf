@@ -27,6 +27,12 @@ output "deployment_role_arn" {
 output "cluster" {
   value = aws_ecs_cluster.main.name
 }
+output "services" {
+  value = { api = aws_ecs_service.api.name, worker = aws_ecs_service.worker.name }
+}
+output "scheduled_tasks" {
+  value = { for name, schedule in aws_scheduler_schedule.maintenance : name => schedule.name }
+}
 output "task_definitions" {
   value = {
     for name, task in aws_ecs_task_definition.tasks : name => task.arn
