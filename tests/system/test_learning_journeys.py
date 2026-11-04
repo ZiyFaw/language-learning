@@ -188,3 +188,74 @@ def test_cross_learner_cycle_is_not_readable(harness):
         headers={"Authorization": "Bearer dev:another-system-learner"},
     )
     assert denied["code"] == "not_found"
+
+
+def test_two_independent_speaking_successes_then_end_is_not_mastery(harness):
+    harness.preferences(["speaking"], ai_consent=True)
+    cycle = harness.cycle()
+    conversation = harness.speaking(cycle, turns=2)
+    assert conversation["state"] == "incomplete" and conversation["success_count"] == 2
+    final = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert final["result"]["score"] == {"numerator": 2, "denominator": 3}
+    assert final["result"]["mastered_skills"] == []
+    assert harness.request("GET", "/v1/progress")["all_four_mastered_senses"] == []
+
+
+def test_writing_timeout_retries_durably_and_commits_one_effect(harness):
+    import asyncio
+    from datetime import timedelta
+    from packages.ai_adapters.types import ProviderUnavailable
+    from services.api.app.db import JobRow, now
+    from services.api.app.jobs import DatabaseJobStore
+    from services.workers.writing import WritingWorker
+
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    submission = harness.request(
+        "POST",
+        "/v1/writing-submissions",
+        {
+            "cycle_id": cycle["id"],
+            "text": "我喜欢茶，因为茶很好喝。",
+        },
+    )
+    original = harness.ai.assess_writing
+
+    async def unavailable(*args, **kwargs):
+        raise ProviderUnavailable("deterministic fault injection")
+
+    harness.ai.assess_writing = unavailable
+    store = DatabaseJobStore(harness.app.state.sessions)
+    worker = WritingWorker(store, harness.ai, worker_id="system-recovery")
+    assert asyncio.run(worker.run_once()) is True
+    pending = harness.request("GET", f"/v1/writing-submissions/{submission['id']}")
+    assert pending["state"] == "pending" and pending["assessment"] is None
+    assert harness.request("GET", f"/v1/cycles/{cycle['id']}")["result"] is None
+    assert harness.request("GET", "/v1/progress")["skills"] == []
+    # Advance the queue's retry clock without waiting for wall time.
+    with harness.app.state.sessions.begin() as session:
+        job = session.get(JobRow, submission["job_id"])
+        assert job.state == "pending" and job.attempts == 1
+        job.available_at = now() - timedelta(seconds=1)
+    harness.ai.assess_writing = original
+    assert asyncio.run(worker.run_once()) is True
+    completed = harness.request("GET", f"/v1/writing-submissions/{submission['id']}")
+    assert completed["state"] == "completed"
+    assert asyncio.run(worker.run_once()) is False
+    progress = harness.request("GET", "/v1/progress")["skills"][0]
+    assert progress["review_count"] == 1
+
+
+def test_export_and_deletion_remove_retained_learning_data(harness):
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    harness.receptive(cycle, "reading")
+    exported = harness.request("GET", "/v1/account/export")
+    assert len(exported["cycles"]) == 1 and len(exported["progress"]) == 1
+    assert len(exported["attempts"]) == 3
+    deleted = harness.request("POST", "/v1/account/deletion")
+    assert deleted["state"] == "deleted"
+    after = harness.request("GET", "/v1/account/export")
+    for key, value in after.items():
+        if isinstance(value, list):
+            assert value == [], key
