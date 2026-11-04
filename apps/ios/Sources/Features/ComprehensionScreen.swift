@@ -28,9 +28,9 @@ struct ComprehensionScreen:View {
                         HStack {
                             AsyncButton(title:played ? "Replay audio" : "Play audio") { await model.perform {
                                 guard let key=asset.audioKey else { throw APIProblem(code:"audio_unavailable",message:"This development asset has no reviewed Mandarin audio. Listening remains pending.",retryable:false,status:0) }
-                                let url=try await model.api.fetchMedia(key);try model.audio.play(url);model.audio.playbackSpeed(speed);if played { replayCount+=1 };played=true
+                                let url=try await model.api.fetchMedia(key);try model.audio.play(url);model.audio.playbackSpeed(speed);if played { replayCount+=1 }
                                 try model.local.put(replayCount,for:"replays:\(attempt["id"].string ?? storageKey)")
-                                try model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)")
+
                             } }
                             Button("Pause audio") { model.audio.pausePlayback() }
                         }.buttonStyle(.bordered)
@@ -48,7 +48,7 @@ struct ComprehensionScreen:View {
                                     ForEach(Array(question.options.enumerated()),id:\.offset) { option,text in
                                         Button { answers[index]=option;try? model.local.put(answers,for:"answers:\(storageKey)") } label: {
                                             HStack(alignment:.top) { Image(systemName:answers[index]==option ? "checkmark.circle.fill" : "circle");Text(text);Spacer() }.padding(8)
-                                        }.buttonStyle(.plain).disabled(attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")")
+                                        }.buttonStyle(.plain).disabled(attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")").accessibilityIdentifier("answer-\(index)-\(option)")
                                     }
                                 }
                             }
@@ -74,6 +74,9 @@ struct ComprehensionScreen:View {
         }.navigationTitle(skill.title)
         .task { speed=Float(model.preferences.audioSpeed);slot=(try? model.local.get(Int.self,for:"position:\(cycle.id):\(skill.rawValue)")) ?? 0;await load() }
         .onDisappear { model.audio.stopAll() }
+        .onReceive(model.audio.$playbackFinished) { finished in
+            if finished,skill == .listening,asset != nil { played=true;try? model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)") }
+        }
         .alert("Open assistance?",isPresented:$warning) {
             Button("Cancel",role:.cancel) {}
             Button("Continue") { Task { await reveal() } }
@@ -118,8 +121,7 @@ struct ComprehensionScreen:View {
             replayCount=(try model.local.get(Int.self,for:"replays:\(attempt["id"].string ?? storageKey)")) ?? 0
             played=(try model.local.get(Bool.self,for:"played:\(attempt["id"].string ?? storageKey)")) ?? false
             if skill == .listening,model.preferences.autoplayAudio,!played,!assisted,let audio=asset?.audioKey {
-                try model.audio.play(try await model.api.fetchMedia(audio));model.audio.playbackSpeed(speed);played=true
-                try model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)")
+                try model.audio.play(try await model.api.fetchMedia(audio));model.audio.playbackSpeed(speed)
             }
         }
     }
