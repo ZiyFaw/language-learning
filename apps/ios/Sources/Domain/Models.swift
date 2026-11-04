@@ -95,7 +95,17 @@ struct ContentAsset: Codable, Identifiable, Sendable {
     let status: String
     let demo: Bool
     let estimatedSeconds: Int
-    struct Question: Codable, Identifiable, Sendable { let id: String; let prompt: String; let options: [String]; let answer: Int; let evidence: TextSpan; let testsTarget: Bool }
+    struct Question: Codable, Identifiable, Sendable {
+        let id:String; let prompt:String; let options:[String]; let answer:Int; let evidence:TextSpan; let testsTarget:Bool
+        let baseLanguage:String?
+        let localizedVersions:[String:Localization]?
+        struct Localization:Codable,Sendable { let prompt:String;let options:[String] }
+        func localized(_ language:String) throws -> Question {
+            if language==(baseLanguage ?? "en") { return self }
+            guard let version=localizedVersions?[language],version.options.count==options.count else { throw APIProblem(code:"question_language_unavailable",message:"This downloaded item has no reviewed questions in your chosen language. Connect to select compatible content or change the language for your next item.",retryable:false,status:422) }
+            return Question(id:id,prompt:version.prompt,options:version.options,answer:answer,evidence:evidence,testsTarget:testsTarget,baseLanguage:language,localizedVersions:localizedVersions)
+        }
+    }
     struct Token: Codable, Identifiable, Sendable { let id: String; let span: TextSpan; let lexemeIds: [String]; let senseIds: [String] }
 }
 
