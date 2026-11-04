@@ -925,6 +925,13 @@ def register_admin(app, mutation, reader, sessions, settings):
         if role not in actor.roles:
             fail("forbidden", 403)
 
+    @app.get("/v1/admin/session")
+    def editorial_session(request: Request):
+        actor = reader(request)
+        if not actor.roles & {"editor", "reviewer", "publisher", "support"}:
+            fail("forbidden", 403)
+        return {"actor_id": actor.id, "roles": sorted(actor.roles)}
+
     @app.get("/v1/admin/assets")
     def admin_assets(request: Request):
         actor = reader(request)

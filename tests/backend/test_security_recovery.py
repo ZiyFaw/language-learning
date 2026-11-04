@@ -197,3 +197,76 @@ def test_deployed_database_requires_hostname_verified_tls():
         Settings(**settings, database_url="postgresql+psycopg://server/db?sslmode=verify-full").environment
         == "production"
     )
+
+
+def test_concurrent_support_resolutions_have_one_revision_winner(harness):
+    from concurrent.futures import ThreadPoolExecutor
+
+    object.__setattr__(harness.app.state.settings, "admin_subjects", ("qa-admin", "qa-admin-2"))
+    harness.preferences(["writing"], ai_consent=True)
+    cycle = harness.cycle()
+    writing = harness.writing(cycle)
+    report = harness.request(
+        "POST",
+        "/v1/reports",
+        {"kind": "assessment", "resource_id": writing["assessment_id"], "reason": "Review once"},
+    )
+
+    def resolve(subject):
+        return harness.client.post(
+            f"/v1/admin/reports/{report['id']}/resolve",
+            json={"expected_revision": 0, "reason": "Invalid evidence confirmed", "invalidate": True},
+            headers={"Authorization": f"Bearer dev:{subject}", "Idempotency-Key": str(uuid4())},
+        ).status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        statuses = list(pool.map(resolve, ["qa-admin", "qa-admin-2"]))
+    assert sorted(statuses) == [200, 409]
+    with harness.app.state.sessions() as session:
+        assert (
+            session.scalar(
+                select(func.count()).select_from(AssessmentRow).where(AssessmentRow.cycle_id == cycle["id"])
+            )
+            == 2
+        )
+
+
+def test_provider_pause_resumes_with_fresh_opportunity_and_stable_receipt(harness):
+    harness.preferences(["speaking"], ai_consent=True)
+    conversation = harness.request(
+        "POST", "/v1/conversations", {"mode": "guided", "cycle_id": harness.cycle()["id"]}
+    )
+    key = "turn-" + conversation["id"] + "-" + conversation["opportunity_id"]
+    original = {
+        "expected_revision": conversation["revision"],
+        "opportunity_id": conversation["opportunity_id"],
+        "text": "[timeout]",
+    }
+    paused = harness.request("POST", f"/v1/conversations/{conversation['id']}/turns", original, key=key)
+    assert paused["state"] == "paused"
+    resumed = harness.request(
+        "POST", f"/v1/conversations/{conversation['id']}/resume", {"expected_revision": paused["revision"]}
+    )
+    assert resumed["opportunity_id"] != conversation["opportunity_id"]
+    accepted = harness.request(
+        "POST",
+        f"/v1/conversations/{conversation['id']}/turns",
+        {
+            "expected_revision": resumed["revision"],
+            "opportunity_id": resumed["opportunity_id"],
+            "text": "我喜欢看书。",
+        },
+        key="turn-" + conversation["id"] + "-" + resumed["opportunity_id"],
+    )
+    assert accepted["success_count"] == 1
+    assert (
+        harness.request("POST", f"/v1/conversations/{conversation['id']}/turns", original, key=key) == paused
+    )
+    assert harness.request("GET", f"/v1/conversations/{conversation['id']}")["success_count"] == 1
+
+
+def test_editorial_session_returns_trusted_actor_identity(harness):
+    harness.request("GET", "/v1/admin/session", expected=403)
+    session = harness.request("GET", "/v1/admin/session", headers={"Authorization": "Bearer dev:qa-admin"})
+    assert session["actor_id"] == Identity("qa-admin", frozenset()).id
+    assert "reviewer" in session["roles"] and "mandarin_reviewer" not in session["roles"]

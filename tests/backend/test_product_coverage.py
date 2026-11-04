@@ -611,3 +611,52 @@ def test_editorial_audio_upload_and_draft_playback_are_scoped(harness, monkeypat
     descriptor = harness.request("GET", "/v1/admin/media/" + key, headers=headers)
     assert descriptor["checksum"] == upload.json()["checksum"]
     harness.request("GET", "/v1/admin/media/learners/another/private", headers=headers, expected=404)
+
+
+def test_neglected_mastered_support_is_prioritized_in_delivered_content(harness):
+    from datetime import timedelta
+    from uuid import uuid4
+    from services.api.app.auth import Identity
+    from services.api.app.db import AssetRow, ProgressRow, now
+    from services.api.app.service import asset_model, eligible_assets
+    from content.validation import asset_checksum
+
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    source = next(asset for asset in cycle["assets"] if asset["skill"] == "reading")
+    actor = Identity(harness.subject, frozenset())
+    with harness.app.state.sessions.begin() as session:
+        session.add(
+            ProgressRow(
+                account_id=actor.id,
+                sense_id="demo-tea-sense",
+                skill="reading",
+                state={"status": "mastered", "mastered_at": (now() - timedelta(days=8)).isoformat()},
+            )
+        )
+        candidate = asset_model(session.get(AssetRow, source["id"])).model_copy(
+            update={
+                "id": str(uuid4()),
+                "family_id": "zzz-" + str(uuid4()),
+                "support_sense_ids": ["demo-tea-sense"],
+            }
+        )
+        candidate = candidate.model_copy(update={"checksum": asset_checksum(candidate)})
+        session.add(
+            AssetRow(
+                id=candidate.id,
+                family_id=candidate.family_id,
+                version=candidate.version,
+                sense_id=candidate.sense_id,
+                skill=candidate.skill,
+                demo=True,
+                status="published",
+                payload=candidate.model_dump(mode="json"),
+            )
+        )
+        session.flush()
+        selected = eligible_assets(
+            session, actor.id, "demo-like-sense", "reading", harness.app.state.settings, limit=1
+        )
+        assert selected[0].id == candidate.id
+        session.rollback()
