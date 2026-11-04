@@ -34,3 +34,17 @@ uv run python -m content.validators catalog.json --asset candidate.json --audio-
 ## Evidence and open external gates
 
 `tests/content` covers Unicode and ambiguity, replacement exhaustion, all-enabled and selected module eligibility, disabled skills, source edition/rights validation, immutable human reviews, publication roles, demo isolation, structured provider errors and job receipt/retry behavior. Administrative TypeScript build and request/checklist tests pass. PostgreSQL job lease tests belong to backend integration; browser journeys must run against the real service. Human Mandarin review, reviewed audio and real provider quality are unverified external gates. Development listening transcripts have no audio and fail production audio validation.
+
+
+## Draft audio production
+
+`content.audio.produce_audio_draft` connects the replaceable synthesis capability to private object storage. It requires a new immutable asset ID/version, bounds input/output and parsed duration, verifies the storage checksum, preserves the content family and lineage, and records model/voice/duration/byte count/checksum. Both audio and alignment review remain pending. Synthesis is never approval.
+
+After generation, use the same approved server environment and scoped storage credentials:
+
+```sh
+uv run python -m content.audio_worker listening-draft.json \
+  --new-asset-id listening-audio-v2 --new-version 2 --output listening-audio-v2.json
+```
+
+The command refuses mock synthesis and existing output receipts. Import the resulting draft through the admin API, validate its stored audio dependency, then obtain qualified human pronunciation, timing, clipping, transcript alignment and question review. Live synthesis/storage verification remains blocked until approved resources exist; unit tests inject a structural byte payload and do not claim Mandarin audio quality.
