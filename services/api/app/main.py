@@ -8,7 +8,7 @@ from datetime import timedelta
 from typing import Literal
 from sqlalchemy.orm import sessionmaker
 from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, ConfigDict
 from sqlalchemy import select, func, text
@@ -74,6 +74,8 @@ from services.api.app.service import (
     content_allowed,
     conversation_view,
     cycle_view,
+    eligible_assets,
+    selection_context,
     fail,
     finalize,
     jsonable,
@@ -184,6 +186,8 @@ class CycleView(ResourceView):
     results: list[ModuleResult]
     result: dict | None
     assets: list[Asset]
+    eligible_assets: list[Asset] = Field(default_factory=list)
+    seen_family_ids: list[str] = Field(default_factory=list)
     introduction: dict | None = None
 
 
@@ -205,6 +209,7 @@ class WritingView(ResourceView):
     cycle_id: str
     state: str
     job_id: str | None
+    assessment_id: str | None = None
     revision_of: str | None
     assessment: WritingEvidence | None
 
@@ -619,7 +624,6 @@ def create_app(settings=None, engine=None, ai=None):
         with sessions.begin() as session:
             account(session, actor)
             p = Preferences.model_validate(prefs(session, actor).preferences)
-            from content.selection import select_assets
             from packages.learning import build_plan, Candidate, UnfinishedWork, LearningState
 
             rows = session.scalars(select(ProgressRow).where(ProgressRow.account_id == actor.id)).all()
@@ -629,14 +633,43 @@ def create_app(settings=None, engine=None, ai=None):
                     CycleRow.state.in_(["active", "ready", "paused", "pending"]),
                 )
             ).all()
-            assets = all_assets(session)
             entries = lexemes(session)
+            known, known_prerequisites, neglected = selection_context(session, actor.id)
+            requested = {
+                row.sense_id
+                for row in session.scalars(
+                    select(QueueRow).where(QueueRow.account_id == actor.id, QueueRow.state == "queued")
+                )
+            }
             candidates = []
+            pinned_dataset = next(
+                (
+                    (entry.frequency[0].dataset, entry.frequency[0].version)
+                    for entry in entries
+                    if entry.frequency and entry.language == p.language
+                ),
+                None,
+            )
             for entry in entries:
                 if not entry.frequency:
                     continue
                 frequency = entry.frequency[0]
+                if (frequency.dataset, frequency.version) != pinned_dataset:
+                    continue
                 for sense in entry.senses:
+                    inventory = {
+                        skill: eligible_assets(session, actor.id, sense.id, skill, settings)
+                        for skill in SKILLS
+                    }
+                    intro = session.scalar(
+                        select(IntroductionRow)
+                        .where(
+                            IntroductionRow.sense_id == sense.id,
+                            IntroductionRow.status == "published",
+                            IntroductionRow.demo.is_(False) if not settings.demo_content else True,
+                        )
+                        .limit(1)
+                    )
                     candidates.append(
                         Candidate(
                             lexeme_id=entry.id,
@@ -645,13 +678,19 @@ def create_app(settings=None, engine=None, ai=None):
                             frequency_dataset=frequency.dataset,
                             frequency_version=frequency.version,
                             approved_counts={
-                                skill: len(
-                                    select_assets(
-                                        assets, sense.id, skill, allow_demo=settings.demo_content, limit=1000
-                                    )
-                                )
-                                for skill in SKILLS
+                                skill: len(inventory[skill]) if intro else 0 for skill in SKILLS
                             },
+                            learner_requested=sense.id in requested,
+                            support_sense_ids=tuple(
+                                sorted(
+                                    {
+                                        support
+                                        for values in inventory.values()
+                                        for asset in values
+                                        for support in asset.support_sense_ids
+                                    }
+                                )
+                            ),
                         )
                     )
             histories = [LearningState.model_validate(r.state) for r in rows]
@@ -670,7 +709,15 @@ def create_app(settings=None, engine=None, ai=None):
                 )
                 for c in cycles
             ]
-            plan = build_plan(p, now(), histories, candidates, unfinished)
+            plan = build_plan(
+                p,
+                now(),
+                histories,
+                candidates,
+                unfinished,
+                known_prerequisites=known_prerequisites,
+                neglected_senses=neglected,
+            )
             planned_new = {w.sense_id for w in plan.work if w.kind == "new"}
             due = [w.model_dump(mode="json") for w in plan.work if w.kind in {"review", "relearning"}]
             return plan.model_dump(mode="json") | {
@@ -803,6 +850,39 @@ def create_app(settings=None, engine=None, ai=None):
 
     register_admin(app, mutation, reader, sessions, settings)
     register_media(app, mutation, reader, sessions, settings, operations)
+
+    @app.get("/v1/admin/metrics", response_class=Response)
+    def operational_metrics(request: Request):
+        actor = reader(request)
+        if "support" not in actor.roles:
+            fail("forbidden", 403)
+        metrics = app.state.metrics.render_prometheus()
+        with sessions() as session:
+            metrics += "# TYPE ll_jobs_current gauge\n"
+            for model, kind in ((JobRow, "writing"), (ContentGenerationJobRow, "content_generation")):
+                for state, count in session.execute(select(model.state, func.count()).group_by(model.state)):
+                    if state in {
+                        "queued",
+                        "pending",
+                        "running",
+                        "failed",
+                        "completed",
+                        "cancelled",
+                        "awaiting_approval",
+                        "needs_review",
+                        "validation_failed",
+                    }:
+                        metrics += f'll_jobs_current{{kind="{kind}",state="{state}"}} {count}\n'
+        return Response(metrics, media_type="text/plain; version=0.0.4")
+
+    from services.api.app.telemetry import Metrics, TelemetryMiddleware
+
+    metrics = Metrics(route.path for route in app.routes)
+    app.state.metrics = metrics
+    from services.api.app.provider_metrics import MeteredAI
+
+    operations.ai = MeteredAI(ai, metrics)
+    app.add_middleware(TelemetryMiddleware, metrics=metrics)
     return app
 
 
@@ -1322,9 +1402,33 @@ def register_media(app, mutation, reader, sessions, settings, operations):
 
         return await mutation(request, "conversation.speech", body.model_dump(), conversation_id, handle)
 
+    if settings.structural_audio:
+
+        @app.get("/v1/test-media/tone-v1.wav", response_class=Response)
+        def test_media(request: Request):
+            reader(request)
+            from content.testing import structural_tone_wav
+
+            return Response(
+                structural_tone_wav(environment=settings.environment, enabled=settings.structural_audio),
+                media_type="audio/wav",
+                headers={"X-Content-Notice": "Structural audio test, not Mandarin"},
+            )
+
     @app.get("/v1/media/{key:path}")
     def media_url(key: str, request: Request):
         actor = reader(request)
+        if key == "structural-test/tone-v1.wav" and settings.structural_audio:
+            from content.testing import structural_tone_wav
+
+            data = structural_tone_wav(environment=settings.environment, enabled=settings.structural_audio)
+            return {
+                "url": str(request.base_url) + "v1/test-media/tone-v1.wav",
+                "checksum": hashlib.sha256(data).hexdigest(),
+                "expires_in": 300,
+                "requires_authorization": True,
+                "notice": "Structural audio test, not Mandarin",
+            }
         with sessions() as session:
             row = session.scalar(
                 select(MediaRow).where(

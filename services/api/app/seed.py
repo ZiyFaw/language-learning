@@ -58,6 +58,28 @@ def import_catalog(session, entries, assets):
                 )
             )
             session.flush()
+    if any(entry.id == "structural-tone" and entry.language == "x-structural" for entry in entries):
+        import hashlib
+
+        example = "STRUCTURAL INTRODUCTION — NOT MANDARIN: fixture-token is an opaque test label."
+        if session.get(IntroductionRow, "structural-introduction-v1") is None:
+            session.add(
+                IntroductionRow(
+                    id="structural-introduction-v1",
+                    sense_id="structural-tone-sense",
+                    version=1,
+                    example=example,
+                    checksum=hashlib.sha256(example.encode()).hexdigest(),
+                    status="published",
+                    demo=True,
+                    provenance={
+                        "source": "authored synthetic software test fixture",
+                        "license": "project-development-only",
+                        "human_review": "not-applicable-software-fixture",
+                    },
+                )
+            )
+            session.flush()
     for asset in assets:
         existing = session.get(AssetRow, asset.id)
         if existing and existing.payload != asset.model_dump(mode="json"):
@@ -90,6 +112,13 @@ def main():
     _, sessions = database(settings.database_url)
     with sessions.begin() as session:
         import_catalog(session, *load_demo())
+        if settings.structural_audio:
+            from content.testing import load_structural_fixture
+
+            import_catalog(
+                session,
+                *load_structural_fixture(environment=settings.environment, enabled=settings.structural_audio),
+            )
 
 
 def persist_lexical_relations(session, entry):
