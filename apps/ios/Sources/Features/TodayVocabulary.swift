@@ -72,7 +72,7 @@ struct VocabularyView:View {
                 NavigationLink("Collected vocabulary") { CollectionScreen() }
             }
             ForEach(entries) { entry in NavigationLink { LexemeScreen(entry:entry) } label: {
-                VStack(alignment:.leading,spacing:4) { Text(entry.form).font(.title2);Text(entry.pronunciations.joined(separator:" · ")).foregroundStyle(.secondary);Text(entry.senses.first?.meaning ?? "") }
+                VStack(alignment:.leading,spacing:4) { Text(entry.form).font(.title2);if model.preferences.pinyinEnabled { Text(entry.pronunciations.joined(separator:" · ")).foregroundStyle(.secondary) };Text(entry.senses.first?.meaning ?? "") }
             } }
         }.navigationTitle("Vocabulary").searchable(text:$query,prompt:"Characters, pinyin, or meaning").refreshable { await model.refresh() }
     }
@@ -84,7 +84,7 @@ struct LexemeScreen:View {
     var body:some View {
         List {
             Section {
-                Text(entry.form).font(.largeTitle.bold());Text(entry.pronunciations.joined(separator:" · "))
+                Text(entry.form).font(.largeTitle.bold());if model.preferences.pinyinEnabled { Text(entry.pronunciations.joined(separator:" · ")) }
                 Button("Hear pronunciation",systemImage:"speaker.wave.2") { model.audio.dictionaryPronunciation(entry.form) }
                 if !entry.alternateForms.isEmpty { Text("Other forms: \(entry.alternateForms.joined(separator:", "))") }
             }

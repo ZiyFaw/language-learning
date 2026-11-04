@@ -55,6 +55,13 @@ import UserNotifications
     }
     func savePreferences(_ next:Preferences) async {
         var fields:[String:JSON]=["expected_revision":.number(Double(preferences.revision)),"enabled_modules":.array(next.enabledModules.map { .string($0.rawValue) }),"daily_minutes":.number(Double(next.dailyMinutes)),"timezone":.string(next.timezone),"question_language":.string(next.questionLanguage),"reminders":.bool(next.reminders),"ai_consent":.bool(next.aiConsent),"microphone_consent":.bool(next.microphoneConsent),"interests":.array(next.interests.map(JSON.string))]
+        fields["goal_frequency"] = .number(Double(next.goalFrequency))
+        fields["pinyin_enabled"] = .bool(next.pinyinEnabled)
+        fields["audio_speed"] = .number(next.audioSpeed)
+        fields["autoplay_audio"] = .bool(next.autoplayAudio)
+        fields["quiet_start"] = .number(Double(next.quietStart))
+        fields["quiet_end"] = .number(Double(next.quietEnd))
+        fields["script"] = .string(next.script)
         // Preference set is one atomic update, even when no modules are enabled.
         fields["enabled_modules"] = .array(Skill.ordered(Set(next.enabledModules)).map { .string($0.rawValue) })
         do {
