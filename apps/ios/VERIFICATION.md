@@ -6,6 +6,7 @@ This record describes the native lane. The coordinator's CI runs are the authori
 
 - `DomainTests`: all 16 skill selections, immutable cycle scope, UTF-16 surrogate boundaries, paused reminders, rounded-score display without evidence mutation.
 - `LocalStoreTests`: restart durability, atomic assistance/outbox recording, same-key payload conflict, cache eviction preserving drafts and queued work, and account A/B isolation.
+- `AuthenticationTests`: one in-flight rotating-token exchange across concurrent API requests, late-response rejection after sign-out, and retry after provider failure.
 - `GeneratedContractTests`: shared module-selection fixtures, nullable answer values, immutable cycle wire decoding and forward-compatible unknown enums.
 - `LaunchTests`: isolated native launch and explicit authentication.
 - `IntegratedJourneys` (requires `LL_UI_BACKEND=1`): actual FastAPI/PostgreSQL module selection persistence for all 16 choices; empty-mode/free-conversation availability; original-scope resume; flag cancellation/reveal/replacement followed by remaining items; writing pending/result/revision; speaking early exit; large text controls; complete four-skill structural cycle with actual player and checksum-verified tone, deterministic speaking evidence and writing worker.

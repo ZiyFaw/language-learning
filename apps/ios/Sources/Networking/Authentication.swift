@@ -23,14 +23,39 @@ enum Keychain {
     }
     static func clear() { SecItemDelete([kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:service] as CFDictionary) }
 }
+/// Serializes rotating refresh credentials across reentrant API requests.
+/// Invalidating a session prevents even cancellation-insensitive transports from returning it.
+@MainActor final class CredentialRefresh {
+    private var pending: (id: UUID, key: String, task: Task<SessionTokens, Error>)?
+    func value(key: String, operation: @escaping @MainActor () async throws -> SessionTokens) async throws -> SessionTokens {
+        if let pending, pending.key == key { return try await pending.task.value }
+        invalidate()
+        let id=UUID()
+        let task=Task { @MainActor in
+            try Task.checkCancellation()
+            let result=try await operation()
+            try Task.checkCancellation()
+            return result
+        }
+        pending=(id,key,task)
+        defer { if pending?.id == id { pending=nil } }
+        return try await task.value
+    }
+    func invalidate() { pending?.task.cancel(); pending=nil }
+}
+
 @MainActor final class Authentication: NSObject, ObservableObject, ASWebAuthenticationPresentationContextProviding {
     @Published var signedIn=Keychain.read() != nil
     private var session:ASWebAuthenticationSession?
+    private let refreshes=CredentialRefresh()
+    private var sessionRevision=UUID()
     var account: String { Keychain.read()?.subject ?? "signed-out" }
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first(where: \.isKeyWindow) ?? ASPresentationAnchor()
     }
     func signIn() async throws {
+        refreshes.invalidate()
+        let revision=UUID();sessionRevision=revision
         guard let authorize=Bundle.main.object(forInfoDictionaryKey:"OIDCAuthorizeURL") as? String, authorize.hasPrefix("https://"),
               let client=Bundle.main.object(forInfoDictionaryKey:"OIDCClientID") as? String, !client.isEmpty,
               let redirect=Bundle.main.object(forInfoDictionaryKey:"OIDCRedirectURL") as? String,
@@ -52,10 +77,12 @@ enum Keychain {
         }
         let query=URLComponents(url:callback,resolvingAgainstBaseURL:false)?.queryItems ?? []
         guard query.first(where:{$0.name=="state"})?.value==state, let code=query.first(where:{$0.name=="code"})?.value else { throw APIProblem(code:"invalid_login",message:"The sign-in response could not be verified.",retryable:false,status:401) }
-        try await exchange(["grant_type":"authorization_code","code":code,"code_verifier":verifier,"client_id":client,"redirect_uri":redirect])
+        let tokens=try await exchange(["grant_type":"authorization_code","code":code,"code_verifier":verifier,"client_id":client,"redirect_uri":redirect],previous:nil)
+        guard sessionRevision==revision else { throw CancellationError() }
+        try Keychain.save(tokens)
         signedIn=true
     }
-    private func exchange(_ fields:[String:String]) async throws {
+    private func exchange(_ fields:[String:String],previous:SessionTokens?) async throws -> SessionTokens {
         guard let raw=Bundle.main.object(forInfoDictionaryKey:"OIDCTokenURL") as? String, let url=URL(string:raw),url.scheme=="https" else { throw URLError(.badURL) }
         var parts=URLComponents(); parts.queryItems=fields.map { URLQueryItem(name:$0.key,value:$0.value) }
         var request=URLRequest(url:url); request.httpMethod="POST"; request.setValue("application/x-www-form-urlencoded",forHTTPHeaderField:"Content-Type"); request.httpBody=parts.percentEncodedQuery?.data(using:.utf8)
@@ -69,23 +96,34 @@ enum Keychain {
         encoded += String(repeating:"=",count:(4-encoded.count%4)%4)
         guard let claimsData=Data(base64Encoded:encoded),let claims=try? JSONDecoder().decode(JSON.self,from:claimsData),let subject=claims["sub"].string,let issuer=claims["iss"].string else { throw URLError(.cannotParseResponse) }
         // Claims are used only for cache partitioning; server validates signature, issuer and audience.
-        try Keychain.save(SessionTokens(subject:issuer+"|"+subject,accessToken:token,refreshToken:result["refresh_token"].string ?? Keychain.read()?.refreshToken,expiresAt:Date().addingTimeInterval(Double(result["expires_in"].int ?? 3600))))
+        let account=issuer+"|"+subject
+        guard previous == nil || previous?.subject == account else { throw APIProblem(code:"identity_changed",message:"Please sign in again.",retryable:false,status:401) }
+        return SessionTokens(subject:account,accessToken:token,refreshToken:result["refresh_token"].string ?? previous?.refreshToken,expiresAt:Date().addingTimeInterval(Double(result["expires_in"].int ?? 3600)))
     }
     func accessToken() async throws -> String {
         guard let tokens=Keychain.read() else { throw APIProblem(code:"sign_in_required",message:"Sign in to synchronize your learning.",retryable:false,status:401) }
         if tokens.expiresAt.timeIntervalSinceNow < 60, let refresh=tokens.refreshToken,
            let client=Bundle.main.object(forInfoDictionaryKey:"OIDCClientID") as? String {
-            try await exchange(["grant_type":"refresh_token","refresh_token":refresh,"client_id":client])
+            let revision=sessionRevision
+            _=try await refreshes.value(key:tokens.subject+"|"+refresh) { [self] in
+                let updated=try await exchange(["grant_type":"refresh_token","refresh_token":refresh,"client_id":client],previous:tokens)
+                try Task.checkCancellation()
+                guard sessionRevision==revision, Keychain.read()?.subject==tokens.subject, Keychain.read()?.refreshToken==refresh else { throw CancellationError() }
+                try Keychain.save(updated)
+                return updated
+            }
         }
-        return Keychain.read()?.accessToken ?? tokens.accessToken
+        guard let current=Keychain.read(),current.subject==tokens.subject else { throw CancellationError() }
+        return current.accessToken
     }
     #if DEBUG
     func useDevelopmentAccount(_ subject:String) throws {
         guard !subject.isEmpty, subject.allSatisfy({$0.isLetter || $0.isNumber || $0=="-"}) else { throw URLError(.userAuthenticationRequired) }
+        refreshes.invalidate();sessionRevision=UUID()
         try Keychain.save(.init(subject:"development|"+subject,accessToken:"dev:\(subject)",expiresAt:Date().addingTimeInterval(86400)))
         signedIn=true
     }
     #endif
-    func signOut() { Keychain.clear(); signedIn=false }
+    func signOut() { refreshes.invalidate();sessionRevision=UUID();session?.cancel();session=nil;Keychain.clear();signedIn=false }
 }
 private extension Data { var base64URL:String { base64EncodedString().replacingOccurrences(of:"+",with:"-").replacingOccurrences(of:"/",with:"_").replacingOccurrences(of:"=",with:"") } }
