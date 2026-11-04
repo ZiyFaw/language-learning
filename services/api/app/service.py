@@ -30,6 +30,7 @@ from services.api.app.db import (
     CycleRow,
     DiagnosticRow,
     ExposureRow,
+    IntroductionRow,
     JobRow,
     LexemeRow,
     MediaRow,
@@ -109,9 +110,25 @@ def cycle_view(session, row, settings=None):
     assets = session.scalars(
         select(AssetRow).where(AssetRow.sense_id == row.sense_id, AssetRow.skill.in_(row.required_modules))
     ).all()
+    intro = session.get(IntroductionRow, row.introduction_id) if row.introduction_id else None
+    introduction = (
+        None
+        if not intro
+        else {
+            "id": intro.id,
+            "version": intro.version,
+            "example": intro.example,
+            "pronunciation_audio_key": intro.pronunciation_audio_key,
+            "checksum": intro.checksum,
+            "demo": intro.demo,
+            "provenance": intro.provenance,
+            "status": intro.status,
+        }
+    )
     return {
         "id": row.id,
         "sense_id": row.sense_id,
+        "introduction": introduction,
         "required_modules": row.required_modules,
         "preference_revision": row.preference_revision,
         "policy_version": row.policy_version,
@@ -334,8 +351,21 @@ class Operations:
             )
             if active and active.required_modules == [s.value for s in scope]:
                 return cycle_view(session, active, self.settings)
+            intro = session.scalar(
+                select(IntroductionRow)
+                .where(
+                    IntroductionRow.sense_id == req.sense_id,
+                    IntroductionRow.status == "published",
+                    IntroductionRow.demo.is_(False) if not self.settings.demo_content else True,
+                )
+                .order_by(IntroductionRow.version.desc())
+                .limit(1)
+            )
+            if intro is None:
+                fail("introduction_unavailable", 422)
             row = CycleRow(
                 account_id=actor.id,
+                introduction_id=intro.id,
                 sense_id=req.sense_id,
                 required_modules=[s.value for s in scope],
                 preference_revision=p.revision,
@@ -389,6 +419,10 @@ class Operations:
             session.add(
                 ExposureRow(account_id=actor.id, sense_id=cycle.sense_id, asset_id=asset.id, kind="served")
             )
+            for support in asset_model(asset).support_sense_ids:
+                session.add(
+                    ExposureRow(account_id=actor.id, sense_id=support, asset_id=asset.id, kind="served")
+                )
             cycle.state = "active"
             cycle.revision += 1
             session.flush()
@@ -481,6 +515,17 @@ class Operations:
                 fail("asset_not_found", 404)
             row = ExposureRow(account_id=actor.id, sense_id=sense.id, asset_id=asset_id, kind=payload["kind"])
             session.add(row)
+            if asset_id:
+                asset = asset_model(session.get(AssetRow, asset_id))
+                if sense.id != asset.sense_id and sense.id not in asset.support_sense_ids:
+                    fail("exposure_sense_mismatch", 422)
+                for support in asset.support_sense_ids:
+                    if support != sense.id:
+                        session.add(
+                            ExposureRow(
+                                account_id=actor.id, sense_id=support, asset_id=asset_id, kind=payload["kind"]
+                            )
+                        )
             session.flush()
             return {"id": row.id, "kind": row.kind}
         if kind == "queue.add":
@@ -558,6 +603,70 @@ class Operations:
             session.add(job)
             session.flush()
             return writing_view(session, row)
+        if kind == "conversation.collect":
+            conversation = owned(session, ConversationRow, resource_id, actor)
+            sense = session.get(SenseRow, payload["sense_id"])
+            if not sense:
+                fail("sense_not_found", 404)
+            state = conversation.state
+            context = state.get("context", {})
+            mentioned = set(context.get("recent_sense_ids", context.get("recent_senses", [])))
+            if state.get("sense_id"):
+                mentioned.add(state["sense_id"])
+            for turn in state.get("turns", []):
+                if turn.get("evidence", {}):
+                    mentioned.add(turn["evidence"].get("sense_id"))
+            selected_entry = Lexeme.model_validate(session.get(LexemeRow, sense.lexeme_id).attributes)
+            if any(
+                any(
+                    form in turn.get("text", "")
+                    for form in [selected_entry.form, *selected_entry.alternate_forms]
+                )
+                for turn in state.get("turns", [])
+            ):
+                mentioned.add(sense.id)
+            if sense.id not in mentioned:
+                fail("sense_not_in_conversation", 422)
+            key = f"{sense.lexeme_id}:{sense.id}"
+            existing = session.scalar(
+                select(QueueRow).where(QueueRow.account_id == actor.id, QueueRow.dedup_key == key)
+            )
+            if existing:
+                return {"id": existing.id, "state": existing.state, "deduplicated": True}
+            entry = Lexeme.model_validate(session.get(LexemeRow, sense.lexeme_id).attributes)
+            source = next(
+                (
+                    turn.get("text", "")
+                    for turn in state.get("turns", [])
+                    if any(form in turn.get("text", "") for form in [entry.form, *entry.alternate_forms])
+                ),
+                None,
+            )
+            from packages.language_packs.text import utf16_span
+
+            span = (
+                utf16_span(source, 0, len(source)).model_dump()
+                if source
+                else {"start": 0, "end": 0, "text": ""}
+            )
+            row = QueueRow(
+                account_id=actor.id,
+                dedup_key=key,
+                lexeme_id=sense.lexeme_id,
+                sense_id=sense.id,
+                conversation_id=conversation.id,
+                asset_id=None,
+                span=span,
+                state="queued",
+            )
+            session.add(row)
+            session.flush()
+            return {
+                "id": row.id,
+                "state": row.state,
+                "deduplicated": False,
+                "source_conversation_id": conversation.id,
+            }
         if kind.startswith("conversation."):
             return await self.conversation(session, actor, kind, payload, resource_id)
         if kind == "report.create":

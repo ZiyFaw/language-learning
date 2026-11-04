@@ -18,7 +18,6 @@ class MediaStore:
             Key=key,
             Body=data,
             ContentType=content_type,
-            ServerSideEncryption="AES256",
             Metadata={"sha256": digest},
         )
         return digest
@@ -27,7 +26,26 @@ class MediaStore:
         return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
 
     def delete(self, key):
-        self.client.delete_object(Bucket=self.bucket, Key=key)
+        # Erasure includes every historical version and delete marker, not merely the visible object.
+        if not key.startswith("learners/"):
+            raise ValueError("learner erasure must not remove immutable production content")
+        paginator = self.client.get_paginator("list_object_versions")
+        found = False
+        for page in paginator.paginate(Bucket=self.bucket, Prefix=key):
+            objects = [
+                {"Key": item["Key"], "VersionId": item["VersionId"]}
+                for item in [*page.get("Versions", []), *page.get("DeleteMarkers", [])]
+                if item["Key"] == key
+            ]
+            for start in range(0, len(objects), 1000):
+                found = True
+                result = self.client.delete_objects(
+                    Bucket=self.bucket, Delete={"Objects": objects[start : start + 1000], "Quiet": True}
+                )
+                if result.get("Errors"):
+                    raise RuntimeError("object_version_deletion_failed")
+        if not found:
+            self.client.delete_object(Bucket=self.bucket, Key=key)
 
     def url(self, key):
         head = self.client.head_object(Bucket=self.bucket, Key=key)

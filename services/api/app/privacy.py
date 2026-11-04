@@ -114,6 +114,8 @@ def expire_retained_data(session, *, clock=None, media_store=None):
         state["last_tutor_turn"] = {}
         state["payload_hashes"] = {}
         row.state = state
+        for collection in session.scalars(select(QueueRow).where(QueueRow.conversation_id == row.id)):
+            collection.span = {"start": 0, "end": 0, "text": ""}
         counts["conversations"] += 1
     for row in session.scalars(select(OpportunityRow).where(OpportunityRow.created_at < cutoff)):
         row.evidence = row.evidence | {"evidence": [], "feedback": "", "suggested_correction": None}
