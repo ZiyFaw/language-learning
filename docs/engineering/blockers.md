@@ -12,3 +12,6 @@ Cloud environment reports no configured secrets, runtime variables or outbound i
 
 ## B04 pilot and production readiness
 Qualified human review, physical audio, privacy/support owner, source-rights decisions, and multi-week delayed-retention pilot remain external acceptance dependencies. Demo generation does not satisfy them. No ordinary learner recruitment or public distribution.
+
+## B05 repository controls
+After repository creation, both `PATCH /repos/ZiyFaw/language-learning` and `PUT /repos/ZiyFaw/language-learning/branches/main/protection` return HTTP 403 `Resource not accessible by integration`. The API reports the actor's admin permission, but the integration lacks the mutation capability. Account-plan entitlement therefore remains unverified; do not claim server-enforced protection. Owner-controlled PR merge after review and actual successful checks is the fallback. Owner can apply required ci-gate, force-push/deletion protection and conversation resolution using an authorized settings interface; no extra collaborator is required or added.

@@ -1,0 +1,87 @@
+name: LanguageLearning
+options:
+  bundleIdPrefix: com.ziyfaw
+  deploymentTarget:
+    iOS: '18.0'
+  xcodeVersion: '16.4'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    DEVELOPMENT_TEAM: ''
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_STRICT_CONCURRENCY: targeted
+packages:
+  GRDB:
+    url: https://github.com/groue/GRDB.swift.git
+    exactVersion: 7.0.0
+targets:
+  LanguageLearning:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Generated
+    resources:
+      - Resources
+    dependencies:
+      - package: GRDB
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Language Learning
+        CFBundleShortVersionString: '0.1.0'
+        CFBundleVersion: '1'
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: Record your response for Mandarin practice. Recording starts only when you choose Record.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UIBackgroundModes: []
+        APIBaseURL: $(API_BASE_URL)
+        OIDCAuthorizeURL: $(OIDC_AUTHORIZE_URL)
+        OIDCTokenURL: $(OIDC_TOKEN_URL)
+        OIDCClientID: $(OIDC_CLIENT_ID)
+        OIDCRedirectURL: languagelearning://oauth/callback
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [languagelearning]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ziyfaw.languagelearning
+        API_BASE_URL: https://localhost:8000
+        OIDC_AUTHORIZE_URL: ''
+        OIDC_TOKEN_URL: ''
+        OIDC_CLIENT_ID: ''
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+      configs:
+        Debug:
+          API_BASE_URL: http://127.0.0.1:8000
+  LanguageLearningTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    resources:
+      - ../../contracts/fixtures
+    dependencies:
+      - target: LanguageLearning
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+  LanguageLearningUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: LanguageLearning
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+schemes:
+  LanguageLearning:
+    build:
+      targets:
+        LanguageLearning: all
+    test:
+      environmentVariables:
+        LL_UI_BACKEND: $(LL_UI_BACKEND)
+      targets:
+        - LanguageLearningTests
+        - LanguageLearningUITests

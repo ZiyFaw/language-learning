@@ -37,6 +37,7 @@ def _group(rows: list[dict]) -> dict:
             rate(sum(r.get("predicted_" + axis) == r["expected_" + axis] for r in eligible), len(eligible))
         )
 
+    double_reviewed = [r for r in rows if "reviewer_disagreement" in r]
     latencies = sorted(float(r["latency_ms"]) for r in rows if "latency_ms" in r)
     return {
         "n": len(rows),
@@ -51,7 +52,7 @@ def _group(rows: list[dict]) -> dict:
         ),
         "abstention": asdict(rate(len(rows) - len(assessed), len(rows))),
         "reviewer_disagreement": asdict(
-            rate(sum(r.get("reviewer_disagreement", False) for r in rows), len(rows))
+            rate(sum(r["reviewer_disagreement"] for r in double_reviewed), len(double_reviewed))
         ),
         "p95_latency_ms": latencies[max(0, math.ceil(0.95 * len(latencies)) - 1)] if latencies else None,
     }
@@ -60,7 +61,7 @@ def _group(rows: list[dict]) -> dict:
 def report(rows: list[dict], *, manifest: dict) -> dict:
     for row in rows:
         for axis in ("expected_content", "expected_usage", "predicted_content", "predicted_usage"):
-            if row.get(axis) not in {None, 0, 1, 2}:
+            if row.get(axis) is not None and (type(row[axis]) is not int or row[axis] not in {0, 1, 2}):
                 raise ValueError("Rubric scores must be 0, 1 or 2")
     groups = defaultdict(list)
     for row in rows:

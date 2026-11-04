@@ -1,0 +1,9 @@
+# ADR 0003: Immutable content, localized questions and structural audio
+
+Accepted 2026-11-04. Product v1.1 requires an introduction before assessment, equivalent reviewed English and Chinese questions, and distinct exposure versus assessment evidence. The introduction is a dedicated immutable record and cycle snapshot, not a receptive asset borrowed from an assessment family. This avoids contaminating the unseen assessment pool. Production introductions and localized asset bundles require qualified human review bound to their checksum.
+
+Question variants preserve option positions and share the answer key and evidence span. The backend snapshots the selected language and rendered questions when an item starts. Later preference changes apply to unstarted items only. Missing localization is unavailable, never an undisclosed fallback or reset. Adding localized demo questions creates new IDs and versions; historical attempts retain their original payloads. Replay count and playback speed are context with no scoring penalty.
+
+The authorized small demo catalog remains explicitly generated and unreviewed. A separate structural audio fixture uses synthetic tones solely to test media transport, playback, interruption and assessment plumbing. It requires both `APP_ENV=test` and `ENABLE_STRUCTURAL_AUDIO=true`, is labeled synthetic, and cannot be enabled in staging or production. It provides no Mandarin listening or AI-quality evidence. Real provider, qualified Mandarin audio review and physical-device acceptance remain separate gates.
+
+Compatibility: wire additions are optional with defaults; old assets remain readable, while production publication validation requires the localized versions. Existing snapshots do not change. An upgrade adds database fields through explicit migrations and requires regenerated clients and actual macOS tests.
