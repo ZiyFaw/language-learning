@@ -137,7 +137,6 @@ struct ComprehensionScreen:View {
             attempt=try model.local.recoverAttempt(attempt)
             pending=attempt["pending_submission"].bool ?? false
             try model.local.put(attempt,for:storageKey)
-            if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
             let savedAnswers=try model.local.get([Int?].self,for:answerKey)
             answers=(try? attempt["answers"].decode([Int?].self)) ?? savedAnswers ?? [nil,nil,nil]
             assisted=attempt["assisted"].bool ?? false
