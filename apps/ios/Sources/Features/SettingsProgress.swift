@@ -20,12 +20,20 @@ struct SettingsView:View {
                 if model.preferencePending { Notice(text:"These choices are pending sync. If another device changed them, choose which complete set to keep.") }
             }
             Section("Study preferences") {
+                Picker("Vocabulary goal",selection:$draft.goalFrequency) { Text("Top 3,000").tag(3000);Text("Top 5,000").tag(5000);Text("Top 10,000").tag(10000) }
+                Toggle("Show pinyin",isOn:$draft.pinyinEnabled)
+                Picker("Script",selection:$draft.script) { Text("Simplified Chinese").tag("Hans");Text("Traditional · reviewed content pending").tag("Hant") }
+                if draft.script=="Hant" { Notice(text:"Traditional forms are preserved in vocabulary details, but a complete traditional-script curriculum is awaiting reviewed mappings. Current exercises remain labeled with their source script.") }
+                Picker("Audio speed",selection:$draft.audioSpeed) { Text("0.5×").tag(0.5);Text("0.75×").tag(0.75);Text("1×").tag(1.0);Text("1.25×").tag(1.25);Text("1.5×").tag(1.5) }
+                Toggle("Automatically play listening audio",isOn:$draft.autoplayAudio)
                 Stepper("Daily study time: \(draft.dailyMinutes) minutes",value:$draft.dailyMinutes,in:1...180)
                 Picker("Question language",selection:$draft.questionLanguage) { Text("English").tag("en");Text("Chinese").tag("zh") }
                 TextField("Time zone",text:$draft.timezone).textInputAutocapitalization(.never).autocorrectionDisabled()
                 Text("Question language changes apply to the next unstarted item.").font(.caption)
                 TextField("Interests, separated by commas",text:$interests)
                 Toggle("Practice reminders",isOn:$draft.reminders)
+                Stepper("Quiet hours start: \(draft.quietStart):00",value:$draft.quietStart,in:0...23)
+                Stepper("Quiet hours end: \(draft.quietEnd):00",value:$draft.quietEnd,in:0...23)
                 Text("Reminders use acknowledged due work and respect quiet hours \(draft.quietStart):00–\(draft.quietEnd):00 in your selected time zone.").font(.caption)
             }
             Section("Consent") {
@@ -33,9 +41,6 @@ struct SettingsView:View {
                 Text("Speech and writing are sent to the configured provider to tutor and assess vocabulary use. Audio is removed after processing or within 24 hours; submissions and quoted evidence are retained for 30 days. Provider retention depends on deployment configuration.").font(.caption)
                 Toggle("Allow microphone practice",isOn:$draft.microphoneConsent)
                 Text("iOS asks for microphone permission only when you record. Turning it off preserves your history.").font(.caption)
-            }
-            Section {
-                AsyncButton(title:"Save preferences") { draft.interests=interests.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty };await model.savePreferences(draft);draft=model.preferences }.accessibilityIdentifier("save-preferences")
             }
             Section("Synchronization") {
                 Text("Preference revision \(model.preferences.revision)").accessibilityIdentifier("preference-revision")
@@ -58,6 +63,12 @@ struct SettingsView:View {
                 Button("Sign out",role:.destructive) { if model.api.pendingCount>0 { model.message="Synchronize or resolve pending work before signing out. Signing out clears local learner data." } else { model.signOut() } }
             }
         }.navigationTitle("Settings")
+        .toolbar { ToolbarItem(placement:.confirmationAction) {
+            AsyncButton(title:"Save") {
+                draft.interests=interests.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty }
+                await model.savePreferences(draft);draft=model.preferences
+            }.accessibilityLabel("Save preferences").accessibilityIdentifier("save-preferences")
+        } }
         .task { if !initialized { draft=model.preferences;interests=draft.interests.joined(separator:", ");initialized=true };storageBytes=(try? model.local.mediaBytes()) ?? 0 }
         .confirmationDialog("Permanently delete your account?",isPresented:$deleting,titleVisibility:.visible) {
             Button("Delete account and local data",role:.destructive) { Task { await model.perform { _=try await model.api.mutate("/v1/account/deletion",body:.object([:]));model.signOut() } } }

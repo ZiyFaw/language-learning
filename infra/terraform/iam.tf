@@ -56,18 +56,19 @@ resource "aws_iam_role_policy" "task" {
   policy = jsonencode({ Version = "2012-10-17", Statement = concat([
     { Effect = "Allow", Action = ["kms:Decrypt", "kms:GenerateDataKey"], Resource = aws_kms_key.data.arn,
     Condition = { StringEquals = { "kms:ViaService" = ["s3.${var.region}.amazonaws.com", "sqs.${var.region}.amazonaws.com"] } } }
-    ], each.key == "api" ? [
-    { Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"], Resource = ["${aws_s3_bucket.media.arn}/learners/*", "${aws_s3_bucket.media.arn}/content/*"] },
-    { Effect = "Allow", Action = ["s3:ListBucket", "s3:ListBucketVersions"], Resource = aws_s3_bucket.media.arn, Condition = { StringLike = { "s3:prefix" = ["learners/*", "content/*"] } } },
-    { Effect = "Allow", Action = ["sqs:SendMessage"], Resource = aws_sqs_queue.jobs.arn }
-    ] : [], each.key == "retention" ? [
-    { Effect = "Allow", Action = ["s3:DeleteObject", "s3:DeleteObjectVersion"], Resource = "${aws_s3_bucket.media.arn}/learners/*" },
-    { Effect = "Allow", Action = ["s3:ListBucket", "s3:ListBucketVersions"], Resource = aws_s3_bucket.media.arn, Condition = { StringLike = { "s3:prefix" = ["learners/*"] } } }
-    ] : [], each.key == "generation" ? [
-    { Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject"], Resource = "${aws_s3_bucket.media.arn}/content/*" }
-    ] : [], each.key == "worker" ? [
-    { Effect = "Allow", Action = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueAttributes"], Resource = aws_sqs_queue.jobs.arn }
-  ] : []) })
+    ], [for statement in [
+      { Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"], Resource = ["${aws_s3_bucket.media.arn}/learners/*", "${aws_s3_bucket.media.arn}/content/*"] },
+      { Effect = "Allow", Action = ["s3:ListBucket", "s3:ListBucketVersions"], Resource = aws_s3_bucket.media.arn, Condition = { StringLike = { "s3:prefix" = ["learners/*", "content/*"] } } },
+      { Effect = "Allow", Action = ["sqs:SendMessage"], Resource = aws_sqs_queue.jobs.arn }
+      ] : statement if each.key == "api"], [for statement in [
+      { Effect = "Allow", Action = ["cognito-idp:AdminUserGlobalSignOut", "cognito-idp:AdminDeleteUser"], Resource = aws_cognito_user_pool.main.arn },
+      { Effect = "Allow", Action = ["s3:DeleteObject", "s3:DeleteObjectVersion"], Resource = "${aws_s3_bucket.media.arn}/learners/*" },
+      { Effect = "Allow", Action = ["s3:ListBucket", "s3:ListBucketVersions"], Resource = aws_s3_bucket.media.arn, Condition = { StringLike = { "s3:prefix" = ["learners/*"] } } }
+      ] : statement if each.key == "retention"], [for statement in [
+      { Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject"], Resource = "${aws_s3_bucket.media.arn}/content/*" }
+      ] : statement if each.key == "generation"], [for statement in [
+      { Effect = "Allow", Action = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueAttributes"], Resource = aws_sqs_queue.jobs.arn }
+  ] : statement if each.key == "worker"]) })
 }
 resource "aws_iam_role" "deployment" {
 

@@ -32,7 +32,7 @@ struct ComprehensionScreen:View {
                             } }
                             Button("Pause audio") { model.audio.pausePlayback() }
                         }.buttonStyle(.bordered)
-                        Picker("Playback speed",selection:$speed) { Text("0.75×").tag(Float(0.75));Text("1×").tag(Float(1));Text("1.25×").tag(Float(1.25)) }.pickerStyle(.segmented)
+                        Picker("Playback speed",selection:$speed) { Text("0.75×").tag(Float(0.75));Text("1×").tag(Float(1));Text("1.25×").tag(Float(1.25)) }.pickerStyle(.segmented).onChange(of:speed) { _,value in model.audio.playbackSpeed(value) }
                     } else { Text(asset.text).font(.body).textSelection(.enabled) }
                     if assisted {
                         Notice(text:"Assistance has been recorded. This item cannot become fresh, unassisted evidence. Continue to a replacement even if you save no words.").accessibilityIdentifier("assistance-state")
@@ -70,7 +70,7 @@ struct ComprehensionScreen:View {
                 } else { ContentUnavailableView("Practice pending",systemImage:"clock",description:Text("No eligible item is currently available. Your completed work is preserved."));AsyncButton(title:"Retry") { await load() } }
             }.padding()
         }.navigationTitle(skill.title)
-        .task { slot=(try? model.local.get(Int.self,for:"position:\(cycle.id):\(skill.rawValue)")) ?? 0;await load() }
+        .task { speed=Float(model.preferences.audioSpeed);slot=(try? model.local.get(Int.self,for:"position:\(cycle.id):\(skill.rawValue)")) ?? 0;await load() }
         .onDisappear { model.audio.stopAll() }
         .alert("Open assistance?",isPresented:$warning) {
             Button("Cancel",role:.cancel) {}
@@ -110,9 +110,14 @@ struct ComprehensionScreen:View {
                 try model.local.put(selected,for:"asset:\(selected.id)")
             }
             try model.local.put(attempt,for:storageKey)
+            if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
             answers=(try model.local.get([Int?].self,for:"answers:\(storageKey)")) ?? [nil,nil,nil]
             assisted=attempt["assisted"].bool ?? false
             played=(try model.local.get(Bool.self,for:"played:\(attempt["id"].string ?? storageKey)")) ?? false
+            if skill == .listening,model.preferences.autoplayAudio,!played,!assisted,let audio=asset?.audioKey {
+                try model.audio.play(try await model.api.fetchMedia(audio));model.audio.playbackSpeed(speed);played=true
+                try model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)")
+            }
         }
     }
     func submit() async {
@@ -121,6 +126,7 @@ struct ComprehensionScreen:View {
             // Fixed attempt-specific key prevents repeated taps/offline replay from rewriting the first answer.
             attempt=try await model.api.mutate("/v1/attempts/\(id)/answers",body:.object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"answers":.array(answers.map { $0.map { .number(Double($0)) } ?? .null })]),key:"answer-\(id)")
             try model.local.put(attempt,for:storageKey);pending=false
+            if let asset { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("consumed")]),key:"consumed-"+id) }
             _=try await model.refreshCycle(cycle.id)
         } catch { pending=true;model.message=error.localizedDescription }
     }

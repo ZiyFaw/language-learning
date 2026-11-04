@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1.7
-FROM python:3.12.10-slim-bookworm AS build
+FROM python:3.12.14-slim-bookworm AS build
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 # Optional public CA mount supports managed proxies without embedding session trust.
 RUN --mount=type=secret,id=proxy_ca \
     if [ -f /run/secrets/proxy_ca ]; then export PIP_CERT=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/proxy_ca; fi; \
     pip install --no-cache-dir uv==0.7.8 && uv sync --frozen --no-dev
-FROM python:3.12.10-slim-bookworm AS runtime
+FROM python:3.12.14-slim-bookworm AS runtime
 RUN useradd --create-home --uid 10001 app
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv

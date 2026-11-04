@@ -68,6 +68,20 @@
         "minimum": 0.0,
         "title": "Expected Revision",
         "type": "integer"
+      },
+      "playback_speed": {
+        "default": 1.0,
+        "maximum": 1.5,
+        "minimum": 0.5,
+        "title": "Playback Speed",
+        "type": "number"
+      },
+      "replay_count": {
+        "default": 0,
+        "maximum": 10000.0,
+        "minimum": 0.0,
+        "title": "Replay Count",
+        "type": "integer"
       }
     },
     "required": [
@@ -87,12 +101,26 @@
             "title": "Answer",
             "type": "integer"
           },
+          "base_language": {
+            "default": "en",
+            "maxLength": 16,
+            "minLength": 2,
+            "title": "Base Language",
+            "type": "string"
+          },
           "evidence": {
             "$ref": "#/$defs/Span"
           },
           "id": {
             "title": "Id",
             "type": "string"
+          },
+          "localized_versions": {
+            "additionalProperties": {
+              "$ref": "#/$defs/QuestionLocalization"
+            },
+            "title": "Localized Versions",
+            "type": "object"
           },
           "options": {
             "items": {
@@ -120,6 +148,30 @@
           "evidence"
         ],
         "title": "Question",
+        "type": "object"
+      },
+      "QuestionLocalization": {
+        "additionalProperties": false,
+        "properties": {
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "title": "Options",
+            "type": "array"
+          },
+          "prompt": {
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt",
+          "options"
+        ],
+        "title": "QuestionLocalization",
         "type": "object"
       },
       "Skill": {
@@ -583,6 +635,19 @@
         "title": "Cycle Id",
         "type": "string"
       },
+      "question_language": {
+        "anyOf": [
+          {
+            "maxLength": 16,
+            "minLength": 2,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Question Language"
+      },
       "skill": {
         "$ref": "#/components/schemas/Skill"
       },
@@ -739,6 +804,20 @@
       "source"
     ],
     "title": "Classification",
+    "type": "object"
+  },
+  "ConversationCollectBody": {
+    "additionalProperties": false,
+    "properties": {
+      "sense_id": {
+        "title": "Sense Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sense_id"
+    ],
+    "title": "ConversationCollectBody",
     "type": "object"
   },
   "ConversationCreate": {
@@ -997,6 +1076,18 @@
         "title": "Id",
         "type": "string"
       },
+      "introduction": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Introduction"
+      },
       "policy_version": {
         "title": "Policy Version",
         "type": "string"
@@ -1246,6 +1337,62 @@
       }
     },
     "title": "HTTPValidationError",
+    "type": "object"
+  },
+  "IntroductionImportBody": {
+    "additionalProperties": false,
+    "properties": {
+      "demo": {
+        "default": true,
+        "title": "Demo",
+        "type": "boolean"
+      },
+      "example": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "title": "Example",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "pronunciation_audio_key": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Pronunciation Audio Key"
+      },
+      "provenance": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Provenance",
+        "type": "object"
+      },
+      "sense_id": {
+        "title": "Sense Id",
+        "type": "string"
+      },
+      "version": {
+        "minimum": 1.0,
+        "title": "Version",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "id",
+      "sense_id",
+      "version",
+      "example",
+      "provenance"
+    ],
+    "title": "IntroductionImportBody",
     "type": "object"
   },
   "Job": {
@@ -1766,12 +1913,26 @@
         "title": "Answer",
         "type": "integer"
       },
+      "base_language": {
+        "default": "en",
+        "maxLength": 16,
+        "minLength": 2,
+        "title": "Base Language",
+        "type": "string"
+      },
       "evidence": {
         "$ref": "#/components/schemas/Span"
       },
       "id": {
         "title": "Id",
         "type": "string"
+      },
+      "localized_versions": {
+        "additionalProperties": {
+          "$ref": "#/components/schemas/QuestionLocalization"
+        },
+        "title": "Localized Versions",
+        "type": "object"
       },
       "options": {
         "items": {
@@ -1799,6 +1960,30 @@
       "evidence"
     ],
     "title": "Question",
+    "type": "object"
+  },
+  "QuestionLocalization": {
+    "additionalProperties": false,
+    "properties": {
+      "options": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "title": "Options",
+        "type": "array"
+      },
+      "prompt": {
+        "minLength": 1,
+        "title": "Prompt",
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt",
+      "options"
+    ],
+    "title": "QuestionLocalization",
     "type": "object"
   },
   "QueueAdd": {

@@ -16,6 +16,10 @@ struct Preferences: Codable, Equatable, Sendable {
     var revision = 0
     var timezone = TimeZone.current.identifier
     var dailyMinutes = 20
+    var goalFrequency = 3000
+    var pinyinEnabled = true
+    var audioSpeed = 1.0
+    var autoplayAudio = false
     var questionLanguage = "en"
     var script = "Hans"
     var reminders = false

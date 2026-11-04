@@ -169,6 +169,11 @@ class Span(Wire):
         return self
 
 
+class QuestionLocalization(Wire):
+    prompt: str = Field(min_length=1)
+    options: list[str] = Field(min_length=2)
+
+
 class Question(Wire):
     id: str
     prompt: str
@@ -176,11 +181,18 @@ class Question(Wire):
     answer: int = Field(ge=0)
     evidence: Span
     tests_target: bool = False
+    base_language: str = Field(default="en", min_length=2, max_length=16)
+    localized_versions: dict[str, QuestionLocalization] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def answer_exists(self):
         if self.answer >= len(self.options):
             raise ValueError("answer outside options")
+        for language, localized in self.localized_versions.items():
+            if language == self.base_language or not 2 <= len(language) <= 16:
+                raise ValueError("invalid or redundant question language")
+            if len(localized.options) != len(self.options):
+                raise ValueError("localized answer options must preserve answer positions")
         return self
 
 
@@ -251,11 +263,14 @@ class AttemptCreate(Wire):
     skill: Skill
     asset_id: str
     slot: int = Field(ge=0, le=2)
+    question_language: str | None = Field(default=None, min_length=2, max_length=16)
 
 
 class AnswerSubmit(Wire):
     expected_revision: int = Field(ge=0)
     answers: list[int | None] = Field(min_length=3, max_length=3)
+    replay_count: int = Field(default=0, ge=0, le=10000)
+    playback_speed: float = Field(default=1.0, ge=0.5, le=1.5)
 
 
 class RevisionAction(Wire):

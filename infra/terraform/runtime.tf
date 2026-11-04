@@ -69,6 +69,10 @@ resource "aws_ecs_task_definition" "tasks" {
       containerPort = 8000, protocol = "tcp"
     }] : [],
     environment = [
+      { name = "AI_TEXT_MODEL", value = var.ai_text_model },
+      { name = "COGNITO_USER_POOL_ID", value = aws_cognito_user_pool.main.id },
+      { name = "DEMO_CONTENT", value = "false" },
+      { name = "PYTHONDONTWRITEBYTECODE", value = "1" },
       {
         name = "APP_ENV", value = var.environment
         }, {

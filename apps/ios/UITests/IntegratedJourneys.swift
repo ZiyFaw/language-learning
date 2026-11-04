@@ -135,4 +135,15 @@ import XCTest
         XCTAssertEqual(score["numerator"],2);XCTAssertEqual(score["denominator"],3)
     }
 
+    func testLargeTypeSettingsRemainUsableWithNamedControls() async throws {
+        _=try await preferences()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName","UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch();XCTAssertTrue(app.tabBars.buttons["Settings"].waitForExistence(timeout:15));app.tabBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.switches["module-listening"].waitForExistence(timeout:5))
+        let save=app.buttons["save-preferences"]
+        for _ in 0..<12 where !save.isHittable { app.swipeUp() }
+        XCTAssertTrue(save.isHittable)
+        // VoiceOver physical-device traversal remains a separate release gate.
+    }
+
 }
