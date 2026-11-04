@@ -97,4 +97,18 @@ final class LocalStoreTests:XCTestCase {
         XCTAssertEqual(try restarted.recoverAttempt(laterAssisted)["assisted"].bool,true)
     }
 
+    func testWritingDraftPlaceholderAndExactSubmissionCommitTogether() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let original:JSON = .object(["cycle_id":.string("c"),"text":.string("First response"),"revision_of":.null])
+        _=try store.stageWriting(draftID:"writing:c:first",text:"First response",body:original)
+        let restarted=try LocalStore(directory:directory);restarted.useAccount("A")
+        XCTAssertEqual(try restarted.draft(id:"writing:c:first"),"First response")
+        XCTAssertEqual(try restarted.get(JSON.self,for:"submission:writing:c:first")?["state"].string,"pending_sync")
+        XCTAssertEqual(try restarted.pending(includeBlocked:true).first?.body,original)
+        let changed:JSON = .object(["cycle_id":.string("c"),"text":.string("Replacement"),"revision_of":.null])
+        XCTAssertThrowsError(try restarted.stageWriting(draftID:"writing:c:first",text:"Replacement",body:changed))
+        XCTAssertEqual(try restarted.draft(id:"writing:c:first"),"First response")
+        XCTAssertEqual(try restarted.pending(includeBlocked:true).first?.body,original)
+    }
+
 }

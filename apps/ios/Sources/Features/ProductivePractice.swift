@@ -248,12 +248,14 @@ struct WritingScreen:View {
     }
     func submit() async {
         do {
-            try model.local.saveDraft(id:key,text:text)
-            submission = .object(["state":.string("pending_sync"),"operation_id":.string(key)])
-            try model.local.put(submission,for:"submission:\(key)")
-            let result=try await model.api.mutate("/v1/writing-submissions",body:.object(["cycle_id":.string(cycle.id),"text":.string(text),"revision_of":revisionOf.map(JSON.string) ?? .null]),key:key)
+            let body:JSON = .object(["cycle_id":.string(cycle.id),"text":.string(text),"revision_of":revisionOf.map(JSON.string) ?? .null])
+            submission=try model.local.stageWriting(draftID:key,text:text,body:body)
+            let result=try await model.api.mutate("/v1/writing-submissions",body:body,key:key)
             submission=result;try model.local.put(submission,for:"submission:\(key)")
-        } catch { model.message="Your first response is preserved. Synchronize to receive its assessment. \(error.localizedDescription)" }
+        } catch {
+            if submission == .null { model.message="The response could not be queued. Keep this draft open, free device storage and retry. \(error.localizedDescription)" }
+            else { model.message="Your first response is preserved. Synchronize to receive its assessment. \(error.localizedDescription)" }
+        }
     }
 
     func poll() async {
