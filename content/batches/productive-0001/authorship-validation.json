@@ -1,0 +1,37 @@
+{
+  "batch_id": "PROD-0001",
+  "check_type": "authorship_structure_and_frozen_references_only",
+  "result": "passed",
+  "assets": 35,
+  "counts": {
+    "introduction": 5,
+    "speaking": 15,
+    "writing": 15
+  },
+  "sense_ids": [
+    "s000001",
+    "s000002",
+    "s000003",
+    "s000004",
+    "s000005"
+  ],
+  "checks": [
+    "JSON parse",
+    "35 unique IDs",
+    "1 introduction + 3 speaking + 3 writing per frozen sense",
+    "entry/sense/pattern referential integrity",
+    "source ID matches freeze",
+    "required bilingual field presence",
+    "introduction pinyin and translation presence",
+    "three speaking opportunities",
+    "writing two-axis rubric labels and hidden reference",
+    "draft and human-pending statuses"
+  ],
+  "not_established": [
+    "Full schema before coordinator adds token/difficulty metadata",
+    "Tokenization, sense disambiguation, offsets and support coverage",
+    "Exhaustive grammar coverage",
+    "Natural Mandarin or bilingual semantic equivalence",
+    "Qualified human editorial approval"
+  ]
+}

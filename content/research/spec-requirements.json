@@ -1,0 +1,403 @@
+{
+  "review_id": "SPEC-001",
+  "review_type": "independent_model_requirements_review",
+  "human_approval": false,
+  "sources": [
+    {
+      "document": "product",
+      "version": "1.1",
+      "publication_date": "2026-11-04",
+      "path": "specifications/product.md",
+      "sha256": "3294d67697c6a11dfff2fa6291d56915d5f091d2c3b89e2519151da363680b22",
+      "read_complete": true
+    },
+    {
+      "document": "implementation",
+      "version": "1.1",
+      "publication_date": "2026-11-04",
+      "path": "specifications/implementation.md",
+      "sha256": "96c1a2b27f198fc1b3d3e513bb082fd0748582b4dbcb27ec1186f70215055863",
+      "read_complete": true
+    }
+  ],
+  "scope_evidence": {
+    "approximate_pilot_entries": 100,
+    "exact_production_manifest_selected": false,
+    "expansion_targets": [
+      3000,
+      5000
+    ],
+    "other_optional_target": 10000,
+    "current_user_fallback_entries": 3000,
+    "coordinator_decision_required": "Record workstream scope; approximate pilot is explicit but exact count and entry manifest were not selected."
+  },
+  "minimum_counts_for_user_fallback_with_one_sense_each": {
+    "entries": 3000,
+    "senses": 3000,
+    "listening_associations": 36000,
+    "reading_associations": 36000,
+    "speaking_briefs": 9000,
+    "writing_prompts": 9000,
+    "introductions": 3000,
+    "receptive_question_associations": 216000,
+    "total_asset_associations_excluding_reusable": 93000
+  },
+  "requirements": [
+    {
+      "id": "SPEC-R001",
+      "specification_sections": [
+        "product §1",
+        "product §11"
+      ],
+      "requirement": "Adult Mandarin learners; simplified primary; Standard Mandarin and pinyin; alternate forms and contextual pronunciation represented.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R002",
+      "specification_sections": [
+        "product §4",
+        "product §13"
+      ],
+      "requirement": "Distinct stable identifiers for lexical entries, senses, forms, pronunciations and patterns; preserve identity across reranking, spelling fixes and classifications.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R003",
+      "specification_sections": [
+        "product §4"
+      ],
+      "requirement": "Versioned frequency records include source, corpus domain/period, tokenizer/normalization, rights, measures, ranks and mapping confidence; never infer learner knowledge from frequency.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R004",
+      "specification_sections": [
+        "product §4"
+      ],
+      "requirement": "HSK edition-specific mappings and sources; permit not-listed/unresolved; preserve grouped bands; do not substitute proficiency standards for exam syllabi.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R005",
+      "specification_sections": [
+        "product §4"
+      ],
+      "requirement": "Teach explicit foundation vocabulary and grammar; record exceptions and rare/specialized senses deferred.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R006",
+      "specification_sections": [
+        "product §5"
+      ],
+      "requirement": "Introduction includes selected meaning, form, pronunciation and contextual example; viewing records exposure only.",
+      "kind": "content",
+      "current_user_delta": "One per taught sense with pinyin and English translation."
+    },
+    {
+      "id": "SPEC-R007",
+      "specification_sections": [
+        "product §5",
+        "product §6"
+      ],
+      "requirement": "Each enabled receptive module uses three items and three questions each in the default cycle.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R008",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Planning bank approximately twelve assets per entry/modality, provisional max(12,4*S).",
+      "kind": "content",
+      "current_user_delta": "Stronger max(12,5*S) per modality, at least five per taught sense."
+    },
+    {
+      "id": "SPEC-R009",
+      "specification_sections": [
+        "product §10",
+        "product §6"
+      ],
+      "requirement": "At least three primary plus two replacement items per taught sense/modality; seen variants cannot provide fresh evidence.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R010",
+      "specification_sections": [
+        "product §6"
+      ],
+      "requirement": "Listening realistic micro-scenario, monologue or dialogue, normally 15–30 seconds; substantive content without excessive details.",
+      "kind": "content",
+      "current_user_delta": "Scripts only; explicit speaking-rate duration estimate; measured duration remains unverified."
+    },
+    {
+      "id": "SPEC-R011",
+      "specification_sections": [
+        "product §6"
+      ],
+      "requirement": "Questions assess meaning, meaningful detail, and supported implication/relationship; at least one requires target-sense comprehension.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R012",
+      "specification_sections": [
+        "product §6"
+      ],
+      "requirement": "Reviewed English and Chinese question versions assess same fact; Chinese question reading level appropriate; objective response formats initially.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R013",
+      "specification_sections": [
+        "product §6"
+      ],
+      "requirement": "Reading dialogue, paragraph or short story; length follows level and reading-time estimates rather than universal character count.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R014",
+      "specification_sections": [
+        "product §6",
+        "product §13",
+        "implementation §4"
+      ],
+      "requirement": "Token IDs and explicit immutable-text offsets support ambiguous segmentation, multiword spans, punctuation and alternate candidates; API offsets use UTF-16 code units.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R015",
+      "specification_sections": [
+        "product §7"
+      ],
+      "requirement": "Guided speaking uses target sense/pattern, learner knowledge, frequency ceiling, scenario, support vocabulary, preferences and bounded history; proactive target elicitation and avoidance redirection.",
+      "kind": "content",
+      "current_user_delta": "Three distinct scenario briefs per taught sense."
+    },
+    {
+      "id": "SPEC-R016",
+      "specification_sections": [
+        "product §7"
+      ],
+      "requirement": "Only attributable independent natural intended-sense uses count; copied correction and repeated same utterance do not create independent success.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R017",
+      "specification_sections": [
+        "product §7",
+        "product §15"
+      ],
+      "requirement": "Application owns success counters and termination; three independent successes, eight assessable opportunities/about eight minutes safeguards; unclear recognition is neutral.",
+      "kind": "application_boundary"
+    },
+    {
+      "id": "SPEC-R018",
+      "specification_sections": [
+        "product §7"
+      ],
+      "requirement": "Writing requires reason/explanation/comparison/justification with level-appropriate demand.",
+      "kind": "content",
+      "current_user_delta": "Three prompts per taught sense, hidden reference response, acceptable variation and failures."
+    },
+    {
+      "id": "SPEC-R019",
+      "specification_sections": [
+        "product §7"
+      ],
+      "requirement": "Writing has exactly content and vocabulary-usage dimensions scored 0,1,2; unrelated grammar affects score only when it changes those dimensions.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R020",
+      "specification_sections": [
+        "product §7"
+      ],
+      "requirement": "Free conversation uses recent senses, weak skills, mastered exposure and interests; proactive topics and follow-ups, optional correction, no three-use rule or automatic mastery.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R021",
+      "specification_sections": [
+        "product §8"
+      ],
+      "requirement": "First submitted results preserved; assisted revisions separate; exact components determine mastery, not rounded percentages.",
+      "kind": "application_boundary"
+    },
+    {
+      "id": "SPEC-R022",
+      "specification_sections": [
+        "product §4",
+        "product §5",
+        "product §8"
+      ],
+      "requirement": "Assets support each module independently; absent disabled-module content does not block eligible selected modules; no implied cross-skill mastery.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R023",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Declare primary/secondary assessed targets versus support; support appearance does not satisfy targeted inventory.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R024",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Equivalent text/audio/translation/question adaptations share content family; track exposure leakage across modalities.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R025",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Bundles contain language/script, format/scenario/register, targets/patterns, translations/tokens, support/frequency/grammar/exceptions, delivery/pronunciation data, three questions/keys/evidence, difficulty/time/family/lineage, versioned provenance and review/rights/withdrawal status.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R026",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Provisional 95% familiar non-target running tokens excludes punctuation and requires actual learner knowledge; inspect unknown types and declare beginner scaffold mode.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R027",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Difficulty includes grammar, speech rate, speaker count, length, abstractness and inference demand; frequency alone insufficient.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R028",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Structured generation brief specifies target, pattern, scenario, vocabulary allowance, prerequisites, format, length/duration and questions.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R029",
+      "specification_sections": [
+        "product §10",
+        "implementation §8"
+      ],
+      "requirement": "Automated validation checks schema, target/sense links, answer support, vocabulary difficulty, duplicate scenarios, families, versions, tokens and replacement inventory; missing or withdrawn dependencies rejected.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R030",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Independent model checks do not replace qualified human review; complete pilot bank human review, later sampling only after measured justification.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R031",
+      "specification_sections": [
+        "product §10"
+      ],
+      "requirement": "Listening publication requires actual pronunciation/tone, speaker separation, silence/clipping/timing and alignment review; successful synthesis is not approval.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R032",
+      "specification_sections": [
+        "product §10",
+        "product §13"
+      ],
+      "requirement": "Publication immutable; corrections new versions preserving history; serious defects quarantine and support audited reassessment.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R033",
+      "specification_sections": [
+        "product §15",
+        "implementation §8"
+      ],
+      "requirement": "Evaluation set separate from lessons and prompt development; hold out examples inaccessible to production tuning where practical.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R034",
+      "specification_sections": [
+        "product §15"
+      ],
+      "requirement": "At least two qualified Mandarin reviewers assess subset, adjudicate disagreements; report false passes/failures/abstention across proficiency, accent and audio conditions.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R035",
+      "specification_sections": [
+        "product §15",
+        "implementation §8"
+      ],
+      "requirement": "Provisional measured gates: at least 85% exact writing-dimension agreement, below 5% false acceptance of target-use failures; include sample sizes, confidence intervals and subgroup checks.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R036",
+      "specification_sections": [
+        "implementation §3"
+      ],
+      "requirement": "Pydantic packages/contracts and registered routes source API schema; derived artifacts not hand-edited; large data/audio stored outside Git; release manifest references immutable assets.",
+      "kind": "content"
+    },
+    {
+      "id": "SPEC-R037",
+      "specification_sections": [
+        "product §20",
+        "implementation §5 Stage 6"
+      ],
+      "requirement": "Small pilot approximately 100 entries; editorial owner chooses actual count from approved inventory. No exact entry list supplied.",
+      "kind": "scope"
+    },
+    {
+      "id": "SPEC-R038",
+      "specification_sections": [
+        "product §4",
+        "product §20",
+        "implementation §5 Stage 7"
+      ],
+      "requirement": "3,000/5,000 are expansion targets; 10,000 is a possible catalog target, not selected production scope.",
+      "kind": "scope",
+      "current_user_delta": "User instructs 3,000 fallback if no concrete production scope selected; coordinator must document interpretation."
+    },
+    {
+      "id": "SPEC-R039",
+      "specification_sections": [
+        "implementation §4",
+        "implementation §5 Stage 6",
+        "implementation §12"
+      ],
+      "requirement": "Learner-facing pilot requires G5 with approved content, quality, privacy, sync, accessibility and reliability; authoring does not establish release readiness.",
+      "kind": "publication"
+    },
+    {
+      "id": "SPEC-R040",
+      "specification_sections": [
+        "product §7",
+        "product §11"
+      ],
+      "requirement": "Neutral correction distinguishes absent target, wrong meaning, unnatural phrasing and recognition uncertainty; supports accessible presentation without misleading assessed-skill claims.",
+      "kind": "content"
+    }
+  ],
+  "unresolved": [
+    "Exact workstream scope decision",
+    "Pinned ranking and lexical sources",
+    "Exact HSK editions",
+    "Frozen sense/pattern manifest",
+    "Reusable resource quantities",
+    "Implemented app contract unavailable in observed README-only repository",
+    "Qualified human reviews",
+    "Separate held-out review and measured quality gates",
+    "Audio production outside written workstream"
+  ]
+}
