@@ -8,6 +8,8 @@ Free conversation retains separate `FreeFeedback` observations, never `SpeakingE
 
 If optional feedback fails after a free utterance is received, the utterance and its idempotency receipt remain committed, with `feedback_pending` set. The session pauses; resuming retries the observation and then opens a fresh turn, without another recording or duplicate learning effect. Ending while feedback remains unavailable labels the summary `feedback_pending` rather than inventing corrections. These quoted observations live in conversation state and are erased with its 30-day retention policy. Legacy sessions lacking a sense catalog cannot claim observed catalog senses.
 
+Opportunity IDs use a persisted sequence separate from the count of assessed turns. Every resumed fresh prompt advances this sequence, including a grading outage before any assessment was committed. This prevents a native retry from reusing an earlier HTTP idempotency key whose acknowledged result was a paused session. Legacy states initialize the counter from their last issued opportunity ID.
+
 Writing returns only content and usage scores, each 0–2, exact UTF-16 evidence, feedback and a suggested improvement. Invalid evidence is a recoverable provider error. The worker takes immutable submission IDs; it never rewrites a first submission into a revision. `WritingWorker` requires a store with:
 
 - `claim(worker_id, lease_seconds) -> {id, lease_token, payload: {id, text, sense_id, prompt, sense_description}} | None`
