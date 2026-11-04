@@ -19,7 +19,7 @@ class Skill(StrEnum):
     writing = "writing"
 
 
-SKILLS = tuple(Skill)
+SKILLS: tuple[Skill, ...] = tuple(Skill)
 
 
 class Validity(StrEnum):
