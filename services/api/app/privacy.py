@@ -31,15 +31,15 @@ def expire_retained_data(session,*,clock=None,media_store=None):
         media_store.delete(row.object_key);row.deleted=True;counts["audio"]+=1
     for row in session.scalars(select(WritingRow).where(WritingRow.created_at<cutoff)):
         row.text=None
-        if row.assessment: row.assessment=row.assessment|{"evidence":[],"feedback":""}
+        if row.assessment: row.assessment=row.assessment|{"evidence":[],"feedback":"","suggested_improvement":"","suggested_correction":None}
         counts["submissions"]+=1
         for job in session.scalars(select(JobRow).where(JobRow.submission_id==row.id,JobRow.state!="completed")):
             job.state="cancelled";job.lease_token=None
     for row in session.scalars(select(ConversationRow).where(ConversationRow.created_at<cutoff)):
         state=dict(row.state);state["turns"]=[];state["prompt"]="";state["feedback"]="";state["summary"]={}
-        state["context"]={};state["last_tutor_turn"]={};row.state=state;counts["conversations"]+=1
+        state["context"]={};state["last_tutor_turn"]={};state["payload_hashes"]={};row.state=state;counts["conversations"]+=1
     for row in session.scalars(select(OpportunityRow).where(OpportunityRow.created_at<cutoff)):
-        row.evidence=row.evidence|{"evidence":[],"feedback":""};counts["evidence"]+=1
+        row.evidence=row.evidence|{"evidence":[],"feedback":"","suggested_improvement":"","suggested_correction":None};counts["evidence"]+=1
     for row in session.scalars(select(AssessmentRow).where(AssessmentRow.created_at<cutoff)):
         row.evidence={};counts["evidence"]+=1
     for row in session.scalars(select(ReportRow).where(ReportRow.created_at<cutoff)):

@@ -94,6 +94,8 @@ def create_app(settings=None,engine=None,ai=None):
     if ai is None:
         from packages.ai_adapters.service import AIService
         ai=AIService()
+    if settings.environment in {"staging","production"} and ai.config.provider=="mock":
+        raise ValueError("Deployed API cannot use mock AI")
     auth=Authenticator(settings)
     operations=Operations(settings,ai)
     app=FastAPI(title="Language Learning",version=CONTRACT_VERSION)
@@ -293,27 +295,28 @@ def create_app(settings=None,engine=None,ai=None):
         actor=reader(request)
         with sessions.begin() as session:
             account(session,actor);p=Preferences.model_validate(prefs(session,actor).preferences)
-            from content.selection import eligible
-            current=now();rows=session.scalars(select(ProgressRow).where(ProgressRow.account_id==actor.id)).all()
-            due=[r for r in rows if r.skill in p.enabled_modules and r.due_at and r.due_at<=current]
-            due.sort(key=lambda r:(r.due_at,r.sense_id,r.skill))
-            budget=p.daily_minutes*60;selected=[]
-            for row in due:
-                if budget<180:break
-                selected.append(row.state|{"due_at":row.due_at});budget-=180
+            from content.selection import select_assets
+            from packages.learning import build_plan,Candidate,UnfinishedWork,LearningState
+            rows=session.scalars(select(ProgressRow).where(ProgressRow.account_id==actor.id)).all()
             cycles=session.scalars(select(CycleRow).where(CycleRow.account_id==actor.id,CycleRow.state.in_(["active","ready","paused","pending"]))).all()
-            assets=all_assets(session)
+            assets=all_assets(session);entries=lexemes(session)
             candidates=[]
-            if p.enabled_modules and not due and budget>=300:
-                for lexeme in sorted(lexemes(session),key=lambda l:min((f.rank for f in l.frequency),default=10**12)):
-                    for sense in lexeme.senses:
-                        mastered={r.skill for r in rows if r.sense_id==sense.id and r.state.get("status")=="mastered"}
-                        if set(p.enabled_modules)<=mastered or any(c.sense_id==sense.id for c in cycles):continue
-                        if eligible(assets,sense.id,p.enabled_modules,allow_demo=settings.demo_content):candidates.append(lexeme.model_dump(mode="json"));break
-            return {"state":"ready" if p.enabled_modules else "paused","enabled_modules":p.enabled_modules,
-                "preference_revision":p.revision,"daily_minutes":p.daily_minutes,"due":selected,"due_count":len(due),
-                "cycles":[cycle_view(session,c,settings)|{"requires_scope_confirmation":c.required_modules!=[s.value for s in p.enabled_modules]} for c in cycles],
-                "candidates":candidates[:1],"score":None}
+            for entry in entries:
+                if not entry.frequency:continue
+                frequency=entry.frequency[0]
+                for sense in entry.senses:
+                    candidates.append(Candidate(lexeme_id=entry.id,sense_id=sense.id,frequency_rank=frequency.rank,
+                        frequency_dataset=frequency.dataset,frequency_version=frequency.version,
+                        approved_counts={skill:len(select_assets(assets,sense.id,skill,allow_demo=settings.demo_content,limit=1000)) for skill in SKILLS}))
+            histories=[LearningState.model_validate(r.state) for r in rows]
+            unfinished=[UnfinishedWork(cycle=Cycle(id=c.id,sense_id=c.sense_id,required_modules=tuple(c.required_modules),
+                preference_revision=c.preference_revision,policy_version=c.policy_version,revision=c.revision,state=c.state),remaining_seconds=300) for c in cycles]
+            plan=build_plan(p,now(),histories,candidates,unfinished)
+            planned_new={w.sense_id for w in plan.work if w.kind=="new"}
+            due=[w.model_dump(mode="json") for w in plan.work if w.kind in {"review","relearning"}]
+            return plan.model_dump(mode="json")|{"daily_minutes":p.daily_minutes,"due":due,"due_count":len(due),
+                "cycles":[cycle_view(session,c,settings)|{"requires_scope_confirmation":c.id in plan.mismatched_cycle_ids} for c in cycles],
+                "candidates":[e.model_dump(mode="json") for e in entries if any(s.id in planned_new for s in e.senses)],"score":None}
     @app.post("/v1/diagnostic")
     async def diagnostic(body:DiagnosticBody,request:Request):return await mutation(request,"diagnostic.create",body.model_dump())
     @app.post("/v1/reports")
