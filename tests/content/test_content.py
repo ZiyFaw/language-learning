@@ -1,6 +1,6 @@
 from dataclasses import replace
 import pytest
-from packages.contracts import Skill, Span, Lexeme, Sense
+from packages.contracts import Skill, Span, Lexeme, Sense, Token
 from packages.language_packs.text import utf16_span, slice_utf16, MandarinPack, StructuralRTLReader
 from content.demo import load_demo
 from content.catalog import Catalog, resolve_span, queue_key
@@ -122,6 +122,7 @@ def approved_review(asset):
 def test_publication_role_and_qualified_human_gate():
     entries, assets = load_demo()
     asset = assets[5].model_copy(update={"status": "draft", "demo": False}, deep=True)
+    asset.tokens.append(Token(id="all-text-annotation", span=utf16_span(asset.text, 0, len(asset.text))))
     asset.checksum = asset_checksum(asset)
     with pytest.raises(PermissionError):
         transition(asset, "validate", "intruder", set(), validation_errors=[])
@@ -259,3 +260,13 @@ def test_source_metadata_requires_specific_edition_and_reviewed_rights():
         CurriculumImport(
             entries=entries, frequency_datasets=[frequency], frameworks=[framework], production=True
         )
+
+
+def test_unannotated_words_cannot_inflate_familiarity():
+    from content.validation import familiar_token_ratio
+
+    entries, assets = load_demo()
+    asset = assets[5].model_copy(update={"demo": False}, deep=True)
+    asset.checksum = asset_checksum(asset)
+    assert "incomplete_token_annotations" in validate_asset(asset, entries)
+    assert familiar_token_ratio(asset, {"demo-like-sense"}) == (0.0, {"[unannotated text]"})

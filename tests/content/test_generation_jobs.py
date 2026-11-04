@@ -52,6 +52,9 @@ def test_claim_commit_and_duplicate_delivery_no_second_provider_call():
 
         def generate(self, brief):
             self.calls += 1
+            assert brief.target_form == "喜欢"
+            assert brief.sense_description == "to like"
+            assert brief.allowed_forms["demo-like"] == ["喜欢", "喜歡"]
             return store.asset.model_dump(mode="json")
 
     provider = Provider()

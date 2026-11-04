@@ -19,6 +19,10 @@ class GenerationBrief(BaseModel):
     max_characters: int = Field(ge=10, le=3000)
     approved_job_id: str
     source_license: str
+    # Resolved from canonical catalog immediately before generation; caller values are overwritten.
+    target_form: str | None = None
+    sense_description: str | None = None
+    allowed_forms: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class CandidateGenerator(Protocol):
@@ -30,7 +34,26 @@ def generate_candidate(
 ) -> tuple[Asset, list[str]]:
     if brief.approved_job_id not in approved_jobs:
         raise PermissionError("content generation job has not been authorized")
-    asset = Asset.model_validate(generator.generate(brief))
+    entries = {entry.id: entry for entry in lexemes}
+    targets = [(entry, sense) for entry in lexemes for sense in entry.senses if sense.id == brief.sense_id]
+    if len(targets) != 1:
+        raise ValueError("brief needs one canonical target sense")
+    target, sense = targets[0]
+    if brief.usage_pattern_id not in sense.usage_patterns:
+        raise ValueError("brief usage pattern does not belong to intended sense")
+    if set(brief.allowed_lexeme_ids) - entries.keys():
+        raise ValueError("brief references missing lexical entries")
+    resolved = brief.model_copy(
+        update={
+            "target_form": target.form,
+            "sense_description": sense.meaning,
+            "allowed_forms": {
+                entry_id: [entries[entry_id].form, *entries[entry_id].alternate_forms]
+                for entry_id in brief.allowed_lexeme_ids
+            },
+        }
+    )
+    asset = Asset.model_validate(generator.generate(resolved))
     if asset.status != "draft":
         raise ValueError("generator may only create drafts")
     if (asset.sense_id, asset.usage_pattern_id, asset.skill) != (
