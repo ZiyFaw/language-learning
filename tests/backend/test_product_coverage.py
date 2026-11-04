@@ -547,3 +547,67 @@ def test_diagnostic_recommendation_changes_from_evidence_without_frequency_skip(
     reset = harness.request("POST", "/v1/diagnostic", {"self_report": "returning", "start_from_zero": True})
     assert reset["starting_estimate"]["starting_from_zero"]
     assert reset["starting_estimate"]["tentative_known_objectives"] == []
+
+
+def test_editorial_audio_upload_and_draft_playback_are_scoped(harness, monkeypatch):
+    from uuid import uuid4
+    from content.testing import structural_tone_wav
+    from services.api.app.db import AssetRow
+    from services.api.app.service import asset_model
+    from content.validation import asset_checksum
+
+    objects = {}
+
+    class ContentMedia:
+        def __init__(self, settings):
+            pass
+
+        def put(self, key, data, mime):
+            objects[key] = data
+
+        def url(self, key):
+            assert key in objects
+            return {
+                "url": "https://private.example/content",
+                "checksum": key.split("/")[1].split(".")[0],
+                "expires_in": 300,
+            }
+
+    monkeypatch.setattr("services.api.app.media.MediaStore", ContentMedia)
+    object.__setattr__(harness.app.state.settings, "media_bucket", "structural-memory")
+    headers = {
+        "Authorization": "Bearer dev:qa-admin",
+        "Idempotency-Key": str(uuid4()),
+        "Content-Type": "audio/wav",
+    }
+    upload = harness.client.post(
+        "/v1/admin/media", content=structural_tone_wav(environment="test", enabled=True), headers=headers
+    )
+    assert upload.status_code == 200, upload.text
+    key = upload.json()["audio_key"]
+    assert key.startswith("content/")
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    source = cycle["assets"][0]
+    with harness.app.state.sessions.begin() as session:
+        asset = asset_model(session.get(AssetRow, source["id"])).model_copy(
+            update={"id": str(uuid4()), "family_id": str(uuid4()), "audio_key": key, "status": "draft"}
+        )
+        asset = asset.model_copy(update={"checksum": asset_checksum(asset)})
+        session.add(
+            AssetRow(
+                id=asset.id,
+                family_id=asset.family_id,
+                version=asset.version,
+                sense_id=asset.sense_id,
+                skill=asset.skill,
+                demo=True,
+                status="draft",
+                payload=asset.model_dump(mode="json"),
+            )
+        )
+    harness.request("GET", "/v1/media/" + key, expected=404)
+    harness.request("GET", "/v1/admin/media/" + key, expected=403)
+    descriptor = harness.request("GET", "/v1/admin/media/" + key, headers=headers)
+    assert descriptor["checksum"] == upload.json()["checksum"]
+    harness.request("GET", "/v1/admin/media/learners/another/private", headers=headers, expected=404)

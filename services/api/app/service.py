@@ -180,17 +180,20 @@ def eligible_assets(session, account_id, sense_id, skill, settings, *, seen_fami
         .order_by(DiagnosticRow.at.desc())
         .limit(1)
     )
+    objective = session.get(ProgressRow, (account_id, sense_id, skill))
+    intervention = bool(objective and objective.state.get("intervention_recommended"))
+    estimate = None
     if diagnostic:
         estimates = diagnostic.evidence.get("recommendation", {}).get("skill_estimates", [])
         estimate = next((value for value in estimates if value["skill"] == skill), None)
-        if estimate:
-            scaffolded = estimate["recommended_difficulty"] == "scaffolded_foundation"
-            selected.sort(
-                key=lambda asset: (
-                    -len(neglected & set(asset.support_sense_ids)),
-                    (asset.provenance.get("scaffolded") == "true") != scaffolded,
-                )
+    if intervention or estimate:
+        scaffolded = intervention or estimate["recommended_difficulty"] == "scaffolded_foundation"
+        selected.sort(
+            key=lambda asset: (
+                (asset.provenance.get("scaffolded") == "true") != scaffolded,
+                -len(neglected & set(asset.support_sense_ids)),
             )
+        )
     return selected[:limit]
 
 
