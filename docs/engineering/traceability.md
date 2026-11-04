@@ -1,10 +1,12 @@
 # Requirement-to-implementation traceability
 
-Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in [acceptance-checklist.md](acceptance-checklist.md). Package source paths and status are in [board.md](board.md). E01–E07 are bounded evidence, not interchangeable quality claims.
+Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in [acceptance-checklist.md](acceptance-checklist.md). Package source paths and status are in [board.md](board.md). E01–E08 are bounded evidence, not interchangeable quality claims.
+
+Current integrated evidence is E01 at `d907289ee14271ea5ca96d91e2849e713d4eeac2` (246 passed, zero skips, 45.737 seconds; runtime implementation 0badeaa). Native run 41840732600 is in progress; browser E02 and populated local restore E07 passed. The full suite includes the representative-data 0001→0004→0008 upgrade regression, repeated head and backfill checks. Earlier native passes are historical evidence and do not close the current CI/merge gate.
 
 | Feature | Packages | Implementation | Validation and remaining gate |
 |---|---|---|---|
-| F01 | BACKEND-03, IOS-04, IOS-09 | Preferences and onboarding; services/api/app/service.py; SettingsProgress.swift | E01 server defaults/set revisions/all16; E05 native pending |
+| F01 | BACKEND-03, IOS-04, IOS-09 | Preferences and onboarding; services/api/app/service.py; SettingsProgress.swift | E01 server defaults/set revisions/all 16; E05 native pending |
 | F02 | PLAN-03, IOS-09 | planning.py diagnostic estimates; DiagnosticScreen.swift | E01 no invented mastery; E05 pending |
 | F03 | CATALOG-01, CONTENT-02, IOS-04 | catalog.py; lexicon search and TodayVocabulary.swift | E01 versioned sources/filter contracts; E05 pending |
 | F04 | CATALOG-01, IOS-04 | Sense/usage/pronunciation schema; vocabulary skill detail | E01 distinct senses/coverage; E05 pending |
@@ -22,7 +24,7 @@ Product requirements F01–F25 come from v1.1 §3; exact acceptance rows are in 
 | F16 | SYNC-01, IOS-02 | Canonical operation ledger plus GRDB drafts/outbox/account isolation | E01 PostgreSQL conflicts; E05 persistence/restart |
 | F17 | IOS-11 | Checksummed bundle/media cache, offline responses, pending writing | Native implementation; E05 offline/reconnect acceptance pending |
 | F18 | IOS-03, QA-01 | Dynamic Type/VoiceOver labels and selectable-span alternatives | E05 large-type test passed on recorded source; current rerun pending; B05 physical assistive technology |
-| F19 | BACKEND-03, PRIVACY-01, QA-02 | OIDC/Keychain/consent/export/deletion/retention | E01 predates confirmed free-text expiry gap and unmerged audit/versioned-erasure fixes; current DB/HTTP validation pending; B03 real identity/storage/provider and B05 devices |
+| F19 | BACKEND-03, PRIVACY-01, QA-02 | OIDC/Keychain/consent/export/deletion/retention | E01 PostgreSQL expiry/correction/receipt/support/concurrency regressions and E08 versioned repeated erasure passed; E05 current native pending; B03 real identity/storage/provider/backups and B05 devices |
 | F20 | CONTENT-01..03, ADMIN-01 | Import/generation/validation/human review/publish/withdraw controls | E01 publication and jobs; E02 admin; B04 actual qualified approval |
 | F21 | ADMIN-02, AI-07 | Dispute, retained evidence and audited invalidation/replay | E01 correction tests; E02 admin; B03 live regrade |
 | F22 | IOS-09 | Opt-in local timezone/quiet-hours reminders from acknowledged due state | E01 policy tests; E05/B05 native notifications pending |
