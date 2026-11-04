@@ -1,0 +1,39 @@
+{
+  "job_id": "TOOL-CONTEXT-GLOSSES-001",
+  "status": "proposal_ready_with_verification_limitations",
+  "outputs_sha256": {
+    "annotate.py": "6b5e52c2cf2a72808574b92a5d201c8952e15d87d0b233807680d282ec7e3323",
+    "test_context_glosses.py": "00ad8323bdec80e7ae7516993fbfbcf246daceeadb61fb2f689cf6087a046534",
+    "README.md": "6ffb19ffd40c263ef91c4bebe0218a28b7a22f4ed4ffeec8e8e3ed2a5cd48ea9"
+  },
+  "checks": [
+    "All seven envelope input hashes matched.",
+    "Staged regression suite: 14 tests passed, including eight T1–T8 groups and six inherited annotation tests; full pinned archive checked for real rows and digest rejection.",
+    "Current tools/test_annotation.py: 6 passed with proposed module injected; tools/test_field_coverage.py: 7 passed.",
+    "Temporary copy of unaccepted AUTH-e000012-introduction-001, with verified dictionary: 1 asset, 7 unresolved token occurrences across 5 surfaces; structural field coverage issues: 0. No semantic approval follows.",
+    "Temporary copy of AUTH-e000012-reading-007 rejected before write because an author gloss surface was absent from learner-facing text. Its author must resolve stale local metadata."
+  ],
+  "smoke_unresolved_surface_counts": {
+    "种花": 3,
+    "词义": 1,
+    "例句": 1,
+    "借助": 1,
+    "提示": 1
+  },
+  "unresolved_issues": [
+    {
+      "id": "TOOL-VERIFY-FIELD-001",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "T6 asserts unresolved text/field tokens, canonical validate_assets unresolved_annotation and structural coverage; the separate validate.py main field_annotation path was not run in this fixture.",
+      "next_action": "Coordinator should exercise validate.py main against a temporary structurally valid batch and assert field_annotation before installation."
+    },
+    {
+      "id": "TOOL-SMOKE-001",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "Smoke copy has seven unresolved occurrences; reading-007 has stale author support metadata.",
+      "next_action": "Separate author/reviewer jobs must resolve occurrences and stale metadata, then perform contextual review; do not bulk reannotate."
+    }
+  ]
+}

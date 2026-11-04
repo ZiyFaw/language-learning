@@ -1,0 +1,159 @@
+{
+  "job_id": "REPAIR-e000012-reading-007",
+  "check_type": "author_local_repair_checks_not_independent_review",
+  "input_source": "staging/AUTH-e000012-reading-007/assets.jsonl",
+  "input_source_sha256": "996233389d7c35be643be43b0f9bc12539ec96992fc09181036b9c851e36483e",
+  "review_report": "staging/REVIEW-AUTH-e000012-reading-007/review.json",
+  "review_report_sha256": "20f76415c3eb3b5d0d472c8a289e3a1bb94df4e223b71195064aba1503ba4ab8",
+  "exact_review_records_match_inputs": true,
+  "original_content_hashes_match_review": true,
+  "findings_addressed": [
+    {
+      "id": "B-R007-01",
+      "repair": "Passage 一张 forced to 一 + 张; explicit numeral/classifier support, unchanged picture noun.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R007-02",
+      "repair": "Passage 很大 forced to 很 + 大, with local wind-strength meaning; generated sound gloss removed with all derived annotations.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R007-03",
+      "repair": "Added catch-all 其他 -> sun route. With 人 opaque, q1 A (sun/star) and B (moon/star) both remain possible; category meaning selects B.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R007-04",
+      "repair": "Generic progressive 在 + action and causative A让B + action exceptions; progressive occurrences split by field and 在 contextual meanings supplied.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R008-01",
+      "repair": "Passage 一张 forced to 一 + 张; original text/questions remain unchanged.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R009-01",
+      "repair": "Passage and q2 explanation 一张 each forced to 一 + 张 with numeral/classifier support.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R009-02",
+      "repair": "Scenario 山景 retained as one compound, glossed mountain scenery; no surname claim.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R009-03",
+      "repair": "q3 A Chinese now 每条路都很短。; 短 means short in length; key remains B.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    },
+    {
+      "id": "B-R009-04",
+      "repair": "q2 prompt simplified 拍到 -> 拍; g-aspect-le declared with generic completed-action help for q3 distractor.",
+      "status": "authored_pending_assembly_and_independent_recheck"
+    }
+  ],
+  "asset_checks": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "revision": 2,
+      "han_characters": 81,
+      "questions": 3,
+      "keys": [
+        "B",
+        "C",
+        "A"
+      ],
+      "unique_exact_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "field_scoped_overrides_valid": true,
+      "source_ids_family_ids_and_pattern_ids_preserved": true,
+      "derived_annotations_absent": true,
+      "local_structural_checks": "passed",
+      "semantic_content_sha256": "960a38bda78b9750a7499221fdd85d013b6df25e4b70c6319d02379343e3566a"
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "revision": 2,
+      "han_characters": 74,
+      "questions": 3,
+      "keys": [
+        "C",
+        "A",
+        "A"
+      ],
+      "unique_exact_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "field_scoped_overrides_valid": true,
+      "source_ids_family_ids_and_pattern_ids_preserved": true,
+      "derived_annotations_absent": true,
+      "local_structural_checks": "passed",
+      "semantic_content_sha256": "8b168166695051aa677c8c15637f9b17469c7e9264417bc6aa56ab71b766f0ed"
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "revision": 2,
+      "han_characters": 68,
+      "questions": 3,
+      "keys": [
+        "A",
+        "C",
+        "B"
+      ],
+      "unique_exact_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "field_scoped_overrides_valid": true,
+      "source_ids_family_ids_and_pattern_ids_preserved": true,
+      "derived_annotations_absent": true,
+      "local_structural_checks": "passed",
+      "semantic_content_sha256": "83eca58acfce807568abc15ff6586c225a3ba228e44d975e424a1332b652435f"
+    }
+  ],
+  "all_pre_answer_material_target_masking": [
+    {
+      "asset_id": "a-000012-reading-009",
+      "question_id": "q1",
+      "masked_pre_answer_analysis": "Passage becomes [opaque] follows moon; suitcases follow star; anything outside those categories follows sun. Instructions, bilingual scenario/prompts/options, field-local glosses, names and generic grammar do not identify the opaque category. A (Xiaolin sun, suitcase star) and B (Xiaolin moon, suitcase star) survive. Knowing 人 denotes people connects Xiaolin to the moon route. No option merely quotes the noun or its translation.",
+      "answer": "B",
+      "counterfactual_alternatives": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "question_id": "q1",
+      "masked_pre_answer_analysis": "Three opaque entities in one row are taller than the bus. With their category unknown, ordinary size relations do not establish that these entities should be shorter than the bus; the bus/tree correction cannot be selected from a lexical-category lookup alone. Knowing they are people enables a relative-size inference. Generic counting and comparison support supplies no human-height fact or instantiated correction. Explanation-only word glosses are available only at their fields, after answers.",
+      "answer": "C",
+      "remaining_assumption": "ordinary adult person/bus height; no numerical drawing scale asserted"
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "question_id": "q1",
+      "masked_pre_answer_analysis": "The sign reports an opaque entity on the west path. The mountains-and-clouds photographic goal and the bilingual concern alternatives do not establish whether opaque denotes tourists, trees or another obstruction. 人 identifies the human interference risk; it must then be connected to the goal. The generic existential help does not translate the noun or assert the concern.",
+      "answer": "A"
+    }
+  ],
+  "all_bilingual_fields_author_checked": true,
+  "no_global_gloss_cache_used": true,
+  "additional_local_support": [
+    "reading007 放在",
+    "reading008 哪种 and 中的",
+    "reading008/009 一"
+  ],
+  "annotation_generation_or_canonical_validation_run": false,
+  "limitations": [
+    "These are semantic author checks. Coordinator must assemble fresh annotations and inspect every contextual gloss and all field offsets.",
+    "Independent revision-2 linguistic review remains required; revision-1 review is not transferred."
+  ]
+}

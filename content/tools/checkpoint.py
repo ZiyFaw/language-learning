@@ -32,7 +32,7 @@ def evidence_flags(asset, invalid, legacy, supplemental, humans, validator):
     # Legacy semantic projection is explicitly not treated as a contract hash.
     old = any(r.get('asset_id') == aid and r.get('revision') == revision and r.get('review_kind') == 'independent_model_review' and r.get('review_report') for r in legacy)
     accepted = mechanical and any(r.get('decision') == 'accepted_draft' for r in bound)
-    return {'authored': asset.get('status', {}).get('generation') == 'authored', 'mechanical': mechanical, 'model_reviewed': bool(bound) or old, 'legacy_model_reviewed': old, 'accepted_draft': accepted, 'human_approved': mechanical and validator.qualified_review(asset, humans), 'quarantined_or_withdrawn': not eligible}
+    return {'authored': asset.get('status', {}).get('generation') == 'authored', 'mechanical': mechanical, 'model_reviewed': bool(bound), 'legacy_model_reviewed': old, 'accepted_draft': accepted, 'human_approved': mechanical and validator.qualified_review(asset, humans), 'quarantined_or_withdrawn': not eligible}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1]); parser.add_argument('--batch-size', type=int, default=50); args = parser.parse_args()
@@ -76,6 +76,10 @@ def main():
         coverage['required_is_lower_bound'] = True
     coverage['unresolved_sense_inventory_entries'] = len(unresolved_inventory)
     by_entry = {r['entry_id']: r for r in coverage['per_entry']}
+    for entry in entries:
+        # The base coverage helper historically used allocated senses here.
+        # Report the actual editorial inventory state, not mere ID allocation.
+        by_entry[entry['id']]['sense_inventory_resolved'] = entry.get('sense_inventory_status') in finalized
     rows = []
     for entry in entries:
         eid = entry['id']; row = by_entry[eid]; sids = [s['id'] for s in senses if s.get('entry_id') == eid and s.get('curriculum_status') not in ('deferred', 'excluded')]
@@ -86,7 +90,10 @@ def main():
     write_jsonl(root / 'manifests/entry-inventory.jsonl', rows)
     write_json(root / 'manifests/remaining-batches.json', {'not_a_reduced_scope': True, 'remaining_entries': len(unresolved), 'batch_size': args.batch_size, 'batches': batches})
     write_jsonl(root / 'manifests/current-asset-inventory.jsonl', [{**{k: a.get(k) for k in ('id', 'revision', 'type', 'entry_id', 'sense_id', 'pattern_ids', 'content_family_id', 'status')}, 'reporting': flags[i]} for i, a in sorted(enumerate(assets), key=lambda item: item[1].get('id', ''))])
-    seq = sequence.check(senses, assets); write_json(root / 'reports/sequence-coverage.json', seq)
+    family_links = json.loads((root / 'manifests/family-links.json').read_text(encoding='utf-8'))
+    seq = sequence.check(senses, assets, family_links); write_json(root / 'reports/sequence-coverage.json', seq)
+    if not seq['passed']:
+        coverage['authored_scope_complete'] = False
     measures = {}
     for kind in KINDS:
         indices = [i for i, a in enumerate(assets) if a.get('type') == kind]
@@ -107,10 +114,15 @@ def main():
     write_json(root / 'reports/checkpoint.json', summary)
     issue_counts = dict(sorted(Counter(i['code'] for i in pub['issues'] if i.get('severity') == 'error').items()))
     gate = {'command': 'python tools/validate.py --publication', 'actual_exit_code': 0 if pub['mechanical_checks_passed'] and pub['coverage']['authored_scope_complete'] else 1, 'publication_approved': False, 'asset_count': len(assets), 'issue_counts': issue_counts, 'human_approvals': sum(f['human_approved'] for f in flags), 'scope_complete': bool(pub['coverage']['authored_scope_complete'] and not unresolved_inventory), 'meaning': 'Observational validator result; publication approval requires a separate decision.'}
+    gate['family_reservation_complete'] = seq['passed']
+    gate['family_resolution_complete'] = seq['family_resolution_complete']
+    gate['scope_complete'] = gate['scope_complete'] and seq['passed']
+    if not seq['passed']:
+        gate['actual_exit_code'] = 1
     write_json(root / 'reports/publication-gate.json', gate)
     lines = ['# Coverage checkpoint', '', 'Counts are observational. Missing is based on authored slots; sense and pattern deficits are listed separately in checkpoint.json. Requirements are lower bounds while sense inventories remain unresolved.', '', '| Modality | Required | Authored | Mechanical | Model reviewed | Accepted draft | Human approved | Missing |', '|---|---:|---:|---:|---:|---:|---:|---:|']
     for kind, row in measures.items(): lines.append('| ' + kind + ' | ' + ' | '.join(str(row[k]) for k in ('required', 'authored', 'mechanical', 'model_reviewed', 'accepted_draft', 'human_approved', 'missing')) + ' |')
-    lines.extend(['', f"Taught-sense family reservations: {seq['passed_count']}/{seq['checks_count']} passed. {len(unresolved)} entries have no taught sense allocation. Publication is not approved.", '', 'Legacy model review counts are revision-matched observations, not accepting decisions or verified current-content reviews. See checkpoint.json for per-entry, per-sense and pattern evidence counts.'])
+    lines.extend(['', f"Taught-sense family reservations: {seq['passed_count']}/{seq['checks_count']} passed. {len(unresolved)} entries have no taught sense allocation. Publication is not approved.", '', 'Model reviewed requires an independent record bound to the exact current content hash. Legacy model review observations are reported separately in checkpoint.json and do not contribute to this column or accepted drafts. See checkpoint.json for per-entry, per-sense and pattern evidence counts.'])
     (root / 'reports/coverage.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(json.dumps({'assets': len(assets), 'remaining_entries': len(unresolved), 'missing_lower_bound': sum(row['missing'] for row in measures.values())}))
 

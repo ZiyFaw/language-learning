@@ -30,29 +30,53 @@ def prepare_overrides(asset, fields):
   if any(at<other_end and other_start<end for other_start,other_end,_ in spans):raise ValueError('overlapping overrides')
   spans.append((at,end,pieces))
  return result
+def parse_cedict(lines):
+ """Retain every source row, in source order, without selecting a sense."""
+ candidates={}
+ for n,line in enumerate(lines,1):
+  line=line.rstrip('\r\n')
+  m=re.fullmatch(r'(\S+) (\S+) \[([^]]+)\] /(.*)/',line)
+  if m and re.fullmatch('[\u3400-\u9fff]+',m[2]):
+   candidate={'source_id':'cedict-20261103','line_number':n,'source_row':line,'row_sha256':hashlib.sha256(line.encode()).hexdigest(),'traditional':m[1],'simplified':m[2],'pinyin_numbered':m[3],'glosses':m[4].split('/')}
+   candidates.setdefault(m[2],[]).append(candidate)
+ return candidates
+
 def main():
- p=argparse.ArgumentParser();p.add_argument('--cedict');p.add_argument('--batch');args=p.parse_args()
- glossfile=ROOT/'manifests/scaffold-glosses.json';glosses=json.loads(glossfile.read_text());persisted_glosses=dict(glosses)
+ p=argparse.ArgumentParser();p.add_argument('--cedict');p.add_argument('--batch',required=True);args=p.parse_args()
+ candidates={}
  if args.cedict:
-  b=Path(args.cedict).read_bytes();assert hashlib.sha256(b).hexdigest()=='2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f'
-  for n,line in enumerate(gzip.decompress(b).decode().splitlines(),1):
-   m=re.fullmatch(r'(\S+) (\S+) \[([^]]+)\] /(.*)/',line)
-   if m and re.fullmatch('[\u3400-\u9fff]+',m[2]) and m[2] not in glosses:
-    glosses[m[2]]={'gloss':m[4].replace('/','; '),'reason':'Outside target/support ranking; dictionary gloss candidates require context review','source_evidence':[{'source_id':'cedict-20261103','line_number':n,'source_row':line}],'claim_type':'retrieved_gloss_candidates','review':'pending'}
- lex=rows(ROOT/'data/lexicon.jsonl')+rows(ROOT/'data/support-lexicon.jsonl');byform={r['canonical_form']:r for r in lex};usedgloss=persisted_glosses;foundation=json.loads((ROOT/'manifests/foundation.json').read_text());known=set(foundation['entry_ids'])
- for file in ([ROOT/args.batch/'assets.jsonl'] if args.batch else sorted((ROOT/'batches').glob('*/assets.jsonl'))):
+  b=Path(args.cedict).read_bytes()
+  if hashlib.sha256(b).hexdigest()!='2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f':raise ValueError('CEDICT digest mismatch')
+  candidates=parse_cedict(gzip.decompress(b).decode().splitlines())
+ lex=rows(ROOT/'data/lexicon.jsonl')+rows(ROOT/'data/support-lexicon.jsonl');byform={r['canonical_form']:r for r in lex};foundation=json.loads((ROOT/'manifests/foundation.json').read_text());known=set(foundation['entry_ids'])
+ batch=Path(args.batch)
+ if not batch.is_absolute():batch=ROOT/batch
+ file=batch/'assets.jsonl' if batch.is_dir() else batch
+ if not file.is_file():raise ValueError('batch must be an existing assets.jsonl file or directory')
+ for file in [file]:
   assets=rows(file)
   for a in assets:
    field_values=list(chinese_fields({'instructions':a['instructions'],'payload':a['payload']}))
    overrides=prepare_overrides(a,field_values)
-   local=dict(glosses)
+   local={}
+   texts=[a['text']]+[value for _,value in field_values]
    for x in a['payload'].get('author_support_glosses',[]):
-    if x['surface'] in json.dumps(a,ensure_ascii=False):local[x['surface']]={'gloss':x['gloss'],'reason':'Author contextual scaffold; not a quotation from a dictionary candidate','review':'pending','claim_type':'editorial_gloss','source_evidence':[]}
+    if not isinstance(x,dict) or any(not isinstance(x.get(k),str) or not x[k].strip() for k in ('surface','gloss')):raise ValueError('invalid author support gloss')
+    f=x['surface']
+    if not any(f in text for text in texts):raise ValueError('author support gloss surface absent from learner-facing text')
+    g={'gloss':x['gloss'],'reason':'Author contextual scaffold for this asset; all occurrences require review','review':'pending','claim_type':'editorial_gloss','source_evidence':[]}
+    if f in local and local[f]!=g:raise ValueError('conflicting author support glosses')
+    local[f]=g
    names=a['payload'].get('named_entities',[])
-   for x in names:local[x['surface']]={'gloss':x.get('gloss','fictional person name'),'reason':'Fictional participant label','claim_type':'original_scenario_metadata','review':'model_checked'}
+   for x in names:
+    if not isinstance(x,dict) or not isinstance(x.get('surface'),str) or not x['surface'].strip() or not isinstance(x.get('gloss','fictional person name'),str) or not x.get('gloss','fictional person name').strip():raise ValueError('invalid named entity')
+    if not any(x['surface'] in text for text in texts):raise ValueError('named entity surface absent from learner-facing text')
+    g={'gloss':x.get('gloss','fictional person name'),'reason':'Fictional participant label; context review required','claim_type':'original_scenario_metadata','source_evidence':[],'review':'pending'}
+    if x['surface'] in local and local[x['surface']]!=g:raise ValueError('conflicting local selections')
+    local[x['surface']]=g
    nameforms={x['surface'] for x in names}
    start={}
-   for f in sorted(set(byform)|set(local),key=lambda w:(-len(w),w)):start.setdefault(f[0],[]).append(f)
+   for f in sorted(set(byform)|set(local)|set(candidates),key=lambda w:(-len(w),w)):start.setdefault(f[0],[]).append(f)
    def analyze(t,prefix,path):
     tokens=[];i=0;support=set();exceptions=[];forced={}
     repairs={'有时间':['有','时间'],'不明白':['不','明白'],'要不要':['要','不','要'],'明天见面前':['明天','见面','前'],'做不完了':['做','不','完','了'],'小花园':['小','花园'],'四个人':['四','个','人']}
@@ -79,7 +103,12 @@ def main():
      e=byform.get(f) if f not in nameforms else None;eid=e['id'] if e else None
      token={'id':prefix+'-t'+str(len(tokens)+1),'surface':f,'start':u16(t[:i]),'end':u16(t[:i+len(f)]),'entry_id':eid,'gloss':None,'annotation_status':'automatic_requires_context_review'}
      if not e and c.isalnum():
-      g=local.get(f,{'gloss':'UNRESOLVED','reason':'Editorial gloss/segmentation required','review':'pending'});token['gloss']=g['gloss'];exceptions.append({'surface':f,**g});usedgloss[f]=g
+      g=dict(local.get(f,{'gloss':'UNRESOLVED','reason':'Editorial gloss/segmentation required; contextual meaning and reading not selected','review':'pending','source_evidence':[]}))
+      if f in candidates:
+       g['lexical_candidates']=candidates[f]
+       if f not in local:
+        g['claim_type']='retrieved_gloss_candidates';g['reason']='Source candidates retrieved; contextual meaning and reading not selected';g['source_evidence']=[{k:c[k] for k in ('source_id','line_number','source_row')} for c in candidates[f]]
+      token['gloss']=g['gloss'];exceptions.append({'surface':f,**g})
      elif e and eid!=a['entry_id']:support.add(eid)
      tokens.append(token);i+=len(f)
     return tokens,support,exceptions
@@ -98,8 +127,5 @@ def main():
     quote=q['evidence_quote'];at=t.find(quote)
     if at<0 or t.count(quote)!=1:raise ValueError((a['id'],q['id'],'missing/ambiguous evidence'))
     q['evidence_span']={'start':u16(t[:at]),'end':u16(t[:at+len(quote)])}
-   a.pop('annotation_revalidation_required',None)
   write(file,assets)
- # Only observed dictionary evidence is committed, not the full source archive.
- glossfile.write_text(json.dumps(usedgloss,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':main()

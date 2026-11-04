@@ -1,0 +1,189 @@
+{
+  "job_id": "REVIEW-LEX-0005",
+  "repair_job_id": "REPAIR-LEX-0005",
+  "repair_round": 1,
+  "reviewer_identity": "/root/review_lex_0005",
+  "review_type": "same_reviewer_targeted_repair_recheck",
+  "revision": 1,
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "decision": "frozen_for_draft",
+  "scope": "Two taught meanings (location and progressive) realized by three bounded affirmative patterns; partial lexical inventory.",
+  "original_review": {
+    "path": "staging/REVIEW-LEX-0005/review.json",
+    "sha256": "fbb8bc22bcc1fccdb357acb25ce99761d3fecb0087096052b4c583c968633636",
+    "finding": "RL5-01"
+  },
+  "reviewed_output_hashes": {
+    "staging/REPAIR-LEX-0005/lexicon.jsonl": "8d8514f38cf12b465a056d097a8ed276872e44d167bf615ced37649b0318e90a",
+    "staging/REPAIR-LEX-0005/senses.jsonl": "88e0c6953dea5b81ff05f9df4e6b7b57dc4019574abeab9b4490a563050af9c9",
+    "staging/REPAIR-LEX-0005/patterns.jsonl": "051da7a6c4471654b797d61b6517708cd982219b7cb394b55d4d5fa377eb03ee",
+    "staging/REPAIR-LEX-0005/pronunciations.jsonl": "2a42552406218015a7828572ad5d579351a7b81d1e1600a20a3acf3179143e59",
+    "staging/REPAIR-LEX-0005/freeze-proposal.json": "9758b4660153ce70a9163e335bc3eca62f8fcf4f51717aad1b3e054bd2c324bc"
+  },
+  "all_recheck_envelope_hashes_match": true,
+  "original_output_hashes_unchanged": true,
+  "source_verification": {
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "source_line": 24937,
+    "row_sha256": "1c83a403896edd3465bebe29054e0151287c071200e18d502792775d3048a4b2",
+    "row_text": "在 在 [zai4] /to exist; to be alive/(of sb or sth) to be (located) at/(used before a verb to indicate an action in progress)/",
+    "pinned_snapshot_reconstructed_and_reverified": true,
+    "all_record_source_evidence_preserved": true
+  },
+  "record_revisions": {
+    "e000007": 2,
+    "s000046": 2,
+    "s000047": 2,
+    "s000048": 1,
+    "s000049": 1,
+    "p000081": 1,
+    "p000082": 2,
+    "p000083": 1,
+    "pr000025": 2
+  },
+  "changed_records": [
+    "e000007",
+    "s000046",
+    "s000047",
+    "p000082",
+    "pr000025"
+  ],
+  "unchanged_records": [
+    "s000048",
+    "s000049",
+    "p000081",
+    "p000083"
+  ],
+  "lineage_verification": {
+    "all_changed_record_revisions_incremented": true,
+    "all_superseded_paths_ids_revisions_and_file_hashes_match": true,
+    "review_references_match_original_report_hash": true,
+    "freeze_proposal_revision": 2,
+    "freeze_proposal_lineage_matches": true
+  },
+  "finding_dispositions": [
+    {
+      "finding_id": "RL5-01",
+      "status": "resolved",
+      "evidence": "s000046 revision 2 owns p000081 and p000082; p000082 revision 2 refers to s000046. s000047 revision 2 is excluded, merged_into s000046, has no active patterns/pronunciations, independent_teaching_quota=0 and counts_as_taught_sense=false. Lexicon, pronunciation and freeze proposal active/taught/excluded links agree.",
+      "repair_accepted": true
+    }
+  ],
+  "entry_decisions": [
+    {
+      "entry_id": "e000007",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "scope": "bounded location and progressive objectives; inventory remains partial"
+    }
+  ],
+  "sense_decisions": [
+    {
+      "sense_id": "s000046",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "pattern_ids": [
+        "p000081",
+        "p000082"
+      ],
+      "reason": "One supported location meaning with explicitly editorial predicate and pre-verbal adjunct realizations."
+    },
+    {
+      "sense_id": "s000047",
+      "revision": 2,
+      "decision": "excluded_confirmed",
+      "merged_into": "s000046",
+      "independent_teaching_quota": 0,
+      "counts_as_taught_sense": false,
+      "reason": "Retained allocation history, no separate meaning or authoring objective."
+    },
+    {
+      "sense_id": "s000048",
+      "revision": 1,
+      "decision": "frozen_for_draft",
+      "pattern_ids": [
+        "p000083"
+      ],
+      "reason": "Unchanged supported bounded progressive objective."
+    },
+    {
+      "sense_id": "s000049",
+      "revision": 1,
+      "decision": "blocked",
+      "curriculum_disposition": "deferred_non_authorable",
+      "reason": "Unchanged source-listed existence/alive gloss family; teaching distribution remains deferred, without blocking the selected objectives."
+    }
+  ],
+  "pattern_decisions": [
+    {
+      "pattern_id": "p000081",
+      "revision": 1,
+      "sense_id": "s000046",
+      "decision": "frozen_for_draft"
+    },
+    {
+      "pattern_id": "p000082",
+      "revision": 2,
+      "sense_id": "s000046",
+      "decision": "frozen_for_draft"
+    },
+    {
+      "pattern_id": "p000083",
+      "revision": 1,
+      "sense_id": "s000048",
+      "decision": "frozen_for_draft"
+    }
+  ],
+  "pronunciation_decisions": [
+    {
+      "pronunciation_id": "pr000025",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "citation_form_numbered": "zai4",
+      "citation_form_diacritic": "zài",
+      "reason": "Only sense links, revision and lineage changed; citation facts and unresolved contextual speech notes are preserved."
+    }
+  ],
+  "inventory_verification": {
+    "active_sense_ids": [
+      "s000046",
+      "s000048",
+      "s000049"
+    ],
+    "taught_sense_ids": [
+      "s000046",
+      "s000048"
+    ],
+    "excluded_sense_ids": [
+      "s000047"
+    ],
+    "counts": {
+      "taught_draft_meanings": 2,
+      "taught_draft_patterns": 3,
+      "deferred_meanings": 1,
+      "excluded_duplicate_allocations": 1
+    },
+    "bidirectional_pattern_sense_and_pronunciation_links_consistent": true,
+    "excluded_s000047_creates_no_quota": true,
+    "all_source_glosses_accounted_for": true
+  },
+  "claim_scope_review": {
+    "retrieved_facts": "Exact 在 row, three gloss fields and citation zai4 are unchanged. No new lexical source, POS fact or contextual pronunciation fact is introduced.",
+    "editorial_interpretations": "The single location sense now explicitly covers the two already reviewed constructions. POS roles, syntax, illustrations and teaching priority remain editorial. An additional dictionary preposition tag is unnecessary for these bounded normal locative constructions.",
+    "scope_preserved": "No extension to temporal/abstract uses, post-verbal constructions, unrestricted grammar, contextual speech, sense frequency or HSK mapping. Scaffolded support and explicit independent-module instruction are preserved.",
+    "identity": "Single-character lexical headword remains distinct from phrase patterns and compounds containing its character."
+  },
+  "remaining_findings": [],
+  "required_repairs": [],
+  "procedural_independence": {
+    "same_original_independent_reviewer": true,
+    "author_conversation_read": false,
+    "new_agents_used": false,
+    "canonical_edits": false,
+    "held_out_material_read": false,
+    "human_approval_asserted": false,
+    "human_review_required_for_scoped_draft_freeze": false
+  },
+  "next_action": "Coordinator may freeze the two reviewed draft meanings and three patterns using these exact repaired hashes; retain s000047 excluded with no quota and s000049 deferred. Human review/publication remain pending independently."
+}

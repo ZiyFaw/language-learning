@@ -1,0 +1,206 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-007",
+  "phase": "A",
+  "status": "independent_answers_persisted_keys_withheld",
+  "worker_identity": "/root/review_auth_e000012_reading_007",
+  "blind_input": {
+    "path": "staging/REVIEW-AUTH-e000012-reading-007/inputs.json",
+    "sha256": "118a9ea443c073fbaba64444d4aa80244833b612a9352a6d0a6a24c209bc8e63",
+    "envelope_sha256": "465884f1e4c23e88dccd4258e05b64b4b44e56483e6e9bec8661df1d7edd4c00",
+    "materials_read": [
+      "production/jobs/REVIEW-AUTH-e000012-reading-007.json",
+      "staging/REVIEW-AUTH-e000012-reading-007/inputs.json"
+    ],
+    "author_assets_keys_explanations_and_answer_evidence_read": false
+  },
+  "scope": {
+    "entry_ids": ["e000012"],
+    "sense_ids": ["s000006"],
+    "pattern_ids": ["p000009", "p000010"],
+    "asset_count": 3,
+    "question_count": 9,
+    "envelope_scope_note": "The task prose says six receptive assets, but this envelope allocates three reading assets and its blind input contains exactly those three; all nine supplied questions are answered."
+  },
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "input_revision": 1,
+      "input_content_sha256": "b41e0d5bc77cbf784a00b9a74640fa2c214ed86d41da67af2277ee03ece16cd0",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The diagram assigns people to the moon and boxes/luggage to the star. Xiaolin is a person, so the ordered pair is moon, star.",
+          "ambiguity": "No competing answer under the intended diagram reading.",
+          "bilingual_equivalence": "The options and ordered-pair prompt align; suitcase is narrower than 箱子.",
+          "target_dependence": "The intended step categorizes Xiaolin under 人. However, the two routing clauses and the only two later participants allow elimination or role matching without securely establishing the meaning of 人. This is a potential target-knowledge shortcut."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "The entrance is windy, the paper diagram keeps moving, and the phone photograph is clear.",
+          "ambiguity": "None.",
+          "bilingual_equivalence": "Equivalent.",
+          "target_dependence": "An explicit detail question independent of 人."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "After photographing the diagram, Xiaolin places the box/luggage at their feet: 再把箱子放到脚边.",
+          "ambiguity": "None.",
+          "bilingual_equivalence": "Equivalent apart from the broader Chinese noun 箱子.",
+          "target_dependence": "An explicit location question independent of 人."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-R007-01",
+          "severity": "minor",
+          "category": "naturalness",
+          "evidence": "人跟着月亮走，箱子跟着星星走。",
+          "finding": "The route diagram interpretation is comprehensible, but a suitcase following its own symbol sounds anthropomorphic and leaves the practical separation of a traveler and their luggage unexplained.",
+          "next_action": "In Phase B, inspect the authored intended interpretation and consider an explicit traveler/luggage routing context if this is meant as an ordinary ferry scenario."
+        },
+        {
+          "id": "A-R007-02",
+          "severity": "minor",
+          "category": "bilingual_equivalence",
+          "evidence": "箱子 / suitcase; 码头入口 / ferry entrance",
+          "finding": "The English narrows a generic box or case to a suitcase and a dock/wharf entrance to a ferry entrance. Neither changes the selected answers, but the distinctions are not explicit in the Chinese.",
+          "next_action": "Check whether the intended scene supplies these narrower referents; otherwise align the nouns."
+        },
+        {
+          "id": "A-R007-03",
+          "severity": "minor",
+          "category": "distractor_plausibility",
+          "evidence": "q3 B 头顶上; q3 C 餐厅里",
+          "finding": "These alternatives are remote from the passage; the restaurant is never introduced and placing luggage over one's head is unlikely. q2 alternatives are more plausible reasons for taking a photograph.",
+          "next_action": "Assess the intended level in Phase B and consider plausible nearby locations for q3 distractors."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "input_revision": 1,
+      "input_content_sha256": "d975beef5cd2382a9b57c13551911f1129d9d6786cba032d638d00d2a69031bc",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "People have been drawn taller than the bus. Enlarging the bus addresses that unrealistic relative size; shrinking the bus worsens it, and shrinking trees does not fix it.",
+          "ambiguity": "C is the best supplied option, but the exact amount of enlargement is unspecified and the text gives no actual sizes. It could exceed the trees, so this is a best-adjustment inference rather than a uniquely prescribed complete correction.",
+          "bilingual_equivalence": "Equivalent.",
+          "target_dependence": "The intended inference uses 人 and ordinary knowledge that a bus is taller than people. The text does not itself state that real-world size relation. Tree-only information does not justify enlarging the bus; it is necessary to understand which entities are too tall."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "Xiaoqing brings a street photograph before changing the sizes to look more realistic, so the photograph is a size reference.",
+          "ambiguity": "None among the options.",
+          "bilingual_equivalence": "Equivalent.",
+          "target_dependence": "The purpose is recoverable from 准备把大小改得更像真的 without understanding 人."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "The brother explicitly wants to hang the picture on the wall: 挂在墙上.",
+          "ambiguity": "The distractor behind the door could physically be a place on a wall, but only the general wall location is stated; A is the supported answer.",
+          "bilingual_equivalence": "Equivalent.",
+          "target_dependence": "An explicit location question independent of 人."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-R008-01",
+          "severity": "minor",
+          "category": "inference_and_difficulty",
+          "evidence": "画里同一排有三个人，比公交车还高；路边的树又比公交车高一些。 / q1",
+          "finding": "The comparison naturally means the people are individually taller than the bus; 同一排 reduces a stacked-group reading. Choosing C still needs everyday knowledge of people and bus heights and comparative syntax. Enlarging a bus is a plausible best correction, although making the people smaller would be another natural correction outside the option set.",
+          "next_action": "In Phase B, check whether the prerequisite/scaffold treatment supports the comparative inference and whether the stated difficulty permits the real-world size assumption."
+        },
+        {
+          "id": "A-R008-02",
+          "severity": "minor",
+          "category": "distractor_plausibility",
+          "evidence": "q2 C 想数一数家里的书; q2 B 想照着照片重新粉刷墙",
+          "finding": "Counting books is unrelated to the scene. Repainting a wall borrows the mentioned wall but is a weak competing purpose. This makes q2 easy through topic and plausibility cues.",
+          "next_action": "Consider alternate photograph purposes that remain plausible within a drawing revision scene."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "input_revision": 1,
+      "input_content_sha256": "6afce9c648d2dcef4bd86052aa7365c66bc2eeed381bfa91b2ec9e55f9256325",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "Xiaoyue wants only mountains and clouds in the picture. The sign says there are people on the western path, so people entering the picture explain her looking for another route.",
+          "ambiguity": "The concern is inferred rather than explicitly stated, but A is the only option linked to the sign. Trees and an obscured summit are not mentioned.",
+          "bilingual_equivalence": "The English and Chinese answer options align. Both add the assumption that the people are other visitors, whereas 有人 itself only establishes that someone is there.",
+          "target_dependence": "This is the clearest intended 人-dependent inference of the three assets: the identity of what is on the western path supplies the obstacle. The goal of excluding everything except mountains and clouds may still favor A over the clouds option, but trees remain a plausible obstacle if the sign's content is not understood."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "She explicitly wants a photograph containing only mountains and clouds: 只有山和云.",
+          "ambiguity": "None.",
+          "bilingual_equivalence": "Equivalent.",
+          "target_dependence": "An explicit content question independent of 人."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "The last sentence says that it is still early and there is time to choose slowly.",
+          "ambiguity": "None.",
+          "bilingual_equivalence": "The correct answer aligns. Distractor A translates 每条路都很近 as Every route is very short; near and short are not exact equivalents, and 近 lacks a clear destination here.",
+          "target_dependence": "An explicit time-reason question independent of 人."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-R009-01",
+          "severity": "minor",
+          "category": "naturalness",
+          "evidence": "路口的纸牌写着：西边的小路上有人。",
+          "finding": "The Chinese is grammatical, but an ordinary static paper sign announcing the current presence of people on a path is an unusual real-world device. It is adequate for the inference but may feel constructed to present 有人.",
+          "next_action": "Check intended genre in Phase B; consider a contemporaneous notice or message if naturalistic reporting is required."
+        },
+        {
+          "id": "A-R009-02",
+          "severity": "minor",
+          "category": "bilingual_equivalence",
+          "evidence": "q3 A 每条路都很近 / Every route is very short",
+          "finding": "The Chinese expresses nearness with an unstated reference point, while the English describes route length. It does not affect the correct answer.",
+          "next_action": "Use 每条路都很短 if route length is the intended distractor meaning."
+        },
+        {
+          "id": "A-R009-03",
+          "severity": "minor",
+          "category": "distractor_plausibility",
+          "evidence": "q1 trees blocking distant mountains; clouds blocking the summit; q3 already finished taking photos",
+          "finding": "q1 has coherent landscape-photography distractors, although the desired clouds weaken the cloud alternative. q3's finished-taking-photos alternative conflicts with the active route search and is easy to reject.",
+          "next_action": "Assess distractor strength relative to intended difficulty in Phase B."
+        }
+      ]
+    }
+  ],
+  "phase_A_summary": {
+    "answer_sequence": {
+      "a-000012-reading-007": ["B", "C", "A"],
+      "a-000012-reading-008": ["C", "A", "A"],
+      "a-000012-reading-009": ["A", "C", "B"]
+    },
+    "all_nine_questions_have_a_best_answer": true,
+    "blocking_answer_ambiguities_found": false,
+    "bilingual_answer_selection_conflicts_found": false,
+    "target_dependence_note": "Only q1 in each asset appears designed to test the lexical target 人. The six q2/q3 detail questions can be solved independently of that target. The routing item has a possible structural role-matching shortcut; the size item needs familiar real-world size knowledge; the landscape item most directly ties the target to the inference. These are blind observations, not a key or annotation audit.",
+    "remaining_phase_B_work": [
+      "Compare these persisted answers against the revealed keys and authored explanations/evidence.",
+      "Inspect exact lexical, pattern, scaffold, family, register, and difficulty annotations.",
+      "Decide issue disposition using the full authorized Phase B materials."
+    ],
+    "approval_claim": null
+  }
+}

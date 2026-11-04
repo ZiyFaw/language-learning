@@ -1,0 +1,99 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-010",
+  "repair_round": 1,
+  "review_method": "nonblinded_repair_recheck",
+  "review_type": "independent_linguistic_model_review",
+  "reviewer_identity": "/root/review_auth_e000012_reading_010",
+  "reviewed_at": "2026-11-04T14:53:22.133422+00:00",
+  "input_hashes": {
+    "staging/REVIEW-AUTH-e000012-reading-010/recheck-1-inputs.json": "a899e0e038789b482351d83118bf4b967aea0c943f3c39da895593f5f43bc124",
+    "staging/REPAIR-e000012-reading-010/assets.jsonl": "7c43058b4cb8d0279187b11d990f7fdf5657e14d495c400847fc3721d19a17e9"
+  },
+  "hash_method": "tools/validate.py:content_hash, excluding status and review_refs only",
+  "phase_A_preserved_sha256": "ceacc5cf39cb6283bcb64435d34efbbdc176b6e629099b9eb2f770d9600440c0",
+  "scope": "Only a-000012-reading-010 revision 2; prior Phase A and Phase B files preserved. No new decision about reading-011 or reading-012.",
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-010",
+      "revision": 2,
+      "content_sha256": "438eac3f29268a8584246b242fe48f150b9ec895238ef2ed7d4f4a25ec3ef281",
+      "source_path": "staging/REPAIR-e000012-reading-010/assets.jsonl",
+      "reviewer_identity": "/root/review_auth_e000012_reading_010",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:53:22.133422+00:00",
+      "decision": "accepted_draft",
+      "severity": null,
+      "findings": [],
+      "prior_revision": 1,
+      "prior_content_sha256": "997cd91bbe56db5d724888833baf524a677a8f94cbfd1256f8ead2d3e8a97af1",
+      "resolved_findings": [
+        {
+          "id": "B010-01",
+          "prior_severity": "major",
+          "resolution": "Resolved. The passage now explicitly says 救生队把两个人救上岸了，小船还在水里。 at UTF-16 [35,54). 上岸 unambiguously supplies the shore destination that was absent from 救上来. Consequently correct option B now reports the complete explicitly stated outcome, while A substitutes ducks and C contradicts the boat location."
+        },
+        {
+          "id": "B010-N2",
+          "prior_severity": "minor",
+          "resolution": "Resolved. The new 把 generic grammar note correctly locates its use in the passage, and the stale assertion that it appeared in an option has been removed."
+        }
+      ],
+      "checks": {
+        "semantic_independent_recheck": "Re-read passage, questions and choices rather than inferring acceptance from key agreement. Answers remain q1 B, q2 C, q3 A, with no equally supported alternatives. The two named people are the only introduced human candidates; the ducks are explicitly separate.",
+        "bilingual_equivalence": "The English passage now says brought two people ashore, matching 救上岸. Q1 Chinese and English explanations now explicitly state the same shore outcome and still-water boat status. All prompts/options and the two other explanations remain accurate.",
+        "target_sense_and_pattern": "The passage token 人 at UTF-16 [41,42) is a literal human noun with entry e000012, in 两 + 个 + 人. It realizes p000009/p000010 within s000006 without compound or alone/by-oneself ambiguity.",
+        "target_dependence": "With 人 unavailable, the correct boat status still leaves A versus B. Neither 上岸 nor the new generic 把 affected-object scaffold identifies who was rescued. The glossary for 个 remains a general counting-word explanation rather than a people translation. Pre-answer material gives no translation of 人 or answer paraphrase. Q2 and q3 remain correctly marked non-target supporting details.",
+        "new_grammar": "The local 把 gloss marks the affected object before its action, and the generic 把 + affected object + action note explains the passage construction. The updated action + 上岸 + 了 note accurately supplies the achieved shore result. Numeral/classifier, 着, 完/再, 要/拿去 and destination 到 support remain coherent. Non-target vocabulary and grammar must actually be served or verified; membership in foundation is not assumed mastery.",
+        "postanswer_visibility": "Passage translation is post_answer_only; grammar_scaffold_visibility keeps keys, explanations and evidence quotations post-answer. The newly explicit q1 explanation is appropriate only in that declared post-answer position.",
+        "annotations_and_local_glosses": "Inspected full source tokens and all Chinese field tokenizations, with special attention to new 把 / 两 / 个 / 人 / 救 / 上岸 / 了 boundaries in the passage and q1 explanation. Every token surface matches its UTF-16 half-open substring, all fields have contiguous complete coverage, and all non-target Han token surfaces have appropriate explicit local glosses/names. No inherited dictionary cache was treated as semantic adjudication.",
+        "evidence_spans": [
+          {
+            "question_id": "q1",
+            "span": {
+              "start": 35,
+              "end": 54
+            },
+            "quote": "救生队把两个人救上岸了，小船还在水里。",
+            "exact_substring": true,
+            "semantically_sufficient": true
+          },
+          {
+            "question_id": "q2",
+            "span": {
+              "start": 54,
+              "end": 67
+            },
+            "quote": "雨衣都湿了，下午要拿去晒。",
+            "exact_substring": true,
+            "semantically_sufficient": true
+          },
+          {
+            "question_id": "q3",
+            "span": {
+              "start": 67,
+              "end": 79
+            },
+            "quote": "她查完记录，再发到群里。",
+            "exact_substring": true,
+            "semantically_sufficient": true
+          }
+        ],
+        "exact_hash_and_packet": "Computed contract content hash from the full repaired asset and matched 438eac3f29268a8584246b242fe48f150b9ec895238ef2ed7d4f4a25ec3ef281 in the compact packet. The packet semantic asset is identical to the matching full-source fields. Both file hashes match the assignment.",
+        "naturalness_register": "救生队把两个人救上岸了 is natural Mandarin and preserves the rescue-log context. No new register or naturalness defect identified.",
+        "family": "Family remains f-000012-reading-010 because this is a revision of the same rescue-log story. No new global family uniqueness claim is made.",
+        "difficulty": "The 69-Han-character passage remains within the scaffolded beginner contract. New 把 grammar is explicitly supported; reference familiarity metrics do not claim actual learner mastery."
+      },
+      "advisory_notes": [
+        {
+          "id": "B010-N1",
+          "severity": "minor",
+          "disposition": "Optional, nonblocking distractor improvement remains: q3 cage/boat log-handling choices are weakly plausible. The group-chat answer is nevertheless uniquely text-supported."
+        }
+      ],
+      "human_approved": false,
+      "publication_approved": false
+    }
+  ],
+  "unresolved_issues": [],
+  "canonical_writes": false
+}

@@ -1,0 +1,230 @@
+{
+  "job_id": "REVIEW-AUTH-e000027-reading-001",
+  "reviewer_identity": "/root/review_auth_e000027_reading_001",
+  "phase": "B_complete",
+  "decision": "changes_required",
+  "human_review": "pending",
+  "produced_outputs": [
+    "answers_A.json",
+    "review.json",
+    "handoff.json"
+  ],
+  "reviewed_assets": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "revision": 1,
+      "input_content_sha256": "cf479a8129d2d7c14344620fd501c4bdde95b9a169e51962071f21fe79525084",
+      "revealed_asset_content_sha256": "1f88135f7fc8ff3cf69d3fdb0f75c4a609b83026d891dbda6deb1299a4c4d75c",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "revision": 1,
+      "input_content_sha256": "d81eee3bd377389b3a1cb9b04dcd84938dc2abe150d85590b10ba0270d0fcf99",
+      "revealed_asset_content_sha256": "b6028b1cd73b9c38a802833892804f4b112afa6e2c56f849fc184b2aae6cf130",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "revision": 1,
+      "input_content_sha256": "c234c43ac0f4edd4dd666e9dff3975a19646fe463584ac2434b00573b5cd5ee2",
+      "revealed_asset_content_sha256": "6ddcbb9f39f19f0bd8f5705d66983780461a0cdb47d60f66a18a909340498289",
+      "decision": "changes_required"
+    }
+  ],
+  "checks": {
+    "blind_semantic_projection_matches_reveal": true,
+    "key_matches": 9,
+    "questions_checked": 9,
+    "unique_exact_evidence_quotes": 9,
+    "correct_evidence_spans": 9,
+    "annotation_records_checked": 54,
+    "tokens_with_valid_offsets": 469,
+    "canonical_files_modified": false,
+    "phase_A_modified": false
+  },
+  "output_sha256": {
+    "answers_A.json": "db4a2ca3629273e968a078c2fb60a136e59d8960c35bac61d46d295ca7dbf724",
+    "review.json": "eb10ec680800316c8e231b8e4c7b6204b9cad5f3905b71fff98061a05bd4ff62"
+  },
+  "unresolved_issues": [
+    {
+      "id": "R001-1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000027-reading-001"
+      ],
+      "evidence": {
+        "field_paths": [
+          "text",
+          "payload.questions[0]"
+        ],
+        "quote": "今天高和我值班，你下午接待客人。我们上午检查打印机。"
+      },
+      "next_action": "Redesign q1 and its lead-in so all candidate people have equally plausible scene roles and the keyed distinction is first-person plural meaning. One viable design tests which statement necessarily follows from 我们: the writer participates with at least one other person, versus the writer acting alone or the writer being excluded. Do not separately name the exact checking pair before the target. Recheck both specificity of group reference and masked-target answerability; update explanations, evidence, support and annotations."
+    },
+    {
+      "id": "R001-2",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-001"
+      ],
+      "evidence": {
+        "field_paths": [
+          "payload.questions[0].explanation.zh",
+          "grammar_exceptions"
+        ],
+        "quote": "值班的是高和梅；检查打印机的是梅和高"
+      },
+      "next_action": "Simplify to clauses without headless 的, for example 高和梅值班。在这张便条中，“我们”指梅和高。两人上午检查打印机。, adjusted to the repaired assessment, or add an explicit local scaffold for verb phrase + 的 + 是 with no mastery presumed. Regenerate relevant field annotations."
+    },
+    {
+      "id": "R002-1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000027-reading-002"
+      ],
+      "evidence": {
+        "field_paths": [
+          "text",
+          "payload.questions[0]"
+        ],
+        "quote": "今天你和我整理社区的种子，陈在门口登记。记者下午采访我们。"
+      },
+      "next_action": "Remove the sole privileged pair as a predictor of the interview object. Give candidate people equally plausible interview roles and construct q1 around what 我们 necessarily contributes, such as inclusion of the writer plus another person, with alternatives excluding the writer or naming only one person. Preserve an object construction; do not impose an automatic inclusive rule. Update bilingual question/options/explanation, evidence and annotation, and obtain a fresh blind masking check."
+    },
+    {
+      "id": "R002-2",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-002"
+      ],
+      "evidence": {
+        "field_paths": [
+          "payload.questions[1].prompt.en",
+          "payload.author_support_glosses"
+        ],
+        "quote": "Where does Chen register participants today? / 陈今天在哪里登记？"
+      },
+      "next_action": "Change English to Where does Chen handle registration today? and the local gloss to handle registration; register, or explicitly state the registration object in Chinese and update annotations."
+    },
+    {
+      "id": "R002-3",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-002"
+      ],
+      "evidence": {
+        "field_paths": [
+          "text",
+          "payload.questions[2].prompt.zh",
+          "payload.questions[2].explanation.zh"
+        ],
+        "quote": "照片放在公告栏"
+      },
+      "next_action": "Use 照片贴在公告栏上 and corresponding bilingual question/explanation/evidence, or explicitly describe a physical shelf/ledge if 放在 is intended. Add 贴 and any new forms to contextual support and regenerate annotations."
+    },
+    {
+      "id": "R002-4",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-002"
+      ],
+      "evidence": {
+        "field_paths": [
+          "payload.questions[0].explanation.zh",
+          "grammar_exceptions"
+        ],
+        "quote": "宇写消息，对林说“你和我”。"
+      },
+      "next_action": "Rewrite as 宇给林写消息 with an explicit 给 scaffold, simplify the explanation to avoid the new construction, or declare and locally explain 对 + person + 说. Update annotation for the final text."
+    },
+    {
+      "id": "R002-5",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-002"
+      ],
+      "evidence": {
+        "field_paths": [
+          "payload.questions[2].options"
+        ],
+        "quote": "What is placed on the noticeboard? Seeds / A bag / Photographs"
+      },
+      "next_action": "Use two plausible display items, such as an event schedule and a map, with each introduced or otherwise supported in the revised passage. Maintain one explicit correct answer and update support/evidence/annotations."
+    },
+    {
+      "id": "R003-1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000027-reading-003"
+      ],
+      "evidence": {
+        "field_paths": [
+          "text",
+          "payload.questions[0]"
+        ],
+        "quote": "你和我住二楼，导游住三楼。我们的行李在前台，导游的地图在桌上。"
+      },
+      "next_action": "Remove the privileged two-person role/possessions contrast and give candidates equally plausible ownership roles. Make q1 require the possessive first-person plural contribution: the luggage belongs to a group including the writer and at least one other person, versus a writer-excluding or singular owner. Preserve explicit 的 and contextual anchoring; update all bilingual fields, evidence and annotations, and repeat a fresh blind masking check."
+    },
+    {
+      "id": "R003-2",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-003"
+      ],
+      "evidence": {
+        "field_paths": [
+          "payload.questions[1].options[1].text.zh",
+          "payload.questions[1].options[2].text.zh",
+          "grammar_prerequisites",
+          "grammar_exceptions"
+        ],
+        "quote": "三楼没有桌子；前台没有地图"
+      },
+      "next_action": "Declare g-negation-mei and g-you with explicit local support, or add a precise local 没有 + noun existence scaffold; alternatively replace the distractors with constructions already scaffolded. Add contextual 没有/桌子 support if those forms remain, then regenerate annotations."
+    },
+    {
+      "id": "R003-3",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-003"
+      ],
+      "evidence": {
+        "field_paths": [
+          "text",
+          "payload.questions[1].prompt",
+          "payload.questions[1].explanation"
+        ],
+        "quote": "二楼的房间漏水，老板准备换房间。"
+      },
+      "next_action": "Make the arrangement explicit, for example 老板准备给客人换房间, and align q2 and its explanation/evidence. Scaffold the beneficiary use of 给 if introduced, or choose another natural formulation using declared grammar. Regenerate annotations."
+    }
+  ],
+  "scenarios_and_families": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "family_id": "f-000027-reading-001",
+      "description": "Workplace equipment duty note: noisy printer, alternate small machine and blue sample-sheet box."
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "family_id": "f-000027-reading-002",
+      "description": "Neighborhood seed exchange update: sorting pair, entrance registration, reporter interview and post-event photographs."
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "family_id": "f-000027-reading-003",
+      "description": "Travel lodging message: leaking room, luggage at reception and a guide’s map on a table."
+    }
+  ],
+  "next_step": "Send the listed findings to the author for new revisions; retain current exact revisions as changes_required, then assemble and independently review repaired material.",
+  "restrictions_observed": {
+    "canonical_edits": false,
+    "agents_spawned": false,
+    "remote_writes": false,
+    "human_approval_fabricated": false,
+    "phase_A_immutable": true
+  }
+}

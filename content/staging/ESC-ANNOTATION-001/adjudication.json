@@ -1,0 +1,341 @@
+{
+  "job_id": "ESC-ANNOTATION-001",
+  "status": "adjudicated_for_bounded_tooling_repair_not_asset_approval",
+  "decision": "Stop both reading and writing the legacy global scaffold-glosses manifest during annotation. Construct transient source candidates independently from the verified pinned dictionary, retaining every exact source row per simplified form. Only asset-local editorial scaffolds or explicit local scenario metadata may supply a contextual exception gloss; an unselected dictionary candidate must leave the contextual gloss UNRESOLVED. Keep all automatic outputs pending context review.",
+  "scope": {
+    "implementation_authorized_here": false,
+    "corpus_approval": false,
+    "owned_outputs": [
+      "staging/ESC-ANNOTATION-001/adjudication.json",
+      "staging/ESC-ANNOTATION-001/handoff.json"
+    ],
+    "source_manifest_version": "sources-0.1.0",
+    "dataset_version": "zh-Hans-en-3000-0.1.0",
+    "rights_or_source_version_changes": false,
+    "bulk_regeneration": false,
+    "reviewed_assets_must_retain_bytes_and_hashes": true
+  },
+  "inputs_verified": {
+    "tools/annotate.py": "fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "staging/ESC-ANNOTATION-001/inputs.json": "f4d390704bfc0f737db57e8c5218116c2c4b9cbb98bda314409461073aec9280"
+  },
+  "additional_reads": {
+    "production/jobs/ESC-ANNOTATION-001.json": "924b150cadd1312ef61e987ad71d0a67220ab1cb5567530f26ccf1acd6aa94e6",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/import_lexicon.py": "33aedded1f8315f1d4b1f2cf4bf5d066a410137c84f2b5649e815e62340b93b6",
+    "tools/test_annotation.py": "641c906ef874468ea35a39a33c6e827a2e30ef4e53ef66595f24a8888bbdd882",
+    "staging/TOOL-ANNOTATE-001/handoff.json": "4bd91687ef3075b1bd68302c8f1c84fcf4988ff8711c37e46fb0e88843c88722",
+    "staging/TOOL-ANNOTATE-001/test_annotation.py": "89158d79ea7042a41757ed0147525d025b649feb8328c9b83e2122a4f7d082e6",
+    "staging/TOOL-FIELDS-001/handoff.json": "92b2c771d5c5ec4840174464ed993fa3df45dcde242ee22b526b421ad0732e3d"
+  },
+  "findings": [
+    {
+      "id": "CACHE-WRITE",
+      "severity": "blocking",
+      "evidence": "tools/annotate.py:35,42,48-55,82,104; immutable inputs.json observed_global_scaffolds",
+      "conclusion": "Author-local editorial glosses, fictional names and unresolved placeholders flow through usedgloss[f]=g into a global surface map. On a later invocation the map supplies both longest-match segmentation keys and meanings, regardless of the originating context. A pending label does not prevent the wrong gloss being assigned."
+    },
+    {
+      "id": "CACHE-TIMING",
+      "severity": "major",
+      "evidence": "tools/annotate.py:35,42,48,82; isolated execution of the actual pinned module",
+      "conclusion": "glosses and persisted_glosses/usedgloss are different outer dictionaries. A newly supplied A gloss does not enter B local during that same clean invocation. It does persist after the run and enters B on the next invocation; preexisting cache contamination affects every later local map. Reannotation can therefore change results without changing asset content."
+    },
+    {
+      "id": "CEDICT-FIRST-ROW",
+      "severity": "blocking",
+      "evidence": "tools/annotate.py:40-41; pinned source rows 53880 and 53881",
+      "conclusion": "The simplified-form absence guard retains only the first source row. An existing cached surface blocks all fresh dictionary rows. For 景, surname Jing is retained and the common bound-form row is discarded. The source archive is not defective on this evidence; its retrieval/selection adapter is."
+    },
+    {
+      "id": "GLOSS-PRESENCE",
+      "severity": "major",
+      "evidence": "tools/annotate.py:49-50; author_support_glosses is embedded in json.dumps(a)",
+      "conclusion": "The claimed occurrence check is self-satisfying because the gloss record itself contains its surface. Check actual canonical text plus discovered learner-facing Chinese fields, not serialized annotations, author metadata or English instructions."
+    },
+    {
+      "id": "REVIEW-BOUNDARY",
+      "severity": "major",
+      "evidence": "tools/annotate.py:52,58-68,80,95; schemas/contract.md:4,16",
+      "conclusion": "Named-entity metadata currently gets model_checked without a review event. Global split rules and token entry IDs do not establish contextual sense or pronunciation approval. Keep mechanical segmentation, dictionary evidence, editorial choice and review status separate."
+    }
+  ],
+  "source_evidence": {
+    "artifact": "research/lexical/snapshots/cedict-20261103.txt.gz",
+    "sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "exact_simplified_headword_matches": {
+      "景": [
+        {
+          "source_id": "cedict-20261103",
+          "line_number": 53880,
+          "source_row": "景 景 [Jing3] /surname Jing/",
+          "row_sha256": "73f79094b1919706f770afd9944e0d8323341c4afdfe04e41151f03c77168aaf",
+          "traditional": "景",
+          "simplified": "景",
+          "pinyin_numbered": "Jing3",
+          "glosses": [
+            "surname Jing"
+          ]
+        },
+        {
+          "source_id": "cedict-20261103",
+          "line_number": 53881,
+          "source_row": "景 景 [jing3] /(bound form) scenery/circumstance/situation/scene (of a play)/(literary) sunlight/",
+          "row_sha256": "55354c3edfcc77b22866024d8a06dad5a96881077215406bca67ccf98c1ce426",
+          "traditional": "景",
+          "simplified": "景",
+          "pinyin_numbered": "jing3",
+          "glosses": [
+            "(bound form) scenery",
+            "circumstance",
+            "situation",
+            "scene (of a play)",
+            "(literary) sunlight"
+          ]
+        }
+      ],
+      "山景": [],
+      "一张": [],
+      "很大": [],
+      "开着": []
+    },
+    "interpretation": [
+      "景 has two exact source records. Preserve Jing3 and jing3 case and all row identities. Their case difference here distinguishes a proper-name entry from a common entry; both have numbered tone 3, so this evidence does not establish different spoken readings or any sandhi.",
+      "The common 景 row labels scenery as a bound-form candidate and includes other gloss fields. It supports offering that candidate for editorial consideration in 山景, not automatic selection, a standalone-word teaching claim, a sense-frequency ranking, or approval of the complete asset.",
+      "No exact simplified headword rows were found for 山景, 一张, 很大 or 开着 in this pinned export. This is an exact lookup observation, not proof that the strings are invalid or unavailable in Mandarin; compositional semantics remain an editorial task.",
+      "one card, loud/describing sound, be open/remain open and my in the packet are editorial scaffolds with empty source_evidence. Do not relabel them as dictionary quotations. This review does not establish replacements for each asset occurrence."
+    ]
+  },
+  "implementation_guidance": [
+    {
+      "step": 1,
+      "change": "Remove scaffold-glosses.json ingestion and writeback from the generator, including usedgloss. Leave the existing manifest bytes untouched as historical material. Do not use even its surface keys for segmentation. This avoids guessing whether old rows are complete or which glosses were reviewed. A later cache format/migration is outside this repair."
+    },
+    {
+      "step": 2,
+      "change": "Build a transient dict[simplified_form, list[source_row_candidate]] from --cedict after checking the existing exact SHA-256. Append all matching rows, including surnames, variants and differing citation readings; do not rank them, discard surnames, lowercase pinyin, overwrite by surface, or concatenate all rows into one meaning. Keep original traditional/simplified strings, numbered pinyin, slash fields, source ID, line number and source_row (row hash is useful). tools/import_lexicon.py already demonstrates row-preserving parsing; do not rerun the import."
+    },
+    {
+      "step": 3,
+      "change": "Build segmentation candidates from the existing lexical forms, the transient dictionary forms and validated asset-local scaffolds/names only. Keep existing per-field/per-occurrence annotation_overrides and UTF-16 behavior. No new global repair for 一张, 很大, 开着, 景 or 山景. Existing legacy split rules remain provisional and must never set semantic approval."
+    },
+    {
+      "step": 4,
+      "change": "For a token lacking a linked entry and lacking a local gloss, emit token.gloss and exception.gloss as UNRESOLVED. If dictionary rows exist, attach them as separate lexical_candidates/source_evidence with claim_type retrieved_gloss_candidates and review pending; the reason must explicitly say no contextual meaning or reading has been selected. Even a single dictionary row is a candidate until context selection. Without --cedict, leave unsupported forms unresolved; do not fall back to the legacy manifest."
+    },
+    {
+      "step": 5,
+      "change": "For local author_support_glosses, retain claim_type editorial_gloss, source_evidence [], review pending. If retaining source alternatives next to a local choice, put them in a separate candidate container and do not imply that they substantiate the selected editorial gloss. Keep token annotation_status automatic_requires_context_review. Local named entities remain original_scenario_metadata with pending review; do not manufacture model_checked."
+    },
+    {
+      "step": 6,
+      "change": "Validate local gloss surface/gloss as nonempty strings and require occurrence in text or a discovered Chinese learner-facing field. Reject conflicting duplicate glosses for a surface instead of silently taking the last one. The existing surface-only author format is asset-wide; it cannot express differing senses across occurrences. For the bounded repair require the author/reviewer to verify every occurrence or revise the draft; field/occurrence-specific semantic overrides are a separate design task. Do not automatically apply glossary entries to linked lexical entries or invent a sense mapping."
+    },
+    {
+      "step": 7,
+      "change": "Keep the normal --batch interface for explicitly selected staged batches, but remove implicit all-batches execution: require an explicit batch or fail before any write. The coordinator must run proposed code against temporary fixtures and separately owned unaccepted staging copies. No request to annotate an old canonical directory follows from this adjudication. Do not clear semantic review issues or promote asset status merely because mechanical annotation succeeds."
+    },
+    {
+      "step": 8,
+      "change": "Existing schema permits additional exception properties, and UNRESOLVED already triggers validator errors for text and field tokens. Add candidate metadata without weakening validators or changing canonical schemas. Structural field coverage may pass while semantic validation fails; report those outcomes separately. Do not replace UNRESOLVED with a candidate gloss merely to make validation green."
+    }
+  ],
+  "recommended_exception_shapes": {
+    "source_only": {
+      "surface": "景",
+      "gloss": "UNRESOLVED",
+      "reason": "Source candidates retrieved; contextual sense and reading not selected",
+      "claim_type": "retrieved_gloss_candidates",
+      "review": "pending",
+      "source_evidence": [
+        {
+          "source_id": "cedict-20261103",
+          "line_number": 53880,
+          "source_row": "景 景 [Jing3] /surname Jing/"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "line_number": 53881,
+          "source_row": "景 景 [jing3] /(bound form) scenery/circumstance/situation/scene (of a play)/(literary) sunlight/"
+        }
+      ],
+      "lexical_candidates": [
+        {
+          "source_id": "cedict-20261103",
+          "line_number": 53880,
+          "source_row": "景 景 [Jing3] /surname Jing/",
+          "row_sha256": "73f79094b1919706f770afd9944e0d8323341c4afdfe04e41151f03c77168aaf",
+          "traditional": "景",
+          "simplified": "景",
+          "pinyin_numbered": "Jing3",
+          "glosses": [
+            "surname Jing"
+          ]
+        },
+        {
+          "source_id": "cedict-20261103",
+          "line_number": 53881,
+          "source_row": "景 景 [jing3] /(bound form) scenery/circumstance/situation/scene (of a play)/(literary) sunlight/",
+          "row_sha256": "55354c3edfcc77b22866024d8a06dad5a96881077215406bca67ccf98c1ce426",
+          "traditional": "景",
+          "simplified": "景",
+          "pinyin_numbered": "jing3",
+          "glosses": [
+            "(bound form) scenery",
+            "circumstance",
+            "situation",
+            "scene (of a play)",
+            "(literary) sunlight"
+          ]
+        }
+      ]
+    },
+    "local_editorial": {
+      "surface": "一张",
+      "gloss": "one card",
+      "reason": "Author contextual scaffold for this asset; all occurrences require review",
+      "claim_type": "editorial_gloss",
+      "source_evidence": [],
+      "review": "pending"
+    },
+    "shape_note": "Examples specify provenance semantics and existing required keys; optional candidate naming should be kept consistent with repository lexical_candidates. The one card example is not approved for any corpus asset."
+  },
+  "regression_acceptance_tests": [
+    {
+      "id": "T1",
+      "fixture": "Legacy cache preseeded with 一张=one card, 很大=loud and 开着=be open; unrelated draft contains these strings with no local scaffolds.",
+      "assertions": [
+        "Output is identical to output with an empty or absent legacy cache, including segmentation and field annotations.",
+        "Cache bytes remain exactly unchanged; no global output file is created when absent.",
+        "No old contextual meanings are copied in. Unsupported semantics remain UNRESOLVED."
+      ]
+    },
+    {
+      "id": "T2",
+      "fixture": "A has an asset-local 一张 gloss and B does not; run A/B together, reversed, separately in A-then-B order, and annotate B a second time. Repeat for named entities and an unknown placeholder.",
+      "assertions": [
+        "B never inherits A metadata or phrase segmentation; normalized results keyed by asset ID are order/invocation independent.",
+        "A local choice has empty source_evidence and pending review.",
+        "No global manifest mutation occurs in any run."
+      ]
+    },
+    {
+      "id": "T3",
+      "fixture": "Pinned dictionary exact 景 rows 53880/53881 and one unselected 景 exception. Unit-test a parser helper with reversed row order and a synthetic distinct-reading homograph pair; full integration uses the verified original archive.",
+      "assertions": [
+        "Both real source rows survive with exact case, row identities and gloss fields; neither is selected.",
+        "Synthetic distinct citation readings remain separate (synthetic data is not Mandarin evidence).",
+        "Reordering parser input cannot silently select a different meaning; source-only gloss remains UNRESOLVED.",
+        "A bad archive digest fails before asset/global writes."
+      ]
+    },
+    {
+      "id": "T4",
+      "fixture": "Local editorial gloss plus dictionary candidates for the same form, and a fictional named entity.",
+      "assertions": [
+        "Editorial selection is distinct from retrieved candidates and does not inherit misleading quotation evidence.",
+        "No automatic model_checked or semantic approval is issued.",
+        "Annotation/scenario metadata does not leak to another asset."
+      ]
+    },
+    {
+      "id": "T5",
+      "fixture": "One glossary surface appears only inside its author_support_glosses record or prior token metadata; another occurs only in a discovered question or scenario Chinese field; duplicate/conflicting gloss entries are included in separate invalid fixtures.",
+      "assertions": [
+        "Metadata-only occurrence is rejected before writes.",
+        "A real Chinese-field occurrence is accepted for local draft annotation.",
+        "Conflicting duplicate selections are rejected, not last-write-wins."
+      ]
+    },
+    {
+      "id": "T6",
+      "fixture": "Source-only or unknown token in canonical text and a Chinese question field; explicit local scaffold in a separate fixture.",
+      "assertions": [
+        "Unselected token/exception gloss is UNRESOLVED; validate.py reports unresolved_annotation or field_annotation as appropriate.",
+        "Field coverage remains a structural check and is not presented as linguistic approval.",
+        "An explicit local scaffold still permits a structurally complete draft while its model/human review remains pending."
+      ]
+    },
+    {
+      "id": "T7",
+      "fixture": "Existing annotation override tests including repeated occurrence, conflicting/stale override, emoji before Chinese text, question evidence span, productive field coverage.",
+      "assertions": [
+        "Existing field/occurrence override boundaries and UTF-16 slices remain exact.",
+        "No semantic review status changes follow from segmentation alone.",
+        "Run current tools/test_annotation.py plus relevant field-coverage/validation tests after implementation; do not rely solely on the older staging test copy."
+      ]
+    },
+    {
+      "id": "T8",
+      "fixture": "Temporary repository with one selected unaccepted batch plus unrelated reviewed-looking fixture files and copied registries/manifest files. Invoke with explicit batch and, separately, without batch.",
+      "assertions": [
+        "Only the explicitly selected temporary assets file changes.",
+        "All unrelated asset, registry and source/scaffold manifest byte hashes remain identical.",
+        "No-batch invocation fails before any write.",
+        "Reannotation of an unchanged fixture is deterministic."
+      ]
+    }
+  ],
+  "migration_boundary": [
+    "Do not sanitize, overwrite or rebuild the global scaffold manifest as part of this repair; stop consuming it. Existing reviewed annotations are historical per-asset artifacts, not an automatic regeneration target.",
+    "Implement and test in a tooling staging job with recorded input/output hashes; coordinator integration is a separate action. Preserve the prior annotator artifact/hash for provenance and record the new tool hash in future repair envelopes. Keep source_manifest_version sources-0.1.0 and the pinned CEDICT digest unchanged.",
+    "Already-authored reading/listening 007–009 are unaccepted per the immutable packet. Repair them under their own explicit jobs, refresh every learner-facing field, and retain before/after evidence. Their local editorial choices and model rechecks are separate from this tooling adjudication.",
+    "For any previously reviewed/accepted asset later found affected, open a bounded issue and revision/recheck workflow with lineage. Retain the reviewed original bytes, review records and hashes. Do not edit its annotations in place, attach old approval to new bytes, or bulk rerun canonical assets.",
+    "A later impact inventory may read annotations to identify suspect cache-derived surfaces; it must not infer that every occurrence is wrong or automatically mark assets approved/invalid. This bounded adjudication has not audited the entire corpus.",
+    "No source, HSK mapping, citation-to-speech pronunciation, licensing, publication clearance, learner mastery, or complete Mandarin sense inventory claim is added by this fix."
+  ],
+  "verification_performed": [
+    {
+      "check": "Envelope input hashes",
+      "result": "All five declared inputs match their SHA-256 values."
+    },
+    {
+      "check": "Pinned source digest and bounded exact lookup",
+      "result": "Compressed digest matches manifest and annotator pin. Only the five named simplified headwords were returned to context; two 景 rows found."
+    },
+    {
+      "check": "Actual current annotator executed in /tmp fixtures via patched ROOT",
+      "result": "Confirmed clean same-invocation A does not change B; next invocation inherits 一张=one card and phrase segmentation; CEDICT fallback selects only surname row 53880. No canonical writes."
+    },
+    {
+      "check": "Static schema/validator compatibility review",
+      "result": "Exception objects allow added candidate properties. Existing validator rejects UNRESOLVED text and field glosses; no schema weakening is needed."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "ESC-LOCAL-SEMANTICS",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000012"
+      ],
+      "evidence": "inputs.json new_review_findings; current stage assets not independently approved here",
+      "next_action": "Separate author/reviewer jobs must select correct local glosses and segmentation for each 007–009 asset and all learner-facing fields before acceptance."
+    },
+    {
+      "id": "ESC-HISTORICAL-SCOPE",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "Global cache mechanism is confirmed; this review only reproduces bounded examples and uses packet observations",
+      "next_action": "Coordinator may commission a read-only impact inventory; use explicit revisions and rechecks for any reviewed asset requiring repair, preserving old hashes."
+    },
+    {
+      "id": "ESC-ASSET-SCOPE",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "author_support_glosses is keyed only by surface across an entire asset",
+      "next_action": "For current repairs ensure one local gloss is appropriate at every occurrence; otherwise revise text or separately design field/occurrence-specific semantic selection. Do not silently choose among conflicting same-asset meanings."
+    },
+    {
+      "id": "ESC-SOURCE-AND-RIGHTS",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "manifests/sources.json existing restrictions and citation-reading limitations",
+      "next_action": "Leave all existing unresolved source/rights/pronunciation claims unresolved; future publication review remains outside this adjudication."
+    }
+  ]
+}

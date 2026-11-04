@@ -1,0 +1,38 @@
+{
+  "job_id": "REVIEW-AUTH-e000027-introduction-001",
+  "reviewer_identity": "/root/review_auth_e000027_introduction_001",
+  "produced_ids": [
+    "a-000027-introduction-001"
+  ],
+  "produced_files": [
+    "review.json",
+    "handoff.json"
+  ],
+  "decision": "accepted_draft",
+  "revision": 1,
+  "content_sha256": "d7baf2a84b95185a85a7be992ebf8fb76ef5a2d45d98bb0ff0570b8a7323a755",
+  "source_hashes": {
+    "staging/AUTH-e000027-introduction-001/assets.jsonl": "abd77795ddfb58b316f616182e831fdedb7b8d05e547256d6242ff68ad869b42",
+    "staging/REVIEW-AUTH-e000027-introduction-001/inputs.json": "2f03cdeea237dae87b5a99f3305d15dc96c8719cb332fbea4b7116dfcbb344c2",
+    "production/jobs/REVIEW-AUTH-e000027-introduction-001.json": "9f5c2ad66fd9d474b00030e8a455474c6e4478303b45e34b0f1a85c41ead1118"
+  },
+  "output_sha256s": {
+    "review.json": "e0a9250aa3f1b787b16fb819a792bf5646f5b0f2bfd19bf6efea5d2ddc9672f9"
+  },
+  "checks": {
+    "all_9_pinned_input_hashes": "passed",
+    "projection_content_and_revision_binding": "passed",
+    "source_projection_semantic_fields_match": "passed; asset-local author_support_glosses were read directly from the pinned source",
+    "json_schema": "passed using jsonschema.validate; no validate.py CLI invoked",
+    "field_coverage": "passed using read-only check_assets; zero issues across six fields",
+    "local_scaffold_token_coverage": "passed; 40 glosses, zero missing non-target scaffolds",
+    "author_handoff_json": "passed python -m json.tool",
+    "source_row_excerpt_hash": "passed",
+    "raw_dictionary_artifact": "not reopened; exact pinned frozen excerpt and manifest metadata reviewed",
+    "canonical_writes": "none"
+  },
+  "unresolved_issues": [],
+  "next_step": "Coordinator may bind this accepted_draft decision to the exact source revision/content hash, reconcile family exclusions, and integrate according to the production workflow. Human approval and publication remain pending.",
+  "human_approved": false,
+  "publication_approved": false
+}

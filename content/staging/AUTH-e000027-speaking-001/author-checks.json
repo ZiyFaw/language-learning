@@ -1,0 +1,135 @@
+{
+  "job_id": "AUTH-e000027-speaking-001",
+  "check_scope": "Bounded author mechanical checks and declared editorial intent only; not independent review or approval.",
+  "family_plan": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "family_id": "f-000027-speaking-001",
+      "summary": "School hobby club: two members coordinate drawing, reading and chess on different days. New shared-plan facts, not workplace scheduling, neighborhood activity reporting, travel, or cooking."
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "family_id": "f-000027-speaking-002",
+      "summary": "School performance rehearsal: two performers request instruction, practical prop assistance and waiting from a nonperforming teacher. Distinct request causes, not a travel problem or reading update."
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "family_id": "f-000027-speaking-003",
+      "summary": "Tournament equipment check: two teammates jointly own a ball, bag and umbrella, and explain ownership to a nonowner staff member. Different physical objects, task and causal purpose from reading plots and household cooking."
+    }
+  ],
+  "results": [
+    {
+      "check": "allocated_quantity_and_ids",
+      "result": "passed",
+      "detail": "Exactly three records, in allocated ID order."
+    },
+    {
+      "check": "allocated_families_and_patterns",
+      "result": "passed",
+      "detail": "One assigned frozen construction per distinct family."
+    },
+    {
+      "check": "required_speaking_payload",
+      "result": "passed",
+      "detail": "All speaking contract fields present; text empty by contract."
+    },
+    {
+      "check": "bilingual_cards_and_prompts",
+      "result": "passed",
+      "detail": "Three primary opportunities plus one reserve per brief, each with a bilingual text card and digit label."
+    },
+    {
+      "check": "chinese_only_hidden_models_and_error_strings",
+      "result": "passed",
+      "detail": "Every model, learner-error utterance and correction is Chinese-only; metalinguistic explanations are separate English fields."
+    },
+    {
+      "check": "target_realization",
+      "result": "passed",
+      "detail": "Every hidden model contains the frozen pronoun; ownership models retain explicit linker and item noun."
+    },
+    {
+      "check": "no_complete_primary_model_in_elicitation",
+      "result": "passed",
+      "detail": "Exact full models absent from all pre-attempt scene/role/goal/opening/opportunity/redirection fields. Cards give facts and individual cues only."
+    },
+    {
+      "check": "draft_status_and_lineage",
+      "result": "passed",
+      "detail": "Assigned generator, original revision 1, review and publication statuses pending/draft."
+    },
+    {
+      "check": "no_derived_annotations",
+      "result": "passed",
+      "detail": "No author-generated tokens, spans, field annotations or derived difficulty; coordinator assembly required."
+    },
+    {
+      "check": "scoped_override_structure",
+      "result": "passed",
+      "detail": "All proposals resolve to existing Chinese fields, occurrence exists, pieces concatenate, and proposed spans do not overlap. No offsets saved."
+    },
+    {
+      "check": "local_support_surface_coverage",
+      "result": "passed",
+      "detail": "Every Han character can be covered by an asset-local support surface or the target. This is a mechanical support inventory check, not proof of final dictionary segmentation or selected meaning."
+    },
+    {
+      "check": "semantic_schema_projection",
+      "result": "passed",
+      "detail": "Asset schema validates after excluding coordinator-owned derived top-level requirements; full validation deferred."
+    }
+  ],
+  "annotation_proposals": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "overrides": 0,
+      "structurally_valid": true
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "overrides": 5,
+      "structurally_valid": true
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "overrides": 20,
+      "structurally_valid": true
+    }
+  ],
+  "local_support_inventory": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "chinese_field_count_for_coordinator": 22,
+      "uncovered_Han_characters_by_local_gloss_surface_check": [],
+      "absent_gloss_surfaces": []
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "chinese_field_count_for_coordinator": 22,
+      "uncovered_Han_characters_by_local_gloss_surface_check": [],
+      "absent_gloss_surfaces": []
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "chinese_field_count_for_coordinator": 24,
+      "uncovered_Han_characters_by_local_gloss_surface_check": [],
+      "absent_gloss_surfaces": []
+    }
+  ],
+  "editorial_intent_checks": [
+    "001: group is the speaker plus the listening classmate, explicitly named in each card. Three new time/activity combinations require new shared-plan utterances.",
+    "002: group is the speaker plus another performer. The listening teacher is explicitly a nonperformer. Teaching a song, moving a heavy prop, and waiting during shoe-changing have different request causes and verbs.",
+    "003: each item jointly belongs to the speaker and the teammate; staff listener is explicitly a nonowner. Hidden models use overt possessive linker and noun. Omitted linker and nounless examples are task-mismatch diagnostics, not universal grammar claims.",
+    "Equivalent cards give all participant, listener, time/action/request/item and ownership facts in both languages. Chinese does not rely on an English-only scene fact.",
+    "Every source reference supports only the frozen lexical packet. The new scenarios, grammar scaffolds, models and local glosses are editorial material, not retrieved quotations.",
+    "No primary full Mandarin answer is supplied before attempt. After assistance only new unused content may be offered; eligibility, counts, stopping and closing stay application-owned."
+  ],
+  "not_run": [
+    "annotate.py and validate.py: forbidden for bounded author; coordinator owns canonical reports and annotation",
+    "Independent semantic/model review",
+    "Human review",
+    "Audio production"
+  ],
+  "unresolved_issues": []
+}

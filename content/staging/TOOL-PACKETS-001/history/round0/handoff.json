@@ -1,0 +1,31 @@
+{
+  "job_id": "TOOL-PACKETS-001",
+  "batch_id": "TOOL-PACKETS-001",
+  "worker_identity": "/root/tool_packets_001",
+  "output_sha256": {
+    "staging/TOOL-PACKETS-001/production_packets.py": "dcf649f7132b45e31afc438d55a29b0e4464f1397cfac3a84ee7c257ca56f038",
+    "staging/TOOL-PACKETS-001/test_production_packets.py": "8d7a2f2204f722c077a981f36d36f82c2437f9554cad32fb5b8abaa69ad72f4c",
+    "staging/TOOL-PACKETS-001/README.md": "c4b9e7c6df1b8b883635b2af474d8e76d3f334d232ecbfc51627e84f60a3d5b7"
+  },
+  "validation": [
+    "python -m unittest discover -s staging/TOOL-PACKETS-001 -p test_production_packets.py -v: 5 tests passed",
+    "Real author-job dry run: blind inputs SHA-256 e0c3070c50c059126bda314ecd26abb9f1d850340e9f8ada3fde6436205d33ce; identical to existing review packet; no files written"
+  ],
+  "unresolved_issues": [
+    {
+      "id": "PACKETS-001",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "README.md: productive packets preserve complete token and field records; no tokenizer is used",
+      "next_action": "Coordinator assess packet size for intended model; split into smaller review jobs if needed."
+    },
+    {
+      "id": "PACKETS-002",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "README.md: exclusive multi-file creation is not crash-atomic; concurrent writers may fail",
+      "next_action": "Coordinator serializes calls and resolves partial outputs after interrupted writes."
+    }
+  ],
+  "next_step": "Coordinator review proposal, independently validate and install if suitable; maintain trusted assignment hashes and run mechanical validation separately."
+}

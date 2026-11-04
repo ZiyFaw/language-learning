@@ -1,0 +1,81 @@
+{
+  "job_id": "REPAIR-e000012-reading-007",
+  "batch_id": "REPAIR-e000012-reading-007",
+  "role": "linguistic_repair",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "staging/AUTH-e000012-reading-007/assets.jsonl": "996233389d7c35be643be43b0f9bc12539ec96992fc09181036b9c851e36483e",
+    "staging/REVIEW-AUTH-e000012-reading-007/review.json": "20f76415c3eb3b5d0d472c8a289e3a1bb94df4e223b71195064aba1503ba4ab8",
+    "staging/REPAIR-e000012-reading-007/inputs.json": "5114c109fe5eac3776da15d468928321fb9cc7e5d7f4977b69689460ee0905d7"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-reading-007",
+    "a-000012-reading-008",
+    "a-000012-reading-009"
+  ],
+  "required_outputs": {
+    "reading": 3,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/REPAIR-e000012-reading-007/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 5664,
+      "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+      "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and pinned lexical references; historical scaffold-glosses.json is NOT authoritative for current contextual meanings",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REPAIR-e000012-reading-007/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REPAIR-e000012-reading-007/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REPAIR-e000012-reading-007/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Repair exactly three reading assets007–009 revision1->2 using exact fresh independent review report. Preserve allsource files, IDs and families; minimal semantic/question changes only where found. Address every blocker/minor requiringrepair, allChinese/English fields, target-masking shortcut if present, exactquotes, grammar/scaffolds and field-scoped contextual splitting. Remove derived annotations in semantic output; root reannotates. New annotator will ignore globalgloss cache (proved contextleakage) and require explicit asset-local editorial meanings for unranked forms; provide concise correct support for all actual unknowncompounds/phrases, without attaching unrelated dictionary evidence. Do not substitute wholechunk phrase gloss that leaks primarytargetanswer beforeattempt. Keep English fulltranslation postanswer only and one primarytarget. Write assets.jsonl,repair-checks.json,handoff.json only under ownstaging; no selfapproval,agents,canonical edits. This is first independent repairround for thisbatch; reviewer recheck after root mechanics.",
+  "worker_identity": "/root/repair_e000012_reading_007",
+  "reserved_id_fields": []
+}

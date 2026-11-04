@@ -1,0 +1,433 @@
+{
+  "job_id": "REVIEW-LEX-0006",
+  "reviewed_job_id": "LEX-0006",
+  "batch_id": "LEX-0006",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "schema_version": "0.1.0",
+  "reviewer_identity": "/root/review_lex_0006",
+  "review_kind": "independent_model_lexical_review",
+  "independence": {
+    "fresh_reviewer": true,
+    "author_conversation_received": false,
+    "authored_reviewed_outputs": false,
+    "additional_agents_used": false
+  },
+  "status": "complete_scoped_draft_supported_with_minor_metadata_repair",
+  "model_review": "complete",
+  "human_review": "pending",
+  "publication_status": "draft",
+  "human_approval_claimed": false,
+  "finalization_claimed": false,
+  "canonical_write_authorized": false,
+  "decision_semantics": "frozen_for_draft is this independent model reviewer's scoped recommendation, not an executed coordinator freeze, human approval, finalization or publication authorization.",
+  "reviewed_output_hashes": {
+    "staging/LEX-0006/lexicon.jsonl": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45",
+    "staging/LEX-0006/senses.jsonl": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6",
+    "staging/LEX-0006/patterns.jsonl": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444",
+    "staging/LEX-0006/pronunciations.jsonl": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98",
+    "staging/LEX-0006/freeze-proposal.json": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf"
+  },
+  "scope": {
+    "reviewed_output_files": [
+      "staging/LEX-0006/lexicon.jsonl",
+      "staging/LEX-0006/senses.jsonl",
+      "staging/LEX-0006/patterns.jsonl",
+      "staging/LEX-0006/pronunciations.jsonl",
+      "staging/LEX-0006/freeze-proposal.json"
+    ],
+    "original_source_artifact": "research/lexical/snapshots/cedict-20261103.txt.gz",
+    "relevant_contract": "schemas/contract.md",
+    "authoritative_hsk_path": "data/hsk-mappings.jsonl",
+    "entry_ids": [
+      "e000008"
+    ],
+    "other_inputs": [
+      "production/jobs/REVIEW-LEX-0006.json",
+      "staging/REVIEW-LEX-0006/inputs.json",
+      "staging/LEX-0006/inputs.json",
+      "manifests/sources.json",
+      "manifests/foundation.json"
+    ],
+    "held_out_material_read": false,
+    "author_handoff_read": false,
+    "canonical_files_modified": false
+  },
+  "verification": {
+    "input_hash_checks": [
+      {
+        "path": "manifests/sources.json",
+        "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+        "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+        "match": true
+      },
+      {
+        "path": "schemas/contract.md",
+        "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "match": true
+      },
+      {
+        "path": "tools/validate.py",
+        "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/inputs.json",
+        "expected_sha256": "477f6c62a075b590a7e86dd50c9d565dc28915d3ab36b36d078942aca5bc6bdb",
+        "actual_sha256": "477f6c62a075b590a7e86dd50c9d565dc28915d3ab36b36d078942aca5bc6bdb",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/lexicon.jsonl",
+        "expected_sha256": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45",
+        "actual_sha256": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/senses.jsonl",
+        "expected_sha256": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6",
+        "actual_sha256": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/patterns.jsonl",
+        "expected_sha256": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444",
+        "actual_sha256": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/pronunciations.jsonl",
+        "expected_sha256": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98",
+        "actual_sha256": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/freeze-proposal.json",
+        "expected_sha256": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf",
+        "actual_sha256": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf",
+        "match": true
+      },
+      {
+        "path": "staging/REVIEW-LEX-0006/inputs.json",
+        "expected_sha256": "6e5f29f3f5801ce07b7c934fdb6a9b1012e677e0bafd8c83c8affa89db783c44",
+        "actual_sha256": "6e5f29f3f5801ce07b7c934fdb6a9b1012e677e0bafd8c83c8affa89db783c44",
+        "match": true
+      }
+    ],
+    "all_envelope_hashes_match": true,
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "artifact_sha256_matches_manifest": true,
+    "decompressed_artifact_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "decompressed_sha256_matches_manifest": true,
+    "source_rows": [
+      {
+        "line_number_1_based": 4603,
+        "line_sha256_utf8_without_newline": "2811ec5edf27298feac92978862fc5611f5cdfb5e4940499e51c415616606347",
+        "exact_text_verified_against_artifact": true,
+        "row_hash_verified": true
+      },
+      {
+        "line_number_1_based": 4604,
+        "line_sha256_utf8_without_newline": "25b05c2080aea83dfa1ab9f9d212cb7e626664b7c0876913db37667ad724f1c9",
+        "exact_text_verified_against_artifact": true,
+        "row_hash_verified": true
+      },
+      {
+        "line_number_1_based": 78972,
+        "line_sha256_utf8_without_newline": "a40dc021c1576e950d66478d4b29b8d1a229f31ce7d20380cda905b7e38890d1",
+        "exact_text_verified_against_artifact": true,
+        "row_hash_verified": true
+      },
+      {
+        "line_number_1_based": 78973,
+        "line_sha256_utf8_without_newline": "6c8bb06432c20fe76de1e14d02e466c85a91aa300d9c333ca3031a821b14edaa",
+        "exact_text_verified_against_artifact": true,
+        "row_hash_verified": true
+      }
+    ],
+    "all_exact_simplified_headword_row_numbers": [
+      4603,
+      4604,
+      78972,
+      78973
+    ],
+    "no_additional_exact_simplified_headword_rows_found": true,
+    "source_evidence_blocks_verified": 21,
+    "retrieved_claims_verified_as_exact_row_substrings": 15,
+    "target_objects_checked": 15,
+    "target_id_reference_and_reciprocity_errors": [],
+    "semantic_review": "All semantic claims, examples, constraints, source-gloss dispositions, exclusions and blockers in the five output files were inspected. Repeated source/provenance metadata were checked programmatically against the exact rows. No general asset validator pass or learner-performance validation is claimed."
+  },
+  "per_objective": [
+    {
+      "sense_id": "s000061",
+      "pattern_ids": [
+        "p000113"
+      ],
+      "decision": "frozen_for_draft",
+      "scope": "Simple affirmative completed-event report in the original editorial illustration 我喝了水。; no inference that the entire water object was consumed.",
+      "evidence": [
+        "cedict-20261103:4603 completed action marker",
+        "staging/LEX-0006/senses.jsonl:s000061",
+        "staging/LEX-0006/patterns.jsonl:p000113"
+      ],
+      "assessment": "A distinct postverbal aspect function is a defensible editorial analysis. The packet limits the completion wording to its selected event report, separates aspect from English tense, and expressly defers event-bounding, prospective contexts and the wider paradigm. The example is grammatical for the stated reading; its English past tense is contextual translation.",
+      "limits": [
+        "This is not a general equation of perfective aspect with the completion of every action or object.",
+        "No universal past-tense, required/optional particle, negation, question, quantity/duration, result-complement or double-了 rule is approved.",
+        "The object-after-了 illustration reduces placement ambiguity but is not a general semantic diagnostic."
+      ],
+      "defect_ids": []
+    },
+    {
+      "sense_id": "s000062",
+      "pattern_ids": [
+        "p000114"
+      ],
+      "decision": "frozen_for_draft",
+      "scope": "Clause-final change/new-state use, illustrated by 现在好了。 in a context where a previously unsatisfactory situation has just improved.",
+      "evidence": [
+        "cedict-20261103:4603 change of state, situation now",
+        "staging/LEX-0006/senses.jsonl:s000062",
+        "staging/LEX-0006/patterns.jsonl:p000114"
+      ],
+      "assessment": "The stated context supports a newly obtaining satisfactory state. This meaning is distinct from the completed-event objective even though some clauses can overlap in interpretation. The packet correctly denies that final position alone selects this meaning.",
+      "limits": [
+        "Do not assign every clause-final 了 to s000062 or claim mutual exclusivity of s000061 and s000062 in all clauses.",
+        "Intensification, imminent events, requests, questions, duration/quantity and interactions with aspect 了 remain outside this slice."
+      ],
+      "defect_ids": []
+    },
+    {
+      "sense_id": "s000063",
+      "pattern_ids": [],
+      "decision": "blocked",
+      "scope": "Deferred intensifying-function candidate; retention in the accounting is supported, readiness to teach is not.",
+      "evidence": [
+        "cedict-20261103:4603 intensifying preceding clause",
+        "staging/LEX-0006/senses.jsonl:s000063"
+      ],
+      "assessment": "The dictionary label supports preserving a candidate but establishes neither its distribution nor a separate teachable sense. The packet acknowledges the possible boundary/merger with s000062.",
+      "blockers": [
+        "No pinned contextual example or discourse/degree construction for the selected intensifying use.",
+        "Its semantic/pragmatic relationship to s000062 requires adjudication."
+      ],
+      "required_next_action": "Pin contextual evidence and decide whether to merge this candidate or retain an independent objective before allocating a pattern.",
+      "defect_ids": []
+    },
+    {
+      "sense_id": "s000064",
+      "pattern_ids": [],
+      "decision": "blocked",
+      "scope": "Deferred lexical finish meaning.",
+      "evidence": [
+        "cedict-20261103:4604 to finish",
+        "staging/LEX-0006/senses.jsonl:s000064"
+      ],
+      "assessment": "The bare gloss justifies a lexical candidate but no productive standalone frame or register. Separating it from potential liǎo is correct.",
+      "blockers": [
+        "No selected source-supported usable context, argument frame or register."
+      ],
+      "required_next_action": "Establish a pinned context and its grammatical analysis before teaching lexical finish; do not substitute this gloss for the potential construction.",
+      "defect_ids": []
+    },
+    {
+      "sense_id": "s000065",
+      "pattern_ids": [
+        "p000115"
+      ],
+      "decision": "frozen_for_draft",
+      "scope": "Only the exact source-attested negative expression 忘不了, gloss cannot forget, pinyin wang4 bu5 liao3.",
+      "evidence": [
+        "cedict-20261103:4604 embedded 忘不了 example",
+        "staging/LEX-0006/senses.jsonl:s000065",
+        "staging/LEX-0006/patterns.jsonl:p000115"
+      ],
+      "assessment": "The source directly supports the selected negative example and the broader (im)possibility function. Positive and negative realization are correctly grouped under one constructional meaning. The packet distinguishes liǎo from le and prohibits generalizing verb/object selection or modal equivalence from this example.",
+      "limits": [
+        "The [verb] slot in the displayed construction is descriptive; it does not authorize substitution exercises or claims of general productivity.",
+        "p000116 remains blocked and is not included in this scoped decision.",
+        "No ability-kind, tense, 能/不能 contrast, or completion-of-result rule is inferred.",
+        "Preserve source cross-reference 不[bu4] separately from embedded-example bu5; neither silently becomes a general contextual speech rule."
+      ],
+      "defect_ids": []
+    },
+    {
+      "sense_id": "s000066",
+      "pattern_ids": [],
+      "decision": "blocked",
+      "scope": "Deferred single literary extent function, with its source-qualified usual association with following negatives.",
+      "evidence": [
+        "cedict-20261103:4604 literary gloss",
+        "staging/LEX-0006/senses.jsonl:s000066"
+      ],
+      "assessment": "The English synonyms are appropriately grouped; the Chinese meaning and explicit blockers preserve usually rather than imposing an obligatory negative. The English wording describes the selected negative-associated case, not an exhaustive distribution rule.",
+      "blockers": [
+        "No pinned selected phrase or sentence resolves collocation, exact scope and register."
+      ],
+      "required_next_action": "Pin literary contextual evidence and preserve the usually qualifier in any future explanation; do not split English paraphrases into new senses.",
+      "defect_ids": []
+    },
+    {
+      "sense_id": "s000067",
+      "pattern_ids": [],
+      "decision": "blocked",
+      "scope": "Deferred bound clarity/understanding meaning; row-specific traditional 瞭 / simplified 了 mapping only.",
+      "evidence": [
+        "cedict-20261103:78972 bound clarity gloss",
+        "cedict-20261103:4604 variant of 瞭|了[liao3]",
+        "staging/LEX-0006/senses.jsonl:s000067",
+        "staging/LEX-0006/lexicon.jsonl:e000008.alternate_form_candidates"
+      ],
+      "assessment": "The bound-form qualifier and paired spellings are preserved. The variant cross-reference is correctly attached as form evidence rather than counted as another meaning, and 瞭 is not licensed for the particle, finish or potential uses.",
+      "blockers": [
+        "No separately supported compound/context or adjudicated segmentation for teaching the bound morpheme."
+      ],
+      "required_next_action": "Identify and pin a context, establish segmentation and decide its curricular treatment without teaching either character as unrestricted standalone understand.",
+      "defect_ids": []
+    }
+  ],
+  "additional_record_decisions": [
+    {
+      "id": "e000008",
+      "decision": "frozen_for_draft",
+      "scope": "Partial editorial lexical grouping and complete accounting of the four exact dictionary rows, subject to the named objective boundaries.",
+      "assessment": "Retaining one stable headword record does not collapse le5 particle functions with liǎo lexical/bound or potential constructions. No new compound or entry identity is invented. The seven candidates are not claimed to exhaust Mandarin. Empty unrestricted alternate_forms and qualified candidates avoid character-wide substitution.",
+      "defect_ids": []
+    },
+    {
+      "id": "p000116",
+      "sense_id": "s000065",
+      "decision": "blocked",
+      "scope": "Positive potential realization.",
+      "blockers": [
+        "Need pinned positive context, intended possibility reading and verb-selection limits.",
+        "The source cross-reference 得[de2] is not a contextual potential-complement pronunciation model."
+      ],
+      "required_next_action": "Resolve these blockers before positive examples or productive exercises; keep the same constructional sense unless independent meaning evidence warrants otherwise.",
+      "defect_ids": []
+    },
+    {
+      "id": "pr000033",
+      "decision": "changes_required",
+      "scope": "Citation le5 → le conversion and s000061/s000062/s000063 links are correct; contextual metadata needs a local-scope repair.",
+      "defect_ids": [
+        "REVIEW-LEX6-M01"
+      ]
+    },
+    {
+      "id": "pr000034",
+      "decision": "frozen_for_draft",
+      "scope": "Citation liao3 → liǎo and exact source example only; deferred senses do not become teachable merely through this shared pronunciation record.",
+      "assessment": "Reading-to-sense links and row-specific form scopes distinguish 了 for finish/potential/literary extent from 瞭/了 in bound clarity. No general contextual sandhi, regional realization or audio claim is made.",
+      "defect_ids": []
+    },
+    {
+      "id": "pr000035",
+      "decision": "blocked",
+      "scope": "Correctly preserved but excluded unofficial-variant liào candidate; not an approved teaching reading.",
+      "blockers": [
+        "Orthographic acceptability and cross-reference target meaning remain unadjudicated."
+      ],
+      "required_next_action": "Keep excluded; obtain appropriate pinned evidence before any teaching use. Also make the minor contextual-metadata repair.",
+      "defect_ids": [
+        "REVIEW-LEX6-M01"
+      ]
+    }
+  ],
+  "source_gloss_accounting_assessment": {
+    "total_source_glosses_or_crossreferences": 9,
+    "all_dispositioned": true,
+    "source_4603": [
+      "completion → s000061, bounded draft",
+      "change/new situation → s000062, bounded draft",
+      "intensification → s000063, deferred"
+    ],
+    "source_4604": [
+      "finish → s000064, deferred",
+      "(im)possibility → one s000065; p000115 exact negative example supported, p000116 positive blocked",
+      "literary English paraphrases → one s000066, deferred; usually qualifier preserved",
+      "variant cross-reference → s000067 form evidence, no new semantic objective"
+    ],
+    "source_78972": [
+      "bound clarity/understanding → one s000067, deferred"
+    ],
+    "source_78973": [
+      "unofficial variant → pr000035, excluded; no fabricated meaning"
+    ],
+    "assessment": "No dropped gloss, synonym-driven duplicate sense, extra semantic objective from a variant reference, or falsely complete inventory claim was found."
+  },
+  "source_vs_editorial_assessment": {
+    "retrieved_facts": "Exact rows, their pinyin, qualifiers, glosses, paired spellings and embedded 忘不了 example are traceable.",
+    "editorial_claims": "POS labels, semantic grouping, slot templates, qualitative teaching priorities and the two original le examples are explicitly editorial; the dictionary is not represented as their full grammatical warrant.",
+    "limitations": "The source supplies labels rather than a complete grammar; scoped support for these examples does not settle the deferred paradigms. Aggregate form frequency supplies no measured reading/sense priority.",
+    "examples": "我喝了水。 and 现在好了。 are correctly labeled original illustrations, not source quotations or assessment assets; 忘不了 is correctly labeled the exact retrieved embedded example."
+  },
+  "hsk_assessment": {
+    "decision": "blocked",
+    "meaning": "Word-level level mapping remains unresolved independently of the scoped lexical draft recommendations.",
+    "records_compared": 3,
+    "copied_records_exactly_match_authority": true,
+    "framework_ids": [
+      "hsk-2010-six-level",
+      "gf0025-2021-proficiency-standard",
+      "hsk-exam-current-edition-unresolved"
+    ],
+    "all_levels_null": true,
+    "all_statuses_unresolved": true,
+    "no_current_exam_edition_invented": true,
+    "no_hsk_or_rarity_inference_from_frequency": true,
+    "next_action": "Keep these three authority records unresolved until an exact official inventory and edition are verified; do not replace null with an assumed level or not-listed claim."
+  },
+  "scaffolding_assessment": {
+    "accepted_within_lexical_scope": true,
+    "actual_prior_mastery_assumed": false,
+    "assessment": "Support forms are explicitly glossed and target grammar is to be explained within each independent module. Foundation membership is not treated as mastery. g-aspect-le is correctly limited to sense-specific aspect/change review and does not license the liǎo potential paradigm. No learner-facing assets were proposed, so asset tokenization, evidence spans and assessment validity have not been certified."
+  },
+  "defects": [
+    {
+      "id": "REVIEW-LEX6-M01",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000033",
+        "pr000035"
+      ],
+      "evidence": "staging/LEX-0006/pronunciations.jsonl:pr000033.contextual_pronunciation and pr000035.contextual_pronunciation both use status unresolved_except_exact_quoted_source_example and the note The source quotes wang4 bu5 liao3 for 忘不了; its cross-reference readings must not be mistaken for a full contextual pronunciation model. The embedded example occurs in the liao3 row at source line 4604; pr000033 is evidenced by le5 line 4603 and pr000035 by liao4 line 78973.",
+      "defect": "A shared contextual-pronunciation exception is attached to records whose own readings have no quoted contextual example. The note itself quotes the source correctly, and no actual le/liào pronunciation is invented, but record-local scope is misleading.",
+      "next_action": "Set pr000033.contextual_pronunciation.status and pr000035.contextual_pronunciation.status to unresolved, and remove the 忘不了 note from those two records or explicitly label it a cross-reading contrast with no contextual evidence for this record. Keep the exact-example exception and pinyin only for pr000034. Preserve the two general caveats about citation versus measured speech and absence of general sandhi/stress rules.",
+      "blocks_semantic_objective_draft_freeze": false,
+      "requires_revised_output_hashes": true
+    }
+  ],
+  "blocking_defects_in_three_scoped_objectives": [],
+  "recommended_disposition": {
+    "supported_sense_ids": [
+      "s000061",
+      "s000062",
+      "s000065"
+    ],
+    "supported_pattern_ids": [
+      "p000113",
+      "p000114",
+      "p000115"
+    ],
+    "blocked_sense_ids": [
+      "s000063",
+      "s000064",
+      "s000066",
+      "s000067"
+    ],
+    "blocked_pattern_ids": [
+      "p000116"
+    ],
+    "excluded_pronunciation_ids": [
+      "pr000035"
+    ],
+    "minor_repair_ids": [
+      "pr000033",
+      "pr000035"
+    ],
+    "next_gate": "Coordinator records a scoped draft decision, preserving all boundaries; repair the pronunciation metadata and pin any revised file hashes before treating a revised packet as reviewed. Full inventory, contextual pronunciation, HSK and human-review gates remain unresolved."
+  }
+}

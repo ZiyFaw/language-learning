@@ -1,0 +1,1501 @@
+{
+  "job_id": "AUTH-e000012-listening-010",
+  "stage": "semantic_authoring_complete_for_coordinator_assembly",
+  "approval_status": "author_checks_only; no mechanical/model/human acceptance claimed",
+  "family_plan": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "family_id": "f-000012-listening-010",
+      "task": "A short voice note asks a household member to find the missing physical jigsaw piece; identify its portrait content, bottom colour, and search location.",
+      "format": "single-speaker voice-note monologue",
+      "causal_structure": "Missing piece -> visual-content and colour description -> search in a specified box.",
+      "distinction": "Physical jigsaw completion, not photo sorting, illustration scale, or commissioning a decoration."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "family_id": "f-000012-listening-011",
+      "task": "Diagnose why a robot vacuum has paused and leave it paused while checking its location and battery state.",
+      "format": "three-turn household dialogue",
+      "causal_structure": "Paused appliance -> neutral spatial report of a person in front -> defer restart.",
+      "distinction": "Appliance obstruction diagnosis, not occupancy surveillance, seating, staffing, or a sound-source report."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "family_id": "f-000012-listening-012",
+      "task": "Confirm a newly received weighing scale works; distinguish body-weight testing from weighing luggage or food, report its reading, and locate the scale.",
+      "format": "short household dialogue",
+      "causal_structure": "New device test -> person on scale and numeric display -> confirm placement.",
+      "distinction": "Physical scale test and placement, not picture-scale editing, human-versus-automation help, or distributing/counting resources."
+    }
+  ],
+  "pending": [
+    "Coordinator assembly of token/support metadata, evidence spans and estimated duration",
+    "Coordinator context review of all local glosses and field-scoped overrides against actual segmentation",
+    "Canonical annotation and mechanical validation by coordinator",
+    "Fresh reviewer receives key-free projection and independently solves all nine questions",
+    "Coordinator family-overlap check and final review disposition; human review remains pending"
+  ],
+  "checks": {
+    "allocated_ids_and_quantity": {
+      "result": "passed",
+      "ids": [
+        "a-000012-listening-010",
+        "a-000012-listening-011",
+        "a-000012-listening-012"
+      ],
+      "assets": 3,
+      "questions": 9
+    },
+    "draft_schema": {
+      "result": "passed",
+      "method": "jsonschema validation of a local in-memory schema copy with coordinator-derived tokens/support/difficulty/estimated_seconds/evidence_span removed from required lists; no canonical schema edited",
+      "full_schema_status": "pending coordinator assembly"
+    },
+    "bilingual_question_structure": {
+      "result": "passed",
+      "method": "Exactly three questions per asset; prompts, every A/B/C option and explanations have nonempty zh/en counterparts; one declared key references an option."
+    },
+    "evidence_quotes": {
+      "result": "passed",
+      "method": "Each of nine evidence_quote strings occurs exactly once in its own newline-joined canonical text."
+    },
+    "speaker_and_turn_consistency": {
+      "result": "passed",
+      "method": "Canonical text equals newline-joined turn texts and all turn speakers resolve to declared IDs."
+    },
+    "source_scope": {
+      "result": "checked",
+      "detail": "cedict-20261103 supports lexical target only. All situations, support glosses and questions are new editorial material."
+    },
+    "range_and_audio": {
+      "result": "passed",
+      "han_counts": {
+        "a-000012-listening-010": 46,
+        "a-000012-listening-011": 47,
+        "a-000012-listening-012": 45
+      },
+      "rate_han_per_minute": 180,
+      "audio_status": "not_produced",
+      "duration_status": "No actual duration measured; derived estimate is coordinator work."
+    },
+    "annotation_overrides": {
+      "result": "passed",
+      "method": "Every field path resolves, occurrence exists, and pieces concatenate exactly to the field-scoped surface; target-bearing strings are split only in their specified contexts."
+    },
+    "local_help_coverage": {
+      "result": "passed_for_author_proposed_segmentation",
+      "method": "Read-only longest-match coverage against asset-local gloss surfaces plus the unglossed target covered all Han characters in canonical text, instructions, scenario, prompts, options and post-answer explanations. This is not canonical annotation or acceptance.",
+      "cache_policy": "No scaffold-glosses manifest was read or copied. All supplied glosses were authored for these contexts; none of their surfaces contains 人."
+    },
+    "status_integrity": {
+      "result": "passed",
+      "detail": "All assets remain authored / mechanical pending / model review pending / human review pending / draft."
+    },
+    "tools_not_run": [
+      "tools/annotate.py main",
+      "tools/validate.py CLI",
+      "audio generation",
+      "canonical report generation"
+    ]
+  },
+  "target_masking_method": "Replace every assessed occurrence of 人 with □ in the whole pre-answer projection, treating the corresponding heard syllable as unavailable. Exclude keys, evidence and explanations, which must remain hidden until after answering. Inspect all instructions/scenario/source turns/question prompts/options and the asset-local help inventory together. These are author reasoning checks for independent review, not a blind solution or approval.",
+  "target_masking_all_preanswer_material": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "target_dependent_question": "q1",
+      "required_inference": "The entity depicted on the missing piece is human; classify its picture as portrait-type rather than a map or flower picture.",
+      "masking_result": "With 人 unavailable, 画着□ only reports that something is depicted; all three picture categories remain compatible with a missing jigsaw piece, a blue lower part and a box-search instruction.",
+      "shortcut_checks": {
+        "same_string_option_translation": "No prompt or option contains 人. 肖像 is a category choice, not a translation beside the source noun. No full English transcript is supplied.",
+        "human_exclusive_predicate": "画 can depict a map, flowers, animals or people. The assessed entity performs no action.",
+        "count_inequality_or_numeral_only": "There is no numeral-classifier before the target. 一块 counts a puzzle piece, not the depicted entity.",
+        "sibling_translation": "q2 asks only lower-part colour; q3 asks only search location. Neither translates, genders, names or paraphrases the depicted entity.",
+        "unspoken_role": "The voice-note speaker and recipient do not determine what picture is on a missing jigsaw piece.",
+        "local_help": "The local portrait/map/flower option hints define alternatives; no support hint maps 人 or a target-bearing phrase to English."
+      },
+      "non_target_questions": {
+        "q2": "The blue colour remains recoverable when the target is masked; it supplies no human reference.",
+        "q3": "The small box on the table remains recoverable when the target is masked; it supplies no human reference."
+      },
+      "full_masked_preanswer_projection": {
+        "instructions": {
+          "zh": "听录音，回答三个问题。",
+          "en": "Listen to the recording and answer the three questions."
+        },
+        "scenario": {
+          "zh": "一段关于拼图的语音。",
+          "en": "A voice note about a jigsaw puzzle."
+        },
+        "masked_passage": "我现在在客厅拼图，还差一块。缺的那块上面画着□，下面是蓝色。你先找一下桌上的小盒子。我去拿水，等会儿回来。",
+        "speakers": [
+          {
+            "id": "S1",
+            "role": "Household member leaving a short voice note"
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "缺块上的图案属于哪一类？",
+              "en": "Which kind of picture is on the missing piece?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "地图",
+                  "en": "A map"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "肖像",
+                  "en": "A portrait"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "花卉图",
+                  "en": "A flower picture"
+                }
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "缺块的底部是什么颜色？",
+              "en": "What colour is the bottom part of the missing piece?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "绿色",
+                  "en": "Green"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "蓝色",
+                  "en": "Blue"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "红色",
+                  "en": "Red"
+                }
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "应该先找哪里？",
+              "en": "Where should the listener look first?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "窗边的椅子",
+                  "en": "The chair beside the window"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "客厅的地上",
+                  "en": "The living-room floor"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "桌上的小盒子",
+                  "en": "The small box on the table"
+                }
+              }
+            ]
+          }
+        ],
+        "delivery_notes": [
+          "Natural everyday delivery at a planning rate of 180 Han characters per minute.",
+          "Use short clause pauses; no emphatic stress, sound effects, or acting that identifies an answer."
+        ],
+        "pronunciation_notes": "Standard Mandarin and ordinary second-tone delivery; the target written form and syllable are unavailable in this masking check.",
+        "all_contextual_help": [
+          {
+            "surface": "听",
+            "gloss": "listen"
+          },
+          {
+            "surface": "录音",
+            "gloss": "recording"
+          },
+          {
+            "surface": "回答",
+            "gloss": "answer"
+          },
+          {
+            "surface": "三个",
+            "gloss": "three; numeral plus general classifier"
+          },
+          {
+            "surface": "问题",
+            "gloss": "questions"
+          },
+          {
+            "surface": "什么",
+            "gloss": "what"
+          },
+          {
+            "surface": "哪里",
+            "gloss": "where"
+          },
+          {
+            "surface": "哪",
+            "gloss": "which"
+          },
+          {
+            "surface": "是",
+            "gloss": "be; identify"
+          },
+          {
+            "surface": "在",
+            "gloss": "at; located at"
+          },
+          {
+            "surface": "的",
+            "gloss": "linking modifier particle"
+          },
+          {
+            "surface": "一",
+            "gloss": "one"
+          },
+          {
+            "surface": "个",
+            "gloss": "general classifier; no noun meaning supplied"
+          },
+          {
+            "surface": "上",
+            "gloss": "on; upper part"
+          },
+          {
+            "surface": "下面",
+            "gloss": "lower part; below"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "你",
+            "gloss": "you"
+          },
+          {
+            "surface": "那",
+            "gloss": "that"
+          },
+          {
+            "surface": "先",
+            "gloss": "first; for now"
+          },
+          {
+            "surface": "地上",
+            "gloss": "on the floor"
+          },
+          {
+            "surface": "客厅",
+            "gloss": "living room"
+          },
+          {
+            "surface": "拼图",
+            "gloss": "jigsaw puzzle"
+          },
+          {
+            "surface": "还",
+            "gloss": "still"
+          },
+          {
+            "surface": "差",
+            "gloss": "be short of; lack"
+          },
+          {
+            "surface": "块",
+            "gloss": "classifier for pieces"
+          },
+          {
+            "surface": "缺",
+            "gloss": "be missing"
+          },
+          {
+            "surface": "那块",
+            "gloss": "that piece"
+          },
+          {
+            "surface": "上面",
+            "gloss": "upper part; on top"
+          },
+          {
+            "surface": "画",
+            "gloss": "draw; depict"
+          },
+          {
+            "surface": "着",
+            "gloss": "ongoing-state marker"
+          },
+          {
+            "surface": "蓝色",
+            "gloss": "blue"
+          },
+          {
+            "surface": "找",
+            "gloss": "look for"
+          },
+          {
+            "surface": "一下",
+            "gloss": "briefly; a little"
+          },
+          {
+            "surface": "桌上",
+            "gloss": "on the table"
+          },
+          {
+            "surface": "小",
+            "gloss": "small"
+          },
+          {
+            "surface": "盒子",
+            "gloss": "box"
+          },
+          {
+            "surface": "去",
+            "gloss": "go"
+          },
+          {
+            "surface": "拿",
+            "gloss": "fetch; get"
+          },
+          {
+            "surface": "水",
+            "gloss": "water"
+          },
+          {
+            "surface": "等会儿",
+            "gloss": "in a little while"
+          },
+          {
+            "surface": "回来",
+            "gloss": "come back"
+          },
+          {
+            "surface": "图案",
+            "gloss": "picture; design"
+          },
+          {
+            "surface": "肖像",
+            "gloss": "portrait"
+          },
+          {
+            "surface": "地图",
+            "gloss": "map"
+          },
+          {
+            "surface": "花卉图",
+            "gloss": "flower picture"
+          },
+          {
+            "surface": "颜色",
+            "gloss": "colour"
+          },
+          {
+            "surface": "绿色",
+            "gloss": "green"
+          },
+          {
+            "surface": "红色",
+            "gloss": "red"
+          },
+          {
+            "surface": "底部",
+            "gloss": "bottom part"
+          },
+          {
+            "surface": "应该",
+            "gloss": "should"
+          },
+          {
+            "surface": "椅子",
+            "gloss": "chair"
+          },
+          {
+            "surface": "窗边",
+            "gloss": "beside a window"
+          },
+          {
+            "surface": "语音",
+            "gloss": "voice message"
+          },
+          {
+            "surface": "蓝",
+            "gloss": "blue"
+          },
+          {
+            "surface": "缺块",
+            "gloss": "missing piece"
+          },
+          {
+            "surface": "小盒子",
+            "gloss": "small box"
+          },
+          {
+            "surface": "现在",
+            "gloss": "now"
+          },
+          {
+            "surface": "关于",
+            "gloss": "about"
+          },
+          {
+            "surface": "段",
+            "gloss": "segment; classifier for passages"
+          },
+          {
+            "surface": "属于",
+            "gloss": "belong to a category"
+          },
+          {
+            "surface": "类",
+            "gloss": "category; kind"
+          },
+          {
+            "surface": "对方",
+            "gloss": "the other party"
+          },
+          {
+            "surface": "让",
+            "gloss": "ask; cause"
+          },
+          {
+            "surface": "说",
+            "gloss": "say"
+          },
+          {
+            "surface": "所以",
+            "gloss": "therefore; so"
+          }
+        ],
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-location-zai",
+          "g-shi",
+          "g-possessive-de",
+          "g-question-word"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "numeral + general classifier + noun",
+            "explanation": "A numeral with a classifier counts a supporting item. Scaffold the classifier with unrelated objects; do not infer or translate the assessed noun from a numeral.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "verb + 着",
+            "explanation": "A verb with 着 can describe a continuing visible state. Scaffold with an unrelated noun and verb.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "verb + 一下; verb reduplication",
+            "explanation": "一下 softens a brief request. Short reduplicated actions are brief actions.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "还差 + quantity; 缺的 + noun phrase",
+            "explanation": "还差 describes something still missing; 的 links a descriptive clause to the following noun. Teach with unrelated materials.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "先 / 等会儿 / 再 + verb",
+            "explanation": "These expressions sequence actions; provide short neutral examples. The expression 等会儿 is a local time phrase.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "omitted shared subjects or objects",
+            "explanation": "Context permits a shared subject or object to be omitted in a short reply or suggestion. Scaffold with neutral examples.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Use neutral examples without passage facts."
+          }
+        ],
+        "visibility_gate": "Do not expose explanation, evidence_quote, keys, target-masking analysis or source dictionary gloss before answering."
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "target_dependent_question": "q1",
+      "required_inference": "Interpret the otherwise neutral 人 obstacle as a living being rather than furniture or food.",
+      "masking_result": "With 人 unavailable, 它前面有□ is equally compatible with a pet, furniture or food in the vacuum path. Location at a door, a dry floor and sufficient battery do not fix the missing category.",
+      "shortcut_checks": {
+        "same_string_option_translation": "No prompt or option contains 人. 生物 is a broader category that also includes nonhuman life; it is not an English translation printed next to the target.",
+        "human_exclusive_predicate": "Only existence and front-of-machine location are predicated of the target. All obstacle categories can occupy that position.",
+        "count_inequality_or_numeral_only": "The target has no numeral. No quantity comparison selects an option.",
+        "sibling_translation": "q2 asks machine location and q3 charge sufficiency. Neither identifies or paraphrases the obstacle.",
+        "unspoken_role": "Both speakers are household members, but neither is identified as the obstacle; household speech does not settle what the machine sees.",
+        "local_help": "No 人 or 有人 gloss is supplied. 有 is glossed only as existential/have. Machine and battery hints do not name the obstacle."
+      },
+      "non_target_questions": {
+        "q2": "Door-side location remains recoverable without the target.",
+        "q3": "Sufficient battery charge remains recoverable without the target."
+      },
+      "full_masked_preanswer_projection": {
+        "instructions": {
+          "zh": "听录音，回答三个问题。",
+          "en": "Listen to the recording and answer the three questions."
+        },
+        "scenario": {
+          "zh": "家中关于扫地机的一段对话。",
+          "en": "A household conversation about a robot vacuum cleaner."
+        },
+        "masked_passage": "扫地机怎么停了？\n它前面有□。机器在门边，地上没有水，电量也够。\n那先不开吧。我现在去厨房拿杯水，一会儿再来看看。",
+        "speakers": [
+          {
+            "id": "S1",
+            "role": "Household member asking about an appliance"
+          },
+          {
+            "id": "S2",
+            "role": "Household member checking the appliance"
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "机器前方的障碍属于哪一类？",
+              "en": "Which category does the obstacle in front of the machine belong to?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "生物",
+                  "en": "A living being"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "家具",
+                  "en": "Furniture"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "食品",
+                  "en": "Food"
+                }
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "机器现在在哪里？",
+              "en": "Where is the machine now?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "窗边",
+                  "en": "Beside the window"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "门边",
+                  "en": "Beside the door"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "桌边",
+                  "en": "Beside the table"
+                }
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "电量是什么状态？",
+              "en": "What is the state of the battery charge?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "不足",
+                  "en": "Insufficient"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "已经耗尽",
+                  "en": "Already depleted"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "够用",
+                  "en": "Sufficient for use"
+                }
+              }
+            ]
+          }
+        ],
+        "delivery_notes": [
+          "Natural everyday delivery at a planning rate of 180 Han characters per minute.",
+          "Use short clause pauses; no emphatic stress, sound effects, or acting that identifies an answer."
+        ],
+        "pronunciation_notes": "Standard Mandarin and ordinary second-tone delivery; the target written form and syllable are unavailable in this masking check.",
+        "all_contextual_help": [
+          {
+            "surface": "听",
+            "gloss": "listen"
+          },
+          {
+            "surface": "录音",
+            "gloss": "recording"
+          },
+          {
+            "surface": "回答",
+            "gloss": "answer"
+          },
+          {
+            "surface": "三个",
+            "gloss": "three; numeral plus general classifier"
+          },
+          {
+            "surface": "问题",
+            "gloss": "questions"
+          },
+          {
+            "surface": "什么",
+            "gloss": "what"
+          },
+          {
+            "surface": "哪里",
+            "gloss": "where"
+          },
+          {
+            "surface": "哪",
+            "gloss": "which"
+          },
+          {
+            "surface": "是",
+            "gloss": "be; identify"
+          },
+          {
+            "surface": "在",
+            "gloss": "at; located at"
+          },
+          {
+            "surface": "的",
+            "gloss": "linking modifier particle"
+          },
+          {
+            "surface": "一",
+            "gloss": "one"
+          },
+          {
+            "surface": "个",
+            "gloss": "general classifier; no noun meaning supplied"
+          },
+          {
+            "surface": "了",
+            "gloss": "change or completion marker, depending on clause"
+          },
+          {
+            "surface": "上",
+            "gloss": "on; upper part"
+          },
+          {
+            "surface": "没有",
+            "gloss": "not have; there is no"
+          },
+          {
+            "surface": "有",
+            "gloss": "there is; have"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "它",
+            "gloss": "it"
+          },
+          {
+            "surface": "那",
+            "gloss": "that"
+          },
+          {
+            "surface": "也",
+            "gloss": "also"
+          },
+          {
+            "surface": "先",
+            "gloss": "first; for now"
+          },
+          {
+            "surface": "再",
+            "gloss": "then; later"
+          },
+          {
+            "surface": "不",
+            "gloss": "not"
+          },
+          {
+            "surface": "用",
+            "gloss": "use"
+          },
+          {
+            "surface": "地上",
+            "gloss": "on the floor"
+          },
+          {
+            "surface": "门边",
+            "gloss": "beside the door"
+          },
+          {
+            "surface": "扫地机",
+            "gloss": "robot vacuum cleaner"
+          },
+          {
+            "surface": "怎么",
+            "gloss": "why; how"
+          },
+          {
+            "surface": "停",
+            "gloss": "stop; pause"
+          },
+          {
+            "surface": "机器",
+            "gloss": "machine"
+          },
+          {
+            "surface": "电量",
+            "gloss": "battery charge level"
+          },
+          {
+            "surface": "够",
+            "gloss": "be sufficient"
+          },
+          {
+            "surface": "开",
+            "gloss": "switch on; start"
+          },
+          {
+            "surface": "吧",
+            "gloss": "suggestion or softening particle"
+          },
+          {
+            "surface": "杯",
+            "gloss": "cupful; cup classifier"
+          },
+          {
+            "surface": "一会儿",
+            "gloss": "in a little while"
+          },
+          {
+            "surface": "来",
+            "gloss": "come"
+          },
+          {
+            "surface": "看看",
+            "gloss": "take a look"
+          },
+          {
+            "surface": "前面",
+            "gloss": "in front"
+          },
+          {
+            "surface": "前方",
+            "gloss": "ahead; in front"
+          },
+          {
+            "surface": "障碍",
+            "gloss": "obstacle"
+          },
+          {
+            "surface": "属于",
+            "gloss": "belong to a category"
+          },
+          {
+            "surface": "类",
+            "gloss": "category; kind"
+          },
+          {
+            "surface": "生物",
+            "gloss": "living being"
+          },
+          {
+            "surface": "家具",
+            "gloss": "furniture"
+          },
+          {
+            "surface": "食品",
+            "gloss": "food"
+          },
+          {
+            "surface": "现在",
+            "gloss": "now"
+          },
+          {
+            "surface": "窗边",
+            "gloss": "beside a window"
+          },
+          {
+            "surface": "桌边",
+            "gloss": "beside a table"
+          },
+          {
+            "surface": "状态",
+            "gloss": "state; condition"
+          },
+          {
+            "surface": "够用",
+            "gloss": "sufficient for use"
+          },
+          {
+            "surface": "不足",
+            "gloss": "insufficient"
+          },
+          {
+            "surface": "已经",
+            "gloss": "already"
+          },
+          {
+            "surface": "耗尽",
+            "gloss": "be depleted"
+          },
+          {
+            "surface": "表示",
+            "gloss": "indicate"
+          },
+          {
+            "surface": "家中",
+            "gloss": "at home"
+          },
+          {
+            "surface": "说",
+            "gloss": "say"
+          },
+          {
+            "surface": "厨房",
+            "gloss": "kitchen"
+          },
+          {
+            "surface": "关于",
+            "gloss": "about"
+          },
+          {
+            "surface": "段",
+            "gloss": "segment; classifier for passages"
+          },
+          {
+            "surface": "对话",
+            "gloss": "dialogue"
+          },
+          {
+            "surface": "去",
+            "gloss": "go"
+          },
+          {
+            "surface": "拿",
+            "gloss": "fetch; get"
+          },
+          {
+            "surface": "水",
+            "gloss": "water"
+          }
+        ],
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-location-zai",
+          "g-you",
+          "g-negation-mei",
+          "g-negation-bu",
+          "g-question-word",
+          "g-aspect-le"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "怎么 + verb; 吧",
+            "explanation": "怎么 asks about a cause or manner. 吧 softens a suggestion. Teach without identifying the passage obstacle.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "adjective or stative predicate without 是",
+            "explanation": "A state such as sufficient can be predicated without 是.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "先 / 一会儿 / 再 + verb",
+            "explanation": "These expressions sequence actions; provide neutral examples.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "verb reduplication",
+            "explanation": "看看 is a brief take-a-look action; scaffold independently.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "拿 + classifier + noun with omitted 一",
+            "explanation": "A single-unit expression can omit 一 after a verb. Scaffold with an unrelated noun.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "omitted shared subjects or objects",
+            "explanation": "Context permits a shared subject or object to be omitted in a short reply or suggestion. Scaffold with neutral examples.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Use neutral examples without passage facts."
+          }
+        ],
+        "visibility_gate": "Do not expose explanation, evidence_quote, keys, target-masking analysis or source dictionary gloss before answering."
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "target_dependent_question": "q1",
+      "required_inference": "A person on a scale makes this a body-weight test, rather than weighing a parcel or ingredients.",
+      "masking_result": "With 人 unavailable, 秤上有一个□ plus a sixty-kilogram reading could concern a body, a parcel, or an ingredient container; all three classes can be measured by a new scale. The scale is not called a bathroom or body scale.",
+      "shortcut_checks": {
+        "same_string_option_translation": "No prompt or option contains 人. 体重 names the measurement type; it does not translate the target as person or people.",
+        "human_exclusive_predicate": "The target is only located on a scale. The scale, not the target, displays a number. No target action such as speaking or teaching is supplied.",
+        "count_inequality_or_numeral_only": "One counts the item on the scale; one person, one parcel, or one item of food are all possible. All q1 options are weight types without numerals. Sixty is not a human-only weight.",
+        "sibling_translation": "q2 asks the numeric reading and q3 the scale location. Their prompts/options do not name or paraphrase the weighed subject.",
+        "unspoken_role": "Household speakers can test a scale using bodies, parcels or food; their roles do not identify the weighed subject.",
+        "local_help": "No 人, 个人 or 一个人 translation is provided. 一 and 个 receive only numeral/general-classifier scaffolds; the field-scoped override keeps the noun separate."
+      },
+      "non_target_questions": {
+        "q2": "The sixty-kilogram reading remains recoverable without the target and is deliberately not labeled body weight in the question.",
+        "q3": "Floor placement beside the door remains recoverable without the target."
+      },
+      "full_masked_preanswer_projection": {
+        "instructions": {
+          "zh": "听录音，回答三个问题。",
+          "en": "Listen to the recording and answer the three questions."
+        },
+        "scenario": {
+          "zh": "一段关于试用新秤的对话。",
+          "en": "A conversation about trying out a new weighing scale."
+        },
+        "masked_passage": "家里的新秤能正常用吗？\n能。刚才秤上有一个□，显示六十公斤。\n秤放在哪里？\n在门边的地上。我先放这里，晚上再收。",
+        "speakers": [
+          {
+            "id": "S1",
+            "role": "Household member asking about a new weighing scale"
+          },
+          {
+            "id": "S2",
+            "role": "Household member reporting a test and placement"
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "刚才测试的是哪一种重量？",
+              "en": "Which kind of weight was tested a moment ago?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "包裹重量",
+                  "en": "Parcel weight"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "食材重量",
+                  "en": "Ingredient weight"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "体重",
+                  "en": "Body weight"
+                }
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "秤的读数是多少公斤？",
+              "en": "What was the scale reading in kilograms?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "十五公斤",
+                  "en": "Fifteen kilograms"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "六十公斤",
+                  "en": "Sixty kilograms"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "九十公斤",
+                  "en": "Ninety kilograms"
+                }
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "秤放在哪里？",
+              "en": "Where is the scale placed?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "门边的地上",
+                  "en": "On the floor beside the door"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "门边的桌上",
+                  "en": "On a table beside the door"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "窗边的地上",
+                  "en": "On the floor beside the window"
+                }
+              }
+            ]
+          }
+        ],
+        "delivery_notes": [
+          "Natural everyday delivery at a planning rate of 180 Han characters per minute.",
+          "Use short clause pauses; no emphatic stress, sound effects, or acting that identifies an answer."
+        ],
+        "pronunciation_notes": "Standard Mandarin and ordinary second-tone delivery; the target written form and syllable are unavailable in this masking check.",
+        "all_contextual_help": [
+          {
+            "surface": "听",
+            "gloss": "listen"
+          },
+          {
+            "surface": "录音",
+            "gloss": "recording"
+          },
+          {
+            "surface": "回答",
+            "gloss": "answer"
+          },
+          {
+            "surface": "三个",
+            "gloss": "three; numeral plus general classifier"
+          },
+          {
+            "surface": "问题",
+            "gloss": "questions"
+          },
+          {
+            "surface": "哪里",
+            "gloss": "where"
+          },
+          {
+            "surface": "哪",
+            "gloss": "which"
+          },
+          {
+            "surface": "是",
+            "gloss": "be; identify"
+          },
+          {
+            "surface": "在",
+            "gloss": "at; located at"
+          },
+          {
+            "surface": "的",
+            "gloss": "linking modifier particle"
+          },
+          {
+            "surface": "一",
+            "gloss": "one"
+          },
+          {
+            "surface": "个",
+            "gloss": "general classifier; no noun meaning supplied"
+          },
+          {
+            "surface": "吗",
+            "gloss": "yes/no question particle"
+          },
+          {
+            "surface": "上",
+            "gloss": "on; upper part"
+          },
+          {
+            "surface": "有",
+            "gloss": "there is; have"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "这",
+            "gloss": "this"
+          },
+          {
+            "surface": "先",
+            "gloss": "first; for now"
+          },
+          {
+            "surface": "再",
+            "gloss": "then; later"
+          },
+          {
+            "surface": "能",
+            "gloss": "can; be able to"
+          },
+          {
+            "surface": "用",
+            "gloss": "use"
+          },
+          {
+            "surface": "地上",
+            "gloss": "on the floor"
+          },
+          {
+            "surface": "门边",
+            "gloss": "beside the door"
+          },
+          {
+            "surface": "新",
+            "gloss": "new"
+          },
+          {
+            "surface": "秤",
+            "gloss": "weighing scale"
+          },
+          {
+            "surface": "刚才",
+            "gloss": "a moment ago"
+          },
+          {
+            "surface": "显示",
+            "gloss": "display; show a reading"
+          },
+          {
+            "surface": "六十",
+            "gloss": "sixty"
+          },
+          {
+            "surface": "公斤",
+            "gloss": "kilogram"
+          },
+          {
+            "surface": "放",
+            "gloss": "put; be placed"
+          },
+          {
+            "surface": "这里",
+            "gloss": "here"
+          },
+          {
+            "surface": "晚上",
+            "gloss": "in the evening"
+          },
+          {
+            "surface": "收",
+            "gloss": "put away"
+          },
+          {
+            "surface": "试",
+            "gloss": "test; try"
+          },
+          {
+            "surface": "试用",
+            "gloss": "try out; test"
+          },
+          {
+            "surface": "重量",
+            "gloss": "weight"
+          },
+          {
+            "surface": "体重",
+            "gloss": "body weight"
+          },
+          {
+            "surface": "食材",
+            "gloss": "food ingredients"
+          },
+          {
+            "surface": "包裹",
+            "gloss": "parcel"
+          },
+          {
+            "surface": "读数",
+            "gloss": "reading; displayed number"
+          },
+          {
+            "surface": "十五",
+            "gloss": "fifteen"
+          },
+          {
+            "surface": "九十",
+            "gloss": "ninety"
+          },
+          {
+            "surface": "桌上",
+            "gloss": "on the table"
+          },
+          {
+            "surface": "窗边",
+            "gloss": "beside a window"
+          },
+          {
+            "surface": "对话",
+            "gloss": "dialogue"
+          },
+          {
+            "surface": "测试",
+            "gloss": "test"
+          },
+          {
+            "surface": "测试的",
+            "gloss": "being tested"
+          },
+          {
+            "surface": "正常",
+            "gloss": "normal; properly"
+          },
+          {
+            "surface": "一种",
+            "gloss": "one kind"
+          },
+          {
+            "surface": "关于",
+            "gloss": "about"
+          },
+          {
+            "surface": "家里",
+            "gloss": "at home; in the home"
+          },
+          {
+            "surface": "段",
+            "gloss": "segment; classifier for passages"
+          },
+          {
+            "surface": "所以",
+            "gloss": "therefore; so"
+          },
+          {
+            "surface": "多少",
+            "gloss": "how many; how much"
+          },
+          {
+            "surface": "说明",
+            "gloss": "indicate; explain"
+          }
+        ],
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-question-ma",
+          "g-question-word",
+          "g-you",
+          "g-location-zai",
+          "g-time-before-verb",
+          "g-possessive-de"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "能 + verb; short answer 能",
+            "explanation": "能 marks ability or usability; the short answer repeats the modal. Teach independently.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "numeral + general classifier + noun",
+            "explanation": "The numeral-classifier phrase is a literal count, not an alone/by-oneself expression. Scaffold only numeral and classifier without translating the assessed noun.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "topic + 放在 + location; omitted shared topic",
+            "explanation": "放在哪里 asks about placement. A reply may omit the shared topic and begin with 在.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          },
+          {
+            "construction": "先 / 晚上 / 再 + verb",
+            "explanation": "These local time expressions sequence actions; demonstrate with neutral examples.",
+            "scaffold_status": "explicit_editorial_scaffold_required_before_serving; no mastery presumed",
+            "display_policy": "Teach the construction with separate neutral examples; do not display a translation of the assessed passage."
+          }
+        ],
+        "visibility_gate": "Do not expose explanation, evidence_quote, keys, target-masking analysis or source dictionary gloss before answering."
+      }
+    }
+  ],
+  "question_alignment": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "questions": [
+        {
+          "id": "q1",
+          "key": "B",
+          "selected_option": {
+            "zh": "肖像",
+            "en": "A portrait"
+          },
+          "evidence_quote": "缺的那块上面画着人",
+          "quote_occurrences": 1,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "key": "B",
+          "selected_option": {
+            "zh": "蓝色",
+            "en": "Blue"
+          },
+          "evidence_quote": "下面是蓝色",
+          "quote_occurrences": 1,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "key": "C",
+          "selected_option": {
+            "zh": "桌上的小盒子",
+            "en": "The small box on the table"
+          },
+          "evidence_quote": "你先找一下桌上的小盒子",
+          "quote_occurrences": 1,
+          "target_dependent": false
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "questions": [
+        {
+          "id": "q1",
+          "key": "A",
+          "selected_option": {
+            "zh": "生物",
+            "en": "A living being"
+          },
+          "evidence_quote": "它前面有人",
+          "quote_occurrences": 1,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "key": "B",
+          "selected_option": {
+            "zh": "门边",
+            "en": "Beside the door"
+          },
+          "evidence_quote": "机器在门边",
+          "quote_occurrences": 1,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "key": "C",
+          "selected_option": {
+            "zh": "够用",
+            "en": "Sufficient for use"
+          },
+          "evidence_quote": "电量也够",
+          "quote_occurrences": 1,
+          "target_dependent": false
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "questions": [
+        {
+          "id": "q1",
+          "key": "C",
+          "selected_option": {
+            "zh": "体重",
+            "en": "Body weight"
+          },
+          "evidence_quote": "刚才秤上有一个人",
+          "quote_occurrences": 1,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "key": "B",
+          "selected_option": {
+            "zh": "六十公斤",
+            "en": "Sixty kilograms"
+          },
+          "evidence_quote": "显示六十公斤",
+          "quote_occurrences": 1,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "key": "A",
+          "selected_option": {
+            "zh": "门边的地上",
+            "en": "On the floor beside the door"
+          },
+          "evidence_quote": "在门边的地上",
+          "quote_occurrences": 1,
+          "target_dependent": false
+        }
+      ]
+    }
+  ],
+  "unresolved_issues": []
+}

@@ -1,0 +1,240 @@
+{
+  "job_id": "REVIEW-AUTH-e000027-reading-001",
+  "phase": "A",
+  "phase_status": "persisted_blind_solve_awaiting_key_reveal",
+  "reviewer_identity": "/root/review_auth_e000027_reading_001",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_reasoning_effort": "high",
+  "blind_input_path": "staging/REVIEW-AUTH-e000027-reading-001/inputs.json",
+  "blind_input_sha256": "6cfbc587418f860b51be3c808c041354d78f27eae140995166967bd1a75d4624",
+  "frozen_lexical_packet_path": "production/frozen/e000027-v1.json",
+  "frozen_lexical_packet_sha256": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+  "blindness_attestation": {
+    "author_assets_opened": false,
+    "answer_keys_opened": false,
+    "author_explanations_opened": false,
+    "author_question_evidence_opened": false,
+    "sibling_reviews_opened": false,
+    "read_scope": [
+      "own job envelope",
+      "own blind inputs",
+      "frozen e000027-v1 lexical packet",
+      "schemas/contract.md",
+      "production/author-policy-0.3.md"
+    ],
+    "note": "The envelope and frozen packet themselves contain lexical source evidence; no source author assets or keyed question evidence were opened."
+  },
+  "assessment_method": "Solve from the passage and bilingual prompts/options; evaluate group reference from the identified speaker and locally established groups. For target dependence, check whether masking the target still leaves a strong role/group shortcut. No general inclusive/exclusive assumption is applied.",
+  "approval_decision": null,
+  "assets": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "input_revision": 1,
+      "input_content_sha256": "cf479a8129d2d7c14344620fd501c4bdde95b9a169e51962071f21fe79525084",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "rationale": "The writer identifies herself as Mei (我是梅). The immediately established duty group is Gao and the writer (今天高和我值班); An is separately addressed with an afternoon reception task. In this discourse 我们 most naturally resumes Mei and Gao for the morning check. This is a contextual interpretation, not an automatic exclusion of the addressee.",
+          "ambiguity": "Low under the ordinary discourse reading, though duty-group membership does not logically prohibit An helping in the morning. No explicit statement fixes the morning-check group independently of the salient duty pair.",
+          "naturalness": "Natural workplace-note question.",
+          "chinese_english_equivalence": "Aligned prompt and all three options.",
+          "target_dependence": {
+            "intended": true,
+            "assessment": "partial; shortcut concern",
+            "reason": "Resolving 我们 as first-person plural supports the answer, but the opening already names Gao and Mei as the duty pair. If 我们 is masked, that pair remains the strongest answer from the duty role and time cues. The item does not securely demonstrate target comprehension."
+          }
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "rationale": "请先用旁边的小机器 explicitly requests first using the small adjacent machine.",
+          "ambiguity": "None affecting the answer.",
+          "naturalness": "Natural in context.",
+          "chinese_english_equivalence": "Aligned prompt and options.",
+          "target_dependence": {
+            "intended": false,
+            "assessment": "non-target detail",
+            "reason": "Answered directly from the machine instruction without resolving 我们."
+          }
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "rationale": "样纸放在蓝色盒子里 states that the sample sheets are in the blue box.",
+          "ambiguity": "None affecting the answer.",
+          "naturalness": "Understandable printing/workplace terminology; 样纸 is somewhat specialized.",
+          "chinese_english_equivalence": "Sample sheets is a reasonable contextual rendering of 样纸; prompt and options align.",
+          "target_dependence": {
+            "intended": false,
+            "assessment": "non-target detail",
+            "reason": "Answered directly from the location sentence without resolving 我们."
+          }
+        }
+      ],
+      "group_reference": {
+        "speaker": "Mei (梅)",
+        "addressee": "An (安)",
+        "most_natural_target_group": [
+          "Mei (梅)",
+          "Gao (高)"
+        ],
+        "basis": "我是梅 establishes the speaker; 高和我值班 establishes a salient pair; 你下午接待客人 contrasts the addressee role. Exclusion follows the local discourse organization rather than a lexical exclusive-we rule.",
+        "residual_uncertainty": "The addressee may in principle also participate in a morning check; a separate afternoon task alone does not logically exclude that."
+      },
+      "asset_concerns": [
+        {
+          "category": "target_dependence",
+          "severity": "major",
+          "description": "q1 has a strong named-duty-pair shortcut. The target is present and referentially appropriate, but successful answering need not establish knowledge of 我们."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "input_revision": 1,
+      "input_content_sha256": "d81eee3bd377389b3a1cb9b04dcd84938dc2abe150d85590b10ba0270d0fcf99",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "rationale": "The writer is Yu (我是宇), addressing Lin. 你和我整理社区的种子 establishes Lin and Yu as the salient working pair, while Chen is assigned registration. In this discourse 采访我们 most naturally refers to Yu and Lin. Inclusion of the addressee follows the explicit 你和我 grouping, not an inclusive-we rule.",
+          "ambiguity": "Low in the intended local discourse, but Chen is part of the same event and could be included in a broader interview group outside the salient pair. The prompt presupposes exactly two people; no passage sentence explicitly states that interview scope.",
+          "naturalness": "Natural interview question.",
+          "chinese_english_equivalence": "Aligned prompt and options.",
+          "target_dependence": {
+            "intended": true,
+            "assessment": "partial; shortcut concern",
+            "reason": "The target is an object pronoun referring to Yu and Lin, but the named seed-sorting pair contrasts with Chen at registration. That pair is also the obvious scene-based interview choice if 我们 is masked. The item gives limited evidence of recognizing the target form."
+          }
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "rationale": "陈在门口登记 locates Chen at the entrance for registration.",
+          "ambiguity": "The location is unambiguous. The passage does not explicitly identify what or whom Chen registers.",
+          "naturalness": "Natural Chinese ellipsis in an event note.",
+          "chinese_english_equivalence": "Minor specificity mismatch: English adds participants, while Chinese passage and question only say 登记. The added object is plausible in the event scenario and does not affect the location answer.",
+          "target_dependence": {
+            "intended": false,
+            "assessment": "non-target detail",
+            "reason": "The location sentence supplies the answer independently of 我们."
+          }
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "rationale": "活动结束后，照片放在公告栏 states that photographs go on the noticeboard after the event.",
+          "ambiguity": "None affecting the answer.",
+          "naturalness": "Understandable; 照片贴在公告栏上 would be a more idiomatic description of posting photographs.",
+          "chinese_english_equivalence": "Aligned prompt and options.",
+          "target_dependence": {
+            "intended": false,
+            "assessment": "non-target detail",
+            "reason": "The explicit noun 照片 supplies the answer without interpreting 我们."
+          }
+        }
+      ],
+      "group_reference": {
+        "speaker": "Yu (宇)",
+        "addressee": "Lin (林)",
+        "most_natural_target_group": [
+          "Yu (宇)",
+          "Lin (林)"
+        ],
+        "basis": "我是宇 fixes the speaker; 你和我 explicitly groups addressee and speaker; 陈在门口登记 supplies a separate role.",
+        "residual_uncertainty": "A broader event-group reading of 我们 including Chen remains conceivable; the two-person question and salient working pair narrow the intended reading."
+      },
+      "asset_concerns": [
+        {
+          "category": "target_dependence",
+          "severity": "major",
+          "description": "q1 is strongly suggested by the salient seed-sorting pair and Chen’s separate role even with the target hidden."
+        },
+        {
+          "category": "bilingual_equivalence",
+          "severity": "minor",
+          "description": "q2 English adds participants as the object of 登记; the Chinese leaves the object unspecified."
+        },
+        {
+          "category": "naturalness",
+          "severity": "minor",
+          "description": "照片放在公告栏 is understandable but less idiomatic than posting photographs with 贴在公告栏上."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "input_revision": 1,
+      "input_content_sha256": "c234c43ac0f4edd4dd666e9dff3975a19646fe463584ac2434b00573b5cd5ee2",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "rationale": "The writer identifies as Qiao and addresses Fang. 你和我住二楼 establishes Fang and Qiao as a pair; the guide is contrasted as living on the third floor. 我们的行李 then assigns the reception luggage to that speaker-containing pair, separately from 导游的地图.",
+          "ambiguity": "Low in context. Sharing a floor is not itself a strict definition of all people denoted by 我们, but the paired reference plus contrast makes Qiao and Fang the clear ordinary interpretation.",
+          "naturalness": "Natural comprehension question; belongs to/own is an ordinary pedagogic rendering of possessive 的 here.",
+          "chinese_english_equivalence": "Aligned prompt and options.",
+          "target_dependence": {
+            "intended": true,
+            "assessment": "partial; shortcut concern",
+            "reason": "The possessive target identifies the owners. However, the speaker-addressee pair and the guide’s separately named map make Qiao and Fang the obvious luggage pair even if 我们的 is hidden. The answer can be obtained through the explicit pair and belongings contrast."
+          }
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "rationale": "二楼的房间漏水 immediately precedes 老板准备换房间, giving the cause of the planned room change.",
+          "ambiguity": "The causal link is clear. 换房间 does not explicitly specify whose replacement room, but the lodging context supports the guests’ room change and the answer remains A.",
+          "naturalness": "Understandable; 老板准备给我们换房间 would make the owner arranging the guests’ room change more explicit.",
+          "chinese_english_equivalence": "Aligned prompt and options. Owner is a reasonable rendering of 老板 in this lodging context.",
+          "target_dependence": {
+            "intended": false,
+            "assessment": "non-target detail",
+            "reason": "The leak and adjacent room-change statement supply the answer without resolving the target."
+          }
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "rationale": "导游的地图在桌上 explicitly places the guide’s map on the table.",
+          "ambiguity": "None affecting the answer.",
+          "naturalness": "Natural.",
+          "chinese_english_equivalence": "Aligned prompt and options.",
+          "target_dependence": {
+            "intended": false,
+            "assessment": "non-target detail",
+            "reason": "The map location is stated directly, independently of 我们的."
+          }
+        }
+      ],
+      "group_reference": {
+        "speaker": "Qiao (乔)",
+        "addressee": "Fang (芳)",
+        "most_natural_target_group": [
+          "Qiao (乔)",
+          "Fang (芳)"
+        ],
+        "basis": "我是乔 identifies the writer; 你和我 establishes speaker and addressee as a pair; the guide has a separate floor and separately possessed map.",
+        "residual_uncertainty": "Minimal in the ordinary reading, without any claim that 我们 must always include the addressee."
+      },
+      "asset_concerns": [
+        {
+          "category": "target_dependence",
+          "severity": "major",
+          "description": "q1 permits a strong pair/possessions contrast shortcut. Its intended possessive reading is appropriate, but secure target dependence is not established."
+        },
+        {
+          "category": "naturalness",
+          "severity": "minor",
+          "description": "老板准备换房间 can be read literally as the owner changing rooms; the intended arrangement for guests is contextually recoverable."
+        }
+      ]
+    }
+  ],
+  "scope_limitations": [
+    "Blind projection omits asset-local support glosses, declared grammar and annotations, so their completeness is not assessed in Phase A.",
+    "No comparison with author keys, explanations or evidence has been performed."
+  ],
+  "next_step": "Root may reveal the keys/explanations/evidence for these exact IDs, revisions and hashes; only then perform Phase B comparison and a review decision."
+}

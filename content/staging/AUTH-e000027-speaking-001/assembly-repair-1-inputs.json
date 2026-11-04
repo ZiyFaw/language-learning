@@ -1,0 +1,66 @@
+{
+  "findings": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "看卡片，用“我们”说一句话。可以查看词语的意思。",
+      "unresolved": [
+        "一句话"
+      ]
+    },
+    {
+      "asset_id": "a-000027-speaking-001",
+      "path": [
+        "payload",
+        "roles",
+        "assistant",
+        "zh"
+      ],
+      "text": "另一位小组成员，也是听者，每次活动都参加。每次只听一个新安排。",
+      "unresolved": [
+        "另一",
+        "新安"
+      ]
+    },
+    {
+      "asset_id": "a-000027-speaking-001",
+      "path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "text": "用“我们”作主语，说3个不同的共同安排。",
+      "unresolved": [
+        "作主"
+      ]
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "看卡片，用“我们”说一句话。可以查看词语的意思。",
+      "unresolved": [
+        "一句话"
+      ]
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "看卡片，用“我们”说一句话。可以查看词语的意思。",
+      "unresolved": [
+        "一句话"
+      ]
+    }
+  ],
+  "source": "staging/AUTH-e000027-speaking-001/assets.jsonl",
+  "mechanical_report": "staging/AUTH-e000027-speaking-001/mechanical.json",
+  "instructions": "Resolve exact unknown glossary/boundary choices with local semantic decisions. Apparent 高下/午, 在前/新房, 新安/作主 may be false longest matches; inspect actual field. Scope overrides to exact field and occurrence. Add neutral support for genuine terms. Preserve assessed prose/questions unless indispensable. Root will rerun annotation. Keep revision1 because initial assembly has not been reviewed; retain backup. Never mutate original inputs.json or job envelope. Write updated assets and assembly-repair-1-checks.json and handoff. Derived arrays can remain for root rebuild; no fabricated checks."
+}

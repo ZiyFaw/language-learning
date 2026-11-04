@@ -33,6 +33,9 @@ class ReportingTests(unittest.TestCase):
         legacy = [{'asset_id':'a1','revision':1,'review_kind':'independent_model_review','review_report':'r','status':'reviewed_with_remaining_editorial_requirements'}]
         result = checkpoint.evidence_flags(asset, set(), legacy, [], [], validator)
         self.assertTrue(result['legacy_model_reviewed']); self.assertFalse(result['accepted_draft'])
+        self.assertFalse(result['model_reviewed'])
+        self.assertTrue(flags(asset)['model_reviewed'])
+        self.assertFalse(flags({**asset, 'text':'changed'})['model_reviewed'])
 
     def test_no_asset_sense_is_checked_and_fails(self):
         result = sequence.check([{'id':'s1','curriculum_status':'taught_draft'}, {'id':'s2','curriculum_status':'deferred'}], [])
@@ -59,9 +62,17 @@ class ReportingTests(unittest.TestCase):
             result = json.loads((root/'reports/checkpoint.json').read_text())
             self.assertFalse(result['authored_scope_complete'])
             self.assertGreater(result['unresolved_sense_inventory_entries'], 0)
+            entry_states = {r['id']: r.get('sense_inventory_status') for r in map(json.loads, (root/'data/lexicon.jsonl').read_text().splitlines())}
+            for row in result['per_entry']:
+                self.assertEqual(row['sense_inventory_resolved'], entry_states[row['entry_id']] in {'resolved','finalized','approved'})
+            self.assertTrue(any(row['senses'] and not row['sense_inventory_resolved'] for row in result['per_entry']))
             strict = json.loads((root/'reports/field-coverage.json').read_text())
             self.assertEqual(strict['checker'], 'tools/field_coverage.py')
             self.assertGreater(strict['issue_count'], 0)
             self.assertFalse(json.loads((root/'reports/mechanical.json').read_text())['mechanical_checks_passed'])
+            gate = json.loads((root/'reports/publication-gate.json').read_text())
+            seq = json.loads((root/'reports/sequence-coverage.json').read_text())
+            self.assertEqual(gate['family_reservation_complete'], seq['passed'])
+            self.assertFalse(gate['scope_complete'])
 
 if __name__ == '__main__': unittest.main()

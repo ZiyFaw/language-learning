@@ -1,0 +1,174 @@
+{
+  "recorded_at": "2026-11-04T15:15:43.895472+00:00",
+  "active_workers": [],
+  "root_execution_active": true,
+  "jobs": [
+    {
+      "job_id": "REPAIR-e000027-reading-001",
+      "state": "mechanical_validation",
+      "next_action": "Assemble/annotate current semantic output, run base and field checks, then independent review/recheck",
+      "handoff": "staging/REPAIR-e000027-reading-001/handoff.json",
+      "allocated_asset_ids": [
+        "a-000027-reading-001",
+        "a-000027-reading-002",
+        "a-000027-reading-003"
+      ]
+    },
+    {
+      "job_id": "AUTH-e000027-listening-001",
+      "state": "mechanical_validation",
+      "next_action": "Assemble/annotate current semantic output, run base and field checks, then independent review/recheck",
+      "handoff": "staging/AUTH-e000027-listening-001/handoff.json",
+      "allocated_asset_ids": [
+        "a-000027-listening-001",
+        "a-000027-listening-002",
+        "a-000027-listening-003"
+      ]
+    },
+    {
+      "job_id": "AUTH-e000027-writing-001",
+      "state": "mechanical_validation",
+      "next_action": "Assemble/annotate current semantic output, run base and field checks, then independent review/recheck",
+      "handoff": "staging/AUTH-e000027-writing-001/handoff.json",
+      "allocated_asset_ids": [
+        "a-000027-writing-001",
+        "a-000027-writing-002",
+        "a-000027-writing-003"
+      ]
+    },
+    {
+      "job_id": "LEX-0007",
+      "state": "lexical_review",
+      "next_action": "Dispatch fresh independent lexical review; do not author unfrozen meanings",
+      "handoff": "staging/LEX-0007/handoff.json",
+      "allocated_asset_ids": []
+    }
+  ],
+  "input_version_transitions": [
+    {
+      "job_id": "TOOL-ANNOTATE-001",
+      "path": "tools/annotate.py",
+      "frozen_hash": "08c56983f93beb31603212667790718238f02815531a7439a59406f5d5fad5f0",
+      "current_hash": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+      "archive_reference": null,
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "COORD-PROD-REPAIR-001",
+      "path": "tools/annotate.py",
+      "frozen_hash": "e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635",
+      "current_hash": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+      "archive_reference": "production/tool-history/annotate-e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "COORD-RECEPTIVE-REPAIR2-001",
+      "path": "tools/annotate.py",
+      "frozen_hash": "e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635",
+      "current_hash": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+      "archive_reference": "production/tool-history/annotate-e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "TOOL-FIELDS-001",
+      "path": "tools/annotate.py",
+      "frozen_hash": "e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635",
+      "current_hash": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+      "archive_reference": "production/tool-history/annotate-e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "TOOL-FIELDS-001",
+      "path": "tools/checkpoint.py",
+      "frozen_hash": "3fd624a5d5b6bd28fabb97d2a9db6a64974401015a54433a0c0b24aeb5778cd6",
+      "current_hash": "a1862506d3a5ae7cc15fceacd288180c58e02c6d46e43dc66df21f2369dbf4c3",
+      "archive_reference": null,
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "COORD-SPEAKING-REPAIR2-001",
+      "path": "tools/annotate.py",
+      "frozen_hash": "fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683",
+      "current_hash": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+      "archive_reference": "production/tool-history/annotate-fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "ESC-ANNOTATION-001",
+      "path": "tools/annotate.py",
+      "frozen_hash": "fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683",
+      "current_hash": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+      "archive_reference": "production/tool-history/annotate-fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "TOOL-CONTEXT-GLOSSES-001",
+      "path": "tools/annotate.py",
+      "frozen_hash": "fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683",
+      "current_hash": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+      "archive_reference": "production/tool-history/annotate-fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "REVIEW-FAMILY-e000012-001",
+      "path": "tools/validate_sequences.py",
+      "frozen_hash": "0823ac04ae8a7f45cea96c5ff788381d312cb4abc8121710ddb867d3bde22559",
+      "current_hash": "61c4c03868781a95635b78585f38fe9a311a1784e5d16fe189d61bf2fab30b3a",
+      "archive_reference": "production/tool-history/validate_sequences-0823ac04ae8a7f45cea96c5ff788381d312cb4abc8121710ddb867d3bde22559.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "REVIEW-FAMILY-e000012-001",
+      "path": "manifests/family-links.json",
+      "frozen_hash": "aafb8b8756ac733a32fd973a384622c7c438712720c89c0e8088e386a833d02f",
+      "current_hash": "f7a50e7840d6fb0a38d6776f24433dd0dee9a235d4482707f47db04db5aac65c",
+      "archive_reference": "git:0100af680f52f43ef87e4e896d5f07c81294f362:content/manifests/family-links.json",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "TOOL-FAMILIES-002",
+      "path": "tools/validate_sequences.py",
+      "frozen_hash": "0823ac04ae8a7f45cea96c5ff788381d312cb4abc8121710ddb867d3bde22559",
+      "current_hash": "61c4c03868781a95635b78585f38fe9a311a1784e5d16fe189d61bf2fab30b3a",
+      "archive_reference": "production/tool-history/validate_sequences-0823ac04ae8a7f45cea96c5ff788381d312cb4abc8121710ddb867d3bde22559.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "TOOL-FAMILIES-002",
+      "path": "tools/checkpoint.py",
+      "frozen_hash": "e9301917823ba48375397d6899a3c7fce3f50ae8a0ec9d4d5ebe9898cd23ca54",
+      "current_hash": "a1862506d3a5ae7cc15fceacd288180c58e02c6d46e43dc66df21f2369dbf4c3",
+      "archive_reference": "production/tool-history/checkpoint-e9301917823ba48375397d6899a3c7fce3f50ae8a0ec9d4d5ebe9898cd23ca54.py",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "TOOL-FAMILIES-002",
+      "path": "tools/test_reporting.py",
+      "frozen_hash": "177dd40703651cd9927e84b748453b2178b1568c49906212ed727a3a4d837b8c",
+      "current_hash": "9990ae5672a89e39993cc8cf9146c6de502bf90c5ceecc874a79dd3082aca55a",
+      "archive_reference": null,
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    },
+    {
+      "job_id": "TOOL-FAMILIES-002",
+      "path": "manifests/family-links.json",
+      "frozen_hash": "aafb8b8756ac733a32fd973a384622c7c438712720c89c0e8088e386a833d02f",
+      "current_hash": "f7a50e7840d6fb0a38d6776f24433dd0dee9a235d4482707f47db04db5aac65c",
+      "archive_reference": "git:0100af680f52f43ef87e4e896d5f07c81294f362:content/manifests/family-links.json",
+      "meaning": "Historical consumed input differs from its successor; original envelope was not repinned. If needed, recover original hash before reusing job."
+    }
+  ],
+  "restart_commands": [
+    "python tools/materialize.py",
+    "python tools/checkpoint.py",
+    "python tools/production_queue.py validate production/jobs/<selected-job>.json --verify-inputs"
+  ],
+  "materialization_rule": "Only materialize after checkout or after refresh_shards has captured current modified canonical files; never overwrite newer local canonical work",
+  "release_blockers": [
+    "Unfinalized sense inventories",
+    "Remaining authored slots in reports/checkpoint.json",
+    "Legacy15 speaking assets fail strict Chinese field checks",
+    "Qualified human approvals and audio absent",
+    "Rights/application-integration/publication gates still pending"
+  ]
+}

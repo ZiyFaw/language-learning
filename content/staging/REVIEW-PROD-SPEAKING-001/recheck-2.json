@@ -1,0 +1,205 @@
+{
+  "job_id": "REVIEW-PROD-SPEAKING-001",
+  "reviewer_identity": "/root/review_prod_speaking_001",
+  "reviewer_kind": "model",
+  "review_type": "independent_linguistic_model_recheck",
+  "method": "nonblinded_repair_recheck",
+  "reviewed_at": "2026-11-04T13:59:59.956762+00:00",
+  "repair_round": 1,
+  "assignment_path": "staging/REVIEW-PROD-SPEAKING-001/recheck-2-assignment.json",
+  "packet_path": "staging/REVIEW-PROD-SPEAKING-001/recheck-2-inputs.json",
+  "input_verification": {
+    "all_verified": true,
+    "content_hash_function": "tools/validate.py:content_hash",
+    "inputs": [
+      {
+        "path": "staging/REVIEW-PROD-SPEAKING-001/recheck-2-inputs.json",
+        "expected_sha256": "a8e11aeea3a09855e800682d9245545bc9e18bbee534e164297b9189cdbb48d7",
+        "actual_sha256": "a8e11aeea3a09855e800682d9245545bc9e18bbee534e164297b9189cdbb48d7",
+        "matched": true
+      },
+      {
+        "path": "staging/REPAIR-e000012-speaking-001/assets.jsonl",
+        "expected_sha256": "88b5c75cae5d09bd8cf06b36d6d33c8fa67f8579c84d35fc332168f39f920ccb",
+        "actual_sha256": "88b5c75cae5d09bd8cf06b36d6d33c8fa67f8579c84d35fc332168f39f920ccb",
+        "matched": true
+      },
+      {
+        "path": "staging/REPAIR2-e000012-speaking-001/assets.jsonl",
+        "expected_sha256": "22e0a48fba07ad034537008c8aedd0e631ce414d7d8cc314203400df34e5d5ce",
+        "actual_sha256": "22e0a48fba07ad034537008c8aedd0e631ce414d7d8cc314203400df34e5d5ce",
+        "matched": true
+      },
+      {
+        "path": "tools/validate.py",
+        "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "matched": true
+      },
+      {
+        "path": "tools/field_coverage.py",
+        "expected_sha256": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+        "actual_sha256": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+        "matched": true
+      }
+    ]
+  },
+  "prior_findings": [
+    {
+      "id": "SPK-R2-01",
+      "status": "resolved",
+      "basis": "All three instructions replace 说一说 with 回答; no irrelevant 一说 remains."
+    },
+    {
+      "id": "SPK-R2-02",
+      "status": "resolved",
+      "basis": "The instructions now naturally offer word meanings, sentence-pattern hints and no memorization requirement in both languages."
+    },
+    {
+      "id": "SPK-R2-03",
+      "status": "resolved",
+      "basis": "001 existential 有一些 is split into 有 / 一些; the latter has the contextual some/a few support."
+    },
+    {
+      "id": "SPK-R2-04",
+      "status": "resolved",
+      "basis": "002 deliberate learner error 三水 is split into numeral 三 / ordinary 水; no Sanshui/place-name interpretation remains."
+    },
+    {
+      "id": "SPK-R2-05",
+      "status": "resolved",
+      "basis": "Sequencing and re-prompts now use 再 / 说, with explicit first/then support and contextual 再 gloss."
+    },
+    {
+      "id": "SPK-R2-06",
+      "status": "resolved",
+      "basis": "003 first opportunity is a natural existential activity-room report, and count models/corrections use 画画这组有四个人 / 唱歌这组有三个人. Awkward bare 人参加 and 参加画画/参加唱歌 models are removed; contextual 四个 ellipsis is correctly treated as absent target evidence."
+    },
+    {
+      "id": "SPK-R2-07",
+      "status": "resolved",
+      "basis": "001 reserve explicitly scaffolds 三 and 长椅旁; 002 reserve explicitly scaffolds 四. Both continue to accept contextual counted fragments."
+    }
+  ],
+  "checks": [
+    "This is a nonblinded independent repair recheck against the previously reviewed rev2 assets, not a new blind solve.",
+    "Read the complete assignment and per-asset compact semantic differences, all new/changed Chinese field tokenizations and lexical bindings; inspected exact full-source records for hashes, offsets and questionable senses.",
+    "All five current assignment input hashes match. Each rev3 full-source content hash equals the packet content_sha256; each previous rev2 hash also matches its immutable source. All 84 changed-field packet occurrences match the full source text and token surfaces. All 99 current Chinese field annotations have complete token coverage and correct UTF-16 slices.",
+    "The Chinese and English situation cards carry equivalent places/activities, recipient types, numeric head counts and fresh-group facts, including reserve cards. Digit cards give facts without supplying a complete Mandarin counted-person response. Labels 人数, 求助者 and their larger card-label chunks are not scored as free-noun 人 evidence.",
+    "Chinese-only acceptable_patterns and their bilingual acceptable_pattern_examples are now fully annotated. All new target models are natural short existential reports, contextual 人 phrases or literal numeral + 个 + 人 counts; their translations preserve the target meaning.",
+    "Model visibility, difficulty constraints and explicit presentation rules consistently hide acceptable patterns, examples and corrections until the corresponding first attempt; sentence hints must omit the requested complete response.",
+    "All original seven findings are resolved. The only remaining draft defects found in this repair recheck are the two new scenario segmentation/gloss errors listed below.",
+    "The application alone counts independent successes and terminates. Corrections, repetitions and prompted completions remain assisted; reserve cards are genuinely different situations and provide necessary numeral/place/activity support.",
+    "003 里有 is an explicitly authored support chunk meaning there is/are in; it is contextually valid in 活动室里有什么 and does not create spurious target evidence. Its separate counted-person models preserve numeral/classifier/free-noun boundaries."
+  ],
+  "findings": [
+    {
+      "id": "SPK-R3-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-001"
+      ],
+      "evidence": {
+        "source": "staging/REPAIR2-e000012-speaking-001/assets.jsonl",
+        "asset_id": "a-000012-speaking-001",
+        "path": [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        "text": "你在窗边，同事看不见窗外。你看中英对照的文字卡片，告诉同事窗外的情况。",
+        "annotation_path": [
+          "field_annotations",
+          1,
+          "tokens",
+          9
+        ],
+        "token_id": "a-000012-speaking-001-field1-t10",
+        "utf16_span": [
+          14,
+          16
+        ],
+        "surface": "看中",
+        "gloss": "to have a preference for; to fancy; to choose after consideration; to settle on"
+      },
+      "problem": "The intended structure is 看 + 中英对照 (consult a card with parallel Chinese and English). Longest-match instead consumes the 中 of 中英 into 看中, which means fancy/choose and has a different contextual reading. The author_support_glosses entry for 中英对照 is therefore not applied at this occurrence. 英 is also left falsely isolated.",
+      "next_action": "Add an exact occurrence override for 看中英对照 -> 看 / 中英对照 at payload.scenario.zh, retaining 看 as look at/consult and the already authored 中英对照 gloss parallel Chinese and English. Regenerate this field, its glossed_exceptions, supporting-entry/required-vocabulary summaries and the content hash. Do not retain the 看中 preference gloss or an isolated 英 binding for this occurrence."
+    },
+    {
+      "id": "SPK-R3-02",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-002"
+      ],
+      "evidence": {
+        "source": "staging/REPAIR2-e000012-speaking-001/assets.jsonl",
+        "asset_id": "a-000012-speaking-002",
+        "path": [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        "text": "你在社区休息区帮忙，告诉负责拿东西的同事谁需要帮助。这不是急救。每张中英对照的文字卡片都有新的需求。",
+        "annotation_path": [
+          "field_annotations",
+          1,
+          "tokens",
+          16
+        ],
+        "token_id": "a-000012-speaking-002-field1-t17",
+        "utf16_span": [
+          26,
+          28
+        ],
+        "surface": "这不",
+        "gloss": "(coll.) As a matter of fact, ... (used to introduce evidence for what one has just asserted)"
+      },
+      "problem": "This occurrence is ordinary demonstrative 这 + negative copula 不是, not the discourse idiom 这不. The current scaffold loses the intended negation and instead supplies an irrelevant idiomatic discourse gloss. The local author glossary already supplies 不是 = is not, but it is not used here.",
+      "next_action": "Add an exact occurrence override for 这不是 -> 这 / 不是 (with the existing contextual 不是 = is not scaffold), or 这 / 不 / 是 with explicit ordinary negation support. Remove the 这不 idiom gloss for this occurrence and regenerate field exceptions, support summaries and content hash."
+    }
+  ],
+  "assets": [
+    {
+      "id": "a-000012-speaking-001",
+      "asset_id": "a-000012-speaking-001",
+      "revision": 3,
+      "content_sha256": "4ab5c8a91b14a037c321d2a86bed99aa718f041f0a77399e672147e2d364ffdd",
+      "decision": "changes_required",
+      "severity": "major",
+      "finding_ids": [
+        "SPK-R3-01"
+      ],
+      "rationale": "All seven earlier findings are repaired, and bilingual cards, hidden models and application-owned counting pass. Repair the listed new contextual annotation error before acceptance."
+    },
+    {
+      "id": "a-000012-speaking-002",
+      "asset_id": "a-000012-speaking-002",
+      "revision": 3,
+      "content_sha256": "ce89541ccc6244aaa3534a1f3a8c608c3a8b88d473a880bf9caa08a840598dfc",
+      "decision": "changes_required",
+      "severity": "major",
+      "finding_ids": [
+        "SPK-R3-02"
+      ],
+      "rationale": "All seven earlier findings are repaired, and bilingual cards, hidden models and application-owned counting pass. Repair the listed new contextual annotation error before acceptance."
+    },
+    {
+      "id": "a-000012-speaking-003",
+      "asset_id": "a-000012-speaking-003",
+      "revision": 3,
+      "content_sha256": "2fe1baea554770d858d614d2e064b6a929103104a208da0e1f283067a20c2048",
+      "decision": "accepted_draft",
+      "severity": null,
+      "finding_ids": [],
+      "rationale": "All earlier findings are repaired. New Chinese/English cards and natural hidden models agree, and all inspected new/changed annotations are contextually acceptable. This is model acceptance of the exact draft only."
+    }
+  ],
+  "external_pending": {
+    "human_editorial_review": "pending; no human review or approval asserted",
+    "source_rights": "not adjudicated in this linguistic recheck",
+    "audio": "not produced or assessed",
+    "publication": "draft; no publication approval asserted"
+  },
+  "canonical_changes": false,
+  "prior_reports_preserved": true
+}

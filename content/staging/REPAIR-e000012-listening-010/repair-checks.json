@@ -1,0 +1,961 @@
+{
+  "job_id": "REPAIR-e000012-listening-010",
+  "scope": "Author repair checks, not independent review or acceptance",
+  "revision": 2,
+  "findings_applied": [
+    {
+      "finding_id": "L010-B1",
+      "asset_id": "a-000012-listening-010",
+      "action": "Changed unsupported portrait to living-being category, with distinct building/vehicle categories; B is entailed by 人 without copying 人 into the answer.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L010-B2",
+      "asset_id": "a-000012-listening-010",
+      "action": "Script explicitly locates search inside the box; q3 and both explanations align.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L010-B3",
+      "asset_id": "a-000012-listening-010",
+      "action": "Asset-wide gloss transparently lists both noun and verb; exact field/occurrence selection proposed below, not automatically applied.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L010-B4",
+      "asset_id": "a-000012-listening-010",
+      "action": "Proposed 一/块 and 那/块 splits; piece-classifier and shared-noun omission explicitly declared.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L011-B1",
+      "asset_id": "a-000012-listening-011",
+      "action": "那 is locally then/in that case; neutral inference-connective scaffold declared.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L011-B2",
+      "asset_id": "a-000012-listening-011",
+      "action": "Replaced overlapping negative degree labels with distinct depleted/charging/enough-charge statements; question asks what dialogue states.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L011-B3",
+      "asset_id": "a-000012-listening-011",
+      "action": "Added g-possessive-de and g-shi; neutral attributive and identifying scaffolds declared.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L012-B1",
+      "asset_id": "a-000012-listening-012",
+      "action": "Pre-answer q1 is direct instrument/action question; removed 测试的. Post-answer nominalizing 的 is split and separately scaffolded; added g-shi.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L012-B2",
+      "asset_id": "a-000012-listening-012",
+      "action": "Replaced household/floor/60kg setup with exhibition-hall multipurpose scale at 40kg; all three measurement categories fit that setting and weight.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    },
+    {
+      "finding_id": "L012-B3",
+      "asset_id": "a-000012-listening-012",
+      "action": "Replaced marked existential with natural completed weighing event 称了一个人; declared event aspect, counting, tool phrase and ellipsis.",
+      "verification": "Author semantic recheck completed; independent revision review remains pending."
+    }
+  ],
+  "mechanical_checks": {
+    "allocated_ids_quantity_revision_family_and_patterns": "passed",
+    "one_primary_sense_and_target_occurrence": "passed",
+    "three_bilingual_questions_and_aligned_distinct_options": "passed",
+    "keys_and_unique_exact_quotes": "passed",
+    "canonical_newline_joined_turns": "passed",
+    "45_to_90_han_planning_range": "passed",
+    "scoped_segmentation_overrides_valid_and_nonoverlapping": "passed (prepare_overrides imported and called without CLI mutation)",
+    "local_support_surfaces_present_no_target_translation": "passed",
+    "derived_arrays_spans_and_measurements_omitted": "passed",
+    "predecessor_and_inputs_unchanged": "passed SHA-256 comparison against assignment hashes",
+    "new_support_and_post_answer_request_grammar_audit": "passed; L012 什么/现在 explicitly glossed; L010 request-causation grammar declared"
+  },
+  "semantic_checks": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "han_characters_check": 48,
+      "planning_seconds_check": 16.0,
+      "duration_status": "planning calculation only; no audio measured",
+      "q1_entailment": "Explicit human depiction entails a living-being subject, without any portrait inference. Buildings and vehicles are not supported.",
+      "q1_masked_target_check": "Replacing only 人 with a blank leaves a drawing of an unspecified subject: building, living being and vehicle all remain compatible with the puzzle/color/search context.",
+      "status": "author_reasoning_only; fresh independent blind review still required"
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "han_characters_check": 47,
+      "planning_seconds_check": 15.67,
+      "duration_status": "planning calculation only; no audio measured",
+      "q1_entailment": "Explicit person in front of cleaner is a living being; furniture and food are not supported.",
+      "q1_masked_target_check": "Replacing only 人 with a blank leaves an unspecified obstacle; living being, furniture and food are each compatible with a stopped robot and no water.",
+      "status": "author_reasoning_only; fresh independent blind review still required"
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "han_characters_check": 47,
+      "planning_seconds_check": 15.67,
+      "duration_status": "planning calculation only; no audio measured",
+      "q1_entailment": "Explicit weighing of a person entails body weight; neither parcel nor equipment is mentioned.",
+      "q1_masked_target_check": "Replacing only 人 with a blank leaves 称了一个□ at 40kg on a multipurpose exhibition scale. A parcel, equipment item and person all remain plausible; neither floor placement nor standing/posture supplies the category.",
+      "status": "author_reasoning_only; fresh independent blind review still required"
+    }
+  ],
+  "field_scoped_gloss_proposals": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "text"
+      ],
+      "surface": "拼图",
+      "occurrence": 1,
+      "proposed_gloss": "do a jigsaw puzzle",
+      "status": "proposal_pending_coordinator_application_and_review",
+      "note": "Verbal action after 在客厅; asset-wide fallback includes both senses."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "turns",
+        0,
+        "text"
+      ],
+      "surface": "拼图",
+      "occurrence": 1,
+      "proposed_gloss": "do a jigsaw puzzle",
+      "status": "proposal_pending_coordinator_application_and_review",
+      "note": "Mirrors canonical action clause; turns are canonical source text."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "surface": "拼图",
+      "occurrence": 1,
+      "proposed_gloss": "jigsaw puzzle",
+      "status": "proposal_pending_coordinator_application_and_review",
+      "note": "Noun in 关于拼图; do not replace with verb gloss."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "text"
+      ],
+      "surface": "那",
+      "occurrence": 1,
+      "proposed_gloss": "then; in that case",
+      "status": "proposal_pending_coordinator_application_and_review",
+      "note": "Inference connective before a decision, not demonstrative that."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "turns",
+        2,
+        "text"
+      ],
+      "surface": "那",
+      "occurrence": 1,
+      "proposed_gloss": "then; in that case",
+      "status": "proposal_pending_coordinator_application_and_review",
+      "note": "Same connective as canonical text."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "explanation",
+        "zh"
+      ],
+      "surface": "的",
+      "occurrence": 1,
+      "proposed_gloss": "nominalizer: what was measured",
+      "status": "proposal_pending_coordinator_application_and_review",
+      "note": "Post-answer only; independent from attributive 的."
+    }
+  ],
+  "chinese_field_inventory": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "text"
+      ],
+      "text": "我现在在客厅拼图，还差一块。缺的那块上面画着人，下面是蓝色。你先在桌上的小盒子里找一下。我去拿水，等会儿回来。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "听录音，回答三个问题。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "text": "一段关于拼图的语音。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "prompt",
+        "zh"
+      ],
+      "text": "缺块上的图案属于哪一类？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "建筑",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "生物",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "交通工具",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "explanation",
+        "zh"
+      ],
+      "text": "缺块上画着人；人属于生物。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "prompt",
+        "zh"
+      ],
+      "text": "缺块的底部是什么颜色？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "绿色",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "蓝色",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "红色",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "explanation",
+        "zh"
+      ],
+      "text": "语音说下面是蓝色。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "prompt",
+        "zh"
+      ],
+      "text": "应该先在哪里找？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "窗边的椅子",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "客厅的地上",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "桌上的小盒子",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "explanation",
+        "zh"
+      ],
+      "text": "语音让对方先在桌上的小盒子里找。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "field_path": [
+        "payload",
+        "turns",
+        0,
+        "text"
+      ],
+      "text": "我现在在客厅拼图，还差一块。缺的那块上面画着人，下面是蓝色。你先在桌上的小盒子里找一下。我去拿水，等会儿回来。",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "text"
+      ],
+      "text": "扫地机怎么停了？\n它前面有人。机器在门边，地上没有水，电量也够。\n那先不开吧。我现在去厨房拿杯水，一会儿再来看看。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "听录音，回答三个问题。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "text": "家中关于扫地机的一段对话。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "prompt",
+        "zh"
+      ],
+      "text": "机器前方的障碍属于哪一类？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "生物",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "家具",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "食品",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "explanation",
+        "zh"
+      ],
+      "text": "机器前面有人；人属于生物。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "prompt",
+        "zh"
+      ],
+      "text": "机器现在在哪里？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "窗边",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "门边",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "桌边",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "explanation",
+        "zh"
+      ],
+      "text": "对话说机器在门边。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "prompt",
+        "zh"
+      ],
+      "text": "关于电池，对话说明了什么？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "电量已经耗尽。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "电池正在充电。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "电量够用。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "explanation",
+        "zh"
+      ],
+      "text": "对话说电量也够，表示电量够用。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "turns",
+        0,
+        "text"
+      ],
+      "text": "扫地机怎么停了？",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "turns",
+        1,
+        "text"
+      ],
+      "text": "它前面有人。机器在门边，地上没有水，电量也够。",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "field_path": [
+        "payload",
+        "turns",
+        2,
+        "text"
+      ],
+      "text": "那先不开吧。我现在去厨房拿杯水，一会儿再来看看。",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "text"
+      ],
+      "text": "展厅的多用途秤能正常用吗？\n能。刚才称了一个人，显示四十公斤。\n秤现在放在哪里？\n在展厅中间。我先放这里，下午再收。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "听录音，回答三个问题。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "text": "一段关于展厅多用途秤的对话。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "prompt",
+        "zh"
+      ],
+      "text": "刚才用秤测了什么？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "包裹重量",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "设备重量",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "体重",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        0,
+        "explanation",
+        "zh"
+      ],
+      "text": "刚才称了一个人，所以测的是体重。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "prompt",
+        "zh"
+      ],
+      "text": "秤的读数是多少公斤？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "十五公斤",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "四十公斤",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "九十公斤",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        1,
+        "explanation",
+        "zh"
+      ],
+      "text": "秤显示四十公斤。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "prompt",
+        "zh"
+      ],
+      "text": "秤放在哪里？",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        0,
+        "text",
+        "zh"
+      ],
+      "text": "展厅中间",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        1,
+        "text",
+        "zh"
+      ],
+      "text": "展厅门边",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "options",
+        2,
+        "text",
+        "zh"
+      ],
+      "text": "展厅窗边",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "questions",
+        2,
+        "explanation",
+        "zh"
+      ],
+      "text": "对话说明秤在展厅中间。",
+      "assembly_requirement": "Recompute complete contextual tokens/support for this Chinese field; no derived annotations copied."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "turns",
+        0,
+        "text"
+      ],
+      "text": "展厅的多用途秤能正常用吗？",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "turns",
+        1,
+        "text"
+      ],
+      "text": "能。刚才称了一个人，显示四十公斤。",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "turns",
+        2,
+        "text"
+      ],
+      "text": "秤现在放在哪里？",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "field_path": [
+        "payload",
+        "turns",
+        3,
+        "text"
+      ],
+      "text": "在展厅中间。我先放这里，下午再收。",
+      "assembly_requirement": "Canonical turn source; exact newline-join equality checked. Not a separately discovered zh field in current annotator."
+    }
+  ],
+  "unresolved_issues": [],
+  "coordinator_next_steps": [
+    "Apply scoped contextual gloss proposals; current annotator does not execute scope metadata.",
+    "Recompute evidence spans, Han/3 durations, canonical and all zh-field annotations/support/difficulty; review long-match ambiguities.",
+    "Run schema/mechanical validation, then fresh key-free independent linguistic review of revision2."
+  ],
+  "support_audit_note": "All local glosses are editorial proposals. The generic 拼图 fallback covers noun and verb; precise occurrences remain coordinator proposals. Annotation is not mastery evidence."
+}

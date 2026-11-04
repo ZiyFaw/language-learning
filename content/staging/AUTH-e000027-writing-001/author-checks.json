@@ -1,0 +1,101 @@
+{
+  "job_id": "AUTH-e000027-writing-001",
+  "scope": "Local author checks only; no independent semantic review, model approval or human acceptance. Canonical annotate.py and CLI validate.py were not run.",
+  "checks": [
+    {
+      "check": "exact_allocated_ids_and_families",
+      "result": "passed",
+      "detail": "Three assigned IDs and three assigned family IDs, in order."
+    },
+    {
+      "check": "frozen_entry_sense_patterns",
+      "result": "passed",
+      "detail": "Subject, object and explicit possession each realized in its own reference; all use the speaker-group meaning."
+    },
+    {
+      "check": "reference_identity_and_visibility",
+      "result": "passed",
+      "detail": "Reference responses equal canonical text and are hidden before submission."
+    },
+    {
+      "check": "target_surface_in_reference",
+      "result": "passed",
+      "detail": "Target is kept as one lexical item; surface presence alone is not a semantic acceptance claim."
+    },
+    {
+      "check": "two_dimensions_only",
+      "result": "passed",
+      "detail": "Only content and usage, each 0/1/2; content zero explicitly covers absent reasons and content one covers thin reasons."
+    },
+    {
+      "check": "bilingual_directions_and_explanations",
+      "result": "passed",
+      "detail": "Each task has aligned English/Chinese directions, expectations, visible support and hidden model explanation."
+    },
+    {
+      "check": "author_semantic_schema_projection",
+      "result": "passed",
+      "detail": {
+        "errors": [],
+        "scope": "Only semantic author-field shape; four coordinator-derived top-level requirements omitted for this local check."
+      }
+    },
+    {
+      "check": "scoped_segmentation_and_glosses",
+      "result": "passed",
+      "detail": "All canonical and discovered Chinese field runs have explicit author segmentation; glosses are asset-local editorial selections, not global cache meanings."
+    },
+    {
+      "check": "pending_statuses",
+      "result": "passed",
+      "detail": "No review acceptance or publication claimed."
+    },
+    {
+      "check": "no_derived_annotations",
+      "result": "passed",
+      "detail": "Coordinator owns annotation and derived measurements; canonical annotate/validate not run."
+    },
+    {
+      "check": "frozen_input_hashes",
+      "result": "passed",
+      "detail": [
+        {
+          "path": "manifests/sources.json",
+          "matches": true
+        },
+        {
+          "path": "schemas/asset.schema.json",
+          "matches": true
+        },
+        {
+          "path": "schemas/contract.md",
+          "matches": true
+        },
+        {
+          "path": "manifests/foundation.json",
+          "matches": true
+        },
+        {
+          "path": "tools/validate.py",
+          "matches": true
+        },
+        {
+          "path": "production/frozen/e000027-v1.json",
+          "matches": true
+        },
+        {
+          "path": "production/author-policy-0.3.md",
+          "matches": true
+        },
+        {
+          "path": "staging/AUTH-e000027-writing-001/inputs.json",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "local_failed_checks": 0,
+  "model_review": "pending",
+  "human_review": "pending",
+  "publication": "draft"
+}
