@@ -49,7 +49,8 @@ import UserNotifications
             let preferenceJSON=try await api.request("/v1/preferences")
             let remote=try preferenceJSON.decode(Preferences.self)
             // A pending selection is not silently replaced or unioned with remote preferences.
-            if !preferencePending || api.pendingCount==0 {
+            let pendingPreferences=try local.pending(includeBlocked:true).contains { $0.path=="/v1/preferences" }
+            if !preferencePending || !pendingPreferences {
                 preferences=remote; preferencePending=false
                 try local.put(remote,for:"preferences"); try local.put(false,for:"preference-pending")
             }

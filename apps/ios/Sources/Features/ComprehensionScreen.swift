@@ -49,7 +49,7 @@ struct ComprehensionScreen:View {
                                     ForEach(Array(question.options.enumerated()),id:\.offset) { option,text in
                                         Button { answers[index]=option;try? model.local.put(answers,for:answerKey) } label: {
                                             HStack(alignment:.top) { Image(systemName:answers[index]==option ? "checkmark.circle.fill" : "circle");Text(text);Spacer() }.padding(8)
-                                        }.buttonStyle(.plain).disabled(attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")").accessibilityIdentifier("answer-\(index)-\(option)")
+                                        }.buttonStyle(.plain).disabled(pending || attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")").accessibilityIdentifier("answer-\(index)-\(option)")
                                     }
                                 }
                             }
@@ -61,7 +61,7 @@ struct ComprehensionScreen:View {
                                 Text("Unanswered questions count as incorrect when submitted.").font(.caption)
                             }
                         }
-                        Button("Flag and open assistance",systemImage:"flag") { warning=true }.accessibilityIdentifier("flag-item")
+                        Button("Flag and open assistance",systemImage:"flag") { warning=true }.disabled(pending).accessibilityIdentifier("flag-item")
                     }
                     if attempt["pending_activation"].bool==true { Notice(text:"This downloaded item is open locally. Its language and answers will synchronize in order.") }
                     if pending {
@@ -110,7 +110,7 @@ struct ComprehensionScreen:View {
     func load(preferredID:String?=nil) async {
         await model.perform {
             if preferredID == nil,let saved=try model.local.get(JSON.self,for:storageKey),let savedAsset=try model.local.get(ContentAsset.self,for:"asset:\(saved["asset_id"].string ?? "")") {
-                attempt=saved;asset=savedAsset
+                attempt=saved;asset=nil
                 if let id=saved["id"].string,model.api.online {
                     do {
                         let remote=try await model.api.request("/v1/attempts/\(id)")
@@ -119,6 +119,7 @@ struct ComprehensionScreen:View {
                     catch let problem as APIProblem { if !problem.retryable { throw problem } }
                     catch { /* A downloaded attempt remains usable offline. */ }
                 }
+                asset=savedAsset
             } else {
                 let cycleData=try await model.api.cached("/v1/cycles/\(cycle.id)")
                 let available=cycleData["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
@@ -127,14 +128,18 @@ struct ComprehensionScreen:View {
                 if let preferredID { selected=available.first { $0.id==preferredID } }
                 else { selected=eligible.first }
                 guard let selected else { asset=nil;return }
-                asset=selected
+                asset=nil
                 attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot)),"question_language":.string(model.preferences.questionLanguage)]))
+                asset=selected
                 try model.local.put(selected,for:"asset:\(selected.id)")
             }
             if attempt["state"].string=="reserved" { try await activateReserved() }
+            attempt=try model.local.recoverAttempt(attempt)
+            pending=attempt["pending_submission"].bool ?? false
             try model.local.put(attempt,for:storageKey)
             if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
-            answers=(try model.local.get([Int?].self,for:answerKey)) ?? [nil,nil,nil]
+            let savedAnswers=try model.local.get([Int?].self,for:answerKey)
+            answers=(try? attempt["answers"].decode([Int?].self)) ?? savedAnswers ?? [nil,nil,nil]
             assisted=attempt["assisted"].bool ?? false
             replayCount=(try model.local.get(Int.self,for:"replays:\(attempt["id"].string ?? storageKey)")) ?? 0
             played=(try model.local.get(Bool.self,for:"played:\(attempt["id"].string ?? storageKey)")) ?? false
@@ -156,14 +161,20 @@ struct ComprehensionScreen:View {
         catch { /* The queued activation is replayed before answers for this same attempt. */ }
     }
     func submit() async {
-        guard let id=attempt["id"].string else { return }
+        guard !pending,let id=attempt["id"].string else { return }
+        pending=true
         do {
             // Fixed attempt-specific key prevents repeated taps/offline replay from rewriting the first answer.
             attempt=try await model.api.mutate("/v1/attempts/\(id)/answers",body:.object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"answers":.array(answers.map { $0.map { .number(Double($0)) } ?? .null }),"replay_count":.number(Double(replayCount)),"playback_speed":.number(Double(speed))]),key:"answer-\(id)")
             try model.local.put(attempt,for:storageKey);pending=false
             if let asset { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("consumed")]),key:"consumed-"+id) }
             _=try await model.refreshCycle(cycle.id)
-        } catch { pending=true;model.message=error.localizedDescription }
+        } catch {
+            attempt=(try? model.local.recoverAttempt(attempt)) ?? attempt
+            pending=attempt["pending_submission"].bool ?? false
+            answers=(try? attempt["answers"].decode([Int?].self)) ?? answers
+            model.message=error.localizedDescription
+        }
     }
     func reveal() async {
         guard let id=attempt["id"].string else { return }

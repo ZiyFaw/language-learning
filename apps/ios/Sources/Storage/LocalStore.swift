@@ -91,6 +91,19 @@ final class LocalStore: @unchecked Sendable {
             }
         }
     }
+    /// First submitted answers come from the durable request, even after a restart.
+    /// A later assistance revision must not be replaced by an older answer receipt.
+    func recoverAttempt(_ value:JSON) throws -> JSON {
+        guard let id=value["id"].string else { return value }
+        var restored=value
+        if let receipt=try get(JSON.self,for:"ack:answer-"+id),(receipt["revision"].int ?? 0)>=(value["revision"].int ?? 0) { restored=receipt }
+        var fields=restored.object
+        if let submitted=try pending(includeBlocked:true).first(where:{$0.id=="answer-"+id}) {
+            fields["answers"]=submitted.body["answers"]
+            fields["pending_submission"] = .bool(true)
+        } else { fields["pending_submission"] = .bool(false) }
+        return .object(fields)
+    }
     func acknowledge(_ id: String, result: JSON) throws {
         // Store acknowledgement and remove operation in the same SQLite transaction.
         let bytes=try Transport.encoder.encode(result)

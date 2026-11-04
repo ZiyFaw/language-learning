@@ -78,4 +78,23 @@ final class LocalStoreTests:XCTestCase {
         XCTAssertEqual(try store.draft(id:"d"),"Keep this")
     }
 
+    func testOfflineFirstAnswersRemainFrozenAfterRestartAndAcknowledgement() throws {
+        let store=try LocalStore(directory:directory);store.useAccount("A")
+        let active:JSON = .object(["id":.string("a"),"state":.string("active"),"revision":.number(1)])
+        let first:JSON = .array([.number(0),.null,.number(1)])
+        _=try store.enqueue(method:"POST",path:"/v1/attempts/a/answers",body:.object(["expected_revision":.number(1),"answers":first]),id:"answer-a")
+        try store.put([2,2,2],for:"answers:a") // A stale editable draft is not submitted evidence.
+        let restarted=try LocalStore(directory:directory);restarted.useAccount("A")
+        let restored=try restarted.recoverAttempt(active)
+        XCTAssertEqual(restored["answers"],first)
+        XCTAssertEqual(restored["pending_submission"].bool,true)
+        let receipt:JSON = .object(["id":.string("a"),"state":.string("completed"),"revision":.number(2),"answers":first])
+        try restarted.acknowledge("answer-a",result:receipt)
+        let acknowledged=try restarted.recoverAttempt(active)
+        XCTAssertEqual(acknowledged["state"].string,"completed")
+        XCTAssertEqual(acknowledged["pending_submission"].bool,false)
+        let laterAssisted:JSON = .object(["id":.string("a"),"revision":.number(3),"assisted":.bool(true)])
+        XCTAssertEqual(try restarted.recoverAttempt(laterAssisted)["assisted"].bool,true)
+    }
+
 }
