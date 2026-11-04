@@ -125,12 +125,31 @@ jobs:
           node-version: '22.15.0'
       - run: npm ci && npm test && npm run build
         working-directory: apps/admin
+  infrastructure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install hash-verified Terraform 1.10.5
+        run: |
+          curl --fail --location --retry 3 https://releases.hashicorp.com/terraform/1.10.5/terraform_1.10.5_linux_amd64.zip -o /tmp/terraform.zip
+          echo "0566a24f5332098b15716ebc394be503f4094acba5ba529bf5eb0698ed5e2a90  /tmp/terraform.zip" | sha256sum --check
+          unzip -q /tmp/terraform.zip -d /tmp/terraform-bin
+          echo /tmp/terraform-bin >> "$GITHUB_PATH"
+      - name: Formatting and offline-backend validation
+        run: |
+          terraform fmt -check -recursive infra
+          terraform -chdir=infra/terraform init -backend=false -lockfile=readonly
+          terraform -chdir=infra/terraform validate
+          terraform -chdir=infra/bootstrap init -backend=false -lockfile=readonly
+          terraform -chdir=infra/bootstrap validate
+      - name: Mock-provider private infrastructure assertions
+        run: terraform -chdir=infra/terraform test
   ci-gate:
     if: always()
-    needs: [python, ios, admin]
+    needs: [python, ios, admin, infrastructure]
     runs-on: ubuntu-24.04
     steps:
       - name: Require every applicable job
         env:
           RESULTS: ${{ join(needs.*.result, ',') }}
-        run: test "$RESULTS" = 'success,success,success'
+        run: test "$RESULTS" = 'success,success,success,success'
