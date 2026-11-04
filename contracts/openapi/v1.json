@@ -3055,6 +3055,82 @@
         "summary": "Introduction Action"
       }
     },
+    "/v1/admin/media": {
+      "post": {
+        "operationId": "editorial_audio_upload_v1_admin_media_post",
+        "parameters": [
+          {
+            "description": "Stable per-account operation identity; changed payload reuse is rejected.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Editorial Audio Upload"
+      }
+    },
+    "/v1/admin/media/{key}": {
+      "get": {
+        "operationId": "editorial_media_v1_admin_media__key__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Editorial Media"
+      }
+    },
     "/v1/admin/metrics": {
       "get": {
         "operationId": "operational_metrics_v1_admin_metrics_get",
