@@ -114,8 +114,9 @@ class DatabaseJobStore:
 
                 result = score_writing(evidence.content_score, evidence.usage_score, evidence.validity)
                 cycle = session.get(CycleRow, submission.cycle_id)
-                record_module(session, cycle, result, evidence.model_dump(mode="json"))
-                finalize(session, cycle, occurred_at=submission.created_at)
+                if cycle.state != "incomplete":
+                    record_module(session, cycle, result, evidence.model_dump(mode="json"))
+                    finalize(session, cycle, occurred_at=submission.created_at)
             session.add(
                 OutboxRow(account_id=job.account_id, resource_type="writing", resource_id=submission.id)
             )

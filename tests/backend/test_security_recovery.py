@@ -162,3 +162,21 @@ def test_invalidating_mastered_assessment_replays_without_credit(harness):
         history = session.scalars(select(ReviewRow).where(ReviewRow.cycle_id == cycle["id"])).all()
         assert len(history) == 2
         assert session.get(ProgressRow, (actor.id, "demo-like-sense", "writing")).state["review_count"] == 0
+
+
+def test_stopped_cycle_late_answer_is_saved_as_extra_practice(harness):
+    harness.preferences(["reading"])
+    cycle = harness.cycle()
+    assets = sorted(
+        (asset for asset in cycle["assets"] if asset["skill"] == "reading"), key=lambda asset: asset["id"]
+    )
+    for slot, asset in enumerate(assets[:2]):
+        harness.answer(harness.start_attempt(cycle, asset, slot), asset)
+    attempt = harness.start_attempt(cycle, assets[2], 2)
+    current = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    harness.request("POST", f"/v1/cycles/{cycle['id']}/stop", {"expected_revision": current["revision"]})
+    answer = harness.answer(attempt, assets[2])
+    assert answer["canonical"] is False
+    current = harness.request("GET", f"/v1/cycles/{cycle['id']}")
+    assert current["state"] == "incomplete" and current["result"] is None
+    assert harness.request("GET", "/v1/progress")["skills"] == []
