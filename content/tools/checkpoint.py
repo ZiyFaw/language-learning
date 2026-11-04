@@ -1,47 +1,106 @@
-"""Summarize actual checkpoint; never asserts completed curriculum or human approval."""
-import json,hashlib,subprocess,collections
+#!/usr/bin/env python3
+"""Regenerate observational checkpoint reports; never alter assets or reviews."""
+import argparse
+from collections import Counter
+import importlib.util
+import json
 from pathlib import Path
-r=Path(__file__).resolve().parents[1]
-def write(p,rs):p.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rs))
-subprocess.run(['python',str(r/'tools/validate.py')],check=True)
-reviewed_ids={json.loads(l)['asset_id'] for l in (r/'reviews/model.jsonl').read_text().splitlines()}
-allassets=[];ledger=[]
-for f in (r/'batches').glob('*/assets.jsonl'):
- rs=list(map(json.loads,f.read_text().splitlines()))
- for a in rs:
-  if a['id'] not in reviewed_ids:raise SystemExit('Independent review ledger required before checkpoint: '+a['id'])
-  a['status'].update(mechanical='passed',model_review='changes_required',human_review='pending',publication='draft')
-  report='reports/'+('productive' if a['type'] in ['introduction','speaking','writing'] else a['type'])+'-review.json';a['review_refs']=[report,'reports/family-repair.json']
-  semantic={k:a[k] for k in ['id','type','entry_id','sense_id','pattern_ids','text','instructions','payload']}
-  ledger.append({'asset_id':a['id'],'revision':a['revision'],'review_kind':'independent_model_review','semantic_payload_sha256':hashlib.sha256(json.dumps(semantic,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'review_report':report,'status':'reviewed_with_remaining_editorial_requirements','human_approval':False,'metadata_followup':'Family/annotation followups mechanically checked; contextual lexical and grammar review remains open.'})
- allassets+=rs;write(f,rs)
-write(r/'reviews/model.jsonl',ledger)
-# Preserve supporting records referenced by current or archived assets, without expanding release scope.
-used=set()
-def collect(x):
- if isinstance(x,dict):
-  if isinstance(x.get('entry_id'),str):used.add(x['entry_id'])
-  used.update(x.get('supporting_entry_ids',[]))
-  for v in x.values():collect(v)
- elif isinstance(x,list):
-  for v in x:collect(v)
-for f in (r/'batches').rglob('*'):
- if f.suffix=='.jsonl':
-  for l in f.read_text().splitlines():
-   if l.strip():collect(json.loads(l))
- elif f.suffix=='.json':collect(json.loads(f.read_text()))
-p=r/'data/support-lexicon.jsonl';support=[x for x in map(json.loads,p.read_text().splitlines()) if x['id'] in used];write(p,support)
-# Rebuild family inventory including supplements; unchanged IDs/revisions are not mutated.
-subprocess.run(['python',str(r/'tools/link_families.py'),'--apply'],check=True,stdout=subprocess.DEVNULL)
-subprocess.run(['python',str(r/'tools/validate.py')],check=True)
-subprocess.run(['python',str(r/'tools/validate_sequences.py')],check=True)
-d=json.loads((r/'reports/mechanical.json').read_text());c=d['coverage'];seq=json.loads((r/'reports/sequence-coverage.json').read_text())
-summary={k:v for k,v in c.items() if k not in ['per_entry','patterns','unresolved_lexical_record_ids']};summary.update(dataset_version='zh-Hans-en-3000-0.1.0',frequency_version='wordfreq-3.1.1-large-zh',dictionary_version='CC-CEDICT 2026-11-03T00:50:19Z',core_assets=len(allassets),reusable_records=33,questions=sum(len(x['payload'].get('questions',[])) for x in allassets),support_records=len(support),family_reservation_checks=seq['checks_count'],family_reservation_passed=seq['passed_count'],human_approved=0,audio_assets=0,publication_approved=False,remaining_lexical_batches=60,remaining_entries_needing_sense_research=2996,unresolved_lexical_records=len(c['unresolved_lexical_record_ids']),test_cases_passed=26)
-(r/'reports/checkpoint.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
-write(r/'manifests/current-asset-inventory.jsonl',[{k:a[k] for k in ['id','revision','type','entry_id','sense_id','pattern_ids','content_family_id','status']} for a in sorted(allassets,key=lambda x:x['id'])])
-lines=['# Coverage: incomplete 3,000-entry production checkpoint','', 'Dataset **zh-Hans-en-3000-0.1.0**, schema 0.1.0, specifications 1.1. Source frequency wordfreq 3.1.1 large Chinese; dictionary CC-CEDICT 2026-11-03T00:50:19Z. Mandarin/simplified/pinyin, English explanations and EN/ZH tasks.','', '**Authored release scope is not complete. Nothing is production-approved.**','', '3,000 ranked source-backed candidate records are present, with stable IDs through 10,000. Only 4 entries have 5 proposed taught senses, 8 patterns and 4 pronunciation records researched and authored. Another 2,996 entries need sense/POS/pronunciation/construction adjudication; exact future sense count is unresolved.Supporting entries are stored separately and do not count as release targets.','', '| Category | Required lower bound | Authored | Mechanical pass | Model reviewed with open editorial work | Human approved | Missing |','|---|---:|---:|---:|---:|---:|---:|']
-for k in ['listening','reading','speaking','writing','introduction']:
- lines.append(f"| {k} | {c['required_from_current_inventory'][k]:,} | {c['generated'][k]} | {c['mechanically_valid'][k]} | {c['model_reviewed_status'][k]} |0| {c['missing_from_current_inventory'][k]:,} |")
-lines+=['',f"Core total: **{len(allassets)}** authored assets, **{summary['questions']}** bilingual question sets. Reusable: 12 free-conversation plans, 8 feedback templates, 4 correction guides, 9 development rubric examples; all 33 mechanically checked and model-reviewed, 0 human-approved. No held-out evaluation or audio was generated.",'',f"At least **{sum(c['missing_from_current_inventory'].values()):,} core assets remain missing** under current lower-bound inventories. Counts will increase when further senses/patterns are selected. The two supplemental assets are explicit requirements discovered by sequence testing, not credits toward other entries.",'','## Checks and practical limits','',f"Draft structural checks pass for all {len(allassets)} core assets: JSON Schema, IDs/relationships, source versions, exact source-row hashes, bilingual field structure, options/keys, UTF-16 spans, support annotations, declared exceptions, and duplicate-family checks.26 validator tests pass. All {seq['checks_count']} prospective family-reservation checks pass across 5 taught senses × 15 nonempty module subsets, including three primary+two receptive replacements and intro exposure exclusion. Runtime must reserve those families; this is not learner-specific eligibility.",'','Independent agents reviewed every authored text and recorded defects/repairs. This is model review, not a qualified human sign-off or a measured provider-quality result. Full grammatical/sense annotation and source-backed lexical interpretation remain open. Reports preserve review hashes and revision lineage; later mechanical metadata changes are separately recorded.','', 'Open requirements: all 9,000 HSK/proficiency mapping records are unresolved across explicitly separate candidate frameworks; all 2,996 remaining lexical inventories and 60 bounded lexical batches; contextual segmentation and sense disambiguation; canonical grammar bindings and learner-specific scaffolds; stronger transfer coverage for six instructional broad-present 今天 readings and one listening script; 因为 binding and rubric-score boundary adjudication in reusable development examples; qualified human review for every learner-facing record; rights/adapter acceptance. Listening additionally needs later audio production, pronunciation/timing/alignment checks.','', 'Publication gate intentionally rejects this package. Source/entry/sense/pattern/modality quantities and missing work are machine-readable in manifests/scope.json, manifests/entry-inventory.jsonl, manifests/remaining-batches.json and reports/mechanical.json. Current exact asset IDs/revisions are in manifests/current-asset-inventory.jsonl.','', 'See reports/checkpoint-policy.md and production-sizing.md: the full minimum entails more than 100 million generation tokens under stated assumptions; no unattended paid generation job or continued background run has been started. This is the precise session checkpoint, not a reduced release scope.']
-(r/'reports/coverage.md').write_text('\n'.join(lines)+'\n')
-print(json.dumps({'assets':len(allassets),'support_records':len(support),'missing_lower_bound':sum(c['missing_from_current_inventory'].values())}))
+
+KINDS = ('listening', 'reading', 'speaking', 'writing', 'introduction')
+
+def load(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
+def read_jsonl(path):
+    return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()] if path.exists() else []
+
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+def write_jsonl(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(''.join(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n' for row in rows), encoding='utf-8')
+
+def evidence_flags(asset, invalid, legacy, supplemental, humans, validator):
+    aid, revision = asset.get('id'), asset.get('revision')
+    eligible = asset.get('status', {}).get('generation') == 'authored' and asset.get('status', {}).get('publication') not in ('quarantined', 'withdrawn')
+    mechanical = eligible and aid not in invalid
+    bound = [r for r in supplemental if r.get('asset_id') == aid and r.get('revision') == revision and r.get('content_sha256') == validator.content_hash(asset) and r.get('review_type') == 'independent_model_review' and r.get('reviewer_identity') and r.get('reviewed_at') and r.get('review_report') and r.get('independent') is True]
+    # Legacy semantic projection is explicitly not treated as a contract hash.
+    old = any(r.get('asset_id') == aid and r.get('revision') == revision and r.get('review_kind') == 'independent_model_review' and r.get('review_report') for r in legacy)
+    accepted = mechanical and any(r.get('decision') == 'accepted_draft' for r in bound)
+    return {'authored': asset.get('status', {}).get('generation') == 'authored', 'mechanical': mechanical, 'model_reviewed': bool(bound) or old, 'legacy_model_reviewed': old, 'accepted_draft': accepted, 'human_approved': mechanical and validator.qualified_review(asset, humans), 'quarantined_or_withdrawn': not eligible}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1]); parser.add_argument('--batch-size', type=int, default=50); args = parser.parse_args()
+    if args.batch_size < 1: parser.error('--batch-size must be positive')
+    root = args.root.resolve(); validator = load(root / 'tools/validate.py')
+    sequence_path = root / 'tools/validate_sequences.py'
+    sequence = load(sequence_path)
+    paths = sorted((root / 'batches').rglob('assets.jsonl'))
+    assets = [a for p in paths for a in read_jsonl(p)]
+    senses = read_jsonl(root / 'data/senses.jsonl'); entries = read_jsonl(root / 'data/lexicon.jsonl'); patterns = read_jsonl(root / 'data/patterns.jsonl')
+    scope = json.loads((root / 'manifests/scope.json').read_text(encoding='utf-8'))
+    legacy = read_jsonl(root / 'reviews/model.jsonl'); supplemental = read_jsonl(root / 'production/reviews/model-acceptance.jsonl'); humans = read_jsonl(root / 'reviews/human.jsonl')
+    # Validator writes only reports/mechanical.json. Run publication first so the final mechanical report is draft.
+    pub = validator.run(root, publication=True); draft = validator.run(root)
+    invalid = {i['asset_id'] for i in draft['issues'] if i.get('severity') == 'error'}
+    flags = [evidence_flags(a, invalid, legacy, supplemental, humans, validator) for a in assets]
+    def stats(group):
+        return {key: sum(bool(flags[i][key]) for i in group) for key in ('authored', 'mechanical', 'model_reviewed', 'legacy_model_reviewed', 'accepted_draft', 'human_approved', 'quarantined_or_withdrawn')}
+    coverage = draft['coverage']
+    # Quarantined or withdrawn assets remain visible as authored but cannot fill requirements.
+    eligible_assets = [a for a in assets if a.get('status', {}).get('publication') not in ('quarantined', 'withdrawn')]
+    safe_coverage = validator.coverage_report(eligible_assets, validator.rows_map(entries), validator.rows_map(senses), validator.rows_map(patterns), scope, draft['issues'], coverage.get('reusable', {}))
+    for key in ('per_entry', 'patterns', 'generated', 'mechanically_valid', 'required_from_current_inventory', 'missing_from_current_inventory'):
+        coverage[key] = safe_coverage[key]
+    # Allocation does not prove adjudication of the sense inventory.
+    finalized = {'resolved', 'finalized', 'approved'}
+    unresolved_inventory = [e['id'] for e in entries if e.get('sense_inventory_status') not in finalized]
+    if unresolved_inventory:
+        coverage['authored_scope_complete'] = False
+        coverage['required_is_lower_bound'] = True
+    coverage['unresolved_sense_inventory_entries'] = len(unresolved_inventory)
+    by_entry = {r['entry_id']: r for r in coverage['per_entry']}
+    rows = []
+    for entry in entries:
+        eid = entry['id']; row = by_entry[eid]; sids = [s['id'] for s in senses if s.get('entry_id') == eid and s.get('curriculum_status') not in ('deferred', 'excluded')]
+        pids = [p['id'] for p in patterns if p.get('sense_id') in sids and p.get('curriculum_status') not in ('deferred', 'excluded')]
+        rows.append({'entry_id': eid, 'form': entry.get('canonical_form'), 'rank': entry.get('frequency', {}).get('teaching_order_rank'), 'sense_ids': sids, 'pattern_ids': pids, 'sense_inventory_status': entry.get('sense_inventory_status', 'unresolved') if sids else 'unresolved', 'required_lower_bound': row['required'], 'rule': 'per receptive modality max(12,5*S), >=5 per taught sense; productive 3 and introduction 1 per sense'})
+    unresolved = [r['entry_id'] for r in rows if not r['sense_ids']]
+    batches = [{'batch_id': f'LEX-NEXT-{i // args.batch_size + 1:03d}', 'dataset_version': scope.get('dataset_version'), 'source_registry': 'manifests/sources.json', 'entry_ids': unresolved[i:i + args.batch_size], 'sense_ids': None, 'usage_pattern_ids': None, 'state': 'lexical_research_required_before_authoring', 'next_action': 'Adjudicate senses and constructions; allocate IDs and freeze an authoring envelope.'} for i in range(0, len(unresolved), args.batch_size)]
+    write_jsonl(root / 'manifests/entry-inventory.jsonl', rows)
+    write_json(root / 'manifests/remaining-batches.json', {'not_a_reduced_scope': True, 'remaining_entries': len(unresolved), 'batch_size': args.batch_size, 'batches': batches})
+    write_jsonl(root / 'manifests/current-asset-inventory.jsonl', [{**{k: a.get(k) for k in ('id', 'revision', 'type', 'entry_id', 'sense_id', 'pattern_ids', 'content_family_id', 'status')}, 'reporting': flags[i]} for i, a in sorted(enumerate(assets), key=lambda item: item[1].get('id', ''))])
+    seq = sequence.check(senses, assets); write_json(root / 'reports/sequence-coverage.json', seq)
+    measures = {}
+    for kind in KINDS:
+        indices = [i for i, a in enumerate(assets) if a.get('type') == kind]
+        measures[kind] = {'required': coverage['required_from_current_inventory'].get(kind, 0), **stats(indices), 'missing': coverage['missing_from_current_inventory'].get(kind, 0)}
+    for row in coverage['per_entry']:
+        group = [i for i,a in enumerate(assets) if a.get('entry_id') == row['entry_id']]
+        row['evidence_counts'] = {kind: stats([i for i in group if assets[i].get('type') == kind]) for kind in KINDS}
+        for sense in row['senses']:
+            for extra in scope.get('extra_requirements', []):
+                if extra.get('entry_id') == row['entry_id'] and extra.get('sense_id') == sense['sense_id']:
+                    kind = extra['type']; sense['required'][kind] += extra['quantity']
+                    sense['missing'][kind] = max(0, sense['required'][kind] - sense['generated'].get(kind, 0))
+            sense['evidence_counts'] = {kind: stats([i for i in group if assets[i].get('sense_id') == sense['sense_id'] and assets[i].get('type') == kind]) for kind in KINDS}
+    for row in coverage['patterns']:
+        row['evidence_counts'] = {kind: stats([i for i,a in enumerate(assets) if row['pattern_id'] in a.get('pattern_ids', []) and a.get('type') == kind]) for kind in KINDS}
+    summary = {k: v for k,v in coverage.items() if k not in ('per_entry', 'patterns', 'unresolved_lexical_record_ids')}
+    summary.update(dataset_version=scope.get('dataset_version'), core_assets=len(assets), remaining_lexical_batches=len(batches), remaining_entries_needing_sense_research=len(unresolved), unresolved_lexical_records=len(coverage.get('unresolved_lexical_record_ids', [])), family_reservation_checks=seq['checks_count'], family_reservation_passed=seq['passed_count'], modalities=measures, per_entry=coverage['per_entry'], patterns=coverage['patterns'], publication_approved=False)
+    write_json(root / 'reports/checkpoint.json', summary)
+    issue_counts = dict(sorted(Counter(i['code'] for i in pub['issues'] if i.get('severity') == 'error').items()))
+    gate = {'command': 'python tools/validate.py --publication', 'actual_exit_code': 0 if pub['mechanical_checks_passed'] and pub['coverage']['authored_scope_complete'] else 1, 'publication_approved': False, 'asset_count': len(assets), 'issue_counts': issue_counts, 'human_approvals': sum(f['human_approved'] for f in flags), 'scope_complete': bool(pub['coverage']['authored_scope_complete'] and not unresolved_inventory), 'meaning': 'Observational validator result; publication approval requires a separate decision.'}
+    write_json(root / 'reports/publication-gate.json', gate)
+    lines = ['# Coverage checkpoint', '', 'Counts are observational. Missing is based on authored slots; sense and pattern deficits are listed separately in checkpoint.json. Requirements are lower bounds while sense inventories remain unresolved.', '', '| Modality | Required | Authored | Mechanical | Model reviewed | Accepted draft | Human approved | Missing |', '|---|---:|---:|---:|---:|---:|---:|---:|']
+    for kind, row in measures.items(): lines.append('| ' + kind + ' | ' + ' | '.join(str(row[k]) for k in ('required', 'authored', 'mechanical', 'model_reviewed', 'accepted_draft', 'human_approved', 'missing')) + ' |')
+    lines.extend(['', f"Taught-sense family reservations: {seq['passed_count']}/{seq['checks_count']} passed. {len(unresolved)} entries have no taught sense allocation. Publication is not approved.", '', 'Legacy model review counts are revision-matched observations, not accepting decisions or verified current-content reviews. See checkpoint.json for per-entry, per-sense and pattern evidence counts.'])
+    (root / 'reports/coverage.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print(json.dumps({'assets': len(assets), 'remaining_entries': len(unresolved), 'missing_lower_bound': sum(row['missing'] for row in measures.values())}))
+
+if __name__ == '__main__': main()

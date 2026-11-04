@@ -1,0 +1,377 @@
+{
+  "job_id": "REVIEW-LEX-0002",
+  "author_job": "LEX-0002",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "schema_version": "0.1.0",
+  "review_type": "independent_lexical_review",
+  "overall_decision": "changes_required",
+  "partial_draft_authoring_allowed": true,
+  "procedural_independence": {
+    "reviewer": "/root/review_lex_0002",
+    "author_conversation_read": false,
+    "complete_bounded_outputs_read": [
+      "staging/LEX-0002/lexicon.jsonl",
+      "staging/LEX-0002/senses.jsonl",
+      "staging/LEX-0002/patterns.jsonl",
+      "staging/LEX-0002/pronunciations.jsonl",
+      "staging/LEX-0002/freeze-proposal.json"
+    ],
+    "original_source_rows_verified": true,
+    "held_out_material_read": false,
+    "no_blind_receptive_solve_in_this_job": true,
+    "canonical_files_modified": false,
+    "human_review": "pending",
+    "human_approval_claimed": false,
+    "scope_coordination": "Coordinator supplied a proposed narrower 人 counting scope. No author conversation was supplied or read."
+  },
+  "reviewed_output_hashes": {
+    "staging/LEX-0002/lexicon.jsonl": "a1996bcd87643ba0c05b86688d96d38ace850c7deb66bd5785b6fbf38a5a43a4",
+    "staging/LEX-0002/senses.jsonl": "fda70fc58ba5f56e8ba54408196b73dfae7cb44e245ca552375cf110b2133996",
+    "staging/LEX-0002/patterns.jsonl": "cd81539a6c06400b7c38c957b0d54dc97caf450b21d0945e87880655f0a855b9",
+    "staging/LEX-0002/pronunciations.jsonl": "770cbdbcdd493bf3f711d7da7e140c425532197510155713d1efa11b377bbb3e",
+    "staging/LEX-0002/freeze-proposal.json": "d62bd760a11a8d1f744e81c0f6c3f2492e9eff54a265a39abe8a7e905146f0fb"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "supporting_input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "staging/REVIEW-LEX-0002/inputs.json": "9edd482a662cc09eed07b5269d89acc6c4acd84ac8ef4119b3d994cb23a90448"
+  },
+  "source_verification": {
+    "source_id": "cedict-20261103",
+    "artifact_path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "artifact_and_decompressed_hashes_match_manifest": true,
+    "exact_simplified_headword_scan": "Each target has exactly one matching row: 人 5664; 他 6190; 我们 43946. All row text and newline-free UTF-8 row hashes match the packet.",
+    "frequency_boundary": "wordfreq values are lexical-token estimates, not sense-frequency measurements. CC-CEDICT gloss listing is lexical evidence, not commonness or teaching-priority evidence."
+  },
+  "entry_decisions": [
+    {
+      "entry_id": "e000012",
+      "form": "人",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000006"
+      ],
+      "excluded_pending_repair_pattern_ids": [
+        "p000010"
+      ],
+      "reason": "Contemporary human noun core is a defensible common teaching objective by independent editorial judgment. Person/people are number alternatives within this core; classifier information is not a separate sense. No claim of exhaustive coverage of all possible 人 uses.",
+      "conditions": [
+        "Explicitly scaffold every realized non-target word and grammar construction; frequency and foundation membership do not establish mastery.",
+        "Assess the intended lexical sense and pattern in context; character occurrence or compound substring matches do not establish target coverage.",
+        "These are independent model/editorial draft decisions. Human review remains pending; no publication or canonical merge is authorized by this review."
+      ]
+    },
+    {
+      "entry_id": "e000015",
+      "form": "他",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000007"
+      ],
+      "excluded_pending_repair_sense_ids": [
+        "s000008"
+      ],
+      "reason": "Common third-person personal-pronoun core can proceed. The second source gloss is preserved as a distinct bound-morpheme candidate but does not automatically inherit the pronoun token rank or common teaching eligibility.",
+      "conditions": [
+        "Explicitly scaffold every realized non-target word and grammar construction; frequency and foundation membership do not establish mastery.",
+        "Assess the intended lexical sense and pattern in context; character occurrence or compound substring matches do not establish target coverage.",
+        "These are independent model/editorial draft decisions. Human review remains pending; no publication or canonical merge is authorized by this review."
+      ]
+    },
+    {
+      "entry_id": "e000027",
+      "form": "我们",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000009"
+      ],
+      "reason": "Common first-person plural reference core is suitable for draft. English case/reflexive gloss alternatives need not become three Mandarin senses. 我們 maps to the same sense and citation reading; 我/们 are not thereby independently mastered.",
+      "conditions": [
+        "Explicitly scaffold every realized non-target word and grammar construction; frequency and foundation membership do not establish mastery.",
+        "Assess the intended lexical sense and pattern in context; character occurrence or compound substring matches do not establish target coverage.",
+        "These are independent model/editorial draft decisions. Human review remains pending; no publication or canonical merge is authorized by this review."
+      ]
+    }
+  ],
+  "sense_decisions": [
+    {
+      "sense_id": "s000006",
+      "entry_id": "e000012",
+      "decision": "frozen_for_draft",
+      "reason": "Definition, noun analysis and grouping are accepted editorial interpretations of person; people. Generic or contextual human reference stays within the proposed core; compounds and alone/by-oneself interpretation are not silently counted.",
+      "pattern_ids_frozen": [
+        "p000009"
+      ],
+      "pattern_ids_requiring_repair": [
+        "p000010"
+      ]
+    },
+    {
+      "sense_id": "s000007",
+      "entry_id": "e000015",
+      "decision": "frozen_for_draft",
+      "reason": "He/him/his share a personal-pronoun reference core. Usually male is preserved without an absolute rule. Subject, object and explicit 的 possession are grammatical patterns, not three lexical senses.",
+      "pattern_ids_frozen": [
+        "p000011",
+        "p000012",
+        "p000013"
+      ]
+    },
+    {
+      "sense_id": "s000008",
+      "entry_id": "e000015",
+      "decision": "changes_required",
+      "source_identity_decision": "accepted_bound_morpheme_candidate",
+      "reason": "The exact row supports bound other/another and names 他日/他人, so this is not a fabricated sense. The proposal nevertheless sets taught_draft and includes it in common_senses=4 without an affirmative contemporary-commonness/teaching-scope justification. Recognition-only safeguards prevent treating bare 他 as an independent other word but do not resolve eligibility.",
+      "pattern_ids_requiring_repair": [
+        "p000014"
+      ],
+      "repair_issue_ids": [
+        "RLEX2-002"
+      ],
+      "allowed_now": "Preserve the exact candidate and source disposition as deferred/unresolved. Personal-pronoun drafts may proceed independently."
+    },
+    {
+      "sense_id": "s000009",
+      "entry_id": "e000027",
+      "decision": "frozen_for_draft",
+      "reason": "Speaker-plus-others core, subject/object use and explicit 我们的 are sound editorial teaching interpretations. Ourselves remains in source inventory, with reflexive/emphatic syntax explicitly deferred. No fixed inclusive/exclusive rule is asserted.",
+      "pattern_ids_frozen": [
+        "p000015",
+        "p000016",
+        "p000017"
+      ]
+    }
+  ],
+  "pattern_decisions": [
+    {
+      "pattern_id": "p000009",
+      "decision": "frozen_for_draft",
+      "scope": "Free noun 人 as human reference in a clear noun phrase or argument; additional syntax must be scaffolded."
+    },
+    {
+      "pattern_id": "p000010",
+      "decision": "changes_required",
+      "repair_issue_ids": [
+        "RLEX2-001"
+      ],
+      "accepted_replacement_scope": "numeral + 个 + 人, with explicit numeral/classifier support and a literal counted-person context",
+      "accepted_replacement_ready_for_draft": true,
+      "scope_limit": "The replacement is an accepted reviewer constraint, not a claim that the reviewed source bytes already contain it. 位/名 remain source-listed classifiers with distribution deferred."
+    },
+    {
+      "pattern_id": "p000011",
+      "decision": "frozen_for_draft",
+      "scope": "Clear third-person subject referent and scaffolded predicate."
+    },
+    {
+      "pattern_id": "p000012",
+      "decision": "frozen_for_draft",
+      "scope": "Suitable transitive verb with a clear person object."
+    },
+    {
+      "pattern_id": "p000013",
+      "decision": "frozen_for_draft",
+      "scope": "Explicit 他 + 的 + noun; no general omission or noun-ellipsis claim."
+    },
+    {
+      "pattern_id": "p000014",
+      "decision": "changes_required",
+      "repair_issue_ids": [
+        "RLEX2-002"
+      ],
+      "scope_limit": "No assessment as a free-standing word, no unrestricted production, and no credit from personal-pronoun occurrences. Compound-specific evidence and teaching rationale are required for activation."
+    },
+    {
+      "pattern_id": "p000015",
+      "decision": "frozen_for_draft",
+      "scope": "Speaker-inclusive group as subject; listener membership established by context."
+    },
+    {
+      "pattern_id": "p000016",
+      "decision": "frozen_for_draft",
+      "scope": "Suitable group/person object; no English case inflection."
+    },
+    {
+      "pattern_id": "p000017",
+      "decision": "frozen_for_draft",
+      "scope": "Explicit 我们 + 的 + noun with declared 的 support. Our is accepted editorial construction analysis, not a quoted source gloss."
+    }
+  ],
+  "pronunciation_decisions": [
+    {
+      "pronunciation_id": "pr000005",
+      "decision": "frozen_for_draft",
+      "citation": "ren2 / rén",
+      "scope": "Citation only; contextual realization remains unverified."
+    },
+    {
+      "pronunciation_id": "pr000006",
+      "decision": "frozen_for_draft",
+      "citation": "ta1 / tā",
+      "scope": "Same citation reading for both recorded glosses does not establish equal teaching eligibility or contextual pronunciation."
+    },
+    {
+      "pronunciation_id": "pr000007",
+      "decision": "frozen_for_draft",
+      "citation": "wo3 men5 / wǒmen",
+      "scope": "Neutral men and citation wo3 preserved. No mechanical full-third-tone prescription or contextual phonetics approval."
+    }
+  ],
+  "source_row_dispositions": [
+    {
+      "entry_id": "e000012",
+      "line": 5664,
+      "row_sha256": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17",
+      "disposition": [
+        {
+          "source_field": "person; people",
+          "target": "s000006",
+          "decision": "frozen_for_draft"
+        },
+        {
+          "source_field": "CL:個|个[ge4],位[wei4],名[ming2]",
+          "target": "p000010",
+          "decision": "source_list_preserved_construction_repair_required"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000015",
+      "line": 6190,
+      "row_sha256": "d6572b2e9fde1df72b032786a20fa23fad7901b5dda4cbc27baf9d721a445259",
+      "disposition": [
+        {
+          "source_field": "third-person singular; usually male; he/him/his",
+          "target": "s000007",
+          "decision": "frozen_for_draft"
+        },
+        {
+          "source_field": "bound form other/another; examples 他日/他人",
+          "target": "s000008",
+          "decision": "candidate_preserved_common_teaching_scope_changes_required"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000027",
+      "line": 43946,
+      "row_sha256": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c",
+      "disposition": [
+        {
+          "source_field": "we; us",
+          "target": "s000009",
+          "decision": "frozen_for_draft"
+        },
+        {
+          "source_field": "ourselves",
+          "target": "s000009",
+          "decision": "preserved_as_gloss_reflexive_syntax_deferred"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "RLEX2-001",
+      "severity": "blocking",
+      "affected_ids": [
+        "p000010"
+      ],
+      "evidence": "staging/LEX-0002/patterns.jsonl p000010 construction = numeral + 个/位/名 + 人; exact 人 row line 5664 supplies a classifier list only.",
+      "finding": "The slash construction incorrectly implies a directly substitutable paradigm. Source classifier metadata does not license direct 位人/名人 combinations. Distribution caveats do not make that displayed paradigm suitable for learners.",
+      "next_action": "Materialize initial scope numeral + 个 + 人 in the coordinator authoring plan or repaired pattern record; explicitly defer 位/名 distribution and supply numeral/classifier scaffolding. This concrete narrowing is accepted for draft without further human signoff.",
+      "blocking_scope": "p000010 generalized construction only; not s000006 or p000009."
+    },
+    {
+      "id": "RLEX2-002",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000008",
+        "p000014",
+        "e000015"
+      ],
+      "evidence": "staging/LEX-0002/senses.jsonl s000008 curriculum_status=taught_draft; freeze-proposal.json common_senses=4 and bound_form_recognition=[s000008]; 他 row line 6190 labels bound form and names examples but supplies no frequency or compound-level gloss/register evidence.",
+      "finding": "Bound-morpheme identity and recognition-only design are legitimate. Promotion to a common contemporary taught objective is not justified merely by its presence in the row. The two named compounds are not interchangeable proof of contemporary frequency/register; their supplied English paraphrases are explicitly unverified editorial analyses.",
+      "next_action": "Either preserve s000008/p000014 as deferred candidate and set active common core count to 3, or add affirmative editorial/supplemental justification for the selected contemporary compound context plus checked compound meaning/register/segmentation and an explicit recognition-only teaching rationale. Do not require one sense per entry or delete the source gloss. Human approval absence is not the blocker.",
+      "blocking_scope": "Activation of bound-other teaching objective and its common_senses count only; s000007 may proceed."
+    },
+    {
+      "id": "RLEX2-003",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000005",
+        "pr000006",
+        "pr000007"
+      ],
+      "evidence": "production/jobs/REVIEW-LEX-0002.json pronunciation_ids=[] but the bounded pronunciation file and freeze proposal contain pr000005-pr000007.",
+      "finding": "The review envelope omits IDs it explicitly asks the reviewer to inspect. All three readings are linguistically supported and their exact bytes were reviewed; this is coordinator metadata reconciliation.",
+      "next_action": "Reconcile review-envelope pronunciation ID metadata before canonical integration. Do not reallocate IDs or treat this as a pronunciation-content failure."
+    }
+  ],
+  "reserved_id_disposition": {
+    "unused_sense_ids": [
+      "s000010",
+      "s000011",
+      "s000012",
+      "s000013",
+      "s000014",
+      "s000015"
+    ],
+    "unused_pattern_ids": [
+      "p000018",
+      "p000019",
+      "p000020",
+      "p000021",
+      "p000022",
+      "p000023",
+      "p000024",
+      "p000025",
+      "p000026",
+      "p000027",
+      "p000028"
+    ],
+    "unused_pronunciation_ids": [
+      "pr000008",
+      "pr000009",
+      "pr000010"
+    ],
+    "decision": "No placeholders or forced senses required. Preserve reservations; do not recycle without coordinator action."
+  },
+  "freeze_summary": {
+    "sense_ids_frozen_for_draft": [
+      "s000006",
+      "s000007",
+      "s000009"
+    ],
+    "sense_ids_changes_required": [
+      "s000008"
+    ],
+    "pattern_ids_frozen_for_draft": [
+      "p000009",
+      "p000011",
+      "p000012",
+      "p000013",
+      "p000015",
+      "p000016",
+      "p000017"
+    ],
+    "pattern_ids_changes_required": [
+      "p000010",
+      "p000014"
+    ],
+    "source_backed_common_core_count": 3,
+    "canonical_freeze_performed": false,
+    "human_review": "pending",
+    "publication": "draft_only"
+  },
+  "validation": {
+    "json_parsed": true,
+    "output_hashes_verified": true,
+    "source_artifact_and_exact_rows_verified": true,
+    "canonical_edits": false
+  }
+}

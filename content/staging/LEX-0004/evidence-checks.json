@@ -1,0 +1,96 @@
+{
+  "job_id": "LEX-0004",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "assignment_input_hashes",
+      "status": "passed",
+      "detail": {
+        "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+        "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+        "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+        "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "staging/LEX-0004/inputs.json": "2496287c3fe4410753a8ec726c67d03647754a08d8873af10a32edbbb68238e1"
+      }
+    },
+    {
+      "name": "pinned_compressed_and_decompressed_hashes",
+      "status": "passed",
+      "detail": {
+        "path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+        "compressed_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+        "compressed_bytes": 3983195
+      }
+    },
+    {
+      "name": "jsonl_counts_and_unique_ids",
+      "status": "passed",
+      "detail": {
+        "lexicon": 1,
+        "senses": 4,
+        "patterns": 8,
+        "pronunciations": 1
+      }
+    },
+    {
+      "name": "reserved_id_pools_and_proposal_lists",
+      "status": "passed",
+      "detail": "All IDs allocated within envelope; unused reservations exactly equal pool minus written IDs."
+    },
+    {
+      "name": "input_frequency_candidates_and_order_preserved",
+      "status": "passed",
+      "detail": "Exact assigned frequency, lexical candidates, variant candidates, source_refs and teaching rank preserved; no HSK level assigned."
+    },
+    {
+      "name": "all_nested_evidence_and_complete_exact_headword_scan",
+      "status": "passed",
+      "detail": {
+        "evidence_occurrences_verified": 31,
+        "unique_lines": [
+          2598,
+          2599,
+          8688,
+          12988,
+          19089,
+          33429,
+          35107,
+          53457,
+          53458,
+          53468,
+          53471,
+          53480,
+          109594
+        ],
+        "exact_simplified_headword_lines": [
+          53457,
+          53480
+        ],
+        "primary_rows": 2,
+        "supplemental_rows": 11
+      }
+    },
+    {
+      "name": "closed_bidirectional_record_links",
+      "status": "passed",
+      "detail": "Entry/sense/pattern/pronunciation references are closed and bidirectional."
+    },
+    {
+      "name": "nonready_deferred_with_precise_authoring_blockers",
+      "status": "passed",
+      "detail": "Three blocked senses use curriculum_status deferred plus separate blockers. p000065 is blocked while its core sense has four other bounded draft patterns; no blocked objective is counted as taught."
+    },
+    {
+      "name": "development_shape_scaffold_and_review_status",
+      "status": "passed",
+      "detail": "All development record keys and non-null types retained. Grammar IDs exist; non-foundation grammar explicitly unresolved; mastery never presumed; no approval claimed."
+    }
+  ],
+  "limitations": [
+    "Mechanical checks verify bytes, shape, references and readiness partition only; no lexical schema or Mandarin naturalness certification exists.",
+    "All source-supported glosses retained; commonness, POS and syntax remain editorial.",
+    "No assets or audio authored; independent review and coordinator-only integration remain pending."
+  ]
+}

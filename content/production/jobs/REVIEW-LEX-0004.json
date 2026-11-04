@@ -1,0 +1,132 @@
+{
+  "job_id": "REVIEW-LEX-0004",
+  "batch_id": "REVIEW-LEX-0004",
+  "role": "independent_lexical_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "staging/LEX-0004/lexicon.jsonl": "c25ad1b55abe4e8c1b04c0ae9403cfb89e2d8baf7ab83d0ee21eab68f6e5069f",
+    "staging/LEX-0004/senses.jsonl": "5e92cc4d06c396578b1f458d5afe727ab20ae4b4bdc721fccc42cd31b3c6f12c",
+    "staging/LEX-0004/patterns.jsonl": "7ff1740a7d6efbc3b51c1b89f11add8b2843f53c8b4068a1f5bde7b9944b8a2d",
+    "staging/LEX-0004/pronunciations.jsonl": "24a1984367940fb0c54522ba5365850c66cb2028261ddb0e0fcd5456d4b1ff08",
+    "staging/LEX-0004/freeze-proposal.json": "7f963c8ee7aef36aed26ec80ec50c030bee5d17f83edd3769da6523bd086dc00",
+    "staging/REVIEW-LEX-0004/inputs.json": "1ba26d4330aee784d06af042fa00e33ea9505fe02315ae4019272b32f50da39e"
+  },
+  "entry_ids": [
+    "e000006"
+  ],
+  "sense_ids": [
+    "s000031",
+    "s000032",
+    "s000033",
+    "s000034",
+    "s000035",
+    "s000036",
+    "s000037",
+    "s000038",
+    "s000039",
+    "s000040",
+    "s000041",
+    "s000042",
+    "s000043",
+    "s000044",
+    "s000045"
+  ],
+  "pattern_ids": [
+    "p000061",
+    "p000062",
+    "p000063",
+    "p000064",
+    "p000065",
+    "p000066",
+    "p000067",
+    "p000068",
+    "p000069",
+    "p000070",
+    "p000071",
+    "p000072",
+    "p000073",
+    "p000074",
+    "p000075",
+    "p000076",
+    "p000077",
+    "p000078",
+    "p000079",
+    "p000080"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/REVIEW-LEX-0004/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000006",
+      "rows": [
+        {
+          "traditional": "是",
+          "simplified": "是",
+          "pinyin_numbered": "shi4",
+          "glosses": [
+            "to be (followed by substantives only)",
+            "correct; right; true",
+            "(respectful acknowledgement of a command) very well",
+            "(adverb for emphatic assertion)"
+          ],
+          "source_line": 53457,
+          "source_row": "是 是 [shi4] /to be (followed by substantives only)/correct; right; true/(respectful acknowledgement of a command) very well/(adverb for emphatic assertion)/",
+          "row_sha256": "02eaa75edf57e9457a9938e46526aace035f95780a85fb1c883067a0e1aedac0"
+        },
+        {
+          "traditional": "昰",
+          "simplified": "是",
+          "pinyin_numbered": "shi4",
+          "glosses": [
+            "variant of 是[shi4]"
+          ],
+          "source_line": 53480,
+          "source_row": "昰 是 [shi4] /variant of 是[shi4]/",
+          "row_sha256": "ac830a338dd4eb6bb193b6ecdf520176af9d12d0ebd76b9fdf44a79181271778"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REVIEW-LEX-0004/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REVIEW-LEX-0004/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REVIEW-LEX-0004/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Independently review another worker's lexical batch LEX-0004. Read only its complete bounded output files listed in input packet, original exact source rows and relevant contract; no author conversation. Check identity, pronunciation, sense vs pattern boundaries, commonness vs source-listed, every row disposition, editorial assumptions, qualified forms, conservative eligibility and freeze readiness. Confirm corpus character versus lexical word/construction distinctions. Bound forms cannot automatically be taught as independent words. Do not require human approval to freeze supported draft objectives. Do not approve unsupported claims. Verify source evidence and exact output hashes; return review.json with per-entry/sense decision frozen_for_draft or changes_required/blocked, exact findings and repairs, hashes of reviewed outputs, procedural independence and no human approval. Write only owned staging and handoff.json. No canonical changes, no agents. This is lexical review, no receptive blind solve is involved.",
+  "worker_identity": "/root/review_lex_0004",
+  "state": "independent_review"
+}

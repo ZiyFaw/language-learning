@@ -1,21 +1,19 @@
 {
   "command": "python tools/validate.py --publication",
-  "expected_exit_code": 1,
   "actual_exit_code": 1,
-  "passed_negative_gate": true,
   "publication_approved": false,
   "asset_count": 133,
   "issue_counts": {
+    "audio_required": 48,
+    "draft_publication": 133,
+    "hsk_unresolved_publication": 1,
     "human_review_evidence_required": 133,
     "human_review_required": 133,
+    "incomplete_publication_scope": 1,
     "model_review_required": 133,
-    "draft_publication": 133,
-    "audio_required": 48,
-    "reusable_schema": 66,
-    "hsk_unresolved_publication": 1,
-    "incomplete_publication_scope": 1
+    "reusable_schema": 66
   },
   "human_approvals": 0,
   "scope_complete": false,
-  "meaning": "Expected refusal; no learner-facing approval"
+  "meaning": "Observational validator result; publication approval requires a separate decision."
 }

@@ -1,0 +1,59 @@
+{
+  "job_id": "TOOL-ANNOTATE-001",
+  "batch_id": "TOOL-ANNOTATE-001",
+  "role": "tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "medium",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/annotate.py": "08c56983f93beb31603212667790718238f02815531a7439a59406f5d5fad5f0",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "staging/TOOL-ANNOTATE-001/inputs.json": "aa9cea03f3bb4c61b2ce61cbd4514829fd0da38ce13225e1d79734bf619cfe55"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "annotate.py": 1,
+    "test_annotation.py": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/TOOL-ANNOTATE-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Nonsemantic tool only; do not invent contextual readings or approve language.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-ANNOTATE-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-ANNOTATE-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-ANNOTATE-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Add deterministic per-asset contextual segmentation overrides to tools/annotate.py; deliver proposed annotate.py and tests under owned staging only. Current longest matching generates incorrect 两+个人 for 两个人, 我去 colloquial/slang instead of 我+去, 把门+口 in 把门口, 到了 dictionary dao4 liao3 instead of 到+了, 我等 archaic pronoun instead of 我+等. Do NOT make these strings unconditional global rules: alternate senses valid elsewhere. Define top-level annotation_overrides as list of {field_path:[...],surface:exact phrase,occurrence:positive 1-based integer,pieces:[exact surfaces],reason:string,review_reference:string}. field_path ['text'] for canonical text, or exact existing field annotations path ['payload','questions',0,'prompt','zh'] etc. Verify exact occurrence, no overlaps, concatenated pieces equal surface, and force those spans to tokens matching each piece without swallowing their start from preceding longest-match token. Reject malformed or stale overrides. Existing hardcoded repairs can remain for backward compatibility; new overrides must be locally scoped and do not mark semantic/human review passed. A top-level override affects content hash, so record is revised before use. Support a field path match for current analyze invocation. Maintain CLI and exact output structure. Do not modify global data/schema/source, nor infer lexical senses. Test false-positive isolation, span boundaries including emoji/UTF16, overlap/missing occurrence rejection, reannotation determinism, old validator compatibility. No agents. Root will integrate and authors/reviewers supply actual semantic override decisions.",
+  "worker_identity": "/root/tool_annotate_001"
+}

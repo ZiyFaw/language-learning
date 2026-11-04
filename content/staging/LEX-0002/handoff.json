@@ -1,0 +1,243 @@
+{
+  "job_id": "LEX-0002",
+  "batch_id": "LEX-0002",
+  "role": "lexical_research",
+  "status": "completed_proposal_pending_acceptance",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes_verified": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "staging/LEX-0002/inputs.json": "aa34e91b8ed27432ac4e63f55382599e286493b1813089e47f9d9fbf3a56283d"
+  },
+  "outputs": {
+    "build.py": {
+      "path": "staging/LEX-0002/build.py",
+      "sha256": "a702a133e3798d79565e91e16bedc2894fa9063dd2f66e24d2b27fe2a4f8c000",
+      "bytes": 22392
+    },
+    "check.py": {
+      "path": "staging/LEX-0002/check.py",
+      "sha256": "2aa9dc6d7d5c7ae7ebc797d14822f43920c9a8a9c386cc29d20888250c8acaa9",
+      "bytes": 6171
+    },
+    "evidence-checks.json": {
+      "path": "staging/LEX-0002/evidence-checks.json",
+      "sha256": "3280eda619e7660f9b18bb775f744c10376cbbd1c94f0cfc0cf23101470782ac",
+      "bytes": 3700
+    },
+    "freeze-proposal.json": {
+      "path": "staging/LEX-0002/freeze-proposal.json",
+      "sha256": "d62bd760a11a8d1f744e81c0f6c3f2492e9eff54a265a39abe8a7e905146f0fb",
+      "bytes": 3381
+    },
+    "lexicon.jsonl": {
+      "path": "staging/LEX-0002/lexicon.jsonl",
+      "sha256": "a1996bcd87643ba0c05b86688d96d38ace850c7deb66bd5785b6fbf38a5a43a4",
+      "bytes": 11955
+    },
+    "patterns.jsonl": {
+      "path": "staging/LEX-0002/patterns.jsonl",
+      "sha256": "cd81539a6c06400b7c38c957b0d54dc97caf450b21d0945e87880655f0a855b9",
+      "bytes": 15943
+    },
+    "pronunciations.jsonl": {
+      "path": "staging/LEX-0002/pronunciations.jsonl",
+      "sha256": "770cbdbcdd493bf3f711d7da7e140c425532197510155713d1efa11b377bbb3e",
+      "bytes": 4948
+    },
+    "senses.jsonl": {
+      "path": "staging/LEX-0002/senses.jsonl",
+      "sha256": "fda70fc58ba5f56e8ba54408196b73dfae7cb44e245ca552375cf110b2133996",
+      "bytes": 12748
+    }
+  },
+  "counts": {
+    "lexical_entries": 3,
+    "senses": 4,
+    "patterns": 9,
+    "pronunciations": 3,
+    "assets": 0
+  },
+  "used_ids": {
+    "entry_ids": [
+      "e000012",
+      "e000015",
+      "e000027"
+    ],
+    "sense_ids": [
+      "s000006",
+      "s000007",
+      "s000008",
+      "s000009"
+    ],
+    "pattern_ids": [
+      "p000009",
+      "p000010",
+      "p000011",
+      "p000012",
+      "p000013",
+      "p000014",
+      "p000015",
+      "p000016",
+      "p000017"
+    ],
+    "pronunciation_ids": [
+      "pr000005",
+      "pr000006",
+      "pr000007"
+    ]
+  },
+  "unused_reserved_ids": {
+    "sense_ids": [
+      "s000010",
+      "s000011",
+      "s000012",
+      "s000013",
+      "s000014",
+      "s000015"
+    ],
+    "pattern_ids": [
+      "p000018",
+      "p000019",
+      "p000020",
+      "p000021",
+      "p000022",
+      "p000023",
+      "p000024",
+      "p000025",
+      "p000026",
+      "p000027",
+      "p000028"
+    ],
+    "pronunciation_ids": [
+      "pr000008",
+      "pr000009",
+      "pr000010"
+    ]
+  },
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python staging/LEX-0002/build.py",
+      "exit_code": 0,
+      "result": "Wrote 3 entries, 4 senses, 9 patterns, 3 pronunciations and freeze proposal after exact input/artifact/row checks."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python staging/LEX-0002/check.py",
+      "exit_code": 0,
+      "result": "9 bounded mechanical checks passed; see evidence-checks.json. Initial comparison exposed intentional null-to-frequency/rank differences from development records; checker corrected to permit only these assignment-filled fields."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python tools/test_validation.py",
+      "exit_code": 0,
+      "result": "26 repository regression tests passed (not a dedicated staged-lexical semantic validator)."
+    },
+    {
+      "command": "python -m json.tool staging/LEX-0002/handoff.json",
+      "exit_code": 0,
+      "result": "Parsed successfully; final invocation confirmed after handoff creation."
+    }
+  ],
+  "evidence_summary": {
+    "compressed_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "source_rows": [
+      {
+        "entry_id": "e000012",
+        "line_1_based": 5664,
+        "sha256": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+      },
+      {
+        "entry_id": "e000015",
+        "line_1_based": 6190,
+        "sha256": "d6572b2e9fde1df72b032786a20fa23fad7901b5dda4cbc27baf9d721a445259"
+      },
+      {
+        "entry_id": "e000027",
+        "line_1_based": 43946,
+        "sha256": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c"
+      }
+    ],
+    "homograph_scan": "Exactly one simplified-headword row per target in the pinned snapshot; all candidate rows preserved unchanged."
+  },
+  "editorial_decisions": [
+    "人 person/people is one proposed sense; classifier labels are not senses.",
+    "他 personal-pronoun and bound other are distinct proposed senses.",
+    "我们 we/us/ourselves shares one proposed reference core; reflexive syntax is not inferred from the English gloss.",
+    "Preserve Hant script equivalents and shared pronunciation/sense mapping.",
+    "Entry part_of_speech retains the development string type; part_of_speech_by_sense preserves the distinct bound-morpheme classification for 他."
+  ],
+  "unresolved_issues": [
+    {
+      "id": "LEX-0002-I01",
+      "severity": "major",
+      "affected_ids": [
+        "s000006",
+        "s000007",
+        "s000008",
+        "s000009"
+      ],
+      "evidence": "staging/LEX-0002/senses.jsonl: claims and unresolved_claims; staging/LEX-0002/patterns.jsonl: editorial_status",
+      "next_action": "Independent lexical reviewer confirms or revises sense boundaries, POS, Mandarin/English wording and pattern constraints. Human review remains pending; use only for scoped draft authoring after coordinator acceptance."
+    },
+    {
+      "id": "LEX-0002-I02",
+      "severity": "major",
+      "affected_ids": [
+        "p000010",
+        "p000014"
+      ],
+      "evidence": "staging/LEX-0002/patterns.jsonl: unresolved_grammar and support_glosses",
+      "next_action": "Bind numeral/classifier and bound-morpheme recognition to reviewed grammar IDs or explicit teaching scaffolds. Gloss all realized support words; check 一个人 segmentation. Bound 他 initially uses recognition of the named source examples only."
+    },
+    {
+      "id": "LEX-0002-I03",
+      "severity": "minor",
+      "affected_ids": [
+        "s000009",
+        "p000017"
+      ],
+      "evidence": "CC-CEDICT cedict-20261103 line 43946; staging/LEX-0002/senses.jsonl s000009 usage_notes",
+      "next_action": "Review listener inclusion, possessive construction and reflexive limits. Do not imply a fixed inclusive/exclusive rule or teach bare 我们 as all English reflexives; dedicated 我们自己 construction remains deferred."
+    },
+    {
+      "id": "LEX-0002-I04",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000005",
+        "pr000006",
+        "pr000007"
+      ],
+      "evidence": "staging/LEX-0002/pronunciations.jsonl: contextual_pronunciation",
+      "next_action": "Review contextual tones, neutral-tone realization and prosody before any audio production. These records establish citation readings only."
+    },
+    {
+      "id": "LEX-0002-I05",
+      "severity": "minor",
+      "affected_ids": [
+        "e000012",
+        "e000015",
+        "e000027"
+      ],
+      "evidence": "staging/LEX-0002/lexicon.jsonl: hsk_mappings; manifests/sources.json: unresolved HSK candidates",
+      "next_action": "Keep HSK mappings unresolved until exact authoritative edition inventories are inspected. Preserve supplied frequency/rank without inferring proficiency or sense frequency."
+    }
+  ],
+  "limitations": [
+    "No independent model approval or human approval obtained. Existing development examples used for structure only.",
+    "No publication, canonical freeze, canonical edits, external research, assets, audio, paid API, external communication or git operations performed.",
+    "Record hashes omit inputs.json (separately pinned above) and handoff.json itself (self-hashing is not attempted).",
+    "Mechanical checks establish structural/evidence consistency only; semantic/editorial judgments remain pending."
+  ],
+  "next_action": "Coordinator dispatches a fresh lexical reviewer using this exact handoff and hashed files, accepts or revises the proposal, binds unresolved grammar/scaffolds, then authoring may draft accepted objectives under the stated assumptions. Coordinator alone merges canonical IDs/records; retain ranking and unused reservations.",
+  "canonical_edits_performed": false,
+  "assets_authored": false,
+  "human_review": "pending",
+  "independent_model_review": "pending"
+}
