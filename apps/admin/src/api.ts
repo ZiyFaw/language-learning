@@ -45,6 +45,19 @@ export class APIError extends Error {
     super(message);
   }
 }
+
+async function responsePayload(response: Response) {
+  try {
+    return await response.json();
+  } catch {
+    if (response.ok)
+      throw new Error(
+        "The server response could not be read. Retry the same action.",
+      );
+    return {};
+  }
+}
+
 export class AdminAPI {
   private pending = new Map<string, string>();
   constructor(
@@ -74,7 +87,7 @@ export class AdminAPI {
       body: payload,
       signal: AbortSignal.timeout(30_000),
     });
-    const data = await response.json().catch(() => ({}));
+    const data = await responsePayload(response);
     if (!response.ok) {
       if (response.status < 500) this.pending.delete(signature);
       throw new APIError(
@@ -153,7 +166,7 @@ export class AdminAPI {
       body: file,
       signal: AbortSignal.timeout(30_000),
     });
-    const data = await response.json().catch(() => ({}));
+    const data = await responsePayload(response);
     if (!response.ok) {
       if (response.status < 500) this.pending.delete(signature);
       throw new APIError(
@@ -161,9 +174,9 @@ export class AdminAPI {
         String(data.message ?? data.detail ?? "Audio upload failed."),
       );
     }
-    this.pending.delete(signature);
     if (data.checksum !== digest || !data.audio_key?.startsWith("content/"))
       throw new Error("Uploaded audio receipt did not match the recording.");
+    this.pending.delete(signature);
     return data as AudioUpload;
   }
 }
