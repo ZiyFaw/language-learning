@@ -162,7 +162,24 @@ class Deployer:
 
     def schedule(self, kind):
         schedule = self.scheduler.get_schedule(Name=f"{self.config.cluster}-{kind}", GroupName="default")
-        self.config.validate_task(kind, schedule["Target"]["EcsParameters"]["TaskDefinitionArn"])
+        target = schedule["Target"]
+        ecs = target["EcsParameters"]
+        self.config.validate_task(kind, ecs["TaskDefinitionArn"])
+        if target["Arn"] != (
+            f"arn:aws:ecs:{self.config.region}:{self.config.account}:cluster/{self.config.cluster}"
+        ) or target["RoleArn"] != (
+            f"arn:aws:iam::{self.config.account}:role/{self.config.cluster}-scheduler"
+        ):
+            raise ValueError("Schedule must use the configured cluster and scheduler role")
+        if ecs.get("LaunchType") != "FARGATE" or ecs.get("TaskCount") != 1:
+            raise ValueError("Schedule must retain the existing single-task Fargate capacity")
+        net = ecs["NetworkConfiguration"]["awsvpcConfiguration"]
+        if (
+            net.get("AssignPublicIp") != "DISABLED"
+            or set(net["Subnets"]) != set(self.config.subnets)
+            or set(net["SecurityGroups"]) != {self.config.security_group}
+        ):
+            raise ValueError("Schedule must retain the configured private networking")
         return schedule
 
     def replace_schedule_task(self, kind, arn):
