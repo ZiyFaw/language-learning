@@ -27,7 +27,8 @@ struct ComprehensionScreen:View {
                         HStack {
                             AsyncButton(title:played ? "Replay audio" : "Play audio") { await model.perform {
                                 guard let key=asset.audioKey else { throw APIProblem(code:"audio_unavailable",message:"This development asset has no reviewed Mandarin audio. Listening remains pending.",retryable:false,status:0) }
-                                let url=try await model.api.fetchMedia(key);try model.audio.play(url);model.audio.playbackSpeed(speed);played=true;replayCount+=1
+                                let url=try await model.api.fetchMedia(key);try model.audio.play(url);model.audio.playbackSpeed(speed);if played { replayCount+=1 };played=true
+                                try model.local.put(replayCount,for:"replays:\(attempt["id"].string ?? storageKey)")
                                 try model.local.put(true,for:"played:\(attempt["id"].string ?? storageKey)")
                             } }
                             Button("Pause audio") { model.audio.pausePlayback() }
@@ -86,7 +87,7 @@ struct ComprehensionScreen:View {
             for (index,item) in assets.prefix(3).enumerated() {
                 let cacheKey="item:\(cycle.id):\(skill.rawValue):\(index)"
                 if (try model.local.get(JSON.self,for:cacheKey)) == nil {
-                    let started=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(item.id),"slot":.number(Double(index))]))
+                    let started=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(item.id),"slot":.number(Double(index)),"question_language":.string(model.preferences.questionLanguage)]))
                     try model.local.put(started,for:cacheKey)
                 }
                 try model.local.put(item,for:"asset:\(item.id)")
@@ -106,13 +107,14 @@ struct ComprehensionScreen:View {
                 let selected=preferredID.flatMap { id in available.first { $0.id==id } } ?? (available.indices.contains(slot) ? available[slot] : nil)
                 guard let selected else { asset=nil;return }
                 asset=selected
-                attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot))]))
+                attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot)),"question_language":.string(model.preferences.questionLanguage)]))
                 try model.local.put(selected,for:"asset:\(selected.id)")
             }
             try model.local.put(attempt,for:storageKey)
             if let asset,let id=attempt["id"].string { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("served")]),key:"served-"+id) }
             answers=(try model.local.get([Int?].self,for:"answers:\(storageKey)")) ?? [nil,nil,nil]
             assisted=attempt["assisted"].bool ?? false
+            replayCount=(try model.local.get(Int.self,for:"replays:\(attempt["id"].string ?? storageKey)")) ?? 0
             played=(try model.local.get(Bool.self,for:"played:\(attempt["id"].string ?? storageKey)")) ?? false
             if skill == .listening,model.preferences.autoplayAudio,!played,!assisted,let audio=asset?.audioKey {
                 try model.audio.play(try await model.api.fetchMedia(audio));model.audio.playbackSpeed(speed);played=true
@@ -124,7 +126,7 @@ struct ComprehensionScreen:View {
         guard let id=attempt["id"].string else { return }
         do {
             // Fixed attempt-specific key prevents repeated taps/offline replay from rewriting the first answer.
-            attempt=try await model.api.mutate("/v1/attempts/\(id)/answers",body:.object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"answers":.array(answers.map { $0.map { .number(Double($0)) } ?? .null })]),key:"answer-\(id)")
+            attempt=try await model.api.mutate("/v1/attempts/\(id)/answers",body:.object(["expected_revision":.number(Double(attempt["revision"].int ?? 0)),"answers":.array(answers.map { $0.map { .number(Double($0)) } ?? .null }),"replay_count":.number(Double(replayCount)),"playback_speed":.number(Double(speed))]),key:"answer-\(id)")
             try model.local.put(attempt,for:storageKey);pending=false
             if let asset { _=try? await model.api.mutate("/v1/exposures",body:.object(["sense_id":.string(cycle.senseId),"asset_id":.string(asset.id),"kind":.string("consumed")]),key:"consumed-"+id) }
             _=try await model.refreshCycle(cycle.id)
