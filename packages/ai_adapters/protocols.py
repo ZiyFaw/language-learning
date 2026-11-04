@@ -2,7 +2,7 @@
 
 from typing import Protocol
 from packages.contracts import SpeakingEvidence, WritingEvidence
-from .types import Recognition, TutorTurn
+from .types import Recognition, TutorTurn, FreeFeedback
 
 
 class RecognitionProvider(Protocol):
@@ -17,6 +17,7 @@ class SynthesisProvider(Protocol):
 
 class TutorProvider(Protocol):
     async def tutor(self, context: dict, previous_turns: list[dict]) -> TutorTurn: ...
+    async def free_feedback(self, text: str, context: dict) -> FreeFeedback: ...
 
 
 class AssessmentProvider(Protocol):

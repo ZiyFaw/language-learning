@@ -3,6 +3,7 @@
 from datetime import datetime
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
+from packages.contracts import Span
 
 
 class ProviderError(RuntimeError):
@@ -54,6 +55,29 @@ class TutorTurn(BaseModel):
     text: str = Field(min_length=1, max_length=1500)
     opportunity_id: str | None = None
     glosses: dict[str, str] = Field(default_factory=dict, max_length=3)
+    model_version: str
+
+
+class PracticedSense(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sense_id: str = Field(min_length=1, max_length=200)
+    evidence: Span
+
+
+class FreeCorrection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    evidence: Span
+    explanation: str = Field(min_length=1, max_length=500)
+    suggestion: str = Field(min_length=1, max_length=500)
+    severity: Literal["meaning", "style"]
+
+
+class FreeFeedback(BaseModel):
+    """Informal observations only: deliberately contains no score or validity rating."""
+
+    model_config = ConfigDict(extra="forbid")
+    practiced_senses: list[PracticedSense] = Field(default_factory=list, max_length=20)
+    corrections: list[FreeCorrection] = Field(default_factory=list, max_length=3)
     model_version: str
 
 
