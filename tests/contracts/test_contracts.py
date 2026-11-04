@@ -16,3 +16,12 @@ def test_all_scopes():
 def test_omission_and_empty_distinct():
     assert 'enabled_modules' not in PreferencesUpdate(expected_revision=0).model_fields_set
     assert PreferencesUpdate(expected_revision=0,enabled_modules=[]).enabled_modules == []
+
+def test_wire_rejects_ambiguous_updates_and_unusable_keys():
+    from packages.contracts import Question, Span, SyncOperation
+    from datetime import datetime
+    with pytest.raises(ValidationError): Preferences(timezone='invented')
+    with pytest.raises(ValidationError): PreferencesUpdate(expected_revision=0,enabled_modules=None)
+    with pytest.raises(ValidationError): PreferencesUpdate(expected_revision=0,enabled_modules=['reading','reading'])
+    with pytest.raises(ValidationError): Question(id='q',prompt='?',options=['a','b'],answer=2,evidence=Span(start=0,end=1,text='a'))
+    with pytest.raises(ValidationError): SyncOperation(id='x',device_id='d',kind='x',payload={},client_time=datetime(2026,1,1))

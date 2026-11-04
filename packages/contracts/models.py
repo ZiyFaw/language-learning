@@ -2,6 +2,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 CONTRACT_VERSION = "1.0.0"
 POLICY_VERSION = "1.1.0"
@@ -56,6 +57,8 @@ class Preferences(Wire):
     interests: list[str] = Field(default_factory=list, max_length=20)
     @model_validator(mode="after")
     def order(self):
+        try: ZoneInfo(self.timezone)
+        except (ZoneInfoNotFoundError, ValueError): raise ValueError("unknown IANA timezone")
         if len(set(self.enabled_modules)) != len(self.enabled_modules): raise ValueError("duplicate module")
         self.enabled_modules = [s for s in SKILLS if s in self.enabled_modules]
         return self
@@ -69,6 +72,15 @@ class PreferencesUpdate(Wire):
     ai_consent: bool | None = None
     microphone_consent: bool | None = None
     interests: list[str] | None = None
+    @model_validator(mode="after")
+    def validate_update(self):
+        if 'enabled_modules' in self.model_fields_set:
+            if self.enabled_modules is None: raise ValueError("modules cannot be null; omit or use empty array")
+            if len(set(self.enabled_modules)) != len(self.enabled_modules): raise ValueError("duplicate module")
+        if self.timezone is not None:
+            try: ZoneInfo(self.timezone)
+            except (ZoneInfoNotFoundError, ValueError): raise ValueError("unknown IANA timezone")
+        return self
 class Cycle(Wire):
     model_config = ConfigDict(extra="forbid", frozen=True)
     id: str
@@ -108,6 +120,10 @@ class Question(Wire):
     answer: int = Field(ge=0)
     evidence: Span
     tests_target: bool = False
+    @model_validator(mode="after")
+    def answer_exists(self):
+        if self.answer >= len(self.options): raise ValueError("answer outside options")
+        return self
 class Token(Wire):
     id: str
     span: Span
@@ -213,6 +229,11 @@ class SyncOperation(Wire):
     expected_revision: int | None = None
     payload: dict
     client_time: datetime
+    @model_validator(mode="after")
+    def aware_time(self):
+        if self.client_time.tzinfo is None or self.client_time.utcoffset() is None:
+            raise ValueError("explicit UTC offset required")
+        return self
 class SyncRequest(Wire):
     operations: list[SyncOperation] = Field(max_length=100)
     cursor: str | None = None
