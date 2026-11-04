@@ -1,0 +1,37 @@
+{
+  "job_id": "TOOL-ANNOTATE-001",
+  "status": "proposed",
+  "files": [
+    {
+      "path": "staging/TOOL-ANNOTATE-001/annotate.py",
+      "sha256": "c7615dc58aa7354e2680f94b94cfe316cf731afea1261f682767d1b59a535042"
+    },
+    {
+      "path": "staging/TOOL-ANNOTATE-001/test_annotation.py",
+      "sha256": "89158d79ea7042a41757ed0147525d025b649feb8328c9b83e2122a4f7d082e6"
+    },
+    {
+      "path": "staging/TOOL-ANNOTATE-001/README.md",
+      "sha256": "ad8768fe579a82883b50abea0beb3297ec1760a367ac395bcd4cea8049a964b9"
+    }
+  ],
+  "validation": [
+    {
+      "command": "python -m unittest discover -s staging/TOOL-ANNOTATE-001 -p 'test_annotation.py' -v",
+      "result": "passed; 5 tests including UTF-16 spans, isolation, invalid overrides, determinism, speaking fields and old validator compatibility"
+    },
+    {
+      "command": "python -m json.tool staging/TOOL-ANNOTATE-001/handoff.json",
+      "result": "passed"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "ANNOTATE-001",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "Exact surface and occurrence matching cannot detect a context edit that preserves both.",
+      "next_action": "Authors and reviewers must re-evaluate overrides after context changes and supply the contextual segmentation decisions."
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-001",
+  "worker_identity": "/root/review_auth_e000012_reading_001",
+  "state": "changes_required",
+  "outputs": [
+    "staging/REVIEW-AUTH-e000012-reading-001/answers_A.json",
+    "staging/REVIEW-AUTH-e000012-reading-001/review.json",
+    "staging/REVIEW-AUTH-e000012-reading-001/handoff.json"
+  ],
+  "phase_A_preserved": true,
+  "independent_answers_match": "18/18",
+  "asset_decisions": [
+    {
+      "asset_id": "a-000012-reading-001",
+      "revision": 1,
+      "content_hash": "db2e6193308c8a85e3a0ba800eefafdb8618a5946425362321b5a679f58a863e",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-002",
+      "revision": 1,
+      "content_hash": "1c779cd4f54e61fb4d694266e4c19f36caf3e75634fe0e7ddaae3183b6297bf8",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-003",
+      "revision": 1,
+      "content_hash": "a3a19a74ad68253487063ceb40cdb787ad68e92879760ec077d7c0b11828df87",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-004",
+      "revision": 1,
+      "content_hash": "1139a03d4c85c33bad9b21eec39c2039ab8a0fcbb2f1cf0066a6e0bbbf47981a",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-005",
+      "revision": 1,
+      "content_hash": "aa64d02b0be12cb4e67e06d2da371ab109a4bd252caefcc826f7d4089a3f6ef8",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-006",
+      "revision": 1,
+      "content_hash": "21f08f68c69001d38eb7749737d42a6c0a62d6fd2f7999f531d18f61bd068186",
+      "decision": "changes_required"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "R001-target",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-001"
+      ],
+      "evidence": "payload.questions[q1,q2].target_dependent: q1=true; q2=true; q2 options 书 / 桌子 / 外套",
+      "next_action": "Mark q2 false. Rework at least one question so distinguishing the human referent is necessary after non-target language is scaffolded; test that masking 人 leaves multiple plausible answers. Re-evaluate q1 rather than claiming target dependence from lexical presence."
+    },
+    {
+      "id": "R001-coherence",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-reading-001"
+      ],
+      "evidence": "text; payload.questions[0].prompt; payload.questions[0].evidence_quote: 里面没有人，只有桌子和椅子。 / 椅子上只有外套。 / 教室里有什么？",
+      "next_action": "Make the initial inventory consistent with the coat and anchor q1 to the initial inspection or use no other people. Choose a unique evidence quote including all facts needed by A."
+    },
+    {
+      "id": "R001-someone",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-001"
+      ],
+      "evidence": "field_annotations[path=payload.questions.0.options.1.text.zh].tokens: 有人坐在窗边。: 有人[0,2) -> e000305",
+      "next_action": "Split 有[0,1) and 人[1,2), with target 人 -> e000012 and 有 -> e000010, then regenerate supporting vocabulary and difficulty metadata. If retaining a larger span, explicitly represent its compositional target analysis and resolve the candidate ambiguity."
+    },
+    {
+      "id": "R001-slang",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-001"
+      ],
+      "evidence": "field_annotations[path=payload.questions.2.explanation.zh].tokens; corresponding glossed_exceptions: 我去门外等老师。: 我去[0,2) gloss=(slang) what the ...!; oh my god!; that's insane!",
+      "next_action": "Replace with 我[0,1) -> e000001 and 去[1,2) -> e000067; remove the slang gloss/evidence exception and regenerate dependent metadata."
+    },
+    {
+      "id": "R002-human",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-002"
+      ],
+      "evidence": "payload.questions[0].prompt/options/target_dependent: 店主请什么往后站？ / boxes vs people vs delivery vehicle",
+      "next_action": "Use natural 谁/which-group wording with plausible participants and revise the passage/alternatives so human-reference interpretation is necessary. Recheck target dependence rather than only changing 什么 to 谁."
+    },
+    {
+      "id": "R002-arrival",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-002"
+      ],
+      "evidence": "glossed_exceptions[surface=到了].source_evidence: 到了 gloss=has arrived; cited source_row=到了 [dao4 liao3] /at last/finally/in the end/",
+      "next_action": "Segment 到 + aspect 了, or retain a contextual construction gloss without attaching this unrelated 到了 row as support. Keep the existing correct completion explanation and update annotations/support metadata."
+    },
+    {
+      "id": "R002-grammar",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-002"
+      ],
+      "evidence": "grammar_prerequisites; grammar_exceptions; payload.questions[2].options[1].text.zh: grammar_prerequisites=[g-svo]; 一边推一边走。",
+      "next_action": "Add an explicit contextual 一边...一边... scaffold or replace the distractor with supported language; check the revised entire Chinese payload for undeclared constructions."
+    },
+    {
+      "id": "R003-countseg",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-003"
+      ],
+      "evidence": "tokens; field_annotations for q1 prompt/option C/explanation: text 三个人: 三[6,7) + 个人[7,9)->e000342; same 个人 token in q1 fields",
+      "next_action": "Segment 三 + 个 + 人 in text and every quoted/repeated occurrence; map 个 to its classifier support and 人 to e000012. Remove e000342 where it results only from these false matches and recompute coverage/difficulty."
+    },
+    {
+      "id": "R003-target",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-003"
+      ],
+      "evidence": "payload.questions[0:2].target_dependent; grammar_exceptions[0]: q1 cat/bicycle versus three humans; q2 intended recipient=cat holder; grammar help: The cat and bicycle are outside the human count.",
+      "next_action": "Mark q2 false; remove answer-specific cat/bicycle exclusion from pre-answer grammar help; design a natural counting/reference check with plausible competitors requiring the human noun/construction rather than numerical or verb cues alone."
+    },
+    {
+      "id": "R003-equivalence",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-reading-003"
+      ],
+      "evidence": "payload.questions[1].prompt.zh; payload.questions[2].options[0].text.zh: 谁会收到照片？ vs Who is intended to receive the photo?; 谢谢借书。 vs lending a book",
+      "next_action": "Use 我想把照片送给谁？ and explicit lending wording such as 谢谢他把书借给我 if that distractor is retained; regenerate affected field support."
+    },
+    {
+      "id": "R003-evidence",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-reading-003"
+      ],
+      "evidence": "payload.questions[1].evidence_quote: 我想把照片送给中间的人",
+      "next_action": "Use the permitted evidence representation to include both necessary facts or rewrite passage/question so a unique exact contiguous quote contains the full inference. Preserve exact offsets."
+    },
+    {
+      "id": "R004-countseg",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-004"
+      ],
+      "evidence": "tokens; field_annotations q1 prompt/explanation; their glossed_exceptions: text 一个人[23,26); q1 prompt 一个人[7,10); q1 explanation 一个人[0,3), each glossed by oneself / alone",
+      "next_action": "Segment every counted occurrence as 一 + 个 + 人 with numeral/classifier support and 人 -> e000012. Remove the lexicalized alone candidate and its source row from these contexts; regenerate all affected annotations and coverage."
+    },
+    {
+      "id": "R004-replyseg",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-004"
+      ],
+      "evidence": "field_annotations[path=payload.questions.1.explanation.zh].tokens: 他指向右边的门来回答出口问题。: 来回[7,9)->e009038, 答[9,10)->e002904",
+      "next_action": "Annotate 来[7,8) + 回答[8,10), provide contextual support for purpose 来, and remove the false 来回 supporting entry; recalculate metadata."
+    },
+    {
+      "id": "R004-desk",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-004"
+      ],
+      "evidence": "glossed_exceptions[surface=台上].source_evidence: 台上 gloss=on the desk; source_row 台上 [tai2 shang4] /on stage/",
+      "next_action": "Use 台 + 上 with contextual 台=service desk, or a context-specific editorial phrase gloss without the unrelated on-stage row. Make the reference transparent in learner support."
+    },
+    {
+      "id": "R004-human",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-004"
+      ],
+      "evidence": "payload.questions[0].prompt/options/target_dependent: 服务台旁边的“一个人”是什么？; book vs badge-wearing human vs map",
+      "next_action": "Replace with a natural question and plausible person/reference distractors that require interpreting the intended construction, then rerun blind solving and the target-masking check."
+    },
+    {
+      "id": "R004-grammar",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-004"
+      ],
+      "evidence": "grammar_prerequisites; grammar_exceptions; q3 explanation: 地图被放回服务台。; prerequisites only g-svo; no 被 scaffold",
+      "next_action": "Add explicit context-appropriate scaffolds for 被 and purpose 来, or simplify explanations to grammar already supported."
+    },
+    {
+      "id": "R005-human",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-005"
+      ],
+      "evidence": "text; payload.questions[0:2].prompt/options/target_dependent: 不能把包算成人。; bag counted as human; 参加读书会的是什么？",
+      "next_action": "Replace the contrived distinction with a plausible attendance/counting uncertainty and natural question wording; use distractors that remain plausible without decoding the human target. Verify a genuine target-dependent question after scaffolding."
+    },
+    {
+      "id": "R005-equivalence",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-reading-005"
+      ],
+      "evidence": "payload.questions[1].prompt: What does the attendance count refer to? / 参加读书会的是什么？",
+      "next_action": "Align both to the revised natural attendance question."
+    },
+    {
+      "id": "R005-grammar",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-005"
+      ],
+      "evidence": "grammar_prerequisites; grammar_exceptions; q1 option B/C: 因为在椅子上 / 因为参加了读书会; grammar prerequisites=[g-svo]",
+      "next_action": "Add g-reason-yinwei and g-aspect-le with explicit learner support, or revise the alternatives to supported constructions."
+    },
+    {
+      "id": "R006-human",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-006"
+      ],
+      "evidence": "payload.questions[0:2].prompt/options/target_dependent: 我怕吵醒什么？; cup / magazine / resting people; q2 reason distractors no TV / dead phone",
+      "next_action": "Use a natural human-reference question with plausible competitors; redesign at least one assessment so target interpretation is necessary and mark the general reason item false if retained."
+    },
+    {
+      "id": "R006-number",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-reading-006"
+      ],
+      "evidence": "payload.questions[0].options[2].text.en; q2 option A/explanation.en: The people resting / people who are resting",
+      "next_action": "Use the resting person or explicitly establish several resting people in the passage, then align all translations consistently."
+    },
+    {
+      "id": "R006-grammar",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-006"
+      ],
+      "evidence": "grammar_prerequisites; grammar_exceptions; q1 explanation; q2 alternatives/explanation: 会被声音吵醒; 因为没有电视; 为了不吵醒...",
+      "next_action": "Declare and scaffold the realized payload grammar, including 被 and 为了, or simplify the explanations/options. Do not presume foundation knowledge from an entry ID."
+    },
+    {
+      "id": "COMMON-answer-order",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-001",
+        "a-000012-reading-002",
+        "a-000012-reading-003",
+        "a-000012-reading-004",
+        "a-000012-reading-005",
+        "a-000012-reading-006"
+      ],
+      "evidence": "q1/q2/q3 key triples: ACB, BCA, CAB, BCA, ABC, CAB. Every passage uses A/B/C exactly once.",
+      "next_action": "Remove the exactly-one-of-each position constraint; permute choices independently and review the revised collection for answer-position shortcuts."
+    },
+    {
+      "id": "COMMON-question-support",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-001",
+        "a-000012-reading-002",
+        "a-000012-reading-003",
+        "a-000012-reading-004",
+        "a-000012-reading-005",
+        "a-000012-reading-006"
+      ],
+      "evidence": "Every asset grammar_prerequisites=[g-svo]. All have wh questions; 003/005 also use 吗. Supplied grammar_exceptions do not explain question-word or 吗 formation.",
+      "next_action": "Audit every Chinese field, declare the applicable g-question-word/g-question-ma and other realized prerequisites or explicit contextual exceptions, and provide learner-facing support without revealing the assessed answer."
+    },
+    {
+      "id": "COMMON-gloss-selection",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-reading-001",
+        "a-000012-reading-002",
+        "a-000012-reading-003",
+        "a-000012-reading-004",
+        "a-000012-reading-005",
+        "a-000012-reading-006"
+      ],
+      "evidence": "instructions/zh field 语法 gloss=grammar; (computing) syntax; 提示 gloss=to point out; to remind ... suggestion; tip; reminder; notice. Additional raw candidates include 桌 classifier-for-banquet-tables and 挤 find time in a busy schedule.",
+      "next_action": "Select concise contextual glosses throughout passage and payload, remove unrelated senses, and mark reviewed contextual decisions explicitly before acceptance."
+    }
+  ],
+  "next_action": "Coordinator/authors repair all recorded defects in a new exact revision, regenerate context-correct annotations and metadata, validate, and obtain independent review of the changed content. Retain Phase A evidence and do not treat key agreement as approval.",
+  "human_approved": false,
+  "publication": false,
+  "canonical_edits": false,
+  "external_writes": false
+}

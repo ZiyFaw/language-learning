@@ -1,0 +1,1346 @@
+{
+  "frozen": {
+    "freeze_ref": "production/frozen/e000012-v1.json",
+    "entry_id": "e000012",
+    "sense_id": "s000006",
+    "definition": "person/people human noun; unrelated compounds do not assess this free noun",
+    "pinyin": "ren2 / rén",
+    "patterns": {
+      "p000009": "person/people noun",
+      "p000010": "numeral + 个 + 人 only; explicit scaffold; 位/名 distribution deferred"
+    },
+    "evidence": [
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 5664,
+        "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+        "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+      }
+    ],
+    "human_approved": false
+  },
+  "assets": [
+    {
+      "id": "a-000012-listening-001",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009",
+        "p000010"
+      ],
+      "content_family_id": "f-000012-listening-001",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "你听，门外有声音。是风吗？\n不是风，门外有两个人。他们说来送桌子。\n好，我去开门。请你把门口的鞋子拿开。\n行，我把鞋子放到旁边，你慢慢开。",
+      "instructions": {
+        "zh": "先学习词语和句式提示，再听对话并回答三个问题。",
+        "en": "Study the vocabulary and construction support, then listen to the dialogue and answer three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "门外的来访者",
+          "en": "A visitor at the door"
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "门外是什么？",
+              "en": "What is outside the door?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "两个人",
+                  "en": "Two people"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "风",
+                  "en": "Wind"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "鞋子",
+                  "en": "Shoes"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "门外有两个人，不是风。",
+              "en": "There are two human visitors outside; it is not wind."
+            },
+            "evidence_quote": "门外有两个人",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 18,
+              "end": 24
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "来访者来做什么？",
+              "en": "What have the visitors come to do?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "拿鞋子",
+                  "en": "Collect shoes"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "开门",
+                  "en": "Open the door"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "送桌子",
+                  "en": "Deliver a table"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "他们说来送桌子。",
+              "en": "They say they have come to deliver a table."
+            },
+            "evidence_quote": "他们说来送桌子",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 25,
+              "end": 32
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "邻居要先做什么？",
+              "en": "What will the neighbor do first?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "搬桌子",
+                  "en": "Move the table"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "拿开鞋子",
+                  "en": "Move the shoes aside"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "关门",
+                  "en": "Close the door"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "屋里的人请邻居先拿开鞋子。",
+              "en": "The resident asks the neighbor to move the shoes aside."
+            },
+            "evidence_quote": "请你把门口的鞋子拿开",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 41,
+              "end": 51
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "speaker_a",
+            "role": "Inside resident"
+          },
+          {
+            "id": "speaker_b",
+            "role": "Neighbor"
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "speaker_a",
+            "text": "你听，门外有声音。是风吗？"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "不是风，门外有两个人。他们说来送桌子。"
+          },
+          {
+            "speaker": "speaker_a",
+            "text": "好，我去开门。请你把门口的鞋子拿开。"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "行，我把鞋子放到旁边，你慢慢开。"
+          }
+        ],
+        "delivery_notes": [
+          "Two distinct adult voices; calm conversational delivery. Short pauses between turns. Do not reveal answers through exaggerated stress.",
+          "Rate is an authoring assumption, not a measured recording duration."
+        ],
+        "pronunciation_notes": [
+          "Target 人 is rén (ren2), citation second tone. Connected-speech realization requires audio review.",
+          "Natural Mandarin phrase grouping; pronunciation guidance is editorial and unverified."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "author_support_glosses": [
+          {
+            "surface": "你",
+            "gloss": "you"
+          },
+          {
+            "surface": "听",
+            "gloss": "listen"
+          },
+          {
+            "surface": "门外",
+            "gloss": "outside the door"
+          },
+          {
+            "surface": "有",
+            "gloss": "there is/are"
+          },
+          {
+            "surface": "声音",
+            "gloss": "sound"
+          },
+          {
+            "surface": "是",
+            "gloss": "be"
+          },
+          {
+            "surface": "风",
+            "gloss": "wind"
+          },
+          {
+            "surface": "吗",
+            "gloss": "question particle"
+          },
+          {
+            "surface": "不是",
+            "gloss": "is not"
+          },
+          {
+            "surface": "两",
+            "gloss": "two"
+          },
+          {
+            "surface": "个",
+            "gloss": "counting classifier"
+          },
+          {
+            "surface": "他们",
+            "gloss": "they"
+          },
+          {
+            "surface": "说",
+            "gloss": "say"
+          },
+          {
+            "surface": "来",
+            "gloss": "come"
+          },
+          {
+            "surface": "送",
+            "gloss": "deliver"
+          },
+          {
+            "surface": "桌子",
+            "gloss": "table"
+          },
+          {
+            "surface": "好",
+            "gloss": "okay"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "去",
+            "gloss": "go"
+          },
+          {
+            "surface": "开门",
+            "gloss": "open the door"
+          },
+          {
+            "surface": "请",
+            "gloss": "please"
+          },
+          {
+            "surface": "把",
+            "gloss": "marks affected object"
+          },
+          {
+            "surface": "门口",
+            "gloss": "doorway"
+          },
+          {
+            "surface": "的",
+            "gloss": "modifier linker"
+          },
+          {
+            "surface": "鞋子",
+            "gloss": "shoes"
+          },
+          {
+            "surface": "拿开",
+            "gloss": "move aside"
+          },
+          {
+            "surface": "行",
+            "gloss": "okay"
+          },
+          {
+            "surface": "放到",
+            "gloss": "put at"
+          },
+          {
+            "surface": "旁边",
+            "gloss": "beside"
+          },
+          {
+            "surface": "慢慢",
+            "gloss": "slowly"
+          },
+          {
+            "surface": "开",
+            "gloss": "open"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_description": "Scaffolded listening; no vocabulary or grammar presumed known.",
+        "estimated_seconds": 18.0
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "Existential 有/没有/没人; location phrases; questions and negation",
+          "explanation": "Explicitly scaffold existence, absence, location and question/negative forms before listening. Foundation membership does not establish mastery.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "Aspect and conversational sequencing, modality and modification",
+          "explanation": "Explain contextual 了/着/在, requests, ability/possibility, modifier 的 and sequencing expressions appearing in this script using the supplied phrase glosses.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "numeral + 个 + 人",
+          "explanation": "Teach 两/三 as the realized numeral and 个 as the classifier before 人. These are literal counts, never an alone/by-oneself reading. 位/名 distributions are deferred.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "把 + object + action",
+          "explanation": "Explicitly explain 把门口的鞋子拿开 and 把鞋子放到旁边 as actions on the shoes.",
+          "scaffold_status": "explicit_scaffold_required"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    },
+    {
+      "id": "a-000012-listening-002",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009"
+      ],
+      "content_family_id": "f-000012-listening-002",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "请问，这里有人坐吗？我的脚有点疼。\n有人，他去买水了，马上回来。你可以坐对面。\n对面的包是谁的？我怕坐错。\n包是我的。我拿走，你坐吧。",
+      "instructions": {
+        "zh": "先学习词语和句式提示，再听对话并回答三个问题。",
+        "en": "Study the vocabulary and construction support, then listen to the dialogue and answer three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "询问座位",
+          "en": "Asking about an occupied seat"
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "这里为什么不能坐？",
+              "en": "Why is this seat unavailable?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "脚疼",
+                  "en": "Someone has sore feet"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "包太大",
+                  "en": "The bag is too big"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "有人坐",
+                  "en": "A person is using it"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "有人坐这个座位；他暂时去买水。",
+              "en": "A person occupies this seat and has briefly gone to buy water."
+            },
+            "evidence_quote": "有人，他去买水了",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 18,
+              "end": 26
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "暂时离开的人去做什么？",
+              "en": "What did the person who stepped away go to do?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "买水",
+                  "en": "Buy water"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "拿包",
+                  "en": "Get a bag"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "看病",
+                  "en": "See a doctor"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "他去买水了。",
+              "en": "He went to buy water."
+            },
+            "evidence_quote": "他去买水了",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 21,
+              "end": 26
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "对面的包会怎么样？",
+              "en": "What will happen to the bag opposite?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "留在座位上",
+                  "en": "It will stay on the seat"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "被拿走",
+                  "en": "It will be removed"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "被送给对方",
+                  "en": "It will be given to the other passenger"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "包的主人会拿走包，让对方坐。",
+              "en": "The bag owner will remove it so the other passenger can sit."
+            },
+            "evidence_quote": "我拿走，你坐吧",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 59,
+              "end": 66
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "speaker_a",
+            "role": "Passenger seeking a seat"
+          },
+          {
+            "id": "speaker_b",
+            "role": "Seated passenger"
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "speaker_a",
+            "text": "请问，这里有人坐吗？我的脚有点疼。"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "有人，他去买水了，马上回来。你可以坐对面。"
+          },
+          {
+            "speaker": "speaker_a",
+            "text": "对面的包是谁的？我怕坐错。"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "包是我的。我拿走，你坐吧。"
+          }
+        ],
+        "delivery_notes": [
+          "Two distinct adult voices; calm conversational delivery. Short pauses between turns. Do not reveal answers through exaggerated stress.",
+          "Rate is an authoring assumption, not a measured recording duration."
+        ],
+        "pronunciation_notes": [
+          "Target 人 is rén (ren2), citation second tone. Connected-speech realization requires audio review.",
+          "Natural Mandarin phrase grouping; pronunciation guidance is editorial and unverified."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "author_support_glosses": [
+          {
+            "surface": "请问",
+            "gloss": "excuse me"
+          },
+          {
+            "surface": "这里",
+            "gloss": "here"
+          },
+          {
+            "surface": "有",
+            "gloss": "there is/are"
+          },
+          {
+            "surface": "坐",
+            "gloss": "sit"
+          },
+          {
+            "surface": "吗",
+            "gloss": "question particle"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "的",
+            "gloss": "possessive linker"
+          },
+          {
+            "surface": "脚",
+            "gloss": "foot/feet"
+          },
+          {
+            "surface": "有点",
+            "gloss": "a little"
+          },
+          {
+            "surface": "疼",
+            "gloss": "hurt"
+          },
+          {
+            "surface": "他",
+            "gloss": "he"
+          },
+          {
+            "surface": "去",
+            "gloss": "go"
+          },
+          {
+            "surface": "买",
+            "gloss": "buy"
+          },
+          {
+            "surface": "水",
+            "gloss": "water"
+          },
+          {
+            "surface": "了",
+            "gloss": "change/completion particle"
+          },
+          {
+            "surface": "马上",
+            "gloss": "right away"
+          },
+          {
+            "surface": "回来",
+            "gloss": "come back"
+          },
+          {
+            "surface": "你",
+            "gloss": "you"
+          },
+          {
+            "surface": "可以",
+            "gloss": "may/can"
+          },
+          {
+            "surface": "对面",
+            "gloss": "opposite"
+          },
+          {
+            "surface": "包",
+            "gloss": "bag"
+          },
+          {
+            "surface": "是",
+            "gloss": "be"
+          },
+          {
+            "surface": "谁",
+            "gloss": "who"
+          },
+          {
+            "surface": "怕",
+            "gloss": "be afraid"
+          },
+          {
+            "surface": "坐错",
+            "gloss": "sit in the wrong place"
+          },
+          {
+            "surface": "拿走",
+            "gloss": "take away"
+          },
+          {
+            "surface": "吧",
+            "gloss": "suggestion particle"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_description": "Scaffolded listening; no vocabulary or grammar presumed known.",
+        "estimated_seconds": 17.33
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "Existential 有/没有/没人; location phrases; questions and negation",
+          "explanation": "Explicitly scaffold existence, absence, location and question/negative forms before listening. Foundation membership does not establish mastery.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "Aspect and conversational sequencing, modality and modification",
+          "explanation": "Explain contextual 了/着/在, requests, ability/possibility, modifier 的 and sequencing expressions appearing in this script using the supplied phrase glosses.",
+          "scaffold_status": "explicit_scaffold_required"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    },
+    {
+      "id": "a-000012-listening-003",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009"
+      ],
+      "content_family_id": "f-000012-listening-003",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "院子里又有声音，我以为是小猫在叫。\n我看看。不是猫，是人在唱歌，窗户开着呢。\n原来这样。我刚才没听清，要关窗吗？\n不用，歌声很轻，我还想听一会儿。",
+      "instructions": {
+        "zh": "先学习词语和句式提示，再听对话并回答三个问题。",
+        "en": "Study the vocabulary and construction support, then listen to the dialogue and answer three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "辨认院子里的声音",
+          "en": "Identifying a sound in the yard"
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "声音是谁发出的？",
+              "en": "Who or what is making the sound?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "猫",
+                  "en": "A cat"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "人",
+                  "en": "A person"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "风",
+                  "en": "The wind"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "声音来自一个唱歌的人。",
+              "en": "The sound comes from a human singing."
+            },
+            "evidence_quote": "是人在唱歌",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 26,
+              "end": 31
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "第一个说话的人最初以为听到了什么？",
+              "en": "What did the first speaker initially think they heard?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "小猫在叫",
+                  "en": "A kitten meowing"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "门铃响",
+                  "en": "A doorbell ringing"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "有人说话",
+                  "en": "Someone talking"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "第一个人起初以为小猫在叫。",
+              "en": "The first speaker initially thought a kitten was meowing."
+            },
+            "evidence_quote": "我以为是小猫在叫",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 8,
+              "end": 16
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "窗边的人想怎么做？",
+              "en": "What does the speaker by the window want to do?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "立刻关窗",
+                  "en": "Close the window immediately"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "到院子里去",
+                  "en": "Go into the yard"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "再听一会儿",
+                  "en": "Listen a little longer"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "这个人还想听，不需要关窗。",
+              "en": "This speaker wants to keep listening and does not need the window closed."
+            },
+            "evidence_quote": "我还想听一会儿",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 65,
+              "end": 72
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "speaker_a",
+            "role": "Listener indoors"
+          },
+          {
+            "id": "speaker_b",
+            "role": "Listener by the window"
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "speaker_a",
+            "text": "院子里又有声音，我以为是小猫在叫。"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "我看看。不是猫，是人在唱歌，窗户开着呢。"
+          },
+          {
+            "speaker": "speaker_a",
+            "text": "原来这样。我刚才没听清，要关窗吗？"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "不用，歌声很轻，我还想听一会儿。"
+          }
+        ],
+        "delivery_notes": [
+          "Two distinct adult voices; calm conversational delivery. Short pauses between turns. Do not reveal answers through exaggerated stress.",
+          "Rate is an authoring assumption, not a measured recording duration."
+        ],
+        "pronunciation_notes": [
+          "Target 人 is rén (ren2), citation second tone. Connected-speech realization requires audio review.",
+          "Natural Mandarin phrase grouping; pronunciation guidance is editorial and unverified."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "author_support_glosses": [
+          {
+            "surface": "院子里",
+            "gloss": "in the yard"
+          },
+          {
+            "surface": "又",
+            "gloss": "again"
+          },
+          {
+            "surface": "有",
+            "gloss": "there is/are"
+          },
+          {
+            "surface": "声音",
+            "gloss": "sound"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "以为",
+            "gloss": "mistakenly think"
+          },
+          {
+            "surface": "是",
+            "gloss": "be"
+          },
+          {
+            "surface": "小猫",
+            "gloss": "kitten"
+          },
+          {
+            "surface": "在",
+            "gloss": "ongoing action marker"
+          },
+          {
+            "surface": "叫",
+            "gloss": "call/meow"
+          },
+          {
+            "surface": "看看",
+            "gloss": "take a look"
+          },
+          {
+            "surface": "不是",
+            "gloss": "is not"
+          },
+          {
+            "surface": "猫",
+            "gloss": "cat"
+          },
+          {
+            "surface": "唱歌",
+            "gloss": "sing"
+          },
+          {
+            "surface": "窗户",
+            "gloss": "window"
+          },
+          {
+            "surface": "开着",
+            "gloss": "be open"
+          },
+          {
+            "surface": "呢",
+            "gloss": "particle"
+          },
+          {
+            "surface": "原来这样",
+            "gloss": "so that is what happened"
+          },
+          {
+            "surface": "刚才",
+            "gloss": "just now"
+          },
+          {
+            "surface": "没",
+            "gloss": "not"
+          },
+          {
+            "surface": "听清",
+            "gloss": "hear clearly"
+          },
+          {
+            "surface": "要",
+            "gloss": "want/need"
+          },
+          {
+            "surface": "关窗",
+            "gloss": "close the window"
+          },
+          {
+            "surface": "吗",
+            "gloss": "question particle"
+          },
+          {
+            "surface": "不用",
+            "gloss": "no need"
+          },
+          {
+            "surface": "歌声",
+            "gloss": "singing voice"
+          },
+          {
+            "surface": "很",
+            "gloss": "very"
+          },
+          {
+            "surface": "轻",
+            "gloss": "soft"
+          },
+          {
+            "surface": "还",
+            "gloss": "still"
+          },
+          {
+            "surface": "想",
+            "gloss": "want"
+          },
+          {
+            "surface": "听",
+            "gloss": "listen"
+          },
+          {
+            "surface": "一会儿",
+            "gloss": "a little while"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_description": "Scaffolded listening; no vocabulary or grammar presumed known.",
+        "estimated_seconds": 19.33
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "Existential 有/没有/没人; location phrases; questions and negation",
+          "explanation": "Explicitly scaffold existence, absence, location and question/negative forms before listening. Foundation membership does not establish mastery.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "Aspect and conversational sequencing, modality and modification",
+          "explanation": "Explain contextual 了/着/在, requests, ability/possibility, modifier 的 and sequencing expressions appearing in this script using the supplied phrase glosses.",
+          "scaffold_status": "explicit_scaffold_required"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    }
+  ],
+  "review_findings": [
+    {
+      "asset_id": "a-000012-listening-001",
+      "findings": [
+        {
+          "id": "L001-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "Even masking the target 人, 不是风 excludes B, 他们说来送桌子 and the q2 visitor prompt establish human visitors, and shoes belong to a separate shoe-removal action. A is recoverable by context/elimination without understanding 人."
+          },
+          "next_action": "Rewrite the target assessment with plausible human and nonhuman alternatives under a neutral shared predicate. Remove the visitors/delivery/pronoun paraphrases that independently reveal the human category before assessment; do not merely mark q1 false because the asset would then have no target-dependent question. Re-blind-solve the replacement."
+        },
+        {
+          "id": "L001-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 22,
+                "end": 24,
+                "surface": "个人",
+                "entry_id": "e000342"
+              },
+              {
+                "start": 36,
+                "end": 38,
+                "surface": "我去",
+                "gloss": "(slang) what the ...!; oh my god!; that's insane!"
+              },
+              {
+                "start": 43,
+                "end": 45,
+                "surface": "把门",
+                "gloss": "to stand as a goalkeeper; to keep guard on a gate"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[0].text.zh",
+                "start": 1,
+                "end": 3,
+                "surface": "个人"
+              },
+              {
+                "path": "payload.questions[0].explanation.zh",
+                "start": 4,
+                "end": 6,
+                "surface": "个人"
+              }
+            ],
+            "impact": "Canonical passage currently has zero e000012 target tokens, despite claiming both 人 patterns."
+          },
+          "next_action": "Use contextual overrides: 两+个+人 (个=e000039; 人=e000012); 我+去 in 我去开门; 把+门口+的+鞋子 in 把门口的鞋子拿开. Split the two payload 个人 occurrences into 个+人. Remove the slang/goalkeeper gloss exceptions, rebuild IDs/support lists and derived difficulty, and recheck UTF-16 offsets after any rewrite."
+        },
+        {
+          "id": "L001-ROLE",
+          "severity": "major",
+          "category": "audio_self_containment",
+          "evidence": {
+            "path": "payload.questions[2].prompt",
+            "text": "邻居要先做什么？ / What will the neighbor do first?",
+            "script_fact": "Neighbor identity appears only in payload.speakers role; no spoken turn establishes that relation."
+          },
+          "next_action": "Ask what the second speaker agrees to do, or explicitly establish the neighbor relation in the learner-visible setup and make its delivery part of the listening specification. Prefer a question whose referent is recoverable from the audio. Update explanation consistently."
+        },
+        {
+          "id": "L001-BI",
+          "severity": "minor",
+          "category": "bilingual_equivalence",
+          "evidence": {
+            "path": "payload.questions[1].options[0].text",
+            "zh": "拿鞋子",
+            "en": "Collect shoes"
+          },
+          "next_action": "Use Take the shoes or Get the shoes to match 拿鞋子; alternatively specify 收鞋子 if collection is intended. Scenario English A visitor at the door should become Visitors at the door to match the two visitors."
+        }
+      ],
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-listening-002",
+      "findings": [
+        {
+          "id": "L002-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "他去买水了，马上回来 independently establishes the absent seat user; q2 explicitly calls this a person who stepped away. The occupied-seat answer can be inferred without parsing 人."
+          },
+          "next_action": "Redesign at least one question and its source proposition so human presence versus an otherwise plausible nonhuman/empty alternative is carried by 人, without the absent-human pronoun, return, seat-use or q2 paraphrase independently determining it. Keep the polite occupied-seat pragmatics clear and re-blind-solve."
+        },
+        {
+          "id": "L002-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 5,
+                "end": 7,
+                "surface": "有人",
+                "entry_id": "e000305"
+              },
+              {
+                "start": 18,
+                "end": 20,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[2].text.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[0].explanation.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[2].options[0].text.zh",
+                "start": 1,
+                "end": 3,
+                "surface": "在座",
+                "gloss": "to be present"
+              }
+            ],
+            "impact": "Passage has zero explicit e000012 tokens; 留在座位上 is incorrectly segmented 留+在座+位+上."
+          },
+          "next_action": "Bind the compositional existential phrases as 有+人 with e000010/e000012, in passage and payload. Segment 留+在+座位+上 and remove the unrelated 在座 gloss; 位 is part of 座位 here and must not be treated as a person classifier. Rebuild derived lists/difficulty. Do not split lexical 主人, which correctly means owner in q3 explanation."
+        },
+        {
+          "id": "L002-GRAM",
+          "severity": "major",
+          "category": "grammar_scaffold",
+          "evidence": {
+            "path": "payload.questions[2].options",
+            "examples": [
+              "被拿走",
+              "被送给对方"
+            ],
+            "declared_grammar": "Generic existence/aspect/modality/modification explanations do not identify or explain the 被 passive appearing in two options."
+          },
+          "next_action": "Either replace the passive options with parallel active descriptions or add an explicit contextual 被 passive scaffold for these options. Ensure result complement 坐错 and causative 让 in the explanation receive phrase-level support rather than an assumed foundation prerequisite."
+        }
+      ],
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-listening-003",
+      "findings": [
+        {
+          "id": "L003-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "不是猫 eliminates A, 唱歌 and 歌声 exclude wind pragmatically, and Chinese 谁 cues an animate/person source. A learner can select B from singing and elimination while not knowing 人."
+          },
+          "next_action": "Rework the sound-source contrast so neutral sound information does not itself specify a human, preserve plausible distractors and align the bilingual prompt without the Chinese-only 谁 cue. Remove redundant category-revealing corrections/actions before the target question, then re-blind-solve."
+        },
+        {
+          "id": "L003-ROLE",
+          "severity": "major",
+          "category": "audio_self_containment",
+          "evidence": {
+            "path": "payload.questions[2].prompt",
+            "text": "窗边的人想怎么做？ / What does the speaker by the window want to do?",
+            "script_fact": "The second speaker is placed by the window only in role metadata. 窗户开着呢 does not establish their location."
+          },
+          "next_action": "Refer to the second speaker or to the speaker who checked the sound, or provide an explicit learner-visible setup establishing location. Keep the explanation tied to the same referent."
+        },
+        {
+          "id": "L003-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "field_spans": [
+              {
+                "path": "payload.questions[1].explanation.zh",
+                "start": 2,
+                "end": 4,
+                "surface": "个人",
+                "entry_id": "e000342"
+              },
+              {
+                "path": "payload.questions[2].prompt.zh",
+                "start": 0,
+                "end": 1,
+                "surface": "窗",
+                "gloss": "old variant of 窗[chuang1]"
+              },
+              {
+                "path": "payload.questions[1].options[2].text.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ]
+          },
+          "next_action": "Split 第一+个+人 in 第一个人; bind 有+人 in the distractor. Replace the self-referential old-variant gloss with contextual window or annotate 窗边 as beside the window. If the q3 prompt is replaced, annotate the replacement instead. Rebuild derived support metadata."
+        },
+        {
+          "id": "L003-BI",
+          "severity": "minor",
+          "category": "bilingual_equivalence",
+          "evidence": {
+            "path": "payload.questions[0].prompt",
+            "zh": "声音是谁发出的？",
+            "en": "Who or what is making the sound?"
+          },
+          "next_action": "Use a neutral Chinese prompt such as 声音来自哪里？ with genuinely equivalent English, or 来自什么？ / What is the sound coming from? so the human-vs-nonhuman scope matches. Revise options if needed to maintain natural phrasing."
+        }
+      ],
+      "decision": "changes_required"
+    }
+  ],
+  "shared_findings": [
+    {
+      "id": "LB-KEY-PATTERN",
+      "severity": "major",
+      "category": "answer_pattern",
+      "evidence": {
+        "keys_by_asset": {
+          "a-000012-listening-001": [
+            "A",
+            "C",
+            "B"
+          ],
+          "a-000012-listening-002": [
+            "C",
+            "A",
+            "B"
+          ],
+          "a-000012-listening-003": [
+            "B",
+            "A",
+            "C"
+          ],
+          "a-000012-listening-004": [
+            "A",
+            "B",
+            "C"
+          ],
+          "a-000012-listening-005": [
+            "B",
+            "C",
+            "A"
+          ],
+          "a-000012-listening-006": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "observation": "Every one of the six assets uses A, B and C exactly once. The batch therefore supplies a predictable within-asset one-of-each constraint despite varying the permutations."
+      },
+      "next_action": "After semantic repair, independently assign option positions without a mandatory within-asset A/B/C permutation. Permit repeated keys within some assets while keeping plausible parallel choices and avoiding a new fixed cycle. Recheck every key and evidence span."
+    },
+    {
+      "id": "LB-SUPPORT",
+      "severity": "minor",
+      "category": "contextual_scaffold",
+      "evidence": {
+        "examples": [
+          "Shared instruction 词语/句式/提示 keeps broad dictionary gloss candidates.",
+          "来访者 includes an irrelevant psychological-counseling client sense.",
+          "接班 includes irrelevant leadership-succession senses."
+        ],
+        "observation": "The assembled metadata labels these as candidates requiring context review, so it must not be represented as a fully selected learner scaffold."
+      },
+      "next_action": "Select concise contextual glosses for learner-facing exceptions, including visitor and take over the next shift. Keep unrevealed candidates explicitly unresolved until selected; do not bulk-change all automatic annotation statuses to reviewed merely because token offsets pass."
+    }
+  ],
+  "review_path": "staging/REVIEW-AUTH-e000012-listening-001/review.json"
+}
