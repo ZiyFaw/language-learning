@@ -110,7 +110,7 @@ struct ComprehensionScreen:View {
     func load(preferredID:String?=nil) async {
         await model.perform {
             if preferredID == nil,let saved=try model.local.get(JSON.self,for:storageKey),let savedAsset=try model.local.get(ContentAsset.self,for:"asset:\(saved["asset_id"].string ?? "")") {
-                attempt=saved;asset=savedAsset
+                attempt=saved;asset=nil
                 if let id=saved["id"].string,model.api.online {
                     do {
                         let remote=try await model.api.request("/v1/attempts/\(id)")
@@ -119,6 +119,7 @@ struct ComprehensionScreen:View {
                     catch let problem as APIProblem { if !problem.retryable { throw problem } }
                     catch { /* A downloaded attempt remains usable offline. */ }
                 }
+                asset=savedAsset
             } else {
                 let cycleData=try await model.api.cached("/v1/cycles/\(cycle.id)")
                 let available=cycleData["assets"].array.compactMap { try? $0.decode(ContentAsset.self) }.filter { $0.skill==skill }
@@ -127,8 +128,9 @@ struct ComprehensionScreen:View {
                 if let preferredID { selected=available.first { $0.id==preferredID } }
                 else { selected=eligible.first }
                 guard let selected else { asset=nil;return }
-                asset=selected
+                asset=nil
                 attempt=try await model.api.mutate("/v1/attempts",body:.object(["cycle_id":.string(cycle.id),"skill":.string(skill.rawValue),"asset_id":.string(selected.id),"slot":.number(Double(slot)),"question_language":.string(model.preferences.questionLanguage)]))
+                asset=selected
                 try model.local.put(selected,for:"asset:\(selected.id)")
             }
             if attempt["state"].string=="reserved" { try await activateReserved() }
