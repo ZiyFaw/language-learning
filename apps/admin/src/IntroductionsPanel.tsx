@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AdminAPI } from "./api";
+import { AudioPreview } from "./AudioPreview";
 
 type Introduction = {
   id: string;
@@ -10,6 +11,9 @@ type Introduction = {
   revision: number;
   checksum: string;
   demo: boolean;
+  pronunciation_audio_key?: string | null;
+  provenance?: Record<string, unknown>;
+  review?: Record<string, unknown> | null;
 };
 
 export function IntroductionsPanel({ api }: { api: AdminAPI }) {
@@ -127,9 +131,12 @@ export function IntroductionsPanel({ api }: { api: AdminAPI }) {
               {item.demo ? " · Unreviewed development demo" : ""}
             </p>
             <p className="passage">{item.example}</p>
+            <AudioPreview api={api} audioKey={item.pronunciation_audio_key} />
             <details>
-              <summary>Immutable checksum</summary>
-              <code>{item.checksum}</code>
+              <summary>
+                Provenance, immutable checksum, and prior review
+              </summary>
+              <pre>{JSON.stringify(item, null, 2)}</pre>
             </details>
             <div className="actions">
               {["review", "publish", "withdraw"].map((operation) => (

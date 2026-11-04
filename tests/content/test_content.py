@@ -82,6 +82,30 @@ def test_catalog_rank_and_script_changes_preserve_identity_and_hsk_edition():
     assert catalog.search(dataset="demo-order", max_rank=20) == []
 
 
+def test_catalog_semantic_updates_cannot_redefine_historical_sense_identity():
+    entries, _ = load_demo()
+    catalog = Catalog(entries)
+    original = entries[0]
+    for update in (
+        {"meaning": "a different meaning"},
+        {"common": not original.senses[0].common},
+        {"usage_patterns": ["changed-construction"]},
+    ):
+        changed = original.model_copy(deep=True)
+        changed.senses[0] = changed.senses[0].model_copy(update=update)
+        with pytest.raises(ValueError, match="historical sense semantics"):
+            catalog.import_lexemes([changed])
+        assert catalog.lexemes[original.id] == original
+    with pytest.raises(ValueError, match="historical sense semantics"):
+        catalog.import_lexemes([original.model_copy(update={"senses": []})])
+    expanded = original.model_copy(deep=True)
+    expanded.senses.append(
+        Sense(id="new-distinct-sense", meaning="additional meaning", usage_patterns=["new-construction"])
+    )
+    catalog.import_lexemes([expanded])
+    assert catalog.lexemes[original.id].senses[0] == original.senses[0]
+
+
 def test_structure_errors_and_tampered_checksum():
     entries, assets = load_demo()
     asset = assets[5].model_copy(deep=True)

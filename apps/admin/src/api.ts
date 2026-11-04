@@ -18,6 +18,8 @@ export type Asset = {
     answer: number;
     evidence: { start: number; end: number; text: string };
     tests_target: boolean;
+    base_language?: string;
+    localized_versions?: Record<string, { prompt: string; options: string[] }>;
   }[];
 };
 export type Report = {
@@ -93,6 +95,26 @@ export class AdminAPI {
       "/v1/admin/reports",
     );
     return Array.isArray(data) ? data : data.reports;
+  }
+  async editorialAudioURL(audioKey: string): Promise<string> {
+    if (!audioKey.startsWith("content/"))
+      throw new Error("Editorial audio must belong to the content collection.");
+    const descriptor = await this.call<{ url: string }>(
+      `/v1/admin/media/${audioKey.split("/").map(encodeURIComponent).join("/")}`,
+    );
+    const url = new URL(descriptor.url);
+    const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if (
+      (url.protocol !== "https:" && !(url.protocol === "http:" && loopback)) ||
+      url.username ||
+      url.password
+    )
+      throw new Error(
+        "The audio service returned an unsupported playback URL.",
+      );
+    // The audio element receives only this short-lived storage URL. Never forward
+    // the operator's bearer token to object storage or a provider.
+    return url.href;
   }
 }
 export function validateReview(
