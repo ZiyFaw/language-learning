@@ -118,6 +118,10 @@ class GenerationBody(BaseModel):
     brief: dict
 
 
+class CatalogImportBody(BaseModel):
+    entries: list[Lexeme] = Field(min_length=1, max_length=1000)
+
+
 class AssetImportBody(BaseModel):
     asset: Asset
 
@@ -243,6 +247,19 @@ def create_app(settings=None, engine=None, ai=None):
     @app.exception_handler(PermissionError)
     async def permission_error(request, exc):
         return await http_error(request, HTTPException(403, "forbidden"))
+
+    @app.exception_handler(Exception)
+    async def internal_error(request, exc):
+        # Telemetry should count this code, never include arbitrary provider/DB error strings.
+        return JSONResponse(
+            status_code=500,
+            content=Error(
+                code="internal_error",
+                message="Request could not be completed; retry safely with the same operation ID",
+                retryable=True,
+                correlation_id=getattr(request.state, "correlation_id", str(uuid.uuid4())),
+            ).model_dump(),
+        )
 
     @app.exception_handler(ValueError)
     async def value_error(request, exc):
@@ -773,6 +790,66 @@ def register_admin(app, mutation, reader, sessions, settings):
                 asset_model(r).model_dump(mode="json") | {"revision": r.revision}
                 for r in session.scalars(select(AssetRow))
             ]
+
+    @app.post("/v1/admin/catalog/import")
+    async def catalog_import(body: CatalogImportBody, request: Request):
+        async def handle(session, actor):
+            require(actor, "editor")
+            from content.catalog import Catalog
+
+            catalog = Catalog(lexemes(session))
+            catalog.import_lexemes(body.entries)
+            for entry in body.entries:
+                row = session.get(LexemeRow, entry.id)
+                if row is None:
+                    row = LexemeRow(
+                        id=entry.id,
+                        language=entry.language,
+                        form=entry.form,
+                        attributes=entry.model_dump(mode="json"),
+                    )
+                    session.add(row)
+                    session.flush()
+                else:
+                    original = Lexeme.model_validate(row.attributes)
+                    if not {sense.id for sense in original.senses} <= {sense.id for sense in entry.senses}:
+                        fail("historical_sense_removal_requires_migration", 422)
+                    row.form = entry.form
+                    row.attributes = entry.model_dump(mode="json")
+                for sense in entry.senses:
+                    stored = session.get(SenseRow, sense.id)
+                    if stored and stored.lexeme_id != entry.id:
+                        fail("sense_identity_conflict", 422)
+                    if stored:
+                        stored.meaning = sense.meaning
+                        stored.common = sense.common
+                        stored.patterns = sense.usage_patterns
+                    else:
+                        session.add(
+                            SenseRow(
+                                id=sense.id,
+                                lexeme_id=entry.id,
+                                meaning=sense.meaning,
+                                common=sense.common,
+                                patterns=sense.usage_patterns,
+                            )
+                        )
+            from services.api.app.seed import persist_lexical_relations
+
+            session.flush()
+            for entry in body.entries:
+                persist_lexical_relations(session, entry)
+            session.add(
+                AuditRow(
+                    actor_id=actor.id,
+                    action="catalog.import",
+                    resource_id="catalog",
+                    reason=f"Imported {len(body.entries)} versioned lexical entries",
+                )
+            )
+            return {"state": "imported", "lexeme_ids": [entry.id for entry in body.entries]}
+
+        return await mutation(request, "admin.catalog.import", body.model_dump(), handler=handle)
 
     @app.post("/v1/admin/assets/import")
     async def admin_import(body: AssetImportBody, request: Request):
