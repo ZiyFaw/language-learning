@@ -29,7 +29,7 @@ export function IntroductionsPanel({
   const [items, setItems] = useState<Introduction[]>([]);
   const [source, setSource] = useState("");
   const [reason, setReason] = useState("");
-  const [approved, setApproved] = useState(false);
+  const [approvedVersion, setApprovedVersion] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   async function load() {
@@ -58,7 +58,10 @@ export function IntroductionsPanel({
       setMessage("A review finding or withdrawal reason is required.");
       return;
     }
-    if (operation === "review" && (!approved || !reviewerID.trim())) {
+    if (
+      operation === "review" &&
+      (approvedVersion !== `${item.id}:${item.checksum}` || !reviewerID.trim())
+    ) {
       setMessage("Confirm the qualified review and reviewer identity.");
       return;
     }
@@ -81,6 +84,8 @@ export function IntroductionsPanel({
             : {}),
         },
       );
+      setApprovedVersion(null);
+      setReason("");
       await load();
       setMessage(`Introduction ${operation} saved.`);
     });
@@ -108,15 +113,6 @@ export function IntroductionsPanel({
           Reviewer account ID
           <input value={reviewerID} readOnly />
         </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={approved}
-            onChange={(event) => setApproved(event.target.checked)}
-          />
-          I have completed the qualified human review of the selected immutable
-          example.
-        </label>
         <label>
           Findings or withdrawal reason
           <textarea
@@ -143,6 +139,19 @@ export function IntroductionsPanel({
               </summary>
               <pre>{JSON.stringify(item, null, 2)}</pre>
             </details>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={approvedVersion === `${item.id}:${item.checksum}`}
+                onChange={(event) =>
+                  setApprovedVersion(
+                    event.target.checked ? `${item.id}:${item.checksum}` : null,
+                  )
+                }
+              />
+              I have completed the qualified human review of {item.id} v
+              {item.version}, including its attached audio and source rights.
+            </label>
             <div className="actions">
               {["review", "publish", "withdraw"].map((operation) => (
                 <button
