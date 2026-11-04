@@ -68,12 +68,22 @@ async function main() {
   const assetsResponse = await api.get('/v1/admin/assets');
   assert.equal(assetsResponse.status(), 200);
   const assets = await assetsResponse.json();
-  const senseID = process.env.ADMIN_SENSE_ID || assets[0]?.sense_id;
-  assert(senseID, 'Existing fixture sense required');
+  assert(Array.isArray(assets), 'Actual editorial assets endpoint returns an array');
+  const senseID = process.env.ADMIN_SENSE_ID || assets.find(asset => typeof asset.sense_id === 'string')?.sense_id;
+  assert(typeof senseID === 'string' && senseID.length, 'Existing fixture sense required');
   stage = 'import_demo_introductions';
-  for (const id of ids) {
+  // Withdrawn versions still occupy the immutable (sense_id, version) key.
+  // Inspect every status so repeated runs reserve fresh versions as well.
+  const existing = (await introductions()).filter(item => item.sense_id === senseID);
+  const maximumVersion = existing.reduce((maximum, item) => {
+    assert(Number.isSafeInteger(item.version) && item.version >= 1);
+    return Math.max(maximum, item.version);
+  }, 0);
+  const versions = ids.map((_, index) => maximumVersion + index + 1);
+  assert(versions.every(Number.isSafeInteger));
+  for (const [index, id] of ids.entries()) {
     const response = await post('/v1/admin/introductions', {
-      id, sense_id: senseID, version: 1,
+      id, sense_id: senseID, version: versions[index],
       example: `Synthetic browser fixture ${id}; not Mandarin teaching content.`,
       pronunciation_audio_key: audioKey, demo: true,
       provenance: { source: 'synthetic-browser-regression', license: 'project-development-only' },
@@ -113,7 +123,7 @@ async function main() {
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
   await page.getByRole('button', { name: 'Introductions', exact: true }).click();
   const panel = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Dedicated introductions', exact: true }) }).first();
-  const cards = ids.map(id => panel.locator('li').filter({ has: page.getByRole('heading', { name: `${id} · v1`, exact: true }) }));
+  const cards = ids.map((id, index) => panel.locator('li').filter({ has: page.getByRole('heading', { name: `${id} · v${versions[index]}`, exact: true }) }));
   await cards[1].waitFor();
   const reason = panel.getByLabel('Findings or withdrawal reason');
   stage = 'confirmation_cannot_authorize_other_version';
