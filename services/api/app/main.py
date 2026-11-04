@@ -921,6 +921,9 @@ def create_app(settings=None, engine=None, ai=None):
 
     operations.ai = MeteredAI(ai, metrics)
     app.add_middleware(TelemetryMiddleware, metrics=metrics)
+    from services.api.app.body_limits import BodyLimitMiddleware
+
+    app.add_middleware(BodyLimitMiddleware)
     return app
 
 
