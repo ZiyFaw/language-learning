@@ -6,7 +6,7 @@ Listening, reading, speaking and writing can each be selected independently. Cyc
 
 ## Local setup
 
-Requires Python 3.12, uv 0.7.8, Docker Compose and Node 22 for administration. Native builds require macOS, Xcode 16.2 and XcodeGen 2.42.0.
+Requires Python 3.12, uv 0.7.8, Docker Compose and Node 22 for administration. Native builds require macOS, Xcode 16.4 and XcodeGen 2.42.0.
 
 ```bash
 cp .env.example .env
@@ -38,10 +38,15 @@ On macOS, see [iOS instructions](apps/ios/README.md) and run `make ios`. Configu
 
 ```bash
 make test-domain
+# Use an isolated disposable database; system tests create unique schemas.
+export SYSTEM_DATABASE_URL="postgresql+psycopg://learner:local-development-only@127.0.0.1:55432/language_learning"
+export TEST_DATABASE_URL="$SYSTEM_DATABASE_URL"
 make test-api
 make check
 ```
 
-API tests require `TEST_DATABASE_URL` pointing to a disposable PostgreSQL database. Never point test/reset commands at learner data. See [the execution board](docs/engineering/board.md), [acceptance checklist](docs/engineering/acceptance-checklist.md), and [external blockers](docs/engineering/blockers.md) for actual status. A passing Python suite does not establish a native build, physical-device audio quality or real AI grading quality.
+API and system tests require **both** `SYSTEM_DATABASE_URL` and `TEST_DATABASE_URL` pointing to a disposable PostgreSQL database. Without the required system variable, some local tests skip; a skipped suite is not successful API verification. CI rejects skipped required system journeys. Never point test/reset commands at learner data. See [the execution board](docs/engineering/board.md), [acceptance checklist](docs/engineering/acceptance-checklist.md), and [external blockers](docs/engineering/blockers.md) for actual status. A passing Python suite does not establish a native build, physical-device audio quality or real AI grading quality.
+
+Current recorded evidence: 138 Python tests passed with real PostgreSQL and zero skips, three admin tests passed, and Terraform validation plus four mock plans passed. Actual native CI and the corrected container startup are still being verified; see the timestamped execution board for updates.
 
 No public deployment is enabled by this repository. Infrastructure code prepares private staging and production; provisioning requires approved cloud access and budget. Human Mandarin review, held-out evaluation, accessibility/audio device checks and a delayed-retention pilot remain release gates.
