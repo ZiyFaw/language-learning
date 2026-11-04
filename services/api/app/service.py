@@ -482,6 +482,20 @@ class Operations:
             )
             if intro is None:
                 fail("introduction_unavailable", 422)
+            prior_cycle = session.scalar(
+                select(CycleRow.id)
+                .where(CycleRow.account_id == actor.id, CycleRow.sense_id == req.sense_id)
+                .limit(1)
+            )
+            if not prior_cycle:
+                for collected in session.scalars(
+                    select(QueueRow).where(
+                        QueueRow.account_id == actor.id,
+                        QueueRow.sense_id == req.sense_id,
+                        QueueRow.state == "queued",
+                    )
+                ):
+                    collected.state = "introduced"
             row = CycleRow(
                 account_id=actor.id,
                 introduction_id=intro.id,
@@ -1028,12 +1042,24 @@ class Operations:
             else:
                 sense_id = req.sense_id
             recent = session.scalars(
-                select(ProgressRow).where(ProgressRow.account_id == actor.id).limit(20)
+                select(ProgressRow)
+                .where(ProgressRow.account_id == actor.id)
+                .order_by(
+                    ProgressRow.state["last_assessed_at"].as_string().desc().nullslast(), ProgressRow.sense_id
+                )
+                .limit(40)
             ).all()
+            _, _, neglected = selection_context(session, actor.id)
             context = {
                 "sense_id": sense_id,
                 "interests": prefs(session, actor).preferences["interests"],
-                "recent_senses": [r.sense_id for r in recent],
+                "recent_senses": list(dict.fromkeys(r.sense_id for r in recent))[:20],
+                "weak_skills": [
+                    {"sense_id": r.sense_id, "skill": r.skill}
+                    for r in recent
+                    if r.state.get("status") != "mastered"
+                ][:20],
+                "neglected_senses": sorted(neglected)[:20],
                 "correction_intensity": req.correction_intensity,
                 "sense_description": session.get(SenseRow, sense_id).meaning if sense_id else "",
                 "allowed_vocabulary": [

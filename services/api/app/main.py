@@ -13,6 +13,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, ConfigDict
 from sqlalchemy import select, func, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
+from content.sources import CurriculumImport, FrequencyDataset, ProficiencyFramework
 from packages.contracts.models import (
     AnswerSubmit,
     Asset,
@@ -63,6 +64,7 @@ from services.api.app.db import (
     QueueRow,
     ReportRow,
     SenseRow,
+    SourceManifestRow,
     WritingRow,
     database,
     now,
@@ -142,7 +144,10 @@ class GenerationBody(BaseModel):
 
 
 class CatalogImportBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     entries: list[Lexeme] = Field(min_length=1, max_length=1000)
+    frequency_datasets: list[FrequencyDataset] = Field(default_factory=list)
+    frameworks: list[ProficiencyFramework] = Field(default_factory=list)
 
 
 class AssetImportBody(BaseModel):
@@ -728,6 +733,16 @@ def create_app(settings=None, engine=None, ai=None):
                 unfinished,
                 known_prerequisites=known_prerequisites,
                 neglected_senses=neglected,
+                introduced_count=session.scalar(
+                    select(func.count(func.distinct(CycleRow.sense_id))).where(
+                        CycleRow.account_id == actor.id
+                    )
+                ),
+                collected_introduced_count=session.scalar(
+                    select(func.count(func.distinct(QueueRow.sense_id))).where(
+                        QueueRow.account_id == actor.id, QueueRow.state == "introduced"
+                    )
+                ),
             )
             planned_new = {w.sense_id for w in plan.work if w.kind == "new"}
             due = [w.model_dump(mode="json") for w in plan.work if w.kind in {"review", "relearning"}]
@@ -942,6 +957,8 @@ def register_admin(app, mutation, reader, sessions, settings):
                 fail("immutable_introduction_exists")
             if not body.provenance.get("source") or not body.provenance.get("license"):
                 fail("provenance_required", 422)
+            if body.pronunciation_audio_key and not body.pronunciation_audio_key.startswith("content/"):
+                fail("invalid_audio_namespace", 422)
             checksum = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
             row = IntroductionRow(**body.model_dump(), checksum=checksum, status="draft")
             session.add(row)
@@ -1021,6 +1038,30 @@ def register_admin(app, mutation, reader, sessions, settings):
             require(actor, "editor")
             from content.catalog import Catalog
 
+            production = settings.environment in {"staging", "production"}
+            if production or body.frequency_datasets or body.frameworks:
+                CurriculumImport(**body.model_dump(), production=production)
+            elif any(entry.provenance.get("license") != "project-development-only" for entry in body.entries):
+                fail("source_manifests_required", 422)
+            for kind, sources in (("frequency", body.frequency_datasets), ("framework", body.frameworks)):
+                for source in sources:
+                    source_id = source.id if kind == "frequency" else source.framework
+                    version = source.version if kind == "frequency" else source.edition
+                    key = (kind, source_id, version)
+                    stored = session.get(SourceManifestRow, key)
+                    payload = source.model_dump(mode="json")
+                    if stored and stored.payload != payload:
+                        fail("immutable_source_manifest_conflict")
+                    if not stored:
+                        session.add(
+                            SourceManifestRow(
+                                kind=kind,
+                                source_id=source_id,
+                                version=version,
+                                payload=payload,
+                                reviewed_actor_id=actor.id,
+                            )
+                        )
             catalog = Catalog(lexemes(session))
             catalog.import_lexemes(body.entries)
             for entry in body.entries:
@@ -1080,6 +1121,8 @@ def register_admin(app, mutation, reader, sessions, settings):
         async def handle(session, actor):
             require(actor, "editor")
             asset = body.asset
+            if asset.audio_key and not asset.audio_key.startswith("content/"):
+                fail("invalid_audio_namespace", 422)
             if asset.status != "draft":
                 fail("import_requires_draft", 422)
             if session.get(AssetRow, asset.id):
@@ -1155,6 +1198,25 @@ def register_admin(app, mutation, reader, sessions, settings):
                     )
                 ):
                     errors = list(errors or []) + ["asset_overlaps_introduction"]
+            if action == "validate" and errors:
+                require(actor, "editor")
+                if row.status not in {"draft", "validated"}:
+                    fail("immutable_published_content", 422)
+                session.add(
+                    AuditRow(
+                        actor_id=actor.id,
+                        action="content.validation_failed",
+                        resource_id=asset_id,
+                        reason=",".join(errors),
+                    )
+                )
+                return row.payload | {
+                    "id": row.id,
+                    "status": row.status,
+                    "revision": row.revision,
+                    "state": "validation_failed",
+                    "validation_errors": errors,
+                }
             updated, audit = transition(
                 asset_model(row),
                 action,
@@ -1164,6 +1226,38 @@ def register_admin(app, mutation, reader, sessions, settings):
                 reason=body.reason,
                 validation_errors=errors,
             )
+            if action in {"withdraw", "quarantine"}:
+                affected = session.scalars(select(AttemptRow).where(AttemptRow.asset_id == row.id)).all()
+                for learner_id in sorted({attempt.account_id for attempt in affected}):
+                    session.scalar(select(Account).where(Account.id == learner_id).with_for_update())
+                for attempt in affected:
+                    if attempt.state in {"active", "reserved"}:
+                        attempt.state = "unavailable"
+                        attempt.revision += 1
+                    elif attempt.canonical:
+                        assessments = session.scalars(
+                            select(AssessmentRow).where(
+                                AssessmentRow.cycle_id == attempt.cycle_id,
+                                AssessmentRow.skill == attempt.skill,
+                            )
+                        ).all()
+                        for assessment in assessments:
+                            report = session.scalar(
+                                select(ReportRow).where(
+                                    ReportRow.resource_id == assessment.id,
+                                    ReportRow.kind == "assessment",
+                                    ReportRow.state == "open",
+                                )
+                            )
+                            if not report:
+                                session.add(
+                                    ReportRow(
+                                        account_id=attempt.account_id,
+                                        kind="assessment",
+                                        resource_id=assessment.id,
+                                        reason=f"Content {row.id} {action}: qualified assessment investigation required",
+                                    )
+                                )
             row.status = updated.status
             row.payload = updated.model_dump(mode="json")
             row.revision += 1
@@ -1485,11 +1579,23 @@ def register_media(app, mutation, reader, sessions, settings, operations):
                     MediaRow.account_id == actor.id, MediaRow.object_key == key, MediaRow.deleted.is_(False)
                 )
             )
-            published = any(
+            published = key.startswith("content/") and any(
                 a.audio_key == key
                 for a in all_assets(session)
                 if a.status == "published" and (settings.demo_content or not a.demo)
             )
+            if not published and key.startswith("content/"):
+                published = (
+                    session.scalar(
+                        select(IntroductionRow)
+                        .where(
+                            IntroductionRow.pronunciation_audio_key == key,
+                            IntroductionRow.status == "published",
+                        )
+                        .limit(1)
+                    )
+                    is not None
+                )
             if not row and not published:
                 fail("not_found", 404)
         if not settings.media_bucket:
