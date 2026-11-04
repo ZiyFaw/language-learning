@@ -15,6 +15,7 @@ struct ComprehensionScreen:View {
     @State private var pending=false
     @State private var speed:Float=1
     @State private var replayCount=0
+    var currentQuestions:[ContentAsset.Question] { (try? attempt["questions"].decode([ContentAsset.Question].self)) ?? asset?.questions ?? [] }
     var storageKey:String { "item:\(cycle.id):\(skill.rawValue):\(slot)" }
     var body:some View {
         ScrollView {
@@ -41,7 +42,7 @@ struct ComprehensionScreen:View {
                         AsyncButton(title:"Continue with replacement") { await replacement() }
                     } else {
                         if skill == .reading || played {
-                            ForEach(Array(asset.questions.prefix(3).enumerated()),id:\.element.id) { index,question in
+                            ForEach(Array(currentQuestions.prefix(3).enumerated()),id:\.element.id) { index,question in
                                 VStack(alignment:.leading,spacing:8) {
                                     Text(question.prompt).font(.headline)
                                     ForEach(Array(question.options.enumerated()),id:\.offset) { option,text in
@@ -63,7 +64,7 @@ struct ComprehensionScreen:View {
                     }
                     if pending {
                         Notice(text:"Submission saved on this device. The canonical result is pending synchronization.",symbol:"arrow.triangle.2.circlepath")
-                        Text("Provisional: \(zip(answers,asset.questions).filter { $0.0 == $0.1.answer }.count) of 3 correct. This does not grant mastery.")
+                        Text("Provisional: \(zip(answers,currentQuestions).filter { $0.0 == $0.1.answer }.count) of 3 correct. This does not grant mastery.")
                         AsyncButton(title:slot<2 ? "Continue downloaded practice" : "Finish offline practice") { await next() }
                     }
                     AsyncButton(title:"Download module for offline practice") { await downloadModule() }
