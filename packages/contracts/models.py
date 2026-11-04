@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.0.1"
 POLICY_VERSION = "1.1.0"
 
 
@@ -256,17 +256,22 @@ class SpeakingEvidence(Wire):
     outcome: Outcome
     evidence: list[Span] = Field(default_factory=list)
     feedback: str = ""
+    suggested_correction: str | None = None
+    uncertainty_reason: str | None = None
     rubric_version: str = POLICY_VERSION
     model_version: str = "mock-v1"
 
 
 class WritingEvidence(Wire):
     submission_id: str
-    content_score: int = Field(ge=0, le=2)
-    usage_score: int = Field(ge=0, le=2)
+    content_score: int = Field(ge=0, le=2, strict=True)
+    usage_score: int = Field(ge=0, le=2, strict=True)
     validity: Validity = Validity.unassisted
     evidence: list[Span] = Field(default_factory=list)
     feedback: str
+    suggested_improvement: str | None = None
+    error_categories: list[str] = Field(default_factory=list)
+    prompt_version: str = "assessment-v1"
     rubric_version: str = POLICY_VERSION
     model_version: str
 
