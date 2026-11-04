@@ -336,3 +336,49 @@ class ContentGenerationJobRow(Base):
     error_code: Mapped[str | None] = mapped_column(String(100), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     revision: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class UsagePatternRow(Base):
+    __tablename__ = "usage_patterns"
+    id: Mapped[str] = mapped_column(String(150), primary_key=True)
+    sense_id: Mapped[str] = mapped_column(ForeignKey("senses.id"), index=True)
+
+
+class LexicalFormRow(Base):
+    __tablename__ = "lexical_forms"
+    lexeme_id: Mapped[str] = mapped_column(ForeignKey("lexemes.id"), primary_key=True)
+    form: Mapped[str] = mapped_column(String(250), primary_key=True)
+    canonical: Mapped[bool] = mapped_column(Boolean)
+
+
+class PronunciationRow(Base):
+    __tablename__ = "pronunciations"
+    lexeme_id: Mapped[str] = mapped_column(ForeignKey("lexemes.id"), primary_key=True)
+    pronunciation: Mapped[str] = mapped_column(String(250), primary_key=True)
+
+
+class FrequencyDatasetRow(Base):
+    __tablename__ = "frequency_datasets"
+    id: Mapped[str] = mapped_column(String(300), primary_key=True)
+    name: Mapped[str] = mapped_column(String(150))
+    version: Mapped[str] = mapped_column(String(100))
+    license: Mapped[str] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(Text)
+    __table_args__ = (UniqueConstraint("name", "version"),)
+
+
+class FrequencyEntryRow(Base):
+    __tablename__ = "frequency_entries"
+    dataset_id: Mapped[str] = mapped_column(ForeignKey("frequency_datasets.id"), primary_key=True)
+    lexeme_id: Mapped[str] = mapped_column(ForeignKey("lexemes.id"), primary_key=True)
+    rank: Mapped[int] = mapped_column(Integer, index=True)
+    __table_args__ = (CheckConstraint("rank > 0"),)
+
+
+class ClassificationRow(Base):
+    __tablename__ = "classification_mappings"
+    lexeme_id: Mapped[str] = mapped_column(ForeignKey("lexemes.id"), primary_key=True)
+    framework: Mapped[str] = mapped_column(String(100), primary_key=True)
+    edition: Mapped[str] = mapped_column(String(100), primary_key=True)
+    level: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    source: Mapped[str] = mapped_column(Text)

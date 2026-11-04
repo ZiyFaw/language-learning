@@ -29,6 +29,8 @@ def import_catalog(session, entries, assets):
                     )
                 )
     session.flush()
+    for entry in entries:
+        persist_lexical_relations(session, entry)
     for asset in assets:
         existing = session.get(AssetRow, asset.id)
         if existing and existing.payload != asset.model_dump(mode="json"):
@@ -61,6 +63,66 @@ def main():
     _, sessions = database(settings.database_url)
     with sessions.begin() as session:
         import_catalog(session, *load_demo())
+
+
+def persist_lexical_relations(session, entry):
+    """Index stable lexical relationships separately from the immutable transport snapshot."""
+    from services.api.app.db import (
+        UsagePatternRow,
+        LexicalFormRow,
+        PronunciationRow,
+        FrequencyDatasetRow,
+        FrequencyEntryRow,
+        ClassificationRow,
+    )
+
+    session.flush()
+    for sense in entry.senses:
+        for pattern in sense.usage_patterns:
+            existing = session.get(UsagePatternRow, pattern)
+            if existing and existing.sense_id != sense.id:
+                raise ValueError("usage pattern identity changed sense")
+            if existing is None:
+                session.add(UsagePatternRow(id=pattern, sense_id=sense.id))
+    for form in {entry.form, *entry.alternate_forms}:
+        row = session.get(LexicalFormRow, (entry.id, form))
+        if row is None:
+            session.add(LexicalFormRow(lexeme_id=entry.id, form=form, canonical=form == entry.form))
+        else:
+            row.canonical = form == entry.form
+    for value in entry.pronunciations:
+        if session.get(PronunciationRow, (entry.id, value)) is None:
+            session.add(PronunciationRow(lexeme_id=entry.id, pronunciation=value))
+    for frequency in entry.frequency:
+        dataset_id = f"{frequency.dataset}:{frequency.version}"
+        dataset = session.get(FrequencyDatasetRow, dataset_id)
+        if dataset is None:
+            session.add(
+                FrequencyDatasetRow(
+                    id=dataset_id,
+                    name=frequency.dataset,
+                    version=frequency.version,
+                    license=frequency.license,
+                    source=frequency.source,
+                )
+            )
+            session.flush()
+        elif (dataset.license, dataset.source) != (frequency.license, frequency.source):
+            raise ValueError("dataset version provenance conflict")
+        row = session.get(FrequencyEntryRow, (dataset_id, entry.id))
+        if row is None:
+            session.add(FrequencyEntryRow(dataset_id=dataset_id, lexeme_id=entry.id, rank=frequency.rank))
+        else:
+            row.rank = frequency.rank
+    for classification in entry.classifications:
+        key = (entry.id, classification.framework, classification.edition)
+        row = session.get(ClassificationRow, key)
+        if row is None:
+            session.add(ClassificationRow(lexeme_id=entry.id, **classification.model_dump()))
+        else:
+            row.level = classification.level
+            row.source = classification.source
+    session.flush()
 
 
 if __name__ == "__main__":
