@@ -255,7 +255,15 @@ def test_export_and_deletion_remove_retained_learning_data(harness):
     assert len(exported["attempts"]) == 3
     deleted = harness.request("POST", "/v1/account/deletion")
     assert deleted["state"] == "deleted"
-    after = harness.request("GET", "/v1/account/export")
+    harness.request("GET", "/v1/account/export", expected=403)
+    # The erased credential is revoked. Verify stored data independently instead of
+    # recreating a learner session to inspect an empty account.
+    from services.api.app.auth import Identity
+    from services.api.app.privacy import export_account
+
+    actor = Identity(harness.subject, frozenset())
+    with harness.app.state.sessions() as session:
+        after = export_account(session, actor.id)
     for key, value in after.items():
         if isinstance(value, list):
             assert value == [], key
