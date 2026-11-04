@@ -118,7 +118,7 @@ import XCTest
         let debug=app.buttons["Development text transport"]
         XCTAssertTrue(debug.waitForExistence(timeout:10));debug.tap()
         for response in ["First independent structural response.","Second different structural response."] {
-            let field=app.textFields["development-transcript"]
+            let field=app.descendants(matching:.any).matching(identifier:"development-transcript").firstMatch
             if !field.isHittable { app.swipeUp() }
             XCTAssertTrue(field.waitForExistence(timeout:5));field.tap();field.typeText(response)
             let submit=app.buttons["Submit development transcript"]
@@ -127,7 +127,7 @@ import XCTest
             try await Task.sleep(for:.seconds(1))
         }
         let end=app.buttons["End practice"];if !end.isHittable { app.swipeUp() };end.tap()
-        app.buttons.matching(identifier:"End practice").element(boundBy:1).tap()
+        let confirm=app.sheets.buttons["End practice"];XCTAssertTrue(confirm.waitForExistence(timeout:5));confirm.tap()
         try await Task.sleep(for:.seconds(1))
         let result=try await api("GET","/v1/cycles/"+id) as! [String:Any]
         let modules=result["results"] as! [[String:Any]]
