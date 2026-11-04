@@ -72,3 +72,17 @@ run "production_isolation" {
     error_message = "Deployment trust must bind the exact private repository and environment."
   }
 }
+run "reject_mutable_images" {
+  command = plan
+  variables {
+    api_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/language-learning-staging-api:latest"
+  }
+  expect_failures = [var.api_image]
+}
+run "reject_shared_environment" {
+  command = plan
+  variables {
+    environment = "shared"
+  }
+  expect_failures = [var.environment]
+}
