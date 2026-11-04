@@ -102,19 +102,33 @@ def erase_account(session, account_id, media_store=None, identity_mode="developm
 
 
 WRITING_METADATA = {
-    "submission_id", "content_score", "usage_score", "validity",
-    "prompt_version", "rubric_version", "model_version", "pipeline_version",
+    "submission_id",
+    "content_score",
+    "usage_score",
+    "validity",
+    "prompt_version",
+    "rubric_version",
+    "model_version",
+    "pipeline_version",
 }
 SPEAKING_METADATA = {
-    "opportunity_id", "sense_id", "outcome", "rubric_version", "model_version",
-    "prompt_version", "pipeline_version",
+    "opportunity_id",
+    "sense_id",
+    "outcome",
+    "rubric_version",
+    "model_version",
+    "prompt_version",
+    "pipeline_version",
 }
 EXPIRED_RECEIPT = {"state": "receipt_expired", "effect_already_committed": True}
 
 
 def redact_writing_evidence(evidence):
     return {key: value for key, value in evidence.items() if key in WRITING_METADATA} | {
-        "evidence": [], "feedback": "", "suggested_improvement": "", "error_categories": []
+        "evidence": [],
+        "feedback": "",
+        "suggested_improvement": "",
+        "error_categories": [],
     }
 
 
@@ -160,9 +174,12 @@ def expire_retained_data(session, *, clock=None, media_store=None):
     for row in session.scalars(select(OpportunityRow)):
         if row.id not in expired_opportunities and row.created_at >= cutoff:
             continue
-        row.evidence = {
-            key: value for key, value in row.evidence.items() if key in SPEAKING_METADATA
-        } | {"evidence": [], "feedback": "", "suggested_correction": None, "uncertainty_reason": None}
+        row.evidence = {key: value for key, value in row.evidence.items() if key in SPEAKING_METADATA} | {
+            "evidence": [],
+            "feedback": "",
+            "suggested_correction": None,
+            "uncertainty_reason": None,
+        }
         counts["evidence"] += 1
     # A correction or a delayed worker can be created long after its source submission.
     # Missing sources are redacted conservatively; outcome and version references survive.
