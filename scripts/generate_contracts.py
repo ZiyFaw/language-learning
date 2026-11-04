@@ -71,7 +71,8 @@ for name, schema in sorted(all_types.items()):
         nullable = any(x.get('type') == 'null' for x in spec.get('anyOf', []))
         optional = '?' if field not in schema.get('required',[]) or nullable else ''
         t = typename(spec)
-        swift += f' public var `{field}`: {t}{optional if not t.endswith(chr(63)) else chr(0)[:0]}\n'
+        suffix = optional if not t.endswith('?') else ''
+        swift += f' public var `{field}`: {t}{suffix}\n'
     swift += '}\n'
 target=root/'apps/ios/Generated/Wire.swift'
 target.parent.mkdir(parents=True,exist_ok=True)
