@@ -389,6 +389,45 @@ def test_editor_cannot_publish_private_audio_reference(harness):
     harness.request("GET", "/v1/media/learners/other/private-recording", expected=404)
 
 
+def test_editorial_introduction_list_preserves_audio_provenance_and_review(harness):
+    from uuid import uuid4
+    from services.api.app.db import IntroductionRow
+
+    headers = {"Authorization": "Bearer dev:qa-admin"}
+    body = {
+        "id": str(uuid4()),
+        "sense_id": "demo-like-sense",
+        "version": 1,
+        "example": "Structural editorial inspection fixture",
+        "pronunciation_audio_key": "content/structural-introduction-audio.wav",
+        "provenance": {"source": "synthetic-fixture", "license": "project-development-only"},
+    }
+    created = harness.request("POST", "/v1/admin/introductions", body, headers=headers)
+    harness.request("GET", "/v1/admin/introductions", expected=403)
+    listed = next(
+        r for r in harness.request("GET", "/v1/admin/introductions", headers=headers) if r["id"] == body["id"]
+    )
+    assert listed["pronunciation_audio_key"] == body["pronunciation_audio_key"]
+    assert listed["provenance"] == body["provenance"]
+    assert listed["checksum"] == created["checksum"]
+    assert not listed["review"]
+    # Storage fixture only: no development actor gains qualified human review authority.
+    review = {"checksum": created["checksum"], "reviewer_id": "synthetic-reviewer", "approved": True}
+    with harness.app.state.sessions.begin() as session:
+        session.get(IntroductionRow, body["id"]).review = review
+    listed = next(
+        r for r in harness.request("GET", "/v1/admin/introductions", headers=headers) if r["id"] == body["id"]
+    )
+    assert listed["review"] == review
+    harness.request(
+        "POST",
+        f"/v1/admin/introductions/{body['id']}/publish",
+        {"expected_revision": 0},
+        headers=headers,
+        expected=422,
+    )
+
+
 def test_production_catalog_requires_rights_manifests(harness):
     from content.demo import load_demo
 

@@ -116,7 +116,22 @@ def expire_retained_data(session, *, clock=None, media_store=None):
     for row in session.scalars(select(WritingRow).where(WritingRow.created_at < cutoff)):
         row.text = None
         if row.assessment:
-            row.assessment = row.assessment | {"evidence": [], "feedback": "", "suggested_improvement": ""}
+            # Provider category/reason strings are free text too. Retain only the
+            # outcome and version references, never unknown future quote fields.
+            row.assessment = {
+                key: value
+                for key, value in row.assessment.items()
+                if key
+                in {
+                    "submission_id",
+                    "content_score",
+                    "usage_score",
+                    "validity",
+                    "prompt_version",
+                    "rubric_version",
+                    "model_version",
+                }
+            } | {"evidence": [], "feedback": "", "suggested_improvement": "", "error_categories": []}
         counts["submissions"] += 1
         for job in session.scalars(
             select(JobRow).where(JobRow.submission_id == row.id, JobRow.state != "completed")
@@ -135,7 +150,12 @@ def expire_retained_data(session, *, clock=None, media_store=None):
     ):
         collection.span = {"start": 0, "end": 0, "text": ""}
     for row in session.scalars(select(OpportunityRow).where(OpportunityRow.created_at < cutoff)):
-        row.evidence = row.evidence | {"evidence": [], "feedback": "", "suggested_correction": None}
+        row.evidence = {
+            key: value
+            for key, value in row.evidence.items()
+            if key
+            in {"opportunity_id", "sense_id", "outcome", "rubric_version", "model_version", "prompt_version"}
+        } | {"evidence": [], "feedback": "", "suggested_correction": None, "uncertainty_reason": None}
         counts["evidence"] += 1
     for row in session.scalars(select(AssessmentRow).where(AssessmentRow.created_at < cutoff)):
         row.evidence = {}
