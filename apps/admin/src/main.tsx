@@ -6,6 +6,7 @@ import { GenerationPanel } from "./GenerationPanel";
 import { CatalogPanel } from "./CatalogPanel";
 import { IntroductionsPanel } from "./IntroductionsPanel";
 import { AudioPreview } from "./AudioPreview";
+import { AudioUploadPanel } from "./AudioUploadPanel";
 function App() {
   const [token, setToken] = useState(""),
     [api, setAPI] = useState<AdminAPI | null>(null);
@@ -393,6 +394,7 @@ function App() {
             </div>
             <section>
               <h2>Import candidate</h2>
+              <AudioUploadPanel api={api} />
               <p>
                 Paste a complete Asset JSON object. Importing does not approve
                 it.

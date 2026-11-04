@@ -31,6 +31,11 @@ export type Report = {
   assessment_id?: string;
   revision?: number;
 };
+export type AudioUpload = {
+  audio_key: string;
+  checksum: string;
+  duration_seconds: number;
+};
 export class APIError extends Error {
   constructor(
     public status: number,
@@ -115,6 +120,47 @@ export class AdminAPI {
     // The audio element receives only this short-lived storage URL. Never forward
     // the operator's bearer token to object storage or a provider.
     return url.href;
+  }
+  async uploadEditorialAudio(file: File): Promise<AudioUpload> {
+    if (!file.size || file.size > 8_000_000)
+      throw new Error("Choose a recording between 1 byte and 8 MB.");
+    const mime = {
+      wav: "audio/wav",
+      mp3: "audio/mpeg",
+      m4a: "audio/mp4",
+    }[file.name.split(".").pop()?.toLowerCase() ?? ""];
+    if (!mime) throw new Error("Choose a WAV, MP3 or M4A recording.");
+    const digest = Array.from(
+      new Uint8Array(
+        await crypto.subtle.digest("SHA-256", await file.arrayBuffer()),
+      ),
+      (byte) => byte.toString(16).padStart(2, "0"),
+    ).join("");
+    const signature = JSON.stringify(["editorial-audio", digest, mime]);
+    const operation = this.pending.get(signature) ?? crypto.randomUUID();
+    this.pending.set(signature, operation);
+    const response = await fetch(this.base + "/v1/admin/media", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+        "Content-Type": mime,
+        "Idempotency-Key": operation,
+      },
+      body: file,
+      signal: AbortSignal.timeout(30_000),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      if (response.status < 500) this.pending.delete(signature);
+      throw new APIError(
+        response.status,
+        String(data.message ?? data.detail ?? "Audio upload failed."),
+      );
+    }
+    this.pending.delete(signature);
+    if (data.checksum !== digest || !data.audio_key?.startsWith("content/"))
+      throw new Error("Uploaded audio receipt did not match the recording.");
+    return data as AudioUpload;
   }
 }
 export function validateReview(

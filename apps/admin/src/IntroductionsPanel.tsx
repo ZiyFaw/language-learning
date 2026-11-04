@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AdminAPI } from "./api";
 import { AudioPreview } from "./AudioPreview";
+import { AudioUploadPanel } from "./AudioUploadPanel";
 
 type Introduction = {
   id: string;
@@ -156,6 +157,7 @@ export function IntroductionsPanel({ api }: { api: AdminAPI }) {
         <p>No dedicated introduction versions are available.</p>
       )}
       <h3>Import a new introduction version</h3>
+      <AudioUploadPanel api={api} />
       <label>
         Introduction JSON
         <textarea
