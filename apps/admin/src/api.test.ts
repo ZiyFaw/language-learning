@@ -100,4 +100,44 @@ describe("admin API", () => {
       ).rejects.toThrow("unsupported playback URL");
     }
   });
+  it("uploads bounded raw audio with a checksum and stable uncertain retry", async () => {
+    const file = new File(["bounded audio fixture"], "example.wav", {
+      type: "audio/wav",
+    });
+    const checksum = Array.from(
+      new Uint8Array(
+        await crypto.subtle.digest("SHA-256", await file.arrayBuffer()),
+      ),
+      (byte) => byte.toString(16).padStart(2, "0"),
+    ).join("");
+    const fetcher = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError("connection interrupted"))
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          audio_key: `content/${checksum}.wav`,
+          checksum,
+          duration_seconds: 1,
+        }),
+      });
+    vi.stubGlobal("fetch", fetcher);
+    const api = new AdminAPI("operator-secret");
+    await expect(api.uploadEditorialAudio(file)).rejects.toThrow(
+      "connection interrupted",
+    );
+    expect((await api.uploadEditorialAudio(file)).checksum).toBe(checksum);
+    expect(fetcher.mock.calls[0][1].headers["Idempotency-Key"]).toBe(
+      fetcher.mock.calls[1][1].headers["Idempotency-Key"],
+    );
+    expect(fetcher.mock.calls[1][1].body).toBe(file);
+    expect(fetcher.mock.calls[1][1].headers["Content-Type"]).toBe("audio/wav");
+    await expect(
+      api.uploadEditorialAudio(new File([], "empty.wav")),
+    ).rejects.toThrow("8 MB");
+    await expect(
+      api.uploadEditorialAudio(new File(["video"], "unsupported.mov")),
+    ).rejects.toThrow("WAV, MP3 or M4A");
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
 });
