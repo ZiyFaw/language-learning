@@ -47,7 +47,7 @@ import UserNotifications
             plan=try await api.cached("/v1/study-plans")
             if activeCycle == nil,let resumable=plan["cycles"].array.first { activeCycle=resumable;try local.put(resumable,for:"active-cycle") }
             let entries=try await api.cached("/v1/catalog")
-            catalog=try (entries.array.isEmpty ? entries["items"] : entries).decode([Lexeme].self)
+            if case .array = entries { catalog=try entries.decode([Lexeme].self) } else { catalog=try entries["items"].decode([Lexeme].self) }
             progress=try await api.cached("/v1/progress")
             if let id=activeCycle?["id"].string { activeCycle=try await api.cached("/v1/cycles/\(id)"); try local.put(activeCycle,for:"active-cycle") }
             await scheduleReminder()
