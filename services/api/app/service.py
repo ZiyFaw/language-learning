@@ -35,13 +35,13 @@ def all_assets(session): return [asset_model(r) for r in session.scalars(select(
 def lexemes(session): return [Lexeme.model_validate(r.attributes) for r in session.scalars(select(LexemeRow)).all()]
 def content_allowed(row, settings): return row.status == "published" or (settings.demo_content and row.demo and row.status != "withdrawn")
 
-def cycle_view(session, row):
+def cycle_view(session, row, settings=None):
     assessments = latest_assessments(session, row.id)
     assets = session.scalars(select(AssetRow).where(AssetRow.sense_id == row.sense_id, AssetRow.skill.in_(row.required_modules))).all()
     return {"id":row.id,"sense_id":row.sense_id,"required_modules":row.required_modules,
         "preference_revision":row.preference_revision,"policy_version":row.policy_version,
         "revision":row.revision,"state":row.state,"results":[r.result for r in assessments],
-        "result":row.result,"assets":[asset_model(r).model_dump(mode="json") for r in assets if r.status != "withdrawn"]}
+        "result":row.result,"assets":[asset_model(r).model_dump(mode="json") for r in assets if (content_allowed(r,settings) if settings else r.status=="published")] }
 
 def attempt_view(row):
     return {"id":row.id,"cycle_id":row.cycle_id,"skill":row.skill,"asset_id":row.asset_id,
@@ -70,36 +70,37 @@ def finalize(session, cycle):
     cycle.result = jsonable(result)
     cycle.state = "completed"
     cycle.revision += 1
-    # Versioned review observations are replayed through the pure scheduler below.
     for row in rows:
-        event_id = f"{cycle.id}:{row.skill}"
-        event = session.get(ReviewRow,event_id)
-        data = {"result":row.result,"classification":cycle.result["classification"],"policy_version":cycle.policy_version}
-        if event is None:
-            event = ReviewRow(id=event_id,account_id=cycle.account_id,cycle_id=cycle.id,sense_id=cycle.sense_id,
-                skill=row.skill,assessment_id=row.id,observation=data,at=now())
-            session.add(event)
-        else:
-            event.assessment_id=row.id; event.observation=data
-        session.flush()
-        replay_progress(session,cycle.account_id,cycle.sense_id,row.skill)
+        event_id=f"{cycle.id}:{row.skill}:{row.revision}"
+        if session.get(ReviewRow,event_id): continue
+        previous=session.scalar(select(ReviewRow).where(ReviewRow.cycle_id==cycle.id,ReviewRow.skill==row.skill).order_by(ReviewRow.at).limit(1))
+        stamp=now()
+        data={"result":row.result,"classification":cycle.result["classification"],"policy_version":cycle.policy_version,
+            "mastery_qualified":row.skill in cycle.result["mastered_skills"],"received_at":stamp.isoformat(),
+            "revision":row.revision+1,"supersedes_id":f"{cycle.id}:{row.skill}:{row.revision-1}" if row.revision else None}
+        event=ReviewRow(id=event_id,account_id=cycle.account_id,cycle_id=cycle.id,sense_id=cycle.sense_id,
+            skill=row.skill,assessment_id=row.id,observation=data,at=previous.at if previous else stamp)
+        session.add(event);session.flush();replay_progress(session,cycle.account_id,cycle.sense_id,row.skill)
 
 def replay_progress(session,account_id,sense_id,skill):
     from packages.learning import replay_review_events, ReviewObservation
-    rows = session.scalars(select(ReviewRow).where(ReviewRow.account_id==account_id,ReviewRow.sense_id==sense_id,
+    rows=session.scalars(select(ReviewRow).where(ReviewRow.account_id==account_id,ReviewRow.sense_id==sense_id,
         ReviewRow.skill==skill).order_by(ReviewRow.at,ReviewRow.id)).all()
-    observations = [ReviewObservation(event_id=r.id, sense_id=sense_id, skill=Skill(skill),
-        occurred_at=r.at, result=ModuleResult.model_validate(r.observation["result"]),
-        cycle_classification=r.observation["classification"]) for r in rows]
-    state = replay_review_events(observations)
-    data = jsonable(state)
-    row = session.get(ProgressRow,(account_id,sense_id,skill))
+    observations=[]
+    for row in rows:
+        data=row.observation
+        common=dict(id=row.id,episode_id=f"{row.cycle_id}:{skill}" if row.cycle_id else row.id,learner_id=account_id,
+            sense_id=sense_id,skill=Skill(skill),occurred_at=row.at,received_at=datetime.fromisoformat(data["received_at"]))
+        if data.get("kind")=="unknown": observations.append(ReviewObservation(**common,kind="unknown"))
+        else:observations.append(ReviewObservation(**common,result=ModuleResult.model_validate(data["result"]),
+            initial_cycle=True,cycle_classification=data["classification"],mastery_qualified=data["mastery_qualified"],
+            revision=data["revision"],supersedes_id=data["supersedes_id"]))
+    state=replay_review_events(observations);data=state.model_dump(mode="json")
+    row=session.get(ProgressRow,(account_id,sense_id,skill))
     if row is None:
-        row=ProgressRow(account_id=account_id,sense_id=sense_id,skill=skill,revision=0,state=data)
-        session.add(row)
-    else: row.revision+=1; row.state=data
-    due = data.get("due_at") or data.get("next_due")
-    row.due_at = datetime.fromisoformat(due) if isinstance(due,str) else due
+        row=ProgressRow(account_id=account_id,sense_id=sense_id,skill=skill,revision=0,state=data);session.add(row)
+    else:row.revision+=1;row.state=data
+    row.due_at=state.next_due
 
 class Operations:
     def __init__(self,settings,ai=None): self.settings=settings; self.ai=ai
@@ -125,15 +126,17 @@ class Operations:
                 fail("content_unavailable",422)
             active=session.scalar(select(CycleRow).where(CycleRow.account_id==actor.id,CycleRow.sense_id==req.sense_id,
                 CycleRow.state.in_(["ready","active","paused","pending"])))
-            if active: return cycle_view(session,active)
+            if active: return cycle_view(session,active,self.settings)
             row=CycleRow(account_id=actor.id,sense_id=req.sense_id,required_modules=[s.value for s in p.enabled_modules],
                 preference_revision=p.revision,language=p.language,state="ready")
-            session.add(row); session.flush(); return cycle_view(session,row)
+            session.add(row); session.flush(); return cycle_view(session,row,self.settings)
         if kind in {"cycle.resume","cycle.stop","cycle.pause"}:
-            row=owned(session,CycleRow,resource_id,actor); req=RevisionAction.model_validate(payload); revision(row,req.expected_revision)
-            if row.state == "completed": fail("cycle_terminal")
+            row=owned(session,CycleRow,resource_id,actor); revision(row,payload["expected_revision"])
+            if row.state in {"completed","incomplete"}: fail("cycle_terminal")
+            if kind=="cycle.resume" and row.required_modules!=prefs(session,actor).preferences["enabled_modules"] and not payload.get("continue_original"):
+                fail("cycle_scope_confirmation_required")
             row.state={"cycle.resume":"active","cycle.stop":"incomplete","cycle.pause":"paused"}[kind]
-            row.revision+=1; return cycle_view(session,row)
+            row.revision+=1; return cycle_view(session,row,self.settings)
         if kind == "attempt.create":
             req=AttemptCreate.model_validate(payload); cycle=owned(session,CycleRow,req.cycle_id,actor)
             self.require_module(session,cycle,req.skill)
@@ -162,7 +165,7 @@ class Operations:
                 seen={session.get(AssetRow,a.asset_id).family_id for a in attempts}
                 candidate=None
                 if len([a for a in attempts if a.skill==row.skill and a.assisted])<=2:
-                    candidate=replacement(all_assets(session),cycle.sense_id,Skill(row.skill),seen_families=seen,allow_demo=self.settings.demo_content)
+                    candidate=replacement(all_assets(session),cycle.sense_id,Skill(row.skill),seen_families=seen,replacements_used=sum(a.assisted for a in attempts if a.skill==row.skill)-1,allow_demo=self.settings.demo_content)
                 result=attempt_view(row); result["replacement_asset_id"]=candidate.id if candidate else None
                 return result
             if row.state!="active" or row.assisted: fail("attempt_not_assessable")
@@ -175,7 +178,7 @@ class Operations:
             scored=session.scalars(select(AttemptRow).where(AttemptRow.cycle_id==cycle.id,AttemptRow.skill==row.skill,AttemptRow.canonical.is_(True))).all()
             if len(scored)==3:
                 from packages.learning import score_receptive, ComprehensionItem
-                items=[ComprehensionItem(correct=a.numerator,total=3,submitted=True) for a in scored]
+                items=[ComprehensionItem(id=a.id,slot=a.slot,family_id=session.get(AssetRow,a.asset_id).family_id,answers=tuple(answer==q.answer for answer,q in zip(a.answers,asset_model(session.get(AssetRow,a.asset_id)).questions,strict=True)),submitted=True) for a in scored]
                 result=score_receptive(Skill(row.skill),items)
                 record_module(session,cycle,result); finalize(session,cycle)
             return attempt_view(row)
@@ -191,7 +194,7 @@ class Operations:
             req=QueueAdd.model_validate(payload); asset=session.get(AssetRow,req.asset_id)
             if not asset: fail("asset_not_found",404)
             candidates=resolve_span(asset_model(asset),req.span,lexemes(session))
-            if req.lexeme_id and req.lexeme_id not in {c.id if hasattr(c,"id") else c.get("id") for c in candidates}:
+            if req.lexeme_id and req.lexeme_id not in {c.id if hasattr(c,"id") else c.get("lexeme_id") for c in candidates}:
                 fail("selection_mismatch",422)
             if req.sense_id:
                 sense=session.get(SenseRow,req.sense_id)
@@ -203,8 +206,12 @@ class Operations:
                 asset_id=req.asset_id,span=req.span.model_dump(),state="queued")
             session.add(row)
             if req.sense_id:
-                for progress in session.scalars(select(ProgressRow).where(ProgressRow.account_id==actor.id,ProgressRow.sense_id==req.sense_id)):
-                    progress.state=progress.state|{"status":"relearning"}; progress.due_at=now(); progress.revision+=1
+                progress=session.get(ProgressRow,(actor.id,req.sense_id,asset.skill))
+                if progress:
+                    stamp=now()
+                    event=ReviewRow(id=uid(),account_id=actor.id,sense_id=req.sense_id,skill=asset.skill,
+                        observation={"kind":"unknown","received_at":stamp.isoformat()},at=stamp)
+                    session.add(event);session.flush();replay_progress(session,actor.id,req.sense_id,asset.skill)
             session.flush(); return {"id":row.id,"state":row.state,"deduplicated":False}
         if kind == "writing.create":
             req=WritingCreate.model_validate(payload); self.require_consent(session,actor)
@@ -258,7 +265,9 @@ class Operations:
             else: sense_id=req.sense_id
             recent=session.scalars(select(ProgressRow).where(ProgressRow.account_id==actor.id).limit(20)).all()
             context={"sense_id":sense_id,"interests":prefs(session,actor).preferences["interests"],
-                "recent_senses":[r.sense_id for r in recent],"correction_intensity":req.correction_intensity}
+                "recent_senses":[r.sense_id for r in recent],"correction_intensity":req.correction_intensity,
+                "sense_description":session.get(SenseRow,sense_id).meaning if sense_id else "",
+                "allowed_vocabulary":[l.form for l in lexemes(session) if any(s.id==sense_id or any(r.sense_id==s.id and r.state.get("status")=="mastered" for r in recent) for s in l.senses)]}
             row=ConversationRow(id=uid(),account_id=actor.id,cycle_id=req.cycle_id)
             row.state=await orchestrator.start(context,session_id=row.id,mode=req.mode,now=now(),duration_seconds=req.duration_seconds)
             session.add(row);session.flush(); return conversation_view(row)
@@ -271,8 +280,9 @@ class Operations:
                 if not media: fail("media_not_found",404)
                 from services.api.app.media import MediaStore
                 audio=MediaStore(self.settings).read(req.audio_key)
-                recognition=await self.ai.recognize(audio,"audio/mp4")
-                req=req.model_copy(update={"text":recognition.text})
+                recognition=await self.ai.recognize(audio,media.mime,duration_seconds=media.duration_seconds)
+                req=req.model_copy(update={"text":recognition.text if recognition.usable else ""})
+                MediaStore(self.settings).delete(req.audio_key);media.deleted=True
             row.state=await orchestrator.submit(row.state,req,now=now())
             for turn in row.state.get("turns",[]):
                 evidence=turn.get("evidence")
@@ -283,9 +293,9 @@ class Operations:
         else:
             req=RevisionAction.model_validate(payload)
             if row.state["revision"]!=req.expected_revision: fail("revision_conflict")
-            row.state=orchestrator.end(row.state,now=now(),pause=kind=="conversation.pause")
+            row.state=await orchestrator.resume(row.state,now=now()) if kind=="conversation.resume" else orchestrator.end(row.state,now=now(),pause=kind=="conversation.pause")
         session.flush()
-        if row.cycle_id and row.state.get("state") in {"completed","ended"}:
+        if row.cycle_id and row.state.get("state") in {"completed","incomplete"}:
             from packages.learning import score_speaking
             outcomes=[Outcome(o.evidence["outcome"]) for o in session.scalars(select(OpportunityRow).where(OpportunityRow.conversation_id==row.id))]
             result=score_speaking(outcomes,terminal=True)

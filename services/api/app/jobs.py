@@ -37,13 +37,15 @@ class DatabaseJobStore:
             if not account or account.deleted: return
             submission=session.get(WritingRow,job.submission_id)
             if evidence.submission_id!=submission.id: raise ValueError("assessment submission mismatch")
-            from packages.ai_adapters.evidence import validate_writing_evidence
+            from packages.ai_adapters.evidence import validate_writing
             # Provider service already verifies evidence; verify again at persistence boundary.
-            try: validate_writing_evidence(evidence,submission.text)
-            except TypeError: pass  # signature compatibility handled by provider service
+            validate_writing(submission.text,evidence,submission.id)
+            profile=session.get(Profile,(job.account_id,"zh-Hans"))
+            if not profile or not profile.preferences.get("ai_consent"):
+                job.state="cancelled";job.lease_token=None;return
             submission.assessment=evidence.model_dump(mode="json")
             if evidence.validity in {Validity.uncertain,Validity.invalid}:
-                submission.state="pending"; job.state="pending";job.error_code="assessment_uncertain"
+                submission.state="pending"; job.state="failed" if job.attempts>=5 else "pending";job.error_code="assessment_uncertain"
                 job.available_at=now()+timedelta(seconds=min(3600,2**job.attempts));job.lease_until=None
                 return
             submission.state="completed";job.state="completed";job.lease_until=None

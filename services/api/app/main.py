@@ -117,6 +117,8 @@ def create_app(settings=None,engine=None,ai=None):
         # Do not echo learner submissions, token headers or validation input.
         return JSONResponse(status_code=422,content=Error(code="invalid_request",message="Request did not match contract",
             correlation_id=request.state.correlation_id).model_dump())
+    @app.exception_handler(PermissionError)
+    async def permission_error(request,exc):return await http_error(request,HTTPException(403,"forbidden"))
     @app.exception_handler(ValueError)
     async def value_error(request,exc):
         return JSONResponse(status_code=422,content=Error(code="invalid_operation",message="Operation could not be validated",
@@ -395,8 +397,14 @@ def register_admin(app,mutation,reader,sessions,settings):
             row=session.scalar(select(AssetRow).where(AssetRow.id==asset_id).with_for_update())
             if not row:fail("not_found",404)
             revision(row,body.expected_revision)
-            review=ReviewRecord.model_validate(body.review) if body.review else None
-            errors=validate_asset(asset_model(row),lexemes(session)) if action=="validate" else None
+            review=ReviewRecord(**body.review) if body.review else None
+            if action=="publish":
+                stored=session.scalar(select(EditorialReviewRow).where(EditorialReviewRow.asset_id==asset_id).order_by(EditorialReviewRow.at.desc()).limit(1))
+                if not stored:fail("review_required",422)
+                review=ReviewRecord(**stored.payload)
+            if action=="review" and review:
+                session.add(EditorialReviewRow(id=review.id,asset_id=asset_id,reviewer_id=actor.id,payload=body.review))
+            errors=validate_asset(asset_model(row),lexemes(session)) if action in {"validate","publish"} else None
             updated,audit=transition(asset_model(row),action,actor.id,set(actor.roles),review=review,reason=body.reason,validation_errors=errors)
             row.status=updated.status;row.payload=updated.model_dump(mode="json");row.revision+=1
             session.add(AuditRow(actor_id=actor.id,action=f"content.{action}",resource_id=asset_id,reason=body.reason or action))
@@ -435,6 +443,9 @@ def register_media(app,mutation,reader,sessions,settings,operations):
     async def audio_upload(conversation_id:str,request:Request):
         if request.headers.get("Content-Type") not in {"audio/mp4","audio/wav","audio/mpeg"}:fail("unsupported_audio_type",415)
         if request.headers.get("X-Microphone-Consent")!="true":fail("consent_required",403)
+        try:duration=int(request.headers.get("X-Audio-Duration-Seconds","0"))
+        except ValueError:fail("audio_duration_required",422)
+        if not 0<duration<=120:fail("audio_duration_required",422)
         audio=await request.body()
         if not audio or len(audio)>10*1024*1024:fail("audio_size_invalid",413)
         digest=hashlib.sha256(audio).hexdigest()
@@ -444,7 +455,7 @@ def register_media(app,mutation,reader,sessions,settings,operations):
             from services.api.app.media import MediaStore
             key=f"learners/{actor.id}/{conversation_id}/{digest}"
             MediaStore(settings).put(key,audio,request.headers["Content-Type"])
-            session.add(MediaRow(account_id=actor.id,object_key=key,expires_at=now()+timedelta(hours=24)))
+            session.add(MediaRow(account_id=actor.id,object_key=key,expires_at=now()+timedelta(hours=24),mime=request.headers["Content-Type"],duration_seconds=duration,checksum=digest))
             return {"audio_key":key,"checksum":digest}
         return await mutation(request,"audio.upload",{"sha256":digest},conversation_id,handle)
     @app.get("/v1/media/{key:path}")

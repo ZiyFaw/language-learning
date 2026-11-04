@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 from sqlalchemy import (Boolean, DateTime, ForeignKey, Integer, JSON, String, Text, UniqueConstraint,
-                        CheckConstraint, Index, create_engine)
+                        CheckConstraint, Index, create_engine, text)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -92,7 +92,7 @@ class AttemptRow(Base):
     answers: Mapped[list | None] = mapped_column(J, nullable=True)
     numerator: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
-    __table_args__ = (UniqueConstraint("cycle_id", "asset_id"), CheckConstraint("slot >= 0 AND slot <= 2"),)
+    __table_args__ = (UniqueConstraint("cycle_id", "asset_id"), CheckConstraint("slot >= 0 AND slot <= 2"), Index("ux_canonical_slot", "cycle_id", "skill", "slot", unique=True, postgresql_where=text("canonical = true"), sqlite_where=text("canonical = 1")),)
 
 class AssessmentRow(Base):
     __tablename__ = "assessments"
@@ -110,13 +110,13 @@ class ReviewRow(Base):
     __tablename__ = "review_events"
     id: Mapped[str] = mapped_column(String(150), primary_key=True)
     account_id: Mapped[str] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
-    cycle_id: Mapped[str] = mapped_column(ForeignKey("cycles.id", ondelete="CASCADE"))
+    cycle_id: Mapped[str | None] = mapped_column(ForeignKey("cycles.id", ondelete="CASCADE"), nullable=True)
     sense_id: Mapped[str] = mapped_column(ForeignKey("senses.id"))
     skill: Mapped[str] = mapped_column(String(20))
-    assessment_id: Mapped[str] = mapped_column(ForeignKey("assessments.id", ondelete="CASCADE"))
+    assessment_id: Mapped[str | None] = mapped_column(ForeignKey("assessments.id", ondelete="CASCADE"), nullable=True)
     observation: Mapped[dict] = mapped_column(J)
     at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    __table_args__ = (UniqueConstraint("cycle_id", "skill"),)
+    __table_args__ = (UniqueConstraint("assessment_id"),)
 
 class ProgressRow(Base):
     __tablename__ = "progress"
@@ -228,6 +228,9 @@ class MediaRow(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     account_id: Mapped[str] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
     object_key: Mapped[str] = mapped_column(String(500), unique=True)
+    mime: Mapped[str] = mapped_column(String(50), default="audio/mp4")
+    duration_seconds: Mapped[int] = mapped_column(Integer, default=0)
+    checksum: Mapped[str] = mapped_column(String(64), default="")
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     deleted: Mapped[bool] = mapped_column(Boolean, default=False)
 
@@ -235,3 +238,11 @@ class MediaRow(Base):
 def database(url):
     engine = create_engine(url, pool_pre_ping=True)
     return engine, sessionmaker(engine, expire_on_commit=False)
+
+class EditorialReviewRow(Base):
+    __tablename__ = "editorial_reviews"
+    id: Mapped[str] = mapped_column(String(150), primary_key=True)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id"), index=True)
+    reviewer_id: Mapped[str] = mapped_column(String(100))
+    payload: Mapped[dict] = mapped_column(J)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
