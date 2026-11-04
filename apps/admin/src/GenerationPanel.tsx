@@ -69,8 +69,6 @@ export function GenerationPanel({ api }: { api: AdminAPI }) {
         onClick={() =>
           void run(async () => {
             const brief = JSON.parse(text);
-            brief.approved_job_id =
-              brief.approved_job_id || crypto.randomUUID();
             await api.call("/v1/admin/generation-jobs", "POST", { brief });
             setText("");
             await load();

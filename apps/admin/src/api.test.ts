@@ -3,13 +3,11 @@ import { AdminAPI, Asset, validateReview } from "./api";
 afterEach(() => vi.unstubAllGlobals());
 describe("admin API", () => {
   it("passes credentials, stable retry key, and server failures", async () => {
-    const fetcher = vi
-      .fn()
-      .mockResolvedValue({
-        ok: false,
-        status: 409,
-        json: async () => ({ message: "revision conflict" }),
-      });
+    const fetcher = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 409,
+      json: async () => ({ message: "revision conflict" }),
+    });
     vi.stubGlobal("fetch", fetcher);
     const api = new AdminAPI("test-session");
     await expect(
@@ -43,5 +41,24 @@ describe("admin API", () => {
         "reviewer",
       ),
     ).toEqual([]);
+  });
+  it("reuses an operation key after an uncertain network failure", async () => {
+    const fetcher = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError("network lost"))
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ id: "job" }),
+      });
+    vi.stubGlobal("fetch", fetcher);
+    const api = new AdminAPI("test-session");
+    await expect(
+      api.call("/v1/admin/generation-jobs", "POST", { brief: { id: "b" } }),
+    ).rejects.toThrow("network lost");
+    await api.call("/v1/admin/generation-jobs", "POST", { brief: { id: "b" } });
+    expect(fetcher.mock.calls[0][1].headers["Idempotency-Key"]).toBe(
+      fetcher.mock.calls[1][1].headers["Idempotency-Key"],
+    );
   });
 });
