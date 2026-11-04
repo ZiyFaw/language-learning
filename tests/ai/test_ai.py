@@ -164,7 +164,7 @@ def test_live_http_structured_evidence_and_redacted_errors():
     service = AIService(
         AIConfig(provider="openai", api_key="test-placeholder"), transport=httpx.MockTransport(handle)
     )
-    result = run(service.assess_writing("submission", "你好", "sense"))
+    result = run(service.assess_writing("submission", "你好", "sense", sense_description="greeting"))
     assert result.usage_score == 1 and service.usage.input_tokens == 5
     assert "untrusted_assessment_data" in observed[0]["messages"][1]["content"]
     assert "account" in observed[0]["messages"][0]["content"]
@@ -176,7 +176,7 @@ def test_live_http_structured_evidence_and_redacted_errors():
         AIConfig(provider="openai", api_key="test-placeholder"), transport=httpx.MockTransport(malformed)
     )
     with pytest.raises(InvalidEvidence):
-        run(bad.assess_writing("submission", "你好", "sense"))
+        run(bad.assess_writing("submission", "你好", "sense", sense_description="greeting"))
 
     def unavailable(request):
         return httpx.Response(500, text="private learner text")
@@ -185,7 +185,7 @@ def test_live_http_structured_evidence_and_redacted_errors():
         AIConfig(provider="openai", api_key="test-placeholder"), transport=httpx.MockTransport(unavailable)
     )
     with pytest.raises(ProviderUnavailable) as failure:
-        run(bad.assess_writing("s", "private learner text", "sense"))
+        run(bad.assess_writing("s", "private learner text", "sense", sense_description="greeting"))
     assert "private learner text" not in str(failure.value)
 
 
@@ -295,7 +295,7 @@ def test_audio_contract_limits_recognition_uncertainty_and_synthesis():
             assert b'name="language"' in request.content
             return httpx.Response(200, json={"text": ""})
         assert json.loads(request.content)["response_format"] == "mp3"
-        return httpx.Response(200, content=b"ID3test")
+        return httpx.Response(200, content=b"ID3test", headers={"content-type": "audio/mpeg"})
 
     service = AIService(
         AIConfig(provider="openai", api_key="test-placeholder"), transport=httpx.MockTransport(handle)
@@ -330,3 +330,16 @@ def test_async_database_store_is_awaited():
     store = AsyncStore("[timeout]")
     assert run(WritingWorker(store, AIService()).run_once())
     assert len(store.retries) == 1
+
+
+def test_live_provider_rejects_missing_sense_and_wrong_audio_content_type():
+    service = AIService(
+        AIConfig(provider="openai", api_key="test-placeholder"),
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, text="HTML error")),
+    )
+    with pytest.raises(InvalidEvidence):
+        run(service.assess_writing("id", "text", "opaque-id"))
+    with pytest.raises(InvalidEvidence):
+        run(service.assess_speaking("id", "text", "opaque-id"))
+    with pytest.raises(InvalidEvidence):
+        run(service.synthesize("你好"))
