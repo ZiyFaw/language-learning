@@ -291,6 +291,8 @@ class SpeakingEvidence(Wire):
     feedback: str = ""
     suggested_correction: str | None = None
     uncertainty_reason: str | None = None
+    prompt_version: str | None = None
+    pipeline_version: str | None = None
     rubric_version: str = POLICY_VERSION
     model_version: str = "mock-v1"
 
@@ -305,6 +307,7 @@ class WritingEvidence(Wire):
     suggested_improvement: str | None = None
     error_categories: list[str] = Field(default_factory=list)
     prompt_version: str = "assessment-v1"
+    pipeline_version: str | None = None
     rubric_version: str = POLICY_VERSION
     model_version: str
 

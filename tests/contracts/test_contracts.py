@@ -36,3 +36,18 @@ def test_wire_rejects_ambiguous_updates_and_unusable_keys():
         Question(id="q", prompt="?", options=["a", "b"], answer=2, evidence=Span(start=0, end=1, text="a"))
     with pytest.raises(ValidationError):
         SyncOperation(id="x", device_id="d", kind="x", payload={}, client_time=datetime(2026, 1, 1))
+
+
+def test_assessment_provenance_additions_preserve_legacy_decoding():
+    from packages.contracts import SpeakingEvidence, WritingEvidence
+
+    legacy = SpeakingEvidence.model_validate({"opportunity_id": "o", "sense_id": "s", "outcome": "correct"})
+    assert legacy.prompt_version is None and legacy.pipeline_version is None
+    current = legacy.model_copy(
+        update={"prompt_version": "historical-prompt", "pipeline_version": "historical-pipeline"}
+    )
+    assert SpeakingEvidence.model_validate_json(current.model_dump_json()) == current
+    writing = WritingEvidence(
+        submission_id="w", content_score=2, usage_score=2, feedback="", model_version="old"
+    )
+    assert writing.prompt_version == "assessment-v1" and writing.pipeline_version is None

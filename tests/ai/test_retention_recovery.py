@@ -119,8 +119,12 @@ def test_expired_uncertain_evidence_keeps_version_refs_without_provider_free_tex
     evidence["uncertainty_reason"] = "Unable to understand: private response"
     evidence["rubric_version"] = "historical-rubric"
     evidence["prompt_version"] = "historical-prompt"
+    evidence["pipeline_version"] = "historical-pipeline"
     evidence["extra_provider_comment"] = "private response"
-    expected_versions = {key: evidence[key] for key in ("rubric_version", "model_version", "prompt_version")}
+    expected_versions = {
+        key: evidence[key]
+        for key in ("rubric_version", "model_version", "prompt_version", "pipeline_version")
+    }
     redacted = redact_conversation(state, NOW + timedelta(days=1))
     retained = redacted["turns"][0]["evidence"]
     assert "private response" not in json.dumps(redacted)

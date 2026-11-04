@@ -40,6 +40,7 @@ def redact_conversation(state: dict, cutoff: datetime) -> dict:
                     "rubric_version",
                     "model_version",
                     "prompt_version",
+                    "pipeline_version",
                 }
             } | {"evidence": [], "feedback": "", "suggested_correction": None, "uncertainty_reason": None}
         feedback = turn.pop("free_feedback", None)

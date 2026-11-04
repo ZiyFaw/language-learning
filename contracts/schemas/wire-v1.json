@@ -2527,6 +2527,30 @@
       "outcome": {
         "$ref": "#/$defs/Outcome"
       },
+      "pipeline_version": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Pipeline Version"
+      },
+      "prompt_version": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Prompt Version"
+      },
       "rubric_version": {
         "default": "1.1.0",
         "title": "Rubric Version",
@@ -2836,6 +2860,17 @@
       "model_version": {
         "title": "Model Version",
         "type": "string"
+      },
+      "pipeline_version": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Pipeline Version"
       },
       "prompt_version": {
         "default": "assessment-v1",

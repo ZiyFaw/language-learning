@@ -463,3 +463,51 @@ def test_evaluation_missing_review_not_fabricated_agreement():
     assert result["metrics"]["reviewer_disagreement"]["rate"] is None
     with pytest.raises(ValueError):
         report([{"predicted_content": True}], manifest={})
+
+
+def test_assessment_provenance_is_application_owned_and_survives_serialization():
+    from packages.contracts import SpeakingEvidence, POLICY_VERSION
+    from packages.ai_adapters.service import ASSESSMENT_PIPELINE_VERSION
+
+    def provider(request):
+        schema = json.loads(request.content)["response_format"]["json_schema"]["name"]
+        evidence = {
+            "model_version": "invented",
+            "prompt_version": "invented",
+            "pipeline_version": "invented",
+            "rubric_version": "invented",
+            "feedback": "",
+        }
+        if schema == "SpeakingEvidence":
+            evidence.update(
+                opportunity_id="o",
+                sense_id="s",
+                outcome="correct",
+                evidence=[{"start": 0, "end": 4, "text": "text"}],
+            )
+        else:
+            evidence.update(
+                submission_id="w",
+                content_score=2,
+                usage_score=2,
+                evidence=[{"start": 0, "end": 4, "text": "text"}],
+            )
+        return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(evidence)}}]})
+
+    service = AIService(
+        AIConfig(provider="openai", api_key="test-placeholder"), transport=httpx.MockTransport(provider)
+    )
+    speaking = run(service.assess_speaking("o", "text", "s", sense_description="meaning"))
+    writing = run(service.assess_writing("w", "text", "s", sense_description="meaning"))
+    assert speaking.prompt_version == "speaking-assessment-v1"
+    assert writing.prompt_version == "assessment-v1"
+    for evidence in (speaking, writing):
+        assert evidence.pipeline_version == ASSESSMENT_PIPELINE_VERSION
+        assert evidence.rubric_version == POLICY_VERSION
+        assert evidence.model_version == service.config.text_model
+    assert SpeakingEvidence.model_validate_json(speaking.model_dump_json()) == speaking
+    mock = run(AIService().assess_speaking("o", "text", "s"))
+    assert mock.prompt_version == "structural-assessment-v1"
+    empty = run(service.assess_speaking("o", "", "s", sense_description="meaning"))
+    assert empty.prompt_version is None and empty.model_version == "no-recognizable-utterance"
+    assert empty.pipeline_version == ASSESSMENT_PIPELINE_VERSION

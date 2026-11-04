@@ -486,6 +486,8 @@ public struct SpeakingEvidenceWire: Codable, Sendable {
  public var `feedback`: String?
  public var `suggested_correction`: String?
  public var `uncertainty_reason`: String?
+ public var `prompt_version`: String?
+ public var `pipeline_version`: String?
  public var `rubric_version`: String?
  public var `model_version`: String?
 }
@@ -563,6 +565,7 @@ public struct WritingEvidenceWire: Codable, Sendable {
  public var `suggested_improvement`: String?
  public var `error_categories`: [String]?
  public var `prompt_version`: String?
+ public var `pipeline_version`: String?
  public var `rubric_version`: String?
  public var `model_version`: String
 }
