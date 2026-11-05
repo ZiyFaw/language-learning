@@ -1,0 +1,469 @@
+{
+  "job_id": "RECHECK-LEX-507-5dbb0394",
+  "batch_id": "RECHECK-LEX-507-5dbb0394",
+  "role": "lexical_review",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "review_mode": "focused_nonblind_repair_recheck",
+  "repair_round": 1,
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_runtime_model": null,
+  "actual_runtime_model_limitation": "The frozen assignment configures gpt-6.1-sol/high. Exact actual runtime model identifier is not exposed; configuration is not runtime verification.",
+  "assignment_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/assignment.json",
+  "assignment_sha256": "b192ac75b846dc898c0033d196b645429b20c4586dd5c4d7b81a9b3a20e43ce4",
+  "prior_review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/review.json",
+  "prior_review_sha256": "43bcc5646cf421e1d773fd0afba60522e25ae99aa8e919ad56564ecb66f23d12",
+  "procedural_independence": {
+    "author": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+    "repair_author": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+    "reviewer": "5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394",
+    "same_reviewer_as_prior_review": true,
+    "author_conversation_received": false,
+    "author_handoff_read": false,
+    "prior_review_received": true,
+    "repair_report_received": true,
+    "blind_review_claimed": false,
+    "reviewer_authored_missing_material": false
+  },
+  "actual_review_input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/inputs.json": "164571a208803c1a39bd1d9d780c3f7a71dcffda7dd691fdd861ee301ad1828c",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/senses.jsonl": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/patterns.jsonl": "30800196dede2f95ab42b56499a6a7521366f7f69c9fde74d76fc00762a83ec1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/pronunciations.jsonl": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/evidence.json": "2cf9c0bc506dac39a5d85fbd291e65c7fa9880a250ffad281c289133e679aa0e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/freeze-proposal.json": "02671ec33be1f8f73a990926c94bc4a65f8c303e056acfa8459ac79edc99a1f9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/assignment.json": "a1d8e05cfa2c0af36be36093b2a782eecbea86557b8135c50407a3b0a3ee2055",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/inputs.json": "884784eab6a7fd1eb72110dcc717db04ca3db98ff0f69694f31b3e1482387d2b",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/evidence.json": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/freeze-proposal.json": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair-report.json": "5ebab2c82bc32d909c1e63dfec77bc7937a0eb477f3fdc898ab7e4eb2a9451e2",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/assignment.json": "d88be5374c394f93598bb9ae942b96b73ecfef5ca55343e717894815e887789a",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/review.json": "43bcc5646cf421e1d773fd0afba60522e25ae99aa8e919ad56564ecb66f23d12",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/inputs.json": "f5dd17179fe5382830ef5518d4d20ca8727c56592de27aaa528fbceae1e2dcea",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/assignment.json": "b192ac75b846dc898c0033d196b645429b20c4586dd5c4d7b81a9b3a20e43ce4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/inputs.json": "bbe5e7e9a19d324faf50af6daa0e435bc7ee7917124052b08430e1ed5f20d240"
+  },
+  "all_pinned_input_hashes_match_envelope": true,
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/senses.jsonl": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/pronunciations.jsonl": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/evidence.json": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/freeze-proposal.json": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "prior_review_preserved": true,
+  "current_output_selection": "Three unchanged original JSONL files plus revised patterns.jsonl, evidence.json and freeze-proposal.json. Original patterns/evidence/freeze-proposal are predecessor inputs, not current outputs.",
+  "verification": {
+    "pinned_input_count": 22,
+    "all_nested_repair_report_and_assignment_hashes_match": true,
+    "all_five_pattern_revisions_are_2": true,
+    "all_five_pattern_predecessor_file_and_raw_record_hashes_match": true,
+    "all_current_pattern_raw_record_hashes_match_repair_report": true,
+    "revised_evidence_and_freeze_proposal_predecessor_hashes_match": true,
+    "source_facts_and_gloss_dispositions_preserved": true,
+    "sense_decisions_preserved": true,
+    "lexicon_senses_pronunciation_unchanged": true,
+    "examples_checked": 13,
+    "segments_checked": 75,
+    "all_support_spans_exact_and_complete": true,
+    "all_target_spans_are_whole_root_word": true,
+    "all_examples_have_one_whole_target_span": true,
+    "no_misleading_contextual_segment_glosses_identified": true,
+    "all_current_source_evidence_matches_pinned_row": true,
+    "source_artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "source_decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "source_line": 57583,
+    "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562",
+    "inherited_evidence_assignment_hash_note": "Revised evidence.json retains the verified original lexical assignment hash as inherited source-packet provenance. The pinned repair-report.json separately and correctly binds the repair assignment hash. Neither is represented here as the other assignment."
+  },
+  "decision": "frozen_for_draft",
+  "decision_scope": "Independent lexical acceptance for the exact current outputs and selected common inventory; no freeze record, asset approval or authoring authorization.",
+  "entry_decisions": [
+    {
+      "entry_id": "e000507",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000405",
+        "s000406",
+        "s000407"
+      ],
+      "whole_entry_inventory_finalized": true,
+      "whole_entry_inventory_scope": "Selected common contemporary Standard Mandarin inventory for this dataset draft, adjudicated editorially under the pinned source constraint.",
+      "explanation": "All three functions and all source glosses are accounted for: adjective fundamental/basic, abstract noun root/basis, and one categorical-emphasis adverb with separate negative and affirmative patterns. 从根本上 remains a noun-based construction; classifier metadata is not a new sense. Repairs resolve all six original findings. No unsupported essential common meaning, deferred common sense, or additional ID is identified. The selected common whole-entry inventory can now be finalized for the draft, and all five supplied pattern scopes are lexically ready. This is an independent review decision only: no freeze record was written and no lesson or publication authorization is granted.",
+      "limitations": [
+        "The inventory decision is editorial, not a proof of exhaustive rare, historical, specialized or regional coverage.",
+        "Dictionary slash glosses do not supply POS, corpus examples, register labels or sense-frequency measurements.",
+        "Pattern readiness is conditional on teaching the supplied scaffolds; new contexts need their own vocabulary and grammar support.",
+        "Contextual pronunciation and audio remain unresolved; citation gēnběn is supported.",
+        "The inherited delivery identity gate remains unresolved and blocks lesson authoring."
+      ]
+    }
+  ],
+  "sense_decisions": [
+    {
+      "sense_id": "s000405",
+      "decision": "frozen_for_draft",
+      "explanation": "Fundamental/basic remains a coherent adjective sense; revision-2 p000801 resolves the retained 的 and 最 scope consistently with original guidance."
+    },
+    {
+      "sense_id": "s000406",
+      "decision": "frozen_for_draft",
+      "explanation": "Abstract root/basis/foundation remains distinct from the adjective. Revised p000802 and p000805 support the nominal and construction uses without adding physical-root or classifier-counting claims."
+    },
+    {
+      "sense_id": "s000407",
+      "decision": "frozen_for_draft",
+      "explanation": "One categorical-emphasis adverb sense remains sound across negative and affirmative constructions. The new patterns make predicate-supplied polarity, noninterchangeable negation and noun-phrase affirmative identification explicit."
+    }
+  ],
+  "ready_pattern_ids": [
+    "p000801",
+    "p000802",
+    "p000803",
+    "p000804",
+    "p000805"
+  ],
+  "pattern_decisions": [
+    {
+      "pattern_id": "p000801",
+      "sense_id": "s000405",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "ready_for_scoped_draft": true,
+      "scope": "The three retained attributive forms and their supplied grammar support; no general 的 deletion, arbitrary degree modification, or absolute predicative ban.",
+      "example_keys": [
+        "compact-modifier",
+        "de-modifier",
+        "most-fundamental"
+      ],
+      "grammar_support_adjudication": "Explicit scoped English instruction and example-specific support are adequate. Empty prerequisites do not presume mastery; support must be taught before practice.",
+      "unresolved_lexical_grammar": []
+    },
+    {
+      "pattern_id": "p000802",
+      "sense_id": "s000406",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "ready_for_scoped_draft": true,
+      "scope": "Supported abstract-root modifier and basis-identification schemas; source classifier metadata retained without counted syntax or physical-root extension.",
+      "example_keys": [
+        "root-of-problem",
+        "trust-as-foundation"
+      ],
+      "grammar_support_adjudication": "Explicit scoped English instruction and example-specific support are adequate. Empty prerequisites do not presume mastery; support must be taught before practice.",
+      "unresolved_lexical_grammar": []
+    },
+    {
+      "pattern_id": "p000803",
+      "sense_id": "s000407",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "ready_for_scoped_draft": true,
+      "scope": "The specifically taught knowledge-denial, going-event nonoccurrence and existence/possession cases; no unrestricted negator substitution or general tense rule.",
+      "example_keys": [
+        "not-know",
+        "event-mei",
+        "event-meiyou",
+        "existence",
+        "possession"
+      ],
+      "grammar_support_adjudication": "Explicit scoped English instruction and example-specific support are adequate. Empty prerequisites do not presume mastery; support must be taught before practice.",
+      "unresolved_lexical_grammar": []
+    },
+    {
+      "pattern_id": "p000804",
+      "sense_id": "s000407",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "ready_for_scoped_draft": true,
+      "scope": "The subject + 根本 + 就 + 是 + identifying noun phrase frame; no direct unrestricted adjective/verb complement or universal 就 requirement.",
+      "example_keys": [
+        "affirmative-identification"
+      ],
+      "grammar_support_adjudication": "Explicit scoped English instruction and example-specific support are adequate. Empty prerequisites do not presume mastery; support must be taught before practice.",
+      "unresolved_lexical_grammar": []
+    },
+    {
+      "pattern_id": "p000805",
+      "sense_id": "s000406",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "ready_for_scoped_draft": true,
+      "scope": "The fixed 从根本上 frame with the two illustrated actions and scoped 要; no arbitrary productive 从…上 substitution.",
+      "example_keys": [
+        "solve-at-root",
+        "change-at-basis"
+      ],
+      "grammar_support_adjudication": "Explicit scoped English instruction and example-specific support are adequate. Empty prerequisites do not presume mastery; support must be taught before practice.",
+      "unresolved_lexical_grammar": []
+    }
+  ],
+  "example_decisions": [
+    {
+      "pattern_id": "p000801",
+      "local_example_key": "compact-modifier",
+      "zh": "这是根本问题。",
+      "en": "This is a fundamental issue.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural complete identification. 根本 is attributive, 问题 means issue/problem, and the context supplies why it is fundamental."
+    },
+    {
+      "pattern_id": "p000801",
+      "local_example_key": "de-modifier",
+      "zh": "我们需要根本的改变。",
+      "en": "We need fundamental change.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural statement of need. 改变 is nominal here, correctly contrasted with its later verbal use; 的 and 需要 are supported."
+    },
+    {
+      "pattern_id": "p000801",
+      "local_example_key": "most-fundamental",
+      "zh": "这是最根本的问题。",
+      "en": "This is the most fundamental issue.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural superlative in the comparison context. 最 and 的 placement and the English highest-degree interpretation align."
+    },
+    {
+      "pattern_id": "p000802",
+      "local_example_key": "root-of-problem",
+      "zh": "问题的根本是缺水。",
+      "en": "The root of the problem is a lack of water.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural abstract root identification. 缺水 is supported as the underlying lack-of-water condition, not misleadingly split into unrelated character senses."
+    },
+    {
+      "pattern_id": "p000802",
+      "local_example_key": "trust-as-foundation",
+      "zh": "信任是根本。",
+      "en": "Trust is the foundation.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural abstract basis predication. 信任 is a noun and cooperation supplies the recoverable basis context."
+    },
+    {
+      "pattern_id": "p000803",
+      "local_example_key": "not-know",
+      "zh": "我根本不知道。",
+      "en": "I have absolutely no idea.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural emphatic denial with recoverable knowledge object. English absolutely no idea preserves categorical force; 不 and 知道 glosses are contextual."
+    },
+    {
+      "pattern_id": "p000803",
+      "local_example_key": "event-mei",
+      "zh": "我根本没去。",
+      "en": "I did not go at all.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural nonoccurrence denial. 去 means go to/attend the contextual meeting; the example does not encode tense through 没 alone."
+    },
+    {
+      "pattern_id": "p000803",
+      "local_example_key": "event-meiyou",
+      "zh": "我根本没有去。",
+      "en": "I did not go at all.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural retained-有 variant with the same event-denial reading. 没有 is glossed as event negation before 去, not possession."
+    },
+    {
+      "pattern_id": "p000803",
+      "local_example_key": "existence",
+      "zh": "这里根本没有水。",
+      "en": "There is no water here at all.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural locative existence denial. 这里 is kept together as here, and 没有 is glossed for existence before 水."
+    },
+    {
+      "pattern_id": "p000803",
+      "local_example_key": "possession",
+      "zh": "我根本没有钱。",
+      "en": "I have no money at all.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural possession denial. 钱 is money, and 没有 is glossed for possession with 我 as possessor."
+    },
+    {
+      "pattern_id": "p000804",
+      "local_example_key": "affirmative-identification",
+      "zh": "他根本就是骗子。",
+      "en": "He is simply a fraud.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural affirmative categorical identification. 骗子 is a noun meaning fraud/deceiver; 就 reinforces the identification rather than negating or adding a manner meaning."
+    },
+    {
+      "pattern_id": "p000805",
+      "local_example_key": "solve-at-root",
+      "zh": "我们要从根本上解决问题。",
+      "en": "We need to solve the problem at its root.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural underlying-basis action. 从 and 上 receive construction-specific support; the complete frame interpretation is taught without literal upward motion."
+    },
+    {
+      "pattern_id": "p000805",
+      "local_example_key": "change-at-basis",
+      "zh": "我们要从根本上改变制度。",
+      "en": "We need to change the system fundamentally.",
+      "decision": "supported_for_scoped_draft",
+      "naturalness": "acceptable_in_supplied_context",
+      "translation_alignment": "acceptable",
+      "contextual_support": "all_segments_reviewed_and_appropriate",
+      "explanation": "Natural fundamental system-change statement. 改变 is verbal and 制度 means the contextual system/institutional arrangement; modal 要 is scoped."
+    }
+  ],
+  "original_finding_resolutions": [
+    {
+      "finding_id": "REVIEW-LEX-507-I01",
+      "affected_ids": [
+        "p000801"
+      ],
+      "status": "resolved",
+      "explanation": "Three explicit examples now teach compact 根本问题, retained 的 in 根本的改变, and 最根本的. English instruction fixes modifier order and separates the forms without a general deletion/degree rule. Supporting 是 identification and 需要 object structure are also explained.",
+      "repair_output_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I02",
+      "affected_ids": [
+        "p000802"
+      ],
+      "status": "resolved",
+      "explanation": "问题的根本是缺水 and 信任是根本 supply complete natural abstract-noun examples, English context, 的 modification and basis-identifying 是 explanations. Classifier metadata remains exact and separate; no counting syntax is taught.",
+      "repair_output_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I03",
+      "affected_ids": [
+        "p000803"
+      ],
+      "status": "resolved",
+      "explanation": "Five complete examples separately teach 不知道, event 没去 and 没有去, existential 没有水 and possessive 没有钱. Target placement, predicate-supplied negation, contextual event time and limits on substitution are explicit. No blanket past/nonpast rule or incomplete 没有 example remains.",
+      "repair_output_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I04",
+      "affected_ids": [
+        "p000804"
+      ],
+      "status": "resolved",
+      "explanation": "The schema now permits only an identifying noun phrase after 是. 他根本就是骗子 is natural in the supplied disagreement context. 根本 / 就 / 是 order and scope, affirmative polarity and bare role-noun identification are explained; 就 is not declared universally obligatory.",
+      "repair_output_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I05",
+      "affected_ids": [
+        "p000805"
+      ],
+      "status": "resolved",
+      "explanation": "Two complete examples teach fixed 从根本上 before 解决问题 and 改变制度. Explanation covers the abstract frame, placement, 要 and verb/object syntax, the verbal use of 改变, and the distinction from categorical-emphasis frames. Arbitrary noun substitution is explicitly outside scope.",
+      "repair_output_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I06",
+      "affected_ids": [
+        "p000801",
+        "p000802",
+        "p000803",
+        "p000804",
+        "p000805"
+      ],
+      "status": "resolved",
+      "explanation": "Both revised author documents route supplied author scaffolds to independent hash-bound recheck and return any further missing material to the original author. No reviewer authoring is requested.",
+      "repair_output_path": [
+        "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/evidence.json",
+        "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/freeze-proposal.json"
+      ]
+    }
+  ],
+  "findings": [],
+  "unresolved_lexical_issues": [],
+  "pronunciation_decisions": [
+    {
+      "pronunciation_id": "pr000207",
+      "decision": "citation_supported_for_draft",
+      "citation_form_numbered": "gen1 ben3",
+      "citation_form_diacritic": "gēnběn",
+      "explanation": "Unchanged citation reading is compatible with all senses. No contextual contour, sandhi, stress or audio approval is inferred."
+    }
+  ],
+  "classifier_adjudication": "CL:個|个[ge4] remains exact dictionary metadata associated editorially with the noun; no free counting syntax or contextual classifier pronunciation is inferred.",
+  "source_editorial_boundary": "The pinned row supports forms, citation pinyin, exact glosses and classifier metadata. Sense grouping, selected common-inventory completeness, grammar, naturalness, contexts, translations and segmented glosses are editorial judgments. No examples are falsely presented as dictionary or corpus attestations; no HSK level, sense frequency, comparative frequency or human approval is inferred.",
+  "external_gates": [
+    {
+      "id": "RECHECK-LEX-507-G01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000507"
+      ],
+      "field": "inherited_delivery_identity_gate",
+      "scope": "lesson_authoring_gate_outside_lexical_acceptance",
+      "evidence": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair-report.json:unresolved_issues[REPAIR-LEX-507-U02]; parent recheck task explicitly preserves the delivery identity blocker.",
+      "explanation": "The pinned repair report records an inherited delivery identity blocker. This focused lexical recheck does not independently resolve that defect or authorize lessons.",
+      "next_action": "Integration owner must resolve and record the delivery identity blocker before lesson authoring; lexical readiness may be recorded separately."
+    }
+  ],
+  "lesson_authoring_allowed": false,
+  "lesson_authoring_blocker": "RECHECK-LEX-507-G01",
+  "next_action": "Integration owner may record this exact hash-bound lexical acceptance and the selected common inventory separately. Resolve the inherited delivery identity gate before lesson authoring. New examples require their own contextual support and ordinary asset review.",
+  "freeze_records_written": false,
+  "human_approval_claimed": false,
+  "publication_approved": false,
+  "assets_authored": false,
+  "author_files_modified": false,
+  "original_review_modified": false,
+  "author_handoff_read": false,
+  "no_external_sources_used": true,
+  "git_access_performed": false,
+  "validation": {
+    "review_json_parse": true,
+    "all_expected_current_output_hashes_match": true,
+    "all_13_examples_reviewed_semantically": true,
+    "all_75_segments_checked_mechanically_and_semantically": true
+  }
+}

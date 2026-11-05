@@ -1,0 +1,124 @@
+{
+  "job_id": "REPAIR-LEX-506-508-5dbb0394",
+  "batch_id": "REPAIR-LEX-506-508-5dbb0394",
+  "role": "lexical_repair",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "high",
+  "actual_runtime_model": null,
+  "runtime_identity_limit": "Exact runtime model and effort are not exposed; frozen configuration is recorded without claiming runtime attestation.",
+  "assignment_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-506-508-5dbb0394/assignment.json",
+  "assignment_sha256": "8812322453d11a6b62f14468695a501ecb8114785f09a351e2ecbee08591e228",
+  "repair_round": 1,
+  "status": "repair_proposed_pending_independent_recheck",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/inputs.json": "1d4a1977a064407bc6b93b95c56478c64a2bf526fb7faa25a6b22830ec376226",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/assignment.json": "7117a5b58a24916af738da24dd45f052aed8f0d4dde34d77c4451f9f86b08fbf",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-506-508-5dbb0394/inputs.json": "a8b742f4b8d0fbbc4692d70807355111d78d67394edc457ad42b95a631098a91",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/lexicon.jsonl": "ef5b15e8e1047e8e336f389e30c9c4dacffce2c92918b79d904b76f3ca95b74b",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/senses.jsonl": "a96d16b2ce9fdf41f2d7d0d28eb759b052b32ba71de1e2254dab2242b5055df6",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/pronunciations.jsonl": "c778c96fc127dea34f3fc5e2925a90969fd74afbc505e6715cfbc3bd5e3b9d6a",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/evidence.json": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/freeze-proposal.json": "c0a95d9e49192be8f88d8acc29eba6b9d161ad748c6d108f01053347b2a57095"
+  },
+  "outputs": {
+    "patterns.jsonl": {
+      "sha256": "14464bd5eba83456af4c26e291b477bb82d5521e7dff2352b445e16bb5503f22",
+      "bytes": 18189
+    },
+    "repair-report.json": {
+      "sha256": "f5114db09fb7733f6b948ead35748913bea70da25271ee6685c9efc8b0f6bf92",
+      "bytes": 29379
+    },
+    "repair.py": {
+      "sha256": "2ba604a6acba0444bc8498c302f91d8d4636fdaafd5ba7b2aba77a5af7f9a03e",
+      "bytes": 16209
+    }
+  },
+  "changed_pattern_ids": [
+    "p000762",
+    "p000763",
+    "p000841"
+  ],
+  "byte_identical_pattern_ids": [
+    "p000761",
+    "p000842"
+  ],
+  "checks": {
+    "python_version": "3.12.14",
+    "all_16_pinned_inputs_match_before_and_after": true,
+    "original_patterns_file_unchanged": true,
+    "unchanged_rows_byte_identical_including_newline": [
+      "p000761",
+      "p000842"
+    ],
+    "changed_revisions": {
+      "p000762": [
+        1,
+        2
+      ],
+      "p000763": [
+        1,
+        2
+      ],
+      "p000841": [
+        1,
+        2
+      ]
+    },
+    "all_five_original_ids_and_order_preserved": true,
+    "source_citations_and_grammar_ids_unchanged": true,
+    "exact_predecessor_hashes_bound": true,
+    "pattern_jsonl_parses": true,
+    "self_review_or_freeze_claimed": false
+  },
+  "unresolved_issues": [
+    {
+      "id": "REPAIR-LEX-506-508-I01",
+      "severity": "major",
+      "affected_ids": [
+        "p000762",
+        "p000763",
+        "p000841"
+      ],
+      "evidence": "Each repaired row contains scaffold_rules.local_grammar_exception with status proposed_pending_independent_review. This author repair cannot supply independent acceptance.",
+      "next_action": "Lead must freeze a new independent recheck packet bound to the exact repaired file hash; obtain reviewer judgment on these three rows before any use."
+    },
+    {
+      "id": "REPAIR-LEX-506-508-I02",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000508"
+      ],
+      "evidence": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json: husband/neutral-tone concern remains unresolved for whole-entry completion; current objective is man with nan2 ren2 only.",
+      "next_action": "Preserve the unresolved whole-entry dependency; add no husband or nan2 ren5 claims without separately permitted evidence and any necessary centrally allocated IDs."
+    },
+    {
+      "id": "REPAIR-LEX-506-508-I03",
+      "severity": "minor",
+      "affected_ids": [
+        "p000841",
+        "pr000197",
+        "pr000217"
+      ],
+      "evidence": "Pinned pronunciation records and p000841 citation-tone constraint are unchanged; numeric pinyin does not settle contextual phonetics or audio.",
+      "next_action": "Keep contextual pronunciation unresolved for separate review; do not infer neutral-tone changes from this grammar repair."
+    }
+  ],
+  "research_handoff_only": true,
+  "lesson_authoring_authorized": false,
+  "next_action": "Lead: freeze exact output hashes in an independent repair-recheck envelope. Preserve original immutable outputs, whole-entry 男人 dependencies and delivery-identity block; do not begin lesson authoring from this handoff."
+}
