@@ -30,7 +30,10 @@
   ],
   "properties": {
     "version": {
-      "const": "1.0"
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
     },
     "assignment_id": {
       "type": "string",
@@ -339,6 +342,10 @@
         },
         "token_sha256": {
           "$ref": "#/$defs/hash"
+        },
+        "claim_release_id": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -450,6 +457,70 @@
           }
         }
       }
+    },
+    "asset_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "revision",
+          "content_sha256",
+          "assignment_path",
+          "assignment_sha256",
+          "source_path",
+          "source_sha256"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "assignment_path": {
+            "$ref": "#/$defs/path"
+          },
+          "assignment_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "source_path": {
+            "$ref": "#/$defs/path"
+          },
+          "source_sha256": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    },
+    "lexical_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "review_path",
+          "assignment_path",
+          "assignment_sha256"
+        ],
+        "properties": {
+          "review_path": {
+            "$ref": "#/$defs/path"
+          },
+          "assignment_path": {
+            "$ref": "#/$defs/path"
+          },
+          "assignment_sha256": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -494,5 +565,47 @@
         "minLength": 1
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "1.1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "asset_provenance",
+          "lexical_provenance"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "1.0"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "asset_provenance"
+              ]
+            },
+            {
+              "required": [
+                "lexical_provenance"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

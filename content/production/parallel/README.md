@@ -1,6 +1,6 @@
-# Mandarin parallel production release v1
+# Mandarin parallel production release v2
 
-This is a draft coordination release, not a learner publication. No vocabulary is authored by setup. Use **one exact full `RELEASE_COMMIT`** for every worker, not the moving integration branch. `release.json` pins sources, specifications, policies, validators, tooling, components and exemplar revisions. `inspection.json` records current Pages verification, repository authority, branch heads and application contract gaps. The setup baseline is PR #58 at `601501d7b36c56d27f71d05b78fbf75d38d139ba`; PR #57 is historical only.
+This is protocol 1.1.0, the independently reviewed correction for PR #62. It is a draft coordination release, not a learner publication. See [MIGRATION.md](MIGRATION.md) before resuming an existing run. The source release is `4b74a99aa07b5ddd8ff6ea357b440bb352835ad8`; original allocation manifests, reservations and frozen inputs remain byte-identical. No vocabulary is authored by setup. Use **one exact full `RELEASE_COMMIT`** for every worker, not the moving integration branch. `release.json` pins sources, specifications, policies, validators, tooling, components and exemplar revisions. `inspection.json` records current Pages verification, repository authority, branch heads and application contract gaps. The setup baseline is PR #58 at `601501d7b36c56d27f71d05b78fbf75d38d139ba`; PR #57 is historical only.
 
 ## Allocated scope
 
@@ -13,7 +13,7 @@ This is a draft coordination release, not a learner publication. No vocabulary i
 | range-e000516-e000520 | e000516..e000520 | 516–518, 519–520 |
 | range-e000521-e000525 | e000521..e000525 | 521–523, 524–525 |
 
-These are IDs, not frequency ranks. All 34 entries exist in the selected 3,000-entry corpus, with source evidence and unresolved whole-entry inventories. None had canonical taught senses, pronunciations, patterns, target assets, or conflicting production jobs when inspected. The old queue's leases are released. Allocated means eligible to claim for lexical research; it does **not** mean a sense has been approved for authoring.
+These are IDs, not frequency ranks. All 34 entries exist in the selected 3,000-entry corpus, with source evidence and unresolved whole-entry inventories. At the original allocation inspection, none had canonical taught senses, pronunciations, patterns or target assets. Subsequent worker checkpoints and active ownership are preserved; the remote ledger is authoritative now. The old queue's leases are released. Allocated means eligible to claim for lexical research; it does **not** mean a sense has been approved for authoring.
 
 Each entry has explicit disjoint pools of 20 sense IDs, 40 pattern IDs, 10 pronunciation IDs, and 100 asset/family IDs per type. The exact lists and entry subpools in `reservations.json` are authoritative. Existing reservations, including unused ones, remain reserved. A local worker may choose only within its entry subpool. It must never compute a global next ID. Pool exhaustion is an **allocation dependency**: retain every supported sense, record blocked IDs and requested capacity, and wait for a coordinator's additive versioned amendment. Old assignment hashes remain historical evidence; never repin a consumed job.
 
@@ -60,11 +60,11 @@ Copy `run_id` from your identity and `sha` from the snapshot. Keep the token pri
 ```sh
 python content/production/parallel/claims.py --repo . update claim \
   --expected-sha OBSERVED_OWNERSHIP_SHA \
-  --release-id mandarin-parallel-20261105-v1 --run-id YOUR_RUN_ID \
+  --release-id mandarin-parallel-20261105-v2 --run-id YOUR_RUN_ID \
   --token-file /tmp/WORKER-identity.json --assignment-id ASSIGNMENT_ID
 ```
 
-The tool derives the full entries from `assignments.json`. Read back the ledger and retain the returned claim commit. A rejected CAS is a conflict: read again and inspect the owner; never blindly retry or overwrite. A token proves a cooperating run's ownership; every writer still shares the existing GitHub account. The repository's protection entitlement is unresolved (issue #5); no per-agent server ACL or independent GitHub approval is claimed. Do not use raw branch rewrites, delete the ownership branch, or bypass the protocol.
+The tool derives the full entries from the unchanged v1 `assignments.json`, with v2 authorization through the pinned `migration.json`. Existing active claims retain their original release ID and must continue to use that ID for transitions; see MIGRATION.md. Read back the ledger and retain the returned claim commit. A rejected CAS is a conflict: read again and inspect the owner; never blindly retry or overwrite. A token proves a cooperating run's ownership; every writer still shares the existing GitHub account. The repository's protection entitlement is unresolved (issue #5); no per-agent server ACL or independent GitHub approval is claimed. Do not use raw branch rewrites, delete the ownership branch, or bypass the protocol.
 
 For every transition first take a fresh snapshot and pass its exact SHA. Use `update transition --expected-state claimed --target-state working`, then `working → delivered --delivery-sha256 DELIVERY_JSON_SHA256`; the other arguments remain identical. Hash the exact final delivery.json before that transition. The remote owner binds this hash with its token; the coordinator verifies it without receiving the secret. `delivered → working` is allowed for a requested repair and clears the old delivered hash. Any package change requires a fresh owner-authorized delivered transition. `delivered → integrated` occurs only after the coordinator verifies the actual integration commit. `update release --expected-state integrated` relinquishes ownership. A stopped incomplete run may release from its actual state only after preserving handoff evidence. Stopping does not clear ownership automatically.
 
@@ -72,7 +72,7 @@ After a crash, verify the remote ledger, exact run/token/scope and output hashes
 
 ## Delivery and isolated validation
 
-The exact format is [FORMAT.md](FORMAT.md) and [delivery.schema.json](delivery.schema.json). A package is `delivery.json` plus `files/<original-repository-relative-path>`. Own only `content/staging/parallel/<assignment>/<run>/`. Preserve immutable input packets, actual author/reviewer identities, independent review reports, blind answers and subsequent key reveal, predecessor revisions, local annotations and contextual decisions. All dependencies and file bytes are hashed. Review acceptance always binds the current revision and content hash. A corrected annotation is a revision, not a reason to reuse stale acceptance.
+The exact format is [FORMAT.md](FORMAT.md) and [delivery.schema.json](delivery.schema.json). A package is `delivery.json` plus `files/<original-repository-relative-path>`. Own only `content/staging/parallel/<assignment>/<run>/`. Use manifest version `1.1` for new or migrated multi-author work. Preserve immutable input packets, actual author/reviewer identities, independent review reports, blind answers and subsequent key reveal, predecessor revisions, local annotations and contextual decisions. Bind every asset revision to its actual frozen author or repair assignment, and lexical review history to its actual lexical author and repair assignments. The package `author_identity` is a compatibility label, not the source of v1.1 review independence. See FORMAT.md. Use the versioned nested packet helper documented in [PACKETS.md](PACKETS.md); the historical helper remains untouched. All dependencies and file bytes are hashed. Review acceptance always binds the current revision and content hash. A corrected annotation is a revision, not a reason to reuse stale acceptance.
 
 Do not edit aggregate lexicons, the global ID registry, acceptance ledger, family manifest, scope, shards or corpus reports. Supply lexical JSONL deltas and asset JSONL using the existing schemas. Historical embedded content-relative references stay byte-identical; the package inventory addresses their repository-relative locations.
 
