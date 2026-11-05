@@ -1,6 +1,6 @@
 # Final user-requested checkpoint — e000501..e000505
 
-The current content round is finished. Production has stopped; submission is being finalized. No further objectives or entries were opened after the stop instruction.
+The current content round is finished. Execution has stopped. The content checkpoint is pushed and ownership is closed. No further objectives or entries were opened after the stop instruction.
 
 Range: e000501具有 (source rank521), e000502学 (522), e000503实现 (523), e000504怎样 (524), e000505据 (525).
 
@@ -20,7 +20,7 @@ The blocker is independently reproduced in `range501v2-e5a16837-lineage-path-pro
 
 Final validation: `v2/validation-user-stop-s000305-quarantine-v2.json` has no errors. Aggregate batch checks pass. Startup receipts retain 66 protocol tests,118 existing checks, materialization and source verification. All126 original historical files remain byte-identical. The first full39 package is retained as a failed diagnostic. The first quarantine package is superseded because its filtered graph omitted a known transitive exposure exclusion; only the final hash above is submitted.
 
-Ownership will be bound with a fresh working→delivered transition to the exact manifest hash, then released from delivered under the documented stopped-incomplete-run procedure after this handoff is pushed. See `v2/FINAL-SUBMISSION.json` and the final ownership receipt for observed final state. All workers are reconciled and no worker remains active.
+Ownership is released, with last state delivered. The exact manifest hash was bound by owner-authorized transition `0877017ee4e3f6bfb73b7c8f8dcfa3de2fe61d7f`, then released at `eec1b22884b130cf28969d01ec36a096ed405468` after content commit `a07eb95ccc913b60ebbd9e53b571859226954afe` and this handoff were pushed. The initial claim commit remains `029f2fdac8673fd31b25d3bf2891d9cb96c2c03e`. See `v2/FINAL-SUBMISSION.json` and `v2/ownership-released-final.json`. All workers are reconciled; no worker, job or ownership lease remains active. Execution has stopped and nothing continues in the background.
 
 Restart only after a new user instruction. Reload the final manifest, final submission, indices, ledger and exact-release MIGRATION/FORMAT/PACKETS instructions. Inspect current canonical state and the remote ownership ledger. Reclaim only this released run/token with a fresh CAS and preserve the new initial claim receipt; conflicting owner/lost secret requires coordinator recovery. Do not restore old work or silently repin a release. Resolve or retain the five quarantined records, then resume s000306 using fresh bounded author/reviewer jobs.
 
