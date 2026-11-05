@@ -172,6 +172,8 @@ def prepare(frozen, current, package, output, *, claims, delivery, remote, relea
     if errors:
         raise ValueError('invalid delivery: ' + '; '.join(errors))
     aid = manifest['assignment_id']
+    import release_compat
+    claim_release_id = release_compat.claim_release(frozen, manifest) if manifest.get('ownership') else release_id
     reservations = json.loads(safe_path(frozen, 'content/production/parallel/reservations.json').read_bytes())
     matches = [r for r in reservations['reservations'] if r['assignment_id'] == aid]
     if len(matches) != 1:
@@ -180,7 +182,7 @@ def prepare(frozen, current, package, output, *, claims, delivery, remote, relea
     def owned():
         sha, ledger = claims.read_snapshot(current, remote)
         verify_lock(ledger, release_id, lock_run_id, lock_token, claims)
-        claims.verify_claim(ledger, aid, release_id, claim_run_id, claim_token, 'delivered', reservation['entry_ids'], expected_delivery_sha256=digest((package/'delivery.json').read_bytes()))
+        claims.verify_claim(ledger, aid, claim_release_id, claim_run_id, claim_token, 'delivered', reservation['entry_ids'], expected_delivery_sha256=digest((package/'delivery.json').read_bytes()))
         if manifest.get('ownership') and ledger['claims'][aid]['token_sha256'] != manifest['ownership']['token_sha256']:
             raise ValueError('delivery token hash does not match owner')
         return sha
@@ -195,7 +197,7 @@ def prepare(frozen, current, package, output, *, claims, delivery, remote, relea
     verify_lexical_freezes(package, frozen, manifest)
     start_ownership = owned()
     if ownership is not None:
-        verify_claim_history(current, remote, ownership['claim_commit'], start_ownership, claims, aid, release_id, claim_run_id, claim_token, reservation['entry_ids'], token_sha256=ownership['token_sha256'])
+        verify_claim_history(current, remote, ownership['claim_commit'], start_ownership, claims, aid, claim_release_id, claim_run_id, claim_token, reservation['entry_ids'], token_sha256=ownership['token_sha256'])
     # Shared append-only tables are reconciled below. All other frozen inputs
     # are semantic dependencies and must still be byte-identical.
     shared = {'content/data/' + x + '.jsonl' for x in ('lexicon', 'senses', 'patterns', 'pronunciations')}

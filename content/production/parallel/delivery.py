@@ -81,8 +81,12 @@ def validate(package, repo):
         release = load(repo, CONTROL + 'release.json')
         assignments = load(repo, CONTROL + 'assignments.json')
         reservations = load(repo, CONTROL + 'reservations.json')
-        if any(x.get('release_id') != release.get('release_id') or x.get('protocol_version') != '1.0.0' for x in (release, assignments, reservations)):
-            fail('control release/protocol mismatch')
+        import release_compat
+        try:
+            release_compat.controls(repo, release, assignments, reservations)
+            release_compat.claim_release(repo, manifest)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            fail(str(exc))
         aid = manifest['assignment_id']
         if manifest['ownership']['release_id'] != release.get('release_id'):
             fail('ownership release mismatch')

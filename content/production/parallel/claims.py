@@ -160,8 +160,19 @@ def mutate(repo, remote, operation, *, expected_sha, **kwargs):
     if operation == 'claim':
         manifest_path = kwargs.pop('assignments', 'content/production/parallel/assignments.json')
         manifest = json.loads(_repo_file(repo, manifest_path).read_text(encoding='utf8'))
-        if not isinstance(manifest, dict) or manifest.get('release_id') != kwargs.get('release_id') or not isinstance(manifest.get('assignments'), list):
+        if not isinstance(manifest, dict) or not isinstance(manifest.get('assignments'), list):
             raise ValueError('assignment manifest release mismatch or invalid manifest')
+        if manifest.get('release_id') != kwargs.get('release_id'):
+            # A new execution release consumes the original allocation without
+            # repinning any consumed assignment or editing active ownership.
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('claim_release_compat', Path(__file__).with_name('release_compat.py'))
+            compat = importlib.util.module_from_spec(spec); spec.loader.exec_module(compat)
+            release, assigned, _, allowed = compat.load_controls(repo)
+            if (manifest_path != 'content/production/parallel/assignments.json'
+                    or kwargs.get('release_id') != release['release_id']
+                    or manifest != assigned or manifest.get('release_id') not in allowed):
+                raise ValueError('assignment manifest release mismatch or unauthorized migration')
         matches = [x for x in manifest['assignments'] if isinstance(x, dict) and x.get('assignment_id') == kwargs.get('assignment_id')]
         if len(matches) != 1 or not isinstance(matches[0].get('entry_ids'), list) or not matches[0]['entry_ids']:
             raise ValueError('assignment missing or ambiguous in manifest')

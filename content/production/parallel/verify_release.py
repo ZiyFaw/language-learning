@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import release_compat
 
 CONTROL = Path('content/production/parallel')
 KEYS = ('sense_ids', 'pattern_ids', 'pronunciation_ids', 'asset_ids', 'family_ids')
@@ -31,9 +32,10 @@ def verify(root):
     release = read(root / CONTROL / 'release.json')
     assignment_doc = read(root / CONTROL / 'assignments.json')
     pools = read(root / CONTROL / 'reservations.json')
-    require(release['protocol_version']=='1.0.0','unsupported protocol')
-    for doc in (assignment_doc,pools):
-        require(doc['release_id']==release['release_id'],'release ID mismatch')
+    try:
+        release_compat.controls(root, release, assignment_doc, pools)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(str(exc))
     pins(release['input_hashes'])
     require(release['initial_scope']=={'listening_per_entry':3,'reading_per_entry':3,'listening_per_sense':3,'reading_per_sense':3,'speaking_per_sense':3,'writing_per_sense':3,'introduction_per_sense':1},'initial quotas changed')
     reserve = release['full_runtime_reserves']
