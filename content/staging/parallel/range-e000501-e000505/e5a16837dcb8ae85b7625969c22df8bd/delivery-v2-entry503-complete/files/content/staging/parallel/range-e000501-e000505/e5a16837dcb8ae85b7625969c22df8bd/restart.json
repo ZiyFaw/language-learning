@@ -1,0 +1,20 @@
+{
+  "state": "blocked",
+  "dependency": "IDENTITY-001 common author provenance resolution",
+  "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "commands": [
+    "git clone --branch content/mandarin-e000501-e000505-e5a16837 https://github.com/ZiyFaw/language-learning.git /workspace/mandarin-501-505-resume",
+    "cd /workspace/mandarin-501-505-resume",
+    "python3.12 -m venv /tmp/mandarin-501-505-resume-venv",
+    "/tmp/mandarin-501-505-resume-venv/bin/python -m pip install -r content/requirements.txt",
+    "/tmp/mandarin-501-505-resume-venv/bin/python content/tools/materialize.py",
+    "/tmp/mandarin-501-505-resume-venv/bin/python content/production/parallel/verify_release.py",
+    "/tmp/mandarin-501-505-resume-venv/bin/python content/production/parallel/delivery.py content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/delivery --repo .",
+    "/tmp/mandarin-501-505-resume-venv/bin/python content/production/parallel/claims.py --repo . snapshot",
+    "Read HANDOFF.md, job-state.json, protocol-adjudication.json and ownership-final.json under the run directory. Do not mutate while another run holds these entries. Obtain common IDENTITY-001 resolution; preserve the immutable release and record reconciliation. Use documented claims recovery if the private token is unavailable; otherwise verify the released run and claim the same frozen assignment with its original run/token before resuming. Fresh snapshot SHA is mandatory.",
+    "Finish cohort 501–503 using exact reviewed freezes, reserved IDs, shared objective/family plans and bounded authors/reviewers. Only then open 504–505. Rebuild a new delivery revision after actual writing and reviews; do not treat this evidence-only manifest as integration-ready."
+  ],
+  "ownership_note": "Final ownership state will be recorded separately after durable checkpoint push; inspect exact latest remote claim, never infer availability from elapsed time. Token stays outside repository.",
+  "private_identity_location_on_original_workspace": "/tmp/mandarin-501-505-identity.json",
+  "historical_inputs_must_not_be_repinned": true
+}

@@ -109,25 +109,28 @@ def objective(freeze_path, eid, sid, situations):
     packet_path=V/'objectives'/(sid+'.json');save(packet_path,packet)
     return packet_path
 
-def author_job(packet_path, modality, job_suffix=''):
+def author_job(packet_path, modality, job_suffix='', reasoning_effort=None):
     obj=load(packet_path);plan=load(C/obj['family_plan']);freeze=C/obj['frozen_lexical_packet']
     kinds=['listening','reading'] if modality=='receptive' else [modality]
     allocation=[x for x in plan['assets'] if x['type'] in kinds]
     jid='range501v2-e5a16837-'+obj['sense']['id']+'-'+modality+job_suffix
     d=B/jid;d.mkdir(exist_ok=False)
-    model='gpt-6.1-sol';effort='high' if modality in ('speaking','writing') else 'medium'
+    model='gpt-6.1-sol';effort=reasoning_effort or ('high' if modality in ('speaking','writing') else 'medium')
     examples=[development(k) for k in kinds]
     pinned=[packet_path,C/obj['family_plan'],freeze,*examples]
+    if obj.get('recognized_compound_evidence'):
+        pinned.append(C/obj['recognized_compound_evidence']['path'])
     for name in ['schemas/contract.md','schemas/asset.schema.json','manifests/sources.json','manifests/foundation.json','tools/validate.py','production/author-policy-0.4.md','production/components/receptive-directions-v1.json']:
         pinned.append(C/name)
     prompt=(f'Author exactly {len(allocation)} {modality} assets for {obj["canonical_form"]} {obj["entry_id"]}/{obj["sense"]["id"]}, using the assigned IDs, families and distinct planned situations below. Read the compact shared objective and family plan, pertinent schema/contract and author-policy sections, and development examples (structure only). Return semantic assets.jsonl plus handoff.json. Coordinator supplies annotation, offsets and derived metrics in a separate assembled file. Do not self-review or touch historical/shared files. '
-            'Preserve every selected pattern with actual realized coverage across this modality; list only realized pattern IDs per asset. No unsupported senses, traditional substitution, HSK guesses or assumed learner knowledge. '
+            'Preserve every selected pattern with actual realized coverage across this practice modality; list only realized pattern IDs per asset. An introduction introduces a selected supported pattern, while the four practice modalities collectively receive the full pattern plan. No unsupported senses, traditional substitution, HSK guesses or assumed learner knowledge. '
             'Supply concise asset-local author_support_glosses for unfamiliar/unranked Chinese words including all Chinese questions/options/prompts. Prefer natural low-load vocabulary; avoid name-label ambiguity. Add explicit field/occurrence annotation_overrides only where contextual segmentation needs it, never evidence/turn mirrors. '
             'Receptive: use exact pinned direction component, 3 A/B/C equivalent bilingual questions each, unique exact evidence quotes, plausible distractors, varied keys. At least one question must require target meaning without redundant paraphrase/named-pair shortcut. Listening 45–90 Han, reading 50–110 Han. Natural spoken turns; canonical newline-joined text; 180 Han/minute; audio not_produced. '
             'For the target-dependent question, alternatives should share the relevant subject/object but differ in the target semantic relation, so noun matching does not solve it. Do not supply the scored relation through a redundant plot cue or pre-answer grammar scaffold. Support unfamiliar surrounding language without giving the target answer. '
             'Speaking: 3 genuinely distinct briefs, equivalent bilingual situation facts, proactive opening, >=3 fresh elicitation opportunities, no complete desired response before attempt; Chinese models/corrections hidden until elicitation; application owns counters/termination and corrected repetition is assisted. '
             'Writing: 3 tasks require a reason/explanation/comparison/justification; separate content and target usage 0–2, missing reason content0, thin reason1; no third grammar score; hidden post-submission reference equals text. '
             'Introduction: one natural example with pinyin/translation, usage/pronunciation notes; exposure is not mastery. '
+            'Before handoff, check that every local glossary surface occurs in actual Chinese learner fields, has one nonconflicting contextual gloss, and does not accidentally make the assessed target answer visible. Inspect actual field and occurrence boundaries, including numeral plus classifier/time units, possessive particles, sequential adverbs and verb complements; do not infer correctness from longest dictionary matching or apply blanket replacements. '
             'Return checks and scenario summaries for cross-modal family review. No workers may be spawned.')
     a={'job_id':jid,'batch_id':jid,'role':modality+'_author','model':model,'reasoning_effort':effort,'worker_identity':RUN+'-'+jid,
        'dataset_version':'zh-Hans-en-3000-0.1.0','source_manifest_version':'sources-0.1.0','schema_version':'0.1.0','prompt_version':'production-envelope-0.2.0','validator_version':sha(R/'tools/validate.py'),
@@ -193,6 +196,50 @@ def register_source(source, assignment):
         index['records'].append(item);existing[key]=item
     index['updated_at']=now();save(path,index)
 
+def narrow_annotation_repair(jid, source, source_assignment, review, overrides_by_id):
+    """Apply only explicit reviewed occurrence fixes; preserve exact ancestry."""
+    sys.path.insert(0,str(R/'tools'))
+    import production_queue
+    ids=set(overrides_by_id)
+    original={a['id']:a for a in rows(source) if a['id'] in ids}
+    assert set(original)==ids
+    d=B/jid;d.mkdir()
+    # Reuse already retained predecessor paths. Otherwise extract exact selected
+    # JSONL lines so a carried current record cannot duplicate a lineage record.
+    known={}
+    for binding in load(V/'asset-index.json')['records']:
+        a=next(x for x in rows(C.parent/binding['source_path']) if x['id']==binding['asset_id'] and x['revision']==binding['revision'])
+        if a['revision']>1:
+            known[(a['id'],a['revision']-1)]=a['lineage']['predecessor_source']
+    missing={aid for aid,a in original.items() if (aid,a['revision']) not in known}
+    if missing:
+        predecessor=d/'predecessors.jsonl'
+        predecessor.write_text(''.join(line for line in source.read_text().splitlines(keepends=True) if json.loads(line)['id'] in missing))
+        for aid in missing:known[(aid,original[aid]['revision'])]='content/'+cr(predecessor)
+        save(d/'predecessor-extraction.json',{'source':'content/'+cr(source),'source_sha256':sha(source),'subset':'content/'+cr(predecessor),'subset_sha256':sha(predecessor),'method':'Exact original JSONL line extraction, without rewriting the original producing source','created_at':now()})
+    job=copy.deepcopy(load(source_assignment))
+    job.update(job_id=jid,batch_id=jid,role='reviewed_occurrence_annotation_repair',model='deterministic-python-3.12',reasoning_effort='deterministic',worker_identity=RUN+'-coordinator',allocated_asset_ids=sorted(ids),pattern_ids=sorted({p for a in original.values() for p in a['pattern_ids']}),owned_paths=[cr(d)+'/'],handoff_path=cr(d/'handoff.json'),created_at=now(),state='repair',repair_count=job.get('repair_count',0)+1,
+               task='Apply only the exact occurrence overrides supplied by the independent report. Preserve all learner strings and existing valid overrides. Increment the affected records and bind actual immediate predecessor path/file/content hashes. Coordinator annotation and validation precede a fresh actual reviewer check; no approval is manufactured.')
+    if 'allocation' in job:job['allocation']=[x for x in job['allocation'] if x['asset_id'] in ids]
+    job['required_outputs']={'assets.jsonl':len(ids),'handoff.json':1}
+    pins={source,source_assignment,review,*[C.parent/known[(aid,a['revision'])] for aid,a in original.items()]}
+    for p in pins:job['input_hashes'][cr(p)]=sha(p)
+    production_queue.validate_envelope(job);production_queue.verify_hashes(C,job['input_hashes']);save(d/'assignment.json',job)
+    output=[]
+    for aid,old in original.items():
+        a=copy.deepcopy(old);a['revision']+=1
+        for k in ['tokens','field_annotations','supporting_entry_ids','required_known_vocabulary','frequency_support_exceptions','glossed_exceptions','difficulty','review_refs']:a.pop(k,None)
+        for override in overrides_by_id[aid]:
+            override=copy.deepcopy(override);override['review_reference']='content/'+cr(review)
+            a.setdefault('annotation_overrides',[]).append(override)
+        predecessor=C.parent/known[(aid,old['revision'])]
+        a['lineage'].update(supersedes=f"{aid}@{old['revision']}",predecessor_source='content/'+cr(predecessor),predecessor_source_sha256=sha(predecessor),predecessor_content_sha256=production_queue.content_hash(old),repair_job_id=jid,repair_operator=job['worker_identity'],repair_method='Exact independent-review occurrence annotation correction; learner text unchanged')
+        assert a['payload']==old['payload'] and a['text']==old['text'] and a['instructions']==old['instructions']
+        output.append(a)
+    write_rows(d/'assets.jsonl',output)
+    save(d/'handoff.json',{'job_id':jid,'actual_contributor':job['worker_identity'],'input_hashes':job['input_hashes'],'source_sha256':sha(d/'assets.jsonl'),'learner_strings_unchanged':True,'review_pending':True,'created_at':now()})
+    return assemble(jid)
+
 def prepare_review(jid, suffix='review', source_name='assets-annotated.jsonl', report_name='mechanical-preflight.json'):
     d=B/jid; source=d/source_name; job=load(d/'assignment.json')
     report=load(d/report_name)
@@ -248,3 +295,14 @@ def record_review(report_path):
         assert not any(x['path']==receipt['path'] for x in index['reports'])
         index['reports'].append(receipt);save(indexpath,index)
     return {'reviewed':len(current),'accepted':len(accepted),'changes_required':len(current)-len(accepted)}
+
+def reveal_review(jid, actual_answer_sha256):
+    """Reveal only after a real worker's saved blind answers are hash-bound."""
+    d=B/jid;trusted=load(V/'trusted'/(jid+'.json'));answers=d/'answers_A.json'
+    assert sha(d/'assignment.json')==trusted['assignment_sha256']
+    assert sha(answers)==actual_answer_sha256
+    save(V/'trusted'/(jid+'-phase-a.json'),{'assignment_sha256':trusted['assignment_sha256'],'answers_path':cr(answers),'answers_sha256':actual_answer_sha256,'preserved_before_reveal_at':now()})
+    r=subprocess.run([sys.executable,str(R/'production/parallel/production_packets.py'),'--root',str(C),'--write','reveal',cr(d/'assignment.json'),trusted['assignment_sha256'],'--answers-sha256',actual_answer_sha256],capture_output=True,text=True)
+    assert r.returncode==0,r.stderr
+    event(jid,'independent_review',lease_state='phase_B_prepared',phase_A_sha256=actual_answer_sha256)
+    return {n:sha(d/n) for n in ['phase-B-assignment.json','phase-B-inputs.json','keys_B.json']}

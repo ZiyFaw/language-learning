@@ -1,0 +1,127 @@
+{
+  "job_id": "range501v2-e5a16837-s000305-receptive-duration-review",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-receptive-duration-review",
+  "runtime_reviewer": "/root/v2_review305_receptive",
+  "status": "terminated_phase_A_boundary_breach",
+  "recorded_at": "2026-11-05T07:16:07.619389+00:00",
+  "assignment_path": "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-review/assignment.json",
+  "assignment_sha256": "5becda9c71db26c6abe7ea995b397fc76e825d2718c0bb85cc5369e1b2914f27",
+  "blind_input_path": "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-review/inputs.json",
+  "blind_input_sha256": "191327f8991e0d81fc7db682a97f777ab494365035ced1802f94d192e6467ddb",
+  "exposure": {
+    "method": "Tool output printed full UTF-8 contents of assignment.json and inputs.json in the initial hash-and-read command.",
+    "all_assignment_fields_exposed": [
+      "job_id",
+      "batch_id",
+      "role",
+      "model",
+      "reasoning_effort",
+      "worker_identity",
+      "dataset_version",
+      "source_manifest_version",
+      "schema_version",
+      "prompt_version",
+      "validator_version",
+      "input_hashes",
+      "entry_ids",
+      "sense_ids",
+      "pronunciation_ids",
+      "pattern_ids",
+      "allocated_asset_ids",
+      "required_outputs",
+      "lexical_packet",
+      "evidence_excerpts",
+      "allowed_vocabulary_reference",
+      "grammar_prerequisites",
+      "scaffold_rules",
+      "development_examples",
+      "owned_paths",
+      "validation_commands",
+      "explicit_exclusions",
+      "handoff_path",
+      "unresolved_issue_format",
+      "task",
+      "allocation",
+      "execution_release_commit",
+      "created_at",
+      "state",
+      "attempts",
+      "repair_count",
+      "reserved_id_fields",
+      "source_hashes",
+      "product_policy"
+    ],
+    "unsafe_inline_assignment_fields": [
+      "evidence_excerpts",
+      "allocation"
+    ],
+    "unsafe_inline_detail": "evidence_excerpts exposed the CC-CEDICT 学 line and provenance hash; allocation exposed six situation summaries, pattern IDs, and intended study/acquisition/evaluation distinctions. Some task/product-policy text also described the intended review targets.",
+    "author_or_source_files_opened": false,
+    "keys_or_answer_evidence_opened": false,
+    "other_content_files_opened": [],
+    "format_only_code_access": [
+      "Immutable production/parallel/production_packets.py: rg for answers_A, blind_input_sha256, ambiguity, question_id, phase_A; sed lines 265–322 to inspect answer validation schema.",
+      "Immutable tools/production_queue.py: rg with the same format-only search; no matching output."
+    ],
+    "runtime_skill_read": "c4/cloud-environment-runtime",
+    "environment_status_called": true
+  },
+  "preserved_real_answers": {
+    "path": "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-review/answers_A.json",
+    "sha256": "7c33070678d1765421c15c37bf27b2169d1c588ccdf703127bc0f3394121c21c",
+    "asset_count": 6,
+    "question_count": 18,
+    "answer_ids_by_asset": {
+      "a-000502-listening-001": {
+        "q1": "B",
+        "q2": "A",
+        "q3": "C"
+      },
+      "a-000502-listening-002": {
+        "q1": "C",
+        "q2": "B",
+        "q3": "B"
+      },
+      "a-000502-listening-003": {
+        "q1": "A",
+        "q2": "C",
+        "q3": "B"
+      },
+      "a-000502-reading-001": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "A"
+      },
+      "a-000502-reading-002": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "A"
+      },
+      "a-000502-reading-003": {
+        "q1": "C",
+        "q2": "A",
+        "q3": "B"
+      }
+    },
+    "contains_reasoning_and_ambiguity": true,
+    "blind_integrity_claimed": false
+  },
+  "finding": {
+    "id": "phase-a-routing-boundary-breach",
+    "severity": "blocking",
+    "affected_ids": [
+      "a-000502-listening-001",
+      "a-000502-listening-002",
+      "a-000502-listening-003",
+      "a-000502-reading-001",
+      "a-000502-reading-002",
+      "a-000502-reading-003"
+    ],
+    "evidence": "The initial read printed the complete assignment.json, rather than selecting safe routing metadata. Its inline evidence_excerpts (dictionary line for 学) and allocation entries (six author situation summaries and intended patterns/semantic distinctions) became visible before the blind solve. All remaining envelope fields were also printed. No answer key, source asset, annotated asset, development example, or prior answer example was opened.",
+    "next_action": "Terminate this assignment without Phase B or acceptance; dispatch a new reviewer under a fresh helper-generated job with a safe routing projection and blind learner input only before reveal."
+  },
+  "phase_B_performed": false,
+  "accepted_asset_ids": [],
+  "human_approval": "pending",
+  "audio_or_publication_performed": false
+}
