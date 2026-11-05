@@ -69,6 +69,95 @@ class DeliveryTests(unittest.TestCase):
         (self.pkg / 'delivery.json').write_bytes(encode(self.m))
         return delivery.validate(self.pkg, self.repo)
 
+    def replace(self, path, kind, value):
+        self.m['files'] = [f for f in self.m['files'] if f['path'] != path]
+        self.add(path, kind, value)
+
+    def v11(self):
+        self.m.update(version='1.1', asset_provenance=[], lexical_provenance=[])
+        root = 'content/staging/parallel/a/run/'
+        report_path = root + 'frozen/review.json'
+        report = json.loads((self.pkg / 'files' / report_path).read_bytes())
+        report['author_job'] = 'lexical'
+        self.replace(report_path, 'evidence', encode(report))
+        freeze_path = root + 'frozen/lexical.json'
+        freeze = json.loads((self.pkg / 'files' / freeze_path).read_bytes())
+        freeze['review_sha256'] = hashlib.sha256(encode(report)).hexdigest()
+        self.replace(freeze_path, 'evidence', encode(freeze))
+        author_path = root + 'author.json'
+        job = {'job_id': 'asset-job', 'worker_identity': 'asset-author', 'allocated_asset_ids': ['a1'], 'input_hashes': {freeze_path: hashlib.sha256(encode(freeze)).hexdigest()}}
+        self.replace(author_path, 'evidence', encode(job))
+        lexical_path = root + 'lexical-job.json'
+        sense_path = self.m['lexical_deltas']['senses']
+        lexjob = {'job_id': 'lexical', 'worker_identity': 'lexical-author', 'input_hashes': {sense_path: self.digest_payload(sense_path)}}
+        self.add(lexical_path, 'evidence', encode(lexjob))
+        self.m['lexical_provenance'].append({'review_path': report_path, 'assignment_path': lexical_path, 'assignment_sha256': self.digest_payload(lexical_path)})
+        return root
+
+    def digest_payload(self, path):
+        return hashlib.sha256((self.pkg / 'files' / path).read_bytes()).hexdigest()
+
+    def add_asset_v11(self, root):
+        asset = {'id':'a1', 'revision':1, 'entry_id':'e1', 'sense_id':'s1', 'content_family_id':'f1', 'type':'writing', 'status':{'generation':'authored'}, 'tokens':[], 'field_annotations':[]}
+        path = root + 'assets.jsonl'
+        self.add(path, 'asset', encode(asset) + b'\n')
+        self.m['assets'] = path
+        self.m['asset_provenance'].append({'asset_id':'a1', 'revision':1, 'content_sha256':delivery.content_hash(asset), 'assignment_path':root + 'author.json', 'assignment_sha256':self.digest_payload(root + 'author.json')})
+        self.m['progress']['authored'] = 1
+        next(q for q in self.m['quantities'] if q['type'] == 'writing')['authored'] = 1
+        return asset
+
+    def test_v11_multi_author_and_exact_bindings(self):
+        root = self.v11()
+        self.add_asset_v11(root)
+        self.assertEqual(self.check(), [])
+        self.m['asset_provenance'].append(copy.deepcopy(self.m['asset_provenance'][0]))
+        self.assertTrue(any('duplicate asset provenance' in e for e in self.check()))
+        self.m['asset_provenance'].clear()
+        self.assertTrue(any('asset provenance missing' in e for e in self.check()))
+
+    def test_v11_reviewer_cannot_be_lexical_or_asset_author(self):
+        root = self.v11()
+        asset = self.add_asset_v11(root)
+        report = {'job_id':'review', 'reviewer_model':'m', 'reasoning_effort':'high', 'reviewer_identity':'lexical-author', 'assets':[{'asset_id':'a1', 'revision':1, 'content_sha256':delivery.content_hash(asset), 'decision':'changes_required'}]}
+        path = root + 'asset-review.json'
+        self.add(path, 'review', encode(report))
+        self.m['reviews'].append(path)
+        self.assertTrue(any('review is not independent' in e for e in self.check()))
+        report['reviewer_identity'] = 'asset-author'
+        self.replace(path, 'review', encode(report))
+        self.assertTrue(any('review is not independent' in e for e in self.check()))
+
+    def test_v11_lexical_review_must_not_review_own_work(self):
+        root = self.v11()
+        path = root + 'lexical-job.json'
+        job = json.loads((self.pkg / 'files' / path).read_bytes())
+        job['worker_identity'] = 'lex-reviewer'
+        self.replace(path, 'evidence', encode(job))
+        self.m['lexical_provenance'][0]['assignment_sha256'] = self.digest_payload(path)
+        self.assertTrue(any('frozen lexical review lacks independent' in e for e in self.check()))
+
+    def test_v11_repair_requires_bound_job_and_predecessor(self):
+        root = self.v11()
+        old = self.add_asset_v11(root)
+        prior = root + 'prior.jsonl'
+        self.add(prior, 'lineage', encode(old) + b'\n')
+        self.m['lineage'].append(prior)
+        new = dict(old, revision=2, lineage={'supersedes':'a1@1', 'predecessor_source':prior, 'predecessor_content_sha256':delivery.content_hash(old), 'repair_job_id':'repair'})
+        self.replace(self.m['assets'], 'asset', encode(new) + b'\n')
+        job_path = root + 'repair.json'
+        job = {'job_id':'repair', 'worker_identity':'repair-author', 'allocated_asset_ids':['a1'], 'input_hashes':{prior:self.digest_payload(prior)}}
+        self.add(job_path, 'evidence', encode(job))
+        self.m['asset_provenance'].append({'asset_id':'a1', 'revision':2, 'content_sha256':delivery.content_hash(new), 'assignment_path':job_path, 'assignment_sha256':self.digest_payload(job_path)})
+        self.assertEqual(self.check(), [])
+        report = {'job_id':'review', 'reviewer_model':'m', 'reasoning_effort':'high', 'reviewer_identity':'repair-author', 'assets':[{'asset_id':'a1', 'revision':2, 'content_sha256':delivery.content_hash(new), 'decision':'changes_required'}]}
+        path = root + 'asset-review.json'
+        self.add(path, 'review', encode(report))
+        self.m['reviews'].append(path)
+        self.assertTrue(any('review is not independent' in e for e in self.check()))
+        self.m['asset_provenance'].pop()
+        self.assertTrue(any('asset provenance missing' in e for e in self.check()))
+
     def test_valid_incomplete(self):
         self.assertEqual(self.check(), [])
 

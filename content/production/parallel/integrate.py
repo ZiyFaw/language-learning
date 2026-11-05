@@ -386,7 +386,7 @@ def integrate_assets(overlay, package, manifest, reservation):
                 raise ValueError('duplicate acceptance for asset: ' + aid)
             if decision.get('input_content_sha256', decision.get('content_sha256')) != content_hash(asset):
                 raise ValueError('review hash mismatch: ' + aid)
-            if not reviewer or reviewer == manifest['author_identity']:
+            if not reviewer or (manifest.get('version', '1.0') == '1.0' and reviewer == manifest['author_identity']):
                 raise ValueError('reviewer is not independent: ' + aid)
             if any(x.get('severity') in ('blocking', 'major') for x in decision.get('findings', []) if isinstance(x, dict)):
                 raise ValueError('blocking review finding: ' + aid)
