@@ -1,0 +1,119 @@
+{
+  "job_id": "LEX-506-508-5dbb0394",
+  "batch_id": "LEX-506-508-5dbb0394",
+  "role": "lexical_research",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/inputs.json": "1d4a1977a064407bc6b93b95c56478c64a2bf526fb7faa25a6b22830ec376226"
+  },
+  "entry_ids": [
+    "e000506",
+    "e000508"
+  ],
+  "sense_ids": [
+    "s000385",
+    "s000425"
+  ],
+  "pronunciation_ids": [
+    "pr000197",
+    "pr000217"
+  ],
+  "pattern_ids": [
+    "p000761",
+    "p000762",
+    "p000763",
+    "p000841",
+    "p000842"
+  ],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "lexicon.jsonl": 2,
+    "senses.jsonl": "researched proposed records",
+    "patterns.jsonl": "supported editorial constructions",
+    "pronunciations.jsonl": "citation records; contextual status unresolved",
+    "evidence.json": "exact rows with source/hash plus all gloss dispositions",
+    "freeze-proposal.json": "entry decisions; all common senses accounted; no self approval",
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000506",
+      "rows": [
+        {
+          "traditional": "控制",
+          "simplified": "控制",
+          "pinyin_numbered": "kong4 zhi4",
+          "glosses": [
+            "to control"
+          ],
+          "source_line": 48042,
+          "source_row": "控制 控制 [kong4 zhi4] /to control/",
+          "row_sha256": "8df0098548675da22cdb80de4dd3982f29d6ba193b84f97de45e4bf17e98223b"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000508",
+      "rows": [
+        {
+          "traditional": "男人",
+          "simplified": "男人",
+          "pinyin_numbered": "nan2 ren2",
+          "glosses": [
+            "a man",
+            "a male",
+            "men",
+            "CL:個|个[ge4]"
+          ],
+          "source_line": 75046,
+          "source_row": "男人 男人 [nan2 ren2] /a man/a male/men/CL:個|个[ge4]/",
+          "row_sha256": "641c108dcf93e56509efa74db9e2e8d6cd244f8846cbac9765196b1eda977d51"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; no implicit learner knowledge",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Distinguish retrieved facts and editorial judgments; no HSK inference; Simplified Chinese; Standard Mandarin; explain in English. No supplemental sources outside pinned snapshot.",
+  "development_examples": [
+    "Exact format examples embedded in inputs.json; original wording required."
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No agents",
+    "No assets or other entries",
+    "No global edits, paid APIs, audio, publication, Git writes",
+    "No token access",
+    "Do not edit assignment.json or inputs.json",
+    "No self-review/freeze"
+  ],
+  "handoff_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local issue ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "concrete action"
+  },
+  "task": "Research 控制 and 男人 only. Verify pinned source lines and exact hashes. Propose common contemporary senses and important patterns; explicitly disposition every gloss, word versus construction and pronunciation distinctions. Lead tentatively allocates s000385 to control (govern/regulate/restraint as subuses to adjudicate) and s000425 to man/male; do not force one sense if evidence requires more. Additional sense/pronunciation needs must be reported for lead allocation. Investigate 男人 neutral-tone/husband concern in pinned snapshot; do not silently present the source nan2 ren2 as nan2 ren5 or claim unsupported meanings. Patterns p000761-763 for 控制 and p000841-842 for 男人 only; use only necessary IDs. Preserve source rank and qualified forms. Write existing JSONL record formats and explicit whole-entry inventory proposal. Independent review follows; no frozen/accepted claims.",
+  "state": "lexical_pending"
+}

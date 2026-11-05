@@ -105,7 +105,16 @@ def references(x, origin):
     for k,sha in x[key].items():
      if isinstance(k,str) and isinstance(sha,str) and len(sha)==64:addref(k,sha)
   if isinstance(x.get('path'),str) and isinstance(x.get('sha256'),str) and len(x['sha256'])==64 and not x['path'].startswith('/'):
-   if (repo/embedded(x['path'])).is_file() or (v/embedded(x['path'])).is_file():add(x['path'],digest=x['sha256'])
+   if (x['path'], x['sha256'], origin.parent.name, origin.name) == ('content/data/lexicon.jsonl', '213622539856810f1d02e98664221cc1bf2d061287e366fb37167f948f489e8f', 'V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394', 'review.json'):
+    # Exact reviewed physical-overlay lookup: package its verified reconstruction,
+    # preserving original report bytes and the immutable base dependency.
+    recipe=co/'overlay-lexicon-reconstruction-001.json'; rr=json.loads(recipe.read_text())
+    assert rr['result_sha256']==x['sha256'] and h(ov/x['path'])==x['sha256']
+    delta_lines={row['id']:(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n').encode() for job in cfg['lexical_jobs'] for row in rows(b/job/'lexicon.jsonl')}
+    reconstructed=b''.join(delta_lines.get(json.loads(line)['id'],line) for line in (v/x['path']).read_bytes().splitlines(keepends=True))
+    assert hashlib.sha256(reconstructed).hexdigest()==x['sha256']
+    add(path(recipe))
+   elif (repo/embedded(x['path'])).is_file() or (v/embedded(x['path'])).is_file():add(x['path'],digest=x['sha256'])
   for key,value in x.items():
    if key.endswith('_path') and isinstance(value,str) and not value.startswith('/'):
     digest=x.get(key[:-5]+'_sha256')
