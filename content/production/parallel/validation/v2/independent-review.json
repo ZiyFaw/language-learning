@@ -1,0 +1,121 @@
+{
+  "reviewer": "independent; did not implement changes",
+  "reviewed_commit": "05e107a0e528a80b80621bbdfbffc800f2915dd1",
+  "baseline_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "reviewed_file_sha256": {
+    "content/production/parallel/delivery.py": "67844039b9cc862c1d6931f18fb56283b42284c26e65f3874897469d3f275ea8",
+    "content/production/parallel/delivery.schema.json": "d725b91072b45618b4b2d62d1a8df32e72b6a496402083936f277d03e52d8dcf",
+    "content/production/parallel/production_packets.py": "c2705ccd8dc0b25d767ce109150d7b5db63bd9875afc7f7bed2387b420fb5e8e",
+    "content/production/parallel/test_packets.py": "f668c0eaee69dbce173c5ebeebbf05aa7554378d712ef17a0c75a7ee09d99014",
+    "content/production/parallel/claims.py": "a9552368aec4ddb8f05784dbb2253b094dbdea39158b3a1be9967807e0629c39",
+    "content/production/parallel/release_compat.py": "acc2ad6acada850b46d4fa9e7318a5edf12f5f8a0872a8e9028c4b7fd6a2aa90",
+    "content/production/parallel/migrate_delivery.py": "38cde559b9c5d2c378beb7451733010f431b1af629b68ac032d56e1c78802397",
+    "content/production/parallel/integrate.py": "4b8866817ed788bb210b8d35059cab406648ce83aa0f123b208eb14bb7ffec27",
+    "content/production/parallel/test_delivery.py": "94428e99ba611d64891e41b27dc766e050172adb120aa46a15d61d8ff15994fa",
+    "content/production/parallel/test_migration.py": "a50c822f313f08021644fa0a0c65d2d4492ad16d99f5d6011069209713e58f18",
+    "content/production/parallel/verify_release.py": "5057ddc488ca7284fa77b16fe4c856603adc7c094189b1f031013e2c25399c74",
+    "content/production/parallel/release.json": "67fc9d1caa49be0d81ed537dd5d3cfc2dcaa90daa2deefc22336caee674953b0",
+    "content/production/parallel/migration.json": "b8c3471aad70a4ca6ec06a3870ed838429e8e8953be07e854ab46b54b71634b5",
+    "content/production/parallel/inspection-v2.json": "ed0a0a6f9183f72755e4e9c37624e462cc447a22942642c7838042f43f72677a",
+    "content/production/parallel/multi_author_smoke.py": "b9abe8079aa7eb4a190dcbc3c5708914c429c2a3da9d1164b2b56ee70226d4ad",
+    "content/production/parallel/FORMAT.md": "3cae930b751f5bd14cffc481b449bf0cb6592186d018d2e66db4ff4bf2c5f1dc",
+    "content/production/parallel/INTEGRATION.md": "471f8252e1bd29344c2898f5949d1b206923b25a812e76476959ce6361a935f6",
+    "content/production/parallel/MIGRATION.md": "690ca0b4c3dced1cddd4933df9ad1123abb7b9bd5dd7d338f5e9cd73d46bdc55",
+    "content/production/parallel/PACKETS.md": "f6db8a1f6c25e9c3f70e5fb64120b6b6612d51136ca48dbc93b988ed1b7e5ad0",
+    "content/production/parallel/README.md": "c4b32cf17c463c2bc71daf34e14dde9d8eb38b56433e7282902e37640ddfd734",
+    "content/production/parallel/releases/mandarin-parallel-20261105-v1/release.json": "1c8524c806b3b226f0e334ad70a2feb9b6caf8bac37ae3ada372844f8d50d259",
+    "content/specifications/product.md": "3294d67697c6a11dfff2fa6291d56915d5f091d2c3b89e2519151da363680b22",
+    "content/specifications/implementation.md": "96c1a2b27f198fc1b3d3e513bb082fd0748582b4dbcb27ec1186f70215055863",
+    "content/production/parallel/assignments.json": "c5735347b1ee0bbf52b2432cba629bf394e751c352a2673456e4eae18097596b",
+    "content/production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8"
+  },
+  "verification": [
+    {
+      "command": "/tmp/mandarin-release-venv/bin/python content/tools/materialize.py --help",
+      "result": "Materialized committed shards and checksum-verified source snapshot; --help ignored by script."
+    },
+    {
+      "command": "/tmp/mandarin-release-venv/bin/python -m unittest discover -s content/production/parallel -p 'test_*.py'",
+      "result": "66 tests passed."
+    },
+    {
+      "command": "/tmp/mandarin-release-venv/bin/python content/production/parallel/verify_release.py",
+      "result": "valid true, errors empty."
+    },
+    {
+      "command": "/tmp/mandarin-release-venv/bin/python /tmp/review_v1_probe.py",
+      "result": "Rejected unbound lexical author; expected independent-binding errors."
+    },
+    {
+      "command": "/tmp/mandarin-release-venv/bin/python /tmp/review_blind_probe.py",
+      "result": "Rejects added Phase A answer_key: blind asset contains non-learner fields."
+    },
+    {
+      "command": "git diff --exit-code 4b74a99aa07b5ddd8ff6ea357b440bb352835ad8 c7473b5 -- content/specifications/product.md content/specifications/implementation.md content/production/parallel/assignments.json content/production/parallel/reservations.json",
+      "result": "No differences."
+    },
+    {
+      "command": "Compare inspection-v2.json ownership_snapshot with git show 0c2ec9144498bd34fe453167eb2ca2d3b6c0c868:ledger.json",
+      "result": "Exactly equal as parsed JSON. The two specification SHA256 values match inspection-v2.json."
+    },
+    {
+      "command": "/tmp/mandarin-release-venv/bin/python /tmp/review_revision_scope_probe.py",
+      "result": "Passes before and after adding independent historical review by subsequent repair author; regression test additionally rejects original author on revision 1 and repair author on revision 2."
+    }
+  ],
+  "limitations": [
+    "No independent re-fetch of live remote claims or Pages; inspection-v2 records a historical snapshot, not present state.",
+    "Blind review depends on reviewer compliance and trusted answer-hash custody; hashes alone cannot establish that the reviewer never accessed keys.",
+    "No production or remote writes were performed.",
+    "Final post-review release metadata changes require separate pin verification; this report covers exact candidate 05e107a."
+  ],
+  "initial_review_commit": "ee92d7a",
+  "initial_findings": [
+    {
+      "severity": "high",
+      "location": "delivery.py:259,376,508",
+      "finding": "V1 assumes lexical author is manifest author_identity without binding actual lexical job; actual lexical author can self-review.",
+      "reproduction": "/tmp/mandarin-release-venv/bin/python /tmp/review_v1_probe.py prints []",
+      "status": "resolved in c7473b5"
+    },
+    {
+      "severity": "high",
+      "location": "delivery.py:474-485,540-548",
+      "finding": "Asset assignment not bound to revision output ownership; accepted productive review assignment need only have ID, worker, model, allocation, without input or source pins.",
+      "reproduction": "test_v11_two_asset_authors_and_independent_acceptance passes with input-free reviewer assignment.",
+      "status": "resolved in c7473b5"
+    },
+    {
+      "severity": "high",
+      "location": "production_packets.py:180-185; content/tools/production_queue.py:45-66",
+      "finding": "Packet generation accepts author envelopes missing worker_identity; cannot establish reviewer independence. Existing packet test fixtures omit worker_identity and prepare succeeds.",
+      "status": "resolved in c7473b5"
+    },
+    {
+      "severity": "medium",
+      "location": "delivery.py:181-197",
+      "finding": "Repair report naming both original and repair jobs requires current reviewed outputs owned by both, rejecting disjoint ownership. Reports may omit author_job but reports carrying both fields are supported.",
+      "status": "resolved in c7473b5"
+    },
+    {
+      "severity": "high",
+      "location": "delivery.py:574-602",
+      "finding": "Blind packet asset and top-level keys are not allowlisted; answer key fields added there survive all comparisons, permitting acceptance of non-blind phase A. Exact q.blind projection is checked by reveal generator but not delivery validator.",
+      "reproduction": "/tmp/mandarin-release-venv/bin/python /tmp/review_blind_probe.py prints full test with leaked Phase A answer key: PASS",
+      "status": "resolved in c7473b5"
+    },
+    {
+      "severity": "medium",
+      "location": "delivery.py:506-588,613-618",
+      "finding": "Review independence uses union of authors across all retained revisions when checking historical reviews. A review by a later repair author that was independent at the reviewed revision is rejected; FORMAT.md requires independence from contributors to the reviewed asset revision.",
+      "reproduction": "/tmp/mandarin-release-venv/bin/python /tmp/review_revision_scope_probe.py returns [] before adding prior review, then review is not independent: a1",
+      "recommendation": "Use authors through the reviewed revision for historical reports; retain all previous and current revision authors for current acceptance.",
+      "status": "resolved in 05e107a"
+    }
+  ],
+  "findings": [],
+  "reviewer_identity": "/root/independent_review_v2",
+  "reviewer_model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "procedural_independence": "The reviewer did not implement any protocol changes."
+}
