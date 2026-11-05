@@ -154,10 +154,18 @@ class DeliveryTests(unittest.TestCase):
         self.add(job_path, 'evidence', encode(job))
         self.m['asset_provenance'].append({'asset_id':'a1', 'revision':2, 'content_sha256':delivery.content_hash(new), 'assignment_path':job_path, 'assignment_sha256':self.digest_payload(job_path), 'source_path':self.m['assets'], 'source_sha256':self.digest_payload(self.m['assets'])})
         self.assertEqual(self.check(), [])
-        report = {'job_id':'review', 'reviewer_model':'m', 'reasoning_effort':'high', 'reviewer_identity':'repair-author', 'assets':[{'asset_id':'a1', 'revision':2, 'content_sha256':delivery.content_hash(new), 'decision':'changes_required'}]}
+        report = {'job_id':'review', 'reviewer_model':'m', 'reasoning_effort':'high', 'reviewer_identity':'repair-author', 'assets':[{'asset_id':'a1', 'revision':1, 'content_sha256':delivery.content_hash(old), 'decision':'changes_required'}]}
         path = root + 'asset-review.json'
         self.add(path, 'review', encode(report))
         self.m['reviews'].append(path)
+        # A reviewer of revision 1 may subsequently author revision 2.
+        self.assertEqual(self.check(), [])
+        report['reviewer_identity'] = 'asset-author'
+        self.replace(path, 'review', encode(report))
+        self.assertTrue(any('review is not independent' in e for e in self.check()))
+        report['reviewer_identity'] = 'repair-author'
+        report['assets'][0].update(revision=2, content_sha256=delivery.content_hash(new))
+        self.replace(path, 'review', encode(report))
         self.assertTrue(any('review is not independent' in e for e in self.check()))
         self.m['asset_provenance'].pop()
         self.assertTrue(any('asset provenance missing' in e for e in self.check()))

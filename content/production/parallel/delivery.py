@@ -509,7 +509,7 @@ def validate(package, repo):
                     break
                 current = predecessor[0]
         # Every retained revision has exactly one original author/repair job.
-        revision_authors = {}
+        revision_contributors = {}
         revision_sources = {}
         if manifest['version'] == '1.1':
             bindings = {}
@@ -553,7 +553,7 @@ def validate(package, repo):
                     link = record.get('lineage', {})
                     if not predecessor or not link.get('repair_job_id') or link['repair_job_id'] != job.get('job_id') or {embedded(k): v for k, v in job.get('input_hashes', {}).items()}.get(predecessor[1]) != sha(read(package / 'files', predecessor[1])):
                         fail('repair assignment does not bind predecessor and job: ' + str(key))
-                revision_authors.setdefault(aid, set()).add(job.get('worker_identity'))
+                revision_contributors[key] = job.get('worker_identity')
         else:
             # V1 has no revision-to-job binding. Even a single named author
             # cannot establish who made a repair; migrate such deliveries to
@@ -563,7 +563,7 @@ def validate(package, repo):
                 if len(jobs) != 1 or a.get('revision') != 1:
                     fail('v1 asset author or revision provenance is ambiguous: ' + a['id'])
                 else:
-                    revision_authors[a['id']] = {jobs[0].get('worker_identity')}
+                    revision_contributors[(a['id'], 1)] = jobs[0].get('worker_identity')
                     owned = [embedded(p) for p in jobs[0].get('owned_paths', []) if isinstance(p, str) and p.endswith('/')]
                     sources = []
                     for source in inventory:
@@ -581,8 +581,9 @@ def validate(package, repo):
                         revision_sources[(a['id'], 1)] = (sources[0], sha(read(package / 'files', sources[0])))
         # Lexical authors whose approved objectives feed this asset are relevant
         # to its review, in addition to all authors of its retained revisions.
+        objective_authors = {}
         for a in allassets:
-            authors = revision_authors.setdefault(a['id'], set())
+            authors = objective_authors.setdefault(a['id'], set())
             for job, freezes, _ in author_jobs:
                 if a['id'] not in job.get('allocated_asset_ids', []):
                     continue
@@ -590,6 +591,11 @@ def validate(package, repo):
                     if a.get('sense_id') in freeze.get('ready_sense_ids', []):
                         path = embedded(freeze.get('review_report'))
                         authors.update(lexical_authors.get(path, set()))
+        def authors_at_revision(aid, revision):
+            authors = set(objective_authors.get(aid, set()))
+            authors.update(identity for (asset_id, authored_revision), identity in revision_contributors.items()
+                           if asset_id == aid and (type(revision) is not int or authored_revision <= revision))
+            return authors
         mechanical = set()
         for name in manifest['mechanical_checks']:
             report = load(package / 'files', name)
@@ -614,13 +620,13 @@ def validate(package, repo):
                     previous = versions.get((a['id'], revision))
                     if not previous or d.get('input_content_sha256', d.get('content_sha256')) != content_hash(previous[0]):
                         fail('review does not bind retained revision: ' + str(d.get('asset_id')))
-                    if not reviewer or reviewer in revision_authors.get(a['id'], set()) or d.get('reviewer_identity', reviewer) != reviewer:
+                    if not reviewer or reviewer in authors_at_revision(a['id'], revision) or d.get('reviewer_identity', reviewer) != reviewer:
                         fail('review is not independent: ' + a['id'])
                     continue
                 if not a or revision != a.get('revision') or d.get('input_content_sha256', d.get('content_sha256')) != content_hash(a):
                     fail('review does not bind current asset: ' + str(d.get('asset_id')))
                     continue
-                if not reviewer or reviewer in revision_authors.get(a['id'], set()) or d.get('reviewer_identity', reviewer) != reviewer:
+                if not reviewer or reviewer in authors_at_revision(a['id'], revision) or d.get('reviewer_identity', reviewer) != reviewer:
                     fail('review is not independent: ' + a['id'])
                     continue
                 reviewed.add(a['id'])
