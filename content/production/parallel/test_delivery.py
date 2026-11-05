@@ -221,31 +221,68 @@ class DeliveryTests(unittest.TestCase):
     def test_v11_lexical_repair_includes_original_author_and_job(self):
         root = self.v11()
         original = root + 'frozen/review.json'
-        repair_report_path = root + 'frozen/repair-review.json'
-        report = json.loads((self.pkg / 'files' / original).read_bytes())
-        report.pop('author_job')
-        report.update(repair_job_id='lex-repair', original_review={'path':original, 'sha256':self.digest_payload(original)})
-        self.add(repair_report_path, 'evidence', encode(report))
         lexjob_path = root + 'lexical-job.json'
-        repair = json.loads((self.pkg / 'files' / lexjob_path).read_bytes())
-        repair.update(job_id='lex-repair', worker_identity='lex-repair-author')
-        repair['input_hashes'][original] = self.digest_payload(original)
-        repair_path = root + 'lexical-repair-job.json'
-        self.add(repair_path, 'evidence', encode(repair))
-        self.m['lexical_provenance'].append({'review_path':repair_report_path, 'assignment_path':repair_path, 'assignment_sha256':self.digest_payload(repair_path)})
+        original_output = root + 'original/senses.jsonl'
+        sense_bytes = (self.pkg / 'files' / self.m['lexical_deltas']['senses']).read_bytes()
+        self.add(original_output, 'evidence', sense_bytes)
+        first = json.loads((self.pkg / 'files' / original).read_bytes())
+        first['reviewed_output_hashes'] = {original_output:self.digest_payload(original_output)}
+        self.replace(original, 'evidence', encode(first))
+        lexjob = json.loads((self.pkg / 'files' / lexjob_path).read_bytes())
+        lexjob['owned_paths'] = [root + 'original/']
+        self.replace(lexjob_path, 'evidence', encode(lexjob))
+        self.m['lexical_provenance'][0]['assignment_sha256'] = self.digest_payload(lexjob_path)
+
+        def repair_round(number, prior, prior_output):
+            output = root + f'repair-{number}/senses.jsonl'
+            self.add(output, 'evidence', sense_bytes)
+            report_path = root + f'frozen/repair-review-{number}.json'
+            report = dict(first, repair_job_id=f'lex-repair-{number}', original_review={'path':prior, 'sha256':self.digest_payload(prior)}, reviewed_output_hashes={output:self.digest_payload(output)})
+            self.add(report_path, 'evidence', encode(report))
+            job = dict(lexjob, job_id=f'lex-repair-{number}', worker_identity=f'lex-repair-author-{number}', owned_paths=[root + f'repair-{number}/'], input_hashes={prior:self.digest_payload(prior), prior_output:self.digest_payload(prior_output)})
+            job_path = root + f'lexical-repair-job-{number}.json'
+            self.add(job_path, 'evidence', encode(job))
+            self.m['lexical_provenance'].append({'review_path':report_path, 'assignment_path':job_path, 'assignment_sha256':self.digest_payload(job_path)})
+            return report_path, output, job_path, job
+
+        first_repair, output, job_path, job = repair_round(1, original, original_output)
+        final_report, _, second_job_path, second_job = repair_round(2, first_repair, output)
         freeze_path = root + 'frozen/lexical.json'
         freeze = json.loads((self.pkg / 'files' / freeze_path).read_bytes())
-        freeze.update(review_report=repair_report_path, review_sha256=self.digest_payload(repair_report_path))
+        freeze.update(review_report=final_report, review_sha256=self.digest_payload(final_report))
         self.replace(freeze_path, 'evidence', encode(freeze))
         author_path = root + 'author.json'
         author = json.loads((self.pkg / 'files' / author_path).read_bytes())
         author['input_hashes'][freeze_path] = self.digest_payload(freeze_path)
         self.replace(author_path, 'evidence', encode(author))
         self.assertEqual(self.check(), [])
-        repair['worker_identity'] = 'lex-reviewer'
-        self.replace(repair_path, 'evidence', encode(repair))
-        self.m['lexical_provenance'][-1]['assignment_sha256'] = self.digest_payload(repair_path)
-        self.assertTrue(any('frozen lexical review lacks independent' in e for e in self.check()))
+        wrong_ancestry = json.loads((self.pkg / 'files' / final_report).read_bytes())
+        wrong_ancestry['author_job'] = 'unrelated-job'
+        self.replace(final_report, 'evidence', encode(wrong_ancestry))
+        freeze['review_sha256'] = self.digest_payload(final_report)
+        self.replace(freeze_path, 'evidence', encode(freeze))
+        author['input_hashes'][freeze_path] = self.digest_payload(freeze_path)
+        self.replace(author_path, 'evidence', encode(author))
+        self.assertTrue(any('author differs from original ancestry' in e for e in self.check()))
+        wrong_ancestry['author_job'] = 'lexical'
+        self.replace(final_report, 'evidence', encode(wrong_ancestry))
+        freeze['review_sha256'] = self.digest_payload(final_report)
+        self.replace(freeze_path, 'evidence', encode(freeze))
+        author['input_hashes'][freeze_path] = self.digest_payload(freeze_path)
+        self.replace(author_path, 'evidence', encode(author))
+        # A later lexical reviewer cannot be an earlier repair author.
+        job['worker_identity'] = 'lex-reviewer'
+        self.replace(job_path, 'evidence', encode(job))
+        self.m['lexical_provenance'][1]['assignment_sha256'] = self.digest_payload(job_path)
+        self.assertTrue(any('lexical provenance review is not independent' in e for e in self.check()))
+        job['worker_identity'] = 'lex-repair-author-1'
+        self.replace(job_path, 'evidence', encode(job))
+        self.m['lexical_provenance'][1]['assignment_sha256'] = self.digest_payload(job_path)
+        # A repair must pin actual prior outputs, not just an unrelated report.
+        second_job['input_hashes'][output] = '0' * 64
+        self.replace(second_job_path, 'evidence', encode(second_job))
+        self.m['lexical_provenance'][-1]['assignment_sha256'] = self.digest_payload(second_job_path)
+        self.assertTrue(any('does not pin original outputs' in e for e in self.check()))
         self.m['lexical_provenance'].pop(0)
         self.assertTrue(any('incomplete lexical repair lineage' in e for e in self.check()))
 

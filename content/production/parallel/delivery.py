@@ -153,8 +153,8 @@ def validate(package, repo):
         pools = {p['entry_id']: p for p in reserve.get('entry_pools', [])}
         if pools and set(pools) != entries:
             fail('entry reservation pools incomplete')
-        # Bind lexical authors to the actual jobs named by each review, including
-        # a separate repair job when the report identifies one.
+        # Each report binds the job that produced its reviewed outputs. Earlier
+        # authors are recovered from pinned original-review ancestry.
         lexical_authors = {}
         lexical_jobs = {}
         if manifest['version'] == '1.1':
@@ -166,7 +166,7 @@ def validate(package, repo):
                 job = load(package / 'files' if job_path in inventory else repo, job_path)
                 report = load(package / 'files' if report_path in inventory else repo, report_path)
                 key = (report_path, job.get('job_id'))
-                if key in lexical_jobs or not job.get('job_id') or not job.get('worker_identity') or job.get('job_id') not in (report.get('author_job'), report.get('repair_job_id')):
+                if key in lexical_jobs or not job.get('job_id') or not job.get('worker_identity') or job.get('job_id') != (report.get('repair_job_id') or report.get('author_job')):
                     fail('duplicate or mismatched lexical provenance: ' + job_path)
                 lexical_jobs[key] = job_path
                 lexical_authors.setdefault(report_path, set()).add(job.get('worker_identity'))
@@ -203,7 +203,7 @@ def validate(package, repo):
                     fail('lexical report repair assignment hash mismatch: ' + job_path)
             for report_path in list(lexical_authors):
                 report = load(package / 'files' if report_path in inventory else repo, report_path)
-                expected = {report[k] for k in ('author_job', 'repair_job_id') if report.get(k)}
+                expected = {report.get('repair_job_id') or report.get('author_job')} - {None}
                 if not expected or {job for path, job in lexical_jobs if path == report_path} != expected:
                     fail('incomplete lexical author provenance: ' + report_path)
             # A recheck must carry its original review and all of that review's
@@ -212,6 +212,8 @@ def validate(package, repo):
                 report = load(package / 'files' if report_path in inventory else repo, report_path)
                 seen_reports = {report_path}
                 current_path = report_path
+                claimed_author = report.get('author_job') if report.get('repair_job_id') else None
+                claimed_author_hash = report.get('author_assignment_sha256') if claimed_author else None
                 while report.get('repair_job_id'):
                     original = report.get('original_review', {})
                     prior_path = embedded(original.get('path'))
@@ -221,12 +223,22 @@ def validate(package, repo):
                     repair_path = lexical_jobs.get((current_path, report.get('repair_job_id')))
                     if repair_path:
                         repair = load(package / 'files' if repair_path in inventory else repo, repair_path)
-                        if {embedded(k): v for k, v in repair.get('input_hashes', {}).items()}.get(prior_path) != original.get('sha256'):
+                        pins = {embedded(k): v for k, v in repair.get('input_hashes', {}).items()}
+                        prior = load(package / 'files' if prior_path in inventory else repo, prior_path)
+                        if pins.get(prior_path) != original.get('sha256'):
                             fail('lexical repair job does not pin original review: ' + report_path)
+                        if not prior.get('reviewed_output_hashes') or any(pins.get(embedded(k)) != v for k, v in prior.get('reviewed_output_hashes', {}).items()):
+                            fail('lexical repair job does not pin original outputs: ' + report_path)
                     seen_reports.add(prior_path)
                     lexical_authors[report_path].update(lexical_authors[prior_path])
                     current_path = prior_path
                     report = load(package / 'files' if prior_path in inventory else repo, prior_path)
+                if claimed_author and (report.get('repair_job_id') or report.get('author_job') != claimed_author):
+                    fail('lexical repair author differs from original ancestry: ' + report_path)
+                if claimed_author_hash and lexical_jobs.get((current_path, claimed_author)):
+                    original_job = lexical_jobs[(current_path, claimed_author)]
+                    if not bound_file(original_job, claimed_author_hash):
+                        fail('lexical repair original assignment hash mismatch: ' + report_path)
             for report_path, authors in lexical_authors.items():
                 report = load(package / 'files' if report_path in inventory else repo, report_path)
                 reviewer = report.get('reviewer_identity') or report.get('procedural_independence', {}).get('reviewer')
