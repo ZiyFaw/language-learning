@@ -1,0 +1,42 @@
+{
+  "job_id": "P521-c8132a-TOOL-REVIEW",
+  "worker_identity": "c8132a11593eb531ad2b8c7fd1f6f661/tooling-review",
+  "state": "blocked",
+  "findings_path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/findings.json",
+  "regression_path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/regression.py",
+  "unresolved_issues": [
+    {
+      "id": "TOOL-1",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000521",
+        "e000522",
+        "e000523",
+        "e000524",
+        "e000525"
+      ],
+      "evidence": "production/parallel/delivery.py:89,110-112; FORMAT.md:3; tools/production_packets.py:121-127,140-145,189-212,223-229,258-260,282-284,297-298; tools/batch_check.py:153-166; production/parallel/README.md:75-81.",
+      "next_action": "Coordinator issue a versioned centrally tested release amendment: support validated nested owned job roots in packet and batch tools, maintaining generated references, exclusive-write/path safety and historical compatibility; alternatively define an authenticated original-path/byte/hash mapping protocol and integration support. Re-pin and rerun gates."
+    },
+    {
+      "id": "TOOL-2",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000521",
+        "e000522",
+        "e000523",
+        "e000524",
+        "e000525"
+      ],
+      "evidence": "production/parallel/delivery.schema.json:39; delivery.py:153-158,173-175,289-291,380-395; FORMAT.md:11,17; README.md:26.",
+      "next_action": "Coordinator version schema, validator, integration and documentation together to bind each asset unambiguously to its frozen author assignment and actual worker identity, enforce reviewer independence against the relevant actual author(s), disallow ambiguous allocations, and preserve freeze/hash checks and historical compatibility. Test sequential distinct authors, self-review, ambiguity and tampering; preserve concurrency policy."
+    }
+  ],
+  "validation": {
+    "command": "/tmp/mandarin-521-venv/bin/python staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/regression.py",
+    "working_directory": "content/",
+    "result": "exit 0: valid incomplete fixture accepted; second author and identity switch rejected; direct file rejected; absent dependency rejected; modified temporary repo accepted; nested packet prepare/write and batch output rejected.",
+    "limitations": "Synthetic fixture derived from pinned test_delivery.py checks path and identity behavior, not content quality or proof of independence. Modified-repo control is not an approved workaround."
+  },
+  "next_action": "Coordinator review and version a compatible release amendment; retain actual identities and original bytes; continue bounded lexical work as described in findings."
+}

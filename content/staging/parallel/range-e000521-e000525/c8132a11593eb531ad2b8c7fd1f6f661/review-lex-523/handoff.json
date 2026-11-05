@@ -1,0 +1,85 @@
+{
+  "job_id": "P521-c8132a-REVIEW-LEX-523",
+  "worker_identity": "c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523",
+  "status": "completed_request_changes",
+  "review_path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/review.json",
+  "output_hashes": {
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/review.json": "97a6eb06c749d82a432366b56fd344c9b4317db24c460c2c8c27c1456027c360"
+  },
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/lexicon.jsonl": "9c0f386197051be4f8e5a8ad0a58c3dd826c6e3e6475e4354e28d382cc508f05",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/senses.jsonl": "668e5985e8349cbdf7904e5bf2119f67d9da4ed460713b2d0cc1c3165cbba1c4",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/patterns.jsonl": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/pronunciations.jsonl": "920e2323cb2f4eda891758e2e60dcdeaa0ceff1dc0087322c0dec23e25c6d042",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/freeze-proposal.json": "7be5d3f7e29c5fcbcce90043f517025baf42c6627112ba3616f80abf397af567",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/evidence-checks.json": "63c97763bc8388ebae6fa320bde628ccde5c5938af1214d535737c71c55412c7",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/assignment.json": "b6bc48b3c65afaf527d42b7c5a1521bbbcd045d72d6a49537a24dd5df8471a31"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "entry_ids": [
+    "e000523"
+  ],
+  "decision": "request_changes",
+  "inventory_finalized": false,
+  "unresolved_issues": [
+    {
+      "id": "R523-01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000523"
+      ],
+      "evidence": "Pinned CC-CEDICT lines 19619, 88248, 88252–88258; lexicon.jsonl deferred candidate LEX523-C01; freeze-proposal.json LEX523-I02.",
+      "next_action": "Keep LEX523-C01 and inventory_finalized=false. Coordinator must obtain and pin authorized dictionary or official political-status evidence in a separately authorized source step, establish the category boundary and contrast with ordinary-public reference, then allocate a separate sense/use decision if warranted. Do not equate every non-CCP person with this category, infer from compounds, or claim this review closed the gap."
+    },
+    {
+      "id": "R523-02",
+      "severity": "major",
+      "affected_ids": [
+        "s000725",
+        "p001444"
+      ],
+      "evidence": "patterns.jsonl p001444 construction and blockers; senses.jsonl usage_notes on individual reference; line 88252 contains no classifier example.",
+      "next_action": "Keep p001444 explicitly blocked for teaching under the present evidence constraint, mark it important/common pending evidence rather than optional, and obtain pinned individual-reference contexts that identify classifier and register. Adjudicate classifier selection and collective-to-individual interpretation; promote only after evidence/review. Do not silently exclude it from the final common inventory or infer party affiliation."
+    },
+    {
+      "id": "R523-03",
+      "severity": "major",
+      "affected_ids": [
+        "s000725",
+        "p001443"
+      ],
+      "evidence": "patterns.jsonl p001441–p001444; p001443 construction is exactly modifier + 的 + 群众; no attributive 群众 + noun pattern or explicit coverage disposition appears.",
+      "next_action": "Add explicit inventory dispositions for modifier + 群众 without 的 and for 群众 as a nominal modifier, using remaining allocated pattern IDs if appropriate. Distinguish lexical/collocational modifiers from relative clauses and do not merely make 的 universally optional. Keep evidence-dependent contexts pending where required, with named grammar/scaffold needs. Pin contextual evidence before claiming a general distribution or measured commonness."
+    },
+    {
+      "id": "R523-04",
+      "severity": "minor",
+      "affected_ids": [
+        "s000725"
+      ],
+      "evidence": "senses.jsonl s000725 core definitions and usage_notes; p001443 already warns that bare 群众 does not always denote spectators, bystanders or a physical crowd.",
+      "next_action": "Qualify the situational reading as members of the public, onlookers or people present as construed in that context; avoid teaching 群众 as the automatic equivalent of any crowd or group. Retain the single grouped sense, contextual register tendency and explicit contrast between ordinary-public reference and technical political-status labeling. Do not assert complete interchangeability with 人群/公众/人民."
+    },
+    {
+      "id": "R523-05",
+      "severity": "major",
+      "affected_ids": [
+        "pr000367"
+      ],
+      "evidence": "Author assignment.json required_outputs.pronunciations.jsonl and task; pronunciations.jsonl pr000367 contextual_pronunciation.status; CC-CEDICT line 88252; coordinator instruction in this review task.",
+      "next_action": "Change the status to an explicit unresolved value such as unresolved_contextual_realization. Retain citation tones 2+4, locale-scope qualification and no invented neutral tone or alternate tone sequence. Treat contextual measurements/audio as a later delivery limitation, rather than an extra lexical freeze prerequisite; revise the overbroad LEX523-I04 accordingly."
+    }
+  ],
+  "next_action": "Lead allocates focused lexical repair for R523-02–R523-05 and retains political-status source blocker R523-01. Rebind and independently rereview every changed author output. No lessons until independent lexical inventory and separate delivery gates are satisfied.",
+  "scope_checks": {
+    "writes_only_owned_review_json_and_handoff_json": true,
+    "author_records_edited": false,
+    "canonical_edits": false,
+    "additional_agents": false,
+    "network_or_remote_tools": false,
+    "held_out_material_read": false,
+    "human_approval_claimed": false
+  },
+  "human_review": "pending",
+  "approval_claimed": false
+}

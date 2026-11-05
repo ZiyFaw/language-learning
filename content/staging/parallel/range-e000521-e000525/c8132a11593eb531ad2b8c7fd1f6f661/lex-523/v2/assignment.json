@@ -1,0 +1,171 @@
+{
+  "job_id": "P521-c8132a-REPAIR-LEX-523-1",
+  "batch_id": "P521-c8132a-LEX-523",
+  "role": "lexical_repair",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/inputs.json": "5856e06f11d9ad05d124afdb0b16d831f8807a7454304cd81051f9b6ee0d14bc",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/lexicon.jsonl": "9c0f386197051be4f8e5a8ad0a58c3dd826c6e3e6475e4354e28d382cc508f05",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/senses.jsonl": "668e5985e8349cbdf7904e5bf2119f67d9da4ed460713b2d0cc1c3165cbba1c4",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/patterns.jsonl": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/pronunciations.jsonl": "920e2323cb2f4eda891758e2e60dcdeaa0ceff1dc0087322c0dec23e25c6d042",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/freeze-proposal.json": "7be5d3f7e29c5fcbcce90043f517025baf42c6627112ba3616f80abf397af567",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/evidence-checks.json": "63c97763bc8388ebae6fa320bde628ccde5c5938af1214d535737c71c55412c7",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/review.json": "97a6eb06c749d82a432366b56fd344c9b4317db24c460c2c8c27c1456027c360",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/inputs.json": "9fbbc4b1be8d7262d5cf1bb1458db1c80f300799f9d3dd1c3cd8500caf81d0f4"
+  },
+  "entry_ids": [
+    "e000523"
+  ],
+  "sense_ids": [
+    "s000725",
+    "s000726",
+    "s000727",
+    "s000728",
+    "s000729",
+    "s000730",
+    "s000731",
+    "s000732",
+    "s000733",
+    "s000734",
+    "s000735",
+    "s000736",
+    "s000737",
+    "s000738",
+    "s000739",
+    "s000740",
+    "s000741",
+    "s000742",
+    "s000743",
+    "s000744"
+  ],
+  "pattern_ids": [
+    "p001441",
+    "p001442",
+    "p001443",
+    "p001444",
+    "p001445",
+    "p001446",
+    "p001447",
+    "p001448",
+    "p001449",
+    "p001450",
+    "p001451",
+    "p001452",
+    "p001453",
+    "p001454",
+    "p001455",
+    "p001456",
+    "p001457",
+    "p001458",
+    "p001459",
+    "p001460",
+    "p001461",
+    "p001462",
+    "p001463",
+    "p001464",
+    "p001465",
+    "p001466",
+    "p001467",
+    "p001468",
+    "p001469",
+    "p001470",
+    "p001471",
+    "p001472",
+    "p001473",
+    "p001474",
+    "p001475",
+    "p001476",
+    "p001477",
+    "p001478",
+    "p001479",
+    "p001480"
+  ],
+  "pronunciation_ids": [
+    "pr000367",
+    "pr000368",
+    "pr000369",
+    "pr000370",
+    "pr000371",
+    "pr000372",
+    "pr000373",
+    "pr000374",
+    "pr000375",
+    "pr000376"
+  ],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "lexicon.jsonl": 1,
+    "senses.jsonl": "all supported meaning decisions",
+    "patterns.jsonl": "important constructions",
+    "pronunciations.jsonl": "citation readings; contextual status unresolved",
+    "freeze-proposal.json": "all source gloss dispositions, ready senses/patterns and blockers",
+    "evidence-checks.json": "exact source rows and hashes",
+    "handoff.json": "output hashes, used IDs, findings and next action",
+    "revision-history.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000523",
+      "rows": [
+        {
+          "traditional": "群眾",
+          "simplified": "群众",
+          "pinyin_numbered": "qun2 zhong4",
+          "glosses": [
+            "mass",
+            "multitude",
+            "the masses"
+          ],
+          "source_line": 88252,
+          "source_row": "群眾 群众 [qun2 zhong4] /mass/multitude/the masses/",
+          "row_sha256": "8943730a9ccf9c9f695ec92700f2620abc87e478e54ca190359a3872b3e75483"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; exact pinned source evidence, learnerknowledge notpresumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [
+    "Input packet contains one schema example per lexical record type, for format only."
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Repair the exact independent review in inputs.json. Preserve predecessor files; no lesson content or shared mutations; actual reviewer recheck follows.",
+  "worker_identity": "c8132a11593eb531ad2b8c7fd1f6f661/lex-523",
+  "state": "repair"
+}
