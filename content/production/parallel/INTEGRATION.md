@@ -14,7 +14,7 @@ Run from an environment with `content/requirements.txt` installed:
 python content/production/parallel/integrate.py \
   --frozen RELEASE_CHECKOUT --current INTEGRATION_HEAD_CHECKOUT \
   --package DELIVERY_DIRECTORY --output NEW_CANDIDATE_DIRECTORY \
-  --remote origin --release-id mandarin-parallel-20261105-v1 \
+  --remote origin --release-id mandarin-parallel-20261105-v2 \
   --lock-identity COORDINATOR_IDENTITY.json
 ```
 
@@ -51,7 +51,7 @@ Before preparation, read the current ownership SHA and acquire the coordinator l
 python content/production/parallel/claims.py identity --output /tmp/coordinator-identity.json
 python content/production/parallel/claims.py snapshot
 python content/production/parallel/claims.py update lock \
-  --expected-sha OBSERVED_OWNERSHIP_SHA --release-id mandarin-parallel-20261105-v1 \
+  --expected-sha OBSERVED_OWNERSHIP_SHA --release-id mandarin-parallel-20261105-v2 \
   --run-id COORDINATOR_RUN_ID --token-file /tmp/coordinator-identity.json
 ```
 
@@ -64,7 +64,7 @@ python content/production/parallel/publish_candidate.py commit \
 python content/production/parallel/publish_candidate.py push \
   --candidate NEW_CANDIDATE_DIRECTORY --source INTEGRATION_HEAD_CHECKOUT \
   --expected-head EXACT_FETCHED_INTEGRATION_SHA \
-  --branch content/mandarin-parallel-20261105 --release-id mandarin-parallel-20261105-v1 \
+  --branch content/mandarin-parallel-20261105 --release-id mandarin-parallel-20261105-v2 \
   --identity /tmp/coordinator-identity.json --receipt REPOSITORY_RELATIVE_RECEIPT_PATH
 ```
 
@@ -72,8 +72,10 @@ The commit excludes reconstructed untracked aggregates and commits their updated
 
 A lost response requires reading both remote refs and comparing the candidate commit before retrying. The worker marks its claim integrated only after that commit is verified, then releases it. A failed prepare leaves the lock held for coordinator inspection; ordinary unlock requires its token. Explicit lost-token recovery requires a recorded reason and evidence, never a timeout. No learner publication or PR merge occurs.
 
-A v1 candidate accepts each asset ID only once into canonical storage. A
+A candidate accepts each asset ID only once into canonical storage. A
 restarted package may include staged intermediate revisions with their exact
 lineage before that first integration. Changing an already integrated asset
 requires a new release and a reviewed revision-migration workflow; this helper
 refuses the collision and does not replace canonical history.
+
+For migrated active claims, the coordinator lock uses release v2; worker ownership verification uses the separately declared `ownership.claim_release_id` (v1 for an unchanged active v1 claim). The pinned succession manifest permits this exact allocation lineage. The initial claim commit is still checked against the original claim release. No ledger rewrite, token transfer, or implicit reacquisition occurs. Migration creates a new delivery manifest; its new hash must be bound by the owner before integration. See MIGRATION.md.
