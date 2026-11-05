@@ -1,0 +1,118 @@
+{
+  "job_id": "LEX-e000516-ee29b614",
+  "batch_id": "LEX-e000516-ee29b614",
+  "role": "lexical_research",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "ee29b614cbf61a7b3188ae02b9097cd5-lex516",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/LEX-e000516-ee29b614/inputs.json": "215212686b23c97db5ee9321b5d023ba6cbed6658408aa1f54634408c44f3366"
+  },
+  "entry_ids": [
+    "e000516"
+  ],
+  "sense_ids": [],
+  "pronunciation_ids": [],
+  "pattern_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "research_proposal": 1,
+    "evidence_checks": 1,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/LEX-e000516-ee29b614/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000516",
+      "rows": [
+        {
+          "traditional": "回",
+          "simplified": "回",
+          "pinyin_numbered": "Hui2",
+          "glosses": [
+            "Hui ethnic group (Chinese Muslims)"
+          ],
+          "source_line": 23907,
+          "source_row": "回 回 [Hui2] /Hui ethnic group (Chinese Muslims)/",
+          "row_sha256": "e96e43e648154f2f34c10fd18cff6ef306e7d9c361a0ee410048505a483af2bc"
+        },
+        {
+          "traditional": "回",
+          "simplified": "回",
+          "pinyin_numbered": "hui2",
+          "glosses": [
+            "to go back; to return; to turn back; to turn around",
+            "to reply; to answer",
+            "classifier for literary divisions (acts of a play, sections or chapters of a classic book)",
+            "classifier for occurrences or times"
+          ],
+          "source_line": 23908,
+          "source_row": "回 回 [hui2] /to go back; to return; to turn back; to turn around/to reply; to answer/classifier for literary divisions (acts of a play, sections or chapters of a classic book)/classifier for occurrences or times/",
+          "row_sha256": "ffe110d6649b57b78014df81e4bd2d8e7941658830222fd31e06f855ac98e496"
+        },
+        {
+          "traditional": "迴",
+          "simplified": "回",
+          "pinyin_numbered": "hui2",
+          "glosses": [
+            "to curve",
+            "to return",
+            "to revolve"
+          ],
+          "source_line": 107347,
+          "source_row": "迴 回 [hui2] /to curve/to return/to revolve/",
+          "row_sha256": "06dbbf2520200cb062529038331b422f4796c84d8d50e5d2e629d36efe161cf4"
+        },
+        {
+          "traditional": "逥",
+          "simplified": "回",
+          "pinyin_numbered": "hui2",
+          "glosses": [
+            "variant of 迴|回[hui2]"
+          ],
+          "source_line": 108320,
+          "source_row": "逥 回 [hui2] /variant of 迴|回[hui2]/",
+          "row_sha256": "8498048ba4469588b632c69c98fa73bf9fa81209b7d007807785bb3106cbd458"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json (scaffolds, never learner knowledge)",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No HSK inference. Distinguish citation pinyin from contextual phonetics. All usage/POS/commonness judgments editorial. No unsupported traditional equivalence.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/LEX-e000516-ee29b614/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/LEX-e000516-ee29b614/proposal.json"
+  ],
+  "explicit_exclusions": [
+    "No subagents",
+    "No network supplemental research",
+    "No canonical/global writes or standards changes",
+    "No audio, lesson authoring, remote writes, publication or fabricated review",
+    "Do not modify inputs.json or assignment.json; no stable IDs assigned until lead allocation"
+  ],
+  "handoff_path": "staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/LEX-e000516-ee29b614/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local finding ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [
+      "e000516"
+    ],
+    "evidence": "exact source path/line/hash",
+    "next_action": "specific action"
+  },
+  "task": "Research 回 e000516 completely for initial contemporary Mandarin lexical objectives. Inspect supplied headword evidence and bounded related rows from the exact pinned CC-CEDICT snapshot. Account separately for return/turn back, reply/answer, occurrence classifier, literary-section classifier, Hui ethnonym and curving/revolving/variant rows. Do not force one sense; do not inflate synonym glosses into senses. Propose common taught senses, necessary constructions, pronunciation distinctions and explicit rare/bound/variant deferrals with concrete reasons. Commonness is editorial, not inferred sense frequency. Distinguish compound-only evidence from standalone use (回去/回来/回头 etc). Return proposal.json with local sense keys, definitions en/zh, POS, teach/defer decision with reason and commonness, patterns with construction/constraints, citation pronunciation, exact source_evidence line records and source row dispositions; evidence-checks.json; handoff.json listing hashes and unresolved issues. Lead will assemble stable-ID records then obtain a fresh independent lexical review. No teaching assets."
+}

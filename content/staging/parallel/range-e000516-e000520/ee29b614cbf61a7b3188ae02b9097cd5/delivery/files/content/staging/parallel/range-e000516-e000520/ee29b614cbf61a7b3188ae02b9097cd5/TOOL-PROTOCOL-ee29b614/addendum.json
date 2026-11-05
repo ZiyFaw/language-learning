@@ -1,0 +1,14 @@
+{
+  "job_id": "TOOL-PROTOCOL-ee29b614",
+  "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "qualification": "The regression establishes incompatibility between fresh evidence generated at the existing production_packets.py prepare/reveal paths and the delivery run-owned prefix. It does not establish that every possible compliant packet workflow is impossible. The user requires the existing packet/reveal tooling where supported; the helper path incompatibility establishes that this particular nested use is unsupported.",
+  "possible_alternative": "A manually assembled, same-format nested blind packet and assignments using production_queue.blind may conceivably satisfy delivery validation and the stated requirements, provided actual independent review, original immutable path and hash bindings, blind-before-reveal sequencing, and all other obligations are maintained. This investigation did not implement or test that end-to-end workflow, and identified no documented supported procedure for it. No claim of acceptance or impossibility is made.",
+  "author_identity": "The distinct-author package blocker remains confirmed independently: unchanged delivery.py requires each frozen author envelope worker_identity to equal the one manifest author_identity.",
+  "effect_on_proposal": "Nested helper support is an additive central improvement for the tested helper integration; its necessity for all compliant workflows remains unproven. The author identity amendment remains necessary for the specified distinct-author package under the current validator.",
+  "preserved_artifacts": [
+    "findings.json",
+    "regression.py",
+    "regression-output.json",
+    "handoff.json"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "job_id": "LEX-e000516-ee29b614",
+  "worker_identity": "ee29b614cbf61a7b3188ae02b9097cd5-lex516",
+  "entry_ids": [
+    "e000516"
+  ],
+  "status": "bounded_research_complete_incomplete_run_checkpoint_pending_independent_lexical_review",
+  "identity": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model_identifier": null,
+    "exposed_model_identity": "Codex, an agent based on GPT-6",
+    "identity_limit": "No runtime model/version identifier exposed to this worker; requested model is not asserted as verified actual model.",
+    "worker_identity": "ee29b614cbf61a7b3188ae02b9097cd5-lex516"
+  },
+  "summary": {
+    "taught_sense_keys": [
+      "s_return",
+      "s_reply",
+      "s_occurrence"
+    ],
+    "deferred_sense_keys": [
+      "s_literary_section",
+      "s_hui_ethnonym",
+      "s_curve_revolve"
+    ],
+    "pronunciation_keys": [
+      "p_hui2"
+    ],
+    "pattern_count": 9,
+    "source_evidence_row_count": 56,
+    "source_row_dispositions_complete": true,
+    "stable_ids_allocated": false,
+    "assets_authored": false
+  },
+  "input_integrity": {
+    "all_six_pinned_input_hashes_match": true,
+    "assignment_sha256": "59cba5cdccf94d0163fc783581ba7b3970e69a34c5d64c6f3d10ac03fd4b91cf",
+    "four_headword_rows_match_pinned_snapshot": true
+  },
+  "output_hashes": {
+    "staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/LEX-e000516-ee29b614/proposal.json": "5d9c104b0391d4e17d1a060b1b622c4ecda38dd3605bdde2fcd70ecde8ed0068",
+    "staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/LEX-e000516-ee29b614/evidence-checks.json": "eddd8972257c8c6637812b95fff518ba8f7f4a61de7b0bbf22bbf1c7db439243"
+  },
+  "handoff_self_hash_policy": "The SHA-256 of this complete handoff.json is supplied in the worker final delivery message. Its own bytes cannot contain their own ordinary SHA-256 digest without a circular dependency.",
+  "blockers": [
+    {
+      "id": "LEX516-RUN-DELIVERY",
+      "scope": "parent_run_delivery",
+      "status": "lead_reported_not_independently_diagnosed",
+      "description": "Release delivery tooling is incompatible with truthful distinct author jobs and run-owned review paths.",
+      "effect": "Run checkpoint incomplete; fresh independent lexical review pending."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "LEX516-REVIEW-01",
+      "severity": "major",
+      "affected_ids": [
+        "e000516"
+      ],
+      "evidence": "research/lexical/snapshots/cedict-20261103.txt.gz lines 23908 (sha256 ffe110d6649b57b78014df81e4bd2d8e7941658830222fd31e06f855ac98e496), 37486 (sha256 01abff6632fa8154bb6a7a27432312ca5738c2767bb1df26b4d78bd821fe1267), 81493 (sha256 467f1ee39f182c49edb7fdc2e05aeff9546c2b5542500a52ef4ea42e9ede60c3)",
+      "next_action": "Fresh independent reviewer must assess authored V+回 complement syntax, person-object 回我, temporal phrases and turn-head grouping; dictionary glosses and compounds do not independently verify these constructions."
+    },
+    {
+      "id": "LEX516-REVIEW-02",
+      "severity": "minor",
+      "affected_ids": [
+        "e000516"
+      ],
+      "evidence": "research/lexical/snapshots/cedict-20261103.txt.gz lines 23907 (sha256 e96e43e648154f2f34c10fd18cff6ef306e7d9c361a0ee410048505a483af2bc), 107347 (sha256 06dbbf2520200cb062529038331b422f4796c84d8d50e5d2e629d36efe161cf4), 108320 (sha256 8498048ba4469588b632c69c98fa73bf9fa81209b7d007807785bb3106cbd458)",
+      "next_action": "Lead/reviewer preserve ethnonym as separate semantic identity and scope 迴/逥 links to evidenced senses; confirm deferred recognition treatment before stable records are approved."
+    }
+  ],
+  "required_next_actions": [
+    "Persist this proposal as an incomplete run checkpoint; do not represent it as reviewed, approved, frozen, or lesson-ready.",
+    "Lead must resolve the reported release delivery incompatibility for truthful distinct author jobs and run-owned review paths before resuming the blocked delivery workflow.",
+    "On restart, re-verify frozen input hashes and preserve this proposal plus all source-row dispositions.",
+    "When the corrected workflow permits, lead allocates stable IDs centrally after accepting or revising local sense/pattern inventory; this worker allocates none.",
+    "Assemble semantic/pronunciation/form records without collapsing the proper ethnonym or deferred facets, then obtain fresh independent lexical review.",
+    "Reviewer must examine complement syntax, 回我, temporal phrases, turn-head grouping, genre restrictions and sense-specific 迴/逥 mapping; do not infer their approval from source-row integrity.",
+    "Do not author lesson assets or freeze the entry until the lead has accepted scope and a fresh independent lexical review has cleared the resulting stable records."
+  ],
+  "restrictions_observed": [
+    "Only three output JSON files written in the assigned owned directory.",
+    "No network, no subagents, no branch change, no git commit/push, no canonical/global writes, no stable ID assignment.",
+    "No lesson assets, publication or independent-review claim."
+  ],
+  "validation": {
+    "json_parse": "pass",
+    "input_hashes": "pass",
+    "exact_source_row_checks": "pass",
+    "complete_source_gloss_dispositions": "pass",
+    "local_reference_integrity": "pass",
+    "lexical_review": "pending_fresh_independent_reviewer"
+  },
+  "run_checkpoint": {
+    "status": "incomplete",
+    "lead_reported_blocker": "Release delivery tooling is incompatible with truthful distinct author jobs and run-owned review paths.",
+    "attribution": "Reported in parent-agent session message; worker has not independently investigated the implementation and does not claim a source-file diagnosis.",
+    "effect": "Independent review and subsequent delivery steps are pending. This proposal is preserved research, not an approved lexical record."
+  }
+}

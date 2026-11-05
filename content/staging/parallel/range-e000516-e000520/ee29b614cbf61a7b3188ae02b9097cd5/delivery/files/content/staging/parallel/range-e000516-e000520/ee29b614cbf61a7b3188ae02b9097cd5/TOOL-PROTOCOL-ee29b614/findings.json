@@ -1,0 +1,62 @@
+{
+  "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "scope": "Synthetic investigation only; no linguistic content or actual worker review",
+  "requested_model": "gpt-6.1-terra",
+  "requested_reasoning_effort": "high",
+  "actual_model": "not exposed to this worker",
+  "actual_reasoning_effort": "not exposed to this worker",
+  "decision": "blocked for a complete truthful delivery under the specified distinct bounded authors and existing packet workflow; an honest incomplete checkpoint can still validate",
+  "findings": [
+    {
+      "id": "author-identity",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000516",
+        "e000517",
+        "e000518",
+        "e000519",
+        "e000520"
+      ],
+      "evidence": "production/parallel/delivery.py:153-158, 173-176, 241-245, 290-291, 380-396; production/parallel/delivery.schema.json:39-42, 345-347; delivery.py sha256 d210c57cbbdcf285902e2ef6ccb11a3cf308a2f93bb5a35419de28d51f757dbf",
+      "result": [
+        "author assignment identity or input pins missing: content/staging/parallel/a/run/author2.json"
+      ],
+      "impact": "Every envelope must name the same manifest author; selecting either truthful author rejects the other. Lexical and asset reviewer independence also compare to the single value. Multiple envelopes and incomplete checkpoints alone do not solve the required identity provenance.",
+      "next_action": "Coordinator to issue a versioned additive central amendment; retain immutable author envelopes and bind each asset to its actual author assignment, enforcing unambiguous allocation and reviewer independence against relevant actual author identities, including frozen lexical review and finalized inventories. Preserve existing single-author package behavior."
+    },
+    {
+      "id": "packet-path",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000516",
+        "e000517",
+        "e000518",
+        "e000519",
+        "e000520"
+      ],
+      "evidence": "production/parallel/FORMAT.md:3,17; production/parallel/delivery.py:89,109-112,140-147; tools/production_packets.py:119-126,140-145,189-196,212-225,229,258-270; production_packets.py sha256 4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+      "result": {
+        "flat_payload": [
+          "payload outside owned staging or pinned immutable dependency: content/staging/REVIEW-test/assignment.json"
+        ],
+        "nested_job_id": "invalid job_id",
+        "nested_reveal": "expected original Phase A assignment",
+        "nested_write": "output must be directly in non-symlink job staging"
+      },
+      "impact": "Fresh packet, answers and reveal evidence must retain original path/hash bindings. Flat staging is outside the run-owned prefix and is not a pinned immutable release dependency. Relocating or claiming it as a pinned dependency is not the documented authorized workflow.",
+      "next_action": "Coordinator to issue a versioned additive central amendment allowing prepare, reveal, and recheck to create and reference files within a validated run-owned staging prefix while retaining legacy flat operation, path safety, exclusive creation, original-byte hash bindings, blind sequencing and independent reviewer checks."
+    }
+  ],
+  "regression": {
+    "command": "/tmp/mandarin-516-venv/bin/python staging/parallel/range-e000516-e000520/ee29b614cbf61a7b3188ae02b9097cd5/TOOL-PROTOCOL-ee29b614/regression.py",
+    "results": "regression-output.json",
+    "fixtures": "Release test_delivery.py and test_production_packets.py in temporary directories, with explicit synthetic distinct identities and synthetic blind answers; no acceptance or reviews created. Delivery fixture uses synthetic simplified repository and schema; tests isolate integration checks and do not prove production acceptance.",
+    "recommended_central_cases": [
+      "Old one-author control stays valid; distinct authors with disjoint allocations pass and each frozen job remains hash-bound.",
+      "Missing, ambiguous, overlapping or mismatched author binding fails; reviewer equal to actual author fails, and unrelated independent reviewer passes; lexical reviewer checks use all relevant authors.",
+      "Nested prepare, blind answer, reveal and recheck preserve exact paths and hashes, reject stale/tampered inputs and path escapes/symlinks, and preserve exclusive write behavior.",
+      "End-to-end nested output is accepted by unchanged ownership rules with a real schema-valid synthetic package; legacy flat workflow and single-author packages remain compatible."
+    ]
+  },
+  "restart_dependency": "Wait for coordinator to publish and pin a new immutable release with amendments and passing end-to-end tests. Do not repin consumed envelopes; follow coordinator migration/restart procedure preserving old hashes and evidence. Resume actual work only under explicitly authorized new release."
+}

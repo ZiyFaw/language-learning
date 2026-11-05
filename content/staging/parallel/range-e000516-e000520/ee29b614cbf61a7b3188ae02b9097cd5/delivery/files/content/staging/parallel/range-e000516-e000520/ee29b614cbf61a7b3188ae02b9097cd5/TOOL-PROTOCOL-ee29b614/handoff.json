@@ -1,0 +1,49 @@
+{
+  "job_id": "TOOL-PROTOCOL-ee29b614",
+  "worker_identity": "ee29b614cbf61a7b3188ae02b9097cd5-toolprotocol",
+  "status": "blocked",
+  "requested_model": "gpt-6.1-terra",
+  "requested_reasoning_effort": "high",
+  "actual_model": "not exposed",
+  "actual_reasoning_effort": "not exposed",
+  "outputs": {
+    "findings.json": "8d5442f5da726d93355639cb619f779a198a0cc3af3b0822bf8434f9af0d245e",
+    "regression.py": "af176fad198e2e3ab53ded218084f839816c413e9d2a3e581292ef7c7df6804e",
+    "regression-output.json": "ab3cda8f95cd814f4a0869bd172ff31d58d38f36885e8168b6795204763e391f"
+  },
+  "unresolved_issues": [
+    {
+      "id": "author-identity",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000516",
+        "e000517",
+        "e000518",
+        "e000519",
+        "e000520"
+      ],
+      "evidence": "production/parallel/delivery.py:153-158, 173-176, 241-245, 290-291, 380-396; production/parallel/delivery.schema.json:39-42, 345-347; delivery.py sha256 d210c57cbbdcf285902e2ef6ccb11a3cf308a2f93bb5a35419de28d51f757dbf",
+      "next_action": "Coordinator to issue a versioned additive central amendment; retain immutable author envelopes and bind each asset to its actual author assignment, enforcing unambiguous allocation and reviewer independence against relevant actual author identities, including frozen lexical review and finalized inventories. Preserve existing single-author package behavior."
+    },
+    {
+      "id": "packet-path",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000516",
+        "e000517",
+        "e000518",
+        "e000519",
+        "e000520"
+      ],
+      "evidence": "production/parallel/FORMAT.md:3,17; production/parallel/delivery.py:89,109-112,140-147; tools/production_packets.py:119-126,140-145,189-196,212-225,229,258-270; production_packets.py sha256 4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+      "next_action": "Coordinator to issue a versioned additive central amendment allowing prepare, reveal, and recheck to create and reference files within a validated run-owned staging prefix while retaining legacy flat operation, path safety, exclusive creation, original-byte hash bindings, blind sequencing and independent reviewer checks."
+    }
+  ],
+  "remaining": [
+    "Coordinator amendment and versioned release; independent integrated validation of amended workflow."
+  ],
+  "restart": [
+    "Wait for coordinator to publish and pin a new immutable release with amendments and passing end-to-end tests. Do not repin consumed envelopes; follow coordinator migration/restart procedure preserving old hashes and evidence. Resume actual work only under explicitly authorized new release."
+  ],
+  "notes": "Synthetic blind answers are fixture data, not a review. Actual task review and content work were not performed."
+}

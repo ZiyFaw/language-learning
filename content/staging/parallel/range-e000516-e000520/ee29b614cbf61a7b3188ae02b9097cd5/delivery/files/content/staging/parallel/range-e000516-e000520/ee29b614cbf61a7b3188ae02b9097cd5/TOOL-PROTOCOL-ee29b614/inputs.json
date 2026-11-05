@@ -1,0 +1,24 @@
+{
+  "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "suspicions": [
+    {
+      "id": "author-identity",
+      "locations": [
+        "production/parallel/delivery.py:157",
+        "production/parallel/delivery.py:395"
+      ],
+      "finding": "Every frozen author job must equal one manifest author_identity, potentially rejecting truthful distinct bounded authors."
+    },
+    {
+      "id": "packet-path",
+      "locations": [
+        "production/parallel/delivery.py:111",
+        "tools/production_packets.py:143-145",
+        "tools/production_packets.py:196",
+        "tools/production_packets.py:223"
+      ],
+      "finding": "Package requires new files under staging/parallel/<assignment>/<run>, while packet tool requires flat staging/<job_id> and job_id rejects slashes."
+    }
+  ],
+  "question": "Determine actual blocking incompatibilities versus safe, documented compliant procedure. Do not assume defects. If defects confirmed, preserve executable minimal regression against unchanged release and isolated proposal only."
+}
