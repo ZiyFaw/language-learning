@@ -1,0 +1,107 @@
+{
+  "job_id": "V2-REVIEW-LEX-ROOT-5dbb0394",
+  "batch_id": "V2-REVIEW-LEX-ROOT-5dbb0394",
+  "role": "lexical_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/parallel/FORMAT.md": "3cae930b751f5bd14cffc481b449bf0cb6592186d018d2e66db4ff4bf2c5f1dc",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/senses.jsonl": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/patterns.jsonl": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/pronunciations.jsonl": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/evidence.json": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/freeze-proposal.json": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/assignment.json": "3c23de3a62aa5c57fad916166c4c6b21111bd256c848ba456e331ea8488f7f83",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/inputs.json": "c6cd4a5770ca3f21d34c422600861291e1d30f278c3b9074c72831a1af2d770b"
+  },
+  "entry_ids": [
+    "e000507"
+  ],
+  "sense_ids": [
+    "s000405",
+    "s000406",
+    "s000407"
+  ],
+  "pronunciation_ids": [
+    "pr000207"
+  ],
+  "pattern_ids": [
+    "p000801",
+    "p000802",
+    "p000803",
+    "p000804",
+    "p000805"
+  ],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000507",
+      "rows": [
+        {
+          "traditional": "根本",
+          "simplified": "根本",
+          "pinyin_numbered": "gen1 ben3",
+          "glosses": [
+            "fundamental",
+            "basic",
+            "root",
+            "simply",
+            "absolutely (not)",
+            "(not) at all",
+            "CL:個|个[ge4]"
+          ],
+          "source_line": 57583,
+          "source_row": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+          "row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; no implicit learner knowledge",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Distinguish retrieved facts and editorial judgments; no HSK inference; Simplified Chinese; Standard Mandarin; explain in English. No supplemental sources outside pinned snapshot.",
+  "development_examples": [
+    "Exact format examples embedded in inputs.json; original wording required."
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/"
+  ],
+  "validation_commands": [
+    "Parse both JSON files, verify exact reviewed output, source, assignment and input hashes."
+  ],
+  "explicit_exclusions": [
+    "No agents",
+    "No assets or other entries",
+    "No global edits, paid APIs, audio, publication, Git writes",
+    "No token access",
+    "Do not edit assignment.json or inputs.json",
+    "No self-review/freeze"
+  ],
+  "handoff_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local issue ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "concrete action"
+  },
+  "task": "Perform a NEW full independent linguistic/lexical review of the six exact consolidated 根本 files, including repaired grammar and context-specific scaffold segment meanings, all meaning/form/pronunciation claims and scope. No author conversation is supplied. Verify exact source evidence, original-vs-editorial distinctions, grouping and complete selected inventory; adjudicate adjective vs noun vs emphatic adverb, negative/affirmative scope, 从根本上, classifier limitations and all thirteen repaired examples/translations/support segments. Check all five current pattern rows and supplied scaffolds, context-dependent pronunciation limits and no mastery assumptions. This is new review work, not a rewrite or relabeling of an old review. Report author_job exactly V2-LEX-ROOT-5dbb0394, author_assignment_sha256, procedural_independence {author:actual worker identity,reviewer:your identity,author_conversation_received:false}, all relevant author identities, reviewed_output_hashes for SIX current owned files only, all_reviewed_output_hashes_match_envelope, actual_review_input_hashes, entry_decisions [{entry_id,decision:frozen_for_draft|changes_required|blocked,frozen_sense_ids,whole_entry_inventory_finalized,explanation}], ready_pattern_ids, pattern_decisions, findings with severity/affected field/reason/repair, reviewer_model, reasoning_effort, assignment_path/sha256, actual-model limitation. Verify current files are within actual author envelope ownership/allocation. Do not use repair_job_id for this fresh full review of the consolidated producing job. State original record revisions/attribution were preserved and actual semantic author remains the same worker. No freeze writes, author edits, new sources, assets, agents, Git writes or human approval. Write review.json and handoff.json only here.",
+  "state": "lexical_review"
+}
