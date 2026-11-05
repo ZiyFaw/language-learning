@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-05",
+  "python": "3.12.14",
+  "existing_suite": {
+    "command": "python -m unittest discover -s content/tools -p test_*.py",
+    "passed": 118,
+    "log": "content/production/parallel/validation/existing-tests.log"
+  },
+  "protocol_suite": {
+    "command": "python -m unittest discover -s content/production/parallel -p test_*.py",
+    "passed": 43,
+    "log": "content/production/parallel/validation/protocol-tests.log"
+  },
+  "real_corpus_smoke": {
+    "scope": "real canonical corpus, empty incomplete package, local bare Git remote only",
+    "delivery_valid": true,
+    "remote_claim_and_delivery_digest_verified": true,
+    "worker_secret_transferred": false,
+    "source_report_unchanged": true,
+    "canonical_coverage_sha256": "880df9874d9e42d2aa09aede00e73ba9cc676a0cbc1e56c2409a6f7a3e89a47c",
+    "atomic_candidate_push_and_lock_release": true,
+    "authored_assets": 0,
+    "new_accepted_assets": 0,
+    "limitations": [
+      "No new linguistic content authored or reviewed; accepted-asset and failure gates tested with synthetic unit fixtures."
+    ]
+  },
+  "reproduction_command": "python content/production/parallel/smoke.py",
+  "release_check": "python content/production/parallel/verify_release.py",
+  "failure_cases": [
+    "overlapping ownership",
+    "competing remote CAS",
+    "duplicate IDs",
+    "out-of-range entry/subpool targets",
+    "stale frozen dependencies",
+    "missing independent review",
+    "wrong file/content hashes",
+    "superseded review cannot approve successor",
+    "incomplete predecessor lineage",
+    "staging counted as canonical coverage",
+    "false publication or family readiness",
+    "linked families cannot inflate readiness",
+    "unreviewed lexical deltas cannot integrate",
+    "candidate receipt omits changed files",
+    "integration lock recovery racing atomic push",
+    "application/root change rejection"
+  ],
+  "live_ownership_bootstrap": {
+    "branch": "content/parallel-ownership",
+    "commit": "d4b8bcff365f3683132015fe97d7a1617ef41984",
+    "claims": 0,
+    "integration_lock": null
+  },
+  "limitations": [
+    "Shared authorized GitHub principal; no per-agent server ACL or branch protection claim",
+    "Blind review chronology and independence require actual separate reviewer workflow; hash bindings are not proof of cognition",
+    "Real-corpus end-to-end rehearsal used an empty incomplete package, no new lexical/lesson authoring; accepted asset gates use synthetic unit fixtures",
+    "Post-canonical asset changes require a new release and reviewed migration; v1 rejects overwriting existing canonical IDs",
+    "Full application adapter, qualified-human approval, HSK/rights decisions, audio and held-out grading gates remain open"
+  ],
+  "authoring_started": false,
+  "background_production": false
+}

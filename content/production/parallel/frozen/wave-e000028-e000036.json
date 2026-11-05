@@ -1,0 +1,97 @@
+{
+  "assignment_id": "wave-e000028-e000036",
+  "release_id": "mandarin-parallel-20261105-v1",
+  "entry_ids": [
+    "e000028",
+    "e000029",
+    "e000030",
+    "e000031",
+    "e000032",
+    "e000033",
+    "e000034",
+    "e000035",
+    "e000036"
+  ],
+  "range": {
+    "start": "e000028",
+    "end": "e000036",
+    "inclusive": true
+  },
+  "status": "allocated_unclaimed",
+  "owner_run_id": null,
+  "frozen_assignment": "content/production/parallel/frozen/wave-e000028-e000036.json",
+  "input_packet": "content/production/parallel/inputs/wave-e000028-e000036.json",
+  "input_hashes": {
+    "content/data/lexicon.jsonl": "b82534e2c89c8a15cd2a09b320d4306d0f8aded5219068d09611010cd6354d07",
+    "content/data/senses.jsonl": "20d0108fd70700f09a5cf2e1ad0ad45e4ef53f4e6ae8e0bf75bc3d3c448506b7",
+    "content/data/patterns.jsonl": "b3c59fc04e0c6e67b6aeb994a67f66a6e07c1ed409c529372e535709bce74389",
+    "content/data/pronunciations.jsonl": "5f1f079a037bba74f879670974ac7387b811f26a42ea94fbc326fb464f08cdc7",
+    "content/data/hsk-mappings.jsonl": "9b90e458a3950741a674a8e3911d5e38ff4c2604955958965c977013c92af22d",
+    "content/manifests/id-registry.json": "02718a2e29c9118dc2b7349066c6fab9a54d628f9af8835da0543dc8c1c76515",
+    "content/manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "content/manifests/scope.json": "0c6d72a233e1fdbea6f3861027ca5d90fadc6b3ec5e7e44043833b5dcc8c01f2",
+    "content/schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "content/schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "content/tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "content/tools/annotate.py": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+    "content/tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "content/tools/production_packets.py": "4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+    "content/research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "content/production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "content/production/parallel/inputs/wave-e000028-e000036.json": "c554fc8175899a01c70f3dc951149c1f11a084b2c95a535562d71ae0ff5ac13b"
+  },
+  "cohorts": [
+    [
+      "e000028",
+      "e000029",
+      "e000030"
+    ],
+    [
+      "e000031",
+      "e000032",
+      "e000033"
+    ],
+    [
+      "e000034",
+      "e000035",
+      "e000036"
+    ]
+  ],
+  "owned_path_template": "content/staging/parallel/wave-e000028-e000036/<run_id>/",
+  "canonical_write_permission": false,
+  "next_action": "Claim complete assignment remotely; research all source-backed common senses and constructions; independent lexical review and frozen objective/family plan before lesson authoring.",
+  "protocol_version": "1.0.0",
+  "base_commit": "601501d7b36c56d27f71d05b78fbf75d38d139ba",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "coverage_policy_version": "authored-coverage-0.2.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "initial_quotas_per_taught_sense": {
+    "listening": 3,
+    "reading": 3,
+    "speaking": 3,
+    "writing": 3,
+    "introduction": 1
+  },
+  "full_reserves": {
+    "primary": 3,
+    "replacement": 2,
+    "per": "enabled receptive modality"
+  },
+  "whole_entry_inventory_status": "unresolved",
+  "sense_selection_rule": "Preserve all selected common senses and important constructions; every source candidate gets explicit disposition; no suppression for pool exhaustion.",
+  "pool_exhaustion": "allocation_dependency; coordinator issues additive release amendment; preserve this frozen packet and hashes",
+  "review_gate": "Independent lexical review then immutable per-objective author envelope; blind receptive review A before keys B; current-revision recheck after any change",
+  "exclusions": [
+    "No vocabulary authoring during release setup",
+    "No global registry/aggregate lexicon/ledger/family/report writes by range workers",
+    "No audio, human-approval fabrication, application contract edits, merges or publication"
+  ],
+  "restart": [
+    "Fetch and verify exact RELEASE_COMMIT",
+    "Materialize baseline then verify_release.py",
+    "Read remote ownership snapshot; resume only exact run/token/scope, otherwise stop ownership-dependent work",
+    "Verify delivery hashes and lineage; reopen only unresolved next step without overwriting prior outputs"
+  ]
+}
