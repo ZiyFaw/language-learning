@@ -11,6 +11,7 @@ assert all(h(resolve(path))==digest for path,digest in author['input_hashes'].it
 ledger=co/'local-acceptances.jsonl';prior=[json.loads(x) for x in ledger.read_text().splitlines()] if ledger.exists() else [];seen={(x['asset_id'],x['revision'],x['content_sha256']) for x in prior};accepted=[]
 for d in report['assets']:
  if d['decision']!='accepted_draft':continue
+ assert d.get('reviewer_identity',report['reviewer_identity'])==report['reviewer_identity']
  a=rows[d['asset_id']];digest=content_hash(a);assert d.get('revision',d.get('input_revision'))==a['revision'] and d.get('input_content_sha256',d.get('content_sha256'))==digest
  assert not any(f.get('severity') in ['blocking','major','error','critical'] for f in d.get('findings',[]));assert any(x['asset_id']==a['id'] and x['content_sha256']==digest and x['passed'] is True and not x['issues'] for x in mech['records'])
  if a['type'] in ['listening','reading']:

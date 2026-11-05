@@ -110,7 +110,7 @@ def references(x, origin):
    if key.endswith('_path') and isinstance(value,str) and not value.startswith('/'):
     digest=x.get(key[:-5]+'_sha256')
     if isinstance(digest,str) and len(digest)==64 and ((repo/embedded(value)).is_file() or (v/embedded(value)).is_file()):add(value,digest=digest)
-   if key=='review_report' and isinstance(value,str):add(value,digest=x['review_sha256'])
+   if key=='review_report' and isinstance(value,str):addref(value,x.get('review_sha256'))
    if key not in ['input_hashes','source_hashes','author_jobs','reviewed_output_hashes']:references(value,origin)
  elif isinstance(x,list):
   for value in x:references(value,origin)

@@ -1,0 +1,154 @@
+{
+  "job_id": "LEX-506-508-5dbb0394",
+  "batch_id": "LEX-506-508-5dbb0394",
+  "role": "lexical_research",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_status": "Exact runtime model identifier not exposed; developer identifies Codex as GPT-6 based. Assignment configuration is not independent runtime verification.",
+  "role_boundary": "Lexical author only; no independent review, freeze, acceptance, or publication claimed.",
+  "status": "proposal_only_pending_independent_review",
+  "self_approval": false,
+  "frozen": false,
+  "entry_decisions": [
+    {
+      "entry_id": "e000506",
+      "proposed_sense_ids": [
+        "s000385"
+      ],
+      "proposed_pronunciation_ids": [
+        "pr000197"
+      ],
+      "whole_entry_status": "proposed_pending_independent_review",
+      "all_source_glosses_accounted": true,
+      "common_sense_inventory_claim": "One control sense proposed; commonness and grouping are editorial, not measured or independently approved.",
+      "subuses": [
+        {
+          "label": "direct/govern",
+          "disposition": "grouped_with_s000385",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "label": "regulate an operation or amount",
+          "disposition": "grouped_with_s000385",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "label": "restrain oneself or an emotion",
+          "disposition": "grouped_with_s000385",
+          "claim_type": "editorial_interpretation"
+        }
+      ],
+      "word_vs_construction": "Bare verb 控制 is the lexical target. Range complements and self-reference are constructions; compounds such as 控制权 are not imported as bare-word noun senses.",
+      "deferred_or_unresolved": [],
+      "additional_ids_required_now": {
+        "sense": 0,
+        "pronunciation": 0
+      }
+    },
+    {
+      "entry_id": "e000508",
+      "proposed_sense_ids": [
+        "s000425"
+      ],
+      "proposed_pronunciation_ids": [
+        "pr000217"
+      ],
+      "whole_entry_status": "unresolved_husband_and_reading_concern",
+      "all_source_glosses_accounted": true,
+      "common_sense_inventory_claim": "Source-backed man/male/men grouped; exhaustive common contemporary inventory cannot yet be claimed.",
+      "word_vs_construction": "男人 is the noun target; classifier 个 and 是 identification are constructions. Husband cannot be inferred mechanically from a possessive construction.",
+      "deferred_or_unresolved": [
+        {
+          "candidate": "husband",
+          "reading_candidate": "nan2 ren5",
+          "status": "not_attested_in_permitted_snapshot; not rejected as nonexistent",
+          "issue_id": "LEX-506-508-I01"
+        }
+      ],
+      "additional_ids_required_now": {
+        "sense": 0,
+        "pronunciation": 0
+      },
+      "conditional_additional_id_request": {
+        "sense": 1,
+        "pronunciation": 1,
+        "condition": "Only if independent adjudication accepts husband as an additional sense and nan2 ren5 as an additional reading; lead must allocate IDs first. Do not reuse current IDs or assert source support."
+      }
+    }
+  ],
+  "gloss_dispositions": [
+    {
+      "entry_id": "e000506",
+      "source_line": 48042,
+      "gloss": "to control",
+      "disposition": "proposed_taught",
+      "sense_id": "s000385",
+      "rationale": "One broad lexical meaning; direction/governing, regulation and restraint are editorially grouped subuses. No slash-based split or frequency inference."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "a man",
+      "disposition": "proposed_taught",
+      "sense_id": "s000425",
+      "rationale": "Primary English person gloss for the proposed noun sense."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "a male",
+      "disposition": "grouped_with_same_sense",
+      "sense_id": "s000425",
+      "rationale": "Proposed human-reference paraphrase; not evidence that 男人 applies to every species or every English adjective male."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "men",
+      "disposition": "grouped_with_same_sense",
+      "sense_id": "s000425",
+      "rationale": "English plural counterpart, not an independently demonstrated lexical meaning."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "CL:個|个[ge4]",
+      "disposition": "construction_metadata",
+      "pattern_id": "p000841",
+      "rationale": "Classifier metadata, not a sense, pronunciation of 男人, or alternate form. Preserve source-qualified traditional/simplified classifier and citation reading."
+    }
+  ],
+  "pronunciation_policy": "Preserve kong4 zhi4 and nan2 ren2 exactly; mark contextual phonetics unresolved; produce no audio.",
+  "unresolved_issues": [
+    {
+      "id": "LEX-506-508-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000508",
+        "s000425",
+        "pr000217"
+      ],
+      "evidence": "cedict-20261103 line 75046 and exhaustive exact-headword/substrings searches in the pinned artifact; only nan2 ren2 and man/male/men are supplied. Absence does not disprove a contemporary husband sense or neutral-tone variant.",
+      "next_action": "Lead and independent lexical reviewer must explicitly adjudicate the husband/neutral-tone concern. If permitted evidence remains insufficient, keep whole-entry inventory unresolved and obtain authorization for additional lexical evidence before claiming completeness. If an additional sense or reading is accepted, allocate fresh IDs centrally before authoring it."
+    },
+    {
+      "id": "LEX-506-508-I02",
+      "severity": "major",
+      "affected_ids": [
+        "p000762",
+        "p000763",
+        "p000841"
+      ],
+      "evidence": "These editorial patterns require reflexive reference, a range complement, or numeral–classifier order not covered by an allocated grammar prerequisite in the assignment.",
+      "next_action": "Independent reviewer should approve and supply explicit grammar scaffolding before these patterns are used in assets; narrow or omit a pattern if this support is unavailable."
+    }
+  ],
+  "next_action": "Independent lexical review and lead adjudication before any whole-entry freeze, especially e000508."
+}

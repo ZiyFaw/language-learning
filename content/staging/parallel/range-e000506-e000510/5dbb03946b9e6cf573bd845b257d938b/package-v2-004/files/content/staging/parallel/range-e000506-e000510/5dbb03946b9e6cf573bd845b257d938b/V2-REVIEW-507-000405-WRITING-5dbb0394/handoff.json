@@ -1,0 +1,73 @@
+{
+  "job_id": "V2-REVIEW-507-000405-WRITING-5dbb0394",
+  "reviewer_identity": "/root/v2_review_507_405_writing_5dbb0394",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/assignment.json",
+  "assignment_sha256": "4ade219eff4c3d6d7d5b13de8de2e503aaa480a5a4e485d9f50f023da3e964c1",
+  "independent": true,
+  "reviewed_at": "2026-11-05T07:01:14.390891+00:00",
+  "decision": "changes_required",
+  "nonblocking": false,
+  "human_approval": false,
+  "publication": false,
+  "review_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/review.json",
+  "review_sha256": "64a139cde3331c543ef5e660f67039278fd136d6b3c5311b7478274dc1b872a3",
+  "asset_decisions": [
+    {
+      "asset_id": "a-000507-writing-001",
+      "revision": 1,
+      "content_sha256": "d31c0fb3dd85437cbacbe8dfc811dbfd131344f58d11c0ecab7534b14b7c5c59",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000507-writing-002",
+      "revision": 1,
+      "content_sha256": "ddcdf92a242511f39534d7b5f12e22e23abe8ec2de47802f838b61c977fa2450",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000507-writing-003",
+      "revision": 1,
+      "content_sha256": "4725b1c5ef95b66b648eb909f075dd7305e8ee646e5c7d8205c1c63ccdca3256",
+      "decision": "accepted_draft"
+    }
+  ],
+  "output_hashes": {
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/review.json": "64a139cde3331c543ef5e660f67039278fd136d6b3c5311b7478274dc1b872a3"
+  },
+  "unresolved_issues": [
+    {
+      "id": "writing-002-grammar-001",
+      "severity": "major",
+      "affected_ids": [
+        "a-000507-writing-002"
+      ],
+      "affected_field": [
+        "payload.grammar_exceptions",
+        "instructions.zh",
+        "payload.task.zh",
+        "payload.expectations.zh"
+      ],
+      "evidence": [
+        "请用“根本的改变”提出一个减少通勤时间的新安排，并说明原因。",
+        "并说明它为什么能减少通勤时间。"
+      ],
+      "explanation": "The task uses a relative clause before 新安排 (减少通勤时间的 + 新安排) and an embedded why-clause after 说明. The declared exceptions explain the numeral/classifier, the target adjective linker, 减少 and 能, but do not explain either clause construction. The declared g-possessive-de prerequisite covers possession; it does not itself supply the missing relative-clause explanation. Author segmentation notes identify boundaries but are editorial notes, not an explicitly declared pre-task learner grammar scaffold. Under the self-contained grammar policy, these additional constructions need local instruction rather than presumed prior knowledge.",
+      "proposed_repair": "Add asset-local grammar_exceptions, explicitly marked for support before the task with mastery not presumed: explain that 减少通勤时间的 modifies the following 新安排 and means an arrangement that reduces commuting time; explain 说明 + 它为什么能减少通勤时间 as explain why it can reduce commuting time, keeping the embedded clause in statement order. Alternatively simplify both Chinese fields and their English equivalents to constructions already supported. Preserve 新 + 安排 segmentation and reassemble/review the changed exact hash."
+    }
+  ],
+  "checks_performed": [
+    "All declared input SHA-256 pins verified against current bytes.",
+    "All three exact record content hashes recomputed with production_queue content_hash convention.",
+    "Full compact semantics and exact Chinese token/field annotations inspected.",
+    "Completed receptive/speaking/introduction content compared for family leakage.",
+    "No mechanical validator invoked and no mechanical pass used as linguistic approval."
+  ],
+  "next_action": "Repair only the missing writing-002 clause scaffolds in the author-owned workflow, reassemble, and independently review the new exact revision/hash. Preserve the two accepted exact draft records; any content change requires a new hash-bound decision.",
+  "writes_limited_to": [
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/handoff.json"
+  ]
+}
