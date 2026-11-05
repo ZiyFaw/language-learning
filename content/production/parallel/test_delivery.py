@@ -39,12 +39,14 @@ class DeliveryTests(unittest.TestCase):
         self.m['lexical_deltas']['senses'] = sense_path
         freeze_path = 'content/staging/parallel/a/run/frozen/lexical.json'
         review_path = 'content/staging/parallel/a/run/frozen/review.json'
-        lexical_review = {'procedural_independence': {'reviewer':'lex-reviewer'}, 'all_reviewed_output_hashes_match_envelope': True, 'reviewed_output_hashes': {sense_path: hashlib.sha256(encode({'id':'s1','entry_id':'e1'}) + b'\n').hexdigest()}, 'entry_decisions': [{'decision':'frozen_for_draft','frozen_sense_ids':['s1']} ]}
+        lexical_review = {'author_job':'legacy-lex', 'procedural_independence': {'reviewer':'lex-reviewer'}, 'all_reviewed_output_hashes_match_envelope': True, 'reviewed_output_hashes': {sense_path: hashlib.sha256(encode({'id':'s1','entry_id':'e1'}) + b'\n').hexdigest()}, 'entry_decisions': [{'decision':'frozen_for_draft','frozen_sense_ids':['s1']} ]}
+        legacy_job = {'job_id':'legacy-lex', 'worker_identity':'author', 'owned_paths':['content/staging/parallel/a/run/'], 'entry_ids':['e1'], 'sense_ids':['s1'], 'input_hashes':{sense_path:self.digest_payload(sense_path)}}
+        self.add('content/staging/parallel/a/run/legacy-lexical.json', 'evidence', encode(legacy_job))
         self.add(review_path, 'evidence', encode(lexical_review))
         freeze = encode({'ready_sense_ids': ['s1'], 'senses.jsonl': [{'id': 's1', 'entry_id': 'e1'}], 'patterns.jsonl': [], 'review_report': review_path, 'review_sha256': hashlib.sha256(encode(lexical_review)).hexdigest()})
         self.add(freeze_path, 'evidence', freeze)
         author_path = 'content/staging/parallel/a/run/author.json'
-        job = {'worker_identity': 'author', 'allocated_asset_ids': ['a1'], 'input_hashes': {freeze_path: hashlib.sha256(freeze).hexdigest()}}
+        job = {'worker_identity': 'author', 'owned_paths':['content/staging/parallel/a/run/'], 'allocated_asset_ids': ['a1'], 'input_hashes': {freeze_path: hashlib.sha256(freeze).hexdigest()}}
         self.add(author_path, 'evidence', encode(job))
         self.m['frozen_author_assignments'].append(author_path)
 
@@ -85,7 +87,7 @@ class DeliveryTests(unittest.TestCase):
         freeze['review_sha256'] = hashlib.sha256(encode(report)).hexdigest()
         self.replace(freeze_path, 'evidence', encode(freeze))
         author_path = root + 'author.json'
-        job = {'job_id': 'asset-job', 'worker_identity': 'asset-author', 'allocated_asset_ids': ['a1'], 'input_hashes': {freeze_path: hashlib.sha256(encode(freeze)).hexdigest()}}
+        job = {'job_id': 'asset-job', 'worker_identity': 'asset-author', 'owned_paths':[root], 'allocated_asset_ids': ['a1'], 'input_hashes': {freeze_path: hashlib.sha256(encode(freeze)).hexdigest()}}
         self.replace(author_path, 'evidence', encode(job))
         lexical_path = root + 'lexical-job.json'
         sense_path = self.m['lexical_deltas']['senses']
@@ -102,7 +104,9 @@ class DeliveryTests(unittest.TestCase):
         path = root + 'assets.jsonl'
         self.add(path, 'asset', encode(asset) + b'\n')
         self.m['assets'] = path
-        self.m['asset_provenance'].append({'asset_id':'a1', 'revision':1, 'content_sha256':delivery.content_hash(asset), 'assignment_path':root + 'author.json', 'assignment_sha256':self.digest_payload(root + 'author.json')})
+        source = root + 'authored/a1.jsonl'
+        self.add(source, 'evidence', encode(asset) + b'\n')
+        self.m['asset_provenance'].append({'asset_id':'a1', 'revision':1, 'content_sha256':delivery.content_hash(asset), 'assignment_path':root + 'author.json', 'assignment_sha256':self.digest_payload(root + 'author.json'), 'source_path':source, 'source_sha256':self.digest_payload(source)})
         self.m['progress']['authored'] = 1
         next(q for q in self.m['quantities'] if q['type'] == 'writing')['authored'] = 1
         return asset
@@ -146,9 +150,9 @@ class DeliveryTests(unittest.TestCase):
         new = dict(old, revision=2, lineage={'supersedes':'a1@1', 'predecessor_source':prior, 'predecessor_content_sha256':delivery.content_hash(old), 'repair_job_id':'repair'})
         self.replace(self.m['assets'], 'asset', encode(new) + b'\n')
         job_path = root + 'repair.json'
-        job = {'job_id':'repair', 'worker_identity':'repair-author', 'allocated_asset_ids':['a1'], 'input_hashes':{prior:self.digest_payload(prior)}}
+        job = {'job_id':'repair', 'worker_identity':'repair-author', 'owned_paths':[root], 'allocated_asset_ids':['a1'], 'input_hashes':{prior:self.digest_payload(prior)}}
         self.add(job_path, 'evidence', encode(job))
-        self.m['asset_provenance'].append({'asset_id':'a1', 'revision':2, 'content_sha256':delivery.content_hash(new), 'assignment_path':job_path, 'assignment_sha256':self.digest_payload(job_path)})
+        self.m['asset_provenance'].append({'asset_id':'a1', 'revision':2, 'content_sha256':delivery.content_hash(new), 'assignment_path':job_path, 'assignment_sha256':self.digest_payload(job_path), 'source_path':self.m['assets'], 'source_sha256':self.digest_payload(self.m['assets'])})
         self.assertEqual(self.check(), [])
         report = {'job_id':'review', 'reviewer_model':'m', 'reasoning_effort':'high', 'reviewer_identity':'repair-author', 'assets':[{'asset_id':'a1', 'revision':2, 'content_sha256':delivery.content_hash(new), 'decision':'changes_required'}]}
         path = root + 'asset-review.json'
@@ -157,6 +161,18 @@ class DeliveryTests(unittest.TestCase):
         self.assertTrue(any('review is not independent' in e for e in self.check()))
         self.m['asset_provenance'].pop()
         self.assertTrue(any('asset provenance missing' in e for e in self.check()))
+
+    def test_v1_lexical_author_must_be_bound_and_independent(self):
+        path = 'content/staging/parallel/a/run/legacy-lexical.json'
+        job = json.loads((self.pkg / 'files' / path).read_bytes())
+        job['worker_identity'] = 'lex-reviewer'
+        self.replace(path, 'evidence', encode(job))
+        errors = self.check()
+        self.assertTrue(any('lexical provenance review is not independent' in e for e in errors), errors)
+        self.assertTrue(any('v1 lexical author differs' in e for e in errors), errors)
+        self.m['files'] = [f for f in self.m['files'] if f['path'] != path]
+        (self.pkg / 'files' / path).unlink()
+        self.assertTrue(any('v1 lexical author job missing' in e for e in self.check()))
 
     def test_v1_multiple_jobs_for_same_author(self):
         root = 'content/staging/parallel/a/run/'
@@ -184,12 +200,14 @@ class DeliveryTests(unittest.TestCase):
         job_path = root + 'second-author.json'
         self.add(job_path, 'evidence', encode(job))
         self.m['frozen_author_assignments'].append(job_path)
-        binding = {'asset_id':'a2', 'revision':1, 'content_sha256':delivery.content_hash(second), 'assignment_path':job_path, 'assignment_sha256':self.digest_payload(job_path)}
+        second_source = root + 'second/a2.jsonl'
+        self.add(second_source, 'evidence', encode(second) + b'\n')
+        binding = {'asset_id':'a2', 'revision':1, 'content_sha256':delivery.content_hash(second), 'assignment_path':job_path, 'assignment_sha256':self.digest_payload(job_path), 'source_path':second_source, 'source_sha256':self.digest_payload(second_source)}
         self.m['asset_provenance'].append(binding)
         mechanical = {'validator_sha256':self.m['dependencies']['content/tools/validate.py'], 'command':'validate', 'source':self.m['assets'], 'source_sha256':self.digest_payload(self.m['assets']), 'records':[{'asset_id':'a2','revision':1,'content_sha256':delivery.content_hash(second),'passed':True,'issues':[]}]}
         self.add(root + 'check.json', 'mechanical', encode(mechanical))
         self.m['mechanical_checks'].append(root + 'check.json')
-        review_job = {'job_id':'review-job', 'worker_identity':'independent', 'model':'m', 'allocated_asset_ids':['a2']}
+        review_job = {'job_id':'review-job', 'worker_identity':'independent', 'model':'m', 'reasoning_effort':'high', 'allocated_asset_ids':['a2'], 'input_hashes':{second_source:self.digest_payload(second_source)}}
         self.add(root + 'review-job.json', 'evidence', encode(review_job))
         review = {'job_id':'review-job', 'reviewer_identity':'independent', 'reviewer_model':'m', 'reasoning_effort':'high', 'assignment_path':root+'review-job.json', 'assignment_sha256':self.digest_payload(root+'review-job.json'), 'assets':[{'asset_id':'a2','revision':1,'content_sha256':delivery.content_hash(second),'decision':'accepted_draft','findings':[]}]}
         self.add(root + 'review.json', 'review', encode(review))
@@ -197,6 +215,22 @@ class DeliveryTests(unittest.TestCase):
         self.m['progress'].update(authored=2, mechanically_valid=1, model_reviewed=1, accepted_draft=1)
         next(q for q in self.m['quantities'] if q['type'] == 'writing').update(authored=2, mechanically_valid=1, model_reviewed=1, accepted_draft=1, remaining=2)
         self.assertEqual(self.check(), [])
+        review_job['input_hashes'] = {}
+        self.replace(root + 'review-job.json', 'evidence', encode(review_job))
+        review['assignment_sha256'] = self.digest_payload(root + 'review-job.json')
+        self.replace(root + 'review.json', 'review', encode(review))
+        self.assertTrue(any('reviewer assignment does not pin exact asset source' in e for e in self.check()))
+        review_job['input_hashes'] = {second_source:self.digest_payload(second_source)}
+        self.replace(root + 'review-job.json', 'evidence', encode(review_job))
+        review['assignment_sha256'] = self.digest_payload(root + 'review-job.json')
+        self.replace(root + 'review.json', 'review', encode(review))
+        job['owned_paths'] = [root + 'unrelated/']
+        self.replace(job_path, 'evidence', encode(job))
+        binding['assignment_sha256'] = self.digest_payload(job_path)
+        self.assertTrue(any('asset revision source is not bound to job ownership' in e for e in self.check()))
+        job['owned_paths'] = [root]
+        self.replace(job_path, 'evidence', encode(job))
+        binding['assignment_sha256'] = self.digest_payload(job_path)
         binding['assignment_path'] = root + 'author.json'
         binding['assignment_sha256'] = self.digest_payload(binding['assignment_path'])
         self.assertTrue(any('allocation' in e or 'provenance job' in e for e in self.check()))
@@ -314,7 +348,7 @@ class DeliveryTests(unittest.TestCase):
         blind = {'phase': 'blind_solve', 'assets': [{'asset_id': 'a1', 'input_revision': 1, 'input_content_sha256': delivery.content_hash(asset), 'text': asset.get('text'), 'instructions': asset.get('instructions'), 'questions': [{'id':'q1','prompt':question['prompt'],'options':question['options']}]}]}
         blind_hash = hashlib.sha256(encode(blind)).hexdigest()
         self.add(blind_path, 'evidence', encode(blind))
-        job = {'job_id': 'review', 'worker_identity': 'reviewer', 'model': 'm', 'allocated_asset_ids': ['a1'], 'lexical_packet': blind_path, 'input_hashes': {blind_path: blind_hash}}
+        job = {'job_id': 'review', 'worker_identity': 'reviewer', 'model': 'm', 'reasoning_effort':'high', 'allocated_asset_ids': ['a1'], 'lexical_packet': blind_path, 'input_hashes': {blind_path: blind_hash, path:self.digest_payload(path)}}
         self.add(job_path, 'evidence', encode(job))
         job_hash = hashlib.sha256(encode(job)).hexdigest()
         answer = {'job_id': 'review', 'worker_identity': 'reviewer', 'blind_input_sha256': blind_hash, 'assets': [{'asset_id':'a1','input_revision':1,'input_content_sha256':delivery.content_hash(asset),'answers':[{'question_id':'q1','answer':'A','reasoning':'The speaker.'}]}]}
@@ -332,6 +366,31 @@ class DeliveryTests(unittest.TestCase):
         self.m['progress'].update(authored=1, mechanically_valid=1, model_reviewed=1, accepted_draft=1)
         next(q for q in self.m['quantities'] if q['type'] == 'reading').update(authored=1, mechanically_valid=1, model_reviewed=1, accepted_draft=1, remaining=2)
         self.assertEqual(self.check(), [])
+        def rebind_blind(packet):
+            self.replace(blind_path, 'evidence', encode(packet))
+            blind_digest = self.digest_payload(blind_path)
+            job['input_hashes'][blind_path] = blind_digest
+            self.replace(job_path, 'evidence', encode(job))
+            job_digest = self.digest_payload(job_path)
+            answer['blind_input_sha256'] = blind_digest
+            self.replace(phase_a, 'evidence', encode(answer))
+            answer_digest = self.digest_payload(phase_a)
+            bjob['original_assignment_sha256'] = job_digest
+            bjob['input_hashes'][job_path] = job_digest
+            bjob['phase_A_sha256'] = answer_digest
+            bjob['input_hashes'][phase_a] = answer_digest
+            self.replace(phase_b_job, 'evidence', encode(bjob))
+            review.update(assignment_sha256=job_digest, phase_A_sha256=answer_digest, phase_B_assignment_sha256=self.digest_payload(phase_b_job))
+            self.replace(review_path, 'review', encode(review))
+        leaked = copy.deepcopy(blind)
+        leaked['answer_key'] = 'A'
+        rebind_blind(leaked)
+        self.assertTrue(any('blind packet contains non-learner fields' in e for e in self.check()))
+        leaked = copy.deepcopy(blind)
+        leaked['assets'][0]['answer_key'] = 'A'
+        rebind_blind(leaked)
+        self.assertTrue(any('blind asset contains non-learner fields' in e for e in self.check()))
+        rebind_blind(blind)
         empty_answer = encode({})
         self.m['files'] = [f for f in self.m['files'] if f['path'] not in (phase_a, phase_b_job, review_path)]
         self.add(phase_a, 'evidence', empty_answer)

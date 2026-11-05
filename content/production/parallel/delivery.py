@@ -157,8 +157,51 @@ def validate(package, repo):
         # authors are recovered from pinned original-review ancestry.
         lexical_authors = {}
         lexical_jobs = {}
-        if manifest['version'] == '1.1':
-            for binding in manifest['lexical_provenance']:
+        lexical_bindings = manifest.get('lexical_provenance', [])
+        if manifest['version'] == '1.0':
+            # Infer legacy authors only from one actual, hash-bound job per
+            # reviewed report, never from the manifest's claimed identity.
+            jobs_by_id = {}
+            for candidate in set(deps) | {name for name, kind in inventory.items() if kind == 'evidence'}:
+                if not candidate.endswith('.json'):
+                    continue
+                try:
+                    document = load(package / 'files' if candidate in inventory else repo, candidate)
+                except (ValueError, OSError, UnicodeDecodeError):
+                    continue
+                if isinstance(document, dict) and document.get('job_id') and document.get('worker_identity') and document.get('input_hashes'):
+                    jobs_by_id.setdefault(document['job_id'], []).append(candidate)
+            reports = set()
+            for name in manifest['frozen_author_assignments']:
+                job = load(package / 'files' if name in inventory else repo, name)
+                for raw, digest in job.get('input_hashes', {}).items():
+                    path = embedded(raw)
+                    if '/frozen/' in path and bound_file(path, digest):
+                        freeze = load(package / 'files' if path in inventory else repo, path)
+                        report = embedded(freeze.get('review_report'))
+                        if bound_file(report, freeze.get('review_sha256')):
+                            reports.add(report)
+            for item in manifest['sense_inventory']:
+                reports.update(ref['path'] for ref in item['review_evidence'] if bound_file(ref['path'], ref['sha256']))
+            pending = list(reports)
+            while pending:
+                path = pending.pop()
+                report = load(package / 'files' if path in inventory else repo, path)
+                job_id = report.get('repair_job_id') or report.get('author_job')
+                matches = jobs_by_id.get(job_id, [])
+                if len(matches) != 1:
+                    fail('v1 lexical author job missing or ambiguous; migrate to v1.1: ' + str(path))
+                else:
+                    job_path = matches[0]
+                    job_bytes = read(package / 'files' if job_path in inventory else repo, job_path)
+                    lexical_bindings.append({'review_path':path, 'assignment_path':job_path, 'assignment_sha256':sha(job_bytes)})
+                original = report.get('original_review', {})
+                prior = embedded(original.get('path'))
+                if report.get('repair_job_id') and bound_file(prior, original.get('sha256')) and prior not in reports:
+                    reports.add(prior)
+                    pending.append(prior)
+        if lexical_bindings:
+            for binding in lexical_bindings:
                 report_path, job_path = binding['review_path'], binding['assignment_path']
                 if not bound_file(job_path, binding['assignment_sha256']) or report_path not in inventory and report_path not in deps:
                     fail('unbound lexical provenance: ' + job_path)
@@ -244,6 +287,8 @@ def validate(package, repo):
                 reviewer = report.get('reviewer_identity') or report.get('procedural_independence', {}).get('reviewer')
                 if not reviewer or reviewer in authors:
                     fail('lexical provenance review is not independent: ' + report_path)
+                if manifest['version'] == '1.0' and authors != {manifest['author_identity']}:
+                    fail('v1 lexical author differs from manifest or is ambiguous; migrate to v1.1: ' + report_path)
         author_jobs = []
         if len(set(manifest['frozen_author_assignments'])) != len(manifest['frozen_author_assignments']):
             fail('duplicate frozen author assignment')
@@ -268,7 +313,7 @@ def validate(package, repo):
                     else:
                         lexical_review = load(package / 'files' if review_path in inventory else repo, review_path)
                         reviewer = lexical_review.get('reviewer_identity') or lexical_review.get('procedural_independence', {}).get('reviewer')
-                        authors = lexical_authors.get(review_path, set()) if manifest['version'] == '1.1' else {manifest['author_identity']}
+                        authors = lexical_authors.get(review_path, set())
                         output_hashes = lexical_review.get('reviewed_output_hashes', {})
                         if not authors or not reviewer or reviewer in authors or lexical_review.get('all_reviewed_output_hashes_match_envelope') is not True or not output_hashes:
                             fail('frozen lexical review lacks independent exact output bindings: ' + input_name)
@@ -385,7 +430,7 @@ def validate(package, repo):
                         continue
                     report = load(package / 'files' if ref['path'] in inventory else repo, ref['path'])
                     reviewer = report.get('reviewer_identity') or report.get('procedural_independence', {}).get('reviewer')
-                    authors = lexical_authors.get(ref['path'], set()) if manifest['version'] == '1.1' else {manifest['author_identity']}
+                    authors = lexical_authors.get(ref['path'], set())
                     decisions = report.get('entry_decisions', [])
                     valid_review |= bool(authors and reviewer and reviewer not in authors and report.get('all_reviewed_output_hashes_match_envelope') is True and any(d.get('entry_id') == item['entry_id'] and d.get('decision') == 'frozen_for_draft' and set(d.get('frozen_sense_ids', [])) == taught_ids for d in decisions))
                 if not item['source_evidence'] or not valid_review:
@@ -465,6 +510,7 @@ def validate(package, repo):
                 current = predecessor[0]
         # Every retained revision has exactly one original author/repair job.
         revision_authors = {}
+        revision_sources = {}
         if manifest['version'] == '1.1':
             bindings = {}
             for b in manifest['asset_provenance']:
@@ -489,6 +535,17 @@ def validate(package, repo):
                 for raw, digest in job.get('input_hashes', {}).items():
                     if not bound_file(embedded(raw), digest):
                         fail('unbound revision job input: ' + str(raw))
+                source = b['source_path']
+                owned = [embedded(p) for p in job.get('owned_paths', []) if isinstance(p, str) and p.endswith('/')]
+                if not any(source.startswith(prefix) for prefix in owned) or not bound_file(source, b['source_sha256']):
+                    fail('asset revision source is not bound to job ownership: ' + str(key))
+                else:
+                    source_rows = [json.loads(line) for line in read(package / 'files' if source in inventory else repo, source).decode('utf-8').splitlines() if line.strip()]
+                    matches = [row for row in source_rows if row.get('id') == aid and row.get('revision') == revision and content_hash(row) == b['content_sha256']]
+                    if len(matches) != 1:
+                        fail('asset revision source lacks exact record: ' + str(key))
+                    else:
+                        revision_sources[key] = (source, b['source_sha256'])
                 if revision == 1 and (b['assignment_path'] not in author_paths or not any(name == b['assignment_path'] and any(record.get('sense_id') in f.get('ready_sense_ids', []) and all(p in {r.get('id') for r in f.get('patterns.jsonl', []) if r.get('sense_id') == record.get('sense_id')} for p in record.get('pattern_ids', [])) for f in freezes) for _, freezes, name in author_jobs)):
                     fail('initial asset provenance lacks matching frozen author assignment: ' + aid)
                 if revision > 1:
@@ -507,6 +564,21 @@ def validate(package, repo):
                     fail('v1 asset author or revision provenance is ambiguous: ' + a['id'])
                 else:
                     revision_authors[a['id']] = {jobs[0].get('worker_identity')}
+                    owned = [embedded(p) for p in jobs[0].get('owned_paths', []) if isinstance(p, str) and p.endswith('/')]
+                    sources = []
+                    for source in inventory:
+                        if not source.endswith('.jsonl') or not any(source.startswith(prefix) for prefix in owned):
+                            continue
+                        try:
+                            source_rows = rows(source)
+                        except (ValueError, OSError, UnicodeDecodeError):
+                            continue
+                        if any(row.get('id') == a['id'] and row.get('revision') == 1 and content_hash(row) == content_hash(a) for row in source_rows):
+                            sources.append(source)
+                    if len(sources) != 1:
+                        fail('v1 asset source missing or ambiguous; migrate to v1.1: ' + a['id'])
+                    else:
+                        revision_sources[(a['id'], 1)] = (sources[0], sha(read(package / 'files', sources[0])))
         # Lexical authors whose approved objectives feed this asset are relevant
         # to its review, in addition to all authors of its retained revisions.
         for a in allassets:
@@ -517,7 +589,7 @@ def validate(package, repo):
                 for freeze in freezes:
                     if a.get('sense_id') in freeze.get('ready_sense_ids', []):
                         path = embedded(freeze.get('review_report'))
-                        authors.update(lexical_authors.get(path, set()) if manifest['version'] == '1.1' else {manifest['author_identity']})
+                        authors.update(lexical_authors.get(path, set()))
         mechanical = set()
         for name in manifest['mechanical_checks']:
             report = load(package / 'files', name)
@@ -558,8 +630,15 @@ def validate(package, repo):
                         fail('accepted review lacks pinned reviewer assignment: ' + a['id'])
                     else:
                         review_job = load(package / 'files' if assignment_path in inventory else repo, assignment_path)
-                        if (review_job.get('job_id') != report['job_id'] or review_job.get('worker_identity') != reviewer or review_job.get('model') != report['reviewer_model'] or a['id'] not in review_job.get('allocated_asset_ids', [])):
+                        if (review_job.get('job_id') != report['job_id'] or review_job.get('worker_identity') != reviewer or review_job.get('model') != report['reviewer_model'] or review_job.get('reasoning_effort') != report['reasoning_effort'] or a['id'] not in review_job.get('allocated_asset_ids', [])):
                             fail('reviewer assignment mismatch: ' + a['id'])
+                        pins = {embedded(k): v for k, v in review_job.get('input_hashes', {}).items()}
+                        if not pins or any(not bound_file(path, digest) for path, digest in pins.items()):
+                            fail('reviewer assignment has unbound inputs: ' + a['id'])
+                        source = revision_sources.get((a['id'], a['revision']))
+                        asset_hash = next((f['sha256'] for f in manifest['files'] if f['path'] == manifest['assets']), None)
+                        if pins.get(manifest['assets']) != asset_hash and (not source or pins.get(source[0]) != source[1]):
+                            fail('reviewer assignment does not pin exact asset source: ' + a['id'])
                     if a.get('type') in ('reading', 'listening'):
                         phase_a_path, keys_path = report.get('phase_A_path'), report.get('keys_B_path')
                         phase_b_path = report.get('phase_B_assignment_path')
@@ -583,6 +662,12 @@ def validate(package, repo):
                                     fail('phase B assignment does not bind original, answers and keys: ' + a['id'])
                                 if phase_a.get('job_id') != report['job_id'] or phase_a.get('worker_identity') != reviewer or phase_a.get('blind_input_sha256') != blind_hash or blind.get('phase') != 'blind_solve':
                                     fail('phase A identity or blind input mismatch: ' + a['id'])
+                                # No answer-bearing metadata may enter the blind
+                                # packet, even if its bytes were honestly pinned.
+                                def bilingual_fields(value):
+                                    return value is None or (isinstance(value, dict) and set(value) <= {'en', 'zh'} and all(isinstance(v, str) for v in value.values()))
+                                if set(blind) != {'phase', 'assets'}:
+                                    fail('blind packet contains non-learner fields: ' + a['id'])
                                 blind_assets = blind.get('assets', [])
                                 answer_assets = phase_a.get('assets', [])
                                 def index(items, key):
@@ -595,6 +680,24 @@ def validate(package, repo):
                                     fail('blind solve or revealed key asset set incomplete: ' + a['id'])
                                 for bid, item in ba.items():
                                     answer, keyed = aa.get(bid, {}), ka.get(bid, {})
+                                    allowed = {'asset_id', 'input_revision', 'input_content_sha256', 'type', 'text', 'instructions', 'scenario', 'questions'}
+                                    if keyed.get('type') == 'listening':
+                                        allowed |= {'speakers', 'turns'}
+                                    speakers, turns = item.get('speakers', []), item.get('turns', [])
+                                    if (set(item) - allowed or ('type' in item and item['type'] != keyed.get('type')) or not bilingual_fields(item.get('instructions')) or not bilingual_fields(item.get('scenario')) or not isinstance(speakers, list) or not all(isinstance(x, dict) and set(x) <= {'id', 'role'} for x in speakers) or not isinstance(turns, list) or not all(isinstance(x, dict) and set(x) <= {'speaker', 'text'} for x in turns)):
+                                        fail('blind asset contains non-learner fields: ' + bid)
+                                    payload = keyed.get('payload', {})
+                                    if 'scenario' in item:
+                                        scenario = payload.get('scenario')
+                                        projected = {k: scenario[k] for k in ('en', 'zh') if isinstance(scenario, dict) and k in scenario}
+                                        if item['scenario'] != projected:
+                                            fail('blind scenario differs from revealed asset: ' + bid)
+                                    for field, fields in [('speakers', ('id', 'role')), ('turns', ('speaker', 'text'))]:
+                                        if field in item:
+                                            source = payload.get(field, [])
+                                            projected = [{k: row[k] for k in fields if k in row} for row in source if isinstance(row, dict)]
+                                            if item[field] != projected:
+                                                fail('blind ' + field + ' differ from revealed asset: ' + bid)
                                     if item.get('input_revision') != keyed.get('revision') or item.get('input_content_sha256') != content_hash(keyed) or answer.get('input_revision') != item.get('input_revision') or answer.get('input_content_sha256') != item.get('input_content_sha256'):
                                         fail('blind solve revision/content mismatch: ' + bid)
                                     if bid == a['id'] and content_hash(keyed) != content_hash(a):
@@ -610,7 +713,7 @@ def validate(package, repo):
                                         response = responses.get(qid, {})
                                         choices = question.get('options', [])
                                         keyed_question = keyed_questions.get(qid, {})
-                                        if set(question) != {'id', 'prompt', 'options'} or question.get('prompt') != keyed_question.get('prompt') or choices != keyed_question.get('options') or response.get('answer') not in [o.get('id') for o in choices if isinstance(o, dict)] or not isinstance(response.get('reasoning'), str) or not response['reasoning'].strip():
+                                        if set(question) != {'id', 'prompt', 'options'} or not bilingual_fields(question.get('prompt')) or not all(isinstance(o, dict) and set(o) == {'id', 'text'} and bilingual_fields(o.get('text')) for o in choices) or question.get('prompt') != keyed_question.get('prompt') or choices != keyed_question.get('options') or response.get('answer') not in [o.get('id') for o in choices if isinstance(o, dict)] or not isinstance(response.get('reasoning'), str) or not response['reasoning'].strip():
                                             fail('blind solve answer or question mismatch: ' + bid)
                     if any(f.get('severity') in ('blocking', 'major') for f in d.get('findings', []) if isinstance(f, dict)):
                         fail('accepted review has blocking findings: ' + a['id'])
