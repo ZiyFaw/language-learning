@@ -179,19 +179,37 @@ def prepare(root, spec, write=False):
     pinned(root, paths, q)
     jobs = [read_json(root, p) for p in paths]
     for job in jobs:
-        if job.get('worker_identity') == spec['worker_identity']:
+        author = job.get('worker_identity')
+        if not isinstance(author, str) or not author.strip():
+            raise ValueError('explicit author worker_identity required')
+        if author.strip() == spec['worker_identity'].strip():
             raise ValueError('reviewer must differ from author')
         q.validate_envelope(job)
         pinned(root, job['input_hashes'], q)
     assets = load_sources(root, spec['sources'], q)
-    if set(a['id'] for a in assets) != set(union(jobs, 'allocated_asset_ids')):
+    allocations = {}
+    for job in jobs:
+        for asset_id in job['allocated_asset_ids']:
+            if asset_id in allocations:
+                raise ValueError('asset allocated to multiple author jobs: ' + asset_id)
+            allocations[asset_id] = job
+    if set(a['id'] for a in assets) != set(allocations):
         raise ValueError('source IDs must exactly match author job allocations')
+    source_refs = source_index(root, spec['sources'])
+    for asset in assets:
+        job = allocations[asset['id']]
+        source = path(root, source_refs[asset['id']]['path'])
+        source_name = Path(source_refs[asset['id']]['path'])
+        if not any(source_name != Path(owned) and source_name.is_relative_to(Path(owned))
+                   and source != path(root, owned) and source.is_relative_to(path(root, owned))
+                   for owned in job['owned_paths']):
+            raise ValueError('asset source outside author owned paths: ' + asset['id'])
+        if (asset['entry_id'] not in job['entry_ids'] or asset['sense_id'] not in job['sense_ids']
+                or not set(asset['pattern_ids']) <= set(job['pattern_ids'])):
+            raise ValueError('asset targets do not match allocating job: ' + asset['id'])
     for key in ('dataset_version', 'source_manifest_version', 'schema_version', 'prompt_version', 'validator_version'):
         if len({j[key] for j in jobs}) != 1:
             raise ValueError('author job version mismatch: ' + key)
-    for a in assets:
-        if a['entry_id'] not in union(jobs, 'entry_ids') or a['sense_id'] not in union(jobs, 'sense_ids') or not set(a['pattern_ids']) <= set(union(jobs, 'pattern_ids')):
-            raise ValueError('asset targets do not match jobs')
     base = copy.deepcopy(jobs[0])
     hashes = {}
     for job in jobs:

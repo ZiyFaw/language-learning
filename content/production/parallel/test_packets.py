@@ -45,7 +45,7 @@ class Packets(unittest.TestCase):
                 'payload':{'scenario':bilingual, 'model':'完整中文答案', 'author_support_glosses':[{'surface':'中文','gloss':'candidate'}], 'questions':[{'id':f'q{k}', 'prompt':bilingual, 'options':[{'id':c, 'text':bilingual} for c in 'ABC'], 'answer':'SECRETKEY', 'evidence_quote':'SECRETEVIDENCE', 'explanation':'SECRETEXPLANATION'} for k in range(3)]},
                 'tokens':[{'surface':'中文', 'entry_id':f'e{i}', 'gloss':'meaning'}], 'field_annotations':[{'path':['payload','model'], 'text':'完整中文答案', 'tokens':[{'surface':'完整','entry_id':'e2','gloss':'whole'}, {'surface':'中文','entry_id':'e3','gloss':'Chinese'}, {'surface':'中文','entry_id':'e3','gloss':'different sense'}]}], 'lineage':{'generator':'author'}, 'status':{'mechanical':'pending'}}
     def envelope(self, i, a, frozen):
-        return {'job_id':f'author{i}', 'batch_id':f'author{i}', 'role':'author', 'model':'m', 'reasoning_effort':'high', 'dataset_version':'d', 'source_manifest_version':'s', 'schema_version':'s', 'prompt_version':'p', 'validator_version':self.validator, 'input_hashes':{frozen:sha(b'{}'), 'tools/validate.py':self.validator}, 'entry_ids':[f'e{i}'], 'sense_ids':[f's{i}'], 'pattern_ids':[f'p{i}'], 'pronunciation_ids':[f'pr{i}'], 'allocated_asset_ids':[x['id'] for x in a], 'required_outputs':{'assets.jsonl':3}, 'lexical_packet':frozen, 'evidence_excerpts':[], 'allowed_vocabulary_reference':'v', 'grammar_prerequisites':[], 'scaffold_rules':'rules', 'development_examples':[], 'owned_paths':[f'staging/author{i}/'], 'validation_commands':['true'], 'explicit_exclusions':['none'], 'handoff_path':f'staging/author{i}/handoff.json', 'unresolved_issue_format':dict.fromkeys(['id','severity','affected_ids','evidence','next_action'],'x'), 'task':'author'}
+        return {'worker_identity':f'author-worker-{i}', 'job_id':f'author{i}', 'batch_id':f'author{i}', 'role':'author', 'model':'m', 'reasoning_effort':'high', 'dataset_version':'d', 'source_manifest_version':'s', 'schema_version':'s', 'prompt_version':'p', 'validator_version':self.validator, 'input_hashes':{frozen:sha(b'{}'), 'tools/validate.py':self.validator}, 'entry_ids':[f'e{i}'], 'sense_ids':[f's{i}'], 'pattern_ids':[f'p{i}'], 'pronunciation_ids':[f'pr{i}'], 'allocated_asset_ids':[x['id'] for x in a], 'required_outputs':{'assets.jsonl':3}, 'lexical_packet':frozen, 'evidence_excerpts':[], 'allowed_vocabulary_reference':'v', 'grammar_prerequisites':[], 'scaffold_rules':'rules', 'development_examples':[], 'owned_paths':[f'staging/author{i}/'], 'validation_commands':['true'], 'explicit_exclusions':['none'], 'handoff_path':f'staging/author{i}/handoff.json', 'unresolved_issue_format':dict.fromkeys(['id','severity','affected_ids','evidence','next_action'],'x'), 'task':'author'}
     def prepare(self): return p.prepare(self.root, self.spec, True)
     def ah(self, assignment): return sha((self.root/assignment).read_bytes())
     def test_blind_tamper_reveal_and_immutable(self):
@@ -112,6 +112,36 @@ class Packets(unittest.TestCase):
             with self.assertRaises(ValueError): self.prepare()
         self.spec['parallel_scope'] = {'assignment_id':'a', 'run_id':'run'}
         (self.root/'staging/parallel').symlink_to(self.root/'staging/author0', target_is_directory=True)
+        with self.assertRaises(ValueError): self.prepare()
+
+    def test_author_identity_required_and_independent(self):
+        jobpath = next(iter(self.jobs))
+        job = json.loads((self.root/jobpath).read_bytes())
+        for identity in (None, '', '  ', 'reviewer-independent', ' reviewer-independent '):
+            altered = copy.deepcopy(job)
+            if identity is None: altered.pop('worker_identity')
+            else: altered['worker_identity'] = identity
+            self.put(jobpath, p.encode(altered)); self.jobs[jobpath] = self.ah(jobpath)
+            with self.assertRaises(ValueError): self.prepare()
+        self.put(jobpath, p.encode(job)); self.jobs[jobpath] = self.ah(jobpath)
+        self.prepare()
+
+    def test_each_asset_bound_to_allocating_job_and_owned_source(self):
+        source = next(iter(self.sources)); original = (self.root/source).read_bytes()
+        rows = [json.loads(line) for line in original.splitlines()]
+        for field, value in (('entry_id', 'e1'), ('sense_id', 's1'), ('pattern_ids', ['p1'])):
+            changed = copy.deepcopy(rows); changed[0][field] = value
+            self.put(source, b''.join(json.dumps(x).encode()+b'\n' for x in changed))
+            self.sources[source] = self.ah(source)
+            with self.assertRaises(ValueError): self.prepare()
+        self.put(source, original); self.sources[source] = self.ah(source)
+        outside = 'staging/other/assets.jsonl'; self.put(outside, original)
+        self.sources[outside] = self.sources.pop(source)
+        with self.assertRaises(ValueError): self.prepare()
+        self.sources[source] = self.sources.pop(outside)
+        jobpath = list(self.jobs)[1]; job = json.loads((self.root/jobpath).read_bytes())
+        job['allocated_asset_ids'].append(rows[0]['id'])
+        self.put(jobpath, p.encode(job)); self.jobs[jobpath] = self.ah(jobpath)
         with self.assertRaises(ValueError): self.prepare()
 
     def test_stale_source_and_inputs(self):
