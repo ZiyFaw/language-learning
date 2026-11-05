@@ -171,6 +171,32 @@ def validate(package, repo):
                 for raw, digest in job.get('input_hashes', {}).items():
                     if not bound_file(embedded(raw), digest):
                         fail('unbound lexical assignment input: ' + str(raw))
+                # The report's reviewed files must fall within the job's
+                # declared output ownership and allocated lexical scope. A job
+                # ID and worker name alone do not establish authorship.
+                outputs = report.get('reviewed_output_hashes', {})
+                owned = [embedded(p) for p in job.get('owned_paths', []) if isinstance(p, str) and p.endswith('/')]
+                recognized = 0
+                scope = {'lexicon.jsonl': 'entry_ids', 'senses.jsonl': 'sense_ids', 'patterns.jsonl': 'pattern_ids', 'pronunciations.jsonl': 'pronunciation_ids'}
+                for raw_output, output_hash in outputs.items():
+                    output_path = embedded(raw_output)
+                    if not any(output_path.startswith(prefix) for prefix in owned) or not bound_file(output_path, output_hash):
+                        fail('lexical output outside bound job ownership: ' + str(raw_output))
+                        continue
+                    field = scope.get(PurePosixPath(output_path).name)
+                    if field:
+                        recognized += 1
+                        records = [json.loads(line) for line in read(package / 'files' if output_path in inventory else repo, output_path).decode('utf-8').splitlines() if line.strip()]
+                        if not isinstance(job.get(field), list) or any(row.get('id') not in job[field] or (field != 'entry_ids' and row.get('entry_id') not in job.get('entry_ids', [])) for row in records):
+                            fail('lexical output outside job allocation: ' + output_path)
+                if not owned or not recognized:
+                    fail('lexical job lacks bound reviewed outputs: ' + job_path)
+                assignment_hash = report.get('author_assignment_sha256')
+                if report.get('author_job') == job.get('job_id') and assignment_hash is not None and assignment_hash != binding['assignment_sha256']:
+                    fail('lexical report author assignment hash mismatch: ' + job_path)
+                repair_hash = report.get('repair_assignment_sha256')
+                if report.get('repair_job_id') == job.get('job_id') and repair_hash is not None and repair_hash != binding['assignment_sha256']:
+                    fail('lexical report repair assignment hash mismatch: ' + job_path)
             for report_path in list(lexical_authors):
                 report = load(package / 'files' if report_path in inventory else repo, report_path)
                 expected = {report[k] for k in ('author_job', 'repair_job_id') if report.get(k)}
@@ -181,17 +207,27 @@ def validate(package, repo):
             for report_path in list(lexical_authors):
                 report = load(package / 'files' if report_path in inventory else repo, report_path)
                 seen_reports = {report_path}
+                current_path = report_path
                 while report.get('repair_job_id'):
                     original = report.get('original_review', {})
                     prior_path = embedded(original.get('path'))
                     if prior_path in seen_reports or not bound_file(prior_path, original.get('sha256')) or prior_path not in lexical_authors:
                         fail('incomplete lexical repair lineage: ' + report_path)
                         break
+                    repair_path = lexical_jobs.get((current_path, report.get('repair_job_id')))
+                    if repair_path:
+                        repair = load(package / 'files' if repair_path in inventory else repo, repair_path)
+                        if {embedded(k): v for k, v in repair.get('input_hashes', {}).items()}.get(prior_path) != original.get('sha256'):
+                            fail('lexical repair job does not pin original review: ' + report_path)
                     seen_reports.add(prior_path)
                     lexical_authors[report_path].update(lexical_authors[prior_path])
+                    current_path = prior_path
                     report = load(package / 'files' if prior_path in inventory else repo, prior_path)
-        elif len(manifest['frozen_author_assignments']) > 1:
-            fail('v1 author provenance is ambiguous')
+            for report_path, authors in lexical_authors.items():
+                report = load(package / 'files' if report_path in inventory else repo, report_path)
+                reviewer = report.get('reviewer_identity') or report.get('procedural_independence', {}).get('reviewer')
+                if not reviewer or reviewer in authors:
+                    fail('lexical provenance review is not independent: ' + report_path)
         author_jobs = []
         if len(set(manifest['frozen_author_assignments'])) != len(manifest['frozen_author_assignments']):
             fail('duplicate frozen author assignment')
@@ -446,6 +482,9 @@ def validate(package, repo):
                         fail('repair assignment does not bind predecessor and job: ' + str(key))
                 revision_authors.setdefault(aid, set()).add(job.get('worker_identity'))
         else:
+            # V1 has no revision-to-job binding. Even a single named author
+            # cannot establish who made a repair; migrate such deliveries to
+            # v1.1 with the original repair assignments and revision bindings.
             for a in allassets:
                 jobs = [j for j, _, _ in author_jobs if a['id'] in j.get('allocated_asset_ids', [])]
                 if len(jobs) != 1 or a.get('revision') != 1:
