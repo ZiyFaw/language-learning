@@ -1,0 +1,76 @@
+{
+  "validator_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "command": "Python API batch_check.check(disposable_overlay, owned_assembled_source); full unchanged-tool logs preserved",
+  "source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/assembled/assets.jsonl",
+  "source_sha256": "99879ffbfac8982bcb200b6dcd3c1ac9e541a63e938a0582512aa8c40fbff486",
+  "records": [
+    {
+      "asset_id": "a-000511-introduction-001",
+      "revision": 1,
+      "content_sha256": "10aad993f710946b4652613a8a8ec8d937c27a59e45b0c031c845e1f9f763e35",
+      "passed": false,
+      "issues": [
+        {
+          "code": "field_annotation",
+          "asset_id": "a-000511-introduction-001",
+          "severity": "error",
+          "message": "Unresolved field gloss"
+        },
+        {
+          "code": "context_unresolved",
+          "asset_id": "a-000511-introduction-001",
+          "field_path": [
+            "instructions",
+            "zh"
+          ],
+          "token": {
+            "id": "a-000511-introduction-001-field0-t1",
+            "surface": "请看",
+            "start": 0,
+            "end": 2,
+            "entry_id": null,
+            "gloss": "UNRESOLVED",
+            "annotation_status": "automatic_requires_context_review"
+          }
+        },
+        {
+          "code": "context_unresolved_exception",
+          "asset_id": "a-000511-introduction-001",
+          "field_path": [
+            "instructions",
+            "zh"
+          ],
+          "exception": {
+            "surface": "请看",
+            "gloss": "UNRESOLVED",
+            "reason": "Source candidates retrieved; contextual meaning and reading not selected",
+            "review": "pending",
+            "source_evidence": [
+              {
+                "source_id": "cedict-20261103",
+                "line_number": 101854,
+                "source_row": "請看 请看 [qing3 kan4] /please see .../vide/"
+              }
+            ],
+            "lexical_candidates": [
+              {
+                "source_id": "cedict-20261103",
+                "line_number": 101854,
+                "source_row": "請看 请看 [qing3 kan4] /please see .../vide/",
+                "row_sha256": "ba65f83a4ebee7927e06cfa2dcab1f404efbc50d80abbcfb00e33ef8171c07f8",
+                "traditional": "請看",
+                "simplified": "请看",
+                "pinyin_numbered": "qing3 kan4",
+                "glosses": [
+                  "please see ...",
+                  "vide"
+                ]
+              }
+            ],
+            "claim_type": "retrieved_gloss_candidates"
+          }
+        }
+      ]
+    }
+  ]
+}
