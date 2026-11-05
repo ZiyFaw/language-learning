@@ -84,13 +84,12 @@ sha_claim,_=claims.mutate(REPO,'local','claim',expected_sha=None,release_id=rid,
 base=f'staging/parallel/{aid}/{run}'
 full=lambda name: 'content/'+name
 # One retained revision is repaired by a third author. The text itself is unchanged.
-predecessor=f'{base}/repair/predecessor.jsonl'
+predecessor=f'{base}/author0/assets.jsonl'
 old=copy.deepcopy(assets[0])
 put(CONTENT,predecessor,enc(old).replace(b'\n',b'')+b'\n')
 assets[0]['revision']=2
 assets[0]['lineage'].update(supersedes=old['id']+'@1', predecessor_source=full(predecessor), predecessor_content_sha256=delivery.content_hash(old), repair_job_id='repair-author')
 repair_job=f'{base}/repair/assignment.json'
-put(CONTENT,repair_job,enc({'job_id':'repair-author','worker_identity':'repair-author','allocated_asset_ids':[old['id']],'input_hashes':{predecessor:sha(read(CONTENT,predecessor))}}))
 sources={}; jobs={}
 # Lexical reviewer is a mock; records are copied exemplars, not new authoring.
 sense_name=f'{base}/lexical/senses.jsonl'; pattern_name=f'{base}/lexical/patterns.jsonl'
@@ -103,11 +102,17 @@ freeze=f'{base}/frozen/lexical.json'
 put(CONTENT,freeze,enc({'ready_sense_ids':[sense],'senses.jsonl':lexical['senses'],'patterns.jsonl':lexical['patterns'],'review_report':lex_review,'review_sha256':sha(read(CONTENT,lex_review))}))
 validator=sha(read(CONTENT,'tools/validate.py'))
 for i,a in enumerate(assets):
-    source=f'{base}/author{i}/assets.jsonl'; put(CONTENT,source,enc(a).replace(b'\n',b'')+b'\n'); sources[source]=sha(read(CONTENT,source))
+    source=f'{base}/repair/assets.jsonl' if i == 0 else f'{base}/author1/assets.jsonl'
+    put(CONTENT,source,enc(a).replace(b'\n',b'')+b'\n'); sources[source]=sha(read(CONTENT,source))
     job=f'{base}/author{i}/assignment.json'
     env={'job_id':f'author{i}','batch_id':f'author{i}','role':'author','worker_identity':f'asset-author-{i}','model':'synthetic','reasoning_effort':'high','dataset_version':a['dataset_version'],'source_manifest_version':'synthetic','schema_version':'synthetic','prompt_version':'synthetic','validator_version':validator,'input_hashes':{freeze:sha(read(CONTENT,freeze)),'tools/validate.py':validator},'entry_ids':[entry],'sense_ids':[sense],'pattern_ids':patterns,'pronunciation_ids':[],'allocated_asset_ids':[a['id']],'required_outputs':{'assets.jsonl':1},'lexical_packet':freeze,'evidence_excerpts':[],'allowed_vocabulary_reference':'synthetic','grammar_prerequisites':[],'scaffold_rules':'synthetic','development_examples':[],'owned_paths':[f'{base}/author{i}/'],'validation_commands':['synthetic'],'explicit_exclusions':['none'],'handoff_path':f'{base}/author{i}/handoff.json','unresolved_issue_format':dict.fromkeys(['id','severity','affected_ids','evidence','next_action'],'x'),'task':'synthetic fixture'}
     put(CONTENT,job,enc(env)); jobs[job]=sha(read(CONTENT,job))
-packet_spec={'job_id':'mock-review','worker_identity':'mock-reviewer','model':'mock','reasoning_effort':'high','author_jobs':jobs,'sources':sources,'parallel_scope':{'assignment_id':aid,'run_id':run}}
+repair_env=json.loads(read(CONTENT,list(jobs)[0]))
+repair_env.update(job_id='repair-author', batch_id='repair-author', role='author', worker_identity='repair-author', owned_paths=[f'{base}/repair/'], handoff_path=f'{base}/repair/handoff.json')
+repair_env['input_hashes'][predecessor]=sha(read(CONTENT,predecessor))
+put(CONTENT,repair_job,enc(repair_env))
+current_jobs={repair_job:sha(read(CONTENT,repair_job)),list(jobs)[1]:list(jobs.values())[1]}
+packet_spec={'job_id':'mock-review','worker_identity':'mock-reviewer','model':'mock','reasoning_effort':'high','author_jobs':current_jobs,'sources':sources,'parallel_scope':{'assignment_id':aid,'run_id':run}}
 packets.prepare(CONTENT,packet_spec,True)
 prefix=f'{base}/mock-review'; job=f'{prefix}/assignment.json'; blind=f'{prefix}/inputs.json'; answer=f'{prefix}/answers_A.json'
 blind_data=json.loads(read(CONTENT,blind))
@@ -134,12 +139,12 @@ def add(name,kind):
 for n in (sense_name,pattern_name): add(n,'lexical')
 for n in (lex_job,lex_review,freeze,*jobs, *sources,blind,job,answer,keys,bjob,f'{prefix}/phase-B-inputs.json'): add(n,'evidence')
 add(source,'asset');add(report,'review');add(mechanical,'mechanical');add(predecessor,'lineage');add(repair_job,'evidence')
-deps={p:sha(read(REPO,p)) for p in [frozen_name,'content/tools/validate.py','content/schemas/asset.schema.json']+['content/production/parallel/'+p for p in ('release.json','assignments.json','reservations.json')]}
+deps={p:sha(read(REPO,p)) for p in [frozen_name,'content/tools/validate.py','content/tools/production_queue.py','content/schemas/asset.schema.json']+['content/production/parallel/'+p for p in ('release.json','assignments.json','reservations.json')]}
 quantities=[]
 for kind,n in [('listening',3),('reading',3),('speaking',3),('writing',3),('introduction',1)]:
     count=2 if kind=='reading' else 0
     quantities.append(dict(entry_id=entry,sense_id=sense,type=kind,required=n,authored=count,mechanically_valid=count,model_reviewed=count,accepted_draft=count,remaining=n-count))
-manifest={'version':'1.1','assignment_id':aid,'author_identity':'synthetic-coordinator','status':'incomplete','dependencies':deps,'files':list(paths.values()),'lexical_deltas':{'lexicon':None,'senses':full(sense_name),'patterns':full(pattern_name),'pronunciations':None},'assets':full(source),'annotations':[],'family_links':None,'reviews':[full(report)],'lineage':[full(predecessor)],'mechanical_checks':[full(mechanical)],'sense_inventory':[{'entry_id':entry,'supported_sense_ids':[sense],'taught_sense_ids':[sense],'deferred_senses':[],'finalized':False,'source_evidence':[],'review_evidence':[]}],'progress':{'required':13,'authored':2,'mechanically_valid':2,'model_reviewed':2,'accepted_draft':2,'initial_primary_ready':False,'full_reserve_ready':False},'blocked':[{'id':entry,'severity':'blocking','finding':'Synthetic fixture incomplete','next_action':'None'}],'remaining':['Synthetic fixture incomplete'],'restart':['Do not use as content'],'ownership':{'release_id':rid,'release_commit':head,'run_id':run,'claim_commit':sha_claim,'token_sha256':claims.token_hash('a'*64)},'frozen_author_assignments':[full(x) for x in jobs],'quantities':quantities,'canonical_coverage':0,'family_readiness':{'initial_primary':{'structurally_ready':False,'ready':False},'full_reserve':{'structurally_ready':False,'ready':False}},'lexical_provenance':[{'review_path':full(lex_review),'assignment_path':full(lex_job),'assignment_sha256':sha(read(CONTENT,lex_job))}],'asset_provenance':[{'asset_id':old['id'],'revision':1,'content_sha256':delivery.content_hash(old),'assignment_path':full(list(jobs)[0]),'assignment_sha256':list(jobs.values())[0]}, {'asset_id':assets[0]['id'],'revision':2,'content_sha256':delivery.content_hash(assets[0]),'assignment_path':full(repair_job),'assignment_sha256':sha(read(CONTENT,repair_job))}, {'asset_id':assets[1]['id'],'revision':1,'content_sha256':delivery.content_hash(assets[1]),'assignment_path':full(list(jobs)[1]),'assignment_sha256':list(jobs.values())[1]}]}
+manifest={'version':'1.1','assignment_id':aid,'author_identity':'synthetic-coordinator','status':'incomplete','dependencies':deps,'files':list(paths.values()),'lexical_deltas':{'lexicon':None,'senses':full(sense_name),'patterns':full(pattern_name),'pronunciations':None},'assets':full(source),'annotations':[],'family_links':None,'reviews':[full(report)],'lineage':[full(predecessor)],'mechanical_checks':[full(mechanical)],'sense_inventory':[{'entry_id':entry,'supported_sense_ids':[sense],'taught_sense_ids':[sense],'deferred_senses':[],'finalized':False,'source_evidence':[],'review_evidence':[]}],'progress':{'required':13,'authored':2,'mechanically_valid':2,'model_reviewed':2,'accepted_draft':2,'initial_primary_ready':False,'full_reserve_ready':False},'blocked':[{'id':entry,'severity':'blocking','finding':'Synthetic fixture incomplete','next_action':'None'}],'remaining':['Synthetic fixture incomplete'],'restart':['Do not use as content'],'ownership':{'release_id':rid,'release_commit':head,'run_id':run,'claim_commit':sha_claim,'token_sha256':claims.token_hash('a'*64)},'frozen_author_assignments':[full(x) for x in jobs],'quantities':quantities,'canonical_coverage':0,'family_readiness':{'initial_primary':{'structurally_ready':False,'ready':False},'full_reserve':{'structurally_ready':False,'ready':False}},'lexical_provenance':[{'review_path':full(lex_review),'assignment_path':full(lex_job),'assignment_sha256':sha(read(CONTENT,lex_job))}],'asset_provenance':[{'asset_id':old['id'],'revision':1,'content_sha256':delivery.content_hash(old),'assignment_path':full(list(jobs)[0]),'assignment_sha256':list(jobs.values())[0],'source_path':full(predecessor),'source_sha256':sha(read(CONTENT,predecessor))}, {'asset_id':assets[0]['id'],'revision':2,'content_sha256':delivery.content_hash(assets[0]),'assignment_path':full(repair_job),'assignment_sha256':sha(read(CONTENT,repair_job)),'source_path':full(list(sources)[0]),'source_sha256':list(sources.values())[0]}, {'asset_id':assets[1]['id'],'revision':1,'content_sha256':delivery.content_hash(assets[1]),'assignment_path':full(list(jobs)[1]),'assignment_sha256':list(jobs.values())[1],'source_path':full(list(sources)[1]),'source_sha256':list(sources.values())[1]}]}
 put(pkg,'delivery.json',enc(manifest))
 errors=delivery.validate(pkg,REPO)
 if errors: raise ValueError('delivery validation failed: '+json.dumps(errors,ensure_ascii=False))
