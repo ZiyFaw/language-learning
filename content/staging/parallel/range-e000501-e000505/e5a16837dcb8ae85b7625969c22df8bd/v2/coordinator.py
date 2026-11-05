@@ -109,11 +109,11 @@ def objective(freeze_path, eid, sid, situations):
     packet_path=V/'objectives'/(sid+'.json');save(packet_path,packet)
     return packet_path
 
-def author_job(packet_path, modality):
+def author_job(packet_path, modality, job_suffix=''):
     obj=load(packet_path);plan=load(C/obj['family_plan']);freeze=C/obj['frozen_lexical_packet']
     kinds=['listening','reading'] if modality=='receptive' else [modality]
     allocation=[x for x in plan['assets'] if x['type'] in kinds]
-    jid='range501v2-e5a16837-'+obj['sense']['id']+'-'+modality
+    jid='range501v2-e5a16837-'+obj['sense']['id']+'-'+modality+job_suffix
     d=B/jid;d.mkdir(exist_ok=False)
     model='gpt-6.1-sol';effort='high' if modality in ('speaking','writing') else 'medium'
     examples=[development(k) for k in kinds]
@@ -124,6 +124,7 @@ def author_job(packet_path, modality):
             'Preserve every selected pattern with actual realized coverage across this modality; list only realized pattern IDs per asset. No unsupported senses, traditional substitution, HSK guesses or assumed learner knowledge. '
             'Supply concise asset-local author_support_glosses for unfamiliar/unranked Chinese words including all Chinese questions/options/prompts. Prefer natural low-load vocabulary; avoid name-label ambiguity. Add explicit field/occurrence annotation_overrides only where contextual segmentation needs it, never evidence/turn mirrors. '
             'Receptive: use exact pinned direction component, 3 A/B/C equivalent bilingual questions each, unique exact evidence quotes, plausible distractors, varied keys. At least one question must require target meaning without redundant paraphrase/named-pair shortcut. Listening 45–90 Han, reading 50–110 Han. Natural spoken turns; canonical newline-joined text; 180 Han/minute; audio not_produced. '
+            'For the target-dependent question, alternatives should share the relevant subject/object but differ in the target semantic relation, so noun matching does not solve it. Do not supply the scored relation through a redundant plot cue or pre-answer grammar scaffold. Support unfamiliar surrounding language without giving the target answer. '
             'Speaking: 3 genuinely distinct briefs, equivalent bilingual situation facts, proactive opening, >=3 fresh elicitation opportunities, no complete desired response before attempt; Chinese models/corrections hidden until elicitation; application owns counters/termination and corrected repetition is assisted. '
             'Writing: 3 tasks require a reason/explanation/comparison/justification; separate content and target usage 0–2, missing reason content0, thin reason1; no third grammar score; hidden post-submission reference equals text. '
             'Introduction: one natural example with pinyin/translation, usage/pronunciation notes; exposure is not mastery. '
@@ -165,7 +166,32 @@ def assemble(jid):
     for finding in report['contextual_findings']:
         pending.setdefault(finding.get('asset_id'),[]).append(finding)
     event(jid,'mechanical_validation',lease_state='released',source_sha256=sha(source),assembled_sha256=sha(d/'assets-annotated.jsonl'),mechanical_passed=report['validator']['mechanical_checks_passed'],field_issue_count=len(report['field_issues']),contextual_findings=len(report['contextual_findings']))
+    register_source(d/'assets-annotated.jsonl',d/'assignment.json')
     return {'mechanical':report['validator'],'fields':report['field_issues'],'context':pending}
+
+def register_source(source, assignment):
+    """Keep exact producer bindings; carried copies do not change attribution."""
+    sys.path.insert(0,str(R/'tools'))
+    import production_queue
+    path=V/'asset-index.json'
+    index=load(path) if path.exists() else {'version':1,'records':[]}
+    existing={(x['asset_id'],x['revision']):x for x in index['records']}
+    job=load(assignment)
+    assert cr(source).startswith(cr(assignment.parent)+'/')
+    for asset in rows(source):
+        key=(asset['id'],asset['revision']); h=production_queue.content_hash(asset)
+        if key in existing:
+            assert existing[key]['content_sha256']==h, key
+            continue
+        assert asset['id'] in job['allocated_asset_ids']
+        if asset['revision']>1:
+            assert (asset['id'],asset['revision']-1) in existing,key
+            assert asset['lineage']['repair_job_id']==job['job_id'],key
+        item={'asset_id':asset['id'],'revision':asset['revision'],'content_sha256':h,
+              'assignment_path':'content/'+cr(assignment),'assignment_sha256':sha(assignment),
+              'source_path':'content/'+cr(source),'source_sha256':sha(source)}
+        index['records'].append(item);existing[key]=item
+    index['updated_at']=now();save(path,index)
 
 def prepare_review(jid, suffix='review', source_name='assets-annotated.jsonl', report_name='mechanical-preflight.json'):
     d=B/jid; source=d/source_name; job=load(d/'assignment.json')
@@ -184,3 +210,41 @@ def prepare_review(jid, suffix='review', source_name='assets-annotated.jsonl', r
     event(jid,'independent_review',review_job=rjid)
     event(rjid,'independent_review',lease_state='prepared',**{k:v for k,v in trusted.items() if k!='job_id'})
     return trusted
+
+def record_review(report_path):
+    """Record actual exact-revision reviewer decisions; never invent approval."""
+    report=load(report_path)
+    ap=Path(report['assignment_path'])
+    ap=C.parent/ap if str(ap).startswith('content/') else C/ap
+    assert sha(ap)==report['assignment_sha256']
+    job=load(ap)
+    assert report['job_id']==job['job_id']
+    assert report['reviewer_identity']==job['worker_identity']
+    assert report['reviewer_model']==job['model']
+    assert report['reasoning_effort']==job['reasoning_effort']
+    sys.path.insert(0,str(R/'tools'))
+    import production_queue
+    production_queue.verify_hashes(C,job['input_hashes'])
+    current={a['id']:a for p in job['source_hashes'] for a in rows(C/p)}
+    decisions=report['assets']
+    assert {d['asset_id'] for d in decisions}==set(current)
+    accepted=[]
+    for d in decisions:
+        asset=current[d['asset_id']]
+        assert d['revision']==asset['revision']
+        assert d['input_content_sha256']==production_queue.content_hash(asset)
+        assert d['decision'] in ('accepted_draft','changes_required','quarantined')
+        if d['decision']=='accepted_draft':
+            assert not any(f['severity'] in ('blocking','major') for f in d.get('findings',[]))
+            accepted.append({'asset_id':asset['id'],'revision':asset['revision'],'content_sha256':production_queue.content_hash(asset)})
+    event(job['job_id'],'accepted_draft' if len(accepted)==len(current) else 'repair',
+          lease_state='released',review_path=cr(report_path),review_sha256=sha(report_path),
+          reviewer_identity=report['reviewer_identity'],accepted_revisions=accepted,
+          source_hashes=job['source_hashes'],human_approved=False)
+    indexpath=V/'review-index.json'
+    index=load(indexpath) if indexpath.exists() else {'version':1,'reports':[]}
+    receipt={'path':'content/'+cr(report_path),'sha256':sha(report_path)}
+    if receipt not in index['reports']:
+        assert not any(x['path']==receipt['path'] for x in index['reports'])
+        index['reports'].append(receipt);save(indexpath,index)
+    return {'reviewed':len(current),'accepted':len(accepted),'changes_required':len(current)-len(accepted)}
