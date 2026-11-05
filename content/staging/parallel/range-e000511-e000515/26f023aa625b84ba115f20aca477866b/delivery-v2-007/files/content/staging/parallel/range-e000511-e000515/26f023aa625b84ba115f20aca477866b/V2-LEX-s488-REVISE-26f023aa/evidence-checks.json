@@ -1,0 +1,637 @@
+{
+  "job_id": "V2-LEX-s488-REVISE-26f023aa",
+  "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "assignment_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/assignment.json",
+  "assignment_sha256": "9ec63dfc8e50bc6db257d5b0de71a1b59f83ed981b1693427dd941e224c29f7c",
+  "role": "lexical_semantic_scope_revision",
+  "model_route_provenance": {
+    "accepted_requested_route": "gpt-6.1-sol/high",
+    "actual_backend_telemetry_independently_exposed": false
+  },
+  "scope": "Author-run deterministic provenance/copy/source checks; no independent lexical approval.",
+  "assignment_input_pin_count": 28,
+  "input_hash_checks": [
+    {
+      "path": "manifests/sources.json",
+      "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matches": true
+    },
+    {
+      "path": "schemas/asset.schema.json",
+      "expected_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "actual_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "matches": true
+    },
+    {
+      "path": "schemas/contract.md",
+      "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matches": true
+    },
+    {
+      "path": "manifests/foundation.json",
+      "expected_sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "actual_sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "matches": true
+    },
+    {
+      "path": "tools/validate.py",
+      "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "matches": true
+    },
+    {
+      "path": "research/normalization.md",
+      "expected_sha256": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+      "actual_sha256": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+      "matches": true
+    },
+    {
+      "path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+      "expected_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "actual_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "matches": true
+    },
+    {
+      "path": "production/parallel/frozen/range-e000511-e000515.json",
+      "expected_sha256": "92d29a1f2b4d4f8744f2ce18cad48fbecb9ec9fabb2f9c5e80cecf3924a33e77",
+      "actual_sha256": "92d29a1f2b4d4f8744f2ce18cad48fbecb9ec9fabb2f9c5e80cecf3924a33e77",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/inputs.json",
+      "expected_sha256": "926880bb4dc18a0d2000c7c638e3fdddc5d5445f6f918f08a09a4d6ae34e9f1b",
+      "actual_sha256": "926880bb4dc18a0d2000c7c638e3fdddc5d5445f6f918f08a09a4d6ae34e9f1b",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/development-examples.json",
+      "expected_sha256": "e329879c8c653ab87cce02cad1ed7d9411882507bb3f70c72ed80d055e4021fe",
+      "actual_sha256": "e329879c8c653ab87cce02cad1ed7d9411882507bb3f70c72ed80d055e4021fe",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/source-excerpts.json",
+      "expected_sha256": "28c62cf6d69769b18ea5eb368d3b3d35049e3bdce374dc2cebcc12756f621fe3",
+      "actual_sha256": "28c62cf6d69769b18ea5eb368d3b3d35049e3bdce374dc2cebcc12756f621fe3",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/inputs.json",
+      "expected_sha256": "65cb81cd29ab9a566df2d5e0d6ae7776f3aa93328029ecc36b73ec16ac4bb7d8",
+      "actual_sha256": "65cb81cd29ab9a566df2d5e0d6ae7776f3aa93328029ecc36b73ec16ac4bb7d8",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json",
+      "expected_sha256": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+      "actual_sha256": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json",
+      "expected_sha256": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c",
+      "actual_sha256": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/assignment.json",
+      "expected_sha256": "e39509ac2ad7f07df2e0026001d5ae71a1550c20607c00cf5d679a50b9b0a6fd",
+      "actual_sha256": "e39509ac2ad7f07df2e0026001d5ae71a1550c20607c00cf5d679a50b9b0a6fd",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl",
+      "expected_sha256": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+      "actual_sha256": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl",
+      "expected_sha256": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+      "actual_sha256": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "expected_sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "actual_sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "expected_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "actual_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/evidence-checks.json",
+      "expected_sha256": "1db9d5ad61bb594986fe6536dab0885fe576b7f32cc95a1b5db55c22f7e7cdd7",
+      "actual_sha256": "1db9d5ad61bb594986fe6536dab0885fe576b7f32cc95a1b5db55c22f7e7cdd7",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/freeze-proposal.json",
+      "expected_sha256": "de291324abd11d6feb5b27f45dc10e21191dca1a8ac28a803417b8f98913c4fd",
+      "actual_sha256": "de291324abd11d6feb5b27f45dc10e21191dca1a8ac28a803417b8f98913c4fd",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/handoff.json",
+      "expected_sha256": "99467de65ab2006a6afad1dd14cf9c7e1ab6f6b82dfa89e1a8fbe8b08f2d1f8a",
+      "actual_sha256": "99467de65ab2006a6afad1dd14cf9c7e1ab6f6b82dfa89e1a8fbe8b08f2d1f8a",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/inputs.json",
+      "expected_sha256": "d1d0d631de579c4936e9ce2c0eac258117b930a4c138c0e8c7b1dd35de2e8655",
+      "actual_sha256": "d1d0d631de579c4936e9ce2c0eac258117b930a4c138c0e8c7b1dd35de2e8655",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/assignment.json",
+      "expected_sha256": "a79102e7ea9794f02f875006c8f18ee2b3f0438bfb20c389619cc9862ea67abc",
+      "actual_sha256": "a79102e7ea9794f02f875006c8f18ee2b3f0438bfb20c389619cc9862ea67abc",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl",
+      "expected_sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+      "actual_sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/proposal.json",
+      "expected_sha256": "2dfa1513c7c99b909b1859bbbbf776cca4feabfa5e2da11980f06ed03b8ab8c5",
+      "actual_sha256": "2dfa1513c7c99b909b1859bbbbf776cca4feabfa5e2da11980f06ed03b8ab8c5",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/evidence-checks.json",
+      "expected_sha256": "b11b3d47ce93b3ef02c6db6f2d22f8040cc4b988d2753d5b51dbd324778438b4",
+      "actual_sha256": "b11b3d47ce93b3ef02c6db6f2d22f8040cc4b988d2753d5b51dbd324778438b4",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/handoff.json",
+      "expected_sha256": "962fce5d7e39b7b1fd0ed1c2982f627caffb4081ff0d7d4d1583b371b953b02b",
+      "actual_sha256": "962fce5d7e39b7b1fd0ed1c2982f627caffb4081ff0d7d4d1583b371b953b02b",
+      "matches": true
+    }
+  ],
+  "all_input_pins_match": true,
+  "original_review_all_seven_explicit_output_pins": [
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl",
+      "sha256": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+      "explicit_current_assignment_pin": true,
+      "verified": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "explicit_current_assignment_pin": true,
+      "verified": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "explicit_current_assignment_pin": true,
+      "verified": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl",
+      "sha256": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+      "explicit_current_assignment_pin": true,
+      "verified": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/freeze-proposal.json",
+      "sha256": "de291324abd11d6feb5b27f45dc10e21191dca1a8ac28a803417b8f98913c4fd",
+      "explicit_current_assignment_pin": true,
+      "verified": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/evidence-checks.json",
+      "sha256": "1db9d5ad61bb594986fe6536dab0885fe576b7f32cc95a1b5db55c22f7e7cdd7",
+      "explicit_current_assignment_pin": true,
+      "verified": true
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/handoff.json",
+      "sha256": "99467de65ab2006a6afad1dd14cf9c7e1ab6f6b82dfa89e1a8fbe8b08f2d1f8a",
+      "explicit_current_assignment_pin": true,
+      "verified": true
+    }
+  ],
+  "all_seven_original_review_output_pins_verified": true,
+  "pinned_excerpts_verified": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 6354,
+      "line_text": "代書 代书 [dai4 shu1] /to write on sb's behalf/a scrivener (who writes legal documents or letters for others)/",
+      "line_sha256_utf8_without_newline": "68189ea10f3aed571deca18ed484e55cf74ae7b4291eb5f790b520d402bce6cf"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 44486,
+      "line_text": "手書 手书 [shou3 shu1] /to write personally/personal letter/",
+      "line_sha256_utf8_without_newline": "382e48c087e02a6eda978808c2b03018b66f34595c1293a83b4610a9968fe6a7"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54509,
+      "line_text": "書 书 [Shu1] /abbr. for 書經|书经[Shu1 jing1]/",
+      "line_sha256_utf8_without_newline": "fac5e322d3bcd24436877e7f86d1553196ce3f325d430647b9cf36728df38e1e"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54510,
+      "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+      "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54528,
+      "line_text": "書寫 书写 [shu1 xie3] /to write/",
+      "line_sha256_utf8_without_newline": "3dd2abb49f4b8ec23bb7d749abe1ea99c5d68378d4aa34df3633d300b7d38931"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75814,
+      "line_text": "疾 疾 [ji2] /(bound form) disease; ailment/(bound form) swift/(literary) to hate; to abhor/",
+      "line_sha256_utf8_without_newline": "c9137cc3344100673e1f573f6676eb8fe2b5aa88445de136a436bd9ef617acc7"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75817,
+      "line_text": "疾書 疾书 [ji2 shu1] /to scribble rapidly/",
+      "line_sha256_utf8_without_newline": "a78712b522c0337ebc8cd16b39c4591a522ab40b5dc3ca7ecd6b9ac9b5f53eda"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 77959,
+      "line_text": "直書 直书 [zhi2 shu1] /to record faithfully/",
+      "line_sha256_utf8_without_newline": "23ac0936d79cb425feb16c481e1083aa1ca5a2d571e5853c04e24ed1084034a1"
+    }
+  ],
+  "pinned_excerpt_count": 8,
+  "all_candidate_source_evidence_rows_verified": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54510,
+      "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+      "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 24721,
+      "line_text": "圖書 图书 [tu2 shu1] /books (in a library or bookstore)/CL:本[ben3],冊|册[ce4],部[bu4]/",
+      "line_sha256_utf8_without_newline": "ffd520cad8fe77892e4c3807cf3c27fcb59e56c8b156917d72daa0ea37340d9d"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 50895,
+      "line_text": "教科書 教科书 [jiao4 ke1 shu1] /textbook/CL:本[ben3]/",
+      "line_sha256_utf8_without_newline": "261889064298abac7eaeaaf185167f00e29d5819d3cda6eb4b3df9a76c21144a"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54514,
+      "line_text": "書信 书信 [shu1 xin4] /letter/epistle/",
+      "line_sha256_utf8_without_newline": "27b8a995ca0369a1521ee328b2db42298901f03e0da72987239943fddb87c6b7"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 42339,
+      "line_text": "情書 情书 [qing2 shu1] /love letter/",
+      "line_sha256_utf8_without_newline": "b37f3b89039c6ea2cf06d2115d2a2dea671a750f256eeebde37fccf57b29f534"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75026,
+      "line_text": "申請書 申请书 [shen1 qing3 shu1] /application/application form/petition (to higher authorities)/",
+      "line_sha256_utf8_without_newline": "ed2dfd3b88849e5c99df88e5e352ed8eea05a013e588a3ea0c4dc94f0df9d892"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 107979,
+      "line_text": "通知書 通知书 [tong1 zhi1 shu1] /written notice/",
+      "line_sha256_utf8_without_newline": "50ed3567c98bfa76bd2b8ae3e793e75e13eb1658ae8dba6a5e6ea96a7bf15a42"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 102286,
+      "line_text": "證書 证书 [zheng4 shu1] /credentials/certificate/",
+      "line_sha256_utf8_without_newline": "bf38ba380be97bbffd61f1099a5bcc89093daae09ad3c0ea58bd4673d1f4ef2d"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 17055,
+      "line_text": "協議書 协议书 [xie2 yi4 shu1] /contract/protocol/",
+      "line_sha256_utf8_without_newline": "7fe1f0eddc9cc416b632720be6dec6c054903b491c9e5ad0788303224733e37a"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 51480,
+      "line_text": "文書 文书 [wen2 shu1] /document/official correspondence/secretary/secretariat/",
+      "line_sha256_utf8_without_newline": "5b24e79477e8fab958b4f33070150fbad67b4f56033091142a870341a40a30d0"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54528,
+      "line_text": "書寫 书写 [shu1 xie3] /to write/",
+      "line_sha256_utf8_without_newline": "3dd2abb49f4b8ec23bb7d749abe1ea99c5d68378d4aa34df3633d300b7d38931"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54549,
+      "line_text": "書法 书法 [shu1 fa3] /calligraphy/handwriting/penmanship/",
+      "line_sha256_utf8_without_newline": "07f526e8ca579bba586c5b9373c791aaa4509a9b1fbbc37147495d5035371336"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54586,
+      "line_text": "書面 书面 [shu1 mian4] /in writing; written/",
+      "line_sha256_utf8_without_newline": "aebebf6772e3693068f845a2f338dfe8e4f1ea62997cf178d187a473604af164"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75814,
+      "line_text": "疾 疾 [ji2] /(bound form) disease; ailment/(bound form) swift/(literary) to hate; to abhor/",
+      "line_sha256_utf8_without_newline": "c9137cc3344100673e1f573f6676eb8fe2b5aa88445de136a436bd9ef617acc7"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75817,
+      "line_text": "疾書 疾书 [ji2 shu1] /to scribble rapidly/",
+      "line_sha256_utf8_without_newline": "a78712b522c0337ebc8cd16b39c4591a522ab40b5dc3ca7ecd6b9ac9b5f53eda"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54509,
+      "line_text": "書 书 [Shu1] /abbr. for 書經|书经[Shu1 jing1]/",
+      "line_sha256_utf8_without_newline": "fac5e322d3bcd24436877e7f86d1553196ce3f325d430647b9cf36728df38e1e"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54569,
+      "line_text": "書經 书经 [Shu1 jing1] /the Book of History, one of the Five Classics of Confucianism 五經|五经[Wu3 jing1], a compendium of documents which make up the oldest extant texts of Chinese history, from legendary times down to the time of Confucius, also known as 尚書經|尚书经[Shang4 shu1 jing1], 尚書|尚书[Shang4 shu1], 書|书[Shu1]/",
+      "line_sha256_utf8_without_newline": "c202de2d4dfc43a419fa8a3fbdddb9214178fad5da300157f3a854636847d864"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 55780,
+      "line_text": "本 本 [ben3] /(bound form) root; stem/(bound form) origin; source/(bound form) one's own; this/(bound form) this; the current (year etc)/(bound form) original/(bound form) inherent/originally; initially/capital; principal/classifier for books, periodicals, files etc/",
+      "line_sha256_utf8_without_newline": "cdfecd2ff1cd5140ff77d12a7627af07c84a1e3c74f1dab07a8fe615c86b9261"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 12345,
+      "line_text": "冊 册 [ce4] /book/booklet/classifier for books/",
+      "line_sha256_utf8_without_newline": "8284b40dd2322e6a508467732e963ea78ab6c1ab07bf6b18d9f0a0cb1c15c014"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 109911,
+      "line_text": "部 部 [bu4] /ministry/department/section/part/division/troops/board/classifier for works of literature, films, machines etc/",
+      "line_sha256_utf8_without_newline": "b51b48c3adb102de7e082e1f566fc593fb16e7c85324be5478d78bb2806714b5"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 78366,
+      "line_text": "看書 看书 [kan4 shu1] /to read/to study/",
+      "line_sha256_utf8_without_newline": "cd69dccb4edc2f0f5d721009de71dabf31f7d5670462f5ad044f72f10cdb3365"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 102540,
+      "line_text": "讀書 读书 [du2 shu1] /to read a book/to study/to attend school/",
+      "line_sha256_utf8_without_newline": "391551df2ba6c5a6efcb902b676e3603013ca4a15df7f1686fa3f8556ae02b71"
+    }
+  ],
+  "copy_checks": [
+    {
+      "id": "e000511",
+      "table": "lexicon.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl",
+      "record_bytes_including_newline_sha256": "082ee0047e9c2cd89c13b6ebec00c1a9064e1f6d7e8ee2cd73b61af973b30d47",
+      "copied_exactly": true
+    },
+    {
+      "id": "s000485",
+      "table": "senses.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "record_bytes_including_newline_sha256": "79653319d1540aeb38fe3b71dfbf39878281f503d8f8258ee4e8937da350bb31",
+      "copied_exactly": true
+    },
+    {
+      "id": "s000486",
+      "table": "senses.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "record_bytes_including_newline_sha256": "d61eea8a6314d7ceab993c754f93b331305038f6c5e973e3fcd8b024c335b4dd",
+      "copied_exactly": true
+    },
+    {
+      "id": "s000487",
+      "table": "senses.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "record_bytes_including_newline_sha256": "a8b7564a60a82b599269a69a7d4026b32ec26d8c50e2d4ed73dab68af2b5fb79",
+      "copied_exactly": true
+    },
+    {
+      "id": "s000489",
+      "table": "senses.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "record_bytes_including_newline_sha256": "691266f4f1c274296355e02f0fcafcbeee25b389bbacb3a7d85cf363ce920415",
+      "copied_exactly": true
+    },
+    {
+      "id": "p000961",
+      "table": "patterns.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "record_bytes_including_newline_sha256": "f40a9ac361e123dc90698723252cbe42971d80383e7c7e1d46489843abcf2bc1",
+      "copied_exactly": true
+    },
+    {
+      "id": "p000962",
+      "table": "patterns.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "record_bytes_including_newline_sha256": "0221af56e86e63626639eac242eb3be7a0399260aa8a7830098b61c6b1ea4678",
+      "copied_exactly": true
+    },
+    {
+      "id": "p000963",
+      "table": "patterns.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "record_bytes_including_newline_sha256": "3530c49a3fa79cc907f50247442807310d3000130ab28f24a36f9c526cbf638f",
+      "copied_exactly": true
+    },
+    {
+      "id": "p000964",
+      "table": "patterns.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "record_bytes_including_newline_sha256": "eb055493657148a9d34eef70750f4fef57585c9a6de2b26585e5af989c7384fc",
+      "copied_exactly": true
+    },
+    {
+      "id": "p000965",
+      "table": "patterns.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "record_bytes_including_newline_sha256": "2fef1137530a0117d23762d0e20ca6f6b5cc3db2fd071466d3de7b52b3b17e7d",
+      "copied_exactly": true
+    },
+    {
+      "id": "p000966",
+      "table": "patterns.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "record_bytes_including_newline_sha256": "0d1d6cd0017501ba5b30213c162aa0d2194cbcde6ea4e04c27cbe127b5e117fb",
+      "copied_exactly": true
+    },
+    {
+      "id": "pr000247",
+      "table": "pronunciations.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl",
+      "record_bytes_including_newline_sha256": "e440cbda35777f9ae1f279cd4b67aa669293b240063678a4362c4460c09dbfe4",
+      "copied_exactly": true
+    },
+    {
+      "id": "pr000248",
+      "table": "pronunciations.jsonl",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl",
+      "record_bytes_including_newline_sha256": "db514e065095917a1009fe2022f4d73606550f4b5a2756ef0b1d5412fbbe48d7",
+      "copied_exactly": true
+    }
+  ],
+  "unchanged_original_record_count": 13,
+  "p967_exact_original_extension_copy": {
+    "source": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl",
+      "sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83"
+    },
+    "record_bytes_sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+    "revision": 1,
+    "matches": true
+  },
+  "s488_revision": {
+    "id": "s000488",
+    "predecessor_revision": 1,
+    "revision": 2,
+    "predecessor_source": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6"
+    },
+    "current_source": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "sha256": "e36fd58be0ec03a9ab8467b8814346b14dd5e1d7705b761be3bd3be90c3918cd"
+    },
+    "old_content_sha256": "e38e71c352a27d6872747f717490aaef2ae86832af594d1d226c9b193776f35a",
+    "new_content_sha256": "a2d29aefd717eb99b22b3c1629dae7be053befff09ea7ebe239b60f38b852788",
+    "old_record_bytes_including_newline_sha256": "64a91f24b0d6fcc82b720e2ea6abcc4534851ccd3781772cf3d7eb5bdcd61ee7",
+    "new_record_bytes_including_newline_sha256": "1baa235b02c63cd735ccdbfb0a38282b77d396a28a6f56d0870127784a7721ed",
+    "old_record_utf8_without_newline_sha256": "40c8a114c77beb1d263b4238ca2e61582fcc4be028db8a7a9eaea2e87a34c1bb",
+    "new_record_utf8_without_newline_sha256": "559876dc2db6240f6a43bf85c92a8cced7ff035e4d9eeb6ddbf3c41f1c9d091e",
+    "content_hash_algorithm": "tools/validate.py:content_hash; remove only status/review_refs, then json.dumps ensure_ascii=False,sort_keys=True,separators=(comma,colon), UTF-8 SHA256",
+    "changed_top_level_fields": [
+      "revision",
+      "source_evidence",
+      "claims",
+      "pattern_ids",
+      "usage_register",
+      "readiness",
+      "unresolved_claims"
+    ],
+    "unchanged_definition_and_commonness": true,
+    "old_pattern_ids": [
+      "p000966"
+    ],
+    "new_pattern_ids": [
+      "p000966",
+      "p000967"
+    ],
+    "new_source_lines": [
+      75814,
+      75817
+    ]
+  },
+  "counts": {
+    "lexicon.jsonl": 1,
+    "senses.jsonl": 5,
+    "patterns.jsonl": 7,
+    "pronunciations.jsonl": 2
+  },
+  "checks": {
+    "e511_only": true,
+    "exact_allocated_ids": true,
+    "unique_ids": true,
+    "joint_sense_pattern_links_resolve": true,
+    "pronunciation_sense_links_resolve": true,
+    "original_definitions_and_commonness_unchanged": true,
+    "only_s488_semantically_modified": true,
+    "p966_byte_exact": true,
+    "p967_byte_exact": true,
+    "only_new_reserved_id_p967": true,
+    "all_original_files_preserved": true,
+    "quotas_and_core_retained": true,
+    "actual_originating_authorship_retained": true,
+    "no_self_approval": true
+  },
+  "operations": {
+    "new_source_collections": false,
+    "external_research": false,
+    "shared_or_canonical_edits": false,
+    "code_edits": false,
+    "source_manifest_changes": false,
+    "additional_agents": false,
+    "lesson_assets": false,
+    "audio": false,
+    "publication": false,
+    "canonical_validator_run": false
+  },
+  "validation": "Parse/count/identity/link/byte/hash checks plus python -m json.tool handoff; canonical asset validator is not run because there are no assembled assets.",
+  "output_hashes": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/lexicon.jsonl": "082ee0047e9c2cd89c13b6ebec00c1a9064e1f6d7e8ee2cd73b61af973b30d47",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl": "e36fd58be0ec03a9ab8467b8814346b14dd5e1d7705b761be3bd3be90c3918cd",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl": "b98bcbcda9c9c2365deb198abe1492ddb4fd2b26f6f80b23301dcf6dc290a5c4",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/pronunciations.jsonl": "edc724a63fcc47cedb64e3964aca0ccc650af27cb774648eb2215061667b1859",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/freeze-proposal.json": "4fb6e8c395b5bcab00baf9c95c2799e9fa50b3019b8c8ddf632eb855d0f76113"
+  }
+}

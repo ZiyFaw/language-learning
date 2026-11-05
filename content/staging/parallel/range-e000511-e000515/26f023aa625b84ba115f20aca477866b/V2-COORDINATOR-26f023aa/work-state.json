@@ -1,32 +1,31 @@
 {
-  "as_of": "2026-11-05T07:37:43.383719+00:00",
+  "as_of": "2026-11-05T08:08:12.063582+00:00",
   "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
   "release_root": "/workspace/mandarin-release-v2-511",
   "content_root": "/workspace/mandarin-e000511-e000515-v2-work/content",
   "overlay_root": "/tmp/mandarin-v2-overlay-511/content",
   "ledger": "/workspace/mandarin-e000511-e000515-v2-work/content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/v2-ledger.json",
-  "ownership": "active working; original v2 reclaimed claim retained",
-  "current_valid_checkpoint": "/workspace/mandarin-e000511-e000515-v2-work/content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/delivery-v2-006/delivery.json",
-  "checkpoint_sha256": "2f1c1301bebdc42f78c8f8da2c3558a237314321c340e1671bbfd6a345accf52",
-  "checkpoint_is_incomplete_not_submission": true,
-  "active_author": "/root/v2_auth_s505_rec_26f023aa",
-  "active_reviewer": "/root/v2_review_lex_s488_26f023aa",
+  "ownership": "active delivered; exact manifest bound; no local worker leases",
+  "current_valid_checkpoint": "/workspace/mandarin-e000511-e000515-v2-work/content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/delivery-v2-007/delivery.json",
+  "checkpoint_sha256": "11355c73352bc2bcafd1365cb0af200e47a70298b787431d9dde4f6aa68af066",
+  "checkpoint_is_incomplete_not_submission": false,
+  "active_author": null,
+  "active_reviewer": null,
   "next_steps": [
-    "Ingest fresh joint lexical review when complete; new s488r2+p967 not approved/frozen until actual report. Preserve all originalrows and reviews.",
-    "Next reviewer: V2-REVIEW-s000487-REC-R2-26f023aa fresh blind Phase A thenreveal. Four ready r2assetsexact; source05bf7b11402a06000fcd5dee3a953da2f2347787a48fddae1a4373e4058d82ac.",
-    "Assemble s505 REC only after actualhandoff; one author+one reviewer throughout.",
-    "Before authoring s488 afterapproval, freeze exactnewjointrows. Update onlyowned assembler/packagebuilder to resolve independentlyreviewed s488r1→r2 delta by exact sourcehash lineage; never alter oldfrozeninputhashes orsharedtools. Newlexicalprovenance usesrepair_assignment_path, and originalreviewbinding must remain inpackage.",
-    "Continue allinitialscope, notmerelycheckpoint. s485+s486 complete13each. s487all13authored/mechanical, nineacceptedcurrent andfourreceptive r2 awaitingfreshreview. s5056authoring. e513sixreadyobjectivesawaitauthoring, bie4s534unresolvedsource. e514/e515unopenedsecondcohort."
+    "No background work. Await an explicit request to resume.",
+    "On authorized resume read STOPPED-HANDOFF.md, validate exact package and use resume_owner_v2_007.py to verify and transition ownership.",
+    "Repair six 亦 receptive revisions, complete remaining selected scope, resolve bie4 evidence and research final cohort."
   ],
   "counts": {
-    "authored": 39,
-    "mechanically_valid": 39,
-    "independently_asset_reviewed": 35,
-    "accepted_draft": 35,
+    "authored": 45,
+    "mechanically_valid": 45,
+    "independently_asset_reviewed": 45,
+    "accepted_draft": 39,
     "human_approved": 0,
     "integrated": 0
   },
   "usage": null,
   "cost": null,
-  "execution_stopped": false
+  "execution_stopped": true,
+  "stop_scope": "Content production stopped by explicit user request; only final commit/push/PR handoff remains in this turn."
 }
