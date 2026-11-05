@@ -5,7 +5,7 @@
   "claim_release_id": "mandarin-parallel-20261105-v2",
   "claim_commit": "00f0aeac53afa7ecdb061b14e35786f3234f8430",
   "token_sha256": "61539b869cb9dda124d65809efa181d5cfe35e4728d6e81fa0f66a2aedb6ea6f",
-  "state": "lexical_review",
+  "state": "authoring",
   "lease_state": "working",
   "historical_ledger": {
     "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/ledger.json",
@@ -79,7 +79,7 @@
       }
     },
     "V2-AUTH-s000485-SPEAK-26f023aa": {
-      "state": "authoring",
+      "state": "independent_review",
       "attempts": 1,
       "repair_count": 0,
       "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assignment.json",
@@ -97,10 +97,18 @@
         "f-000511-speaking-001",
         "f-000511-speaking-002",
         "f-000511-speaking-003"
-      ]
+      ],
+      "author_completed_at": "2026-11-05T05:33:52.043159+00:00",
+      "raw_author_sha256": "f4375cd0204ab1e2f14d287192849007c778a9738ed673281c4fbe52a07d6da3",
+      "handoff_sha256": "ac2391c6b98d1f9da9f6c8882b7f371f68942c09b2f0012842edcf6763492858",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "ab26dcaba293e4e33bedd0fb607f5a5a2cf8d05d239b9c5b301619eaab6590c3",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:33:52.043159+00:00"
     },
     "V2-REVIEW-s000485-REC-26f023aa": {
-      "state": "independent_review",
+      "state": "repair",
       "phase": "B",
       "attempts": 1,
       "repair_count": 0,
@@ -118,33 +126,368 @@
         "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/keys_B.json": "714138c4b622bda8547a284f467ce381c8d98b0bfe55854b8d880f5a731400d6",
         "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/phase-B-inputs.json": "81698a8ab7f98239992c296445846e06cd324cf71a1889f5b2fbc2f24c2bc284",
         "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/phase-B-assignment.json": "cb2d23cffb5f492f6b74ee0bdfd937aab90853d48ff83e5e0817c3a9932f4617"
+      },
+      "completed_at": "2026-11-05T05:40:44.301598+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+      "review_sha256": "b6c574681d60fa1e333321d4dd7151fbb2854d213eed8dec2aba4b9c1a731436",
+      "accepted_asset_ids": [
+        "a-000511-listening-002",
+        "a-000511-listening-003",
+        "a-000511-reading-001"
+      ],
+      "failed_asset_ids": [
+        "a-000511-listening-001",
+        "a-000511-reading-002",
+        "a-000511-reading-003"
+      ]
+    },
+    "V2-REPAIR-s000485-REC-R2-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assignment.json",
+      "assignment_sha256": "d740c9110ba48a21728d408b690b6857845d6feaf406bcc05547eee50374a151",
+      "worker_identity": "26f023aa-v2-repair-s485-rec-r2-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:31:56.012067+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-001",
+        "a-000511-reading-002",
+        "a-000511-reading-003"
+      ],
+      "predecessors": {
+        "a-000511-listening-001": {
+          "revision": 1,
+          "content_sha256": "634b707158c48ddd9c4a3ce125fc0bb522d156c72f2734c7435d4e0b04dad1bf",
+          "source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+          "source_sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754"
+        },
+        "a-000511-reading-002": {
+          "revision": 1,
+          "content_sha256": "322cd5d29672a6f7b85779ff8b8467b1701dd993359a839ca35835f6a5e3a95e",
+          "source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+          "source_sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754"
+        },
+        "a-000511-reading-003": {
+          "revision": 1,
+          "content_sha256": "9359d40f367662d6de8148ec6b666fbd5e2a0c9749101301f57fbeadf9a9c51e",
+          "source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+          "source_sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754"
+        }
+      },
+      "author_completed_at": "2026-11-05T05:38:50.448308+00:00",
+      "raw_author_sha256": "9f3a94568216fe747da7be9ede350f005c9184af0b2bac99479f817997718624",
+      "handoff_sha256": "94aba6bfd54a6bdef71e1ca8b1707e5185885de5636b550a3fac7250ebd4b935",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:38:50.448308+00:00"
+    },
+    "V2-AUTH-s000485-WRITI-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assignment.json",
+      "assignment_sha256": "24d2016d3fb376385d2f904d2a7de05e0f772063c4487afc7ddd1f53c79b6d20",
+      "worker_identity": "v2-auth-s000485-writi-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:38:49.139109+00:00",
+      "allocated_asset_ids": [
+        "a-000511-writing-001",
+        "a-000511-writing-002",
+        "a-000511-writing-003"
+      ],
+      "family_ids": [
+        "f-000511-writing-001",
+        "f-000511-writing-002",
+        "f-000511-writing-003"
+      ],
+      "author_completed_at": "2026-11-05T05:49:52.134475+00:00",
+      "raw_author_sha256": "c363312a5f3a11213983d31ec9b53ffdde70811536570d54664992e095d209d8",
+      "handoff_sha256": "32b974a5626dacf898a5acf206d76188859f0d0d565fffc8510465ceff800e00",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:49:52.134475+00:00"
+    },
+    "V2-REVIEW-s000485-REC-R2-26f023aa": {
+      "state": "repair",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:40:44.353926+00:00",
+      "worker_identity": "v2-review-s000485-rec-r2-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/inputs.json": "0499da03566c8862686829f765c5f86bd68d9bf9f97e270d0c51c7270e852584",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/assignment.json": "ccae0c254aa863716d37459972b4fdbe1db468e9cacc034d25b73e6cea2d6282"
+      },
+      "author_jobs": [
+        "V2-REPAIR-s000485-REC-R2-26f023aa"
+      ],
+      "phase_A_sha256": "b1bf2d874a1b46bf60e3a4e8365510ed4a2101cb75fc18f088c90e5855509d07",
+      "phase_A_completed_at": "2026-11-05T05:41:55.375184+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/keys_B.json": "441bb18b8ee2b750812228071b3ff958c7b30a38b13d97c20001756aa26dc4e7",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-inputs.json": "ca9c14fbc5ffc95569b897e526542c3591081426ebf1baff3bb70595a0791c67",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-assignment.json": "503ec099fe4c123665a134a56d4620ee5bcdbaf470fe79cc4b6b80b634daf1f0"
+      },
+      "completed_at": "2026-11-05T05:45:48.997408+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/review.json",
+      "review_sha256": "a3110ac4e325266d5d325b2425fe10f690aa9a548d1e63c89192f018898a2233",
+      "accepted_asset_ids": [
+        "a-000511-listening-001",
+        "a-000511-reading-003"
+      ],
+      "failed_asset_ids": [
+        "a-000511-reading-002"
+      ]
+    },
+    "V2-REVIEW-s000485-SPEAK-26f023aa": {
+      "state": "repair",
+      "phase": "productive",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:45:49.065676+00:00",
+      "worker_identity": "v2-review-s000485-speak-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/inputs.json": "41cf2233c95bf953aaa5fec9d15e519b19a30847a1e179560b1723e3c06e073d",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/assignment.json": "4704681831c15164fca2726c9c794bde94bae0f889e32a29ac75638fc7a633b7"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000485-SPEAK-26f023aa"
+      ],
+      "completed_at": "2026-11-05T05:50:54.825069+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json",
+      "review_sha256": "6573bd9e0f91b0b6075b1612965f3bcfd5902da8edb67343dd7ba87578fab2aa",
+      "accepted_asset_ids": [],
+      "failed_asset_ids": [
+        "a-000511-speaking-001",
+        "a-000511-speaking-002",
+        "a-000511-speaking-003"
+      ],
+      "recheck_1": {
+        "state": "independent_review",
+        "started_at": "2026-11-05T06:01:31.751090+00:00",
+        "trusted_hashes": {
+          "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-inputs.json": "48354d6af9e300b1c082ce2f3ffd6bc9fc181f2d6ddb8345533f88e8a238fece",
+          "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-assignment.json": "cd83de1c530a78f6e9c76f7eebb65f153f90e810017e661917f58aa3b2b538af"
+        }
       }
+    },
+    "V2-REPAIR-s000485-R002-R3-26f023aa": {
+      "state": "independent_review",
+      "dispatch_state": "prepared_not_started",
+      "attempts": 1,
+      "repair_count": 2,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/assignment.json",
+      "assignment_sha256": "5e4e71dfdad233aa2adfb1f005bbe686d5e0a8908c81e50f8dd994c23dd26ca9",
+      "worker_identity": "26f023aa-v2-repair-s485-rec-r2-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "allocated_asset_ids": [
+        "a-000511-reading-002"
+      ],
+      "prepared_at": "2026-11-05T05:46:29.679301+00:00",
+      "author_completed_at": "2026-11-05T05:50:18.802137+00:00",
+      "raw_author_sha256": "d8a67e3402da6f0a3b81bb2f4fec141aceada82d83455093301a059f214a51d9",
+      "handoff_sha256": "f05de7e5c576dadde3267bd90a7cb2d1c1026d7084259d86ad899999bfeab5d7",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "d8a67e3402da6f0a3b81bb2f4fec141aceada82d83455093301a059f214a51d9",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:50:18.802137+00:00"
+    },
+    "V2-AUTH-s000485-INTRO-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/assignment.json",
+      "assignment_sha256": "524fd8d2ca22fdccbea1fe1c890cbe76678e0713b75070e28cf4d8574db46b7e",
+      "worker_identity": "v2-auth-s000485-intro-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_at": "2026-11-05T05:46:39.559077+00:00",
+      "allocated_asset_ids": [
+        "a-000511-introduction-001"
+      ],
+      "family_ids": [
+        "f-000511-introduction-001"
+      ],
+      "author_completed_at": "2026-11-05T05:53:56.918492+00:00",
+      "raw_author_sha256": "adbd76a59d8209df892f43e817078618a4e1f01de7ba6b1d5c3e805e0ae209d0",
+      "handoff_sha256": "d636e699558468126e856b5dbf85359c37be5944f86e01edb9fd0718199fb749",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "f96d00f4a0d8fd6f192d07735f51357aa1b69e036a9d9db8a10892695a26d259",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:53:56.918492+00:00"
+    },
+    "V2-REVIEW-s000485-R002-R3-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:50:54.871914+00:00",
+      "worker_identity": "v2-review-s000485-r002-r3-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/inputs.json": "09dfa029b11877c600116f0c85a4cbf753a9fdeee16bebc7463287f72941a0f5",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/assignment.json": "5bc9eef438b3debbb51a61567b7059439c260976e230ef337266daece876f96d"
+      },
+      "author_jobs": [
+        "V2-REPAIR-s000485-R002-R3-26f023aa"
+      ],
+      "phase_A_sha256": "fa3dcf2c8157a033935a06c712073f9b6cd54f50fd1b51e7f07ed5fae307ff15",
+      "phase_A_completed_at": "2026-11-05T05:52:56.562681+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/keys_B.json": "775271f181caa8e4805ee8cd82ee0e7b05679cff7c71cd336a47f2d4efbc1e25",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-inputs.json": "23af3714ef9f7df6fe18cd3be5d38dc06569fbcbb47d260868121c851b8dc0bd",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-assignment.json": "e52982cb624952042f1c9142c1c2d473a3cc205bba2986c744b1d46718b5a185"
+      },
+      "completed_at": "2026-11-05T05:56:23.317299+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/review.json",
+      "review_sha256": "c4760a6a6bcc4fdb3a3ef784229926604438783d872f77ccd92f466feed472c4",
+      "accepted_asset_ids": [
+        "a-000511-reading-002"
+      ],
+      "failed_asset_ids": []
+    },
+    "V2-REPAIR-s000485-SPEAK-R2-26f023aa": {
+      "state": "mechanical_validation",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assignment.json",
+      "assignment_sha256": "246c6e17a426c1273a64f7dc1722493374110a44dae4ceabb2a11470c70f40a2",
+      "worker_identity": "26f023aa-coordinator-deterministic",
+      "model": "deterministic-python-3.12.14-no-model",
+      "model_requested": null,
+      "model_actual": null,
+      "reasoning_effort": "not-applicable-deterministic",
+      "allocated_asset_ids": [
+        "a-000511-speaking-001",
+        "a-000511-speaking-002",
+        "a-000511-speaking-003"
+      ],
+      "started_at": "2026-11-05T05:52:35.703130+00:00",
+      "author_completed_at": "2026-11-05T05:53:16.413501+00:00",
+      "raw_author_sha256": "dee8f30b715e43de981c29f4d34c2195cb8d18b29416834a9794b5793afa668e",
+      "handoff_sha256": "e94a4272f9b8c28453281887f8721496e3bd35cc50ae785ab46e0360732591b5",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:53:16.413501+00:00"
+    },
+    "V2-REVIEW-s000485-WRITI-INTRO-26f023aa": {
+      "state": "repair",
+      "phase": "productive",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:56:23.387307+00:00",
+      "worker_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/inputs.json": "92dbeea8860d9e62867a2f639150133f1e693ad30217bba0f58398c2d791a484",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/assignment.json": "fd94a73d737c63c62abfe2f3f0ff9f6a2f2aa169e85b56f380343e7930682682"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000485-WRITI-26f023aa",
+        "V2-AUTH-s000485-INTRO-26f023aa"
+      ],
+      "completed_at": "2026-11-05T06:01:31.662739+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/review.json",
+      "review_sha256": "1aeeea7849a3816fc535c39f87cf48ba278521066a5750ded3ae2bf1f7635b14",
+      "accepted_asset_ids": [],
+      "failed_asset_ids": [
+        "a-000511-writing-001",
+        "a-000511-writing-002",
+        "a-000511-writing-003",
+        "a-000511-introduction-001"
+      ]
+    },
+    "V2-AUTH-s000486-REC-26f023aa": {
+      "state": "authoring",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assignment.json",
+      "assignment_sha256": "a26a1496192dc86e34609b89fd208365e4e76df6c31b345220893d13119a0ef5",
+      "worker_identity": "v2-auth-s000486-rec-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:58:22.879952+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "family_ids": [
+        "f-000511-listening-004",
+        "f-000511-listening-005",
+        "f-000511-listening-006",
+        "f-000511-reading-004",
+        "f-000511-reading-005",
+        "f-000511-reading-006"
+      ]
     }
   },
   "asset_ids_used": [
+    "a-000511-introduction-001",
     "a-000511-listening-001",
     "a-000511-listening-002",
     "a-000511-listening-003",
+    "a-000511-listening-004",
+    "a-000511-listening-005",
+    "a-000511-listening-006",
     "a-000511-reading-001",
     "a-000511-reading-002",
     "a-000511-reading-003",
+    "a-000511-reading-004",
+    "a-000511-reading-005",
+    "a-000511-reading-006",
     "a-000511-speaking-001",
     "a-000511-speaking-002",
-    "a-000511-speaking-003"
+    "a-000511-speaking-003",
+    "a-000511-writing-001",
+    "a-000511-writing-002",
+    "a-000511-writing-003"
   ],
   "family_ids_used": [
+    "f-000511-introduction-001",
     "f-000511-listening-001",
     "f-000511-listening-002",
     "f-000511-listening-003",
+    "f-000511-listening-004",
+    "f-000511-listening-005",
+    "f-000511-listening-006",
     "f-000511-reading-001",
     "f-000511-reading-002",
     "f-000511-reading-003",
+    "f-000511-reading-004",
+    "f-000511-reading-005",
+    "f-000511-reading-006",
     "f-000511-speaking-001",
     "f-000511-speaking-002",
-    "f-000511-speaking-003"
+    "f-000511-speaking-003",
+    "f-000511-writing-001",
+    "f-000511-writing-002",
+    "f-000511-writing-003"
   ],
   "frozen_objectives": [
-    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json"
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000486.json"
   ],
   "blockers": [],
   "cost": null,
@@ -188,11 +531,12 @@
     "sha256": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c"
   },
   "progress": {
-    "authored": 6,
-    "mechanically_valid": 6,
-    "independently_asset_reviewed": 0,
-    "accepted_draft": 0,
+    "authored": 13,
+    "mechanically_valid": 13,
+    "independently_asset_reviewed": 6,
+    "accepted_draft": 6,
     "human_approved": 0,
     "integrated": 0
-  }
+  },
+  "last_reconciled_at": "2026-11-05T05:56:23.456276+00:00"
 }

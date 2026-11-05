@@ -1,0 +1,378 @@
+{
+  "job_id": "V2-REVIEW-s000485-REC-R2-26f023aa",
+  "reviewer_identity": "v2-review-s000485-rec-r2-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/assignment.json",
+  "assignment_sha256": "ccae0c254aa863716d37459972b4fdbe1db468e9cacc034d25b73e6cea2d6282",
+  "phase_A_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/answers_A.json",
+  "phase_A_sha256": "b1bf2d874a1b46bf60e3a4e8365510ed4a2101cb75fc18f088c90e5855509d07",
+  "phase_A_unchanged": true,
+  "keys_B_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/keys_B.json",
+  "keys_B_sha256": "441bb18b8ee2b750812228071b3ff958c7b30a38b13d97c20001756aa26dc4e7",
+  "phase_B_assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-assignment.json",
+  "phase_B_assignment_sha256": "503ec099fe4c123665a134a56d4620ee5bcdbaf470fe79cc4b6b80b634daf1f0",
+  "phase_B_input_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-inputs.json",
+  "phase_B_input_sha256": "ca9c14fbc5ffc95569b897e526542c3591081426ebf1baff3bb70595a0791c67",
+  "phase": "B",
+  "decision": "changes_required",
+  "method": "Fresh independent blind solve of all three revision-2 assets and all nine questions, persisted as answers_A.json before key/source reveal; followed by keyed review of the exact pinned full revised source, local contextual supports and annotations, and comparison with the pinned predecessor/review. This was not merely a nonblind recheck.",
+  "review_status": {
+    "model_review": "draft_model_review",
+    "human_review": "pending",
+    "publication": "draft",
+    "audio": "not_produced; no acoustic review"
+  },
+  "assets": [
+    {
+      "asset_id": "a-000511-listening-001",
+      "revision": 2,
+      "input_revision": 2,
+      "input_content_sha256": "304e8a0c45f2bd987ffa7f2748c4ec5450a8786493ceea15e1840f9b6f149194",
+      "decision": "accepted_draft",
+      "findings": [
+        {
+          "id": "R2-L001-unmotivated-entrance-advice",
+          "severity": "minor",
+          "field": "text; payload.turns[3].text",
+          "explanation": "The Phase A concern persists: 下次从大门进来就可以 follows the bag/rain exchange without establishing an entrance problem. The borrowing revision makes the protected object clear, and this independent minor detour neither changes the transaction nor makes a question ambiguous. It is optional narrative cleanup, not a blocker to draft acceptance.",
+          "proposed_repair": "Remove the main-door sentence or briefly establish the need for entrance advice."
+        }
+      ],
+      "key_comparison": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "independent_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "我今天借了书。",
+            "evidence_span": {
+              "start": 0,
+              "end": 7
+            }
+          },
+          {
+            "question_id": "q2",
+            "independent_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "外面下雨，我的伞太小了。",
+            "evidence_span": {
+              "start": 7,
+              "end": 19
+            }
+          },
+          {
+            "question_id": "q3",
+            "independent_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "袋子不用还。",
+            "evidence_span": {
+              "start": 54,
+              "end": 60
+            }
+          }
+        ],
+        "matches": 3,
+        "mismatches": 0
+      },
+      "reviewed_scope": {
+        "full_source": {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+          "sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f"
+        },
+        "author_support_glosses_count": 60,
+        "grammar_exceptions_count": 3,
+        "annotation_overrides_count": 1,
+        "learner_field_annotations_count": 17,
+        "canonical_token_count": 52,
+        "learner_field_token_count": 85,
+        "declared_pattern_ids": [
+          "p000961"
+        ],
+        "han_characters": 57,
+        "estimated_seconds": 19.0
+      },
+      "linguistic_observation": "The new 我今天借了书 gives a book the visitor will carry away, so putting it into a bag to protect it from rain is coherent. Borrowing is synchronized across q1, its explanations, evidence and turn text. 书 is the literal readable-book noun s000485; q1 requires identifying the borrowed item. The umbrella is owned and the bag is offered afterward, supporting distinct distractors. 还 in the remaining bag-return sentence means huán, return; author support selects that contextual meaning. 放|进去 is correctly split. The paired 不 and 会 supports provide the future-negative meaning of 不会 in 路上就不会湿了. Chinese/English directions, scenario, questions, choices and explanations are contextually aligned. One minor entrance-advice detour remains."
+    },
+    {
+      "asset_id": "a-000511-reading-002",
+      "revision": 2,
+      "input_revision": 2,
+      "input_content_sha256": "0e54cc6aa34778aef963502a929c4d109e33c87919ba45c05eff499262816fe5",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "R2-R002-English-question-reveals-target",
+          "severity": "major",
+          "field": "payload.questions[1].prompt.en; payload.questions[0].target_dependent",
+          "explanation": "The revised pre-response English question says Where are the books about cooking placed? This directly identifies the shelf items as books, supplying the correct Books answer to q1 (What did the neighbors donate?) without requiring the learner to interpret the target 书. All three questions are learner-facing in the blind packet, and no rule hides q2 until q1 is answered. The noun makes the English referent clearer than revision 1, but introduces an explicit cross-question answer shortcut. The three keys remain unique; key agreement does not establish target-dependent validity.",
+          "proposed_repair": "Use Where is the cooking section? (or similarly refer to the cooking-related section without naming books), retain the current Chinese question and left-side key, then review the exact new revision for bilingual clarity and absence of pre-response target-answer leakage."
+        }
+      ],
+      "key_comparison": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "independent_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "邻居送来的书都放在这里。",
+            "evidence_span": {
+              "start": 11,
+              "end": 23
+            }
+          },
+          {
+            "question_id": "q2",
+            "independent_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "做饭的放左边",
+            "evidence_span": {
+              "start": 30,
+              "end": 36
+            }
+          },
+          {
+            "question_id": "q3",
+            "independent_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "新来的人可以按牌子找",
+            "evidence_span": {
+              "start": 52,
+              "end": 62
+            }
+          }
+        ],
+        "matches": 3,
+        "mismatches": 0
+      },
+      "reviewed_scope": {
+        "full_source": {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+          "sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f"
+        },
+        "author_support_glosses_count": 80,
+        "grammar_exceptions_count": 4,
+        "annotation_overrides_count": 1,
+        "learner_field_annotations_count": 17,
+        "canonical_token_count": 60,
+        "learner_field_token_count": 72,
+        "declared_pattern_ids": [
+          "p000961"
+        ],
+        "han_characters": 74,
+        "estimated_seconds": null
+      },
+      "linguistic_observation": "The community shelf story is coherent and its signs, topic grouping and return-after-reading instruction support all keys. The revised text-scoped override produces 一|本|一|本|地|翻: the second 本 is [68,69), 地 is [69,70), and there is no erroneous 本地=local token. Counting 本 is ben3 and manner 地 is de. 做饭的/养花的 correctly recover the topic-sorted items; the grammar scaffold supports head omission and repeated classifiers. All selected local glosses are contextually sound. The repaired English q2 resolves the earlier cooking-equipment referent problem but now directly discloses the target answer to q1, so target validity still requires changes."
+    },
+    {
+      "asset_id": "a-000511-reading-003",
+      "revision": 2,
+      "input_revision": 2,
+      "input_content_sha256": "42b09a160dff0e4a04925ca231e6b757e76f10fa1a41a69c790d8651615e372e",
+      "decision": "accepted_draft",
+      "findings": [],
+      "key_comparison": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "independent_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "给外公买书。",
+            "evidence_span": {
+              "start": 7,
+              "end": 13
+            }
+          },
+          {
+            "question_id": "q2",
+            "independent_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "可是眼睛不太好。",
+            "evidence_span": {
+              "start": 38,
+              "end": 46
+            }
+          },
+          {
+            "question_id": "q3",
+            "independent_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "周日一起送到他家。",
+            "evidence_span": {
+              "start": 76,
+              "end": 85
+            }
+          }
+        ],
+        "matches": 3,
+        "mismatches": 0
+      },
+      "reviewed_scope": {
+        "full_source": {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+          "sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f"
+        },
+        "author_support_glosses_count": 66,
+        "grammar_exceptions_count": 3,
+        "annotation_overrides_count": 5,
+        "learner_field_annotations_count": 17,
+        "canonical_token_count": 66,
+        "learner_field_token_count": 77,
+        "declared_pattern_ids": [
+          "p000961",
+          "p000962"
+        ],
+        "han_characters": 75,
+        "estimated_seconds": null
+      },
+      "linguistic_observation": "The large-print gift story is coherent, with Grandpa’s eyesight motivating the choice and Sunday explicitly specifying delivery. The exact new local 那 gloss is that; used before a classifier (here 那本), appropriate to demonstrative nà rather than the connective then. 我|去, both 本|字 boundaries, and 小|的 are contextually correct; 本 denotes the counting unit ben3, not a separate lexical compound. The literal book sense and declared counting construction are realized. All questions have a uniquely supported answer and the Chinese/English fields preserve the tested content. The Sunday key is supported; tomorrow morning is not established by the passage."
+    }
+  ],
+  "repair_ancestry": [
+    {
+      "predecessor_finding": "A-L001-narrative-referent",
+      "asset_id": "a-000511-listening-001",
+      "result": "resolved: the carried book is now explicitly borrowed; minor unrelated entrance advice is retained separately"
+    },
+    {
+      "predecessor_finding": "B-R002-literal-classifier-de",
+      "asset_id": "a-000511-reading-002",
+      "result": "resolved: occurrence-specific 本地 split is present and derived token spans are correct"
+    },
+    {
+      "predecessor_finding": "A-R002-en-q2-referent",
+      "asset_id": "a-000511-reading-002",
+      "result": "original referent issue resolved, but replacement introduces R2-R002-English-question-reveals-target"
+    },
+    {
+      "predecessor_finding": "B-R003-na-context-gloss",
+      "asset_id": "a-000511-reading-003",
+      "result": "resolved: this asset’s 那 gloss now correctly selects the demonstrative"
+    }
+  ],
+  "phase_A_concerns_resolution": [
+    {
+      "asset_id": "a-000511-listening-001",
+      "concern": "Unmotivated final main-door instruction",
+      "result": "Retained as minor optional cleanup; accepted_draft remains appropriate."
+    }
+  ],
+  "family_review": {
+    "revised_receptive_families": "Rain protection after library borrowing, shared-shelf organization by topic, and a large-print gift selected for poor eyesight have distinct actions and causal structures. No translation/adaptation reuse among these three.",
+    "comparison_scope": "Also compared actual text from all six pinned predecessor receptive assets (pickup mix-up, power-outage reading choice, and lightweight train-journey book among the siblings) and the frozen family plan for speaking, writing and introduction. No concrete revised receptive plot duplicates another examined receptive plot.",
+    "cross_modal_limit": "The speaking/writing/introduction comparison is against the pinned plan only; their actual authored sources were not supplied in this review scope. Shared broad themes such as choosing a gift do not alone establish a duplicate causal task. Final cross-modal source-level acceptance remains coordinator scope.",
+    "target_sense": "All standalone 书 occurrences bind to e000511 and use primary s000485 (readable book), with citation reading shū/shu1 supported by frozen pr000247. No document, letter, literary verb or schooling sense is assessed.",
+    "support_visibility": "No local author gloss directly translates target 书. Answers/explanations are declared post-response. The R002 q2 English noun is a separate learner-facing shortcut despite those declarations."
+  },
+  "checks": {
+    "independent_answers": "9/9 match revealed keys; keys_B full assets exactly equal the pinned revised JSONL records.",
+    "full_source_semantic_review": "Reviewed all three complete revised source records: all Chinese/English learner and explanation fields, 206 author_support_glosses, 10 grammar exceptions, 7 occurrence overrides, all segmentation notes, 178 canonical tokens, and 234 tokens in 51 learner-field annotations. Gloss candidates were not treated as selected contextual meanings.",
+    "annotation_audit": "Checked every token’s exact substring, ordering and absence of uncovered Han gaps; annotated field text against its source path; all standalone target bindings; aggregate supporting-entry sets; 42 embedded dictionary-candidate row SHA256 values. No discrepancies found in those checks. Semantic occurrence judgments are recorded per asset.",
+    "evidence": "All nine evidence quotes are unique exact substrings and their stored half-open spans match.",
+    "length_duration": "57 Han at 180 Han/min gives 19.0 seconds excluding pauses, matching both listening estimates and the 45–90 Han aim. Readings have 74 and 75 Han, within 50–110. These are derived estimates, not measured audio.",
+    "grammar_support": "Extra classifier, direction/location, modifier/head-omission constructions receive explicit local scaffolds; R002 additionally explains repeated numeral/classifier + 地 and verb + 完. Non-target token meanings are locally supported directly or compositionally; foundation membership is not evidence of learner mastery.",
+    "phase_A_integrity": "Original answers_A.json SHA256 verified unchanged after Phase B.",
+    "validation_limits": "Ran read-only targeted audits and JSON structural checks. Did not run a corpus validator that writes canonical reports; did not alter assets or perform audio/human/publication review."
+  },
+  "actual_inputs": [
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/assignment.json",
+      "sha256": "ccae0c254aa863716d37459972b4fdbe1db468e9cacc034d25b73e6cea2d6282",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/inputs.json",
+      "sha256": "0499da03566c8862686829f765c5f86bd68d9bf9f97e270d0c51c7270e852584",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/answers_A.json",
+      "sha256": "b1bf2d874a1b46bf60e3a4e8365510ed4a2101cb75fc18f088c90e5855509d07",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-assignment.json",
+      "sha256": "503ec099fe4c123665a134a56d4620ee5bcdbaf470fe79cc4b6b80b634daf1f0",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-inputs.json",
+      "sha256": "ca9c14fbc5ffc95569b897e526542c3591081426ebf1baff3bb70595a0791c67",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/keys_B.json",
+      "sha256": "441bb18b8ee2b750812228071b3ff958c7b30a38b13d97c20001756aa26dc4e7",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/report-header.json",
+      "sha256": "116a792ee4383b2b9410c194aa34e6f7210686ae6d83edaeab4f3f6b856140cb",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+      "sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/inputs.json",
+      "sha256": "e7a82c2190050c3a9cf914ee87b9ba17a3fe157a1f377bc9b7072c4c22d49492",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assignment.json",
+      "sha256": "d740c9110ba48a21728d408b690b6857845d6feaf406bcc05547eee50374a151",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-formatted.json",
+      "sha256": "04116f05a48189bdeba663231c9386200e69548f92ccdb9442d1b0059b66dae9",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+      "sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/inputs.json",
+      "sha256": "a62f0ed258001faac9265b81f872bb79b38293732434e0251a32346f3af7e463",
+      "scope": "metadata keys only"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000485.json",
+      "sha256": "6e52db2f641fba88255242fa7ee207f8d80ffe6d3496d14942d279b91bf2386b",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json",
+      "sha256": "fe879730877dae9150aa9e5bc91ec5e67c2e42607acd4f701ea47c92dc8244c5",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/production/author-policy-0.4.md",
+      "sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/manifests/foundation.json",
+      "sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "scope": "review evidence / context as described above"
+    },
+    {
+      "path": "content/schemas/contract.md",
+      "sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "scope": "review evidence / context as described above"
+    }
+  ]
+}
