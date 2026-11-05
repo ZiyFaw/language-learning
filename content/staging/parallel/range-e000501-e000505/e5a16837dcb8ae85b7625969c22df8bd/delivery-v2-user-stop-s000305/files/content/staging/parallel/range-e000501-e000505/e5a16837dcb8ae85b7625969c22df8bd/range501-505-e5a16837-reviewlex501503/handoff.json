@@ -1,0 +1,110 @@
+{
+  "job_id": "range501-505-e5a16837-reviewlex501503",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-lex501503",
+  "role": "independent_lexical_review",
+  "completed_at": "2026-11-05T04:18:42.803526+00:00",
+  "model_provenance": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_model_status": "not_exposed_by_runtime; requested model is not asserted as actual",
+    "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-lex501503"
+  },
+  "status": "completed_independent_lexical_review",
+  "produced_paths": [
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex501503/review.json",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex501503/handoff.json"
+  ],
+  "output_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex501503/review.json": "859bebfae04377b62a156d20540d1cabf71bc1751f982784e2aca770d7dfb832"
+  },
+  "hash_scope": "review.json is hashed here; handoff.json has no recursive self-hash. Coordinator may hash the completed handoff externally.",
+  "checks": [
+    {
+      "command": "/tmp/mandarin-501-505-venv/bin/python tools/production_queue.py validate staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex501503/assignment.json --verify-inputs",
+      "result": {
+        "valid": 1
+      },
+      "exit_code": 0
+    },
+    {
+      "check": "Independent recomputation of all 15 input hashes and all five reviewed output hashes",
+      "result": "all match envelope and review inputs"
+    },
+    {
+      "check": "Pinned gzip artifact hash and complete exact-headword scan",
+      "result": "artifact matches; one row each at 12275 and 33490; exact line hashes match"
+    },
+    {
+      "check": "Field-by-field input/proposed lexicon delta review, all 2 senses, 6 patterns, 2 pronunciation records, 6 gloss units, inventory/form/HSK scope",
+      "result": "complete; no lexical blocker; all draft objectives accepted within stated limits"
+    },
+    {
+      "check": "Owned output parse and record cross-link assertions",
+      "result": "passed: JSON parsed; exact entry and pattern coverage; six gloss units; hashes consistent"
+    }
+  ],
+  "entry_decisions": [
+    {
+      "entry_id": "e000501",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000285"
+      ],
+      "frozen_pattern_ids": [
+        "p000561",
+        "p000562",
+        "p000563"
+      ],
+      "inventory_finalized": true,
+      "findings": []
+    },
+    {
+      "entry_id": "e000503",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000325"
+      ],
+      "frozen_pattern_ids": [
+        "p000641",
+        "p000642",
+        "p000643"
+      ],
+      "inventory_finalized": true,
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "unresolved_issues": [],
+  "retained_unresolved_work": [
+    {
+      "area": "contextual_pronunciation",
+      "affected_ids": [
+        "pr000147",
+        "pr000167"
+      ],
+      "next_action": "Keep contextual status unresolved until actual authored contexts and appropriate editorial/audio evidence are reviewed."
+    },
+    {
+      "area": "edition_specific_HSK",
+      "affected_ids": [
+        "e000501",
+        "e000503"
+      ],
+      "next_action": "Keep all three mappings unresolved until the exact official edition inventories are imported and verified."
+    },
+    {
+      "area": "human_review",
+      "affected_ids": [
+        "e000501",
+        "e000503"
+      ],
+      "next_action": "Retain pending human review; this model decision does not satisfy that gate."
+    }
+  ],
+  "external_delivery_blocker_treatment": "The separately reported shared tooling delivery blocker was excluded from all linguistic judgments; no tooling repair or lesson authoring was undertaken.",
+  "next_action": "Coordinator should verify these exact output hashes, carry s000285/p000561-p000563 and s000325/p000641-p000643 into the bounded draft objective packet with the recorded scaffolding and evidence limits, and preserve pending human/HSK/contextual-pronunciation states. Resolve shared delivery tooling separately before any lesson delivery.",
+  "no_source_author_or_shared_mutations": true,
+  "lesson_assets_created": false,
+  "human_approval_claimed": false
+}

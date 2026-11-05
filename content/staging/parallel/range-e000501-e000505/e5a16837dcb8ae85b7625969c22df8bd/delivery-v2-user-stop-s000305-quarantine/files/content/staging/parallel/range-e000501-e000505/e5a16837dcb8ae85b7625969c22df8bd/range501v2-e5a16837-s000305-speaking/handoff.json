@@ -1,0 +1,171 @@
+{
+  "job_id": "range501v2-e5a16837-s000305-speaking",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-speaking",
+  "runtime_identity": "/root/v2_auth305_speaking",
+  "role": "speaking_author",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "schema_version": "0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "execution_release_root": "/workspace/mandarin-release-v2-ab562058/content",
+  "execution_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "assignment_sha256": "f979fbf6c2be885682694c0fbc3bd513b1526e80d03e94f6c7d7309cc1f67c4b",
+  "provenance": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_model_reason": "Runtime model identity was not exposed to this worker. Requested model is recorded without asserting it was the runtime model.",
+    "actual_reasoning_effort": null,
+    "runtime_identity": "/root/v2_auth305_speaking",
+    "envelope_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-speaking"
+  },
+  "produced_ids": [
+    "a-000502-speaking-001",
+    "a-000502-speaking-002",
+    "a-000502-speaking-003"
+  ],
+  "outputs": {
+    "assets.jsonl": {
+      "sha256": "dc5212dcbf18af1b955f9695d7694f8e67c6c3a2e6ba5267a9791736ee9dc0d9",
+      "records": 3
+    }
+  },
+  "checks": {
+    "author_structural_checks": "passed; no independent acceptance claimed",
+    "semantic_schema": "Pinned asset schema passed after removing only four coordinator-owned top-level annotation requirements: tokens, supporting_entry_ids, glossed_exceptions, difficulty. No annotator or legacy validator invoked.",
+    "exact_allocation": "Three allocated speaking IDs, exact entry/sense/pronunciation/version and family IDs; no extra targets or assets.",
+    "input_hashes": [
+      {
+        "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/objectives/s000305.json",
+        "sha256": "93169d84d0551539e066448d669c3b7664cadd08b7d8f77df21798fe737f8d92",
+        "match": true
+      },
+      {
+        "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/families/s000305.json",
+        "sha256": "77248e8f6b4dbc6556443c36743bdcb012b34d137cb6e9ef649994d3be0982d5",
+        "match": true
+      },
+      {
+        "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/frozen/v2-lex502.json",
+        "sha256": "7cddca5562fc65bef6d8fd6bc076393057b46e2e82278d0af82f1dfb74a442bb",
+        "match": true
+      },
+      {
+        "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/development/speaking.json",
+        "sha256": "9b9d2366149507887dfdec58a65b89d55785785bb21fee8ef53875e38e12aa8c",
+        "match": true
+      },
+      {
+        "path": "schemas/contract.md",
+        "sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "match": true
+      },
+      {
+        "path": "schemas/asset.schema.json",
+        "sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+        "match": true
+      },
+      {
+        "path": "manifests/sources.json",
+        "sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+        "match": true
+      },
+      {
+        "path": "manifests/foundation.json",
+        "sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+        "match": true
+      },
+      {
+        "path": "tools/validate.py",
+        "sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "match": true
+      },
+      {
+        "path": "production/author-policy-0.4.md",
+        "sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+        "match": true
+      },
+      {
+        "path": "production/components/receptive-directions-v1.json",
+        "sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+        "match": true
+      }
+    ],
+    "nested_frozen_hashes": "Frozen review and all five retained lexical output pins matched.",
+    "source_evidence_line_hash": "Exact envelope lexical evidence line SHA matched.",
+    "release_commit": "Exact R HEAD matched ab5620589f0480211f6684fb8f068981c5f4a1d6.",
+    "bilingual_structure": "Required bilingual instructions, scenario facts, goal, proactive opening, three card prompts and avoidance redirection present; factual/action equivalence inspected.",
+    "pattern_coverage": {
+      "a-000502-speaking-001": [
+        "p000601",
+        "p000603"
+      ],
+      "a-000502-speaking-002": [
+        "p000602",
+        "p000605"
+      ],
+      "a-000502-speaking-003": [
+        "p000607"
+      ]
+    },
+    "fresh_elicitation": "Three distinct first-attempt fact cards per brief; nine opportunities total. No card provides a complete desired target response.",
+    "model_and_correction_handling": "Chinese-only model and error/correction strings are hidden until independent elicitation ends. Any earlier requested correction makes dependent repetitions assisted. Application alone counts, pauses and terminates.",
+    "gloss_integrity": "Every local support/name surface occurs in a discovered Chinese learner field; no duplicate/conflicting local meanings; literal vocabulary and grammatical constructions explicitly supported rather than inferred from rank.",
+    "contextual_segmentation": "Each realized evaluative de, learning result/potential sequence, and selected numeral/classifier/time span was inspected. Twenty-six field/occurrence-specific overrides have valid actual surfaces, concatenating pieces, and no overlap. Evaluative de with hen is distinct from potential/result constructions; hui is an ability result, not a learned-society noun. The diagnostic bu-hui-xue error preserves preverb modal scope. Possessive forms in supplied facts remain possessive; the risky phrase ni de hua and both sequential/discourse zai shuo are absent from actual Chinese learner fields. No blanket edits or mirror overrides.",
+    "evidence_quotes": "Not applicable to speaking; source refs identify lexical evidence only.",
+    "annotation_audio_publication": "No annotation, offsets, derived difficulty metrics, audio, shared writes, publication, review acceptance, or worker spawning.",
+    "asset_counts": [
+      {
+        "asset_id": "a-000502-speaking-001",
+        "learner_fields_requiring_annotation": 13,
+        "han_characters_across_discovered_learner_fields": 232,
+        "canonical_text_han": 0,
+        "independent_card_opportunities": 3,
+        "author_support_glosses": 60,
+        "context_scoped_overrides": 5
+      },
+      {
+        "asset_id": "a-000502-speaking-002",
+        "learner_fields_requiring_annotation": 15,
+        "han_characters_across_discovered_learner_fields": 255,
+        "canonical_text_han": 0,
+        "independent_card_opportunities": 3,
+        "author_support_glosses": 71,
+        "context_scoped_overrides": 11
+      },
+      {
+        "asset_id": "a-000502-speaking-003",
+        "learner_fields_requiring_annotation": 15,
+        "han_characters_across_discovered_learner_fields": 211,
+        "canonical_text_han": 0,
+        "independent_card_opportunities": 3,
+        "author_support_glosses": 75,
+        "context_scoped_overrides": 10
+      }
+    ]
+  },
+  "situations": [
+    {
+      "asset_id": "a-000502-speaking-001",
+      "family_id": "f-000502-speaking-001",
+      "summary": "A helper recommends a course and an available named teacher for three newcomer needs: Chinese conversation, a Britain trip requiring English, and drawing pictures. Learner independently states study content and a learning source.",
+      "distinctness_note": "Choice/advice across a three-teacher course list; not the other modalities’ community lesson, history volunteer, or neighbor music justification."
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "family_id": "f-000502-speaking-002",
+      "summary": "A housemate discusses three household skills: first noodle-boiling practice still needing help, tea brewing achieved after yesterday’s practice, and a ten-minute dumpling-learning limit. Learner separates practice from attained or potential results.",
+      "distinctness_note": "Three household fact cards with nonattainment, attainment, and time-limited potential; not swimming, tire repair, or a sewing/driving choice."
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "family_id": "f-000502-speaking-003",
+      "summary": "A tutor presents character-learning pace, careful guitar practice still needing help, and accurate Chinese answers with more content ahead. Learner evaluates pace, care, and quality without inferring complete mastery.",
+      "distinctness_note": "Three separate progress dimensions and activities; not typing comparison, pottery narrative, or a course-schedule justification."
+    }
+  ],
+  "unresolved_issues": [],
+  "review_status": "authoring complete; coordinator annotation and fresh independent review pending; no self-review acceptance",
+  "next_step": "Coordinator reads semantic records, annotates every discovered Chinese field with the field-scoped proposals, computes derived metrics, validates assembled records, and sends a fresh independent reviewer a suitable projection before release decisions.",
+  "completed_at": "2026-11-05T07:21:19.095247+00:00"
+}

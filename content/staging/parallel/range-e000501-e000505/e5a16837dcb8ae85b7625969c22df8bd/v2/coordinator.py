@@ -240,13 +240,14 @@ def narrow_annotation_repair(jid, source, source_assignment, review, overrides_b
     save(d/'handoff.json',{'job_id':jid,'actual_contributor':job['worker_identity'],'input_hashes':job['input_hashes'],'source_sha256':sha(d/'assets.jsonl'),'learner_strings_unchanged':True,'review_pending':True,'created_at':now()})
     return assemble(jid)
 
-def prepare_review(jid, suffix='review', source_name='assets-annotated.jsonl', report_name='mechanical-preflight.json'):
+def prepare_review(jid, suffix='review', source_name='assets-annotated.jsonl', report_name='mechanical-preflight.json', policy_extra=''):
     d=B/jid; source=d/source_name; job=load(d/'assignment.json')
     report=load(d/report_name)
     assert report['validator']['mechanical_checks_passed'] and not report['field_issues']
     assert not report['contextual_findings'], 'Resolve all candidate/unresolved findings before dispatch or preserve specific adjudication.'
     rjid=jid+'-'+suffix
     spec={'job_id':rjid,'worker_identity':RUN+'-'+rjid,'model':'gpt-6.1-sol','reasoning_effort':'high','parallel_scope':{'assignment_id':B.parent.name,'run_id':RUN},'author_jobs':{cr(d/'assignment.json'):sha(d/'assignment.json')},'sources':{cr(source):sha(source)},'product_policy':'Independent exact-revision linguistic and assessment review; human pending. Check all Chinese fields and contextual bindings, target dependence without redundant paraphrase or named-pair shortcuts, bilingual equivalence, all patterns, cross-modal family distinctness and learner-independent scaffolds. For receptive Phase A, read only the blind learner projection and routing metadata; author planning fields and author/source files are not permitted until reveal. A later Phase B must compare the persisted answers with keys. Do not claim actual pronunciation/audio or mastery. Productive models hidden before attempt, corrections assisted, app owns counters. Writing reason missing -> content0; separate usage 0–2.'}
+    spec['product_policy'] += ' Report metadata must retain reviewer_identity=assignment.worker_identity, reviewer_model=assignment.model and reasoning_effort=assignment.reasoning_effort as configured routing values; record actual runtime agent separately and actual_model=null when unexposed. Use repository-relative content/ paths for report bindings. The exact decision container is a top-level assets array, with asset_id, revision, input_content_sha256, decision and findings on every item; do not substitute asset_reviews. Include job_id, assignment_path and assignment_sha256, and actual input hashes. Receptive reports additionally bind original Phase A assignment, persisted Phase A answers, keys and Phase B assignment, and affirm Phase A unchanged only after verification. Preserve actual decisions and exact content hashes; these metadata requirements never supply a linguistic approval. ' + policy_extra
     specpath=V/'review-specs'/(rjid+'.json');save(specpath,spec)
     result=subprocess.run([sys.executable,str(R/'production/parallel/production_packets.py'),'--root',str(C),'--write','prepare',cr(specpath)],capture_output=True,text=True)
     if result.returncode:
@@ -254,6 +255,13 @@ def prepare_review(jid, suffix='review', source_name='assets-annotated.jsonl', r
     rp=B/rjid
     trusted={'job_id':rjid,'assignment_path':cr(rp/'assignment.json'),'assignment_sha256':sha(rp/'assignment.json'),'inputs_sha256':sha(rp/'inputs.json'),'source_path':cr(source),'source_sha256':sha(source),'prepared_at':now(),'helper_sha256':sha(R/'production/parallel/production_packets.py')}
     save(V/'trusted'/(rjid+'.json'),trusted)
+    if any(a['type'] in ('listening','reading') for a in rows(source)):
+        env=load(rp/'assignment.json')
+        safe={k:env[k] for k in ['job_id','batch_id','role','model','reasoning_effort','worker_identity','dataset_version','source_manifest_version','schema_version','prompt_version','validator_version','entry_ids','sense_ids','pronunciation_ids','pattern_ids','allocated_asset_ids','owned_paths','required_outputs','handoff_path','explicit_exclusions'] if k in env}
+        safe.update(phase='A',assignment_path=trusted['assignment_path'],assignment_sha256=trusted['assignment_sha256'],blind_input_path=cr(rp/'inputs.json'),blind_input_sha256=trusted['inputs_sha256'],task='Before reveal open only this safe routing view and inputs.json. Do not open the full assignment, author planning fields, sources, other reviews or keys. Hashing assignment bytes without displaying them is allowed. Solve all questions with actual reasoning/ambiguities, save answers_A.json using the exact helper format, then stop and report its hash. The coordinator controls reveal. This view is dispatch metadata; release-generated envelope and blind projection are unchanged. No acceptance during Phase A.')
+        save(rp/'phase-A-routing.json',safe)
+        trusted['safe_routing_sha256']=sha(rp/'phase-A-routing.json')
+        save(V/'trusted'/(rjid+'.json'),trusted)
     event(jid,'independent_review',review_job=rjid)
     event(rjid,'independent_review',lease_state='prepared',**{k:v for k,v in trusted.items() if k!='job_id'})
     return trusted

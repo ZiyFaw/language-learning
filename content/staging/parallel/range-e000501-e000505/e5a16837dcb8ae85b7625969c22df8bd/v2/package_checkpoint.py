@@ -38,6 +38,15 @@ def build(tag):
     lexical_config = c.load(c.V / 'lexical-index.json')
     provenance = c.load(c.V / 'asset-index.json')['records']
     reports = c.load(c.V / 'review-index.json')['reports']
+    # A failed delivery gate never edits or retroactively accepts a retained
+    # revision. Explicitly quarantined records remain original hashed evidence.
+    quarantine_path = c.V / 'delivery-quarantine.json'
+    quarantine = c.load(quarantine_path) if quarantine_path.exists() else {}
+    excluded = set(quarantine.get('asset_ids', []))
+    provenance = [b for b in provenance if b['asset_id'] not in excluded]
+    omitted_reports = set(quarantine.get('omitted_formal_review_paths', []))
+    reports = [r for r in reports if r['path'] not in omitted_reports]
+    reports += quarantine.get('subset_reviews', [])
     versions = {}
     current = {}
     for b in provenance:
@@ -101,6 +110,10 @@ def build(tag):
     # checkpoint explicitly records that relationships remain to be adjudicated.
     family_source = c.V / 'family-links.json'
     family = c.load(family_source) if family_source.exists() else {'edges': []}
+    family['edges'] = [e for e in family['edges'] if not excluded.intersection(e.get('asset_ids', []))]
+    # Preserve exposure equivalences that pass through a quarantined endpoint.
+    # The explicit projection retains the original reserved group and evidence.
+    family['edges'] += quarantine.get('retained_transitive_family_edges', [])
     c.save(work / 'family-links.json', family)
     canonical = [a for p in sorted((c.R / 'batches').rglob('assets.jsonl')) for a in c.rows(p)]
     combined = canonical + [a for a in assets if a['id'] in accepted]
@@ -122,6 +135,7 @@ def build(tag):
     blocked = [{'id': i['entry_id'], 'severity': 'blocking', 'finding': 'Whole-entry lexical inventory has not yet completed research and independent review.',
                 'next_action': 'Complete the current three-entry cohort, then research this assigned entry using its reserved IDs, independently review and freeze all selected common senses, and author the complete per-sense scope.'}
                for i in inventories if not i['finalized']]
+    blocked += quarantine.get('blocking_findings', [])
     c.save(work / 'quantities.json', {'quantities': quantities, 'human_approved': 0, 'canonical_coverage': 0,
                                     'unfinalized_entries': [i['entry_id'] for i in inventories if not i['finalized']], 'observed_at': c.now()})
     deps = dict(release['input_hashes'])
@@ -158,6 +172,13 @@ def build(tag):
     for p in root_envelopes:
         pins(p)
     lineage = sorted({a['lineage']['predecessor_source'] for a in versions.values() if a['revision'] > 1})
+    ownership = c.load(c.B / 'delivery-v2-migration/delivery.json')['ownership']
+    ownership_reference = c.V / 'current-ownership-reference.json'
+    if ownership_reference.exists():
+        reference = c.load(ownership_reference)
+        assert c.sha(local(reference['path'])) == reference['sha256']
+        ownership = c.load(local(reference['path']))
+        assert ownership['run_id'] == c.RUN and ownership['release_commit'] == c.RELEASE
     manifest = {'version': '1.1', 'assignment_id': c.B.parent.name, 'author_identity': c.RUN + '-lead-coordinator', 'status': 'incomplete',
                 'dependencies': deps, 'files': [], 'lexical_deltas': {k: repo_path(work / (k + '.jsonl')) for k in lexical},
                 'assets': repo_path(asset_path), 'annotations': [], 'family_links': repo_path(work / 'family-links.json'),
@@ -165,10 +186,17 @@ def build(tag):
                 'sense_inventory': inventories, 'progress': {'required': sum(q['required'] for q in quantities), 'authored': len(assets), 'mechanically_valid': len(assets), 'model_reviewed': len(reviewed), 'accepted_draft': len(accepted), 'initial_primary_ready': False, 'full_reserve_ready': False},
                 'blocked': blocked, 'remaining': [f"{sum(q['remaining'] for q in quantities)} assets remain unaccepted across the frozen objectives; unfinalized entries add further scope.", 'Complete actual family review, all selected inventories and initial written requirements; canonical integration and human approval remain separate.'],
                 'restart': ['Reload this manifest, v2/asset-index.json, v2/review-index.json and v2/ledger.jsonl before resuming.', 'Verify the active claim with the exact v2 claims.py and immutable ab5620589f0480211f6684fb8f068981c5f4a1d6 checkout; retain run/token and all prior bytes.', 'Continue the next unblocked in-range job using its frozen packet; do not rerun builders over repaired assets.'],
-                'ownership': c.load(c.B / 'delivery-v2-migration/delivery.json')['ownership'],
+                'ownership': ownership,
                 'frozen_author_assignments': author_assignments, 'quantities': quantities, 'canonical_coverage': 0,
                 'family_readiness': {k: {'structurally_ready': False, 'ready': False} for k in ('initial_primary', 'full_reserve')},
                 'asset_provenance': provenance, 'lexical_provenance': lexical_config['provenance']}
+    stop_plan_path = c.V / 'stop-plans' / (tag + '.json')
+    if stop_plan_path.exists():
+        stop_plan = c.load(stop_plan_path)
+        # Per-checkpoint handoff prose only; all quantities, gates, hashes and
+        # acceptance still come from the unchanged tools and actual reviews.
+        manifest['remaining'] = stop_plan['remaining']
+        manifest['restart'] = stop_plan['restart_commands']
     # Reuse the release's exact structural diagnostic (distinct from sequence
     # review and full corpus readiness) rather than inventing a local formula.
     sys.path.insert(0, str(c.R / 'production/parallel'))

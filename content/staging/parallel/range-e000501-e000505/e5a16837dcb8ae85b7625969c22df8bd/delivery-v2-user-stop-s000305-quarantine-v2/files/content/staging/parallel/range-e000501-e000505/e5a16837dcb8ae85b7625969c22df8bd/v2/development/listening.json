@@ -1,0 +1,504 @@
+{
+  "development_only": true,
+  "source_path": "content/batches/e000027-listening-001/assets.jsonl",
+  "source_sha256": "f53bc6c6230d9e0ba8b570fc2c4da9476cc8f14e68114be1ac3230fe300f5a64",
+  "asset": {
+    "id": "a-000027-listening-001",
+    "revision": 1,
+    "dataset_version": "zh-Hans-en-3000-0.1.0",
+    "type": "listening",
+    "entry_id": "e000027",
+    "sense_id": "s000009",
+    "pattern_ids": [
+      "p000015"
+    ],
+    "content_family_id": "f-000027-listening-001",
+    "source_refs": [
+      "cedict-20261103"
+    ],
+    "text": "您好，电钻声音很大，今天可以修吗？\n今天师傅不在店里。明天上午送来吧。\n好，我们明天九点送电钻过去。店门口能停车吗？\n可以，车停在右边。",
+    "instructions": {
+      "zh": "请听对话，选择每题的正确答案。",
+      "en": "Listen and choose the correct answer for each question."
+    },
+    "payload": {
+      "scenario": {
+        "zh": "电钻维修电话。",
+        "en": "A phone call about repairing an electric drill."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "谁明天送电钻？",
+            "en": "Who will bring the drill tomorrow?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "只有打电话的人",
+                "en": "Only the caller"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "打电话的人和至少另一个人",
+                "en": "The caller and at least one other person"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "只有接电话的人",
+                "en": "Only the receptionist"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "“我们”包括打电话的人和至少另一个人。",
+            "en": "The subject pronoun includes the caller who says it and at least one other person."
+          },
+          "evidence_quote": "我们明天九点送电钻过去。",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 38,
+            "end": 50
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "几点送电钻？",
+            "en": "At what time will the drill be brought?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "上午九点",
+                "en": "Nine in the morning"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "下午两点",
+                "en": "Two in the afternoon"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "上午十点",
+                "en": "Ten in the morning"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "打电话的人说“明天九点”，前面说的是明天上午。",
+            "en": "The caller says nine tomorrow, after the receptionist specifies tomorrow morning."
+          },
+          "evidence_quote": "我们明天九点送电钻过去。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 38,
+            "end": 50
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "车停在哪里？",
+            "en": "Where can the car be parked?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "店门口左边",
+                "en": "On the left of the shop entrance"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "店里",
+                "en": "Inside the shop"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "右边",
+                "en": "On the right"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "接电话的人说“车停在右边”。",
+            "en": "The receptionist says to park on the right."
+          },
+          "evidence_quote": "车停在右边。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 62,
+            "end": 68
+          }
+        }
+      ],
+      "speakers": [
+        {
+          "id": "caller",
+          "role": "Caller asking about a drill repair; no named co-owner or sole pair is specified."
+        },
+        {
+          "id": "repair_desk",
+          "role": "Repair-shop receptionist answering the call."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "caller",
+          "text": "您好，电钻声音很大，今天可以修吗？"
+        },
+        {
+          "speaker": "repair_desk",
+          "text": "今天师傅不在店里。明天上午送来吧。"
+        },
+        {
+          "speaker": "caller",
+          "text": "好，我们明天九点送电钻过去。店门口能停车吗？"
+        },
+        {
+          "speaker": "repair_desk",
+          "text": "可以，车停在右边。"
+        }
+      ],
+      "delivery_notes": [
+        "Use distinct natural conversational voices where there are two speakers.",
+        "Read at about 180 Han characters per minute; pause naturally between turns and sentences. Duration is an estimate only.",
+        "Do not add a translation, named group members, or a spoken paraphrase of the target before the questions."
+      ],
+      "pronunciation_notes": [
+        "Citation 我们 is wǒmen / wo3 men5; men is neutral tone. Contextual realization is not a measured acoustic claim.",
+        "Read connected speech naturally; do not mechanically prescribe a full dipping third tone in every context."
+      ],
+      "rate_han_per_minute": 180,
+      "audio_status": "not_produced",
+      "named_entities": [],
+      "grammar_exceptions": [
+        {
+          "construction": "degree + adjective predicate",
+          "explanation": "声音很大 describes the noise as loud; no copula is inserted.",
+          "scaffold_status": "explicit asset-local scaffold before practice"
+        },
+        {
+          "construction": "can/permission questions with 可以 or 能 and 吗",
+          "explanation": "The modal precedes the verb; 吗 makes a yes/no question.",
+          "scaffold_status": "explicit asset-local scaffold before practice"
+        },
+        {
+          "construction": "motion complements 来 and 过去",
+          "explanation": "送来 is bring here; 送过去 is bring over there.",
+          "scaffold_status": "explicit asset-local scaffold before practice"
+        },
+        {
+          "construction": "suggestion-final 吧",
+          "explanation": "Softens the suggestion to bring the drill tomorrow.",
+          "scaffold_status": "explicit asset-local scaffold before practice"
+        }
+      ],
+      "authoring_provenance": {
+        "target_evidence": "Frozen CC-CEDICT lexical evidence supports the target core only; all scene content is original fictional development material.",
+        "target_masking_check": "Without the target pronoun, no separately stated sole pair or group synonym supplies the first-person plural answer.",
+        "listener_membership": "Do not infer addressee inclusion solely from 我们; no question requires identifying unnamed other members.",
+        "scaffolding": "All local glosses and grammar supports are editorial and require review; keys and explanations are post-answer material."
+      },
+      "author_support_glosses": [
+        {
+          "surface": "请",
+          "gloss": "please"
+        },
+        {
+          "surface": "听",
+          "gloss": "listen"
+        },
+        {
+          "surface": "对话",
+          "gloss": "conversation"
+        },
+        {
+          "surface": "选择",
+          "gloss": "choose"
+        },
+        {
+          "surface": "每",
+          "gloss": "each"
+        },
+        {
+          "surface": "题",
+          "gloss": "question"
+        },
+        {
+          "surface": "的",
+          "gloss": "links a possessor or modifier to a noun"
+        },
+        {
+          "surface": "正确",
+          "gloss": "correct"
+        },
+        {
+          "surface": "答案",
+          "gloss": "answer"
+        },
+        {
+          "surface": "我",
+          "gloss": "I; the current speaker"
+        },
+        {
+          "surface": "是",
+          "gloss": "be"
+        },
+        {
+          "surface": "和",
+          "gloss": "and"
+        },
+        {
+          "surface": "人",
+          "gloss": "person"
+        },
+        {
+          "surface": "至少",
+          "gloss": "at least"
+        },
+        {
+          "surface": "另",
+          "gloss": "another"
+        },
+        {
+          "surface": "一",
+          "gloss": "one"
+        },
+        {
+          "surface": "个",
+          "gloss": "counter for people or things"
+        },
+        {
+          "surface": "包括",
+          "gloss": "include"
+        },
+        {
+          "surface": "不",
+          "gloss": "not"
+        },
+        {
+          "surface": "只",
+          "gloss": "only"
+        },
+        {
+          "surface": "谁",
+          "gloss": "who"
+        },
+        {
+          "surface": "哪",
+          "gloss": "which"
+        },
+        {
+          "surface": "哪里",
+          "gloss": "where"
+        },
+        {
+          "surface": "在",
+          "gloss": "at; located at"
+        },
+        {
+          "surface": "里",
+          "gloss": "inside"
+        },
+        {
+          "surface": "上",
+          "gloss": "on"
+        },
+        {
+          "surface": "可以",
+          "gloss": "can; be possible"
+        },
+        {
+          "surface": "好",
+          "gloss": "okay"
+        },
+        {
+          "surface": "吗",
+          "gloss": "question particle"
+        },
+        {
+          "surface": "今天",
+          "gloss": "today"
+        },
+        {
+          "surface": "明天",
+          "gloss": "tomorrow"
+        },
+        {
+          "surface": "上午",
+          "gloss": "morning"
+        },
+        {
+          "surface": "下午",
+          "gloss": "afternoon"
+        },
+        {
+          "surface": "点",
+          "gloss": "o’clock"
+        },
+        {
+          "surface": "九",
+          "gloss": "nine"
+        },
+        {
+          "surface": "十",
+          "gloss": "ten"
+        },
+        {
+          "surface": "两",
+          "gloss": "two"
+        },
+        {
+          "surface": "门口",
+          "gloss": "entrance"
+        },
+        {
+          "surface": "来",
+          "gloss": "come"
+        },
+        {
+          "surface": "去",
+          "gloss": "go"
+        },
+        {
+          "surface": "说",
+          "gloss": "say; state"
+        },
+        {
+          "surface": "您好",
+          "gloss": "hello, polite greeting"
+        },
+        {
+          "surface": "电钻",
+          "gloss": "electric drill"
+        },
+        {
+          "surface": "声音",
+          "gloss": "sound; noise"
+        },
+        {
+          "surface": "很",
+          "gloss": "very"
+        },
+        {
+          "surface": "大",
+          "gloss": "loud, describing the drill noise"
+        },
+        {
+          "surface": "修",
+          "gloss": "repair"
+        },
+        {
+          "surface": "师傅",
+          "gloss": "skilled repair worker"
+        },
+        {
+          "surface": "店",
+          "gloss": "shop"
+        },
+        {
+          "surface": "送",
+          "gloss": "bring; deliver"
+        },
+        {
+          "surface": "吧",
+          "gloss": "softens a suggestion"
+        },
+        {
+          "surface": "过去",
+          "gloss": "over there, away from the caller"
+        },
+        {
+          "surface": "能",
+          "gloss": "can; be permitted to"
+        },
+        {
+          "surface": "停车",
+          "gloss": "park a vehicle"
+        },
+        {
+          "surface": "车",
+          "gloss": "car"
+        },
+        {
+          "surface": "停",
+          "gloss": "park; stop"
+        },
+        {
+          "surface": "右边",
+          "gloss": "right-hand side"
+        },
+        {
+          "surface": "左边",
+          "gloss": "left-hand side"
+        },
+        {
+          "surface": "几点",
+          "gloss": "what time"
+        },
+        {
+          "surface": "前面",
+          "gloss": "earlier in the conversation"
+        },
+        {
+          "surface": "打电话",
+          "gloss": "make a phone call"
+        },
+        {
+          "surface": "接电话",
+          "gloss": "answer a phone call"
+        },
+        {
+          "surface": "只有",
+          "gloss": "only"
+        },
+        {
+          "surface": "维修",
+          "gloss": "repair; maintenance"
+        }
+      ],
+      "estimated_seconds": 18.33
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-time-before-verb",
+      "g-negation-bu",
+      "g-location-zai",
+      "g-question-ma",
+      "g-question-word"
+    ],
+    "status": {
+      "generation": "authored",
+      "mechanical": "passed",
+      "model_review": "passed",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    "lineage": {
+      "supersedes": null,
+      "generator": "gpt-6.1-sol",
+      "prompt_version": "production-envelope-0.2.0"
+    }
+  },
+  "reuse_scope": "Structure only; do not clone passage, plot, choices or key. Human approval is not claimed."
+}

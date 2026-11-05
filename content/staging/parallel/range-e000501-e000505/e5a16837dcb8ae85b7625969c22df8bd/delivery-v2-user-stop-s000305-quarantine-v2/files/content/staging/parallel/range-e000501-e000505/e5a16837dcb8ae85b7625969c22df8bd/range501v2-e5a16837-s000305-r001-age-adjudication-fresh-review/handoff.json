@@ -1,0 +1,53 @@
+{
+  "job_id": "range501v2-e5a16837-s000305-r001-age-adjudication-fresh-review",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-r001-age-adjudication-fresh-review",
+  "runtime_agent": "/root/v2_review305_r001_final",
+  "role": "independent_linguistic_review",
+  "decision": "passed",
+  "nonblocking": true,
+  "independent": true,
+  "produced_ids": [
+    "a-000502-reading-001"
+  ],
+  "reviewed_assets": [
+    {
+      "asset_id": "a-000502-reading-001",
+      "revision": 3,
+      "input_content_sha256": "e51792523e35831145334c8007698ead98bb57ed71039a4471b01de78c4eb3ab",
+      "decision": "accepted_draft"
+    }
+  ],
+  "checks": {
+    "all_33_phase_B_input_pins": "passed",
+    "phase_A_unchanged": "passed",
+    "independent_answers_against_keys": "3/3 matched: q1 B; q2 C; q3 A",
+    "source_and_revealed_key_equality": "passed",
+    "content_hash": "passed",
+    "all_18_text_field_token_spans": "passed",
+    "three_unique_evidence_quotes_and_spans": "passed",
+    "dictionary_artifact_and_53_evidence_row_occurrences": "passed",
+    "complete_linguistic_contextual_support_target_review": "passed with one minor internal metadata finding",
+    "source_edits": false
+  },
+  "output_hashes": {
+    "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-r001-age-adjudication-fresh-review/answers_A.json": "a516532ab393c8e8acd7f696c49e454244079ed091476778cc0b7ca80ac1a541",
+    "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-r001-age-adjudication-fresh-review/review.json": "26069ee4ac0d6d98078fbc67ddd9b125cdf551d17794314328116f6a7b695f17"
+  },
+  "unresolved_issues": [
+    {
+      "id": "r001-internal-family-age-metadata",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000502-reading-001"
+      ],
+      "evidence": "payload.family_description retains “older resident” in internal planning prose; learner-facing selected meanings are age-neutral.",
+      "next_action": "In a future metadata-only author revision, change “older resident” to “longtime resident” in this internal description and reconcile the corresponding family-plan/allocation prose. Keep learner strings and selected contextual bindings unchanged.",
+      "blocking": false
+    }
+  ],
+  "next_step": "Coordinator may record the independent accepted_draft decision for this exact revision/content hash. Preserve human review pending and publication draft. Track internal metadata cleanup separately; any later semantic change requires exact-revision review.",
+  "human_review": "pending",
+  "publication": "draft",
+  "audio": "not_produced",
+  "completed_at": "2026-11-05T07:38:34.529992+00:00"
+}

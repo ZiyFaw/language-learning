@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-11-05T08:05:12.429380+00:00",
+  "failed_package": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/delivery-v2-user-stop-s000305/delivery.json",
+  "failed_manifest_sha256": "afca11db594c9aa5cac86fcf659035cbdbc264f8c32f3e329a4f6b89a0e84bd8",
+  "finding": "Two predecessor paths were content-relative while file-kind map used repository-relative paths. Both original files were included with exact bytes but classified evidence instead of lineage.",
+  "correction": "Normalize manifest lineage references to repository-relative paths before file-kind assignment. Asset lineage, source files, content hashes, reviews and acceptance remain unchanged. No shared tool modified.",
+  "new_package": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/delivery-v2-user-stop-s000305-v2",
+  "original_failed_package_preserved": true,
+  "correction_status": "Proposed manifest-only normalization rejected before execution: it would break exact predecessor_source equality. No asset or historical package changed.",
+  "actual_next_action": "Independent bounded tooling adjudication, then valid checkpoint excluding quarantined incompatible records if no compliant repair exists."
+}
