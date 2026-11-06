@@ -1,10 +1,10 @@
-# Paused after the first50 assigned entries
+# Paused after the first 50 assigned entries
 
-See [FINAL-HANDOFF.md](FINAL-HANDOFF.md) for exact counts, all100 forms, ownership, unresolved IDs and full restart instructions.
+See [FINAL-HANDOFF.md](FINAL-HANDOFF.md) for exact counts, all 100 forms, ownership, unresolved IDs and full restart instructions.
 
-Execution pin d9ee1b4167850a3ccab9809d8e53cb36379cc7dd; profile mandarin-starter-1.0.1; template starter-five-v2; allocation/claim releasev1. Branch content/mandarin-starter-v2-e000601-e000700-90533a6e, draft PR68.
+Execution pin d9ee1b4167850a3ccab9809d8e53cb36379cc7dd; profile mandarin-starter-1.0.1; template starter-five-v2; allocation/claim release v1. Branch content/mandarin-starter-v2-e000601-e000700-90533a6e, draft PR68.
 
-Delivery `content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-final-050/delivery.json`; SHA256 `512a9c0a03197a805ad8c0f8af3eaa81072844b4112da1f7af5288ca129a0e04`. Ownership: delivered. All worker leases released. User pause boundary e000650; no651+ production in this round. No automatic restart or reclaim while paused.
+Delivery `content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-final-050/delivery.json`; SHA256 `512a9c0a03197a805ad8c0f8af3eaa81072844b4112da1f7af5288ca129a0e04`. Ownership: released. All worker leases released. User pause boundary e000650; no651+ production in this round. No automatic restart or reclaim while paused.
 
 ```sh
 cd /workspace/mandarin-starter-v2-d9ee1b41

@@ -49,7 +49,7 @@ def main():
    findings.append({'issue_id':f.get('finding_id',f.get('issue_id','MIN-'+s.digest(f)[:12])),'priority':2,'status':'open_for_later_editorial_pass','source_report':str(p.relative_to(ROOT)),'evidence':f})
  for e,b in current.items():
   for flag in b['flags']:
-   flag_status='resolved_by_current_audit' if any(s.audit_pass(b,a) for a in b['audits']) else ('reviewed_current_audit_not_passing' if any(a.get('report',{}).get('bindings')==s.bindings(b) and flag['id'] in a.get('report',{}).get('resolved_flag_ids',[]) for a in b['audits']) else 'pending_independent_case_review')
+   flag_status='resolved_by_current_audit' if any(s.audit_pass(b,a) for a in b['audits']) else ('reviewed_current_audit_not_passing' if any(a.get('report',{}).get('bindings')==s.bindings(b) and (flag['id'] in a.get('report',{}).get('resolved_flag_ids',[]) or flag['id'] in {d.get('flag_id') for d in a.get('report',{}).get('flag_decisions',[])}) for a in b['audits']) else 'pending_independent_case_review')
    findings.append({'issue_id':flag['id'],'priority':1,'status':flag_status,'entry_id':e,'evidence':flag})
   findings.append({'issue_id':'SCOPE-'+e,'priority':3,'status':'outstanding','entry_id':e,'objective_sha256':s.objective_hash(b['objective']),'remaining_inventory':'unresolved','outstanding_scope':b['objective'].get('outstanding_scope',[]),'next_action':'Expand and independently review remaining senses/constructions before whole-entry completion.'})
   if current_blocking(b) or not any(s.audit_pass(b,a) for a in b['audits']):

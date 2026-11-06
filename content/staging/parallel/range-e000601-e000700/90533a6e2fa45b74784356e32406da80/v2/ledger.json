@@ -4112,7 +4112,7 @@
     "release_id": "mandarin-starter-20261106-v1",
     "run_id": "90533a6e2fa45b74784356e32406da80"
   },
-  "ownership_state": "delivered",
+  "ownership_state": "released",
   "prior_checkpoint": "afed3fefea5321bdbc587b8e88bb44a6dedc388e",
   "profile": "mandarin-starter-1.0.1",
   "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
@@ -6473,23 +6473,24 @@
   "unused_packet_reason": "Undispatched blind packets retained; combined into new two-pack fresh reviewer job AUD-602r2-605-v2. No answers or reviews existed for abandoned packets.",
   "next_action": "Complete first pass through e000650, preserving failures, then bind delivery, push all stable work, reconcile ownership and pause per later user instruction.",
   "checkpoint_candidate": {
-    "number": 11,
+    "number": 12,
     "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-final-050",
     "manifest_sha256": "512a9c0a03197a805ad8c0f8af3eaa81072844b4112da1f7af5288ca129a0e04",
-    "excluded_active_prefixes": []
+    "excluded_active_prefixes": [],
+    "purpose": "final paused handoff and released ownership receipt"
   },
   "last_push": {
-    "commit": "a10ade1a42ba3ae4e664fca7c1ee66692fcb3cc3",
-    "tree": "89447c7b8ff345aacdd9aa7904f5745e9f7f28b7",
-    "parent": "6e12c7e62b0aeb8110b5b688c2fd7c6d8242ae51",
+    "commit": "9f73d24042efee9fca5df9eba171024563875465",
+    "tree": "c0d68776624303b87b04e2a4266ae2233c8631a7",
+    "parent": "a10ade1a42ba3ae4e664fca7c1ee66692fcb3cc3",
     "bare_repo": "/tmp/starter-v2-transport-003.git",
     "branch": "content/mandarin-starter-v2-e000601-e000700-90533a6e",
-    "changed_files": 197,
+    "changed_files": 195,
     "starter_complete": 0,
-    "manifest_sha256": "903fc82d3a4994a20e7735202862b61ddc0a7b6f3a5d432915ff0551d7b7e59f",
-    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-010",
-    "pushed_at": "2026-11-06T11:59:05.391786+00:00",
-    "snapshot_sha256": "05b0c0241c27a7184feede4efe254711584b98e69b9b2239d4e67ee23160a5f0",
+    "manifest_sha256": "512a9c0a03197a805ad8c0f8af3eaa81072844b4112da1f7af5288ca129a0e04",
+    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-final-050",
+    "pushed_at": "2026-11-06T12:28:54.407136+00:00",
+    "snapshot_sha256": "dd8e28ad69e6c048ce354f2021c83d61c0db66e575409155385239492759acaf",
     "pr": 68,
     "pr_updated": true
   },
@@ -6675,7 +6676,7 @@
   "entry_blockers": {
     "e000618": "Semantic dispute resolved by bound adjudication and fresh recheck; unchanged released report precedence still quarantines same revision."
   },
-  "run_state": "pausing_after_50",
+  "run_state": "paused",
   "production_finished_at": "2026-11-06T12:25:22.115581+00:00",
   "final_delivery": {
     "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-final-050",
@@ -6690,14 +6691,17 @@
   },
   "final_ownership": {
     "state": "delivered",
-    "status": "active",
-    "commit": "da3f940e0c106b3382e7bb73325fe15441c38c74",
-    "parent": "6d9c01372dd712915faef6dd7e58437cdb61ea7f",
+    "status": "released",
+    "commit": "ec2fd176d4d3d9e146718694e10f88442ce66c66",
+    "parent": "da3f940e0c106b3382e7bb73325fe15441c38c74",
+    "delivery_binding_commit": "da3f940e0c106b3382e7bb73325fe15441c38c74",
     "manifest_sha256": "512a9c0a03197a805ad8c0f8af3eaa81072844b4112da1f7af5288ca129a0e04",
-    "verified_at": "2026-11-06T12:27:05.019495+00:00",
+    "durable_delivery_commit": "9f73d24042efee9fca5df9eba171024563875465",
+    "verified_at": "2026-11-06T12:30:27.631144+00:00",
     "exact_scope": 100,
     "private_token_verified": true,
     "other_claims_preserved": true
   },
-  "publication_ledger_path": "/workspace/starter-90533a6e-publication-ledger.json"
+  "publication_ledger_path": "/workspace/starter-90533a6e-publication-ledger.json",
+  "stopped_at": "2026-11-06T12:30:27.631144+00:00"
 }
