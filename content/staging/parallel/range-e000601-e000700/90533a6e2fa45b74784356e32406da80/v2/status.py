@@ -1,0 +1,43 @@
+"""Deterministic run-local evidence reconciliation; no semantic decisions."""
+import json,sys,datetime
+from pathlib import Path
+R=Path(__file__).resolve().parent
+ROOT=R.parents[5]
+sys.path.insert(0,str(ROOT/'content/production/starter'))
+import starter as s
+def write(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+def main():
+ ledger=s.read(R/'ledger.json');bundles=[s.read(p) for p in sorted((R/'current').glob('*.json'))]
+ report=s.delivery_report(bundles,ledger['audit_seed']);write(R/'report.json',report)
+ current={b['objective']['entry_id']:b for b in bundles}
+ unique=set();passing=set();findings=[]
+ for p in sorted((R/'audits').glob('*/*-report.json')):
+  review=s.read(p)
+  for d in review['decisions']:
+   binding=review['bindings'][d['asset_id']];key=(d['asset_id'],binding['revision'],binding['content_sha256']);unique.add(key)
+   if d['decision']=='pass' and not d['blocking_findings']:passing.add(key)
+   for i,f in enumerate(d['blocking_findings']):
+    entry='e'+d['asset_id'].split('-')[1];b=current.get(entry);newpass=bool(b and s.bindings(b).get(d['asset_id'])!=binding and any(s.audit_pass(b,a) for a in b['audits']))
+    findings.append({'issue_id':f'BLOCK-{review["reviewer_identity"]}-{d["asset_id"]}-{i+1}','priority':0,'status':'resolved_by_revision_recheck' if newpass else 'blocking','asset_id':d['asset_id'],**binding,'source_report':str(p.relative_to(ROOT)),'evidence':f})
+  for f in review.get('minor_findings',[]):
+   findings.append({'issue_id':f.get('finding_id',f.get('issue_id','MIN-'+s.digest(f)[:12])),'priority':2,'status':'open_for_later_editorial_pass','source_report':str(p.relative_to(ROOT)),'evidence':f})
+ for e,b in current.items():
+  findings.append({'issue_id':'SCOPE-'+e,'priority':3,'status':'outstanding','entry_id':e,'objective_sha256':s.objective_hash(b['objective']),'remaining_inventory':'unresolved','outstanding_scope':b['objective'].get('outstanding_scope',[]),'next_action':'Expand and independently review remaining senses/constructions before whole-entry completion.'})
+  if not any(s.audit_pass(b,a) for a in b['audits']):
+   findings.append({'issue_id':'REVIEW-'+e,'priority':1 if e in report['audit_plan']['required_audit'] else 2,'status':'pending','entry_id':e,'bindings':s.bindings(b),'next_action':'Fresh independent blind-before-reveal starter audit.'})
+ now=datetime.datetime.now(datetime.UTC);categories={'starter_complete':[],'in_progress':[],'blocked_or_deferred':[],'not_started':[]}
+ for e,state in report['states'].items():
+  if e not in current:
+   findings.append({'issue_id':'MISSING-'+e,'priority':1,'status':'outstanding','entry_id':e,'reason':'missing_starter_assets','missing_types':list(s.TYPES),'next_action':'Screen objective, author five records, validate, then run any required independent audit.'})
+   if not (R/'objectives/frozen'/f'{e}.json').exists() and not (R.parent/'objectives/frozen'/f'{e}.json').exists():
+    findings.append({'issue_id':'LEXICAL-'+e,'priority':1,'status':'outstanding','entry_id':e,'reason':'unresolved_lexical_objective','next_action':'Source-supported high-reasoning proposal and fresh independent high-reasoning screen.'})
+  if e in report['usable_entry_ids']:category='starter_complete'
+  elif ledger['entries'].get(e) in ('quarantined','blocked','deferred'):category='blocked_or_deferred'
+  elif e in current or ledger['entries'].get(e)!='unstarted':category='in_progress'
+  else:category='not_started'
+  categories[category].append(e)
+ counts={k:len(v) for k,v in categories.items()};assert sum(counts.values())==100
+ stat={'as_of':now.isoformat(),'elapsed_seconds':(now-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
+ write(R/'status.json',stat);write(R/'improvement-queue.json',{'as_of':now.isoformat(),'items':sorted(findings,key=lambda f:(f['priority'],f['issue_id']))})
+ print(json.dumps({k:v for k,v in stat.items() if k!='entry_ids'},ensure_ascii=False))
+if __name__=='__main__':main()

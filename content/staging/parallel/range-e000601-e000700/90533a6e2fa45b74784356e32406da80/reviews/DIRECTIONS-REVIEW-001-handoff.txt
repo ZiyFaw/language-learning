@@ -1,0 +1,14 @@
+DIRECTIONS-REVIEW-001 — blocking shared listening directions compatibility finding
+
+Reviewer: /root/review_starter_directions; requested gpt-6.1-sol/high; actual model null (unexposed).
+Release: 8817996795452ceff95ad17c5be56f6708c402ff; profile mandarin-starter-1.0.0.
+
+The listening schema requires exactly one question (asset.schema.json:529–532); starter.py:199–203 also requires one question and exact equality with receptive-directions-v1.json:167–170, which says “听录音，回答三个问题。” / “Listen to the recording and answer the three questions.” The component's reuse boundary at line 282 explicitly limits it to three-question format. A/B/C are options, not three questions. Every compliant starter listening record inherits this learner-facing contradiction. No lesson or author answer was accessed; this is a bounded pre-authoring source compatibility review, not an asset audit.
+
+No supported workaround exists with this unchanged release. Singular/neutral directions fail exact equality; three questions fail schema and the explicit count gate. Inventory/lexical preparation or honest incomplete staging can continue but cannot clear this dependency.
+
+Central dependency: independently review/version a one-question bilingual listening component with a fitting reuse boundary; update the starter template and validator's component pin consistently; publish an amended verified immutable release and explicit migration without silently repinning consumed jobs. Preserve existing component provenance. No central files, ledger, or commits changed.
+
+Report: DIRECTIONS-REVIEW-001.json
+Report SHA256: 89a3f8c51cb7c7bc3908c41c8cddc31b59decb5db88a087199f06941d1e1dcf3
+Source hashes and exact evidence line ranges are embedded in the report.
