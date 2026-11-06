@@ -10,11 +10,23 @@ def main():
  ledger=s.read(R/'ledger.json');bundles=[s.read(p) for p in sorted((R/'current').glob('*.json'))]
  report=s.delivery_report(bundles,ledger['audit_seed']);write(R/'report.json',report)
  current={b['objective']['entry_id']:b for b in bundles}
- unique=set();passing=set();findings=[];review_decisions=0
+ unique=set();passing=set();findings=[]
+ all_reports={s.digest(a['report']):a['report'] for b in bundles for a in b['audits']}
+ review_decisions=sum(len(rv['decisions']) for rv in all_reports.values())
+ report_paths={}
+ for path in sorted((R/'audits').glob('**/*report*.json')):
+  obj=s.read(path)
+  if isinstance(obj,dict) and 'reviewer_identity' in obj and 'decisions' in obj:report_paths[s.digest(obj)]=path
+ for rv in all_reports.values():
+  for decision in rv['decisions']:
+   bd=rv['bindings'][decision['asset_id']];key=(decision['asset_id'],bd['revision'],bd['content_sha256']);unique.add(key)
+   if decision['decision']=='pass' and not decision['blocking_findings']:passing.add(key)
+ def current_blocking(bundle):
+  return any(a.get('report',{}).get('bindings')==s.bindings(bundle) and any(d.get('decision')!='pass' or d.get('blocking_findings') for d in a.get('report',{}).get('decisions',[])) for a in bundle['audits'])
+ current_passing_packs=[b for b in bundles if any(s.audit_pass(b,a) for a in b['audits']) and not current_blocking(b)]
  recorded={(a['report']['reviewer_identity'],b['objective']['entry_id']):a['report'] for b in bundles for a in b['audits']}
  for (reviewer,eid),review in sorted(recorded.items()):
-  p=R/'audits'/reviewer/f'{eid}-report.json'
-  review_decisions+=len(review['decisions'])
+  p=report_paths[s.digest(review)]
   for d in review['decisions']:
    binding=review['bindings'][d['asset_id']];key=(d['asset_id'],binding['revision'],binding['content_sha256']);unique.add(key)
    if d['decision']=='pass' and not d['blocking_findings']:passing.add(key)
@@ -39,7 +51,7 @@ def main():
   for flag in b['flags']:
    findings.append({'issue_id':flag['id'],'priority':1,'status':'resolved_by_current_audit' if any(s.audit_pass(b,a) for a in b['audits']) else 'pending_independent_case_review','entry_id':e,'evidence':flag})
   findings.append({'issue_id':'SCOPE-'+e,'priority':3,'status':'outstanding','entry_id':e,'objective_sha256':s.objective_hash(b['objective']),'remaining_inventory':'unresolved','outstanding_scope':b['objective'].get('outstanding_scope',[]),'next_action':'Expand and independently review remaining senses/constructions before whole-entry completion.'})
-  if not any(s.audit_pass(b,a) for a in b['audits']):
+  if current_blocking(b) or not any(s.audit_pass(b,a) for a in b['audits']):
    findings.append({'issue_id':'REVIEW-'+e,'priority':1 if e in report['audit_plan']['required_audit'] else 2,'status':'pending','entry_id':e,'bindings':s.bindings(b),'next_action':'Fresh independent blind-before-reveal starter audit.'})
  now=datetime.datetime.now(datetime.UTC);categories={'starter_complete':[],'in_progress':[],'blocked_or_deferred':[],'not_started':[]}
  for e,state in report['states'].items():
@@ -59,7 +71,7 @@ def main():
  for b in bundles:
   for h in b['history']:
    for a in h['assets']:all_revisions.add((a['id'],a['revision'],s.common.content_hash(a)))
- stat={'as_of':now.isoformat(),'elapsed_seconds':(now-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
+ stat={'as_of':now.isoformat(),'elapsed_seconds':(now-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':sum(len(b['assets']) for b in current_passing_packs),'current_passing_audited_packs':len(current_passing_packs),'released_audit_coverage_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
  stat.update(authored_asset_revisions_including_predecessors=len(all_revisions),retained_predecessor_asset_revisions=len(all_revisions-current_revisions),current_assets_actually_audited=len(unique & current_revisions),actual_recorded_review_decisions=review_decisions)
  write(R/'status.json',stat);write(R/'improvement-queue.json',{'as_of':now.isoformat(),'items':sorted(findings,key=lambda f:(f['priority'],f['issue_id']))})
  print(json.dumps({k:v for k,v in stat.items() if k!='entry_ids'},ensure_ascii=False))
