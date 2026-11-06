@@ -3,8 +3,9 @@
 
 Download release.json plus every pinned file first. Fetch GitHub git/commits/SHA
 and git/trees/SHA?recursive=1 as JSON. No credentials, network calls or ref pushes.
-Only canonical UTC unsigned commits and verification.payload commits are supported;
-an unrecognized serialization fails its exact SHA check rather than inventing history.
+GitHub normalizes date offsets in its JSON. For unsigned commits, recover standard
+quarter-hour offsets only when the entire reconstructed object matches its SHA.
+An unrecognized serialization fails closed rather than inventing history.
 """
 import argparse
 from datetime import datetime
@@ -45,12 +46,19 @@ def restore(root,commit,tree):
     if payload and not commit.get('verification',{}).get('signature'):
         raw_commit=payload.encode()
     else:
-        def identity(person):
+        def identity(person,offset):
             stamp=int(datetime.fromisoformat(person['date'].replace('Z','+00:00')).timestamp())
-            return f"{person['name']} <{person['email']}> {stamp} +0000"
-        headers=['tree '+tree_sha]+['parent '+p['sha'] for p in commit['parents']]+['author '+identity(commit['author']),'committer '+identity(commit['committer'])]
-        raw_commit=('\n'.join(headers)+'\n\n'+commit['message']).encode()
-        if object_sha('commit',raw_commit)!=commit_sha and object_sha('commit',raw_commit+b'\n')==commit_sha:raw_commit+=b'\n'
+            return f"{person['name']} <{person['email']}> {stamp} {offset}"
+        offsets=['+0000']+[f"{'-' if m<0 else '+'}{abs(m)//60:02}{abs(m)%60:02}" for m in range(-720,841,15) if m]
+        pairs=[(o,o) for o in offsets]+[(a,c) for a in offsets for c in offsets if a!=c]
+        raw_commit=b''
+        for author_offset,committer_offset in pairs:
+            headers=['tree '+tree_sha]+['parent '+p['sha'] for p in commit['parents']]+['author '+identity(commit['author'],author_offset),'committer '+identity(commit['committer'],committer_offset)]
+            candidate=('\n'.join(headers)+'\n\n'+commit['message']).encode()
+            for raw in (candidate,candidate+b'\n'):
+                if object_sha('commit',raw)==commit_sha:
+                    raw_commit=raw;break
+            if raw_commit:break
     if object_sha('commit',raw_commit)!=commit_sha:raise ValueError('unsupported commit serialization; obtain exact raw commit or use working Git transport')
     paths={x['path']:x for x in entries if x['type']=='blob'}
     release_path='content/production/starter/release.json'

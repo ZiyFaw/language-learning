@@ -13,9 +13,10 @@ import bootstrap_git as b
 
 
 class BootstrapTests(unittest.TestCase):
-    def setup_snapshot(self,root):
+    def setup_snapshot(self,root,offset='+0000'):
         src=root/'source';src.mkdir()
-        def git(*args):return subprocess.check_output(['git','-C',str(src),*args],env=dict(os.environ,GIT_AUTHOR_NAME='Fixture',GIT_AUTHOR_EMAIL='fixture@invalid',GIT_COMMITTER_NAME='Fixture',GIT_COMMITTER_EMAIL='fixture@invalid',GIT_AUTHOR_DATE='2026-11-06T00:00:00+0000',GIT_COMMITTER_DATE='2026-11-06T00:00:00+0000')).decode().strip()
+        date='2026-11-06T08:00:00+0800' if offset=='+0800' else '2026-11-06T00:00:00+0000'
+        def git(*args):return subprocess.check_output(['git','-C',str(src),*args],env=dict(os.environ,GIT_AUTHOR_NAME='Fixture',GIT_AUTHOR_EMAIL='fixture@invalid',GIT_COMMITTER_NAME='Fixture',GIT_COMMITTER_EMAIL='fixture@invalid',GIT_AUTHOR_DATE=date,GIT_COMMITTER_DATE=date)).decode().strip()
         git('init','--quiet');(src/'content/production/starter').mkdir(parents=True)
         (src/'input.json').write_text('{"fixture":true}\n')
         release={'input_hashes':{'input.json':hashlib.sha256((src/'input.json').read_bytes()).hexdigest()}}
@@ -48,6 +49,11 @@ class BootstrapTests(unittest.TestCase):
             dest,commit,tree=self.setup_snapshot(Path(tmp));(dest/'input.json').write_text('tampered')
             with self.assertRaisesRegex(ValueError,'blob hash'):b.restore(dest,commit,tree)
             self.assertFalse((dest/'.git').exists())
+
+    def test_normalized_github_timezone_recovers_exact_object(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest,commit,tree=self.setup_snapshot(Path(tmp),offset='+0800')
+            self.assertEqual(commit['sha'],b.restore(dest,commit,tree)['commit'])
 
     def test_reject_wrong_commit_and_truncated_tree(self):
         with tempfile.TemporaryDirectory() as tmp:

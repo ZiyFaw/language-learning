@@ -3,13 +3,39 @@
   "python": "3.12.14",
   "jsonschema": "4.26.0",
   "commands": [
-    {"command": "python -m unittest discover -s content/production/starter -p 'test_*.py' -q", "tests": 40, "result": "passed"},
-    {"command": "python -m unittest discover -s content/production/parallel -p 'test_claims.py' -q", "tests": 5, "result": "passed"},
-    {"command": "python -m unittest discover -s content/tools -p 'test_validation.py' -q", "tests": 26, "result": "passed"},
-    {"command": "python content/production/starter/verify_release.py", "result": "passed"}
+    {
+      "command": "python -m unittest discover -s content/production/starter -p 'test_*.py' -q",
+      "tests": 41,
+      "result": "passed"
+    },
+    {
+      "command": "python -m unittest discover -s content/production/parallel -p 'test_claims.py' -q",
+      "tests": 5,
+      "result": "passed"
+    },
+    {
+      "command": "python -m unittest discover -s content/tools -p 'test_validation.py' -q",
+      "tests": 26,
+      "result": "passed"
+    },
+    {
+      "command": "python content/production/starter/verify_release.py",
+      "result": "passed"
+    }
   ],
-  "total_tests": 71,
-  "scope": ["assembly and exact UTF-16 annotations", "profile isolation from unchanged full-bank validator", "objective source/screen bindings", "reserved IDs and exact 100-entry range", "pending review and publication gates", "blind/reveal audit and sampling", "revision history and stale-review rejection", "delivery hash/count tampering", "shared claim protocol and connector candidate preparation", "exact sparse Git reconstruction and tampering rejection"],
+  "total_tests": 72,
+  "scope": [
+    "assembly and exact UTF-16 annotations",
+    "profile isolation from unchanged full-bank validator",
+    "objective source/screen bindings",
+    "reserved IDs and exact 100-entry range",
+    "pending review and publication gates",
+    "blind/reveal audit and sampling",
+    "revision history and stale-review rejection",
+    "delivery hash/count tampering",
+    "shared claim protocol and connector candidate preparation",
+    "exact sparse Git reconstruction and tampering rejection"
+  ],
   "transport": "Shell Git cannot connect to configured proxy; authenticated GitHub connector available. Claim bridge prepares shared-protocol ledger transitions; remote claim CAS was not performed during setup.",
   "fixtures": "Synthetic engineering fixtures only, with clearly labeled fabricated test identities. Not language lessons, actual audits, model benchmarks, or human approvals.",
   "lesson_assets_authored": 0,
@@ -17,5 +43,10 @@
   "production_claims_created": 0,
   "workers_started": 0,
   "old_release_files_changed": 0,
-  "limitations": ["No full repository test-suite claim", "No live production claim or learner publication", "Linguistic correctness and actual reviewer independence remain procedural evidence requirements", "One author plus one reviewer authorized; four-author throughput not promised"]
+  "limitations": [
+    "No full repository test-suite claim",
+    "No live production claim or learner publication",
+    "Linguistic correctness and actual reviewer independence remain procedural evidence requirements",
+    "One author plus one reviewer authorized; four-author throughput not promised"
+  ]
 }
