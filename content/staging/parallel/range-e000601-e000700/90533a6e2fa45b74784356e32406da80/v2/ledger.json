@@ -12,14 +12,14 @@
   "entries": {
     "e000601": "starter_complete",
     "e000602": "starter_complete",
-    "e000603": "starter_complete",
+    "e000603": "flagged_independent_review",
     "e000604": "starter_complete",
-    "e000605": "starter_complete",
-    "e000606": "unstarted",
-    "e000607": "unstarted",
-    "e000608": "unstarted",
-    "e000609": "unstarted",
-    "e000610": "unstarted",
+    "e000605": "flagged_independent_review",
+    "e000606": "repair",
+    "e000607": "repair",
+    "e000608": "repair",
+    "e000609": "independent_review",
+    "e000610": "independent_review",
     "e000611": "unstarted",
     "e000612": "unstarted",
     "e000613": "unstarted",
@@ -186,6 +186,125 @@
       "blind_answers_persisted": true,
       "reveal_created_at": "2026-11-06T06:44:53.561162+00:00",
       "ended_at": "2026-11-06T06:47:36.471001+00:00"
+    },
+    {
+      "job_id": "LEX-606-610-v2",
+      "worker": "/root/lex_606_610_v2",
+      "role": "lexical_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "handoff_complete",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T07:18:17.947423+00:00",
+      "ended_at": "2026-11-06T07:23:46.975083+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-606-610-v2.json"
+    },
+    {
+      "job_id": "LEX-SCREEN-606-610-v2",
+      "worker": "/root/lex_screen_606_610_v2",
+      "role": "independent_objective_screen",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "handoff_complete",
+      "lease": "released",
+      "attempt": 1,
+      "started_at": "2026-11-06T07:23:46.975083+00:00",
+      "ended_at": "2026-11-06T07:26:26.074796+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-SCREEN-606-610-v2.json"
+    },
+    {
+      "job_id": "AUTH-606-610-v2",
+      "worker": "/root/author_606_610_v2",
+      "role": "starter_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "medium",
+      "state": "independent_review",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T07:26:26.074796+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/AUTH-606-610-v2.json",
+      "packet_sha256": "0a8d8a302cfa6c3cbbef15ad0ad67d43c0a4401df05091f10db46b5a35cf2ad6",
+      "ended_at": "2026-11-06T07:34:15.882842+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/AUTH-606-610-v2.json",
+      "handoff_sha256": "69104cfeeb61a54bf9b7a501fd7a81b9e547dffa74cbbad3c9660936fea9b408"
+    },
+    {
+      "job_id": "AUD-606-610-v2",
+      "worker": "/root/audit_606_610_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "handoff_complete",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T07:34:16.181349+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/packet.json",
+      "packet_sha256": "a0fed6e4536ac5e7cf156e852f8658549cfe2bbf0b57c59309c525790b46b126",
+      "ended_at": "2026-11-06T07:42:11.191107+00:00",
+      "phase_records": [
+        {
+          "action": "finish",
+          "state": "handoff_complete",
+          "at": "2026-11-06T07:42:11.191107+00:00"
+        }
+      ]
+    },
+    {
+      "job_id": "REPAIR-606-608-v2-1",
+      "worker": "/root/repair_606_608_v2_1",
+      "role": "semantic_repair",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "repair",
+      "lease": "active",
+      "attempt": 1,
+      "repairs": 1,
+      "started_at": "2026-11-06T07:43:11.293541+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/REPAIR-606-608-v2-1.json",
+      "packet_sha256": "e0e306c0b68c5a1d43916fd2a7594fa912541d685ea9a52d7881c9f1ff2bd259",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "repair",
+          "at": "2026-11-06T07:43:11.293541+00:00"
+        }
+      ]
+    },
+    {
+      "job_id": "AUD-TARGET-603-605-v2",
+      "worker": "/root/audit_target_603_605_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "reveal_review",
+      "lease": "active",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T07:43:11.332645+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/packet.json",
+      "packet_sha256": "d04b5092502223f6f3c768a73ecf0eb4fb9fe621c3674aba4564f967c5b2c5c2",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "blind_review",
+          "at": "2026-11-06T07:43:11.332645+00:00"
+        },
+        {
+          "action": "phase",
+          "state": "reveal_review",
+          "at": "2026-11-06T07:43:55.699832+00:00"
+        }
+      ]
     }
   ],
   "ownership": {
@@ -395,6 +514,180 @@
           "pass": true
         }
       ]
+    },
+    {
+      "at": "2026-11-06T07:34:15.366852+00:00",
+      "job_id": "AUTH-606-610-v2",
+      "state": "mechanical_validation_passed",
+      "results": [
+        {
+          "entry_id": "e000606",
+          "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000606-r1.json",
+          "file_sha256": "0152677356e46ca73ed2c9be49bd2b52712a3f544108e7b4fd2bf5572b700ce1",
+          "bindings": {
+            "a-000606-listening-001": {
+              "revision": 1,
+              "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6"
+            },
+            "a-000606-reading-001": {
+              "revision": 1,
+              "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae"
+            },
+            "a-000606-speaking-001": {
+              "revision": 1,
+              "content_sha256": "d4f7c48a38ebdb5624bc6ed74e66b529cfacc361948675f3ec05c360a61d44c5"
+            },
+            "a-000606-writing-001": {
+              "revision": 1,
+              "content_sha256": "ad49168bf792b1cb1fdf078ceea467d5f9701f13c0f768465912a0aea51a20c6"
+            },
+            "a-000606-introduction-001": {
+              "revision": 1,
+              "content_sha256": "195dcc3cf9d9735a138097001873e7e3bcfcce06e441351fa10be161a9611471"
+            }
+          },
+          "semantic_sha256": "243964bf6fe5d24ac095690ae883b6c69447b37214c6097679edf4c5db2e06d2"
+        },
+        {
+          "entry_id": "e000607",
+          "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000607-r1.json",
+          "file_sha256": "98516d42b76d1deaae85de96bbe9e73e709d0fa466e4bb9153ef2daa5371b890",
+          "bindings": {
+            "a-000607-listening-001": {
+              "revision": 1,
+              "content_sha256": "4af98a91288a0d7a5a62d186a016037dc484420f268bdd5c88d8d6570e842510"
+            },
+            "a-000607-reading-001": {
+              "revision": 1,
+              "content_sha256": "30e8de5323c85f10b3a3b46e755d31897939fed1a55b98712da32f65c64d0bdb"
+            },
+            "a-000607-speaking-001": {
+              "revision": 1,
+              "content_sha256": "2e016bea8d41937cf9f36de25c8e77b203c3301532fd9bc9f72c5eddbfe2ac4f"
+            },
+            "a-000607-writing-001": {
+              "revision": 1,
+              "content_sha256": "a196dbb3f98d93e9d1b59937c8e5c27fd310e444821c2aa9430945f3f0780429"
+            },
+            "a-000607-introduction-001": {
+              "revision": 1,
+              "content_sha256": "aceeb62fb58092e79bcc2711170e3f68ea672fc11633baeab4b62216fa3063a3"
+            }
+          },
+          "semantic_sha256": "e92aa34525583d419ccbd1b8af07eb657c1c1959f26e7eb29d1a5b4456f26238"
+        },
+        {
+          "entry_id": "e000608",
+          "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000608-r1.json",
+          "file_sha256": "d4327bea0fb129eb786fa8902f38fe1498f277c07f2fe195ebe639f231a293ed",
+          "bindings": {
+            "a-000608-listening-001": {
+              "revision": 1,
+              "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354"
+            },
+            "a-000608-reading-001": {
+              "revision": 1,
+              "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6"
+            },
+            "a-000608-speaking-001": {
+              "revision": 1,
+              "content_sha256": "87b5fe22f6a07ede3b97bd6fc43b91cdd655d6b5426669dccca45647581ad257"
+            },
+            "a-000608-writing-001": {
+              "revision": 1,
+              "content_sha256": "8c4af6eb67a0e57c7f1d54f5d7dc182ad91b77580c0b6e58d5a1bed708b15877"
+            },
+            "a-000608-introduction-001": {
+              "revision": 1,
+              "content_sha256": "619d494bd5166ec065e6c425a3c5b239708dd8a6b092048ea9f6e6ef98d72c19"
+            }
+          },
+          "semantic_sha256": "04c92216ab3f105f86551c0e17e0f2fd4796032e8f18b52a5b88edeff47d090d"
+        },
+        {
+          "entry_id": "e000609",
+          "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000609-r1.json",
+          "file_sha256": "e40845ce14f4fc9fa42f71e2a268a55a36b984ebcbd340fa093c6c7221623cf1",
+          "bindings": {
+            "a-000609-listening-001": {
+              "revision": 1,
+              "content_sha256": "342156c7d42c6df1d0ed0644ca7d496385da577fc77fdf3c5a1f9302a83895e0"
+            },
+            "a-000609-reading-001": {
+              "revision": 1,
+              "content_sha256": "2d1d6bcfaa433fb44b4449314d25d35430eeb1db15a44b116015a9710ac4ea04"
+            },
+            "a-000609-speaking-001": {
+              "revision": 1,
+              "content_sha256": "8fdb77118f9f940dc6ddce6a89d46ab452424c3c57d3b4c662f43d1e785d51ec"
+            },
+            "a-000609-writing-001": {
+              "revision": 1,
+              "content_sha256": "5b5a9a0a290149622bab05206c076d74b47ca9b8542f92d88855988363d6da81"
+            },
+            "a-000609-introduction-001": {
+              "revision": 1,
+              "content_sha256": "489f057a08002d9648343c2de3a479c227f7e7ebdaad0a0570ac8b391836a691"
+            }
+          },
+          "semantic_sha256": "275a0fe2c839b8453d25a7e9fb0c9e2798df4734b36123a3081936a7cf4697dc"
+        },
+        {
+          "entry_id": "e000610",
+          "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000610-r1.json",
+          "file_sha256": "e775f746cfed86736fc158a6d8d8b8f19fce2afa97da164299f43e65bc707722",
+          "bindings": {
+            "a-000610-listening-001": {
+              "revision": 1,
+              "content_sha256": "10d1101643355d710791404c9bcde05a4c9fabdaf4e66805c8a995d144a89fab"
+            },
+            "a-000610-reading-001": {
+              "revision": 1,
+              "content_sha256": "e1668b82b1f0e1136ba43791f14e09ae4be9b34a1ec954d0e7e3611e023a28f0"
+            },
+            "a-000610-speaking-001": {
+              "revision": 1,
+              "content_sha256": "019530e9e9f0048c23dea6c8ca486abeeb51fb04187d96b177d9adc975f644e8"
+            },
+            "a-000610-writing-001": {
+              "revision": 1,
+              "content_sha256": "940b9d273f7293fc2c3e240f6b93ce37ce836108a9b2daadc45461a25965a49b"
+            },
+            "a-000610-introduction-001": {
+              "revision": 1,
+              "content_sha256": "cc0095a5379049a1e8f7be47541b1eef532c438e357431cf041d54555425bc24"
+            }
+          },
+          "semantic_sha256": "3e08cc119c7ec4d822713c8a3b62081465bad6b23a10224ff51898014ce8eed3"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-06T07:42:10.543021+00:00",
+      "job_id": "AUD-606-610-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000606",
+          "pass": false
+        },
+        {
+          "entry_id": "e000607",
+          "pass": false
+        },
+        {
+          "entry_id": "e000608",
+          "pass": false
+        },
+        {
+          "entry_id": "e000609",
+          "pass": true
+        },
+        {
+          "entry_id": "e000610",
+          "pass": true
+        }
+      ]
     }
   ],
   "unused_packets": [
@@ -404,9 +697,40 @@
   "unused_packet_reason": "Undispatched blind packets retained; combined into new two-pack fresh reviewer job AUD-602r2-605-v2. No answers or reviews existed for abandoned packets.",
   "next_action": "Independent lexical preparation and screening for e000606-e000610; preserve completed cohort and periodic checkpoint.",
   "checkpoint_candidate": {
-    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-001",
-    "manifest_sha256": "59b6e5cd89efa2bfbde81a0a965c6a134b3a0c303ae265ae565ac22da1aa4186",
+    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-002",
+    "manifest_sha256": "38d702da7b26e235197613024bb228c74fd57efc66f18a49fb5bb1ab5e098e18",
+    "starter_complete": 0,
+    "ownership_transition": "working retained; intermediate checkpoint only",
+    "active_handoffs": "Repair 606–608 and fresh flagged review 603/605 pending; unhanded worker outputs excluded."
+  },
+  "last_push": {
+    "commit": "9895d3a9d80efbfe73f7456438aee12693cbc24c",
+    "branch": "content/mandarin-starter-v2-e000601-e000700-90533a6e",
+    "pushed_at": "2026-11-06T07:18:17.947423+00:00",
     "starter_complete": 5,
-    "ownership_transition": "working retained; intermediate checkpoint only"
-  }
+    "manifest_sha256": "59b6e5cd89efa2bfbde81a0a965c6a134b3a0c303ae265ae565ac22da1aa4186",
+    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-001"
+  },
+  "draft_pr": "https://github.com/ZiyFaw/language-learning/pull/68",
+  "ownership_last_readback": {
+    "commit": "6d9c01372dd712915faef6dd7e58437cdb61ea7f",
+    "at": "2026-11-06T07:27:55.548022+00:00",
+    "status": "active",
+    "state": "working",
+    "entry_count": 100
+  },
+  "active_entry_ids": [
+    "e000603",
+    "e000605",
+    "e000606",
+    "e000607",
+    "e000608"
+  ],
+  "repair_attempts": {
+    "e000602": 1,
+    "e000606": 1,
+    "e000607": 1,
+    "e000608": 1
+  },
+  "timestamp_semantics": "Job started_at/phase_records are lead observation or registration times; worker handoffs distinguish their own instrumented intervals from untimed preparation."
 }

@@ -1,0 +1,103 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-606-610-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T07:39:59.325750+00:00",
+  "entry_id": "e000609",
+  "reveal_sha256": "6c49d36ccd5bcdf6e541b0554e41af6115bf3da1a1d3e5bd2c97411e09a0e1bc",
+  "bindings": {
+    "a-000609-listening-001": {
+      "revision": 1,
+      "content_sha256": "342156c7d42c6df1d0ed0644ca7d496385da577fc77fdf3c5a1f9302a83895e0"
+    },
+    "a-000609-reading-001": {
+      "revision": 1,
+      "content_sha256": "2d1d6bcfaa433fb44b4449314d25d35430eeb1db15a44b116015a9710ac4ea04"
+    },
+    "a-000609-speaking-001": {
+      "revision": 1,
+      "content_sha256": "8fdb77118f9f940dc6ddce6a89d46ab452424c3c57d3b4c662f43d1e785d51ec"
+    },
+    "a-000609-writing-001": {
+      "revision": 1,
+      "content_sha256": "5b5a9a0a290149622bab05206c076d74b47ca9b8542f92d88855988363d6da81"
+    },
+    "a-000609-introduction-001": {
+      "revision": 1,
+      "content_sha256": "489f057a08002d9648343c2de3a479c227f7e7ebdaad0a0570ac8b391836a691"
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000609-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "一位女性 identifies the thirty-year-old book holder; B and the exact evidence match the blind answer. Age alone cannot establish her gender, and the man with tickets does not establish the first person’s gender; 女性 supplies the decisive meaning."
+    },
+    {
+      "asset_id": "a-000609-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "Same-family adaptation_of listening is exact, and the B answer/evidence and target-dependent identification are consistent."
+    },
+    {
+      "asset_id": "a-000609-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The forty-year-old woman at school scenario elicits 一位女性; clothing detail is supplied, hidden example/error/correction and rehearsal_only are present."
+    },
+    {
+      "asset_id": "a-000609-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The adult woman description and reason for seeking a nurse are distinct, self-contained requirements; the reference does not infer that the described woman is the nurse. Hidden reference/feedback and separate 0–2 scales require a reason (missing 0/thin 1)."
+    },
+    {
+      "asset_id": "a-000609-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The photograph example uses 一位女性 with nu:3 xing4 and explains the relatively formal individual description. 成年女子 is bounded by the explicit adult-example caveat; the broader word is not claimed to exclude girls. No later station details are leaked."
+    }
+  ],
+  "minor_findings": [
+    {
+      "finding_id": "AUD-606-610-v2-e000609-listening-additive-hai-gloss",
+      "asset_id": "a-000609-listening-001",
+      "revision": 1,
+      "content_sha256": "342156c7d42c6df1d0ed0644ca7d496385da577fc77fdf3c5a1f9302a83895e0",
+      "severity": "minor",
+      "field": "tokens; glossed_exceptions",
+      "evidence": "The first 还 in 旁边还有一位男士 is additive also, but its contextual gloss is still. The later 朋友还没有来 correctly has still.",
+      "recommended_next_action": "Give the additive occurrence the contextual gloss also and preserve still for 还没有来; synchronize the corresponding glossed exception occurrence."
+    },
+    {
+      "finding_id": "AUD-606-610-v2-e000609-reading-additive-hai-gloss",
+      "asset_id": "a-000609-reading-001",
+      "revision": 1,
+      "content_sha256": "2d1d6bcfaa433fb44b4449314d25d35430eeb1db15a44b116015a9710ac4ea04",
+      "severity": "minor",
+      "field": "tokens; glossed_exceptions",
+      "evidence": "The first 还 in 旁边还有一位男士 is additive also, but its contextual gloss is still. The later 朋友还没有来 correctly has still.",
+      "recommended_next_action": "Give the additive occurrence the contextual gloss also and preserve still for 还没有来; synchronize the corresponding glossed exception occurrence."
+    }
+  ],
+  "resolved_flag_ids": [],
+  "blind_answer_verification": {
+    "answers_file": "e000609-answers.json",
+    "answers_sha256": "c98c1b1941732d273f2d045e2b2f8c50f28b9272fa3504c33d8486c33e28f6c6",
+    "blind_sha256": "59674ac4dcbd5e54e3e88d3c4c88f3b9ca50dc8110597d103dd579b574d0cc15",
+    "saved_before_reveal": true,
+    "all_actual_choices_match_revealed_keys": true
+  },
+  "inspection": {
+    "asset_records_inspected": 5,
+    "text_tokens_and_all_field_annotations_inspected": true,
+    "contextual_glossed_exceptions_inspected": true,
+    "exact_reveal_current_assets_objective_and_bindings": true,
+    "utf16_token_spans_coverage_and_evidence_quotes_checked": true,
+    "scope_limit": "Bounded independent starter sample only; contextual annotation inspection is not full annotation, human, whole-entry or publication approval. Listening audio has not been produced or auditioned."
+  }
+}

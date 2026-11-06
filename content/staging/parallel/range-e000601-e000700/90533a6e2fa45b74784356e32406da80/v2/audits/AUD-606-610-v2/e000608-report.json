@@ -1,0 +1,155 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-606-610-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T07:39:59.317964+00:00",
+  "entry_id": "e000608",
+  "reveal_sha256": "11a64767d3bf5a3b9c38cd7b6dae48d280b1f2b35670473e65c7afffa7fae987",
+  "bindings": {
+    "a-000608-listening-001": {
+      "revision": 1,
+      "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354"
+    },
+    "a-000608-reading-001": {
+      "revision": 1,
+      "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6"
+    },
+    "a-000608-speaking-001": {
+      "revision": 1,
+      "content_sha256": "87b5fe22f6a07ede3b97bd6fc43b91cdd655d6b5426669dccca45647581ad257"
+    },
+    "a-000608-writing-001": {
+      "revision": 1,
+      "content_sha256": "8c4af6eb67a0e57c7f1d54f5d7dc182ad91b77580c0b6e58d5a1bed708b15877"
+    },
+    "a-000608-introduction-001": {
+      "revision": 1,
+      "content_sha256": "619d494bd5166ec065e6c425a3c5b239708dd8a6b092048ea9f6e6ef98d72c19"
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000608-listening-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "finding_id": "AUD-606-610-v2-e000608-listening-target-dependency",
+          "asset_id": "a-000608-listening-001",
+          "revision": 1,
+          "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354",
+          "severity": "blocking",
+          "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+          "evidence": "The question asks where the narrator went after the bookshop. Among A 医院, B 公园 and C 学校, only 学校 appears anywhere in the account, in 我去了学校. A learner can select C by place matching; narrative order and the failed bookshop search also point to it without interpreting 后来. The marked target_dependent:true does not establish dependence.",
+          "recommended_next_action": "Revise the passage and question so multiple plausible event/location candidates occur and the later-event relation expressed by 后来 is needed to resolve the answer, rather than selecting the only mentioned option. Preserve retrospective later-clause-initial 后来. Independently re-answer both revised modalities."
+        }
+      ],
+      "assessment": "hou4 lai2 before 我 introduces the later visit in an established past account. C and evidence match blind answering, but the question is solvable through the only mentioned option location."
+    },
+    {
+      "asset_id": "a-000608-reading-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "finding_id": "AUD-606-610-v2-e000608-reading-target-dependency",
+          "asset_id": "a-000608-reading-001",
+          "revision": 1,
+          "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6",
+          "severity": "blocking",
+          "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+          "evidence": "The question asks where the narrator went after the bookshop. Among A 医院, B 公园 and C 学校, only 学校 appears anywhere in the account, in 我去了学校. A learner can select C by place matching; narrative order and the failed bookshop search also point to it without interpreting 后来. The marked target_dependent:true does not establish dependence.",
+          "recommended_next_action": "Revise the passage and question so multiple plausible event/location candidates occur and the later-event relation expressed by 后来 is needed to resolve the answer, rather than selecting the only mentioned option. Preserve retrospective later-clause-initial 后来. Independently re-answer both revised modalities."
+        }
+      ],
+      "assessment": "Correct same-family listening adaptation with identical C/evidence; the same place-matching shortcut blocks target dependence."
+    },
+    {
+      "asset_id": "a-000608-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "A self-contained yesterday hospital/home sequence elicits retrospective 后来 before the later subject; hidden example/error/correction and rehearsal_only are present. Minor contextual gloss and scenario wording issues are separately preserved."
+    },
+    {
+      "asset_id": "a-000608-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The restaurant price and later bread purchase create a genuine causal explanation task; 后来 precedes the later subject. Reference and feedback are hidden and content/usage 0–2 are separate with missing reason 0 and thin reason 1. Minor retrospective 再 wording is preserved."
+    },
+    {
+      "asset_id": "a-000608-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "A past eating/park example, later-clause subject position, hou4 lai2 and no-future/no-elapsed-duration limits are correctly taught without revealing the later book-search answer."
+    }
+  ],
+  "minor_findings": [
+    {
+      "finding_id": "AUD-606-610-v2-e000608-listening-reading-gloss",
+      "asset_id": "a-000608-listening-001",
+      "revision": 1,
+      "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354",
+      "severity": "minor",
+      "field": "tokens; glossed_exceptions",
+      "evidence": "In 我下午在教室看书, 看 is glossed look at; view although translation_en correctly says I read in the classroom.",
+      "recommended_next_action": "Change the contextual 看 gloss to read (a book) in text tokens and corresponding glossed exception."
+    },
+    {
+      "finding_id": "AUD-606-610-v2-e000608-reading-reading-gloss",
+      "asset_id": "a-000608-reading-001",
+      "revision": 1,
+      "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6",
+      "severity": "minor",
+      "field": "tokens; glossed_exceptions",
+      "evidence": "In 我下午在教室看书, 看 is glossed look at; view although translation_en correctly says I read in the classroom.",
+      "recommended_next_action": "Change the contextual 看 gloss to read (a book) in text tokens and corresponding glossed exception."
+    },
+    {
+      "finding_id": "AUD-606-610-v2-e000608-speaking-visit-gloss",
+      "asset_id": "a-000608-speaking-001",
+      "revision": 1,
+      "content_sha256": "87b5fe22f6a07ede3b97bd6fc43b91cdd655d6b5426669dccca45647581ad257",
+      "severity": "minor",
+      "field": "tokens; field_annotations[payload.scenario.zh]; field_annotations[payload.example_response.zh]; glossed_exceptions",
+      "evidence": "去医院看朋友 means visit a friend in hospital, but every relevant 看 annotation is look at; view. The example English correctly uses visit.",
+      "recommended_next_action": "Gloss 看 as visit in the hospital/friend contexts, retaining look at/view only in other appropriate contexts."
+    },
+    {
+      "finding_id": "AUD-606-610-v2-e000608-speaking-past-sequence-wording",
+      "asset_id": "a-000608-speaking-001",
+      "revision": 1,
+      "content_sha256": "87b5fe22f6a07ede3b97bd6fc43b91cdd655d6b5426669dccca45647581ad257",
+      "severity": "minor",
+      "field": "payload.scenario.zh; field_annotations[payload.scenario.zh]",
+      "evidence": "昨天你去医院看朋友，再回家休息 uses bare 再 to report an already completed later past event. The intended English is yesterday went...then went..., for which 然后 or 后来 is more natural.",
+      "recommended_next_action": "Use a natural retrospective link such as 然后回家休息 in the scenario and regenerate its field annotation."
+    },
+    {
+      "finding_id": "AUD-606-610-v2-e000608-writing-past-sequence-wording",
+      "asset_id": "a-000608-writing-001",
+      "revision": 1,
+      "content_sha256": "8c4af6eb67a0e57c7f1d54f5d7dc182ad91b77580c0b6e58d5a1bed708b15877",
+      "severity": "minor",
+      "field": "payload.task.zh; field_annotations[payload.task.zh]",
+      "evidence": "The task establishes 昨天 but then reports 你再去书店门口买面包 as the completed second event. Bare 再 makes the sequence sound planned/repeated rather than a retrospective report.",
+      "recommended_next_action": "Replace the completed-event link with 然后 or another natural past-sequence wording and update its field annotation."
+    }
+  ],
+  "resolved_flag_ids": [],
+  "blind_answer_verification": {
+    "answers_file": "e000608-answers.json",
+    "answers_sha256": "584f84b48f30a9f9dffa765c7c6d7c4d7f8bb41ce767b4fa706fa037477de57f",
+    "blind_sha256": "390f45b9268465b28dab9d29ce2c833c6c5f13ffa92b70e99d4beac7aa092aac",
+    "saved_before_reveal": true,
+    "all_actual_choices_match_revealed_keys": true
+  },
+  "inspection": {
+    "asset_records_inspected": 5,
+    "text_tokens_and_all_field_annotations_inspected": true,
+    "contextual_glossed_exceptions_inspected": true,
+    "exact_reveal_current_assets_objective_and_bindings": true,
+    "utf16_token_spans_coverage_and_evidence_quotes_checked": true,
+    "scope_limit": "Bounded independent starter sample only; contextual annotation inspection is not full annotation, human, whole-entry or publication approval. Listening audio has not been produced or auditioned."
+  }
+}

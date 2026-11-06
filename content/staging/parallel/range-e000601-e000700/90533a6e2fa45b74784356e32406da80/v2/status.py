@@ -22,6 +22,8 @@ def main():
   for f in review.get('minor_findings',[]):
    findings.append({'issue_id':f.get('finding_id',f.get('issue_id','MIN-'+s.digest(f)[:12])),'priority':2,'status':'open_for_later_editorial_pass','source_report':str(p.relative_to(ROOT)),'evidence':f})
  for e,b in current.items():
+  for flag in b['flags']:
+   findings.append({'issue_id':flag['id'],'priority':1,'status':'resolved_by_current_audit' if any(s.audit_pass(b,a) for a in b['audits']) else 'pending_independent_case_review','entry_id':e,'evidence':flag})
   findings.append({'issue_id':'SCOPE-'+e,'priority':3,'status':'outstanding','entry_id':e,'objective_sha256':s.objective_hash(b['objective']),'remaining_inventory':'unresolved','outstanding_scope':b['objective'].get('outstanding_scope',[]),'next_action':'Expand and independently review remaining senses/constructions before whole-entry completion.'})
   if not any(s.audit_pass(b,a) for a in b['audits']):
    findings.append({'issue_id':'REVIEW-'+e,'priority':1 if e in report['audit_plan']['required_audit'] else 2,'status':'pending','entry_id':e,'bindings':s.bindings(b),'next_action':'Fresh independent blind-before-reveal starter audit.'})
@@ -37,6 +39,7 @@ def main():
   else:category='not_started'
   categories[category].append(e)
  counts={k:len(v) for k,v in categories.items()};assert sum(counts.values())==100
+ write(R/'assignment-forms.json',[{'entry_id':e['id'],'form':e['canonical_form'],'current_state':next(k for k,v in categories.items() if e['id'] in v)} for e in s.inputs()['entries']])
  stat={'as_of':now.isoformat(),'elapsed_seconds':(now-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
  write(R/'status.json',stat);write(R/'improvement-queue.json',{'as_of':now.isoformat(),'items':sorted(findings,key=lambda f:(f['priority'],f['issue_id']))})
  print(json.dumps({k:v for k,v in stat.items() if k!='entry_ids'},ensure_ascii=False))
