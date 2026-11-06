@@ -7,7 +7,7 @@ def main():
  file=R/'ledger.json';x=json.loads(file.read_text());now=datetime.datetime.now(datetime.UTC).isoformat();jobs=[j for j in x['jobs'] if j['job_id']==a.job]
  if a.action=='start':
   if jobs:raise ValueError('Job already exists')
-  j={'job_id':a.job,'worker':a.worker,'role':a.role,'requested_model':'gpt-6.1-sol','actual_model':None,'reasoning_effort':a.effort,'state':a.state or a.role,'lease':'active','attempt':1,'repairs':0,'started_at':now};x['jobs'].append(j)
+  j={'job_id':a.job,'worker':a.worker,'role':a.role,'requested_model':'gpt-6.1-sol','actual_model':None,'reasoning_effort':a.effort,'state':a.state or a.role,'lease':'active','attempt':1,'repairs':1 if a.role=='semantic_repair' else 0,'started_at':now};x['jobs'].append(j)
   if a.packet:
    q=ROOT/a.packet;j.update(packet=a.packet,packet_sha256=hashlib.sha256(q.read_bytes()).hexdigest())
  else:

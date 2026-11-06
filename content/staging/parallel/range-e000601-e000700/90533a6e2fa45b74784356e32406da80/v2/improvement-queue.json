@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-06T07:43:50.844727+00:00",
+  "as_of": "2026-11-06T08:38:47.723002+00:00",
   "items": [
     {
       "issue_id": "BLOCK-AUD-601-602-v2-a-000602-introduction-001-1",
@@ -23,22 +23,106 @@
       }
     },
     {
+      "issue_id": "BLOCK-AUD-606-608-r2-v2-a-000606-listening-001-1",
+      "priority": 0,
+      "status": "blocking",
+      "asset_id": "a-000606-listening-001",
+      "content_sha256": "204b96efa09eff99a06e2f8c96003301d9e4205ed3c1b8bdb61f0940bf6cb53c",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000606-report.json",
+      "evidence": {
+        "asset_id": "a-000606-listening-001",
+        "content_sha256": "204b96efa09eff99a06e2f8c96003301d9e4205ed3c1b8bdb61f0940bf6cb53c",
+        "evidence": {
+          "options_totals": {
+            "A": 6,
+            "B": 12,
+            "C": 8
+          },
+          "text": "星期六和星期日，小林都去了书店。他说：“我共买了六本书。”"
+        },
+        "field": "payload.questions[0]",
+        "id": "AUD-606-listening-independent-total-shortcut-r2",
+        "next_action": "Retain exact finding for the later queue; no second repair authorized in this pass.",
+        "rationale": "The quote supplies one unqualified completed purchase quantity, 六本书. A is the only record whose purchases add up to that stated quantity. The preceding clause distributes bookshop visits, not the quoted purchase quantity. A solver can treat the unfamiliar 共 as an incidental modifier, retain the ordinary quantity semantics of 我买了六本书, and select A by arithmetic; no remaining option requires distinguishing a total meaning of 共 from a non-total reading. This is a concrete independent number-and-event-quantity shortcut, not a rule that optional Mandarin words must always fail deletion. The key is uniquely correct, but the claimed target-dependent distinction remains unestablished.",
+        "revision": 2,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-606-608-r2-v2-a-000606-reading-001-1",
+      "priority": 0,
+      "status": "blocking",
+      "asset_id": "a-000606-reading-001",
+      "content_sha256": "37d82f3588c9806a86bd44fcc0cf686531e26fa1214ce6786b65c89645b32870",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000606-report.json",
+      "evidence": {
+        "asset_id": "a-000606-reading-001",
+        "content_sha256": "37d82f3588c9806a86bd44fcc0cf686531e26fa1214ce6786b65c89645b32870",
+        "evidence": {
+          "options_totals": {
+            "A": 6,
+            "B": 12,
+            "C": 8
+          },
+          "text": "星期六和星期日，小林都去了书店。他说：“我共买了六本书。”"
+        },
+        "field": "payload.questions[0]",
+        "id": "AUD-606-reading-independent-total-shortcut-r2",
+        "next_action": "Retain exact finding for the later queue; no second repair authorized in this pass.",
+        "rationale": "The quote supplies one unqualified completed purchase quantity, 六本书. A is the only record whose purchases add up to that stated quantity. The preceding clause distributes bookshop visits, not the quoted purchase quantity. A solver can treat the unfamiliar 共 as an incidental modifier, retain the ordinary quantity semantics of 我买了六本书, and select A by arithmetic; no remaining option requires distinguishing a total meaning of 共 from a non-total reading. This is a concrete independent number-and-event-quantity shortcut, not a rule that optional Mandarin words must always fail deletion. The key is uniquely correct, but the claimed target-dependent distinction remains unestablished.",
+        "revision": 2,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-606-608-r2-v2-a-000607-writing-001-1",
+      "priority": 0,
+      "status": "blocking",
+      "asset_id": "a-000607-writing-001",
+      "content_sha256": "cb83ac984b294d461e0c6a3df46a5dc192a20df22c68ca8b00f43757e255c3df",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000607-report.json",
+      "evidence": {
+        "asset_id": "a-000607-writing-001",
+        "content_sha256": "cb83ac984b294d461e0c6a3df46a5dc192a20df22c68ca8b00f43757e255c3df",
+        "evidence": {
+          "introduction_asset_id": "a-000607-introduction-001",
+          "introduction_family": "f-000607-introduction-001",
+          "introduction_text": "车站有很多人，我帮助别人找路。",
+          "writing_adaptation_of": null,
+          "writing_family": "f-000607-writing-001",
+          "writing_task": {
+            "en": "In a park you see many people trying to find their way. Use 别人 as the object to say whom you want to help, and explain why you can help them.",
+            "zh": "你在公园看见很多人找路。用别人写出你想帮助谁，也写出你能帮助他们的原因。"
+          }
+        },
+        "field": "content_family_id / adaptation_of",
+        "id": "AUD-607-writing-unlinked-route-helping-adaptation-r2",
+        "next_action": "Retain exact finding for the later queue; no second repair authorized in this pass.",
+        "rationale": "The introduction already gives the concrete situation of many people at a location and helping others find their way. The writing task retains that situation and interpersonal action, substitutes a park for a station, and adds a reason. This is material reuse of the route-helping situation, beyond sharing only the target construction. It is assigned a separate family and has no adaptation link, so prior exposure to the introduction is lost for this practice task. Guide lines 39-40 require other materially reused situations to be linked. The writing language and rubric themselves are usable, but the current independent-family identity is not.",
+        "revision": 2,
+        "severity": "blocking"
+      }
+    },
+    {
       "issue_id": "BLOCK-AUD-606-610-v2-a-000606-listening-001-1",
       "priority": 0,
       "status": "blocking",
       "asset_id": "a-000606-listening-001",
-      "revision": 1,
       "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6",
+      "revision": 1,
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000606-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000606-listening-target-dependency",
         "asset_id": "a-000606-listening-001",
-        "revision": 1,
         "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6",
-        "severity": "blocking",
-        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
         "evidence": "The passage establishes 我们三位同学 and states 我们共买了六本书. Even without knowing 共, the remaining group purchase statement 我们买了六本书 already reports six as the group quantity. Option A introduces an unstated each-person quantity; C attributes a purchase to a teacher who only comes to see/read the books. Thus B is available from the group subject and purchase statement without interpreting the target total adverb.",
-        "recommended_next_action": "Rebuild the short passage and options so a genuinely competing distributive versus combined quantity interpretation is resolved by 共 itself; retain the exact selected preverbal 共 + verb + number/classifier/noun construction. Independently re-answer revised listening and reading before revealing keys."
+        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000606-listening-target-dependency",
+        "recommended_next_action": "Rebuild the short passage and options so a genuinely competing distributive versus combined quantity interpretation is resolved by 共 itself; retain the exact selected preverbal 共 + verb + number/classifier/noun construction. Independently re-answer revised listening and reading before revealing keys.",
+        "revision": 1,
+        "severity": "blocking"
       }
     },
     {
@@ -46,18 +130,18 @@
       "priority": 0,
       "status": "blocking",
       "asset_id": "a-000606-reading-001",
-      "revision": 1,
       "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae",
+      "revision": 1,
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000606-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000606-reading-target-dependency",
         "asset_id": "a-000606-reading-001",
-        "revision": 1,
         "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae",
-        "severity": "blocking",
-        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
         "evidence": "The passage establishes 我们三位同学 and states 我们共买了六本书. Even without knowing 共, the remaining group purchase statement 我们买了六本书 already reports six as the group quantity. Option A introduces an unstated each-person quantity; C attributes a purchase to a teacher who only comes to see/read the books. Thus B is available from the group subject and purchase statement without interpreting the target total adverb.",
-        "recommended_next_action": "Rebuild the short passage and options so a genuinely competing distributive versus combined quantity interpretation is resolved by 共 itself; retain the exact selected preverbal 共 + verb + number/classifier/noun construction. Independently re-answer revised listening and reading before revealing keys."
+        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000606-reading-target-dependency",
+        "recommended_next_action": "Rebuild the short passage and options so a genuinely competing distributive versus combined quantity interpretation is resolved by 共 itself; retain the exact selected preverbal 共 + verb + number/classifier/noun construction. Independently re-answer revised listening and reading before revealing keys.",
+        "revision": 1,
+        "severity": "blocking"
       }
     },
     {
@@ -65,18 +149,18 @@
       "priority": 0,
       "status": "blocking",
       "asset_id": "a-000607-listening-001",
-      "revision": 1,
       "content_sha256": "4af98a91288a0d7a5a62d186a016037dc484420f268bdd5c88d8d6570e842510",
+      "revision": 1,
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000607-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000607-listening-target-dependency",
         "asset_id": "a-000607-listening-001",
-        "revision": 1,
         "content_sha256": "4af98a91288a0d7a5a62d186a016037dc484420f268bdd5c88d8d6570e842510",
-        "severity": "blocking",
-        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
         "evidence": "他每天照顾别人，不只照顾自己 contains a second, independent paraphrase: 不只照顾自己 entails care for people besides himself. That clause supplies option A even if 别人 is unknown. The visiting friend is introduced only later as today’s visitor, and B directly contradicts 不只.",
-        "recommended_next_action": "Remove the direct paraphrase 不只照顾自己 and revise the surrounding context/distractors so the object reference carried by 别人 is needed to distinguish the answer. Keep the collective person-object use. Independently re-answer both revised modalities before keys."
+        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000607-listening-target-dependency",
+        "recommended_next_action": "Remove the direct paraphrase 不只照顾自己 and revise the surrounding context/distractors so the object reference carried by 别人 is needed to distinguish the answer. Keep the collective person-object use. Independently re-answer both revised modalities before keys.",
+        "revision": 1,
+        "severity": "blocking"
       }
     },
     {
@@ -84,97 +168,299 @@
       "priority": 0,
       "status": "blocking",
       "asset_id": "a-000607-reading-001",
-      "revision": 1,
       "content_sha256": "30e8de5323c85f10b3a3b46e755d31897939fed1a55b98712da32f65c64d0bdb",
+      "revision": 1,
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000607-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000607-reading-target-dependency",
         "asset_id": "a-000607-reading-001",
-        "revision": 1,
         "content_sha256": "30e8de5323c85f10b3a3b46e755d31897939fed1a55b98712da32f65c64d0bdb",
-        "severity": "blocking",
-        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
         "evidence": "他每天照顾别人，不只照顾自己 contains a second, independent paraphrase: 不只照顾自己 entails care for people besides himself. That clause supplies option A even if 别人 is unknown. The visiting friend is introduced only later as today’s visitor, and B directly contradicts 不只.",
-        "recommended_next_action": "Remove the direct paraphrase 不只照顾自己 and revise the surrounding context/distractors so the object reference carried by 别人 is needed to distinguish the answer. Keep the collective person-object use. Independently re-answer both revised modalities before keys."
+        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000607-reading-target-dependency",
+        "recommended_next_action": "Remove the direct paraphrase 不只照顾自己 and revise the surrounding context/distractors so the object reference carried by 别人 is needed to distinguish the answer. Keep the collective person-object use. Independently re-answer both revised modalities before keys.",
+        "revision": 1,
+        "severity": "blocking"
       }
     },
     {
       "issue_id": "BLOCK-AUD-606-610-v2-a-000608-listening-001-1",
       "priority": 0,
-      "status": "blocking",
+      "status": "resolved_by_revision_recheck",
       "asset_id": "a-000608-listening-001",
-      "revision": 1,
       "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354",
+      "revision": 1,
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000608-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000608-listening-target-dependency",
         "asset_id": "a-000608-listening-001",
-        "revision": 1,
         "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354",
-        "severity": "blocking",
-        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
         "evidence": "The question asks where the narrator went after the bookshop. Among A 医院, B 公园 and C 学校, only 学校 appears anywhere in the account, in 我去了学校. A learner can select C by place matching; narrative order and the failed bookshop search also point to it without interpreting 后来. The marked target_dependent:true does not establish dependence.",
-        "recommended_next_action": "Revise the passage and question so multiple plausible event/location candidates occur and the later-event relation expressed by 后来 is needed to resolve the answer, rather than selecting the only mentioned option. Preserve retrospective later-clause-initial 后来. Independently re-answer both revised modalities."
+        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000608-listening-target-dependency",
+        "recommended_next_action": "Revise the passage and question so multiple plausible event/location candidates occur and the later-event relation expressed by 后来 is needed to resolve the answer, rather than selecting the only mentioned option. Preserve retrospective later-clause-initial 后来. Independently re-answer both revised modalities.",
+        "revision": 1,
+        "severity": "blocking"
       }
     },
     {
       "issue_id": "BLOCK-AUD-606-610-v2-a-000608-reading-001-1",
       "priority": 0,
-      "status": "blocking",
+      "status": "resolved_by_revision_recheck",
       "asset_id": "a-000608-reading-001",
-      "revision": 1,
       "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6",
+      "revision": 1,
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000608-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000608-reading-target-dependency",
         "asset_id": "a-000608-reading-001",
-        "revision": 1,
         "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6",
-        "severity": "blocking",
-        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
         "evidence": "The question asks where the narrator went after the bookshop. Among A 医院, B 公园 and C 学校, only 学校 appears anywhere in the account, in 我去了学校. A learner can select C by place matching; narrative order and the failed bookshop search also point to it without interpreting 后来. The marked target_dependent:true does not establish dependence.",
-        "recommended_next_action": "Revise the passage and question so multiple plausible event/location candidates occur and the later-event relation expressed by 后来 is needed to resolve the answer, rather than selecting the only mentioned option. Preserve retrospective later-clause-initial 后来. Independently re-answer both revised modalities."
+        "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000608-reading-target-dependency",
+        "recommended_next_action": "Revise the passage and question so multiple plausible event/location candidates occur and the later-event relation expressed by 后来 is needed to resolve the answer, rather than selecting the only mentioned option. Preserve retrospective later-clause-initial 后来. Independently re-answer both revised modalities.",
+        "revision": 1,
+        "severity": "blocking"
       }
     },
     {
-      "issue_id": "LEXICAL-e000611",
+      "issue_id": "BLOCK-AUD-614-615-v2-a-000615-writing-001-1",
+      "priority": 0,
+      "status": "blocking",
+      "asset_id": "a-000615-writing-001",
+      "content_sha256": "06ecee91abcfb459aab8f8496d654729e0396ac1710b6c42e6b2f26ff926f46d",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-614-615-v2/e000615-report.json",
+      "evidence": {
+        "asset_id": "a-000615-writing-001",
+        "content_sha256": "06ecee91abcfb459aab8f8496d654729e0396ac1710b6c42e6b2f26ff926f46d",
+        "evidence": "English explicitly requires “State their condition using 生的 + food noun”; Chinese says “写土豆的状态，说明你为什么先做土豆。” without requiring 生 or 生的. A learner can comply with the Chinese task by writing 土豆还没有做熟 and a reason, yet usage_guidance assigns 0 when the target is absent. The separate Chinese expectations only says 说明原因。",
+        "field": "payload.task.zh",
+        "id": "AUD-e000615-writing-bilingual-target-r1",
+        "next_action": "Add the same explicit 生的 + food noun requirement to the Chinese task, retain the reason requirement, and independently recheck the revised productive task.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-614-615-v2-a-000615-writing-001-2",
+      "priority": 0,
+      "status": "blocking",
+      "asset_id": "a-000615-writing-001",
+      "content_sha256": "06ecee91abcfb459aab8f8496d654729e0396ac1710b6c42e6b2f26ff926f46d",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-614-615-v2/e000615-report.json",
+      "evidence": {
+        "asset_id": "a-000615-writing-001",
+        "content_sha256": "06ecee91abcfb459aab8f8496d654729e0396ac1710b6c42e6b2f26ff926f46d",
+        "evidence": "Writing uses f-000615-writing-001 with no adaptation link while reusing the receptive school meal-preparation setting, the same raw potatoes and exact target statement 这是生的土豆。 from f-000615-listening-001. Changing lunch to dinner and adding a reason does not make this materially reused scenario a fresh assessment family.",
+        "field": "content_family_id",
+        "id": "AUD-e000615-writing-family-reuse-r1",
+        "next_action": "If intentional, link the materially adapted writing to the receptive family with an explicit adaptation relationship; alternatively author a substantively distinct writing situation. Preserve prior exposure and recheck the new revision.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-TARGET-603-605-v2-a-000603-listening-001-1",
+      "priority": 0,
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000603-listening-001",
+      "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000603-report.json",
+      "evidence": {
+        "asset_id": "a-000603-listening-001",
+        "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2",
+        "evidence": "This is a real answer shortcut, beyond grammatical optionality. In 我用笔在本子上记录时间，朋友写地点, the narrator is assigned 时间 and the friend 地点. A and B contain exactly the same target verb, so their decisive contrast is only 地点 versus 时间; C introduces an unsupported name. A learner can align the narrator with 时间, match B, and infer writing from pen/notebook without knowing what 记录 means. Blind B is unambiguous and keyed correctly, but that does not establish target-meaning dependence.",
+        "field": "payload.questions[0]",
+        "id": "TARGET-DEPENDENCY-e000603-listening-r1",
+        "next_action": "One bounded receptive redesign, shared by listening and reading: keep the frozen transitive written-information sense, 50–70 Han length and a clear written-note setting, but make the options discriminate the action/meaning of 记录 while holding the information constant. Do not independently reveal the correct action through an explicit pen-in-notebook paraphrase plus object matching. For example, supply paper/pen as available context, use 记录 as the decisive action, and contrast preserving the same information in writing with merely asking or forgetting it. Regenerate the key, exact evidence, bilingual question, annotations and duration; increment revisions through the released helper and obtain a fresh blind-before-reveal review.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-TARGET-603-605-v2-a-000603-reading-001-1",
+      "priority": 0,
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000603-reading-001",
+      "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000603-report.json",
+      "evidence": {
+        "asset_id": "a-000603-reading-001",
+        "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be",
+        "evidence": "This is a real answer shortcut, beyond grammatical optionality. In 我用笔在本子上记录时间，朋友写地点, the narrator is assigned 时间 and the friend 地点. A and B contain exactly the same target verb, so their decisive contrast is only 地点 versus 时间; C introduces an unsupported name. A learner can align the narrator with 时间, match B, and infer writing from pen/notebook without knowing what 记录 means. Blind B is unambiguous and keyed correctly, but that does not establish target-meaning dependence.",
+        "field": "payload.questions[0]",
+        "id": "TARGET-DEPENDENCY-e000603-reading-r1",
+        "next_action": "One bounded receptive redesign, shared by listening and reading: keep the frozen transitive written-information sense, 50–70 Han length and a clear written-note setting, but make the options discriminate the action/meaning of 记录 while holding the information constant. Do not independently reveal the correct action through an explicit pen-in-notebook paraphrase plus object matching. For example, supply paper/pen as available context, use 记录 as the decisive action, and contrast preserving the same information in writing with merely asking or forgetting it. Regenerate the key, exact evidence, bilingual question, annotations and duration; increment revisions through the released helper and obtain a fresh blind-before-reveal review.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-TARGET-603-605-v2-a-000605-listening-001-1",
+      "priority": 0,
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000605-listening-001",
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-listening-001",
+        "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+        "evidence": "This is a real answer shortcut, beyond whether 人物 can grammatically be omitted. The content independently places 小陈 inside the novel (小说里) and calls him a 学生; the only alternatives are a novel-writing 老师 and the narrator's 朋友. 学生 defeats the teacher distractor, and the explicit story-world location distinguishes him from the narrator's separately mentioned friend. Thus B is forced by the surrounding location/role facts even if 人物 is opaque. The unique repeated 小说里 phrase additionally supports direct matching. The target noun is correctly used, and blind B is unambiguous, but its meaning is not the discriminating information.",
+        "field": "payload.questions[0]",
+        "id": "TARGET-DEPENDENCY-e000605-listening-r1",
+        "next_action": "One bounded receptive redesign, shared by listening and reading: retain explicit novel context and the frozen 小说里的人物 use, but replace the current student/teacher/friend elimination with a question requiring the human story-character category. For example, introduce a named character and a named setting within the same novel context, then ask which counts as its 人物, with plausible character/place/object alternatives that share the novel setting. Do not make the only correct option independently identifiable by student status, in-the-novel wording, or exact full-phrase copying. Keep 50–70 Han characters, rebuild bilingual options/key/explanation/exact evidence and annotations, increment revisions through the released helper, and obtain a fresh blind-before-reveal review.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-TARGET-603-605-v2-a-000605-reading-001-1",
+      "priority": 0,
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000605-reading-001",
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-reading-001",
+        "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+        "evidence": "This is a real answer shortcut, beyond whether 人物 can grammatically be omitted. The content independently places 小陈 inside the novel (小说里) and calls him a 学生; the only alternatives are a novel-writing 老师 and the narrator's 朋友. 学生 defeats the teacher distractor, and the explicit story-world location distinguishes him from the narrator's separately mentioned friend. Thus B is forced by the surrounding location/role facts even if 人物 is opaque. The unique repeated 小说里 phrase additionally supports direct matching. The target noun is correctly used, and blind B is unambiguous, but its meaning is not the discriminating information.",
+        "field": "payload.questions[0]",
+        "id": "TARGET-DEPENDENCY-e000605-reading-r1",
+        "next_action": "One bounded receptive redesign, shared by listening and reading: retain explicit novel context and the frozen 小说里的人物 use, but replace the current student/teacher/friend elimination with a question requiring the human story-character category. For example, introduce a named character and a named setting within the same novel context, then ask which counts as its 人物, with plausible character/place/object alternatives that share the novel setting. Do not make the only correct option independently identifiable by student status, in-the-novel wording, or exact full-phrase copying. Keep 50–70 Han characters, rebuild bilingual options/key/explanation/exact evidence and annotations, increment revisions through the released helper, and obtain a fresh blind-before-reveal review.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "AUTH-e000611-listening-5-r1",
       "priority": 1,
-      "status": "outstanding",
+      "status": "pending_independent_case_review",
       "entry_id": "e000611",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "evidence": {
+        "asset_id": "a-000611-listening-001",
+        "content_sha256": "0034896d026474124b27ebc0e73509863dd738e79cb77074d3a6e7c5fa570d82",
+        "evidence": "In 在会议上说, 上 carries the meeting-location reading. The authored scaffold is “at (a meeting); on”, which retains a contextually unnecessary literal alternative.",
+        "field": "segments[上].gloss and matching reading segments",
+        "id": "AUTH-e000611-listening-5-r1",
+        "next_action": "In a bounded annotation repair, use “at the meeting” or “meeting-location marker” as appropriate to segmentation.",
+        "revision": 1,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "LEXICAL-e000612",
+      "issue_id": "AUTH-e000611-reading-5-r1",
       "priority": 1,
-      "status": "outstanding",
+      "status": "pending_independent_case_review",
+      "entry_id": "e000611",
+      "evidence": {
+        "asset_id": "a-000611-reading-001",
+        "content_sha256": "2265f2430ff78fa4f00dc1a53368de05f12b9631bd8bee1cd83f231097fb27f8",
+        "evidence": "In 在会议上说, 上 carries the meeting-location reading. The authored scaffold is “at (a meeting); on”, which retains a contextually unnecessary literal alternative.",
+        "field": "segments[上].gloss and matching reading segments",
+        "id": "AUTH-e000611-reading-5-r1",
+        "next_action": "In a bounded annotation repair, use “at the meeting” or “meeting-location marker” as appropriate to segmentation.",
+        "revision": 1,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "AUTH-e000611-speaking-2-r1",
+      "priority": 1,
+      "status": "pending_independent_case_review",
+      "entry_id": "e000611",
+      "evidence": {
+        "asset_id": "a-000611-speaking-001",
+        "content_sha256": "4eb20247d74a03fa1cf745301ef4558ce8f43d9a5c1f3f711a412dda84f2a467",
+        "evidence": "The hidden mistake 我们现在执行。 is corrected to 我们现在执行这个计划。 An omitted object can be licensed by discourse; the correction enforces the objective’s explicit-plan requirement rather than proving universal ungrammaticality.",
+        "field": "payload.common_mistakes[0]",
+        "id": "AUTH-e000611-speaking-2-r1",
+        "next_action": "Independent review should assess the scope-only correction; if needed, revise it to a concrete target-meaning error.",
+        "revision": 1,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "AUTH-e000612-listening-3-r1",
+      "priority": 1,
+      "status": "pending_independent_case_review",
       "entry_id": "e000612",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "evidence": {
+        "asset_id": "a-000612-listening-001",
+        "content_sha256": "c6e073d09feb43c333ebb755d1735db939c669272f1dc4b999c7075e5994b312",
+        "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和同学看学校的三座楼 the contextual reading is coordination (“and”), so the scaffold retains an unnecessary second candidate. Target annotation and answer are unaffected.",
+        "field": "segments[和].gloss and matching reading segments",
+        "id": "AUTH-e000612-listening-3-r1",
+        "next_action": "In a bounded annotation repair, replace the gloss here with “and”; inspect all corresponding Chinese field occurrences if any.",
+        "revision": 1,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "LEXICAL-e000613",
+      "issue_id": "AUTH-e000612-reading-3-r1",
       "priority": 1,
-      "status": "outstanding",
+      "status": "pending_independent_case_review",
+      "entry_id": "e000612",
+      "evidence": {
+        "asset_id": "a-000612-reading-001",
+        "content_sha256": "098871a56aa42d9996ea42cf5ac413c1106b9f830b932bcd60022f25f0c70c3d",
+        "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和同学看学校的三座楼 the contextual reading is coordination (“and”), so the scaffold retains an unnecessary second candidate. Target annotation and answer are unaffected.",
+        "field": "segments[和].gloss and matching reading segments",
+        "id": "AUTH-e000612-reading-3-r1",
+        "next_action": "In a bounded annotation repair, replace the gloss here with “and”; inspect all corresponding Chinese field occurrences if any.",
+        "revision": 1,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "AUTH-e000613-listening-4-r1",
+      "priority": 1,
+      "status": "pending_independent_case_review",
       "entry_id": "e000613",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "evidence": {
+        "asset_id": "a-000613-listening-001",
+        "content_sha256": "74b6d007a896724531219c387f1cfc79bb6f92288b28eefa606068c23f5907fd",
+        "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和爸爸在家谈政府工作 and 桌上有茶和水果 it is coordination (“and”), so the scaffold retains an unnecessary alternative.",
+        "field": "segments[和].gloss and matching reading segments",
+        "id": "AUTH-e000613-listening-4-r1",
+        "next_action": "In a bounded annotation repair, use contextual “and” for these occurrences and corresponding fields if any.",
+        "revision": 1,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "LEXICAL-e000614",
+      "issue_id": "AUTH-e000613-reading-4-r1",
       "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000614",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "status": "pending_independent_case_review",
+      "entry_id": "e000613",
+      "evidence": {
+        "asset_id": "a-000613-reading-001",
+        "content_sha256": "a9bb87e2427289bcb2a47af0dfa809c30baef28c3ac53a94fa7f66cbfd9058ec",
+        "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和爸爸在家谈政府工作 and 桌上有茶和水果 it is coordination (“and”), so the scaffold retains an unnecessary alternative.",
+        "field": "segments[和].gloss and matching reading segments",
+        "id": "AUTH-e000613-reading-4-r1",
+        "next_action": "In a bounded annotation repair, use contextual “and” for these occurrences and corresponding fields if any.",
+        "revision": 1,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "LEXICAL-e000615",
+      "issue_id": "AUTH-e000615-speaking-1-r1",
       "priority": 1,
-      "status": "outstanding",
+      "status": "pending_independent_case_review",
       "entry_id": "e000615",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "evidence": {
+        "asset_id": "a-000615-speaking-001",
+        "content_sha256": "f00a66bb8af19745bdf9005a6e572f2564a4504ad5bc947f5db99af29ec2c21c",
+        "evidence": "The hidden mistake 我想吃生黄瓜。 is corrected to 我想吃生的黄瓜。 Direct 生黄瓜 is possible Mandarin outside the frozen 生的+food pattern; this is a selected-construction correction and must not be treated as a universal grammatical ban.",
+        "field": "payload.common_mistakes[0]",
+        "id": "AUTH-e000615-speaking-1-r1",
+        "next_action": "Independent review should decide whether this scope-only correction is pedagogically adequate; if not, use a bounded new revision with a genuine cookedness-sense error.",
+        "revision": 1,
+        "severity": "review_required"
+      }
     },
     {
       "issue_id": "LEXICAL-e000616",
@@ -855,81 +1141,6 @@
       "entry_id": "e000700",
       "reason": "unresolved_lexical_objective",
       "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
-    },
-    {
-      "issue_id": "MISSING-e000611",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000611",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000612",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000612",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000613",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000613",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000614",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000614",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000615",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000615",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
     },
     {
       "issue_id": "MISSING-e000616",
@@ -2207,62 +2418,100 @@
       "next_action": "Screen objective, author five records, validate, then run any required independent audit."
     },
     {
-      "issue_id": "REVIEW-e000603",
+      "issue_id": "REPAIR-e000606-listening-total-scope-r2",
       "priority": 1,
-      "status": "pending",
-      "entry_id": "e000603",
-      "bindings": {
-        "a-000603-listening-001": {
-          "revision": 1,
-          "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2"
-        },
-        "a-000603-reading-001": {
-          "revision": 1,
-          "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be"
-        },
-        "a-000603-speaking-001": {
-          "revision": 1,
-          "content_sha256": "6c5785b0ba2471c2f59ff0f4a8fd28e9782647d78ef2cdced78f42c617592e19"
-        },
-        "a-000603-writing-001": {
-          "revision": 1,
-          "content_sha256": "37df3a14c61c0bbe05ccd1a1f0f963ba6dcbe0c0274cff73634148967f4fe194"
-        },
-        "a-000603-introduction-001": {
-          "revision": 1,
-          "content_sha256": "ed67c0ce06d459cfa8f9af5ad83c982e76a7dd7ad7302b1a48b026edc427f94c"
-        }
-      },
-      "next_action": "Fresh independent blind-before-reveal starter audit."
+      "status": "pending_independent_case_review",
+      "entry_id": "e000606",
+      "evidence": {
+        "asset_id": "a-000606-listening-001",
+        "content_sha256": "204b96efa09eff99a06e2f8c96003301d9e4205ed3c1b8bdb61f0940bf6cb53c",
+        "evidence": "The 共 objective overlaps with ordinary total readings of bare numerals. Verify that the repaired matched two-visit records actually test summed versus distributive/partial scope.",
+        "field": "payload.questions[0]",
+        "id": "REPAIR-e000606-listening-total-scope-r2",
+        "next_action": "Fresh independent review of this exact repaired revision; quarantine if unresolved after this one repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "REVIEW-e000605",
+      "issue_id": "REPAIR-e000606-reading-total-scope-r2",
       "priority": 1,
-      "status": "pending",
-      "entry_id": "e000605",
-      "bindings": {
-        "a-000605-listening-001": {
-          "revision": 1,
-          "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6"
-        },
-        "a-000605-reading-001": {
-          "revision": 1,
-          "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb"
-        },
-        "a-000605-speaking-001": {
-          "revision": 1,
-          "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397"
-        },
-        "a-000605-writing-001": {
-          "revision": 1,
-          "content_sha256": "7b4792b373abd856da6485d78047f677da0e9e2be0c366f5046b043963fd3f14"
-        },
-        "a-000605-introduction-001": {
-          "revision": 1,
-          "content_sha256": "4448565b83a16f72506df576b88e319bda2cfd67dce22b1ec015601f158aacb0"
-        }
-      },
-      "next_action": "Fresh independent blind-before-reveal starter audit."
+      "status": "pending_independent_case_review",
+      "entry_id": "e000606",
+      "evidence": {
+        "asset_id": "a-000606-reading-001",
+        "content_sha256": "37d82f3588c9806a86bd44fcc0cf686531e26fa1214ce6786b65c89645b32870",
+        "evidence": "The 共 objective overlaps with ordinary total readings of bare numerals. Verify that the repaired matched two-visit records actually test summed versus distributive/partial scope.",
+        "field": "payload.questions[0]",
+        "id": "REPAIR-e000606-reading-total-scope-r2",
+        "next_action": "Fresh independent review of this exact repaired revision; quarantine if unresolved after this one repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "REPAIR-e000608-listening-question-reference-r2",
+      "priority": 1,
+      "status": "resolved_by_current_audit",
+      "entry_id": "e000608",
+      "evidence": {
+        "asset_id": "a-000608-listening-001",
+        "content_sha256": "02f1120cc5f27a77a5ca176e7c6774d6d5ecdbc8987d5cefd8f9fdc144ab3a5b",
+        "evidence": "Chinese 这两次出门 must clearly identify the bookshop/school pair even though the passage also mentions a hospital visit; English names the pair.",
+        "field": "payload.questions[0]",
+        "id": "REPAIR-e000608-listening-question-reference-r2",
+        "next_action": "Fresh independent review of this exact repaired revision; quarantine if unresolved after this one repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "REPAIR-e000608-listening-temporal-scope-r2",
+      "priority": 1,
+      "status": "resolved_by_current_audit",
+      "entry_id": "e000608",
+      "evidence": {
+        "asset_id": "a-000608-listening-001",
+        "content_sha256": "02f1120cc5f27a77a5ca176e7c6774d6d5ecdbc8987d5cefd8f9fdc144ab3a5b",
+        "evidence": "Verify 后来 establishes the tested later relation despite ordinary narrative ordering and the contrary-order suggestion.",
+        "field": "payload.questions[0]",
+        "id": "REPAIR-e000608-listening-temporal-scope-r2",
+        "next_action": "Fresh independent review of this exact repaired revision; quarantine if unresolved after this one repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "REPAIR-e000608-reading-question-reference-r2",
+      "priority": 1,
+      "status": "resolved_by_current_audit",
+      "entry_id": "e000608",
+      "evidence": {
+        "asset_id": "a-000608-reading-001",
+        "content_sha256": "25f93dcc7414b388b6b41d0c8ea4ab9c67b7e44594930763973e2015874aab05",
+        "evidence": "Chinese 这两次出门 must clearly identify the bookshop/school pair even though the passage also mentions a hospital visit; English names the pair.",
+        "field": "payload.questions[0]",
+        "id": "REPAIR-e000608-reading-question-reference-r2",
+        "next_action": "Fresh independent review of this exact repaired revision; quarantine if unresolved after this one repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "REPAIR-e000608-reading-temporal-scope-r2",
+      "priority": 1,
+      "status": "resolved_by_current_audit",
+      "entry_id": "e000608",
+      "evidence": {
+        "asset_id": "a-000608-reading-001",
+        "content_sha256": "25f93dcc7414b388b6b41d0c8ea4ab9c67b7e44594930763973e2015874aab05",
+        "evidence": "Verify 后来 establishes the tested later relation despite ordinary narrative ordering and the contrary-order suggestion.",
+        "field": "payload.questions[0]",
+        "id": "REPAIR-e000608-reading-temporal-scope-r2",
+        "next_action": "Fresh independent review of this exact repaired revision; quarantine if unresolved after this one repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
     },
     {
       "issue_id": "REVIEW-e000606",
@@ -2271,24 +2520,24 @@
       "entry_id": "e000606",
       "bindings": {
         "a-000606-listening-001": {
-          "revision": 1,
-          "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6"
+          "revision": 2,
+          "content_sha256": "204b96efa09eff99a06e2f8c96003301d9e4205ed3c1b8bdb61f0940bf6cb53c"
         },
         "a-000606-reading-001": {
-          "revision": 1,
-          "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae"
+          "revision": 2,
+          "content_sha256": "37d82f3588c9806a86bd44fcc0cf686531e26fa1214ce6786b65c89645b32870"
         },
         "a-000606-speaking-001": {
-          "revision": 1,
-          "content_sha256": "d4f7c48a38ebdb5624bc6ed74e66b529cfacc361948675f3ec05c360a61d44c5"
+          "revision": 2,
+          "content_sha256": "3289bf4e5e54496556e4a7e2d5aabc40cdb939cf692200e9fbf472b79c3f49d4"
         },
         "a-000606-writing-001": {
-          "revision": 1,
-          "content_sha256": "ad49168bf792b1cb1fdf078ceea467d5f9701f13c0f768465912a0aea51a20c6"
+          "revision": 2,
+          "content_sha256": "e647a7e023f090231c73fd9ec0af596f43161618624e32a3e278c853a02d171b"
         },
         "a-000606-introduction-001": {
-          "revision": 1,
-          "content_sha256": "195dcc3cf9d9735a138097001873e7e3bcfcce06e441351fa10be161a9611471"
+          "revision": 2,
+          "content_sha256": "05c99200ecd1ed813e2a36d15872390798a0a5139182561cb94f8e10a6e54ad3"
         }
       },
       "next_action": "Fresh independent blind-before-reveal starter audit."
@@ -2300,53 +2549,140 @@
       "entry_id": "e000607",
       "bindings": {
         "a-000607-listening-001": {
-          "revision": 1,
-          "content_sha256": "4af98a91288a0d7a5a62d186a016037dc484420f268bdd5c88d8d6570e842510"
+          "revision": 2,
+          "content_sha256": "9a95b60aa3744aa5e9ffd2abb543d3b7679da183cfcb640d11a22d78524ce29b"
         },
         "a-000607-reading-001": {
-          "revision": 1,
-          "content_sha256": "30e8de5323c85f10b3a3b46e755d31897939fed1a55b98712da32f65c64d0bdb"
+          "revision": 2,
+          "content_sha256": "26394abc1a1a834a03da587d2be170fbafb1077ad6806537ca5c696a7e2104be"
         },
         "a-000607-speaking-001": {
-          "revision": 1,
-          "content_sha256": "2e016bea8d41937cf9f36de25c8e77b203c3301532fd9bc9f72c5eddbfe2ac4f"
+          "revision": 2,
+          "content_sha256": "234e52aa66a72bdb4d7ae62aa75764a7f0f80e131b7d790bf6d67f84515d16fa"
         },
         "a-000607-writing-001": {
-          "revision": 1,
-          "content_sha256": "a196dbb3f98d93e9d1b59937c8e5c27fd310e444821c2aa9430945f3f0780429"
+          "revision": 2,
+          "content_sha256": "cb83ac984b294d461e0c6a3df46a5dc192a20df22c68ca8b00f43757e255c3df"
         },
         "a-000607-introduction-001": {
-          "revision": 1,
-          "content_sha256": "aceeb62fb58092e79bcc2711170e3f68ea672fc11633baeab4b62216fa3063a3"
+          "revision": 2,
+          "content_sha256": "83d249b2396c1683a1fc8875f417822b9d5fadc806fd34e5abf28631c1a20bef"
         }
       },
       "next_action": "Fresh independent blind-before-reveal starter audit."
     },
     {
-      "issue_id": "REVIEW-e000608",
+      "issue_id": "REVIEW-e000611",
       "priority": 1,
       "status": "pending",
-      "entry_id": "e000608",
+      "entry_id": "e000611",
       "bindings": {
-        "a-000608-listening-001": {
+        "a-000611-listening-001": {
           "revision": 1,
-          "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354"
+          "content_sha256": "0034896d026474124b27ebc0e73509863dd738e79cb77074d3a6e7c5fa570d82"
         },
-        "a-000608-reading-001": {
+        "a-000611-reading-001": {
           "revision": 1,
-          "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6"
+          "content_sha256": "2265f2430ff78fa4f00dc1a53368de05f12b9631bd8bee1cd83f231097fb27f8"
         },
-        "a-000608-speaking-001": {
+        "a-000611-speaking-001": {
           "revision": 1,
-          "content_sha256": "87b5fe22f6a07ede3b97bd6fc43b91cdd655d6b5426669dccca45647581ad257"
+          "content_sha256": "4eb20247d74a03fa1cf745301ef4558ce8f43d9a5c1f3f711a412dda84f2a467"
         },
-        "a-000608-writing-001": {
+        "a-000611-writing-001": {
           "revision": 1,
-          "content_sha256": "8c4af6eb67a0e57c7f1d54f5d7dc182ad91b77580c0b6e58d5a1bed708b15877"
+          "content_sha256": "bd82e771660a8da44fd766a1f3d01eba4eefaf594aa93381392b4350de5ba6ca"
         },
-        "a-000608-introduction-001": {
+        "a-000611-introduction-001": {
           "revision": 1,
-          "content_sha256": "619d494bd5166ec065e6c425a3c5b239708dd8a6b092048ea9f6e6ef98d72c19"
+          "content_sha256": "d557a707c40a5cf0b562128003fc84f343a01c4930e708381a342881f5e7b750"
+        }
+      },
+      "next_action": "Fresh independent blind-before-reveal starter audit."
+    },
+    {
+      "issue_id": "REVIEW-e000612",
+      "priority": 1,
+      "status": "pending",
+      "entry_id": "e000612",
+      "bindings": {
+        "a-000612-listening-001": {
+          "revision": 1,
+          "content_sha256": "c6e073d09feb43c333ebb755d1735db939c669272f1dc4b999c7075e5994b312"
+        },
+        "a-000612-reading-001": {
+          "revision": 1,
+          "content_sha256": "098871a56aa42d9996ea42cf5ac413c1106b9f830b932bcd60022f25f0c70c3d"
+        },
+        "a-000612-speaking-001": {
+          "revision": 1,
+          "content_sha256": "ab40b2f3287a5429c2e7a0d286847094a61ea584ed702bf6d844f166f8e06248"
+        },
+        "a-000612-writing-001": {
+          "revision": 1,
+          "content_sha256": "e31619a18e17bc3283dc2a9b911cef2a75a4035e6a0a6c0fd2b75628954963f6"
+        },
+        "a-000612-introduction-001": {
+          "revision": 1,
+          "content_sha256": "aed2c90bf0b447de370a637e120b3cd3b8eac3c81990226722b2e74c287f0c15"
+        }
+      },
+      "next_action": "Fresh independent blind-before-reveal starter audit."
+    },
+    {
+      "issue_id": "REVIEW-e000613",
+      "priority": 1,
+      "status": "pending",
+      "entry_id": "e000613",
+      "bindings": {
+        "a-000613-listening-001": {
+          "revision": 1,
+          "content_sha256": "74b6d007a896724531219c387f1cfc79bb6f92288b28eefa606068c23f5907fd"
+        },
+        "a-000613-reading-001": {
+          "revision": 1,
+          "content_sha256": "a9bb87e2427289bcb2a47af0dfa809c30baef28c3ac53a94fa7f66cbfd9058ec"
+        },
+        "a-000613-speaking-001": {
+          "revision": 1,
+          "content_sha256": "54bd67ec84664ead18cc46b7355d8d62ee4941c31997d3f5b77c62aad2d1de9d"
+        },
+        "a-000613-writing-001": {
+          "revision": 1,
+          "content_sha256": "f322da33d093a5d3ba467ea7d54743287f5bc61d0c623e2d5d02204e617396ac"
+        },
+        "a-000613-introduction-001": {
+          "revision": 1,
+          "content_sha256": "3885d03c304560fa490baae53f0f65d0097515c4b3f2e6a693748c33ba74bb3a"
+        }
+      },
+      "next_action": "Fresh independent blind-before-reveal starter audit."
+    },
+    {
+      "issue_id": "REVIEW-e000615",
+      "priority": 1,
+      "status": "pending",
+      "entry_id": "e000615",
+      "bindings": {
+        "a-000615-listening-001": {
+          "revision": 2,
+          "content_sha256": "d6a2310d97efc9fa4bf8d73954e72a7cb58510cdc5ac2f4d58c3cf9d3236326b"
+        },
+        "a-000615-reading-001": {
+          "revision": 2,
+          "content_sha256": "8a4d53ebdea06f5a7d43c7ce0c6e11fbc7d88ecc98570f8dcd0c6a50b04a8734"
+        },
+        "a-000615-speaking-001": {
+          "revision": 2,
+          "content_sha256": "711d2d7db7e203256d0bf4a86005e3e6a7d6d39565d328db4f8d0c8dd6d3cc1b"
+        },
+        "a-000615-writing-001": {
+          "revision": 2,
+          "content_sha256": "7689fa68bf2885e80be9a9eb47a4c2447dad064a9aea639ff1b6faab1641319f"
+        },
+        "a-000615-introduction-001": {
+          "revision": 2,
+          "content_sha256": "49c8c34fc0db6f8e1f36c856fa3415efdfaf8efaf0f4ce35e6d4bfc382d0c0d7"
         }
       },
       "next_action": "Fresh independent blind-before-reveal starter audit."
@@ -2354,7 +2690,7 @@
     {
       "issue_id": "TARGET-DEPENDENCY-e000603-listening-r1",
       "priority": 1,
-      "status": "pending_independent_case_review",
+      "status": "resolved_by_current_audit",
       "entry_id": "e000603",
       "evidence": {
         "asset_id": "a-000603-listening-001",
@@ -2370,7 +2706,7 @@
     {
       "issue_id": "TARGET-DEPENDENCY-e000603-reading-r1",
       "priority": 1,
-      "status": "pending_independent_case_review",
+      "status": "resolved_by_current_audit",
       "entry_id": "e000603",
       "evidence": {
         "asset_id": "a-000603-reading-001",
@@ -2386,7 +2722,7 @@
     {
       "issue_id": "TARGET-DEPENDENCY-e000605-listening-r1",
       "priority": 1,
-      "status": "pending_independent_case_review",
+      "status": "resolved_by_current_audit",
       "entry_id": "e000605",
       "evidence": {
         "asset_id": "a-000605-listening-001",
@@ -2402,7 +2738,7 @@
     {
       "issue_id": "TARGET-DEPENDENCY-e000605-reading-r1",
       "priority": 1,
-      "status": "pending_independent_case_review",
+      "status": "resolved_by_current_audit",
       "entry_id": "e000605",
       "evidence": {
         "asset_id": "a-000605-reading-001",
@@ -2421,14 +2757,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000606-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000606-listening-reading-gloss",
         "asset_id": "a-000606-listening-001",
-        "revision": 1,
         "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6",
-        "severity": "minor",
-        "field": "tokens[25].gloss; glossed_exceptions; payload.translation_en",
         "evidence": "In 老师下午来教室看书, 看 is glossed look at; view and the translation says see the books. The ordinary contextual reading of 看书 is read books; no checking/inspecting context is supplied.",
-        "recommended_next_action": "Use read for 看 in 看书 and align the sentence translation with reading, or explicitly author a viewing/checking context. Keep contextual annotations and gloss exceptions synchronized."
+        "field": "tokens[25].gloss; glossed_exceptions; payload.translation_en",
+        "finding_id": "AUD-606-610-v2-e000606-listening-reading-gloss",
+        "recommended_next_action": "Use read for 看 in 看书 and align the sentence translation with reading, or explicitly author a viewing/checking context. Keep contextual annotations and gloss exceptions synchronized.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2437,14 +2773,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000606-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000606-reading-reading-gloss",
         "asset_id": "a-000606-reading-001",
-        "revision": 1,
         "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae",
-        "severity": "minor",
-        "field": "tokens[25].gloss; glossed_exceptions; payload.translation_en",
         "evidence": "In 老师下午来教室看书, 看 is glossed look at; view and the translation says see the books. The ordinary contextual reading of 看书 is read books; no checking/inspecting context is supplied.",
-        "recommended_next_action": "Use read for 看 in 看书 and align the sentence translation with reading, or explicitly author a viewing/checking context. Keep contextual annotations and gloss exceptions synchronized."
+        "field": "tokens[25].gloss; glossed_exceptions; payload.translation_en",
+        "finding_id": "AUD-606-610-v2-e000606-reading-reading-gloss",
+        "recommended_next_action": "Use read for 看 in 看书 and align the sentence translation with reading, or explicitly author a viewing/checking context. Keep contextual annotations and gloss exceptions synchronized.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2453,14 +2789,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000608-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000608-listening-reading-gloss",
         "asset_id": "a-000608-listening-001",
-        "revision": 1,
         "content_sha256": "8bb7ef33188356c8c6bd2e2bc477d40adbd7f1113e1f99bd1d512c14a807d354",
-        "severity": "minor",
-        "field": "tokens; glossed_exceptions",
         "evidence": "In 我下午在教室看书, 看 is glossed look at; view although translation_en correctly says I read in the classroom.",
-        "recommended_next_action": "Change the contextual 看 gloss to read (a book) in text tokens and corresponding glossed exception."
+        "field": "tokens; glossed_exceptions",
+        "finding_id": "AUD-606-610-v2-e000608-listening-reading-gloss",
+        "recommended_next_action": "Change the contextual 看 gloss to read (a book) in text tokens and corresponding glossed exception.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2469,14 +2805,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000608-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000608-reading-reading-gloss",
         "asset_id": "a-000608-reading-001",
-        "revision": 1,
         "content_sha256": "6ff18d5fa4f11495bcba52065160bd6093956c11ae8c51887afb9b5d845ab8e6",
-        "severity": "minor",
-        "field": "tokens; glossed_exceptions",
         "evidence": "In 我下午在教室看书, 看 is glossed look at; view although translation_en correctly says I read in the classroom.",
-        "recommended_next_action": "Change the contextual 看 gloss to read (a book) in text tokens and corresponding glossed exception."
+        "field": "tokens; glossed_exceptions",
+        "finding_id": "AUD-606-610-v2-e000608-reading-reading-gloss",
+        "recommended_next_action": "Change the contextual 看 gloss to read (a book) in text tokens and corresponding glossed exception.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2485,14 +2821,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000608-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000608-speaking-past-sequence-wording",
         "asset_id": "a-000608-speaking-001",
-        "revision": 1,
         "content_sha256": "87b5fe22f6a07ede3b97bd6fc43b91cdd655d6b5426669dccca45647581ad257",
-        "severity": "minor",
-        "field": "payload.scenario.zh; field_annotations[payload.scenario.zh]",
         "evidence": "昨天你去医院看朋友，再回家休息 uses bare 再 to report an already completed later past event. The intended English is yesterday went...then went..., for which 然后 or 后来 is more natural.",
-        "recommended_next_action": "Use a natural retrospective link such as 然后回家休息 in the scenario and regenerate its field annotation."
+        "field": "payload.scenario.zh; field_annotations[payload.scenario.zh]",
+        "finding_id": "AUD-606-610-v2-e000608-speaking-past-sequence-wording",
+        "recommended_next_action": "Use a natural retrospective link such as 然后回家休息 in the scenario and regenerate its field annotation.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2501,14 +2837,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000608-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000608-speaking-visit-gloss",
         "asset_id": "a-000608-speaking-001",
-        "revision": 1,
         "content_sha256": "87b5fe22f6a07ede3b97bd6fc43b91cdd655d6b5426669dccca45647581ad257",
-        "severity": "minor",
-        "field": "tokens; field_annotations[payload.scenario.zh]; field_annotations[payload.example_response.zh]; glossed_exceptions",
         "evidence": "去医院看朋友 means visit a friend in hospital, but every relevant 看 annotation is look at; view. The example English correctly uses visit.",
-        "recommended_next_action": "Gloss 看 as visit in the hospital/friend contexts, retaining look at/view only in other appropriate contexts."
+        "field": "tokens; field_annotations[payload.scenario.zh]; field_annotations[payload.example_response.zh]; glossed_exceptions",
+        "finding_id": "AUD-606-610-v2-e000608-speaking-visit-gloss",
+        "recommended_next_action": "Gloss 看 as visit in the hospital/friend contexts, retaining look at/view only in other appropriate contexts.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2517,14 +2853,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000608-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000608-writing-past-sequence-wording",
         "asset_id": "a-000608-writing-001",
-        "revision": 1,
         "content_sha256": "8c4af6eb67a0e57c7f1d54f5d7dc182ad91b77580c0b6e58d5a1bed708b15877",
-        "severity": "minor",
-        "field": "payload.task.zh; field_annotations[payload.task.zh]",
         "evidence": "The task establishes 昨天 but then reports 你再去书店门口买面包 as the completed second event. Bare 再 makes the sequence sound planned/repeated rather than a retrospective report.",
-        "recommended_next_action": "Replace the completed-event link with 然后 or another natural past-sequence wording and update its field annotation."
+        "field": "payload.task.zh; field_annotations[payload.task.zh]",
+        "finding_id": "AUD-606-610-v2-e000608-writing-past-sequence-wording",
+        "recommended_next_action": "Replace the completed-event link with 然后 or another natural past-sequence wording and update its field annotation.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2533,14 +2869,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000609-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000609-listening-additive-hai-gloss",
         "asset_id": "a-000609-listening-001",
-        "revision": 1,
         "content_sha256": "342156c7d42c6df1d0ed0644ca7d496385da577fc77fdf3c5a1f9302a83895e0",
-        "severity": "minor",
-        "field": "tokens; glossed_exceptions",
         "evidence": "The first 还 in 旁边还有一位男士 is additive also, but its contextual gloss is still. The later 朋友还没有来 correctly has still.",
-        "recommended_next_action": "Give the additive occurrence the contextual gloss also and preserve still for 还没有来; synchronize the corresponding glossed exception occurrence."
+        "field": "tokens; glossed_exceptions",
+        "finding_id": "AUD-606-610-v2-e000609-listening-additive-hai-gloss",
+        "recommended_next_action": "Give the additive occurrence the contextual gloss also and preserve still for 还没有来; synchronize the corresponding glossed exception occurrence.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2549,14 +2885,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000609-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000609-reading-additive-hai-gloss",
         "asset_id": "a-000609-reading-001",
-        "revision": 1,
         "content_sha256": "2d1d6bcfaa433fb44b4449314d25d35430eeb1db15a44b116015a9710ac4ea04",
-        "severity": "minor",
-        "field": "tokens; glossed_exceptions",
         "evidence": "The first 还 in 旁边还有一位男士 is additive also, but its contextual gloss is still. The later 朋友还没有来 correctly has still.",
-        "recommended_next_action": "Give the additive occurrence the contextual gloss also and preserve still for 还没有来; synchronize the corresponding glossed exception occurrence."
+        "field": "tokens; glossed_exceptions",
+        "finding_id": "AUD-606-610-v2-e000609-reading-additive-hai-gloss",
+        "recommended_next_action": "Give the additive occurrence the contextual gloss also and preserve still for 还没有来; synchronize the corresponding glossed exception occurrence.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2565,14 +2901,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000610-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000610-listening-distractor-strength",
         "asset_id": "a-000610-listening-001",
-        "revision": 1,
         "content_sha256": "10d1101643355d710791404c9bcde05a4c9fabdaf4e66805c8a995d144a89fab",
-        "severity": "minor",
-        "field": "payload.questions[0].options",
         "evidence": "The meal-time decision strongly cues the relevant domain, while the alternatives are his friend’s name and water he bought, neither discussed as requested information. The correct A remains lexically supported by 意见, but the distractors provide weak discrimination.",
-        "recommended_next_action": "On a later refinement, replace distractors with plausible competing information types in the same decision context while retaining one uniquely supported opinion answer; fresh blind-answer any revised question."
+        "field": "payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000610-listening-distractor-strength",
+        "recommended_next_action": "On a later refinement, replace distractors with plausible competing information types in the same decision context while retaining one uniquely supported opinion answer; fresh blind-answer any revised question.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2581,14 +2917,14 @@
       "status": "open_for_later_editorial_pass",
       "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-610-v2/e000610-report.json",
       "evidence": {
-        "finding_id": "AUD-606-610-v2-e000610-reading-distractor-strength",
         "asset_id": "a-000610-reading-001",
-        "revision": 1,
         "content_sha256": "e1668b82b1f0e1136ba43791f14e09ae4be9b34a1ec954d0e7e3611e023a28f0",
-        "severity": "minor",
-        "field": "payload.questions[0].options",
         "evidence": "The meal-time decision strongly cues the relevant domain, while the alternatives are his friend’s name and water he bought, neither discussed as requested information. The correct A remains lexically supported by 意见, but the distractors provide weak discrimination.",
-        "recommended_next_action": "On a later refinement, replace distractors with plausible competing information types in the same decision context while retaining one uniquely supported opinion answer; fresh blind-answer any revised question."
+        "field": "payload.questions[0].options",
+        "finding_id": "AUD-606-610-v2-e000610-reading-distractor-strength",
+        "recommended_next_action": "On a later refinement, replace distractors with plausible competing information types in the same decision context while retaining one uniquely supported opinion answer; fresh blind-answer any revised question.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2678,6 +3014,39 @@
       }
     },
     {
+      "issue_id": "MIN-1c6aa01bf0d2",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000608-report.json",
+      "evidence": {
+        "asset_id": "a-000608-listening-001",
+        "content_sha256": "02f1120cc5f27a77a5ca176e7c6774d6d5ecdbc8987d5cefd8f9fdc144ab3a5b",
+        "evidence": "没有 in 没有说明先去哪里 is glossed does not have (the requested book).",
+        "field": "field_annotations[path=payload.questions[0].options[2].text.zh].tokens[0]",
+        "id": "AUD-608-listening-negative-verb-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "Here 没有 negates 说明: the account does not state the order. The requested-book qualifier is unrelated residue. This is an incorrect provisional support gloss, not a different target reading or key; retain as a concrete limited-scope annotation finding.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-1f0f0e8c3c4b",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-614-615-v2/e000615-report.json",
+      "evidence": {
+        "asset_id": "a-000615-listening-001",
+        "content_sha256": "430d962b91598944a39e72925a7ce87d3c0ea2ab34eb80bde51639cec9af13b2",
+        "evidence": "Chinese options A 土豆已经做熟。 and C 土豆已经坏。 are comprehensible but read clipped without final 了. The English preparation-state question is also cumbersome, although its intended question is clear. Neither issue changes the unique B key.",
+        "field": "payload.questions[0].options",
+        "id": "AUD-e000615-listening-option-naturalness-r1",
+        "next_action": "In a future editorial revision use 土豆已经做熟了。 and 土豆已经坏了。 and simplify the English question, preserving the cooked/uncooked/spoiled distinction.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-214f0db50711",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -2693,6 +3062,104 @@
         "id": "AUD-602r2-605-v2-e000602-L01",
         "next_action": "Use a family-at-school scenario label in both languages and update its annotated support; do not disclose Dad’s occupation in the label.",
         "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-3968828cb8fb",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000607-report.json",
+      "evidence": {
+        "asset_id": "a-000607-reading-001",
+        "content_sha256": "26394abc1a1a834a03da587d2be170fbafb1077ad6806537ca5c696a7e2104be",
+        "evidence": "有 in 我有时间 and 也有时间 is glossed there is; there are (existence).",
+        "field": "tokens / glossed_exceptions",
+        "id": "AUD-607-reading-have-time-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "The first-person clause means have time; the scaffold should use possessive have rather than an existential English clause. This support-gloss error does not change 别人 reference, the key or its evidence.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-4a809d500361",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-614-615-v2/e000615-report.json",
+      "evidence": {
+        "asset_id": "a-000615-reading-001",
+        "content_sha256": "f8192eb9048392e0222920a21ffe226c47b4d78c488ef21d3b76dceb282f1567",
+        "evidence": "Chinese options A 土豆已经做熟。 and C 土豆已经坏。 are comprehensible but read clipped without final 了. The English preparation-state question is also cumbersome, although its intended question is clear. Neither issue changes the unique B key.",
+        "field": "payload.questions[0].options",
+        "id": "AUD-e000615-reading-option-naturalness-r1",
+        "next_action": "In a future editorial revision use 土豆已经做熟了。 and 土豆已经坏了。 and simplify the English question, preserving the cooked/uncooked/spoiled distinction.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-52b5d6ff45c9",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000606-report.json",
+      "evidence": {
+        "asset_id": "a-000606-listening-001",
+        "content_sha256": "204b96efa09eff99a06e2f8c96003301d9e4205ed3c1b8bdb61f0940bf6cb53c",
+        "evidence": "和 in 和同学一起看书 is glossed and.",
+        "field": "tokens / glossed_exceptions",
+        "id": "AUD-606-listening-with-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "In this comitative use, with is more precise. The target total scope and question are unaffected.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-5f62bf078540",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000608-report.json",
+      "evidence": {
+        "asset_id": "a-000608-reading-001",
+        "content_sha256": "25f93dcc7414b388b6b41d0c8ea4ab9c67b7e44594930763973e2015874aab05",
+        "evidence": "关于这两次出门，哪项理解正确？",
+        "field": "payload.questions[0].prompt.zh",
+        "id": "AUD-608-reading-question-pair-wording-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "Name 去书店和去学校 in Chinese for closer bilingual equivalence. The passage has three destinations and need not describe two separate departures from home, but the options and sister's question identify the intended pair uniquely, so this is not key ambiguity.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-65102f5ee9da",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-603-605-r2-v2/e000603-report.json",
+      "evidence": {
+        "action": "In a later editorial revision, gloss 要 here as intend to / will or want to. Current interpretation and elicited task remain clear.",
+        "asset_id": "a-000603-speaking-001",
+        "content_sha256": "91c5f10df106e55ecdbf681a8c3571f22547a0a56b5b553d6884ddda42827875",
+        "evidence": "我要用笔记录时间。 glosses 要 as need to; here it expresses the speaker's intention, matching English I will.",
+        "field": "tokens[1].gloss; glossed_exceptions for 要",
+        "id": "MINOR-AUD-603-r2-SPEAK-YAO",
+        "revision": 2
+      }
+    },
+    {
+      "issue_id": "MIN-66eb05874329",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000603-report.json",
+      "evidence": {
+        "asset_id": "a-000603-introduction-001",
+        "content_sha256": "ed67c0ce06d459cfa8f9af5ad83c982e76a7dd7ad7302b1a48b026edc427f94c",
+        "evidence": "电话号码 is segmented 电话 + 号码, but 电话 is glossed phone number and 号码 number. The full phrase translation is correct; the first segment duplicates the number component.",
+        "field": "tokens[id=a-000603-introduction-001-t5].gloss; field_annotations[path=payload.example.zh].tokens[surface=电话].gloss; glossed_exceptions[surface=电话].gloss",
+        "id": "ANN-e000603-introduction-telephone-r1",
+        "next_action": "Gloss 电话 as telephone/phone in both annotated occurrences and matching exception, or use an appropriately reviewed whole-compound segmentation.",
+        "revision": 1,
         "severity": "minor"
       }
     },
@@ -2715,6 +3182,40 @@
       }
     },
     {
+      "issue_id": "MIN-90a0db5b20c7",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000608-report.json",
+      "evidence": {
+        "asset_id": "a-000608-listening-001",
+        "content_sha256": "02f1120cc5f27a77a5ca176e7c6774d6d5ecdbc8987d5cefd8f9fdc144ab3a5b",
+        "evidence": "关于这两次出门，哪项理解正确？",
+        "field": "payload.questions[0].prompt.zh",
+        "id": "AUD-608-listening-question-pair-wording-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "Name 去书店和去学校 in Chinese for closer bilingual equivalence. The passage has three destinations and need not describe two separate departures from home, but the options and sister's question identify the intended pair uniquely, so this is not key ambiguity.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-93248866c6b4",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000608-report.json",
+      "evidence": {
+        "asset_id": "a-000608-listening-001",
+        "content_sha256": "02f1120cc5f27a77a5ca176e7c6774d6d5ecdbc8987d5cefd8f9fdc144ab3a5b",
+        "evidence": "的 in 你是先去学校，然后去书店的吗 is glossed links a modifier or possessor to the following noun.",
+        "field": "tokens / glossed_exceptions",
+        "id": "AUD-608-listening-focus-construction-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "This is the 是...的 focus construction in a question, not an attributive 的 before a noun. 是 glossed is; are is also over-generic for this construction. The question asks about sequence and remains understandable; the relevant assertion and target are in the narrator's answer.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-94fc4046ead8",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -2734,6 +3235,23 @@
       }
     },
     {
+      "issue_id": "MIN-95c31ad22474",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000608-report.json",
+      "evidence": {
+        "asset_id": "a-000608-reading-001",
+        "content_sha256": "25f93dcc7414b388b6b41d0c8ea4ab9c67b7e44594930763973e2015874aab05",
+        "evidence": "没有 in 没有说明先去哪里 is glossed does not have (the requested book).",
+        "field": "field_annotations[path=payload.questions[0].options[2].text.zh].tokens[0]",
+        "id": "AUD-608-reading-negative-verb-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "Here 没有 negates 说明: the account does not state the order. The requested-book qualifier is unrelated residue. This is an incorrect provisional support gloss, not a different target reading or key; retain as a concrete limited-scope annotation finding.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-9d6521fef7df",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -2748,6 +3266,22 @@
         ],
         "id": "AUD-602r2-605-v2-e000605-R02",
         "next_action": "Change the contextual gloss to with in the passage token and matching exception.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-9e82ca4c3775",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-614-615-v2/e000615-report.json",
+      "evidence": {
+        "asset_id": "a-000615-speaking-001",
+        "content_sha256": "f00a66bb8af19745bdf9005a6e572f2564a4504ad5bc947f5db99af29ec2c21c",
+        "evidence": "English goal explicitly says “using 生的 before the food”; Chinese goal only says 说你想吃什么。 The Chinese scenario does supply 生的黄瓜. The hidden correction changes the valid direct form 我想吃生黄瓜。 to the requested selected form 我想吃生的黄瓜。; its contextual gloss explicitly limits the omission to the selected construction.",
+        "field": "payload.goal.zh; payload.common_mistakes[0]",
+        "id": "AUD-e000615-speaking-scope-cue-r1",
+        "next_action": "Add the explicit 生的 cue to the Chinese goal and make clear in feedback that the correction enforces this exercise’s chosen form, rather than prohibiting grammatical direct 生+food combinations.",
         "revision": 1,
         "severity": "minor"
       }
@@ -2773,6 +3307,89 @@
       }
     },
     {
+      "issue_id": "MIN-a3e530d95bf0",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000606-report.json",
+      "evidence": {
+        "asset_id": "a-000606-reading-001",
+        "content_sha256": "37d82f3588c9806a86bd44fcc0cf686531e26fa1214ce6786b65c89645b32870",
+        "evidence": "和 in 和同学一起看书 is glossed and.",
+        "field": "tokens / glossed_exceptions",
+        "id": "AUD-606-reading-with-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "In this comitative use, with is more precise. The target total scope and question are unaffected.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-ac284b7feb24",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000603-report.json",
+      "evidence": {
+        "asset_id": "a-000603-reading-001",
+        "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be",
+        "evidence": "In 不会迟到, 会 is predictive/modal (will), but the provisional support gloss says can (learned ability). This wrongly suggests a learned skill.",
+        "field": "tokens[id=a-000603-reading-001-t41].gloss; glossed_exceptions[surface=会].gloss",
+        "id": "ANN-e000603-reading-hui-r1",
+        "next_action": "On the bounded repair, change this occurrence and its matching exception to a contextual will/be likely to gloss; retain hui4 and the token binding.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-bbb3a6abda88",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-speaking-001",
+        "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397",
+        "evidence": "在 in 你在读小说 marks an ongoing action, but its provisional gloss is at. The complete scenario translation is correct.",
+        "field": "field_annotations[path=payload.scenario.zh].tokens[id=a-000605-speaking-001-field1-t2].gloss",
+        "id": "ANN-e000605-speaking-progressive-zai-r1",
+        "next_action": "Use a contextual progressive-action gloss for this occurrence; retain zai4.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-bcbbfa6ccd91",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000608-report.json",
+      "evidence": {
+        "asset_id": "a-000608-reading-001",
+        "content_sha256": "25f93dcc7414b388b6b41d0c8ea4ab9c67b7e44594930763973e2015874aab05",
+        "evidence": "的 in 你是先去学校，然后去书店的吗 is glossed links a modifier or possessor to the following noun.",
+        "field": "tokens / glossed_exceptions",
+        "id": "AUD-608-reading-focus-construction-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "This is the 是...的 focus construction in a question, not an attributive 的 before a noun. 是 glossed is; are is also over-generic for this construction. The question asks about sequence and remains understandable; the relevant assertion and target are in the narrator's answer.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-c7a1b4f825f3",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-606-608-r2-v2/e000607-report.json",
+      "evidence": {
+        "asset_id": "a-000607-listening-001",
+        "content_sha256": "9a95b60aa3744aa5e9ffd2abb543d3b7679da183cfcb640d11a22d78524ce29b",
+        "evidence": "有 in 我有时间 and 也有时间 is glossed there is; there are (existence).",
+        "field": "tokens / glossed_exceptions",
+        "id": "AUD-607-listening-have-time-gloss-r2",
+        "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
+        "rationale": "The first-person clause means have time; the scaffold should use possessive have rather than an existential English clause. This support-gloss error does not change 别人 reference, the key or its evidence.",
+        "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-c9dc1fcfffaa",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -2789,6 +3406,38 @@
         "finding": "The intended unknown is what the homework is, but 不知道作业 is compressed and less natural than the English cue. The surrounding goal and hidden response make the task recoverable.",
         "revision": 1,
         "suggested_repair": "Use 你不知道今天的作业是什么。小王知道。 and refresh annotations."
+      }
+    },
+    {
+      "issue_id": "MIN-d56c38083981",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-listening-001",
+        "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+        "evidence": "The English scenario describes a reader introducing a novel, while 读读小说的介绍 instructs the learner to read an introduction. This is especially awkward on the listening record, although its actual listening instruction is explicit and correct.",
+        "field": "payload.scenario.zh; field_annotations[path=payload.scenario.zh]",
+        "id": "BILINGUAL-e000605-listening-scenario-r1",
+        "next_action": "Use a neutral Chinese scenario description matching A reader introduces a novel, such as 一位读者介绍一本小说。, and refresh its contextual annotations.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-d76203f3cc85",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-reading-001",
+        "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+        "evidence": "In 也想和朋友说说这个故事, 和 means with, but the provisional support gloss is and.",
+        "field": "tokens[id=a-000605-reading-001-t45].gloss; glossed_exceptions[surface=和].gloss",
+        "id": "ANN-e000605-reading-he-r1",
+        "next_action": "Change this occurrence and matching exception to with during the bounded repair.",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -2932,6 +3581,37 @@
       }
     },
     {
+      "issue_id": "MIN-e912fe456a35",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-603-605-r2-v2/e000605-report.json",
+      "evidence": {
+        "action": "In a later editorial revision, make Chinese expectations explicitly require the target expression and a specific reason.",
+        "asset_id": "a-000605-writing-001",
+        "content_sha256": "a038a7658cb974e38c4a3f29fe4e9fd14b384a0b2f5831ec3f30fe71465fe9d4",
+        "evidence": "English asks for the target construction and a specific relevant reason; Chinese 写出事情和原因 is less explicit. Task, target_construction and rubric still state the required target and reason.",
+        "field": "payload.expectations.zh",
+        "id": "MINOR-AUD-e000605-r2-WRITE-EXPECTATIONS",
+        "revision": 2
+      }
+    },
+    {
+      "issue_id": "MIN-ea08dcd64c3b",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-listening-001",
+        "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+        "evidence": "In 也想和朋友说说这个故事, 和 means with, but the provisional support gloss is and.",
+        "field": "tokens[id=a-000605-listening-001-t45].gloss; glossed_exceptions[surface=和].gloss",
+        "id": "ANN-e000605-listening-he-r1",
+        "next_action": "Change this occurrence and matching exception to with during the bounded repair.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-ec22c2e09aa1",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -2946,6 +3626,38 @@
         ],
         "id": "AUD-602r2-605-v2-e000605-S01",
         "next_action": "Align the Chinese goal, for example 说出小李是小说里的人物，再说说她的特点。, and update annotated support.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-ed52c9218ae4",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000603-report.json",
+      "evidence": {
+        "asset_id": "a-000603-listening-001",
+        "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2",
+        "evidence": "In 不会迟到, 会 is predictive/modal (will), but the provisional support gloss says can (learned ability). This wrongly suggests a learned skill.",
+        "field": "tokens[id=a-000603-listening-001-t41].gloss; glossed_exceptions[surface=会].gloss",
+        "id": "ANN-e000603-listening-hui-r1",
+        "next_action": "On the bounded repair, change this occurrence and its matching exception to a contextual will/be likely to gloss; retain hui4 and the token binding.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-edd2911d4735",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-reading-001",
+        "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+        "evidence": "The English scenario describes a reader introducing a novel, while 读读小说的介绍 instructs the learner to read an introduction. This is especially awkward on the listening record, although its actual listening instruction is explicit and correct.",
+        "field": "payload.scenario.zh; field_annotations[path=payload.scenario.zh]",
+        "id": "BILINGUAL-e000605-reading-scenario-r1",
+        "next_action": "Use a neutral Chinese scenario description matching A reader introduces a novel, such as 一位读者介绍一本小说。, and refresh its contextual annotations.",
         "revision": 1,
         "severity": "minor"
       }
@@ -2987,6 +3699,37 @@
         "next_action": "Make the Chinese scenario a description matching the English, suitable for both modes; update its support, including the noun gloss if 介绍 remains.",
         "revision": 1,
         "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-f53f3619a315",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-TARGET-603-605-v2/e000605-report.json",
+      "evidence": {
+        "asset_id": "a-000605-speaking-001",
+        "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397",
+        "evidence": "The English goal asks to identify Xiaoli as a character in the novel and describe her; 介绍小李和小说 only says introduce Xiaoli and the novel. The scenario and opening still make a usable identification task, so this does not block the rehearsal.",
+        "field": "payload.goal.zh",
+        "id": "BILINGUAL-e000605-speaking-goal-r1",
+        "next_action": "Align the Chinese goal with the English, for example 说说小李是小说里的人物，再介绍她的特点。 Refresh the corresponding field annotations when revised.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-fc894d66ffc8",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-603-605-r2-v2/e000603-report.json",
+      "evidence": {
+        "action": "In a later editorial revision, make Chinese expectations explicitly require the target expression and a specific reason.",
+        "asset_id": "a-000603-writing-001",
+        "content_sha256": "09f473397ac5924097c258231da26c3849cd9138d48848c5750ee8e31a6b6eae",
+        "evidence": "English asks for the target construction and a specific relevant reason; Chinese 写出事情和原因 is less explicit. Task, target_construction and rubric still state the required target and reason.",
+        "field": "payload.expectations.zh",
+        "id": "MINOR-AUD-e000603-r2-WRITE-EXPECTATIONS",
+        "revision": 2
       }
     },
     {
@@ -3159,6 +3902,80 @@
         "Map the traditional-form candidate 意見 to supported sense and pronunciation records before alternate-form approval.",
         "Any pronunciation alternatives require separately pinned evidence; the source-exact yi4 jian4 is the only reading selected here.",
         "Whole-entry sense inventory and homograph review remain unresolved."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000611",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000611",
+      "objective_sha256": "1b1336fc0176a099193268e5dd25d10c69a5da205191603f4db251c3e68dae8d",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "Other objects and constructions under the source glosses to implement, to execute, and to run remain unadjudicated; the glosses overlap and do not establish a frozen set of distinct senses.",
+        "Uses with orders, rules, legal procedures, or computer programs, passive and aspectual constructions, and differences from neighboring action verbs require later lexical/construction work.",
+        "The traditional candidate 執行 with source pinyin zhi2 xing2 remains unmapped and is not approved as an interchangeable variant.",
+        "Any additional readings, homograph distinctions, register distribution, and the whole-entry inventory remain unresolved."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000612",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000612",
+      "objective_sha256": "6e576498e00cc9acc57d5e4de831ec85a839c6b17eea8755ea3ace5aae5a4e47",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "Other physical-height referents and attributive, copular, or measure-bearing superlative constructions remain outside the chosen building-subject predicate pattern.",
+        "Abstract or scalar highest uses, including levels and amounts, and the source supreme (court etc) candidate remain unadjudicated.",
+        "Further comparisons, ties, broader superlative syntax, any additional readings, and the whole-entry inventory remain unresolved. The source has no distinct alternate-script candidate for this form."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000613",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000613",
+      "objective_sha256": "b9a75cf787274e821538b1fe16fd993a3337835983988fc2939dc6ee1c5bf539",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "The source mechanism; gear, machine-operated, and stratagem; scheme; intrigue; plot; trick candidates remain unadjudicated.",
+        "Broader institutional uses grouped under office; agency; organ; organization; establishment; institution; body, including non-government referents, remain to be delimited; grouped English glosses are not seven finalized senses.",
+        "Attributive constructions, institution names, classifiers, and uses outside the selected 在机关工作 pattern require later construction work.",
+        "The traditional candidate 機關 with source pinyin ji1 guan1 remains unmapped and unapproved as an interchangeable variant; any further readings, homograph distinctions, and whole-entry inventory remain unresolved."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000614",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000614",
+      "objective_sha256": "da145c798c32af2f0f06f9721e7438c90c9e38d9c064427b34453ee84f6be787",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "The separate source row 水 水 [Shui3] /surname Shui/Shui ethnic group/ (SHA-256 c0539a42759ebe0d54dcf24516763b5cee148e3f0035dacc2e39e1a037ed662a) remains distinct and unadjudicated; its capitalized pinyin is not silently merged with shui3.",
+        "The lowercase-row candidates (after a name) ... River; to swim (used mostly in 会水 and 水性); (coll.) lacking in substance; shoddy; (bound form) additional cost; extra income; and classifier for washings of a garment remain unadjudicated.",
+        "Water in other uses, container/measure phrases, compounds, modifying constructions, and contextual tone realization remain outside this selected bare-object pattern.",
+        "Whole-entry sense inventory, homograph treatment, and any further readings or variant mappings remain unresolved; the selected source row has no distinct alternate-script candidate."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000615",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000615",
+      "objective_sha256": "589d3ed15e0dfdb107cf67251196df375050ac1c6da2c555bb9bd6bc89b267e0",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "The source group to grow; to give birth; to produce; to be born, and the candidates to arise; to occur, to light (a fire), to live; to be alive, and life remain unadjudicated.",
+        "Within the source raw; uncooked; unprocessed group, unprocessed non-food materials and other culinary construction boundaries remain outside this food-only objective.",
+        "The source unfamiliar; strange candidate and bound forms student; person engaged in a field, male role in traditional opera, life; lifetime, means of livelihood, very; intensely (as in 生疼), and in a forced manner (as in 生拉硬拽) remain unadjudicated.",
+        "Predicative food uses, direct compounds, lexicalized food names, degree/aspect distinctions, any additional readings or variants, and the whole-entry inventory remain unresolved; the source has no distinct alternate-script candidate."
       ],
       "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
     }

@@ -1,0 +1,179 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-TARGET-603-605-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T07:47:56.077115+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "entry_id": "e000603",
+  "reveal_sha256": "db5b163dd4610b7c58923064ec26ad83d9cc5f0c65ccdeed7ca68243b5f39682",
+  "bindings": {
+    "a-000603-listening-001": {
+      "revision": 1,
+      "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2"
+    },
+    "a-000603-reading-001": {
+      "revision": 1,
+      "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be"
+    },
+    "a-000603-speaking-001": {
+      "revision": 1,
+      "content_sha256": "6c5785b0ba2471c2f59ff0f4a8fd28e9782647d78ef2cdced78f42c617592e19"
+    },
+    "a-000603-writing-001": {
+      "revision": 1,
+      "content_sha256": "37df3a14c61c0bbe05ccd1a1f0f963ba6dcbe0c0274cff73634148967f4fe194"
+    },
+    "a-000603-introduction-001": {
+      "revision": 1,
+      "content_sha256": "ed67c0ce06d459cfa8f9af5ad83c982e76a7dd7ad7302b1a48b026edc427f94c"
+    }
+  },
+  "flags_sha256": "64f1ca625b6294585ff4790c1a8f6822ef9e65454ad0670ad743ca27816b4f21",
+  "decisions": [
+    {
+      "asset_id": "a-000603-listening-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "TARGET-DEPENDENCY-e000603-listening-r1",
+          "asset_id": "a-000603-listening-001",
+          "revision": 1,
+          "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2",
+          "field": "payload.questions[0]",
+          "severity": "blocking",
+          "evidence": "This is a real answer shortcut, beyond grammatical optionality. In 我用笔在本子上记录时间，朋友写地点, the narrator is assigned 时间 and the friend 地点. A and B contain exactly the same target verb, so their decisive contrast is only 地点 versus 时间; C introduces an unsupported name. A learner can align the narrator with 时间, match B, and infer writing from pen/notebook without knowing what 记录 means. Blind B is unambiguous and keyed correctly, but that does not establish target-meaning dependence.",
+          "next_action": "One bounded receptive redesign, shared by listening and reading: keep the frozen transitive written-information sense, 50–70 Han length and a clear written-note setting, but make the options discriminate the action/meaning of 记录 while holding the information constant. Do not independently reveal the correct action through an explicit pen-in-notebook paraphrase plus object matching. For example, supply paper/pen as available context, use 记录 as the decisive action, and contrast preserving the same information in writing with merely asking or forgetting it. Regenerate the key, exact evidence, bilingual question, annotations and duration; increment revisions through the released helper and obtain a fresh blind-before-reveal review."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000603-reading-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "TARGET-DEPENDENCY-e000603-reading-r1",
+          "asset_id": "a-000603-reading-001",
+          "revision": 1,
+          "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be",
+          "field": "payload.questions[0]",
+          "severity": "blocking",
+          "evidence": "This is a real answer shortcut, beyond grammatical optionality. In 我用笔在本子上记录时间，朋友写地点, the narrator is assigned 时间 and the friend 地点. A and B contain exactly the same target verb, so their decisive contrast is only 地点 versus 时间; C introduces an unsupported name. A learner can align the narrator with 时间, match B, and infer writing from pen/notebook without knowing what 记录 means. Blind B is unambiguous and keyed correctly, but that does not establish target-meaning dependence.",
+          "next_action": "One bounded receptive redesign, shared by listening and reading: keep the frozen transitive written-information sense, 50–70 Han length and a clear written-note setting, but make the options discriminate the action/meaning of 记录 while holding the information constant. Do not independently reveal the correct action through an explicit pen-in-notebook paraphrase plus object matching. For example, supply paper/pen as available context, use 记录 as the decisive action, and contrast preserving the same information in writing with merely asking or forgetting it. Regenerate the key, exact evidence, bilingual question, annotations and duration; increment revisions through the released helper and obtain a fresh blind-before-reveal review."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000603-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000603-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000603-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_adjudications": [
+    {
+      "flag_id": "TARGET-DEPENDENCY-e000603-listening-r1",
+      "asset_id": "a-000603-listening-001",
+      "revision": 1,
+      "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2",
+      "outcome": "blocking_unresolved",
+      "rationale": "This is a real answer shortcut, beyond grammatical optionality. In 我用笔在本子上记录时间，朋友写地点, the narrator is assigned 时间 and the friend 地点. A and B contain exactly the same target verb, so their decisive contrast is only 地点 versus 时间; C introduces an unsupported name. A learner can align the narrator with 时间, match B, and infer writing from pen/notebook without knowing what 记录 means. Blind B is unambiguous and keyed correctly, but that does not establish target-meaning dependence.",
+      "next_action": "One bounded receptive redesign, shared by listening and reading: keep the frozen transitive written-information sense, 50–70 Han length and a clear written-note setting, but make the options discriminate the action/meaning of 记录 while holding the information constant. Do not independently reveal the correct action through an explicit pen-in-notebook paraphrase plus object matching. For example, supply paper/pen as available context, use 记录 as the decisive action, and contrast preserving the same information in writing with merely asking or forgetting it. Regenerate the key, exact evidence, bilingual question, annotations and duration; increment revisions through the released helper and obtain a fresh blind-before-reveal review."
+    },
+    {
+      "flag_id": "TARGET-DEPENDENCY-e000603-reading-r1",
+      "asset_id": "a-000603-reading-001",
+      "revision": 1,
+      "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be",
+      "outcome": "blocking_unresolved",
+      "rationale": "This is a real answer shortcut, beyond grammatical optionality. In 我用笔在本子上记录时间，朋友写地点, the narrator is assigned 时间 and the friend 地点. A and B contain exactly the same target verb, so their decisive contrast is only 地点 versus 时间; C introduces an unsupported name. A learner can align the narrator with 时间, match B, and infer writing from pen/notebook without knowing what 记录 means. Blind B is unambiguous and keyed correctly, but that does not establish target-meaning dependence.",
+      "next_action": "One bounded receptive redesign, shared by listening and reading: keep the frozen transitive written-information sense, 50–70 Han length and a clear written-note setting, but make the options discriminate the action/meaning of 记录 while holding the information constant. Do not independently reveal the correct action through an explicit pen-in-notebook paraphrase plus object matching. For example, supply paper/pen as available context, use 记录 as the decisive action, and contrast preserving the same information in writing with merely asking or forgetting it. Regenerate the key, exact evidence, bilingual question, annotations and duration; increment revisions through the released helper and obtain a fresh blind-before-reveal review."
+    }
+  ],
+  "minor_findings": [
+    {
+      "id": "ANN-e000603-listening-hui-r1",
+      "asset_id": "a-000603-listening-001",
+      "revision": 1,
+      "content_sha256": "01adccbfdfd96896573a8ca5daa0a6811dd562ced02f07e285b8af726d0d7ca2",
+      "field": "tokens[id=a-000603-listening-001-t41].gloss; glossed_exceptions[surface=会].gloss",
+      "severity": "minor",
+      "evidence": "In 不会迟到, 会 is predictive/modal (will), but the provisional support gloss says can (learned ability). This wrongly suggests a learned skill.",
+      "next_action": "On the bounded repair, change this occurrence and its matching exception to a contextual will/be likely to gloss; retain hui4 and the token binding."
+    },
+    {
+      "id": "ANN-e000603-reading-hui-r1",
+      "asset_id": "a-000603-reading-001",
+      "revision": 1,
+      "content_sha256": "2178c8f68899ee95027c0a810cf097a7f1f767a8ea4067dddc113097c01589be",
+      "field": "tokens[id=a-000603-reading-001-t41].gloss; glossed_exceptions[surface=会].gloss",
+      "severity": "minor",
+      "evidence": "In 不会迟到, 会 is predictive/modal (will), but the provisional support gloss says can (learned ability). This wrongly suggests a learned skill.",
+      "next_action": "On the bounded repair, change this occurrence and its matching exception to a contextual will/be likely to gloss; retain hui4 and the token binding."
+    },
+    {
+      "id": "ANN-e000603-introduction-telephone-r1",
+      "asset_id": "a-000603-introduction-001",
+      "revision": 1,
+      "content_sha256": "ed67c0ce06d459cfa8f9af5ad83c982e76a7dd7ad7302b1a48b026edc427f94c",
+      "field": "tokens[id=a-000603-introduction-001-t5].gloss; field_annotations[path=payload.example.zh].tokens[surface=电话].gloss; glossed_exceptions[surface=电话].gloss",
+      "severity": "minor",
+      "evidence": "电话号码 is segmented 电话 + 号码, but 电话 is glossed phone number and 号码 number. The full phrase translation is correct; the first segment duplicates the number component.",
+      "next_action": "Gloss 电话 as telephone/phone in both annotated occurrences and matching exception, or use an appropriately reviewed whole-compound segmentation."
+    }
+  ],
+  "assessment": {
+    "target_meaning_reading_and_usage": "The selected objective is source-supported; all five records use 记录 ji4 lu4 as a transitive verb for writing information down, with information after the verb. The introduction correctly notes that writing is the selected setting rather than a universal medium requirement.",
+    "natural_mandarin": "Pass at the starter level: natural, coherent Mandarin in the passages, examples and responses. The deliberately malformed common-mistake examples are explicitly paired with appropriate corrections. Minor scenario/goal wording improvements, where present, are separately bound.",
+    "bilingual_equivalence": "Pass for the semantic passage, options, question, example/reference and main task. Minor supplementary scenario/goal differences are separately bound; none changes the defensible key or makes the speaking/writing task impossible.",
+    "receptive_key_evidence_and_distractors": {
+      "blind_answers": [
+        {
+          "asset_id": "a-000603-listening-001",
+          "question_id": "q1",
+          "answer": "B"
+        },
+        {
+          "asset_id": "a-000603-reading-001",
+          "question_id": "q1",
+          "answer": "B"
+        }
+      ],
+      "all_blind_answers_match_keys": true,
+      "ambiguity": "No genuine key ambiguity: B is explicitly supported in both modalities.",
+      "exact_evidence": "Both UTF-16 half-open evidence spans reproduce their evidence_quote exactly.",
+      "target_dependency": "This is a real answer shortcut, beyond grammatical optionality. In 我用笔在本子上记录时间，朋友写地点, the narrator is assigned 时间 and the friend 地点. A and B contain exactly the same target verb, so their decisive contrast is only 地点 versus 时间; C introduces an unsupported name. A learner can align the narrator with 时间, match B, and infer writing from pen/notebook without knowing what 记录 means. Blind B is unambiguous and keyed correctly, but that does not establish target-meaning dependence."
+    },
+    "introduction_leakage": "The introduction uses a telephone number, while receptive, speaking and writing settings use activity time/place, medical appointment time, and bookshop address respectively. It teaches the construction without giving the practice answer.",
+    "speaking_self_containment_and_correction": "The appointment scenario supplies doctor, tomorrow morning at nine, hospital and paper/pen. Goal and proactive opening elicit a written-note intention without needing another module. The hidden response uses 记录时间; 时间记录 is corrected to 记录时间. reference_visibility is post_submission_only and completion_protocol is rehearsal_only.",
+    "writing_reason_and_rubric": "The bookshop-address task supplies the referent and explicitly requests why it will be recorded; the hidden forgetting reason is coherent and alternative situation-specific reasons are allowed.",
+    "writing_scoring_and_visibility": "Separate content and target-usage 0–2 guidance is present. A missing reason scores content 0, a thin reason content 1, and a specific relevant reason content 2. Reference and feedback visibility are post_submission_only.",
+    "contextual_annotation_review": "Target surface, reading and selected sense checked in body and annotated learner fields. Support annotations inspected for obvious contextual errors; bounded minor findings recorded. This does not grant comprehensive independent annotation approval.",
+    "shared_receptive_family": "Reading repeats listening text and question, shares its content_family_id, and names listening in adaptation_of. These are adaptations with shared exposure, not independent fresh assessments.",
+    "script_lengths": "Listening and reading each have 60 Han characters; duration 20 seconds at 180 Han/minute. Listening has one narrator, a matching turn, delivery notes and audio_status not_produced."
+  },
+  "verification": {
+    "standalone_reveal_identity": "AUD-TARGET-603-605-v2",
+    "reveal_matches_exact_current_bundle_and_saved_answers": true,
+    "mechanical_errors": [],
+    "blind_answers_persisted_before_reveal": true,
+    "blinding_breach": false
+  },
+  "limitations": [
+    "Bounded five-record starter audit and explicit flagged-case adjudication only.",
+    "No full annotation, whole-entry lexical, human, publication, application-compatibility or audio approval.",
+    "Blocking flag IDs remain unresolved until a bounded repair and actual independent recheck; prior approvals do not override this report."
+  ]
+}

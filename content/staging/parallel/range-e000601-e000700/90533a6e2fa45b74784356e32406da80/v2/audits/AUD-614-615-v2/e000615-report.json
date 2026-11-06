@@ -1,0 +1,137 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-614-615-v2",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "reviewed_at": "2026-11-06T08:31:54.687168+00:00",
+  "reveal_sha256": "dc38d8f3480e4a41c3678f27a7fa49fa02d9696ec0106643b531b0d6f5d38da7",
+  "bindings": {
+    "a-000615-listening-001": {
+      "revision": 1,
+      "content_sha256": "430d962b91598944a39e72925a7ce87d3c0ea2ab34eb80bde51639cec9af13b2"
+    },
+    "a-000615-reading-001": {
+      "revision": 1,
+      "content_sha256": "f8192eb9048392e0222920a21ffe226c47b4d78c488ef21d3b76dceb282f1567"
+    },
+    "a-000615-speaking-001": {
+      "revision": 1,
+      "content_sha256": "f00a66bb8af19745bdf9005a6e572f2564a4504ad5bc947f5db99af29ec2c21c"
+    },
+    "a-000615-writing-001": {
+      "revision": 1,
+      "content_sha256": "06ecee91abcfb459aab8f8496d654729e0396ac1710b6c42e6b2f26ff926f46d"
+    },
+    "a-000615-introduction-001": {
+      "revision": 1,
+      "content_sha256": "728e28aa45929f22697f02dd66f43e269a74ee17ab6dd74fd0f4ab9b21746781"
+    }
+  },
+  "flags_sha256": "c145e67404bd232c8d1a0acbcbfd8296d35fc3aaf082b5c5308540cf363d640c",
+  "decisions": [
+    {
+      "asset_id": "a-000615-listening-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000615-reading-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000615-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000615-writing-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "AUD-e000615-writing-bilingual-target-r1",
+          "asset_id": "a-000615-writing-001",
+          "revision": 1,
+          "content_sha256": "06ecee91abcfb459aab8f8496d654729e0396ac1710b6c42e6b2f26ff926f46d",
+          "field": "payload.task.zh",
+          "severity": "blocking",
+          "evidence": "English explicitly requires “State their condition using 生的 + food noun”; Chinese says “写土豆的状态，说明你为什么先做土豆。” without requiring 生 or 生的. A learner can comply with the Chinese task by writing 土豆还没有做熟 and a reason, yet usage_guidance assigns 0 when the target is absent. The separate Chinese expectations only says 说明原因。",
+          "next_action": "Add the same explicit 生的 + food noun requirement to the Chinese task, retain the reason requirement, and independently recheck the revised productive task."
+        },
+        {
+          "id": "AUD-e000615-writing-family-reuse-r1",
+          "asset_id": "a-000615-writing-001",
+          "revision": 1,
+          "content_sha256": "06ecee91abcfb459aab8f8496d654729e0396ac1710b6c42e6b2f26ff926f46d",
+          "field": "content_family_id",
+          "severity": "blocking",
+          "evidence": "Writing uses f-000615-writing-001 with no adaptation link while reusing the receptive school meal-preparation setting, the same raw potatoes and exact target statement 这是生的土豆。 from f-000615-listening-001. Changing lunch to dinner and adding a reason does not make this materially reused scenario a fresh assessment family.",
+          "next_action": "If intentional, link the materially adapted writing to the receptive family with an explicit adaptation relationship; alternatively author a substantively distinct writing situation. Preserve prior exposure and recheck the new revision."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000615-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000615-speaking-1-r1"
+  ],
+  "flag_resolutions": [
+    {
+      "flag_id": "AUTH-e000615-speaking-1-r1",
+      "asset_id": "a-000615-speaking-001",
+      "revision": 1,
+      "content_sha256": "f00a66bb8af19745bdf9005a6e572f2564a4504ad5bc947f5db99af29ec2c21c",
+      "decision": "pass_with_minor_scope_clarification",
+      "rationale": "Direct 生黄瓜 can be grammatical Mandarin. This exercise explicitly requests 生的 before the food in its English goal, and the annotation of 生黄瓜 says “missing 的 in the selected construction”. On those exact bytes the correction is adequate as selected-form practice and does not assert a universal grammar ban. The Chinese scenario already gives 生的黄瓜, preserving a target cue. The retained minor finding requests equivalent explicit Chinese goal wording and clearer feedback scope; it does not require the learner to accept a false meaning or unsafe recommendation."
+    }
+  ],
+  "minor_findings": [
+    {
+      "id": "AUD-e000615-listening-option-naturalness-r1",
+      "asset_id": "a-000615-listening-001",
+      "revision": 1,
+      "content_sha256": "430d962b91598944a39e72925a7ce87d3c0ea2ab34eb80bde51639cec9af13b2",
+      "field": "payload.questions[0].options",
+      "severity": "minor",
+      "evidence": "Chinese options A 土豆已经做熟。 and C 土豆已经坏。 are comprehensible but read clipped without final 了. The English preparation-state question is also cumbersome, although its intended question is clear. Neither issue changes the unique B key.",
+      "next_action": "In a future editorial revision use 土豆已经做熟了。 and 土豆已经坏了。 and simplify the English question, preserving the cooked/uncooked/spoiled distinction."
+    },
+    {
+      "id": "AUD-e000615-reading-option-naturalness-r1",
+      "asset_id": "a-000615-reading-001",
+      "revision": 1,
+      "content_sha256": "f8192eb9048392e0222920a21ffe226c47b4d78c488ef21d3b76dceb282f1567",
+      "field": "payload.questions[0].options",
+      "severity": "minor",
+      "evidence": "Chinese options A 土豆已经做熟。 and C 土豆已经坏。 are comprehensible but read clipped without final 了. The English preparation-state question is also cumbersome, although its intended question is clear. Neither issue changes the unique B key.",
+      "next_action": "In a future editorial revision use 土豆已经做熟了。 and 土豆已经坏了。 and simplify the English question, preserving the cooked/uncooked/spoiled distinction."
+    },
+    {
+      "id": "AUD-e000615-speaking-scope-cue-r1",
+      "asset_id": "a-000615-speaking-001",
+      "revision": 1,
+      "content_sha256": "f00a66bb8af19745bdf9005a6e572f2564a4504ad5bc947f5db99af29ec2c21c",
+      "field": "payload.goal.zh; payload.common_mistakes[0]",
+      "severity": "minor",
+      "evidence": "English goal explicitly says “using 生的 before the food”; Chinese goal only says 说你想吃什么。 The Chinese scenario does supply 生的黄瓜. The hidden correction changes the valid direct form 我想吃生黄瓜。 to the requested selected form 我想吃生的黄瓜。; its contextual gloss explicitly limits the omission to the selected construction.",
+      "next_action": "Add the explicit 生的 cue to the Chinese goal and make clear in feedback that the correction enforces this exercise’s chosen form, rather than prohibiting grammatical direct 生+food combinations."
+    }
+  ],
+  "blinding_breaches": [],
+  "limitations": [
+    "Bounded starter sample audit only; no full annotation review, human approval, publication approval, or mastery claim."
+  ],
+  "assessment_notes": {
+    "receptive": "Independent saved answers are B/B, matching unique declared keys. Exact UTF-16 evidence is 这是生的土豆。 The alternatives keep potatoes constant and distinguish cooked, not yet cooked and spoiled without repeating 生 in the keyed option. School lunch preparation and later making lunch provide a plausible context but do not logically establish whether these particular potatoes are cooked; 生 supplies the tested distinction. No safety inference or health recommendation is required.",
+    "objective_and_annotations": "sheng1 is the correct source reading. 生 is separately mapped and glossed raw/uncooked in the selected attributive 生的+food noun construction, including inside 这是生的土豆; the outer 是 does not turn 生 itself into an excluded bare predicative adjective use. Main and Chinese-field token readings and contextual glosses were inspected. Rawness is distinguished from spoilage, freshness and safety.",
+    "introduction": "Raw carrots for guests at home is natural, includes pinyin and accurate English translation, and teaches the narrow sense without revealing the school-potato facts. The usage note expressly avoids an inference about whether raw food should be eaten.",
+    "speaking": "Ordering salad with a stated preference for raw cucumber is a self-contained rehearsal situation, distinct from the introduction and writing. The opening, goal and hidden example elicit the chosen sense. Direct 生黄瓜 in the hidden mistake is valid outside the chosen pattern, but the recorded annotation and English goal make the correction task-specific; see the exact flag resolution and retained minor bilingual/scope clarification.",
+    "writing": "Both languages require a reason, and the rubric correctly separates content 0–2 from target usage 0–2, with missing reason content 0 and thin stated reason at most 1. Reference and feedback are hidden. The reference supplies a preference-based reason, classmates wanting cooked potatoes, rather than treating rawness as danger. Its Mandarin is usable. However the Chinese learner task lacks the English target-form constraint, and the situation is materially reused from L/R under an unlinked family, producing the two writing blockers.",
+    "families_and_bilingual_fields": "Listening and reading have identical passages/questions, a shared receptive family and explicit adaptation_of. Introduction, restaurant speaking and school-kitchen writing differ from one another. The writing versus receptive school-potato reuse requires a family relationship. Other bilingual fields preserve the tested meaning; minor option wording and the speaking cue difference are retained separately."
+  }
+}

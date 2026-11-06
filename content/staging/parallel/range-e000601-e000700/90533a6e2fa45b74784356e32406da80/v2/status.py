@@ -10,9 +10,11 @@ def main():
  ledger=s.read(R/'ledger.json');bundles=[s.read(p) for p in sorted((R/'current').glob('*.json'))]
  report=s.delivery_report(bundles,ledger['audit_seed']);write(R/'report.json',report)
  current={b['objective']['entry_id']:b for b in bundles}
- unique=set();passing=set();findings=[]
- for p in sorted((R/'audits').glob('*/*-report.json')):
-  review=s.read(p)
+ unique=set();passing=set();findings=[];review_decisions=0
+ recorded={(a['report']['reviewer_identity'],b['objective']['entry_id']):a['report'] for b in bundles for a in b['audits']}
+ for (reviewer,eid),review in sorted(recorded.items()):
+  p=R/'audits'/reviewer/f'{eid}-report.json'
+  review_decisions+=len(review['decisions'])
   for d in review['decisions']:
    binding=review['bindings'][d['asset_id']];key=(d['asset_id'],binding['revision'],binding['content_sha256']);unique.add(key)
    if d['decision']=='pass' and not d['blocking_findings']:passing.add(key)
@@ -40,7 +42,13 @@ def main():
   categories[category].append(e)
  counts={k:len(v) for k,v in categories.items()};assert sum(counts.values())==100
  write(R/'assignment-forms.json',[{'entry_id':e['id'],'form':e['canonical_form'],'current_state':next(k for k,v in categories.items() if e['id'] in v)} for e in s.inputs()['entries']])
+ current_revisions={(asset,binding['revision'],binding['content_sha256']) for b in bundles for asset,binding in s.bindings(b).items()}
+ all_revisions=set(current_revisions)
+ for b in bundles:
+  for h in b['history']:
+   for a in h['assets']:all_revisions.add((a['id'],a['revision'],s.common.content_hash(a)))
  stat={'as_of':now.isoformat(),'elapsed_seconds':(now-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
+ stat.update(authored_asset_revisions_including_predecessors=len(all_revisions),retained_predecessor_asset_revisions=len(all_revisions-current_revisions),current_assets_actually_audited=len(unique & current_revisions),actual_recorded_review_decisions=review_decisions)
  write(R/'status.json',stat);write(R/'improvement-queue.json',{'as_of':now.isoformat(),'items':sorted(findings,key=lambda f:(f['priority'],f['issue_id']))})
  print(json.dumps({k:v for k,v in stat.items() if k!='entry_ids'},ensure_ascii=False))
 if __name__=='__main__':main()
