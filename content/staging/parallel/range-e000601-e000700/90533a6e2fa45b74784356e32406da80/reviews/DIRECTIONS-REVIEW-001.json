@@ -1,0 +1,330 @@
+{
+  "report_id": "DIRECTIONS-REVIEW-001",
+  "scope": "pre_authoring_shared_listening_directions_compatibility",
+  "reviewer_identity": "/root/review_starter_directions",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "actual_model_note": "Actual model identity is not exposed to this reviewer; no inference from requested route.",
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T04:41:44.482811+00:00",
+  "release_commit": "8817996795452ceff95ad17c5be56f6708c402ff",
+  "profile": "mandarin-starter-1.0.0",
+  "release_id": "mandarin-starter-20261106-v1",
+  "assignment_id": "range-e000601-e000700",
+  "run_id": "90533a6e2fa45b74784356e32406da80",
+  "independence": {
+    "independent_of_lexical_author": "/root/lex_601_605",
+    "lexical_author_work_accessed": false,
+    "lesson_assets_accessed": false,
+    "author_answers_accessed": false,
+    "subagents_spawned": false
+  },
+  "decision": "blocking_shared_directions_contradiction",
+  "severity": "blocking",
+  "finding": {
+    "field": "listening.instructions",
+    "summary": "Every otherwise compliant starter listening record under this release must contain exactly one question while its mandatory bilingual directions instruct the learner to answer three questions.",
+    "mandatory_listening_instructions": {
+      "zh": "听录音，回答三个问题。",
+      "en": "Listen to the recording and answer the three questions."
+    },
+    "component_id": "directions-listening-001",
+    "component_revision": 1,
+    "component_sha256_declared": "29cd2ed12bd0db8055931d504481a021cee00bd17da0d80e910f7dea761117ea",
+    "reuse_boundary": "Reuse verbatim only for this modality and three-question format. Context fit still reviewed with each asset. This component does not approve passages/questions or imply learner mastery.",
+    "learner_effect": "The directions create a false expectation of two additional questions and misdescribe the exercise in both Chinese and English. A/B/C are three answer options to one question; they are not three questions.",
+    "affected_scope": "All listening records authored to this immutable starter profile, independent of lexical objective, passage, key, or author. The 100 assigned entries are potentially dependent; this report asserts no authored-record count.",
+    "limited_consequence": "An affected listening record cannot be claimed free of blocking findings. A complete usable starter pack requires all five records and no remaining blocking finding. This is not a judgment of lexical objectives, other module content, or whole-bank correctness."
+  },
+  "evidence": [
+    {
+      "path": "content/production/starter/README.md",
+      "lines": {
+        "start": 79,
+        "end": 79
+      },
+      "claim": "Semantic input must reuse the exact reviewed component value for the modality; component provenance remains unchanged."
+    },
+    {
+      "path": "content/production/starter/README.md",
+      "lines": {
+        "start": 93,
+        "end": 93
+      },
+      "claim": "Starter profile expressly requires exactly one A/B/C receptive question."
+    },
+    {
+      "path": "content/production/starter/profile.json",
+      "lines": {
+        "start": 12,
+        "end": 21
+      },
+      "claim": "Five records, receptive_questions = 1, and only starter-five-v1 is allowed."
+    },
+    {
+      "path": "content/production/starter/templates.json",
+      "lines": {
+        "start": 5,
+        "end": 14
+      },
+      "claim": "The sole released template copies the three-question listening directions."
+    },
+    {
+      "path": "content/production/components/receptive-directions-v1.json",
+      "lines": {
+        "start": 163,
+        "end": 170
+      },
+      "claim": "Listening component directions say 三个问题 / the three questions."
+    },
+    {
+      "path": "content/production/components/receptive-directions-v1.json",
+      "lines": {
+        "start": 176,
+        "end": 190
+      },
+      "claim": "Existing component review provenance belongs to its original source asset and does not establish starter context fit."
+    },
+    {
+      "path": "content/production/components/receptive-directions-v1.json",
+      "lines": {
+        "start": 281,
+        "end": 283
+      },
+      "claim": "Listening reuse is explicitly restricted to verbatim reuse for this modality and three-question format; context fit remains reviewed per asset."
+    },
+    {
+      "path": "content/production/starter/starter.py",
+      "lines": {
+        "start": 96,
+        "end": 105
+      },
+      "claim": "Job validator admits only the released profile template IDs and requires five allocated types."
+    },
+    {
+      "path": "content/production/starter/starter.py",
+      "lines": {
+        "start": 135,
+        "end": 170
+      },
+      "claim": "Assembler copies semantic instructions and calls validate_bundle before returning a mechanically passed bundle."
+    },
+    {
+      "path": "content/production/starter/starter.py",
+      "lines": {
+        "start": 173,
+        "end": 203
+      },
+      "claim": "validate_bundle replaces only old shared count errors, then explicitly requires one question, A/B/C options, and exact dictionary equality with the matching pinned component value."
+    },
+    {
+      "path": "content/production/starter/starter.py",
+      "lines": {
+        "start": 221,
+        "end": 223
+      },
+      "claim": "Listening and reading must share exact passage/question content and family/adaptation linkage; reading is not an additional question for the listening record."
+    },
+    {
+      "path": "content/production/starter/starter.py",
+      "lines": {
+        "start": 424,
+        "end": 444
+      },
+      "claim": "CLI exposes no alternate directions override and verifies the release before dispatching assembly/validation."
+    },
+    {
+      "path": "content/production/starter/asset.schema.json",
+      "lines": {
+        "start": 98,
+        "end": 114
+      },
+      "claim": "Instructions are a bilingual en/zh object; schema shape alone does not enforce truthful question count."
+    },
+    {
+      "path": "content/production/starter/asset.schema.json",
+      "lines": {
+        "start": 529,
+        "end": 543
+      },
+      "claim": "Listening questions array requires minItems = maxItems = 1."
+    },
+    {
+      "path": "content/production/starter/asset.schema.json",
+      "lines": {
+        "start": 567,
+        "end": 583
+      },
+      "claim": "Each listening question has exactly three options whose IDs are A/B/C."
+    },
+    {
+      "path": "content/production/starter/guide-1.0.md",
+      "lines": {
+        "start": 28,
+        "end": 42
+      },
+      "claim": "Guide requires bilingual learner instructions, one bilingual A/B/C listening question, shared reading adaptation, reviewed directions, self-contained modules, and no blocking finding for usable-pack status."
+    },
+    {
+      "path": "content/production/starter/guide-1.0.md",
+      "lines": {
+        "start": 137,
+        "end": 145
+      },
+      "claim": "Flagged issues need actual decisions; shared template/tool defects require investigation and a central proposal."
+    },
+    {
+      "path": "content/production/starter/guide-1.0.md",
+      "lines": {
+        "start": 161,
+        "end": 170
+      },
+      "claim": "Three questions per exercise and per-conversation schema forks/shared-validator changes are outside the starter pass."
+    },
+    {
+      "path": "content/production/starter/README.md",
+      "lines": {
+        "start": 27,
+        "end": 27
+      },
+      "claim": "A consumed job may not be silently repinned to another release."
+    }
+  ],
+  "verification": {
+    "kind": "read_only_source_and_necessary_condition_checks",
+    "full_asset_or_bundle_validation_performed": false,
+    "synthetic_lesson_or_asset_created": false,
+    "source_bytes_verified_against_release": true,
+    "checks_passed": [
+      "profile receptive_questions equals 1",
+      "only released template is starter-five-v1",
+      "listening schema requires exactly one question",
+      "question schema requires exactly three options",
+      "pinned bilingual directions specify three questions",
+      "component reuse boundary explicitly requires three-question format"
+    ],
+    "necessary_conditions_matrix": [
+      {
+        "candidate": "One question with exact pinned three-question directions",
+        "one_question_requirement": true,
+        "exact_directions_requirement": true,
+        "accurate_directions": false,
+        "satisfies_all": false
+      },
+      {
+        "candidate": "One question with singular or number-neutral accurate directions",
+        "one_question_requirement": true,
+        "exact_directions_requirement": false,
+        "accurate_directions": true,
+        "satisfies_all": false
+      },
+      {
+        "candidate": "Three questions with exact pinned directions",
+        "one_question_requirement": false,
+        "exact_directions_requirement": true,
+        "accurate_directions": true,
+        "satisfies_all": false
+      }
+    ],
+    "test_limit": "This is a compatibility proof from released constraints, not an audit or approval of any asset, lexical objective, answer, annotation, audio, or learner publication."
+  },
+  "supported_workaround": {
+    "exists": false,
+    "reason": "The same starter validation path independently fixes question cardinality at one and instructions at the three-question component value; the sole template supplies the same wording. No released count-aware component selection, substitution, or directions override is present.",
+    "rejected_routes": [
+      {
+        "route": "Change three to one, use number-neutral text, remove a language, or append an explanatory instruction field",
+        "reason": "Any changed instructions object fails exact equality at starter.py:203."
+      },
+      {
+        "route": "Create three questions or disguise three independent questions as one payload item",
+        "reason": "Three array items violate both schema and explicit count gate; disguising three questions violates the semantic one-question requirement."
+      },
+      {
+        "route": "Interpret A/B/C as the three questions",
+        "reason": "The released schema distinguishes one question from its three options."
+      },
+      {
+        "route": "Count the reading adaptation or another module as additional listening questions",
+        "reason": "Each module must be self-contained; reading shares the same single question and is a separate modality."
+      },
+      {
+        "route": "Use another template or a locally altered component/validator/schema",
+        "reason": "No alternate starter template is allowed, and worker changes to central controls or private schema forks are outside scope."
+      },
+      {
+        "route": "Add a contradictory scenario note or assume a renderer will suppress the mandatory directions",
+        "reason": "The original directions remain inaccurate, and no supported starter rendering override is released."
+      }
+    ],
+    "permitted_continuation": "Source inventory and lexical evidence preparation may continue; an honestly deferred/incomplete staging checkpoint is possible. Such a checkpoint does not resolve the directions contradiction or produce a usable five-record starter pack."
+  },
+  "central_correction_dependency": {
+    "owner": "Central release/integration owner; not this reviewer or a run-local author",
+    "required_outcome": "A centrally released and independently reviewed starter-compatible bilingual listening directions component, with truthful one-question wording and an explicit one-question reuse boundary, selected by the starter validator and its released template.",
+    "proposed_text_for_central_review_only": {
+      "zh": "听录音，回答这个问题。",
+      "en": "Listen to the recording and answer the question."
+    },
+    "required_controls": [
+      "Preserve the existing three-question component and its original provenance rather than attributing its review to new wording.",
+      "Version and review the new starter component and its bilingual content/reuse boundary.",
+      "Update the released starter template and exact component selection/pin consistently, retaining the one-question schema and validator requirement.",
+      "Publish and verify an amended immutable release with corresponding dependency hashes and focused compatibility checks; preserve the old consumed release and document any run migration."
+    ],
+    "reviewer_action": "Report only. No component, template, profile, schema, validator, release manifest, ledger, or commit changed."
+  },
+  "source_files": [
+    {
+      "path": "content/production/starter/README.md",
+      "absolute_path": "/workspace/mandarin-starter-601-700-88179967/content/production/starter/README.md",
+      "sha256": "62ab12447108921dc04ee12c061c577d2eb3cdfe2390c9078a35aa489f463e6d",
+      "matches_release_bytes": true
+    },
+    {
+      "path": "content/production/starter/profile.json",
+      "absolute_path": "/workspace/mandarin-starter-601-700-88179967/content/production/starter/profile.json",
+      "sha256": "8c3892f4b0caa7a419c83a18da57ed0d4c48632b65062653b3bfa6e0b190c29b",
+      "matches_release_bytes": true
+    },
+    {
+      "path": "content/production/starter/templates.json",
+      "absolute_path": "/workspace/mandarin-starter-601-700-88179967/content/production/starter/templates.json",
+      "sha256": "6c249ca0706e8bf1b6e44139eabd9bdd54c6d457d4b8bf76486f48813147d07f",
+      "matches_release_bytes": true
+    },
+    {
+      "path": "content/production/components/receptive-directions-v1.json",
+      "absolute_path": "/workspace/mandarin-starter-601-700-88179967/content/production/components/receptive-directions-v1.json",
+      "sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "matches_release_bytes": true
+    },
+    {
+      "path": "content/production/starter/starter.py",
+      "absolute_path": "/workspace/mandarin-starter-601-700-88179967/content/production/starter/starter.py",
+      "sha256": "079894c6bc903f37810660d25ceaedeb2040d19995944982aa2e939e7317b871",
+      "matches_release_bytes": true
+    },
+    {
+      "path": "content/production/starter/asset.schema.json",
+      "absolute_path": "/workspace/mandarin-starter-601-700-88179967/content/production/starter/asset.schema.json",
+      "sha256": "06935d41da654a3e16561c50306f0ec6fd195cc8f656294edf5969c16a197e60",
+      "matches_release_bytes": true
+    },
+    {
+      "path": "content/production/starter/guide-1.0.md",
+      "absolute_path": "/workspace/mandarin-starter-601-700-88179967/content/production/starter/guide-1.0.md",
+      "sha256": "3a2e75805ea0dbde74f848a796a266d796f4280f6ec46cb8ce465e8abcbdea1e",
+      "matches_release_bytes": true
+    }
+  ],
+  "asset_audit": null,
+  "scope_exclusions": [
+    "No lexical author work or author answers read.",
+    "No lesson content authored or reviewed.",
+    "No actual asset ID/revision/content hash available or invented.",
+    "No judgment of reading wording or unrelated components beyond the cited listening dependency.",
+    "No whole-content acceptance/rejection or readiness claim.",
+    "No ledger operations, central edits, commits, or network publication."
+  ]
+}
