@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-06T09:42:10.301720+00:00",
+  "as_of": "2026-11-06T09:46:59.803538+00:00",
   "items": [
     {
       "issue_id": "BLOCK-AUD-601-602-v2-a-000602-introduction-001-1",
@@ -2591,35 +2591,6 @@
       "next_action": "Fresh independent blind-before-reveal starter audit."
     },
     {
-      "issue_id": "REVIEW-e000621",
-      "priority": 1,
-      "status": "pending",
-      "entry_id": "e000621",
-      "bindings": {
-        "a-000621-listening-001": {
-          "revision": 1,
-          "content_sha256": "94695a72b905f361d3f5404435d1211b4290e32254d517f70772461d6da406f5"
-        },
-        "a-000621-reading-001": {
-          "revision": 1,
-          "content_sha256": "85195e60ca5bc7e026beaf00f566fb7d6be03dcda45753213b2a3189a7d89fc0"
-        },
-        "a-000621-speaking-001": {
-          "revision": 1,
-          "content_sha256": "a5aef6d053f45293e8f63f3ea2a4fd0c706285ad71019d515a0d62ece6856e8d"
-        },
-        "a-000621-writing-001": {
-          "revision": 1,
-          "content_sha256": "fc36849f37644318c20dfc460b938c3961f4c1f013e5f73f1c8a04e7aa1df3a9"
-        },
-        "a-000621-introduction-001": {
-          "revision": 1,
-          "content_sha256": "749b45da50b79302c58a1dc30eaf14fded2d454433e3bf39d106214f6495fa74"
-        }
-      },
-      "next_action": "Fresh independent blind-before-reveal starter audit."
-    },
-    {
       "issue_id": "TARGET-DEPENDENCY-e000603-listening-r1",
       "priority": 1,
       "status": "resolved_by_current_audit",
@@ -2976,6 +2947,24 @@
         "finding": "In 介绍家人, 家人 denotes family/family members rather than the independent glosses home + person. In 和大家一起吃饭, 和 is with rather than the supplied and. The full passage translation is correct, so answer validity is unaffected.",
         "revision": 1,
         "suggested_repair": "Annotate 家人 as a contextual family-members unit (jia1 ren2), and use the contextual with gloss for 和 in 和大家一起吃饭."
+      }
+    },
+    {
+      "issue_id": "MIN-15025be0ba92",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-621-v2/e000621-report.json",
+      "evidence": {
+        "asset_id": "a-000621-writing-001",
+        "content_sha256": "fc36849f37644318c20dfc460b938c3961f4c1f013e5f73f1c8a04e7aa1df3a9",
+        "evidence": "target_construction requires a personal study reason introduced with 因为; content 2 rewards the clear study reason and usage 2 rewards subject + 去 + 俄罗斯 without mentioning the connector.",
+        "field": "payload.target_construction; payload.content_guidance; payload.usage_guidance",
+        "finding": "The task specifically requires 因为, but the two rubric dimensions do not state how to score an explicit valid reason expressed without 因为. The core reason and destination requirements are clear, so this is a rubric-calibration improvement.",
+        "id": "AUD-621-v2-M2",
+        "next_action": "In later rubric calibration, explicitly distinguish the country-destination usage score from the requested reason-connector practice form and describe treatment of a clear reason expressed with another valid connector.",
+        "responsible_role": "later_editorial_review",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {
@@ -4131,6 +4120,24 @@
         "revision": 1,
         "severity": "minor",
         "suggestion": "Use asks/invites for this token during later annotation review."
+      }
+    },
+    {
+      "issue_id": "MIN-e3698e65bc62",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-621-v2/e000621-report.json",
+      "evidence": {
+        "asset_id": "a-000621-writing-001",
+        "content_sha256": "fc36849f37644318c20dfc460b938c3961f4c1f013e5f73f1c8a04e7aa1df3a9",
+        "evidence": "给导师写一个学习访问支持申请。",
+        "field": "payload.task.zh",
+        "finding": "The noun chain 学习访问支持申请 is understandable but stiff for a short learner-facing request.",
+        "id": "AUD-621-v2-M1",
+        "next_action": "During later editorial revision, prefer 给导师写一份申请，请求支持你的学习访问。 Preserve the bilingual request, destination and explicit reason requirements; regenerate annotations and obtain the affected recheck.",
+        "responsible_role": "later_editorial_review",
+        "revision": 1,
+        "severity": "minor"
       }
     },
     {

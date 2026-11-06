@@ -3,8 +3,9 @@ import sys,json,hashlib
 from pathlib import Path
 R=Path(__file__).resolve().parent;ROOT=R.parents[5]
 manifest=json.loads((ROOT/sys.argv[1]).read_text())
-for item in manifest['inputs']:
- source=(ROOT/item['checkpoint_path']).resolve();dest=(ROOT/item['original_path']).resolve()
+items=manifest['inputs'] if 'inputs' in manifest else manifest['files']
+for item in items:
+ source=(ROOT/(item['checkpoint_path'] if 'checkpoint_path' in item else item['preserved_path'])).resolve();dest=(ROOT/item['original_path']).resolve()
  if not source.is_relative_to(R) or not dest.is_relative_to(R):raise ValueError('Outside owned run')
  data=source.read_bytes()
  if hashlib.sha256(data).hexdigest()!=item['sha256']:raise ValueError('Checkpoint input hash mismatch')
