@@ -14,12 +14,16 @@ def assemble(start,end=None):
   sem=s.read(ROOT/item['semantic_output']);b=s.assemble(item['objective'],item['job'],sem);e=item['entry_id'];p=R/'bundles'/f'{e}-r1.json';s.save(p,b);shutil.copyfile(p,R/'current'/f'{e}.json')
   results.append({'entry_id':e,'bundle':str(p.relative_to(ROOT)),'file_sha256':s.file_hash(p),'bindings':s.bindings(b),'semantic_sha256':s.file_hash(ROOT/item['semantic_output'])})
  save('validation/'+j+'.json',{'valid':True,'assets':5*len(results),'results':results});ledger_event({'job_id':j,'state':'mechanical_validation_passed','results':results});report()
-def assemble_one(entry,job=None):
+def assemble_one(entry,job=None,selected_source=None,selected_sha256=None):
  start=601+((int(entry[1:])-601)//5)*5;j=job or f'AUTH-{start}-{start+4}-v2';packet=s.read(R/'packets'/f'{j}.json')
  item=next(x for x in packet['items'] if x['entry_id']==entry)
- sem=s.read(ROOT/item['semantic_output']);b=s.assemble(item['objective'],item['job'],sem)
+ source=ROOT/(selected_source or item['semantic_output'])
+ if selected_source:
+  s.require(source.resolve().is_relative_to((ROOT/packet['owned_path']).resolve()),'selected author source outside owned path')
+  s.require(selected_sha256 and s.file_hash(source)==selected_sha256,'selected saved-source hash mismatch')
+ sem=s.read(source);b=s.assemble(item['objective'],item['job'],sem)
  dest=R/'bundles'/f'{entry}-r1.json';s.save(dest,b);shutil.copyfile(dest,R/'current'/f'{entry}.json')
- result={'entry_id':entry,'bundle':str(dest.relative_to(ROOT)),'file_sha256':s.file_hash(dest),'bindings':s.bindings(b),'semantic_sha256':s.file_hash(ROOT/item['semantic_output'])}
+ result={'entry_id':entry,'bundle':str(dest.relative_to(ROOT)),'file_sha256':s.file_hash(dest),'bindings':s.bindings(b),'semantic_source':str(source.relative_to(ROOT)),'semantic_sha256':s.file_hash(source)}
  save('validation/'+j+'-'+entry+'.json',{'valid':True,'assets':5,'result':result});ledger_event({'job_id':j,'state':'mechanical_validation_passed','result':result});report()
 
 def report():
@@ -54,5 +58,5 @@ if __name__=='__main__':
  command=sys.argv[1]
  if command in ('assemble','lexical'):globals()[command](int(sys.argv[2]),int(sys.argv[3]) if len(sys.argv)>3 else None)
  elif command=='report':report()
- elif command=='assemble_one':assemble_one(sys.argv[2],sys.argv[3] if len(sys.argv)>3 else None)
+ elif command=='assemble_one':assemble_one(sys.argv[2],sys.argv[3] if len(sys.argv)>3 else None,sys.argv[4] if len(sys.argv)>4 else None,sys.argv[5] if len(sys.argv)>5 else None)
  else:globals()[command](sys.argv[2].split(','),sys.argv[3])

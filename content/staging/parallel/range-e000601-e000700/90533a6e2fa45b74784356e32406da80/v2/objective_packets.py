@@ -16,9 +16,12 @@ def freeze(start,end=None):
  end=min(start+4,700) if end is None else end;s.require(601<=start<=end<=700 and end-start<5,'invalid bounded batch');results=[]
  for n in range(start,end+1):
   e=f'e{n:06}';f=R/'objectives'/f'LEX-{start}-{end}-v2'/f'{e}.json';rv=R/'objectives'/f'LEX-SCREEN-{start}-{end}-v2'/f'{e}.json'
+  if not rv.exists():rv=rv.with_name(f'{e}-screen.json')
   if not f.exists() or not rv.exists():continue
   obj=s.read(f);obj['review']=s.read(rv)
   if obj['review']['decision']!='screened_for_starter':continue
   s.check_objective(obj);dest=R/'objectives/frozen'/f'{e}.json';s.save(dest,obj);results.append({'entry_id':e,'path':str(dest.relative_to(ROOT)),'sha256':s.file_hash(dest),'objective_sha256':s.objective_hash(obj)})
- s.save(R/'validation'/f'objective-{start}-{end}.json',{'screened':len(results),'results':results});print(json.dumps(results))
+ receipt=R/'validation'/f'objective-{start}-{end}.json'
+ if receipt.exists():receipt=R/'validation'/f'objective-{start}-{end}-freeze-{len(list((R/"validation").glob(f"objective-{start}-{end}-freeze-*.json")))+1:03}.json'
+ s.save(receipt,{'screened':len(results),'results':results});print(json.dumps(results))
 if __name__=='__main__':globals()[sys.argv[1]](int(sys.argv[2]),int(sys.argv[3]) if len(sys.argv)>3 else None)

@@ -1,0 +1,214 @@
+{
+  "actual_model": null,
+  "adjudicated_at": "2026-11-06T09:30:20.478533+00:00",
+  "affected_asset_ids": [
+    "a-000618-introduction-001",
+    "a-000618-listening-001",
+    "a-000618-reading-001"
+  ],
+  "affected_family_ids": [
+    "f-000618-introduction-001",
+    "f-000618-listening-001"
+  ],
+  "bindings": {
+    "a-000618-introduction-001": {
+      "content_sha256": "65f16d805ac4e74e926d165267652568a0f3375408e6c3e226411634b77bb268",
+      "revision": 1
+    },
+    "a-000618-listening-001": {
+      "content_sha256": "6fc6b5287c52f6b27684c74afd6c86a420a61dd5fc247ee807703f42c2adbf23",
+      "revision": 1
+    },
+    "a-000618-reading-001": {
+      "content_sha256": "87753c245a8063cd238f9c80552e3d5dd2c4f3ffc6268c4559208bad3bb2eadd",
+      "revision": 1
+    },
+    "a-000618-speaking-001": {
+      "content_sha256": "3e40c7195fe64c34c54e0db945dbdea5ec63efb7498ec5fdf6ef12b0ddc43814",
+      "revision": 1
+    },
+    "a-000618-writing-001": {
+      "content_sha256": "9ca92dc4881ddc69dcdb6406a5d58625065af2712cfc9eac897a9418f7991a7c",
+      "revision": 1
+    }
+  },
+  "decision": "block_not_supported",
+  "entry_ids": [
+    "e000618"
+  ],
+  "evidence": {
+    "frozen_objective": {
+      "meaning_en": "to explain what a word means; make its meaning clear to someone",
+      "pattern": "Subject + 解释 + word-denoting noun phrase: explain the meaning of that word; the subject may be omitted in an explicitly scaffolded 请 request.",
+      "usage_constraint": "Use 解释 as a transitive verb with an explicit noun phrase denoting a word, such as 这个词. The purpose is to clarify that word's meaning for an addressee."
+    },
+    "introduction": {
+      "actual_facts": [
+        "An instructor explains a word on a museum notice.",
+        "No visitor, specified word meaning, explicit practical goal or downstream outcome is stated."
+      ],
+      "asset_id": "a-000618-introduction-001",
+      "text": "老师解释博物馆告示上的这个词。"
+    },
+    "reviewer_position_preserved": {
+      "decision_basis": "Conservatively block the independent-family claim for the three affected records pending lead adjudication or reconciliation. The target uses, keys and evidence are otherwise sound; the finding does not assert a wrong lexical meaning or independently leaked answer.",
+      "lexical_overlap_alone_is_not_basis": "All four families necessarily use explaining a word; this lexical action and the shared simple verb-object pattern do not alone establish material reuse. Speaking and writing pass their independence comparisons despite retaining those elements.",
+      "limits_of_finding": "No identical named term, named participant, quoted definition, exact document, explicit event fact or episode identity is shared. The museum notice and workplace task note are different contextual facts. This is therefore a contestable judgment about material sameness of the explanatory episode structure, not a claim of byte duplication, proven shared fictional event or demonstrated answer leakage. A lead may reasonably adjudicate that different document uses constitute new contexts under contract line 14; preserve this original reviewer judgment if doing so.",
+      "pinned_rules": [
+        {
+          "line": 38,
+          "path": "content/production/starter/guide-1.0.md",
+          "quote": "Other materially reused situations must also be linked. The application must account for prior exposure; these linked assets cannot be counted as independent fresh assessment families."
+        },
+        {
+          "line": 100,
+          "path": "content/production/starter/README.md",
+          "quote": "Listening and reading share one reserved listening family. The other situations must be independent or use the same family where materially adapted."
+        },
+        {
+          "line": 14,
+          "path": "content/schemas/contract.md",
+          "quote": "New contexts distinct, translations/adaptations share family."
+        }
+      ],
+      "specific_additional_overlap": "Both actual introduction and receptive narrate a third person supplying meaning clarification for a deictically identified word encountered on an existing written notice/note. Neither actual text gives the clarification a different practical goal, named lexical content or downstream action. The explanation itself is the full endpoint in both. The introductory planned visitor is absent; assigning the instructor a public-information purpose is an inference from museum notice, not an expressed event. This shared explanatory episode structure, not 解释 alone, motivates my conservative block."
+    },
+    "shared_receptive": {
+      "actual_facts": [
+        "The narrator is a new worker who does not recognize a word on a task note.",
+        "A colleague explains it today. The note also has a name and date; a pen is on the table; the two people sit together.",
+        "The question distinguishes explaining the word from copying or pronouncing it."
+      ],
+      "asset_ids": [
+        "a-000618-listening-001",
+        "a-000618-reading-001"
+      ],
+      "text": "我是新员工。任务便条上有这个词，我不认识。今天同事解释这个词。那个词旁边有名字和日期，笔也在桌上。两人现在坐在一起。"
+    }
+  },
+  "input_packet": {
+    "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/ADJ-618-family-v2.json",
+    "sha256": "cc5d9ba7602a523ac06f244f03b200db22b336418fd53a77d9aa508fa78be22a"
+  },
+  "inputs": [
+    {
+      "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/current/e000618.json",
+      "sha256": "e56bbfe2520b442f8674308a1794992f132a6c775af38df4bfbb737499da1120"
+    },
+    {
+      "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/e000618-report.json",
+      "sha256": "fa998865a305561112ad13b674c2672339dfe98d1f2dccab716d6712dab9a623"
+    },
+    {
+      "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/objectives/frozen/e000618.json",
+      "sha256": "71beff1bcadd0cdaafd29355478de2d3bbc5e2ecc16155b55d0decc420eb0961"
+    },
+    {
+      "path": "content/schemas/contract.md",
+      "sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf"
+    },
+    {
+      "path": "content/production/starter/guide-1.0.md",
+      "sha256": "3a2e75805ea0dbde74f848a796a266d796f4280f6ec46cb8ce465e8abcbdea1e"
+    },
+    {
+      "path": "content/production/starter/README.md",
+      "sha256": "d89a771465b141f71f9f79789286e23a86440c5b427ba8b54807c258c8273c57"
+    },
+    {
+      "path": "content/specifications/product.md",
+      "sha256": "3294d67697c6a11dfff2fa6291d56915d5f091d2c3b89e2519151da363680b22"
+    }
+  ],
+  "job_id": "ADJ-618-family-v2",
+  "limitations": [
+    "This is a contestable materiality judgment under qualitative rules; the rules give no exhaustive threshold for how much narrative variation suffices. The original conservative audit judgment and its limits must remain intact.",
+    "The frozen family plan is not evidence that its omitted visitor or intended public-information purpose appears in the actual introduction. This adjudication grants no credit for those missing facts.",
+    "Only the stated introduction/receptive family dispute is resolved. Other family comparisons, target correctness, bilingual quality, keys, annotations, mechanics and provenance receive no new approval here. Original minor findings remain outstanding.",
+    "No fresh blind solving occurred; keys and the existing audit were visible by assignment. This file cannot be substituted for a starter audit or used to claim comprehensive model review.",
+    "No claim is made about empirical learner transfer, full-bank diversity, whole-entry completion, measured audio, human approval or publication readiness.",
+    "Requested model is recorded as gpt-6-astra; actual runtime model identity is not exposed and remains null."
+  ],
+  "linguistic_approval": {
+    "granted": false,
+    "human_approval": false,
+    "replacement_audit": false
+  },
+  "next_action": {
+    "action": "Preserve AUD-618-v2 and every current asset unchanged; retain this separately bound adjudication when reconciling the disputed family blocker through the authorized workflow. Do not fabricate a replacement passing audit. The introduction/receptive family block is not supported for these exact revisions; any status or delivery reconciliation remains the lead responsibility under existing tooling and gates.",
+    "if_inputs_change": "Rebind and reassess the affected family relationship; this decision does not apply automatically to new content hashes.",
+    "optional_editorial_followup": "A later versioned introduction could express a distinct recipient or practical context more clearly, but this adjudication does not require or perform that rewrite.",
+    "preserve": [
+      "Listening and reading share f-000618-listening-001 and their existing adaptation relationship.",
+      "All other audit findings, pending review statuses and later editorial requirements.",
+      "Original report file and reviewer disagreement."
+    ],
+    "responsible_role": "lead"
+  },
+  "policy": [
+    {
+      "application": "The operative distinction is new context versus adaptation; a new lexical meaning or different kind of speech act is not required.",
+      "line": 14,
+      "path": "content/schemas/contract.md",
+      "quote": "New contexts distinct, translations/adaptations share family."
+    },
+    {
+      "application": "Material reuse can require a link even without literal text identity. The present question is whether the common explanatory structure reaches that threshold.",
+      "line": 38,
+      "path": "content/production/starter/guide-1.0.md",
+      "quote": "Other materially reused situations must also be linked. The application must account for prior exposure; these linked assets cannot be counted as independent fresh assessment families."
+    },
+    {
+      "application": "The actual identical listening and reading episode remains one family. No change to that established relationship follows from this decision.",
+      "line": 100,
+      "path": "content/production/starter/README.md",
+      "quote": "Listening and reading share one reserved listening family. The other situations must be independent or use the same family where materially adapted."
+    },
+    {
+      "application": "This explains the exposure concern, without making every short instance of the taught action the same story.",
+      "line": 446,
+      "path": "content/specifications/product.md",
+      "quote": "Equivalent text, audio, translation, and question variants share a content family. Exposure to one form can contaminate a later test using the same story. Avoid presenting a listening transcript as a supposedly unseen reading assessment."
+    },
+    {
+      "application": "Teaching the target meaning is expected. The introductory museum fact does not establish what the later colleague did; this is separate from the family analysis.",
+      "line": 32,
+      "path": "content/production/starter/guide-1.0.md",
+      "quote": "Use example facts that do not disclose the practice answer. Exposure does not establish mastery."
+    },
+    {
+      "application": "A relocation or renamed participant in an otherwise retained story would be insufficient. Here the museum-notice/instructor setting and new-worker/task-note/colleague situation contain no retained specific episode beyond the short word-explanation act. The missing planned visitor cannot be credited as an actual difference.",
+      "json_pointer": "/authoring_constraints/four_situation_family_plan/planning_status",
+      "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/objectives/frozen/e000618.json",
+      "quote": "Names, colors, or locations alone cannot establish independence. Reconcile any changed or reused facts before claiming distinct exposure families."
+    }
+  ],
+  "profile": "mandarin-starter-1.0.1",
+  "rationale": [
+    "The reviewer identifies real similarity beyond the surface string 解释: both are declarative depictions of someone explaining a deictically identified word on written material, with explanation as the stated endpoint. The actual introduction does omit the planned visitor, and a difference between teaching and testing modules does not itself establish a new situation. Those observations are accepted.",
+    "However, most of the common event description is the frozen objective itself: a subject explains the meaning of a word to someone using a simple verb-object construction. The additional common feature, a word occurring on written material, is a broad circumstance of this lexical task rather than a retained specific story. Deictic 这个词 does not identify a shared word across the independent contexts.",
+    "The actual domains and relationships differ: an instructor and museum notice versus an explicitly new worker, colleague and workplace task note. This is not a claim that an unseen visitor or distinct practical consequence exists. The notice and task note give the word different document contexts; the workplace information gap and surrounding episode facts are absent from the introduction. There is no retained particular term, definition, participant relation, problem sequence or resolution through which the museum sentence carries over this workplace episode.",
+    "Absence of identical names or text is not sufficient to establish independence: a paraphrased or relabeled story can still be materially adapted. Here, though, the shared structure is only the short target action in a generic written-word circumstance. Treating that as a material adaptation without more would effectively require a different speech action or a further practical purpose for each brief example of this narrow sense. The pinned rules provide no such necessary condition.",
+    "The frozen warning about changes to names, colors or locations rules out cosmetic relabeling of a retained situation. It does not make every instructor/notice and colleague/task-note instance of word explanation the same situation. The different document and social contexts, together with the lack of retained specific episode structure beyond the bounded lexical action, support applying the contract new-context distinction here.",
+    "Remembering that the instructor explained a museum-notice word does not establish that this colleague explained, copied or pronounced the task-note word. Understanding the taught meaning of 解释 is intended learning transfer. This observation corroborates the limited contextual distinction; absence of proven answer leakage is not used as the sole test for family independence.",
+    "The record therefore supports an editorial preference for richer situational differentiation, but not the asserted blocking requirement to merge/link these introduction and receptive families or rewrite the introduction. This conclusion is confined to the exact bound text and does not relax linking for known adaptations. No yield or completion target enters the decision."
+  ],
+  "reasoning_effort": "high",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "report_binding": {
+    "job_id": "AUD-618-v2",
+    "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/e000618-report.json",
+    "reviewer_identity": "AUD-618-v2",
+    "sha256": "fa998865a305561112ad13b674c2672339dfe98d1f2dccab716d6712dab9a623"
+  },
+  "requested_model": "gpt-6-astra",
+  "role": "semantic_adjudication",
+  "scope": "Bounded adjudication of introduction versus shared-receptive family reuse for e000618 revision-1 assets only. Not a replacement independent audit, blind solve, linguistic approval, human approval, publication decision or asset edit.",
+  "verification": {
+    "all_five_report_asset_bindings_match_current": true,
+    "all_packet_input_file_hashes_match": true,
+    "content_hash_function": "content/tools/validate.py:57 content_hash",
+    "policy_quotations_checked_against_pinned_files": true
+  },
+  "worker_identity": "ADJ-618-family-v2"
+}

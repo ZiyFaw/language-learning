@@ -1,0 +1,119 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-620-v2",
+  "reviewer_assignment": "AUD-620-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T09:30:34.674222+00:00",
+  "reveal_sha256": "43357717004e8a2aaa1132418b79dc06e683a5dd7232c7a4cc4bea30a42110c3",
+  "bindings": {
+    "a-000620-listening-001": {
+      "revision": 1,
+      "content_sha256": "8458915cce1abcd95eaa34c86c9c0a6b449eb39f9096ae0fba2891b0c1fc3a95"
+    },
+    "a-000620-reading-001": {
+      "revision": 1,
+      "content_sha256": "a9f2797482063ebd2a34eba27419d4efb9fe07a45ed83414ecc7d87d326c6d4a"
+    },
+    "a-000620-speaking-001": {
+      "revision": 1,
+      "content_sha256": "bda61a4809919426d1fd7f6f9e3752a91e096dbf4fa7bb42eccf017d1c57d43b"
+    },
+    "a-000620-writing-001": {
+      "revision": 1,
+      "content_sha256": "d2f960a49ba7b5abe6819c2a2cd109838cc5f499002825c3156eb62971e336d7"
+    },
+    "a-000620-introduction-001": {
+      "revision": 1,
+      "content_sha256": "eb993745a2a12a4e9a812c8ef33d22e99a32afb69dc9fbd016bc473d2ee375de"
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000620-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "review_notes": "Natural volunteer biography; only 以前 locates meal delivery before now. Remaining food/service details are temporally neutral. C alone matches that asserted temporal relation, without asserting cessation; A and B are balanced temporal distractors. Chinese/English questions and options align in assessed meaning. Exact evidence 我以前给老人送饭 covers UTF-16 12:20. Script has 50 Han, one identifiable speaker and no produced audio claim."
+    },
+    {
+      "asset_id": "a-000620-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "review_notes": "Independently usable reading instructions, passage and question are present. Passage, A/B/C question, C key and exact evidence match listening. Intentional adaptation is linked to listening and shares its family. Temporal inference and bilingual alignment are sound."
+    },
+    {
+      "asset_id": "a-000620-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "review_notes": "Customer-facing team assignment supplies an independent practical context for reporting earlier café work. The opening proactively elicits 以前; goal, café experience and annotations provide enough information without another module. Hidden example uses subject + 以前 + locative predicate naturally. The misplaced 了 error is ungrammatical and correction/explanation correctly remove it without asserting that all past clauses reject 了. No automatic cessation is taught."
+    },
+    {
+      "asset_id": "a-000620-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "review_notes": "Self-contained resident road-safety task requires earlier cycling experience, a concrete improvement and explicit reason. Hidden reference naturally proposes streetlights because the road is dark at night. Bilingual prompts preserve those requirements and scaffold the reason. Independent content/usage 0–2 guidance is valid: absent reason gives content 0, thin stated reason at most 1. Acceptable variation allows continued cycling. Reference and feedback remain post-submission only."
+    },
+    {
+      "asset_id": "a-000620-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "review_notes": "Concise supported earlier-period meaning, exact yi3 qian2 reading and natural hobby example; usage notes delimit the selected construction and reject automatic cessation or automatic aspect marking. Swimming facts reveal no volunteering, café, cycling, reason or answer fact from another module. This is lexical instruction, not a claim of learner mastery."
+    }
+  ],
+  "resolved_flag_ids": [],
+  "blind_sha256": "51e4d3611da5e5ca2ad403276f00cb740266883a7afee61f427f822fb6afcc15",
+  "answers_sha256": "8aa05aef4cbe2d99b3df7262759c36973490d2e2630bfdc0146f469583658067",
+  "blinding_breaches": [],
+  "minor_findings": [
+    {
+      "id": "AUD-620-v2-listening-english-prompt",
+      "asset_id": "a-000620-listening-001",
+      "revision": 1,
+      "content_sha256": "8458915cce1abcd95eaa34c86c9c0a6b449eb39f9096ae0fba2891b0c1fc3a95",
+      "field": "payload.questions[0].prompt.en",
+      "severity": "minor",
+      "finding": "English question is understandable but the phrase place his meal delivery is awkward.",
+      "evidence": "When does Lin An place his meal delivery to older adults?",
+      "next_action": "At a later editorial revision, prefer In which period does Lin An say he delivered meals to older adults? Preserve parallel options and temporal-only assessment.",
+      "responsible_role": "editor"
+    },
+    {
+      "id": "AUD-620-v2-reading-english-prompt",
+      "asset_id": "a-000620-reading-001",
+      "revision": 1,
+      "content_sha256": "a9f2797482063ebd2a34eba27419d4efb9fe07a45ed83414ecc7d87d326c6d4a",
+      "field": "payload.questions[0].prompt.en",
+      "severity": "minor",
+      "finding": "English question is understandable but the phrase place his meal delivery is awkward.",
+      "evidence": "When does Lin An place his meal delivery to older adults?",
+      "next_action": "At a later editorial revision, prefer In which period does Lin An say he delivered meals to older adults? Preserve parallel options and temporal-only assessment.",
+      "responsible_role": "editor"
+    },
+    {
+      "id": "AUD-620-v2-speaking-zai-gloss",
+      "asset_id": "a-000620-speaking-001",
+      "revision": 1,
+      "content_sha256": "bda61a4809919426d1fd7f6f9e3752a91e096dbf4fa7bb42eccf017d1c57d43b",
+      "field": "tokens[a-000620-speaking-001-t3].gloss; corresponding field_annotations for correction, mistake, example_response and opening",
+      "severity": "minor",
+      "finding": "The support gloss be located in or at describes a locative verb; here 在 introduces the location of working. Target meaning and sentence remain clear.",
+      "evidence": "我以前在咖啡店工作。; 在 / zai4 / be located in or at",
+      "next_action": "Refine contextual support gloss to at; in (introducing the location of working), preserving provisional review status until full annotation review.",
+      "responsible_role": "annotation_editor"
+    }
+  ],
+  "annotation_review": "Inspected canonical and all Chinese field annotation surfaces, pinyin and contextual glosses. Target 以前 consistently maps to e000620 and yi3 qian2. UTF-16 offsets and full coverage are checked by unchanged validator. Supporting annotations remain provisional rather than fully independently approved; locative gloss precision noted below.",
+  "family_review": {
+    "decision": "pass",
+    "actual_situations": [
+      "Personal swimming hobby background",
+      "Volunteer meal-delivery biography interpreted for its temporal relation; one shared receptive passage/question",
+      "Earlier café employment offered as relevant background for a customer-facing team assignment",
+      "Cycling-to-school experience grounds a public road-safety recommendation with a reason"
+    ],
+    "rationale": "These actual situations differ in activity, audience, information use and communicative purpose. Only target temporal meaning and general first-person past-experience syntax recur across them; no shared story or answer fact requires additional family linking. Listening and reading correctly use f-000620-listening-001 and explicit adaptation_of; the other three families are distinct."
+  },
+  "limits": "Bounded five-record starter sample audit; no comprehensive full-bank, full annotation, human or publication approval."
+}

@@ -20,7 +20,19 @@ def main():
    if d['decision']=='pass' and not d['blocking_findings']:passing.add(key)
    for i,f in enumerate(d['blocking_findings']):
     entry='e'+d['asset_id'].split('-')[1];b=current.get(entry);newpass=bool(b and s.bindings(b).get(d['asset_id'])!=binding and any(s.audit_pass(b,a) for a in b['audits']))
-    findings.append({'issue_id':f'BLOCK-{review["reviewer_identity"]}-{d["asset_id"]}-{i+1}','priority':0,'status':'resolved_by_revision_recheck' if newpass else 'blocking','asset_id':d['asset_id'],**binding,'source_report':str(p.relative_to(ROOT)),'evidence':f})
+    issue_id=f'BLOCK-{review["reviewer_identity"]}-{d["asset_id"]}-{i+1}'
+    issue={'issue_id':issue_id,'priority':0,'status':'resolved_by_revision_recheck' if newpass else 'blocking','asset_id':d['asset_id'],**binding,'source_report':str(p.relative_to(ROOT)),'evidence':f}
+    resolution=ledger.get('issue_resolutions',{}).get(issue_id)
+    if resolution:
+     assert resolution['asset_id']==d['asset_id'] and resolution['binding']==binding
+     for path_key,hash_key in [('source_report','source_report_sha256'),('adjudication_path','adjudication_sha256'),('recheck_path','recheck_sha256'),('recheck_bundle_path','recheck_bundle_sha256')]:assert s.file_hash(ROOT/resolution[path_key])==resolution[hash_key]
+     adjudication=s.read(ROOT/resolution['adjudication_path'])
+     assert adjudication['decision']=='block_not_supported' and adjudication['bindings'][d['asset_id']]==binding
+     rechecked=s.read(ROOT/resolution['recheck_bundle_path'])
+     assert s.bindings(rechecked)[d['asset_id']]==binding
+     assert any(a['report']['reviewer_identity']==resolution['recheck_identity'] and s.audit_pass(rechecked,a) for a in rechecked['audits'])
+     issue.update(status=resolution['status'],resolution=resolution)
+    findings.append(issue)
   for f in review.get('minor_findings',[]):
    findings.append({'issue_id':f.get('finding_id',f.get('issue_id','MIN-'+s.digest(f)[:12])),'priority':2,'status':'open_for_later_editorial_pass','source_report':str(p.relative_to(ROOT)),'evidence':f})
  for e,b in current.items():

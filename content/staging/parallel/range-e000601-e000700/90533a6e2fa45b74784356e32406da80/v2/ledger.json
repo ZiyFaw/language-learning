@@ -25,16 +25,16 @@
     "e000613": "accepted_draft_pending_cohort",
     "e000614": "accepted_draft_pending_cohort",
     "e000615": "accepted_draft_pending_cohort",
-    "e000616": "frozen",
-    "e000617": "frozen",
-    "e000618": "frozen",
-    "e000619": "lexical_preparation",
-    "e000620": "lexical_preparation",
-    "e000621": "unstarted",
-    "e000622": "unstarted",
-    "e000623": "unstarted",
-    "e000624": "unstarted",
-    "e000625": "unstarted",
+    "e000616": "accepted_draft_pending_cohort",
+    "e000617": "accepted_draft_pending_cohort",
+    "e000618": "accepted_draft_pending_cohort",
+    "e000619": "accepted_draft_pending_cohort",
+    "e000620": "accepted_draft_pending_cohort",
+    "e000621": "blind_review",
+    "e000622": "authoring",
+    "e000623": "authoring",
+    "e000624": "lexical_preparation",
+    "e000625": "lexical_preparation",
     "e000626": "unstarted",
     "e000627": "unstarted",
     "e000628": "unstarted",
@@ -767,8 +767,8 @@
       "requested_model": "gpt-6.1-sol",
       "actual_model": null,
       "reasoning_effort": "high",
-      "state": "lexical_preparation",
-      "lease": "active",
+      "state": "objective_screen_pending",
+      "lease": "released",
       "attempt": 1,
       "repairs": 0,
       "started_at": "2026-11-06T09:08:35.255316+00:00",
@@ -779,6 +779,530 @@
           "action": "start",
           "state": "lexical_preparation",
           "at": "2026-11-06T09:08:35.255316+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "objective_screen_pending",
+          "at": "2026-11-06T09:13:59.416325+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:13:59.416325+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-619-620-v2.json",
+      "handoff_sha256": "001534164209bdb4b683f9e704e1d28d2220e8b8b6c6420817d09506c3bda138"
+    },
+    {
+      "job_id": "AUTH-616-618-v2",
+      "worker": "/root/auth_616_618_v2",
+      "role": "starter_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "medium",
+      "state": "handoff_complete",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:15:10.220222+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/AUTH-616-618-v2.json",
+      "packet_sha256": "aa2c5b4bcf52ade16bd8a8ee3a27b5f1bc236ad6975cacccc6645f30eabb26ae",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "authoring",
+          "at": "2026-11-06T09:15:10.220222+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "handoff_complete",
+          "at": "2026-11-06T09:20:33.860780+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:20:33.860780+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/AUTH-616-618-v2.json",
+      "handoff_sha256": "d33eb5e4458c0c4c13e348bf9e354cb9e2486a84f4b2e69dc92295aeb80efe6f"
+    },
+    {
+      "job_id": "LEX-SCREEN-619-620-v2",
+      "worker": "/root/screen_619_620_v2",
+      "role": "independent_objective_screen",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "frozen",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:15:10.261839+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/LEX-SCREEN-619-620-v2.json",
+      "packet_sha256": "df244e078cfdd79021d01a1182a9ca41cf388363bcb4d3b35a1dffd1e1b9219a",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "objective_screen",
+          "at": "2026-11-06T09:15:10.261839+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "frozen",
+          "at": "2026-11-06T09:18:02.881523+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:18:02.881523+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-SCREEN-619-620-v2.json",
+      "handoff_sha256": "2687f5f671c1c0d26534eece74d7a863c26af498520ee4fb8d4b467cfedddd71"
+    },
+    {
+      "job_id": "AUTH-619-620-v2",
+      "worker": "/root/auth_619_620_v2",
+      "role": "starter_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "medium",
+      "state": "handoff_complete",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:19:37.291630+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/AUTH-619-620-v2.json",
+      "packet_sha256": "e7b86c94bbd00a901fce616d24f70f775bf61dbd4a6222004eaf168d71adb686",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "authoring",
+          "at": "2026-11-06T09:19:37.291630+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "handoff_complete",
+          "at": "2026-11-06T09:26:18.796300+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:26:18.796300+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/AUTH-619-620-v2.json",
+      "handoff_sha256": "bdad25753f817bb2a165bb9d1a828d92d1c74a768243630ea3a8fa8573939917"
+    },
+    {
+      "job_id": "AUD-616-v2",
+      "worker": "/root/audit_616_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "accepted_draft_pending_cohort",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:19:58.011232+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-616-v2/packet.json",
+      "packet_sha256": "6425369e39d91232a0a7467b8f7b1db4b2829f74b71011d10de32651b55ff700",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "blind_review",
+          "at": "2026-11-06T09:19:58.011232+00:00"
+        },
+        {
+          "action": "phase",
+          "state": "reveal_review",
+          "at": "2026-11-06T09:21:15.711462+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "accepted_draft_pending_cohort",
+          "at": "2026-11-06T09:25:01.140290+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:25:01.140290+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-616-v2/e000616-report.json",
+      "handoff_sha256": "47c34b96f065acecfd7b06c4db76dbcda2f8625be524a5b2aeff056e2b117b5c"
+    },
+    {
+      "job_id": "AUD-618-v2",
+      "worker": "/root/audit_618_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "semantic_adjudication_pending",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:21:49.530462+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/packet.json",
+      "packet_sha256": "d4a46b5642063c51159843fe0f22a82e2919df7219cd822cb73c0a200ece85dd",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "blind_review",
+          "at": "2026-11-06T09:21:49.530462+00:00"
+        },
+        {
+          "action": "phase",
+          "state": "reveal_review",
+          "at": "2026-11-06T09:22:22.284465+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "semantic_adjudication_pending",
+          "at": "2026-11-06T09:26:20.470792+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:26:20.470792+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/e000618-report.json",
+      "handoff_sha256": "fa998865a305561112ad13b674c2672339dfe98d1f2dccab716d6712dab9a623"
+    },
+    {
+      "job_id": "LEX-621-621-v2",
+      "worker": "/root/lex_621_v2",
+      "role": "lexical_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "objective_screen_pending",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:22:51.431437+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/READY-LEX-621-621-v2.json",
+      "packet_sha256": "7b0e5902a550e96e2c88883bb245ad2e3418bc443b1ade030e01fddeff0b5af0",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "lexical_preparation",
+          "at": "2026-11-06T09:22:51.431437+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "objective_screen_pending",
+          "at": "2026-11-06T09:29:02.006357+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:29:02.006357+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-621-621-v2.json",
+      "handoff_sha256": "168365d97f1fc29724278df91526a63b485a6216b55f6ac8839b758822a64443"
+    },
+    {
+      "job_id": "AUD-619-v2",
+      "worker": "/root/audit_619_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "accepted_draft_pending_cohort",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:25:44.133004+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-619-v2/packet.json",
+      "packet_sha256": "13cf8e869a4c74880813b8cb575ab42e7212dc2084a4a4a50c0c3e0f570dea20",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "blind_review",
+          "at": "2026-11-06T09:25:44.133004+00:00"
+        },
+        {
+          "action": "phase",
+          "state": "reveal_review",
+          "at": "2026-11-06T09:25:44.347226+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "accepted_draft_pending_cohort",
+          "at": "2026-11-06T09:27:59.416559+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:27:59.416559+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-619-v2/e000619-report.json",
+      "handoff_sha256": "9984c9ca05d3479116ab3719f7c255a1f0c9007f37c786b4e020ab68830b2f2a"
+    },
+    {
+      "job_id": "ADJ-618-family-v2",
+      "worker": "/root/adj_618_family_v2",
+      "role": "semantic_adjudication",
+      "requested_model": "gpt-6-astra",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "independent_recheck_pending",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:27:59.587449+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/ADJ-618-family-v2.json",
+      "packet_sha256": "cc5d9ba7602a523ac06f244f03b200db22b336418fd53a77d9aa508fa78be22a",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "semantic_adjudication",
+          "at": "2026-11-06T09:27:59.587449+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "independent_recheck_pending",
+          "at": "2026-11-06T09:31:18.826769+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:31:18.826769+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/adjudications/ADJ-618-family-v2/decision.json",
+      "handoff_sha256": "84d5ff41d165eb8a205c269ada9582efcd3d65e44750683735cb57e09d721534"
+    },
+    {
+      "job_id": "AUD-620-v2",
+      "worker": "/root/audit_620_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "accepted_draft_pending_cohort",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:28:22.367886+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-620-v2/packet.json",
+      "packet_sha256": "dc6264bee10c662854ceb2ff4b08340846b4060a7be6b1f206086b730ed83575",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "blind_review",
+          "at": "2026-11-06T09:28:22.367886+00:00"
+        },
+        {
+          "action": "phase",
+          "state": "reveal_review",
+          "at": "2026-11-06T09:28:43.636585+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "accepted_draft_pending_cohort",
+          "at": "2026-11-06T09:31:20.499556+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:31:20.499556+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-620-v2/e000620-report.json",
+      "handoff_sha256": "fa8536bef02e13e05a0c4dbada605a5f07af3fe6610f2f811af6d15750048dbc"
+    },
+    {
+      "job_id": "LEX-SCREEN-621-621-v2",
+      "worker": "/root/screen_621_v2",
+      "role": "independent_objective_screen",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "frozen",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:29:36.843284+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/LEX-SCREEN-621-621-v2.json",
+      "packet_sha256": "25c1e4b4d0350d2c38063e257b1f400d98d0c11eb10df6448714016bb4a631a5",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "objective_screen",
+          "at": "2026-11-06T09:29:36.843284+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "frozen",
+          "at": "2026-11-06T09:32:22.980309+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:32:22.980309+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-SCREEN-621-621-v2.json",
+      "handoff_sha256": "7dcd4f7cbff10a2107288fcdc325df00273be68d9605c458def4ce022467d76f"
+    },
+    {
+      "job_id": "LEX-622-623-v2",
+      "worker": "/root/lex_622_623_v2",
+      "role": "lexical_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "objective_screen_pending",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:29:36.885215+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/READY-LEX-622-623-v2.json",
+      "packet_sha256": "6a71823872d05b545bf5a9b7c568a6f9b6c1468c2eb9389f83c0cf76919abf92",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "lexical_preparation",
+          "at": "2026-11-06T09:29:36.885215+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "objective_screen_pending",
+          "at": "2026-11-06T09:35:48.835036+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:35:48.835036+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-622-623-v2.json",
+      "handoff_sha256": "eecc24a6c64228a9f7a58b185e575990b0606817c92a32f9b761594637d7657c"
+    },
+    {
+      "job_id": "AUD-618-adjudicated-v2",
+      "worker": "/root/audit_618_adjudicated_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "accepted_draft_pending_cohort",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:31:38.570687+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/packet.json",
+      "packet_sha256": "333023d2c55b685da69be2a1881057b9eacc145a87ea28402a23a397a611eee3",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "blind_review",
+          "at": "2026-11-06T09:31:38.570687+00:00"
+        },
+        {
+          "action": "phase",
+          "state": "reveal_review",
+          "at": "2026-11-06T09:32:22.940903+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "accepted_draft_pending_cohort",
+          "at": "2026-11-06T09:35:48.789318+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:35:48.789318+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/e000618-report.json",
+      "handoff_sha256": "d7e0f846138ebb2824a9fd96d8d629618191b2bb2030c202cd925f243819b465"
+    },
+    {
+      "job_id": "AUTH-621-621-v2",
+      "worker": "/root/auth_621_v2",
+      "role": "starter_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "medium",
+      "state": "independent_review_pending",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:33:00.720984+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/AUTH-621-621-v2.json",
+      "packet_sha256": "e8af6a5941a19efb0e8c42e53b4353a86d3e874a460f905374fc54574e7c6513",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "authoring",
+          "at": "2026-11-06T09:33:00.720984+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "independent_review_pending",
+          "at": "2026-11-06T09:38:52.317751+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:38:52.317751+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/AUTH-621-621-v2.json",
+      "handoff_sha256": "e256ca8df39bebd1ca488347cac280329750586e770ceef31b65807eea653879"
+    },
+    {
+      "job_id": "LEX-SCREEN-622-623-v2",
+      "worker": "/root/screen_622_623_v2",
+      "role": "independent_objective_screen",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "frozen",
+      "lease": "released",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:36:24.206141+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/LEX-SCREEN-622-623-v2.json",
+      "packet_sha256": "b72cf8c727b6b8ed12d22053da909319d3c9b9171ce10fc64895250055c1b540",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "objective_screen",
+          "at": "2026-11-06T09:36:24.206141+00:00"
+        },
+        {
+          "action": "finish",
+          "state": "frozen",
+          "at": "2026-11-06T09:39:16.518547+00:00"
+        }
+      ],
+      "ended_at": "2026-11-06T09:39:16.518547+00:00",
+      "handoff": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-SCREEN-622-623-v2.json",
+      "handoff_sha256": "991d3efc39bbd343f2d1156935156db99ef207417e48eb1faff1415d349e7584"
+    },
+    {
+      "job_id": "LEX-624-625-v2",
+      "worker": "/root/lex_624_625_v2",
+      "role": "lexical_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "lexical_preparation",
+      "lease": "active",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:36:24.252358+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/READY-LEX-624-625-v2.json",
+      "packet_sha256": "07b3c359e5f7b3d6fbfcf4411cb3c3ced150e175fb5edaf7d4bc7c611ed1f636",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "lexical_preparation",
+          "at": "2026-11-06T09:36:24.252358+00:00"
+        }
+      ]
+    },
+    {
+      "job_id": "AUD-621-v2",
+      "worker": "/root/audit_621_v2",
+      "role": "independent_starter_audit",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "state": "reveal_review",
+      "lease": "active",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:39:16.477076+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-621-v2/packet.json",
+      "packet_sha256": "8a980619ef008a0201fd0c4f5f24f45b701f335bcbb3d77d374a190ebeac8fdb",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "blind_review",
+          "at": "2026-11-06T09:39:16.477076+00:00"
+        },
+        {
+          "action": "phase",
+          "state": "reveal_review",
+          "at": "2026-11-06T09:40:10.766623+00:00"
+        }
+      ]
+    },
+    {
+      "job_id": "AUTH-622-623-v2",
+      "worker": "/root/auth_622_623_v2",
+      "role": "starter_author",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "medium",
+      "state": "authoring",
+      "lease": "active",
+      "attempt": 1,
+      "repairs": 0,
+      "started_at": "2026-11-06T09:40:40.072865+00:00",
+      "packet": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/AUTH-622-623-v2.json",
+      "packet_sha256": "b89cbc62a5643956b15443ca3c64e1fbfce50840e79dd8a5002d75378437c9eb",
+      "phase_records": [
+        {
+          "action": "start",
+          "state": "authoring",
+          "at": "2026-11-06T09:40:40.072865+00:00"
         }
       ]
     }
@@ -1467,29 +1991,304 @@
           "pass": true
         }
       ]
+    },
+    {
+      "at": "2026-11-06T09:19:14.493619+00:00",
+      "job_id": "AUTH-616-618-v2",
+      "state": "mechanical_validation_passed",
+      "result": {
+        "entry_id": "e000616",
+        "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000616-r1.json",
+        "file_sha256": "72e1b0734b9fffb6a3fe4365dbb0d8bcabd9c5725307ad6d2a780bc10ba2ea1d",
+        "bindings": {
+          "a-000616-listening-001": {
+            "revision": 1,
+            "content_sha256": "2da56ff19a13c9675943b13488bf62db018938464c422dd5c62e940e43337812"
+          },
+          "a-000616-reading-001": {
+            "revision": 1,
+            "content_sha256": "3946e3f7c0d62c74ce0c62415daf5f7422f63966e7f8053647020083397b554c"
+          },
+          "a-000616-speaking-001": {
+            "revision": 1,
+            "content_sha256": "d66bf17f0985119dbc2c5a3b3c45931436fd1a2c3d623be4ad064a3d9618652a"
+          },
+          "a-000616-writing-001": {
+            "revision": 1,
+            "content_sha256": "808aa3a8b416a497d2bd643bf288d48a4c334509afda86350b56c3b43dea1061"
+          },
+          "a-000616-introduction-001": {
+            "revision": 1,
+            "content_sha256": "82461f4ccac8644eb00ade91785d77e4f63d76162fe64adff3ca5a442eadbb81"
+          }
+        },
+        "semantic_sha256": "c3c6590b92f98908118c9562b1645b0ec6286d3d8b88330b47ccb8b1bc11c35b"
+      }
+    },
+    {
+      "at": "2026-11-06T09:20:31.019945+00:00",
+      "job_id": "AUTH-616-618-v2",
+      "state": "mechanical_validation_passed",
+      "result": {
+        "entry_id": "e000617",
+        "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000617-r1.json",
+        "file_sha256": "58e62319b64e6ff5c1ddcf9500292701324ed38d69f500eaaf1a7a13c3a2df78",
+        "bindings": {
+          "a-000617-listening-001": {
+            "revision": 1,
+            "content_sha256": "5a5260cff7232fef791bee65fc76e4b2e2303651fa572896f2362717f29ca922"
+          },
+          "a-000617-reading-001": {
+            "revision": 1,
+            "content_sha256": "3824007ab05491a26a7981f9d87c62735d9d868c94195da91de24227b2b9e128"
+          },
+          "a-000617-speaking-001": {
+            "revision": 1,
+            "content_sha256": "e96a1a8c7dce50e0a54b897ee1e541ec78e84688f2358ac27bec274d06532e39"
+          },
+          "a-000617-writing-001": {
+            "revision": 1,
+            "content_sha256": "6c1a75c7eeba574decdb680acea323d1221e8c6078f8393222746d60a9f34c11"
+          },
+          "a-000617-introduction-001": {
+            "revision": 1,
+            "content_sha256": "c12dcabf35517e764fc4385708870d9fdc28dc854fe33c25fce1af9472af108c"
+          }
+        },
+        "semantic_sha256": "61300d17bf27425e36cbccad82867e9b14903be09a27d7b718e4fa32d8790ee8"
+      }
+    },
+    {
+      "at": "2026-11-06T09:20:32.450085+00:00",
+      "job_id": "AUTH-616-618-v2",
+      "state": "mechanical_validation_passed",
+      "result": {
+        "entry_id": "e000618",
+        "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000618-r1.json",
+        "file_sha256": "3d760687a6ea49a4116235d1686872920a323335afbc6f785960623c4f7fa212",
+        "bindings": {
+          "a-000618-listening-001": {
+            "revision": 1,
+            "content_sha256": "6fc6b5287c52f6b27684c74afd6c86a420a61dd5fc247ee807703f42c2adbf23"
+          },
+          "a-000618-reading-001": {
+            "revision": 1,
+            "content_sha256": "87753c245a8063cd238f9c80552e3d5dd2c4f3ffc6268c4559208bad3bb2eadd"
+          },
+          "a-000618-speaking-001": {
+            "revision": 1,
+            "content_sha256": "3e40c7195fe64c34c54e0db945dbdea5ec63efb7498ec5fdf6ef12b0ddc43814"
+          },
+          "a-000618-writing-001": {
+            "revision": 1,
+            "content_sha256": "9ca92dc4881ddc69dcdb6406a5d58625065af2712cfc9eac897a9418f7991a7c"
+          },
+          "a-000618-introduction-001": {
+            "revision": 1,
+            "content_sha256": "65f16d805ac4e74e926d165267652568a0f3375408e6c3e226411634b77bb268"
+          }
+        },
+        "semantic_sha256": "14360a5c5a7b05df1b97e4e839ba61da2f3d0476f9d5cf865d73fca53e4ef78c"
+      }
+    },
+    {
+      "at": "2026-11-06T09:23:50.535850+00:00",
+      "job_id": "AUTH-619-620-v2",
+      "state": "mechanical_validation_passed",
+      "result": {
+        "entry_id": "e000619",
+        "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000619-r1.json",
+        "file_sha256": "e123e2d19361599a8436908a23b66b30898953200d1a4d9b7f4f96b0f15e2167",
+        "bindings": {
+          "a-000619-listening-001": {
+            "revision": 1,
+            "content_sha256": "67a309e1dbf33e544bea6ebaaabdcbe8dc89fc2b79af05c9e90224cbf733ead5"
+          },
+          "a-000619-reading-001": {
+            "revision": 1,
+            "content_sha256": "00368130d6f8f9b1a9a24bea7e93eb0e0c0d628eb90be9159502def0b993fe38"
+          },
+          "a-000619-speaking-001": {
+            "revision": 1,
+            "content_sha256": "01cbddec0fec1a9852f01ea247d916056ae3a44be299e0332d55cb1b70c26b81"
+          },
+          "a-000619-writing-001": {
+            "revision": 1,
+            "content_sha256": "a540a595861e22c1892ac2d869d88c3274ffa374f53747afd7c1d7f6f18d3c68"
+          },
+          "a-000619-introduction-001": {
+            "revision": 1,
+            "content_sha256": "81334e4d665a4647f39b31eb4f338e0f4f327de07a63f9f89cfdfedfaf65f829"
+          }
+        },
+        "semantic_sha256": "bd36e93ff4aea4b36989d9448667217743a0bb0b26d231446aa35bdf48598e47"
+      }
+    },
+    {
+      "at": "2026-11-06T09:24:59.775293+00:00",
+      "job_id": "AUD-616-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000616",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-06T09:26:17.298839+00:00",
+      "job_id": "AUTH-619-620-v2",
+      "state": "mechanical_validation_passed",
+      "result": {
+        "entry_id": "e000620",
+        "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000620-r1.json",
+        "file_sha256": "96b9bdd7e155687dcd4851132c593f65434227af186b550a900099c1b8193b4b",
+        "bindings": {
+          "a-000620-listening-001": {
+            "revision": 1,
+            "content_sha256": "8458915cce1abcd95eaa34c86c9c0a6b449eb39f9096ae0fba2891b0c1fc3a95"
+          },
+          "a-000620-reading-001": {
+            "revision": 1,
+            "content_sha256": "a9f2797482063ebd2a34eba27419d4efb9fe07a45ed83414ecc7d87d326c6d4a"
+          },
+          "a-000620-speaking-001": {
+            "revision": 1,
+            "content_sha256": "bda61a4809919426d1fd7f6f9e3752a91e096dbf4fa7bb42eccf017d1c57d43b"
+          },
+          "a-000620-writing-001": {
+            "revision": 1,
+            "content_sha256": "d2f960a49ba7b5abe6819c2a2cd109838cc5f499002825c3156eb62971e336d7"
+          },
+          "a-000620-introduction-001": {
+            "revision": 1,
+            "content_sha256": "eb993745a2a12a4e9a812c8ef33d22e99a32afb69dc9fbd016bc473d2ee375de"
+          }
+        },
+        "semantic_sha256": "a5029365fadf11140632e97ad665170b7f5e6b422525d60faddddd48f8d15594"
+      }
+    },
+    {
+      "at": "2026-11-06T09:26:18.953880+00:00",
+      "job_id": "AUD-618-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000618",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "at": "2026-11-06T09:27:57.866677+00:00",
+      "job_id": "AUD-619-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000619",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-06T09:31:18.977701+00:00",
+      "job_id": "AUD-620-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000620",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-06T09:35:46.718473+00:00",
+      "job_id": "AUD-618-adjudicated-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000618",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-06T09:38:50.352186+00:00",
+      "job_id": "AUTH-621-621-v2",
+      "state": "mechanical_validation_passed",
+      "result": {
+        "entry_id": "e000621",
+        "bundle": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/bundles/e000621-r1.json",
+        "file_sha256": "111dee0a81fd46d7cf26ad7b9f0f3532d6e37af264e39b5815af39dd04aa8f3b",
+        "bindings": {
+          "a-000621-listening-001": {
+            "revision": 1,
+            "content_sha256": "94695a72b905f361d3f5404435d1211b4290e32254d517f70772461d6da406f5"
+          },
+          "a-000621-reading-001": {
+            "revision": 1,
+            "content_sha256": "85195e60ca5bc7e026beaf00f566fb7d6be03dcda45753213b2a3189a7d89fc0"
+          },
+          "a-000621-speaking-001": {
+            "revision": 1,
+            "content_sha256": "a5aef6d053f45293e8f63f3ea2a4fd0c706285ad71019d515a0d62ece6856e8d"
+          },
+          "a-000621-writing-001": {
+            "revision": 1,
+            "content_sha256": "fc36849f37644318c20dfc460b938c3961f4c1f013e5f73f1c8a04e7aa1df3a9"
+          },
+          "a-000621-introduction-001": {
+            "revision": 1,
+            "content_sha256": "749b45da50b79302c58a1dc30eaf14fded2d454433e3bf39d106214f6495fa74"
+          }
+        },
+        "semantic_source": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/authors/AUTH-621-621-v2/e000621-semantic-r2.json",
+        "semantic_sha256": "df10c5f1b7f3d5780e7d407d7ce7dc505cc8ecd9bb4b11fad122b1a2c2fba7c7"
+      }
+    },
+    {
+      "entry_id": "e000621",
+      "event": "Selected sealed author source per immutable handoff",
+      "source": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/authors/AUTH-621-621-v2/e000621-semantic-r2.json",
+      "sha256": "df10c5f1b7f3d5780e7d407d7ce7dc505cc8ecd9bb4b11fad122b1a2c2fba7c7",
+      "note": "Author-owned r2 filename is preflight source iteration before first coordinator assembly, not a contracted asset revision or repair. Current assets are revision1; original preflight files retained; consumed job unchanged."
     }
   ],
   "unused_packets": [
     "audits/AUD-605-v2/packet.json",
     "audits/AUD-602-r2-v2/packet.json",
-    "packets/LEX-616-620-v2.json"
+    "packets/LEX-616-620-v2.json",
+    "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/packets/LEX-621-625-v2.json"
   ],
   "unused_packet_reason": "Undispatched blind packets retained; combined into new two-pack fresh reviewer job AUD-602r2-605-v2. No answers or reviews existed for abandoned packets.",
-  "next_action": "Finish LEX-619-620, screen independently; author frozen 616-618 with one author slot; continue through700.",
+  "next_action": "Finish/reconcile AUD-621, AUTH-622-623 and LEX-624-625; screen/freeze next objectives, audit selected and flagged packs, continue exact range through700.",
   "checkpoint_candidate": {
-    "number": 4,
-    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-004",
-    "manifest_sha256": "be54c7c90c0000df71b7f04292b772204e721fa28b130d46f82274311f57d205",
-    "prepared_at": "2026-11-06T09:13:27.213527+00:00"
+    "number": 5,
+    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-005",
+    "manifest_sha256": "3c3f0143299556abb804e1edbc8aea25450613deb2a9baeb992176c9bd07cc82",
+    "prepared_at": "2026-11-06T09:43:25.798820+00:00",
+    "excluded_active_prefixes": [
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/objectives/LEX-624-625-v2",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/LEX-624-625-v2.json",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-621-v2",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/authors/AUTH-622-623-v2",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/handoffs/AUTH-622-623-v2.json"
+    ]
   },
   "last_push": {
+    "commit": "9ec7734eb39b71ecb612d60dd11f454b7bce3984",
+    "tree": "87fc09d2422754c2e3d62df4b546035f33eece7c",
+    "parent": "ae269a895caa8a523db7631adffe893800389b19",
+    "bare_repo": "/tmp/starter-v2-transport-003.git",
     "branch": "content/mandarin-starter-v2-e000601-e000700-90533a6e",
-    "commit": "ae269a895caa8a523db7631adffe893800389b19",
-    "tree": "0eecfcf34cde47c0bf20aff9b4a55800a69308c6",
+    "changed_files": 89,
     "starter_complete": 0,
-    "manifest_sha256": "cd28deb61601bf5c12147849a6254c9b3bbf1ea24c5a560603f81108802c5d8b",
-    "pushed_at": "2026-11-06T08:50:53.773822+00:00",
-    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-003"
+    "manifest_sha256": "be54c7c90c0000df71b7f04292b772204e721fa28b130d46f82274311f57d205",
+    "delivery_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-004",
+    "pushed_at": "2026-11-06T09:14:34.195096+00:00",
+    "snapshot_sha256": "815aab32d6dbd074658dcd790ab7f308b30ad6b6baa8ab002a8df32b242ea204",
+    "pr": 68,
+    "pr_updated": true
   },
   "draft_pr": "https://github.com/ZiyFaw/language-learning/pull/68",
   "ownership_last_readback": {
@@ -1500,11 +2299,11 @@
     "exact_scope_and_private_identity_verified": true
   },
   "active_entry_ids": [
-    "e000616",
-    "e000617",
-    "e000618",
-    "e000619",
-    "e000620"
+    "e000621",
+    "e000622",
+    "e000623",
+    "e000624",
+    "e000625"
   ],
   "repair_attempts": {
     "e000602": 1,
@@ -1543,5 +2342,70 @@
     "available": true,
     "bare_repo": "/tmp/starter-v2-transport-003.git",
     "normal_checkout_untouched": true
+  },
+  "runtime_concurrency_authorization": {
+    "authorized_at_observed": "2026-11-06T09:19:14.330257+00:00",
+    "source": "User follow-up: You can instantiate multiple authors and reviewers to handle different vocabulary items for parallelization. You can decide the number of parallel workers depending on your assessment",
+    "author_slots": 2,
+    "independent_reviewer_slots": 2,
+    "maximum_active_entries": 5,
+    "release_files_unchanged": true,
+    "note": "Explicit later user authorization overrides prior single-author/single-reviewer scheduling limit only; five-active-entry cap and all release gates remain."
+  },
+  "issue_resolutions": {
+    "BLOCK-AUD-618-v2-a-000618-listening-001-1": {
+      "status": "resolved_by_adjudication_and_independent_recheck",
+      "asset_id": "a-000618-listening-001",
+      "binding": {
+        "content_sha256": "6fc6b5287c52f6b27684c74afd6c86a420a61dd5fc247ee807703f42c2adbf23",
+        "revision": 1
+      },
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/e000618-report.json",
+      "source_report_sha256": "fa998865a305561112ad13b674c2672339dfe98d1f2dccab716d6712dab9a623",
+      "adjudication_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/adjudications/ADJ-618-family-v2/decision.json",
+      "adjudication_sha256": "84d5ff41d165eb8a205c269ada9582efcd3d65e44750683735cb57e09d721534",
+      "recheck_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/e000618-report.json",
+      "recheck_sha256": "d7e0f846138ebb2824a9fd96d8d629618191b2bb2030c202cd925f243819b465",
+      "recheck_identity": "AUD-618-adjudicated-v2",
+      "basis": "Bound Astra decision block_not_supported plus fresh independent all-five pass at identical asset hashes; original conservative report unchanged.",
+      "recheck_bundle_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/e000618-audited.json",
+      "recheck_bundle_sha256": "a48ecab2f65b8e00c5933f834f65334df679ad8792d555a12757dc4b1eb94946"
+    },
+    "BLOCK-AUD-618-v2-a-000618-reading-001-1": {
+      "status": "resolved_by_adjudication_and_independent_recheck",
+      "asset_id": "a-000618-reading-001",
+      "binding": {
+        "content_sha256": "87753c245a8063cd238f9c80552e3d5dd2c4f3ffc6268c4559208bad3bb2eadd",
+        "revision": 1
+      },
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/e000618-report.json",
+      "source_report_sha256": "fa998865a305561112ad13b674c2672339dfe98d1f2dccab716d6712dab9a623",
+      "adjudication_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/adjudications/ADJ-618-family-v2/decision.json",
+      "adjudication_sha256": "84d5ff41d165eb8a205c269ada9582efcd3d65e44750683735cb57e09d721534",
+      "recheck_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/e000618-report.json",
+      "recheck_sha256": "d7e0f846138ebb2824a9fd96d8d629618191b2bb2030c202cd925f243819b465",
+      "recheck_identity": "AUD-618-adjudicated-v2",
+      "basis": "Bound Astra decision block_not_supported plus fresh independent all-five pass at identical asset hashes; original conservative report unchanged.",
+      "recheck_bundle_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/e000618-audited.json",
+      "recheck_bundle_sha256": "a48ecab2f65b8e00c5933f834f65334df679ad8792d555a12757dc4b1eb94946"
+    },
+    "BLOCK-AUD-618-v2-a-000618-introduction-001-1": {
+      "status": "resolved_by_adjudication_and_independent_recheck",
+      "asset_id": "a-000618-introduction-001",
+      "binding": {
+        "content_sha256": "65f16d805ac4e74e926d165267652568a0f3375408e6c3e226411634b77bb268",
+        "revision": 1
+      },
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/e000618-report.json",
+      "source_report_sha256": "fa998865a305561112ad13b674c2672339dfe98d1f2dccab716d6712dab9a623",
+      "adjudication_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/adjudications/ADJ-618-family-v2/decision.json",
+      "adjudication_sha256": "84d5ff41d165eb8a205c269ada9582efcd3d65e44750683735cb57e09d721534",
+      "recheck_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/e000618-report.json",
+      "recheck_sha256": "d7e0f846138ebb2824a9fd96d8d629618191b2bb2030c202cd925f243819b465",
+      "recheck_identity": "AUD-618-adjudicated-v2",
+      "basis": "Bound Astra decision block_not_supported plus fresh independent all-five pass at identical asset hashes; original conservative report unchanged.",
+      "recheck_bundle_path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-adjudicated-v2/e000618-audited.json",
+      "recheck_bundle_sha256": "a48ecab2f65b8e00c5933f834f65334df679ad8792d555a12757dc4b1eb94946"
+    }
   }
 }
