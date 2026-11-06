@@ -1,0 +1,184 @@
+{
+  "reviewer_identity": "AUD-645-v2",
+  "scope": "starter_sample",
+  "entry_id": "e000645",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T12:08:20.481654+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "reveal_sha256": "77e508273fe5f70bc45d3f2f11df771bf417087cc292e9f6ef4bc1368096f0cf",
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "bindings": {
+    "a-000645-listening-001": {
+      "revision": 1,
+      "content_sha256": "ee2e2fa8e6a732f37f5f81f09b68000f40a3afdfe9fbc5584dc1254bc027e562"
+    },
+    "a-000645-reading-001": {
+      "revision": 1,
+      "content_sha256": "36a7b68887a899d6ad3b310f620a4a8f57c41133c04a0e9c1e1d6ee87e44f47d"
+    },
+    "a-000645-speaking-001": {
+      "revision": 1,
+      "content_sha256": "900c3da2a0b0d70c45be67add7e760bcac78ebeed6e6ae718afde957c733b970"
+    },
+    "a-000645-writing-001": {
+      "revision": 1,
+      "content_sha256": "b600428a0608e14942f9fe6661ab5fe6369ae0846d5c5d39b359e756eb27a53e"
+    },
+    "a-000645-introduction-001": {
+      "revision": 1,
+      "content_sha256": "5c9a7cb63546a7727f37737551df1bba67ca2198454487fc7f8845a53e5b7341"
+    }
+  },
+  "resolved_flag_ids": [],
+  "independence": {
+    "blind_answers_sealed_before_explicit_reveal": true,
+    "independent_choices": [
+      {
+        "asset_id": "a-000645-listening-001",
+        "question_id": "q1",
+        "answer": "B"
+      },
+      {
+        "asset_id": "a-000645-reading-001",
+        "question_id": "q1",
+        "answer": "B"
+      }
+    ],
+    "authors_distinct": true,
+    "no_authorship_or_repair_performed": true,
+    "actual_model_limitation": "Actual routed model identifier is not exposed; actual_model remains null."
+  },
+  "binding_checks": {
+    "raw_blind_bytes_match_packet": true,
+    "blind_digest_matches_answers": true,
+    "standalone_reveal_equals_regenerated": true,
+    "all_five_current_bindings_match_blind_and_reveal": true,
+    "mechanical_errors": [],
+    "flags_count": 0,
+    "pinned_interface_and_writing_specification_bytes_match_release": true
+  },
+  "objective_assessment": {
+    "result": "pass",
+    "evidence": "The bounded selected use is local residential community/neighborhood in affirmative 这个社区有 + one bare facility noun. All five examples preserve that sense, she4 qu1 and the existence construction. Facilities are garden, swimming pool, library and accessible toilet; none implies ownership or guaranteed access. The exact cited CC-CEDICT row supports community/neighborhood and she4 qu1; no complete inventory, legal category or frequency claim is approved. Productive reason clauses and scaffolded request language support the task rather than expand the assessed target construction."
+  },
+  "annotation_assessment": {
+    "result": "pass",
+    "evidence": "Inspected all canonical-text and Chinese-field annotations, contextual glosses and pinyin, including instructions, options, scenario, goals, incorrect example/correction and writing task. 社区 is consistently she4 qu1 and mapped only to e000645. 住宅区 zhu4 zhai2 qu1, 校园 xiao4 yuan2, 游泳池 you2 yong3 chi2, 图书馆 tu2 shu1 guan3 and 无障碍厕所 wu2 zhang4 ai4 ce4 suo3 are accurate. Neutral syllables and numbered citation forms are consistent. Non-target items are contextual scaffolds, without unsupported entry mappings. Mechanical UTF-16 coverage and evidence spans pass."
+  },
+  "family_assessment": {
+    "result": "pass",
+    "families": {
+      "introduction": "Open welcome instruction teaches the selected meaning through a garden example.",
+      "shared_receptive": "Anonymous received pool note requires recovering its setting category; listening/reading intentionally share passage, question and family.",
+      "speaking": "Immediate advice to a colleague about rental alternatives, a borrowing need and library presence.",
+      "writing": "Document an inspected preselected site for an external organizer, asking that the confirmed accessible toilet be recorded in a visit plan."
+    },
+    "pairwise_differences": [
+      {
+        "pair": [
+          "introduction",
+          "shared_receptive"
+        ],
+        "evidence": "Open teaching versus interpretation of another sender’s withheld setting; garden fact does not answer the pool item."
+      },
+      {
+        "pair": [
+          "introduction",
+          "speaking"
+        ],
+        "evidence": "Teaching a definition/example versus advising a colleague from competing options and a borrowing need."
+      },
+      {
+        "pair": [
+          "introduction",
+          "writing"
+        ],
+        "evidence": "Teaching a newcomer versus recording verified inspection evidence for external visit planning."
+      },
+      {
+        "pair": [
+          "shared_receptive",
+          "speaking"
+        ],
+        "evidence": "Recovering a received note’s referent versus producing a rental recommendation and reason."
+      },
+      {
+        "pair": [
+          "shared_receptive",
+          "writing"
+        ],
+        "evidence": "Interpreting an anonymous message versus composing a durable planning request from supplied inspection evidence."
+      },
+      {
+        "pair": [
+          "speaking",
+          "writing"
+        ],
+        "evidence": "Rental advice to a colleague at the selection stage versus documentary coordination about an already selected site for an external recipient; audience, evidence basis and practical action differ beyond medium and facility."
+      }
+    ]
+  },
+  "receptive_dependency_and_exposure": {
+    "result": "pass_for_authored_assets",
+    "actual_mask_check": "Replace 社区 with [MASK] in the 56-Han anonymous note: 这个[MASK]有游泳池. Remaining greeting, forgotten message, later questions and tomorrow’s discussion do not identify a residential, educational or municipal setting. Every alternative keeps this + has a swimming pool and differs only in school campus/residential neighborhood/city. A pool can be present in each; no role, address, institutional title, access qualifier, picture or scale cue selects one. Non-target 游泳池 scaffold is only swimming pool. With the target restored, residential-neighborhood B is the appropriate selected-sense answer. Both independent sealed choices were B.",
+    "intro_leakage": "Introduction teaches the target as required but uses garden facts and does not disclose any pool-answer fact. Modules are self-contained and do not require completing introduction or another module. Prior exposure to the shared listening/reading family must not count as independent evidence.",
+    "visibility": "Both receptive assets mark full translation, target gloss, answer, explanation and evidence post-submission; non-target scaffolds remain available. Speaking reference_visibility is post_submission_only, with rehearsal_only protocol. Writing reference and feedback are post_submission_only.",
+    "limitation": "This is an authored-content and metadata review. No renderer, actual audio, application enforcement, learner performance or unassisted runtime delivery was inspected."
+  },
+  "writing_rubric_assessment": {
+    "result": "pass",
+    "rules_consulted": [
+      "content/specifications/product.md:274-289",
+      "content/schemas/contract.md:10",
+      "content/specifications/implementation.md:37",
+      "content/production/starter/guide-1.0.md"
+    ],
+    "reason": "The task explicitly requires 因为 and the confirmed presence fact as the reason to record the toilet in the visit plan. This is a coherent planning justification, not a reason why the facility exists. The reference supplies both request and reason and does not promise current operation or access.",
+    "independent_dimensions": "Content 0 explicitly includes no required reason; thin reason can score 1; full content 2 requires a coherent request and verified presence justification. Usage 2 remains possible for correct 这个社区有无障碍厕所 even with no/unrelated reason or unrelated errors; usage 0/1 apply to absent/wrong meaning versus recoverable target-frame errors. No third score or penalty is introduced.",
+    "support": "把…写进… and 无障碍厕所 are explicitly explained and annotated; polite equivalent requests and separate sentences are accepted. Request grammar is support, while the target clause stays within the frozen construction."
+  },
+  "flags_assessment": {
+    "result": "complete",
+    "evidence": "Exact bundle.flags is empty; no supplied flagged cases to adjudicate. No new blocking finding identified."
+  },
+  "decisions": [
+    {
+      "asset_id": "a-000645-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "reason": "Natural neutral written-message monologue, 56 Han; one valid bilingual A/B/C item, B with exact evidence at UTF-16 18:27. Target-mask alternatives remain viable. Accurate annotations and explicit post-submission exposure rules. Script only, no audio approval."
+    },
+    {
+      "asset_id": "a-000645-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "reason": "Same valid pool note and B item as listening, with reading-specific reviewed instruction and explicit adaptation/shared family. Self-contained, accurate bilingual fields and annotations; no claim of independent fresh-family evidence."
+    },
+    {
+      "asset_id": "a-000645-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "reason": "Self-contained rental advice situation, clear bilingual goal and proactive cue; natural 我推荐甲，因为这个社区有图书馆. Hidden example and plausible 是/有 error/correction are accurate. Rehearsal scope is explicit."
+    },
+    {
+      "asset_id": "a-000645-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "reason": "Self-contained inspection/planning situation and coherent reason-bearing request. Reference is natural, target remains the affirmative facility frame, support is annotated, and content/usage 0–2 are explicitly independent with correct missing/thin-reason handling."
+    },
+    {
+      "asset_id": "a-000645-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "reason": "Natural 这个社区有花园 with accurate pinyin and translation; concise residential meaning and guarded scope. Garden/welcome facts remain outside receptive evidence."
+    }
+  ],
+  "limitations": [
+    "Sampled starter audit only; full model review and human review remain pending.",
+    "Written listening script only: audio_status not_produced; 18.67 seconds is a 180 Han/minute estimate, not measured audio.",
+    "Speaking is a rehearsal microtask, with no independent mastery or full guided-speaking completion claim.",
+    "One formal objective repair was previously consumed; no repair was performed or requested in this audit."
+  ]
+}

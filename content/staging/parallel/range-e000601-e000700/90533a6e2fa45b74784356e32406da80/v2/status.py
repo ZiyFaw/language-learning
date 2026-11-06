@@ -49,11 +49,17 @@ def main():
    findings.append({'issue_id':f.get('finding_id',f.get('issue_id','MIN-'+s.digest(f)[:12])),'priority':2,'status':'open_for_later_editorial_pass','source_report':str(p.relative_to(ROOT)),'evidence':f})
  for e,b in current.items():
   for flag in b['flags']:
-   findings.append({'issue_id':flag['id'],'priority':1,'status':'resolved_by_current_audit' if any(s.audit_pass(b,a) for a in b['audits']) else 'pending_independent_case_review','entry_id':e,'evidence':flag})
+   flag_status='resolved_by_current_audit' if any(s.audit_pass(b,a) for a in b['audits']) else ('reviewed_current_audit_not_passing' if any(a.get('report',{}).get('bindings')==s.bindings(b) and flag['id'] in a.get('report',{}).get('resolved_flag_ids',[]) for a in b['audits']) else 'pending_independent_case_review')
+   findings.append({'issue_id':flag['id'],'priority':1,'status':flag_status,'entry_id':e,'evidence':flag})
   findings.append({'issue_id':'SCOPE-'+e,'priority':3,'status':'outstanding','entry_id':e,'objective_sha256':s.objective_hash(b['objective']),'remaining_inventory':'unresolved','outstanding_scope':b['objective'].get('outstanding_scope',[]),'next_action':'Expand and independently review remaining senses/constructions before whole-entry completion.'})
   if current_blocking(b) or not any(s.audit_pass(b,a) for a in b['audits']):
-   findings.append({'issue_id':'REVIEW-'+e,'priority':1 if e in report['audit_plan']['required_audit'] else 2,'status':'pending','entry_id':e,'bindings':s.bindings(b),'next_action':'Fresh independent blind-before-reveal starter audit.'})
- now=datetime.datetime.now(datetime.UTC);categories={'starter_complete':[],'in_progress':[],'blocked_or_deferred':[],'not_started':[]}
+   queued={'issue_id':'REVIEW-'+e,'priority':1 if e in report['audit_plan']['required_audit'] else 2,'status':'pending','entry_id':e,'bindings':s.bindings(b),'next_action':'Fresh independent blind-before-reveal starter audit.'}
+   if ledger['entries'].get(e)=='quarantined':
+    queued.update(status='quarantined_first_pass_repair_exhausted',next_action='Retain failure; defer further repair to a separately authorized later editorial pass and obtain a fresh bound recheck after revision. No further first-pass repair.')
+   elif current_blocking(b) and any(s.audit_pass(b,a) for a in b['audits']) and any(x.get('asset_id') in s.bindings(b) and x.get('resolution') for x in findings):
+    queued.update(status='pending_central_review_precedence',next_action='Preserve exact adjudication and passing recheck. Await central audit-report precedence interface; do not rewrite content or repeat audits merely to bypass retained blocking evidence.')
+   findings.append(queued)
+ now=datetime.datetime.now(datetime.UTC);elapsed_end=datetime.datetime.fromisoformat(ledger['stopped_at']) if ledger.get('stopped_at') else now;categories={'starter_complete':[],'in_progress':[],'blocked_or_deferred':[],'not_started':[]}
  for e,state in report['states'].items():
   if e not in current:
    findings.append({'issue_id':'MISSING-'+e,'priority':1,'status':'outstanding','entry_id':e,'reason':'missing_starter_assets','missing_types':list(s.TYPES),'next_action':'Screen objective, author five records, validate, then run any required independent audit.'})
@@ -71,8 +77,18 @@ def main():
  for b in bundles:
   for h in b['history']:
    for a in h['assets']:all_revisions.add((a['id'],a['revision'],s.common.content_hash(a)))
- stat={'as_of':now.isoformat(),'elapsed_seconds':(now-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':sum(len(b['assets']) for b in current_passing_packs),'current_passing_audited_packs':len(current_passing_packs),'released_audit_coverage_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
+ stat={'as_of':now.isoformat(),'elapsed_seconds':(elapsed_end-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'run_state':ledger.get('run_state','active'),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':sum(len(b['assets']) for b in current_passing_packs),'current_passing_audited_packs':len(current_passing_packs),'released_audit_coverage_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
  stat.update(authored_asset_revisions_including_predecessors=len(all_revisions),retained_predecessor_asset_revisions=len(all_revisions-current_revisions),current_assets_actually_audited=len(unique & current_revisions),actual_recorded_review_decisions=review_decisions)
+ # Objective-screen findings remain traceable alongside later asset findings.
+ for path in sorted((R/'objectives').glob('LEX-SCREEN-*/*.json')):
+  review=s.read(path)
+  if not isinstance(review,dict) or 'decision' not in review or 'objective_sha256' not in review:continue
+  entry=path.name[:7];frozen=R/'objectives/frozen'/f'{entry}.json'
+  revised=s.read(frozen) if frozen.exists() else None
+  resolved=bool(revised and s.objective_hash(revised)!=review['objective_sha256'] and revised.get('review',{}).get('decision')=='screened_for_starter')
+  for field,priority in [('blocking_findings',0),('minor_findings',2)]:
+   for index,evidence in enumerate(review.get(field,[]),1):
+    findings.append({'issue_id':f'OBJECTIVE-{path.parent.name}-{entry}-{field}-{index}','priority':priority,'status':'resolved_by_revised_objective_recheck' if field=='blocking_findings' and resolved else ('blocking' if field=='blocking_findings' else 'retained_for_editorial_followup'),'entry_id':entry,'objective_sha256':review['objective_sha256'],'source_report':str(path.relative_to(ROOT)),'source_report_sha256':s.file_hash(path),'evidence':evidence})
  findings.extend(ledger.get('central_proposals',[]))
  write(R/'status.json',stat);write(R/'improvement-queue.json',{'as_of':now.isoformat(),'items':sorted(findings,key=lambda f:(f['priority'],f['issue_id']))})
  print(json.dumps({k:v for k,v in stat.items() if k!='entry_ids'},ensure_ascii=False))
