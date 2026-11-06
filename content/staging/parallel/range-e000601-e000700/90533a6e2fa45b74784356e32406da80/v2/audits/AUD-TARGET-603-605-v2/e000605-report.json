@@ -1,0 +1,209 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-TARGET-603-605-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T07:47:56.133069+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "entry_id": "e000605",
+  "reveal_sha256": "2a1e4901e800c5b9b7fda793e186ab37c514687810544457e58309b92e4c80eb",
+  "bindings": {
+    "a-000605-listening-001": {
+      "revision": 1,
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6"
+    },
+    "a-000605-reading-001": {
+      "revision": 1,
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb"
+    },
+    "a-000605-speaking-001": {
+      "revision": 1,
+      "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397"
+    },
+    "a-000605-writing-001": {
+      "revision": 1,
+      "content_sha256": "7b4792b373abd856da6485d78047f677da0e9e2be0c366f5046b043963fd3f14"
+    },
+    "a-000605-introduction-001": {
+      "revision": 1,
+      "content_sha256": "4448565b83a16f72506df576b88e319bda2cfd67dce22b1ec015601f158aacb0"
+    }
+  },
+  "flags_sha256": "233f27f7dc3f5517136cbc53def3c01eedc8a7c6128b3b0a2e8f9f57c6e54503",
+  "decisions": [
+    {
+      "asset_id": "a-000605-listening-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "TARGET-DEPENDENCY-e000605-listening-r1",
+          "asset_id": "a-000605-listening-001",
+          "revision": 1,
+          "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+          "field": "payload.questions[0]",
+          "severity": "blocking",
+          "evidence": "This is a real answer shortcut, beyond whether 人物 can grammatically be omitted. The content independently places 小陈 inside the novel (小说里) and calls him a 学生; the only alternatives are a novel-writing 老师 and the narrator's 朋友. 学生 defeats the teacher distractor, and the explicit story-world location distinguishes him from the narrator's separately mentioned friend. Thus B is forced by the surrounding location/role facts even if 人物 is opaque. The unique repeated 小说里 phrase additionally supports direct matching. The target noun is correctly used, and blind B is unambiguous, but its meaning is not the discriminating information.",
+          "next_action": "One bounded receptive redesign, shared by listening and reading: retain explicit novel context and the frozen 小说里的人物 use, but replace the current student/teacher/friend elimination with a question requiring the human story-character category. For example, introduce a named character and a named setting within the same novel context, then ask which counts as its 人物, with plausible character/place/object alternatives that share the novel setting. Do not make the only correct option independently identifiable by student status, in-the-novel wording, or exact full-phrase copying. Keep 50–70 Han characters, rebuild bilingual options/key/explanation/exact evidence and annotations, increment revisions through the released helper, and obtain a fresh blind-before-reveal review."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000605-reading-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "TARGET-DEPENDENCY-e000605-reading-r1",
+          "asset_id": "a-000605-reading-001",
+          "revision": 1,
+          "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+          "field": "payload.questions[0]",
+          "severity": "blocking",
+          "evidence": "This is a real answer shortcut, beyond whether 人物 can grammatically be omitted. The content independently places 小陈 inside the novel (小说里) and calls him a 学生; the only alternatives are a novel-writing 老师 and the narrator's 朋友. 学生 defeats the teacher distractor, and the explicit story-world location distinguishes him from the narrator's separately mentioned friend. Thus B is forced by the surrounding location/role facts even if 人物 is opaque. The unique repeated 小说里 phrase additionally supports direct matching. The target noun is correctly used, and blind B is unambiguous, but its meaning is not the discriminating information.",
+          "next_action": "One bounded receptive redesign, shared by listening and reading: retain explicit novel context and the frozen 小说里的人物 use, but replace the current student/teacher/friend elimination with a question requiring the human story-character category. For example, introduce a named character and a named setting within the same novel context, then ask which counts as its 人物, with plausible character/place/object alternatives that share the novel setting. Do not make the only correct option independently identifiable by student status, in-the-novel wording, or exact full-phrase copying. Keep 50–70 Han characters, rebuild bilingual options/key/explanation/exact evidence and annotations, increment revisions through the released helper, and obtain a fresh blind-before-reveal review."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000605-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000605-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000605-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_adjudications": [
+    {
+      "flag_id": "TARGET-DEPENDENCY-e000605-listening-r1",
+      "asset_id": "a-000605-listening-001",
+      "revision": 1,
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+      "outcome": "blocking_unresolved",
+      "rationale": "This is a real answer shortcut, beyond whether 人物 can grammatically be omitted. The content independently places 小陈 inside the novel (小说里) and calls him a 学生; the only alternatives are a novel-writing 老师 and the narrator's 朋友. 学生 defeats the teacher distractor, and the explicit story-world location distinguishes him from the narrator's separately mentioned friend. Thus B is forced by the surrounding location/role facts even if 人物 is opaque. The unique repeated 小说里 phrase additionally supports direct matching. The target noun is correctly used, and blind B is unambiguous, but its meaning is not the discriminating information.",
+      "next_action": "One bounded receptive redesign, shared by listening and reading: retain explicit novel context and the frozen 小说里的人物 use, but replace the current student/teacher/friend elimination with a question requiring the human story-character category. For example, introduce a named character and a named setting within the same novel context, then ask which counts as its 人物, with plausible character/place/object alternatives that share the novel setting. Do not make the only correct option independently identifiable by student status, in-the-novel wording, or exact full-phrase copying. Keep 50–70 Han characters, rebuild bilingual options/key/explanation/exact evidence and annotations, increment revisions through the released helper, and obtain a fresh blind-before-reveal review."
+    },
+    {
+      "flag_id": "TARGET-DEPENDENCY-e000605-reading-r1",
+      "asset_id": "a-000605-reading-001",
+      "revision": 1,
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+      "outcome": "blocking_unresolved",
+      "rationale": "This is a real answer shortcut, beyond whether 人物 can grammatically be omitted. The content independently places 小陈 inside the novel (小说里) and calls him a 学生; the only alternatives are a novel-writing 老师 and the narrator's 朋友. 学生 defeats the teacher distractor, and the explicit story-world location distinguishes him from the narrator's separately mentioned friend. Thus B is forced by the surrounding location/role facts even if 人物 is opaque. The unique repeated 小说里 phrase additionally supports direct matching. The target noun is correctly used, and blind B is unambiguous, but its meaning is not the discriminating information.",
+      "next_action": "One bounded receptive redesign, shared by listening and reading: retain explicit novel context and the frozen 小说里的人物 use, but replace the current student/teacher/friend elimination with a question requiring the human story-character category. For example, introduce a named character and a named setting within the same novel context, then ask which counts as its 人物, with plausible character/place/object alternatives that share the novel setting. Do not make the only correct option independently identifiable by student status, in-the-novel wording, or exact full-phrase copying. Keep 50–70 Han characters, rebuild bilingual options/key/explanation/exact evidence and annotations, increment revisions through the released helper, and obtain a fresh blind-before-reveal review."
+    }
+  ],
+  "minor_findings": [
+    {
+      "id": "BILINGUAL-e000605-speaking-goal-r1",
+      "asset_id": "a-000605-speaking-001",
+      "revision": 1,
+      "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397",
+      "field": "payload.goal.zh",
+      "severity": "minor",
+      "evidence": "The English goal asks to identify Xiaoli as a character in the novel and describe her; 介绍小李和小说 only says introduce Xiaoli and the novel. The scenario and opening still make a usable identification task, so this does not block the rehearsal.",
+      "next_action": "Align the Chinese goal with the English, for example 说说小李是小说里的人物，再介绍她的特点。 Refresh the corresponding field annotations when revised."
+    },
+    {
+      "id": "ANN-e000605-speaking-progressive-zai-r1",
+      "asset_id": "a-000605-speaking-001",
+      "revision": 1,
+      "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397",
+      "field": "field_annotations[path=payload.scenario.zh].tokens[id=a-000605-speaking-001-field1-t2].gloss",
+      "severity": "minor",
+      "evidence": "在 in 你在读小说 marks an ongoing action, but its provisional gloss is at. The complete scenario translation is correct.",
+      "next_action": "Use a contextual progressive-action gloss for this occurrence; retain zai4."
+    },
+    {
+      "id": "ANN-e000605-listening-he-r1",
+      "asset_id": "a-000605-listening-001",
+      "revision": 1,
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+      "field": "tokens[id=a-000605-listening-001-t45].gloss; glossed_exceptions[surface=和].gloss",
+      "severity": "minor",
+      "evidence": "In 也想和朋友说说这个故事, 和 means with, but the provisional support gloss is and.",
+      "next_action": "Change this occurrence and matching exception to with during the bounded repair."
+    },
+    {
+      "id": "BILINGUAL-e000605-listening-scenario-r1",
+      "asset_id": "a-000605-listening-001",
+      "revision": 1,
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+      "field": "payload.scenario.zh; field_annotations[path=payload.scenario.zh]",
+      "severity": "minor",
+      "evidence": "The English scenario describes a reader introducing a novel, while 读读小说的介绍 instructs the learner to read an introduction. This is especially awkward on the listening record, although its actual listening instruction is explicit and correct.",
+      "next_action": "Use a neutral Chinese scenario description matching A reader introduces a novel, such as 一位读者介绍一本小说。, and refresh its contextual annotations."
+    },
+    {
+      "id": "ANN-e000605-reading-he-r1",
+      "asset_id": "a-000605-reading-001",
+      "revision": 1,
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+      "field": "tokens[id=a-000605-reading-001-t45].gloss; glossed_exceptions[surface=和].gloss",
+      "severity": "minor",
+      "evidence": "In 也想和朋友说说这个故事, 和 means with, but the provisional support gloss is and.",
+      "next_action": "Change this occurrence and matching exception to with during the bounded repair."
+    },
+    {
+      "id": "BILINGUAL-e000605-reading-scenario-r1",
+      "asset_id": "a-000605-reading-001",
+      "revision": 1,
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+      "field": "payload.scenario.zh; field_annotations[path=payload.scenario.zh]",
+      "severity": "minor",
+      "evidence": "The English scenario describes a reader introducing a novel, while 读读小说的介绍 instructs the learner to read an introduction. This is especially awkward on the listening record, although its actual listening instruction is explicit and correct.",
+      "next_action": "Use a neutral Chinese scenario description matching A reader introduces a novel, such as 一位读者介绍一本小说。, and refresh its contextual annotations."
+    }
+  ],
+  "assessment": {
+    "target_meaning_reading_and_usage": "The selected objective is source-supported; all five records use 人物 ren2 wu4 for a human character in a novel and explicitly locate it in 小说里. The introduction preserves number neutrality and excludes important real-world figures, actors and written characters.",
+    "natural_mandarin": "Pass at the starter level: natural, coherent Mandarin in the passages, examples and responses. The deliberately malformed common-mistake examples are explicitly paired with appropriate corrections. Minor scenario/goal wording improvements, where present, are separately bound.",
+    "bilingual_equivalence": "Pass for the semantic passage, options, question, example/reference and main task. Minor supplementary scenario/goal differences are separately bound; none changes the defensible key or makes the speaking/writing task impossible.",
+    "receptive_key_evidence_and_distractors": {
+      "blind_answers": [
+        {
+          "asset_id": "a-000605-listening-001",
+          "question_id": "q1",
+          "answer": "B"
+        },
+        {
+          "asset_id": "a-000605-reading-001",
+          "question_id": "q1",
+          "answer": "B"
+        }
+      ],
+      "all_blind_answers_match_keys": true,
+      "ambiguity": "No genuine key ambiguity: B is explicitly supported in both modalities.",
+      "exact_evidence": "Both UTF-16 half-open evidence spans reproduce their evidence_quote exactly.",
+      "target_dependency": "This is a real answer shortcut, beyond whether 人物 can grammatically be omitted. The content independently places 小陈 inside the novel (小说里) and calls him a 学生; the only alternatives are a novel-writing 老师 and the narrator's 朋友. 学生 defeats the teacher distractor, and the explicit story-world location distinguishes him from the narrator's separately mentioned friend. Thus B is forced by the surrounding location/role facts even if 人物 is opaque. The unique repeated 小说里 phrase additionally supports direct matching. The target noun is correctly used, and blind B is unambiguous, but its meaning is not the discriminating information."
+    },
+    "introduction_leakage": "The introduction names Xiaowang; receptive, speaking and writing tasks use Xiaochen, Xiaoli and Xiaolin. It teaches the category and construction but supplies no factual answer about the practice characters.",
+    "speaking_self_containment_and_correction": "The novel scenario supplies Xiaoli and bravery; the goal and proactive opening ask the learner to identify and describe her without another module. The hidden response supplies 小说里的人物. 小说的人物里 is corrected to 小说里的人物. reference_visibility is post_submission_only and completion_protocol is rehearsal_only.",
+    "writing_reason_and_rubric": "The novel task supplies Xiaolin and two traits/actions, then explicitly requests a preferred character and a reason. The hidden helping-friends reason is supported and other specific fitting reasons are allowed.",
+    "writing_scoring_and_visibility": "Separate content and target-usage 0–2 guidance is present. A missing reason scores content 0, a thin reason content 1, and a specific relevant reason content 2. Reference and feedback visibility are post_submission_only.",
+    "contextual_annotation_review": "Target surface, reading and selected sense checked in body and annotated learner fields. Support annotations inspected for obvious contextual errors; bounded minor findings recorded. This does not grant comprehensive independent annotation approval.",
+    "shared_receptive_family": "Reading repeats listening text and question, shares its content_family_id, and names listening in adaptation_of. These are adaptations with shared exposure, not independent fresh assessments.",
+    "script_lengths": "Listening and reading each have 66 Han characters; duration 22 seconds at 180 Han/minute. Listening has one narrator, a matching turn, delivery notes and audio_status not_produced."
+  },
+  "verification": {
+    "standalone_reveal_identity": "AUD-TARGET-603-605-v2",
+    "reveal_matches_exact_current_bundle_and_saved_answers": true,
+    "mechanical_errors": [],
+    "blind_answers_persisted_before_reveal": true,
+    "blinding_breach": false
+  },
+  "limitations": [
+    "Bounded five-record starter audit and explicit flagged-case adjudication only.",
+    "No full annotation, whole-entry lexical, human, publication, application-compatibility or audio approval.",
+    "Blocking flag IDs remain unresolved until a bounded repair and actual independent recheck; prior approvals do not override this report."
+  ]
+}

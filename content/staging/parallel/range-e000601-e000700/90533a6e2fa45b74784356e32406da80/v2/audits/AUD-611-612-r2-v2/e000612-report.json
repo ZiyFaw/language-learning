@@ -1,0 +1,128 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-611-612-r2-v2",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "reviewed_at": "2026-11-06T09:02:18.680491+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "reveal_sha256": "5d8c681061e8fe7a9644951531d2f063ba06a33e43ab7a8e37af66cccb646255",
+  "bindings": {
+    "a-000612-listening-001": {
+      "revision": 2,
+      "content_sha256": "77c5ea6093ac997843df8d08ba7fcb5b5929eb2d9100594fe8aa1da89b9ec153"
+    },
+    "a-000612-reading-001": {
+      "revision": 2,
+      "content_sha256": "30bd8e6e52552265297a8f92d9ce4b2f2203d55f9ae0acf67b9c062d0aeccb23"
+    },
+    "a-000612-speaking-001": {
+      "revision": 2,
+      "content_sha256": "cc47cfae4770cb66d5129a2495952eedc53d8353cd8735b5a479b713558d5350"
+    },
+    "a-000612-writing-001": {
+      "revision": 2,
+      "content_sha256": "23c00240c88473af11cf6f6e66ce6cbc7387c8f823b1bae7b632a1120873000b"
+    },
+    "a-000612-introduction-001": {
+      "revision": 2,
+      "content_sha256": "b61f1abe3607db286a9bb8277b11c36ed3750332744c5fe04f436e731b60ac89"
+    }
+  },
+  "flags_sha256": "a16f1187b83680fedbdcf92e54fa9cb2c77f7acb80bca943aebdf49e0d34e327",
+  "decisions": [
+    {
+      "asset_id": "a-000612-listening-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000612-reading-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000612-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000612-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000612-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000612-listening-3-r1",
+    "AUTH-e000612-reading-3-r1"
+  ],
+  "flag_dispositions": [
+    {
+      "flag_id": "AUTH-e000612-listening-3-r1",
+      "decision": "resolved",
+      "current_binding": {
+        "asset_id": "a-000612-listening-001",
+        "revision": 2,
+        "content_sha256": "77c5ea6093ac997843df8d08ba7fcb5b5929eb2d9100594fe8aa1da89b9ec153"
+      },
+      "rationale": "Resolved in revision 2: both canonical 和 tokens are he2 / and, and the corresponding glossed exceptions use and; the unnecessary conversation-partner alternative is removed. No Chinese payload/instruction field introduces another unresolved 和 occurrence."
+    },
+    {
+      "flag_id": "AUTH-e000612-reading-3-r1",
+      "decision": "resolved",
+      "current_binding": {
+        "asset_id": "a-000612-reading-001",
+        "revision": 2,
+        "content_sha256": "30bd8e6e52552265297a8f92d9ce4b2f2203d55f9ae0acf67b9c062d0aeccb23"
+      },
+      "rationale": "Resolved in revision 2: both canonical 和 tokens and corresponding exceptions likewise use he2 / and, with aligned reading adaptation and no remaining flagged alternative."
+    }
+  ],
+  "minor_findings": [
+    {
+      "id": "AUD-611-612-r2-v2-e000612-writing-meet-wording",
+      "asset_id": "a-000612-writing-001",
+      "revision": 2,
+      "content_sha256": "23c00240c88473af11cf6f6e66ce6cbc7387c8f823b1bae7b632a1120873000b",
+      "field": "payload.task.en / payload.task.zh",
+      "severity": "minor",
+      "finding": "English where to meet is broader than Chinese 开会地点, which specifically frames a meeting venue. Both still request the same red-office-building selection and reason, so the scored target and content requirements remain usable.",
+      "evidence": {
+        "en": "Write a note to a friend explaining where to meet.",
+        "zh": "给朋友写一张说明开会地点的便条。"
+      },
+      "next_action": "For later editorial refinement, use 会面地点 in Chinese or explicitly say meeting venue in English to match the intended social context."
+    }
+  ],
+  "assessments": {
+    "target_review": "最高 is consistently one target token with zui4 gao1, expressing greatest physical building height in an explicitly named set. The materials neither claim a world maximum nor require a uniquely tallest building. They correctly reject 很最高 in this predicate pattern.",
+    "receptive_review": "Fresh blind evaluation of the changed option set yielded A/A before reveal. A states red is no lower than either other building, exactly the maximum relation including ties. B places red below both; revised C places it above white but below blue, which contradicts 红楼最高 within these same three buildings. Thus A is uniquely supported. Options use the same red building, comparison set and height scale; there is no numerical-ranking or unique-name shortcut. The exact evidence 在这三座楼中，红楼最高。 and UTF-16 spans are correct. Mandarin, English and options agree.",
+    "introduction_review": "The white residential building near home is tallest within a stated three-building set. This naturally teaches the sense, pinyin and tie limit without supplying the school red-building answer, street postal-building clue or office-building choice.",
+    "speaking_review": "A telephone helper gives a delivery worker a height clue when building names are unreadable. The street is the explicit comparison set and the postal building is stipulated no lower than any other street building. Goal, proactive opening and scenario are self-contained, and the hidden example naturally states the selected relation. The clue need not identify a unique building: goal and correction explicitly avoid that guarantee. 很最高 is a real construction error, and the hidden correction removes 很. Model/error feedback is post-submission and protocol is rehearsal_only.",
+    "writing_review": "Both languages request two sentences, a red-building maximum statement within the supplied three-office-building set, and a reason for choosing that meeting location. The Chinese preface supplies the comparison scope and meeting-location purpose. The hidden response states that scope and gives the friend’s workplace as a clear relevant reason. Separate content/usage 0–2 dimensions, missing-reason content 0, thin-reason content at most 1, acceptable variation, and hidden reference/feedback requirements are present. The meet/开会 wording nuance is a minor improvement, recorded separately.",
+    "annotations_review": "All canonical-text and Chinese-field token scaffolds were inspected. Highest/building/set tokens have contextual readings and meanings; 最高 consistently retains exact zui4 gao1. Both 和 occurrences in each receptive passage now use only and / he2, with matching glossed exceptions. Revised option C has correct 高于 and 低于 scaffolds. No unresolved target reading or materially wrong contextual scaffold was found; provisional support status does not confer comprehensive annotation approval.",
+    "family_review": {
+      "introduction": "White residential building near home, three-building descriptive example.",
+      "receptive": "Teacher’s report about red among three school buildings, used for height-relation comprehension.",
+      "speaking": "Delivery navigation over the phone, unnamed street comparison set, postal-building height clue when names are unreadable.",
+      "writing": "Choose the red office building for a meeting and justify the location choice.",
+      "decision": "All four families compared. The speaking task changes the communicative need to practical navigation and an explicitly limited clue, rather than merely swapping building names in the teacher’s comparison report. The writing task requires a location-choice rationale. The introduction uses different residential facts. Shared target syntax alone does not establish adaptation; no additional material reuse requiring family merger was found. Listening and reading intentionally share one family and adaptation link."
+    }
+  },
+  "verification": {
+    "mechanical_errors": [],
+    "reveal_matches_current_assets_and_objective": true,
+    "blind_answers_saved_before_reveal": true,
+    "blinding_breach": null
+  },
+  "limitations": [
+    "Bounded independent starter sample and flagged-case audit of these ten revised records only.",
+    "No full-bank, full independent annotation, human, application, mastery or publication approval. No current, ledger or shared content changes."
+  ]
+}

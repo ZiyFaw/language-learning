@@ -1,0 +1,278 @@
+{
+  "scope": "starter_sample",
+  "job_id": "AUD-618-adjudicated-v2",
+  "reviewer_identity": "AUD-618-adjudicated-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T09:35:09.190450+00:00",
+  "profile": "mandarin-starter-1.0.1",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "reveal_sha256": "7df6b0440d980e927d5e9b9b44db248e610383875a6832fa83a65186336442bd",
+  "bindings": {
+    "a-000618-listening-001": {
+      "revision": 1,
+      "content_sha256": "6fc6b5287c52f6b27684c74afd6c86a420a61dd5fc247ee807703f42c2adbf23"
+    },
+    "a-000618-reading-001": {
+      "revision": 1,
+      "content_sha256": "87753c245a8063cd238f9c80552e3d5dd2c4f3ffc6268c4559208bad3bb2eadd"
+    },
+    "a-000618-speaking-001": {
+      "revision": 1,
+      "content_sha256": "3e40c7195fe64c34c54e0db945dbdea5ec63efb7498ec5fdf6ef12b0ddc43814"
+    },
+    "a-000618-writing-001": {
+      "revision": 1,
+      "content_sha256": "9ca92dc4881ddc69dcdb6406a5d58625065af2712cfc9eac897a9418f7991a7c"
+    },
+    "a-000618-introduction-001": {
+      "revision": 1,
+      "content_sha256": "65f16d805ac4e74e926d165267652568a0f3375408e6c3e226411634b77bb268"
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000618-listening-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000618-reading-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000618-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000618-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000618-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [],
+  "blind_review": {
+    "blind_sha256": "25c53cb4708ef40dcfe4ad174eb6192bdc235b76ece86ab0e4d3cfc5c9760b53",
+    "answers_sha256": "e28ec4e120ca042316a8dc38ec0382ca02a44cb4867305fb8305a5279de5cc37",
+    "recorded_at": "2026-11-06T09:31:47.923804+00:00",
+    "independent_choices": [
+      {
+        "asset_id": "a-000618-listening-001",
+        "question_id": "q1",
+        "answer": "A"
+      },
+      {
+        "asset_id": "a-000618-reading-001",
+        "question_id": "q1",
+        "answer": "A"
+      }
+    ],
+    "key_agreement": true,
+    "blinding_breach": false,
+    "sequence": "Only own bounded packet and blind input were read before saving answers. Original report, adjudication, objective, keys and full assets were read only after explicit reveal authorization."
+  },
+  "audit_evidence": {
+    "identity_structure": "Inspected all five exact revision-1 assets, complete payloads, primary tokens and every Chinese field annotation, including provisional gloss exceptions. Standalone reveal exactly equals starter.reveal_packet for the sealed choices and current bundle. starter.validate_bundle returned no errors. Listening/reading share f-000618-listening-001; reading adaptation_of names the listening asset.",
+    "objective_target": "Supplied pinned CEDICT row supports 解释 [jie3 shi4] as explain; bounded objective is explanation of a word meaning in simple verb-object form. All instructional target uses have explicit word-denoting objects; the intentionally incomplete speaking mistake is clearly corrected. Full-tone jie3 shi4 is retained in target annotations/pinyin. No noun, resolve, recipient-marker or clausal-complement use is assessed; no guaranteed understanding, translation or agreement is required.",
+    "receptive": "Actual independent blind choices A/A match keys. Evidence 同事解释这个词。 is exactly UTF-16 [23,31) in both passages. A is the only supported action; B copies and C vocalizes the same word. Removing the target clause leaves an unfamiliar word, writing materials and two seated people but no fact selecting explanation over copying/pronouncing. No actual definition or achieved-understanding claim independently gives A. Both passages contain 51 Han characters. Listening is a written script with not_produced audio and an estimate, not measured duration.",
+    "bilingual_naturalness": "Target clauses, main translations, question, A/B options, introduction, speaking goal and writing task are usable and aligned for the bounded scaffolded exercise. Receptive peripheral name/date/pen facts are somewhat list-like but coherent. The C-option awkwardness/repetition difference and caller role mismatch are minor and remain queued. Claimed target naturalness does not imply final editorial polish.",
+    "introduction_leakage": "Meaning explanation and museum example teach the target meaning without giving any actual fact about the later colleague action, a shared named term, a quoted definition or receptive resolution. Remembering the instructor action cannot establish which action this colleague performed; transferring the meaning of 解释 is intended instruction.",
+    "speaking": "Self-contained trainee/book-label context and sorting need, proactive polite opening, 请 and 解释 cue, hidden post-submission example, and rehearsal_only scope are present. Correction adds the explicit word object. Note accurately says 请解释 may be grammatical with a recoverable object, avoiding a false universal grammar prohibition.",
+    "writing": "Self-contained pre-release form-editor recommendation with explicit reader-focused reason requirement. Reference 请解释表格上的这个词，因为读者可能不懂。 meets the selected construction and reason. References and feedback are post_submission_only. Separate content and usage 0–2 dimensions are preserved; missing reason scores content 0 and a stated thin reason may score 1. No blanket full-score reference-copying or mastery inference is made.",
+    "annotations_support": "Inspected target and support segmentation/readings/glosses throughout the records. Target mapping is exact; 请 is explicitly glossed. Supporting annotations remain author_contextual_pending_independent_review, not full contextual annotation approval. Noun 建议 gloss and omitted time prerequisite metadata are recorded as minor. Bilingual/scaffolded time expressions keep the two affected tasks usable despite metadata incompleteness."
+  },
+  "family_comparisons": [
+    {
+      "pair": [
+        "introduction",
+        "shared_receptive"
+      ],
+      "result": "materially_distinct_contexts",
+      "evidence": "Actual introduction: 老师解释博物馆告示上的这个词。 Actual receptive: a new worker does not recognize a task-note word; a colleague explains it today, with name/date/pen and seated-pair facts. I credit no unstated visitor or practical outcome. Both depict a third person explaining a deictic word on written material, but no particular term, document, participant relationship, definition, problem sequence or resolution is retained across the two. The shared short explanatory action and generic written-word circumstance do not alone establish material adaptation. This supports separate families under the contract new-context rule, while richer differentiation remains an editorial option."
+    },
+    {
+      "pair": [
+        "introduction",
+        "speaking"
+      ],
+      "result": "materially_distinct_contexts",
+      "evidence": "Museum-notice instructor explanation versus library trainee initiating a polite request before sorting books; no shared specific episode or term."
+    },
+    {
+      "pair": [
+        "introduction",
+        "writing"
+      ],
+      "result": "materially_distinct_contexts",
+      "evidence": "Museum-notice explanation versus preventive form-editing recommendation for future readers with a required reason; beneficiaries, timing and requested intervention differ."
+    },
+    {
+      "pair": [
+        "shared_receptive",
+        "speaking"
+      ],
+      "result": "materially_distinct_contexts",
+      "evidence": "Recognition of which action a colleague performed with a task-note word versus initiating personal help for an immediate library sorting task; the book label, sorting goal and request are new episode facts."
+    },
+    {
+      "pair": [
+        "shared_receptive",
+        "writing"
+      ],
+      "result": "materially_distinct_contexts",
+      "evidence": "Current colleague/new-worker assistance versus recommending editorial clarification before form release and justifying it for readers; no retained specific workplace-note event."
+    },
+    {
+      "pair": [
+        "speaking",
+        "writing"
+      ],
+      "result": "materially_distinct_contexts",
+      "evidence": "Immediate personal library clarification request before sorting versus advance form-editor recommendation to prevent other readers confusion, requiring a reason. Shared 请解释 construction is required lexical practice, not sufficient story reuse."
+    }
+  ],
+  "family_adjudication_review": {
+    "references": [
+      {
+        "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-618-v2/e000618-report.json",
+        "sha256": "fa998865a305561112ad13b674c2672339dfe98d1f2dccab716d6712dab9a623"
+      },
+      {
+        "path": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/adjudications/ADJ-618-family-v2/decision.json",
+        "sha256": "84d5ff41d165eb8a205c269ada9582efcd3d65e44750683735cb57e09d721534"
+      }
+    ],
+    "agreement": "I agree with ADJ-618-family-v2 block_not_supported for the exact bound revisions after independently reviewing the actual text and all six family comparisons. I disagree with the original conservative blocking threshold, not its observations or preservation. Original report and adjudication remain separate immutable evidence, and neither was substituted for blind solving or complete linguistic review.",
+    "reasoning": "The original reviewer correctly identified more than byte overlap: declarative word explanation on written material, with no stated new practical outcome in the introduction. Nevertheless, the common action is substantially the frozen narrow target construction. An unidentified word on written material is generic to this task rather than a retained particular episode. The instructor/museum-notice context and explicit new-worker/colleague/task-note context supply distinct social/document situations, with no copied narrative sequence or referent. The rules require linking materially reused situations, but do not require every brief lexical example to have a different speech act or downstream outcome. This judgment is qualitative and bounded, not proof of empirical transfer independence.",
+    "policy_references": [
+      {
+        "path": "content/schemas/contract.md",
+        "rule": "New contexts distinct, translations/adaptations share family."
+      },
+      {
+        "path": "content/production/starter/guide-1.0.md",
+        "rule": "Other materially reused situations must also be linked; introductory example facts must not disclose practice answers."
+      },
+      {
+        "path": "content/production/starter/README.md",
+        "rule": "Listening/reading share one reserved family; other situations must be independent or linked where materially adapted."
+      }
+    ],
+    "limits": "No unstated planned visitor or public-information goal is credited. Lack of literal duplication or answer leakage alone would not establish family independence. Listening/reading remain one known adaptation; broader bank comparisons are outside this bounded assignment."
+  },
+  "minor_findings": [
+    {
+      "asset_id": "a-000618-listening-001",
+      "revision": 1,
+      "content_sha256": "6fc6b5287c52f6b27684c74afd6c86a420a61dd5fc247ee807703f42c2adbf23",
+      "field": "payload.questions[0].options[2].text",
+      "severity": "minor",
+      "evidence": {
+        "zh": "读出这个词的声音。",
+        "en": "Repeated the sound of the word."
+      },
+      "finding": "Chinese sound-reading wording is awkward; English additionally specifies repetition. Both still contrast pronunciation with explaining meaning, so the discrepancy creates no alternative key.",
+      "next_action": "In a later versioned edit, align idiomatic Chinese and English wording for reading aloud or repeating pronunciation; preserve the same-word distractor distinction.",
+      "responsible_role": "lead_and_asset_author"
+    },
+    {
+      "asset_id": "a-000618-reading-001",
+      "revision": 1,
+      "content_sha256": "87753c245a8063cd238f9c80552e3d5dd2c4f3ffc6268c4559208bad3bb2eadd",
+      "field": "payload.questions[0].options[2].text",
+      "severity": "minor",
+      "evidence": {
+        "zh": "读出这个词的声音。",
+        "en": "Repeated the sound of the word."
+      },
+      "finding": "Chinese sound-reading wording is awkward; English additionally specifies repetition. Both still contrast pronunciation with explaining meaning, so the discrepancy creates no alternative key.",
+      "next_action": "In a later versioned edit, align idiomatic Chinese and English wording for reading aloud or repeating pronunciation; preserve the same-word distractor distinction.",
+      "responsible_role": "lead_and_asset_author"
+    },
+    {
+      "asset_id": "a-000618-listening-001",
+      "revision": 1,
+      "content_sha256": "6fc6b5287c52f6b27684c74afd6c86a420a61dd5fc247ee807703f42c2adbf23",
+      "field": "payload.speakers[0].role",
+      "severity": "minor",
+      "evidence": "caller; 两人现在坐在一起。",
+      "finding": "Caller mismatches the actual first-person workplace monologue; the canonical turns and participants remain identifiable.",
+      "next_action": "Use a narrator or new-worker role in a later metadata revision.",
+      "responsible_role": "lead_and_asset_author"
+    },
+    {
+      "asset_id": "a-000618-writing-001",
+      "revision": 1,
+      "content_sha256": "9ca92dc4881ddc69dcdb6406a5d58625065af2712cfc9eac897a9418f7991a7c",
+      "field": "field_annotations for payload.expectations.zh",
+      "severity": "minor",
+      "evidence": {
+        "text": "写解释这个词的建议和理由。",
+        "surface": "建议",
+        "pinyin": "jian4 yi4",
+        "gloss": "suggest"
+      },
+      "finding": "建议 is a noun in these contexts; the provisional verb gloss suggest should be suggestion or recommendation.",
+      "next_action": "Correct this contextual gloss in a later versioned annotation review; retain provisional status until then.",
+      "responsible_role": "lead_and_asset_author"
+    },
+    {
+      "asset_id": "a-000618-writing-001",
+      "revision": 1,
+      "content_sha256": "9ca92dc4881ddc69dcdb6406a5d58625065af2712cfc9eac897a9418f7991a7c",
+      "field": "field_annotations for payload.task.zh",
+      "severity": "minor",
+      "evidence": {
+        "text": "表格发布前，你写建议。",
+        "surface": "建议",
+        "pinyin": "jian4 yi4",
+        "gloss": "suggest"
+      },
+      "finding": "建议 is a noun in these contexts; the provisional verb gloss suggest should be suggestion or recommendation.",
+      "next_action": "Correct this contextual gloss in a later versioned annotation review; retain provisional status until then.",
+      "responsible_role": "lead_and_asset_author"
+    },
+    {
+      "asset_id": "a-000618-speaking-001",
+      "revision": 1,
+      "content_sha256": "3e40c7195fe64c34c54e0db945dbdea5ec63efb7498ec5fdf6ef12b0ddc43814",
+      "field": "grammar_prerequisites; payload.scenario.zh",
+      "severity": "minor",
+      "evidence": "分类前，请伙伴帮忙。",
+      "finding": "The time expression is glossed and translated but g-time-before-verb is absent from this asset grammar prerequisites, despite the frozen objective requiring the applicable foundation ID for actual time expressions. This is a support-metadata omission; the task remains self-contained with explicit bilingual scaffolding.",
+      "next_action": "Add the applicable time prerequisite through a later versioned metadata correction and revalidate; do not claim the current prerequisite list is exhaustive.",
+      "responsible_role": "lead_and_asset_author"
+    },
+    {
+      "asset_id": "a-000618-writing-001",
+      "revision": 1,
+      "content_sha256": "9ca92dc4881ddc69dcdb6406a5d58625065af2712cfc9eac897a9418f7991a7c",
+      "field": "grammar_prerequisites; payload.task.zh",
+      "severity": "minor",
+      "evidence": "表格发布前，你写建议。",
+      "finding": "The time expression is glossed and translated but g-time-before-verb is absent from this asset grammar prerequisites, despite the frozen objective requiring the applicable foundation ID for actual time expressions. This is a support-metadata omission; the task remains self-contained with explicit bilingual scaffolding.",
+      "next_action": "Add the applicable time prerequisite through a later versioned metadata correction and revalidate; do not claim the current prerequisite list is exhaustive.",
+      "responsible_role": "lead_and_asset_author"
+    }
+  ],
+  "limitations": [
+    "Bounded starter sample only; no full-entry sense inventory, full annotation approval, human approval, publication readiness, measured audio or full-bank completion claim.",
+    "All seven exact-bound minor findings remain unresolved for later versioned work; no current content or statuses were edited.",
+    "Current bundle flags list is empty; resolved_flag_ids is therefore empty."
+  ],
+  "verification": {
+    "starter_validate_bundle_errors": [],
+    "starter_audit_pass": true,
+    "audit_pass_signature": "(bundle, audit)",
+    "current_assets_unchanged": true
+  }
+}

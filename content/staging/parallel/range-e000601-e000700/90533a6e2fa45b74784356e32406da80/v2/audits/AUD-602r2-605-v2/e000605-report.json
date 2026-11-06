@@ -1,0 +1,176 @@
+{
+  "actual_model": null,
+  "bindings": {
+    "a-000605-introduction-001": {
+      "content_sha256": "4448565b83a16f72506df576b88e319bda2cfd67dce22b1ec015601f158aacb0",
+      "revision": 1
+    },
+    "a-000605-listening-001": {
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+      "revision": 1
+    },
+    "a-000605-reading-001": {
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+      "revision": 1
+    },
+    "a-000605-speaking-001": {
+      "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397",
+      "revision": 1
+    },
+    "a-000605-writing-001": {
+      "content_sha256": "7b4792b373abd856da6485d78047f677da0e9e2be0c366f5046b043963fd3f14",
+      "revision": 1
+    }
+  },
+  "decisions": [
+    {
+      "assessment": "Independent blind answer B agrees with the revealed key. Evidence 小说里的人物小陈是学生 at UTF-16 [10,21) uniquely supports it; alternatives are contradicted or unsupported. Mandarin and passage translation preserve the selected meaning.",
+      "asset_id": "a-000605-listening-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": [
+        "AUD-602r2-605-v2-e000605-L01",
+        "AUD-602r2-605-v2-e000605-L02"
+      ]
+    },
+    {
+      "assessment": "Independent blind answer B agrees with the revealed key. Evidence 小说里的人物小陈是学生 at UTF-16 [10,21) uniquely supports it; alternatives are contradicted or unsupported. Mandarin and passage translation preserve the selected meaning.",
+      "asset_id": "a-000605-reading-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": [
+        "AUD-602r2-605-v2-e000605-R01",
+        "AUD-602r2-605-v2-e000605-R02"
+      ]
+    },
+    {
+      "assessment": "The scenario independently supplies the person, role and relevant facts. The target response and correction are natural and use the selected construction. reference_visibility is post_submission_only and the instructions require speaking before viewing the example; the common-mistake correction is reference material within that payload. This is declared rehearsal material, not a completed speaking assessment.",
+      "asset_id": "a-000605-speaking-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": [
+        "AUD-602r2-605-v2-e000605-S01",
+        "AUD-602r2-605-v2-e000605-S02"
+      ]
+    },
+    {
+      "assessment": "The task is self-contained, asks for the selected construction and a reason, and supplies sufficient local context without the listening/reading passage. The hidden reference gives a specific relevant reason. reason_required=true; missing_reason_content_score=0; thin_reason_content_score=1. Content guidance separately grades reason quality at 0/1/2, while usage guidance separately grades target-form accuracy at 0/1/2. Both reference and feedback visibility are post_submission_only.",
+      "asset_id": "a-000605-writing-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": []
+    },
+    {
+      "assessment": "小说里的人 and the English explanation appropriately restrict 人物 to a novel character. 小王是小说里的人物 naturally illustrates the selected construction; ren2 wu4 and contextual support agree. The example uses a different character and does not disclose Xiaochen’s identity in the receptive passage.",
+      "asset_id": "a-000605-introduction-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": []
+    }
+  ],
+  "entry_id": "e000605",
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "limitations": [
+    "Bounded starter_sample review of these five records only; no full annotation, whole-entry lexical, human-review, or publication approval.",
+    "Contextual support inspected in these records; annotation statuses remain pending, and no runtime visibility behavior or produced audio was tested.",
+    "Current flags are empty; no historical or external flag is asserted resolved."
+  ],
+  "minor_findings": [
+    {
+      "asset_id": "a-000605-listening-001",
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+      "evidence": "读读小说的介绍 is an imperative to read an introduction; A reader introduces a novel describes the narrator. In the listening asset the Chinese imperative also calls for reading. 介绍 is a noun here but its contextual gloss is introduce.",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.scenario.en",
+        "field_annotations[path=payload.scenario.zh]"
+      ],
+      "id": "AUD-602r2-605-v2-e000605-L01",
+      "next_action": "Make the Chinese scenario a description matching the English, suitable for both modes; update its support, including the noun gloss if 介绍 remains.",
+      "revision": 1,
+      "severity": "minor"
+    },
+    {
+      "asset_id": "a-000605-listening-001",
+      "content_sha256": "de848033fec9e3dee2bda0b5e381aadfa6b4cd227a9990325675784b0a09b8a6",
+      "evidence": "In 也想和朋友说说这个故事, 和 introduces the person spoken with; the support gloss is and.",
+      "fields": [
+        "tokens[surface=和].gloss",
+        "glossed_exceptions[surface=和].gloss"
+      ],
+      "id": "AUD-602r2-605-v2-e000605-L02",
+      "next_action": "Change the contextual gloss to with in the passage token and matching exception.",
+      "revision": 1,
+      "severity": "minor"
+    },
+    {
+      "asset_id": "a-000605-reading-001",
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+      "evidence": "读读小说的介绍 is an imperative to read an introduction; A reader introduces a novel describes the narrator. In the listening asset the Chinese imperative also calls for reading. 介绍 is a noun here but its contextual gloss is introduce.",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.scenario.en",
+        "field_annotations[path=payload.scenario.zh]"
+      ],
+      "id": "AUD-602r2-605-v2-e000605-R01",
+      "next_action": "Make the Chinese scenario a description matching the English, suitable for both modes; update its support, including the noun gloss if 介绍 remains.",
+      "revision": 1,
+      "severity": "minor"
+    },
+    {
+      "asset_id": "a-000605-reading-001",
+      "content_sha256": "c42523247506c2a280351177cc513b4b8a273a2f1329228cd3f5de038ac203bb",
+      "evidence": "In 也想和朋友说说这个故事, 和 introduces the person spoken with; the support gloss is and.",
+      "fields": [
+        "tokens[surface=和].gloss",
+        "glossed_exceptions[surface=和].gloss"
+      ],
+      "id": "AUD-602r2-605-v2-e000605-R02",
+      "next_action": "Change the contextual gloss to with in the passage token and matching exception.",
+      "revision": 1,
+      "severity": "minor"
+    },
+    {
+      "asset_id": "a-000605-speaking-001",
+      "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397",
+      "evidence": "English asks the learner to identify Xiaoli as a novel character and describe her. Chinese 介绍小李和小说 instead asks broadly to introduce Xiaoli and the novel, without explicitly requesting her description.",
+      "fields": [
+        "payload.goal.zh",
+        "payload.goal.en"
+      ],
+      "id": "AUD-602r2-605-v2-e000605-S01",
+      "next_action": "Align the Chinese goal, for example 说出小李是小说里的人物，再说说她的特点。, and update annotated support.",
+      "revision": 1,
+      "severity": "minor"
+    },
+    {
+      "asset_id": "a-000605-speaking-001",
+      "content_sha256": "34ad4d27824e929481fa5badbe06e5f88d66ae43206019c46cc42aef8f568397",
+      "evidence": "In 你在读小说, 在 marks an ongoing activity, but the contextual gloss is at.",
+      "fields": [
+        "field_annotations[path=payload.scenario.zh].tokens[surface=在].gloss"
+      ],
+      "id": "AUD-602r2-605-v2-e000605-S02",
+      "next_action": "Use a progressive-aspect gloss such as be ...-ing / ongoing action in this occurrence.",
+      "revision": 1,
+      "severity": "minor"
+    }
+  ],
+  "provenance_checks": {
+    "all_receptive_evidence_spans_match_quotes": true,
+    "all_token_surfaces_and_annotated_field_texts_match": true,
+    "answers_bind_blind_digest": true,
+    "answers_digest_matches_reveal": true,
+    "blind_digest_matches_reveal": true,
+    "blind_reveal_current_bindings_match": true,
+    "listening_reading_same_family_and_explicit_adaptation": true,
+    "reveal_assets_and_objective_match_current": true
+  },
+  "reasoning_effort": "high",
+  "requested_model": "gpt-6.1-sol",
+  "resolved_flag_ids": [],
+  "reveal_sha256": "80ba36356e966ec012a02fcbf0157da5e7f8ba9b6d06fc3f1575efa0ff3cb522",
+  "reviewed_at": "2026-11-06T06:47:14.789716Z",
+  "reviewer_identity": "AUD-602r2-605-v2",
+  "scope": "starter_sample"
+}

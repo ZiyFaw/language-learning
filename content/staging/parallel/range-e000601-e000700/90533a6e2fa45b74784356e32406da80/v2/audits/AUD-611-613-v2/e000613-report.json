@@ -1,0 +1,174 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-611-613-v2",
+  "reviewer_assignment": "AUD-611-613-v2",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "reviewed_at": "2026-11-06T08:40:19.695306+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "reveal_sha256": "c844cc85aec297ab5e008e4ed1aa7da7c663280c94177bea12123668e077ca3d",
+  "bindings": {
+    "a-000613-listening-001": {
+      "revision": 1,
+      "content_sha256": "74b6d007a896724531219c387f1cfc79bb6f92288b28eefa606068c23f5907fd"
+    },
+    "a-000613-reading-001": {
+      "revision": 1,
+      "content_sha256": "a9bb87e2427289bcb2a47af0dfa809c30baef28c3ac53a94fa7f66cbfd9058ec"
+    },
+    "a-000613-speaking-001": {
+      "revision": 1,
+      "content_sha256": "54bd67ec84664ead18cc46b7355d8d62ee4941c31997d3f5b77c62aad2d1de9d"
+    },
+    "a-000613-writing-001": {
+      "revision": 1,
+      "content_sha256": "f322da33d093a5d3ba467ea7d54743287f5bc61d0c623e2d5d02204e617396ac"
+    },
+    "a-000613-introduction-001": {
+      "revision": 1,
+      "content_sha256": "3885d03c304560fa490baae53f0f65d0097515c4b3f2e6a693748c33ba74bb3a"
+    }
+  },
+  "flags_sha256": "c34790b057f7f40723e6523840004564584eee911258b3d79b71d28b87102806",
+  "decisions": [
+    {
+      "asset_id": "a-000613-listening-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000613-reading-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000613-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000613-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000613-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000613-listening-4-r1",
+    "AUTH-e000613-reading-4-r1"
+  ],
+  "flag_resolutions": [
+    {
+      "asset_id": "a-000613-listening-001",
+      "content_sha256": "74b6d007a896724531219c387f1cfc79bb6f92288b28eefa606068c23f5907fd",
+      "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和爸爸在家谈政府工作 and 桌上有茶和水果 it is coordination (“and”), so the scaffold retains an unnecessary alternative.",
+      "field": "segments[和].gloss and matching reading segments",
+      "id": "AUTH-e000613-listening-4-r1",
+      "next_action": "In a bounded annotation repair, use contextual “and” for these occurrences and corresponding fields if any.",
+      "revision": 1,
+      "severity": "review_required",
+      "resolution": "reviewed_nonblocking",
+      "rationale": "Resolved as minor support-gloss overbreadth: and is the required coordination reading. A comitative with construal is also possible in the human-subject clause, but the building-list/tea-and-fruit coordination needs and. The correct reading is already present; the surplus alternative does not alter the target reading, option meanings or key. Narrow the concrete occurrences in a later annotation revision.",
+      "action_taken": "Independent semantic disposition only; source annotation bytes remain unchanged."
+    },
+    {
+      "asset_id": "a-000613-reading-001",
+      "content_sha256": "a9bb87e2427289bcb2a47af0dfa809c30baef28c3ac53a94fa7f66cbfd9058ec",
+      "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和爸爸在家谈政府工作 and 桌上有茶和水果 it is coordination (“and”), so the scaffold retains an unnecessary alternative.",
+      "field": "segments[和].gloss and matching reading segments",
+      "id": "AUTH-e000613-reading-4-r1",
+      "next_action": "In a bounded annotation repair, use contextual “and” for these occurrences and corresponding fields if any.",
+      "revision": 1,
+      "severity": "review_required",
+      "resolution": "reviewed_nonblocking",
+      "rationale": "Resolved as minor support-gloss overbreadth: and is the required coordination reading. A comitative with construal is also possible in the human-subject clause, but the building-list/tea-and-fruit coordination needs and. The correct reading is already present; the surplus alternative does not alter the target reading, option meanings or key. Narrow the concrete occurrences in a later annotation revision.",
+      "action_taken": "Independent semantic disposition only; source annotation bytes remain unchanged."
+    }
+  ],
+  "minor_findings": [
+    {
+      "id": "AUD-e000613-ellipsis-scope-r1",
+      "asset_id": "a-000613-speaking-001",
+      "revision": 1,
+      "content_sha256": "54bd67ec84664ead18cc46b7355d8d62ee4941c31997d3f5b77c62aad2d1de9d",
+      "field": "payload.common_mistakes[0]",
+      "severity": "minor",
+      "evidence": "After 你想在哪里工作？, 我想在机关。 may be understood elliptically. The correction supplies 工作 to practice the frozen full construction; the asset does not explicitly call the shortened reply universally ungrammatical.",
+      "next_action": "Keep feedback expressly task-specific; a future explanation should acknowledge contextual ellipsis, or substitute an actual sense/construction error."
+    },
+    {
+      "id": "AUD-e000613-application-wording-r1",
+      "asset_id": "a-000613-speaking-001",
+      "revision": 1,
+      "content_sha256": "54bd67ec84664ead18cc46b7355d8d62ee4941c31997d3f5b77c62aad2d1de9d",
+      "field": "payload.scenario.zh; field_annotations token 申请",
+      "severity": "minor",
+      "evidence": "你申请政府工作实习 is understandable but compressed. 申请 is a verb here, while its scaffold gloss is the noun application. Neither changes the target meaning or learner goal.",
+      "next_action": "A later editorial/annotation revision can use 你申请到机关实习 and contextual gloss apply for."
+    },
+    {
+      "asset_id": "a-000613-listening-001",
+      "content_sha256": "74b6d007a896724531219c387f1cfc79bb6f92288b28eefa606068c23f5907fd",
+      "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和爸爸在家谈政府工作 and 桌上有茶和水果 it is coordination (“and”), so the scaffold retains an unnecessary alternative.",
+      "field": "segments[和].gloss and matching reading segments",
+      "id": "AUTH-e000613-listening-4-r1",
+      "next_action": "In a bounded annotation repair, use contextual “and” for these occurrences and corresponding fields if any.",
+      "revision": 1,
+      "severity": "minor",
+      "audit_rationale": "Resolved as minor support-gloss overbreadth: and is the required coordination reading. A comitative with construal is also possible in the human-subject clause, but the building-list/tea-and-fruit coordination needs and. The correct reading is already present; the surplus alternative does not alter the target reading, option meanings or key. Narrow the concrete occurrences in a later annotation revision."
+    },
+    {
+      "asset_id": "a-000613-reading-001",
+      "content_sha256": "a9bb87e2427289bcb2a47af0dfa809c30baef28c3ac53a94fa7f66cbfd9058ec",
+      "evidence": "The manually authored gloss for 和 is “and; with (coordination or conversation partner)”. In 小林和爸爸在家谈政府工作 and 桌上有茶和水果 it is coordination (“and”), so the scaffold retains an unnecessary alternative.",
+      "field": "segments[和].gloss and matching reading segments",
+      "id": "AUTH-e000613-reading-4-r1",
+      "next_action": "In a bounded annotation repair, use contextual “and” for these occurrences and corresponding fields if any.",
+      "revision": 1,
+      "severity": "minor",
+      "audit_rationale": "Resolved as minor support-gloss overbreadth: and is the required coordination reading. A comitative with construal is also possible in the human-subject clause, but the building-list/tea-and-fruit coordination needs and. The correct reading is already present; the surplus alternative does not alter the target reading, option meanings or key. Narrow the concrete occurrences in a later annotation revision."
+    }
+  ],
+  "asset_assessments": [
+    {
+      "asset_id": "a-000613-listening-001",
+      "rationale": "Pass: B identifies the administrative organization, while A and C offer room and equipment referents in the same Dad/work context. Government-work support narrows the setting but does not itself distinguish organizational workplace from physical workroom/equipment; understanding 机关 remains necessary. Exact 我在机关工作。 evidence, 58-Han monologue, contextual target annotation and bilingual options are sound."
+    },
+    {
+      "asset_id": "a-000613-reading-001",
+      "rationale": "Pass: self-contained instructions and identical defensible B/key/evidence; adaptation_of and shared listening family correctly bind the intentional reuse."
+    },
+    {
+      "asset_id": "a-000613-speaking-001",
+      "rationale": "Pass: own internship preference is a distinct communicative situation from the parent conversation and retrospective neighbor introduction. Bilingual goal/opening and hidden example elicit the organizational-workplace construction. 我想在机关 can be contextual ellipsis, so the correction is interpreted only as completing this task's explicit 在机关工作 construction; it does not state that such ellipsis is universally ungrammatical."
+    },
+    {
+      "asset_id": "a-000613-writing-001",
+      "rationale": "Pass: retired neighbor and motivation for learning about his public-affairs work provide a distinct retrospective introduction/inquiry. BOTH languages explicitly require pre-retirement timing, agency employment, and why the writer wants to learn about his work. The hidden reference meets all three, with a relevant public-affairs learning reason. Two-sentence instructions, post-submission visibility and separate 0–2 dimensions are aligned; missing reason=0 and thin reason<=1."
+    },
+    {
+      "asset_id": "a-000613-introduction-001",
+      "rationale": "Pass: agency/body sense, ji1 guan1 and locative 在机关工作 match the selected objective. Mother responsible for public affairs is an illustrative occupational description, not the father-conversation facts or answer key. Government scope is explicitly contextual and does not redefine every institutional use of 机关."
+    }
+  ],
+  "blinding": {
+    "breach": false,
+    "independent_choices_saved_before_explicit_reveal": true,
+    "blind_answers_match_revealed_keys": true
+  },
+  "verification": {
+    "starter_validate_bundle_errors": [],
+    "standalone_reveal_matches_current_and_saved_blind_answers": true
+  },
+  "limitations": [
+    "Bounded five-record starter sample and current flagged-case review only.",
+    "No full independent annotation/pedagogical approval, human approval, publication approval or mastery evidence.",
+    "Minor findings are hash-bound editorial dispositions, not claims that their source text was repaired."
+  ]
+}

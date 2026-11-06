@@ -1,0 +1,37 @@
+from pathlib import Path
+import json,sys,hashlib,datetime,copy
+ROOT=Path.cwd();BASE=ROOT/'content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2';OWN=BASE/'authors/AUTH-629-630-v2'
+sys.path.insert(0,str(ROOT/'content/production/starter'));import starter
+packet_path=BASE/'packets/AUTH-629-630-v2.json';packet=starter.read(packet_path)
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+rel=lambda p:str(Path(p).relative_to(ROOT))
+checks={p:{'expected':h,'observed':sha(ROOT/p),'matches':sha(ROOT/p)==h} for p,h in packet['input_hashes'].items()}
+assert all(x['matches'] for x in checks.values())
+entries=[];allflags=[]
+for info in packet['items']:
+ eid=info['entry_id'];path=OWN/(eid+('-semantic.json' if eid=='e000629' else '-semantic-v3.json'))
+ saved=path.read_bytes();semantic=json.loads(saved)
+ assert sha(ROOT/info['objective_path'])==info['objective_file_sha256']
+ assert starter.read(ROOT/info['objective_path'])==info['objective']
+ before=starter.digest(semantic)
+ bundle=starter.assemble(info['objective'],info['job'],semantic)
+ errors=starter.validate_bundle(bundle);assert not errors
+ assert starter.digest(semantic)==before and path.read_bytes()==saved
+ by={a['type']:a for a in bundle['assets']}
+ flags=[]
+ def flag(kind,field,evidence,next_action):
+  a=by[kind]
+  flags.append(dict(id='AUTH-629-630-v2-'+eid+'-'+kind+'-'+str(len(flags)+1),entry_id=eid,asset_type=kind,asset_id=a['id'],revision=a['revision'],content_sha256=starter.common.content_hash(a),field=field,severity='review_required',evidence=evidence,next_action=next_action))
+ for kind in ('listening','reading'):
+  flag(kind,'payload.translation_en / tokens / payload.questions[0].explanation','The required stored English passage translation, target gloss and key explanation reveal the target distinction if displayed before the learner responds. The authored passage, scenario, question, options and non-target scaffolds do not independently select the key.','Independent reviewer checks unassisted view with target gloss, passage translation and answer explanation withheld; any use of answer-revealing help is assisted.')
+ if eid=='e000629':
+  flag('introduction','payload.usage_notes','The pinned foundation has no dedicated adjective-predicate grammar ID. The explicit subject + hen + adjective scaffold is editorial construction teaching; hen is not necessarily emphatic very. No invented grammar ID or g-shi substitution is used.','Independent reviewer checks this explicit scaffold and its transfer to independent module prompts without assuming prior mastery.')
+ else:
+  flag('speaking','payload.common_mistakes','Linker omission is qualified as outside this selected explicit-linker practice form; the feedback does not call every compact noun compound ungrammatical.','Independent reviewer checks the task-form qualification and naturalness of the selected full form.')
+ entry=dict(entry_id=eid,semantic_path=rel(path),semantic_file_sha256=sha(path),semantic_canonical_sha256=before,objective_path=info['objective_path'],objective_file_sha256=info['objective_file_sha256'],objective_sha256=starter.objective_hash(info['objective']),job_sha256=starter.digest(info['job']),records=5,han_characters=by['reading']['difficulty']['han_characters'],dry_run=dict(method='Read saved UTF-8 bytes; unchanged pinned starter.assemble, then starter.validate_bundle; source unchanged after execution.',passed=True,errors=errors,bundle_digest=starter.digest(bundle),asset_content_hashes={k:starter.common.content_hash(v) for k,v in by.items()}),four_situations=info['objective']['authoring_constraints']['four_situation_family_plan'],six_family_comparisons=info['objective']['authoring_constraints']['pairwise_material_differences'],receptive_target_check=dict(semantic_distinction=info['objective']['authoring_constraints']['receptive_meaning_distinction'],result='Target meaning is necessary for the keyed distinction. Neutral logistics cannot choose the keyed answer. Every option addresses the same referent and speaker information. Keyed option does not repeat the target.',non_target_scaffolds='Manually authored contextual support for every text and discovered Chinese field; no source candidates automatically selected; only frozen target mapped.',all_visible_fields_checked=['instructions','scenario','question prompt','all three options','all non-target glosses','canonical passage'],answer_material_policy='Translation, target gloss and explanation are assistance/reveal material; their exposure must mark assisted evidence.',family_link='Reading is the intentional adaptation of listening; same passage/question and reserved receptive family.'),scaffold_policy=dict(all_support='Author contextual annotations, independent review pending; no learner mastery inferred.',target_reading=info['objective']['pronunciation']['pinyin_numbered'],unknown_annotations=[],grammar='Only pinned grammar IDs; activity subjects, request openings, object classifiers and explicit construction scaffolds are supplied.',known_support_issue='No short-message vocabulary occurs; the reported xiao1 xi5 error is not propagated.',contextual_choices=['The conjunction is and; no chatting-with context occurs.','Location zai is at home/clinic or on the back; e000630 transport phrase has its own contextual during-transport chunk.','The viewing verb does not itself select structure over materials or price.']),flags=flags,review_status='Not independently approved; full model and human review pending; publication draft; no audio produced.')
+ if eid=='e000630':entry['retained_unselected_drafts']=[dict(path=rel(OWN/'e000630-semantic.json'),sha256=sha(OWN/'e000630-semantic.json'),reason='46 Han; failed count dry-run. Not for assembly.'),dict(path=rel(OWN/'e000630-semantic-v2.json'),sha256=sha(OWN/'e000630-semantic-v2.json'),reason='51 Han draft retained; transport zai scaffold made explicitly contextual in v3. Not selected.')]
+ out=OWN/(eid+'-sealed-handoff.json');starter.save(out,entry)
+ entries.append(dict(entry_id=eid,handoff_path=rel(out),handoff_sha256=sha(out),semantic_path=rel(path),semantic_sha256=sha(path)));allflags.extend(flags)
+report=dict(worker_identity='AUTH-629-630-v2',requested_model='gpt-6.1-sol',actual_model=None,reasoning_effort='medium',actual_reasoning_effort=None,execution_release=packet['execution_release'],release_commit=packet['release_commit'],profile=packet['profile'],template_id=packet['template_id'],packet_path=rel(packet_path),packet_sha256=sha(packet_path),entries=entries,authored_records=10,complete_objective_drafts=2,mechanical_pass_records=10,independent_approval=False,flags=allflags,source_hash_checks=checks,owned_tool_hashes={rel(p):sha(p) for p in (OWN/'build.py',OWN/'seal.py')},status='Stable sealed author handoff. Execution stopped; coordinator owns final assembly, audit, state and delivery.',notes=['e000630 selected path is semantic-v3.json; original semantic_output remains an immutable failed-count draft. No frozen job/objective was changed.','Saved sources and sealed handoffs must not be overwritten; later repairs require new paths and coordinator revision lineage.','All six family comparisons are retained per entry and match the actual authored concrete situations.'],recorded_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+starter.save(BASE/'handoffs/AUTH-629-630-v2.json',report)
+print(json.dumps({'handoff':rel(BASE/'handoffs/AUTH-629-630-v2.json'),'sha256':sha(BASE/'handoffs/AUTH-629-630-v2.json'),'entries':entries},ensure_ascii=False))

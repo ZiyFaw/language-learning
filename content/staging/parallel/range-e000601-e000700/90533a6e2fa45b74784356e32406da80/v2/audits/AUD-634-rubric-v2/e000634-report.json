@@ -1,0 +1,155 @@
+{
+  "reviewer_identity": "AUD-634-rubric-v2",
+  "job_id": "AUD-634-rubric-v2",
+  "scope": "starter_sample",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T11:09:03.580151Z",
+  "reveal_sha256": "d58aaaee004107b14b1f23a96af56336899ac28221120fe9c7ffcf39b95a6e11",
+  "bindings": {
+    "a-000634-listening-001": {
+      "revision": 1,
+      "content_sha256": "abb172900239457597aecc16267964bdd3869f6fd9dc867be402b3526dd27921"
+    },
+    "a-000634-reading-001": {
+      "revision": 1,
+      "content_sha256": "e06041b7633ff3932a9505a796b229ef375c535de3054453fa99bdf027836b95"
+    },
+    "a-000634-speaking-001": {
+      "revision": 1,
+      "content_sha256": "7cf84e6dc18b8af3b3e16998a2db220d8da5d5886063c0e64493378185a5181c"
+    },
+    "a-000634-writing-001": {
+      "revision": 1,
+      "content_sha256": "d96310d24199cbf528a642b95409d3e6b7ab1c805c21ce28c6fa08abb628a3f9"
+    },
+    "a-000634-introduction-001": {
+      "revision": 1,
+      "content_sha256": "c76f9eee716593a49f1369147aeb00347f43840bdbf9d44e6b4814541e608568"
+    }
+  },
+  "flags_sha256": "818f624da560c0717f69afb1ad29a0715de7d8cca21bed7cd699e10bfd94ece0",
+  "blind_sha256": "7564c0b340e026a1094c7e283f1a2fddc8e558b91d6c9b2b02edb8cb0999ce76",
+  "answers_sha256": "c1213c475367c6d53f85a33f647f4a1393894d9ff51157abd50784b713b7f241",
+  "decisions": [
+    {
+      "asset_id": "a-000634-listening-001",
+      "revision": 1,
+      "content_sha256": "abb172900239457597aecc16267964bdd3869f6fd9dc867be402b3526dd27921",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [],
+      "rationale": "Selected evidence-subject verbal 证明 and zheng4 ming2 match the frozen objective; short affirmative clausal frame and contextual support are appropriate. Simplified Mandarin, bilingual meaning, canonical annotations, and supplied evidence links checked. Blind A matches key A. Evidence quote is exactly UTF-16 [33,48). Masking 证明 leaves relation undecidable: date, box number, signature and another reader do not prove, merely repeat, or question the six-book claim. Balanced options vary only relation; contextual support does not independently establish six books. 51 Han and 17.0-second estimate, one narrator, no audio produced. Written exposure metadata passes subject to downstream enforcement."
+    },
+    {
+      "asset_id": "a-000634-reading-001",
+      "revision": 1,
+      "content_sha256": "e06041b7633ff3932a9505a796b229ef375c535de3054453fa99bdf027836b95",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [],
+      "rationale": "Selected evidence-subject verbal 证明 and zheng4 ming2 match the frozen objective; short affirmative clausal frame and contextual support are appropriate. Simplified Mandarin, bilingual meaning, canonical annotations, and supplied evidence links checked. Blind A matches key A; exact passage/question adaptation and evidence [33,48) verified. Normal reading instructions are self-contained, with equivalent bilingual choices. Same target-removal and exposure conditions as listening. Shared receptive family correctly prevents fresh independent family credit."
+    },
+    {
+      "asset_id": "a-000634-speaking-001",
+      "revision": 1,
+      "content_sha256": "7cf84e6dc18b8af3b3e16998a2db220d8da5d5886063c0e64493378185a5181c",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [],
+      "rationale": "Selected evidence-subject verbal 证明 and zheng4 ming2 match the frozen objective; short affirmative clausal frame and contextual support are appropriate. Simplified Mandarin, bilingual meaning, canonical annotations, and supplied evidence links checked. Purchase record identifies buyer and exact book; current ownership is stipulated, so the evidence link is warranted. Opening proactively elicits evidence + target + supplied 是我的 claim. Hidden example is natural. Correction removes inserted 是 before 证明 while preserving 是 inside the claim and explicitly limits its correction to the selected declarative frame. Rehearsal-only status is honest."
+    },
+    {
+      "asset_id": "a-000634-writing-001",
+      "revision": 1,
+      "content_sha256": "d96310d24199cbf528a642b95409d3e6b7ab1c805c21ce28c6fa08abb628a3f9",
+      "decision": "blocked",
+      "blocking_findings": [
+        {
+          "id": "AUD-634-rubric-v2-writing-separation",
+          "asset_id": "a-000634-writing-001",
+          "revision": 1,
+          "content_sha256": "d96310d24199cbf528a642b95409d3e6b7ab1c805c21ce28c6fa08abb628a3f9",
+          "field": "payload.usage_guidance.2",
+          "severity": "blocking",
+          "evidence": "Natural evidence subject + target verb + the supplied affirmative 有 clause; reason placement is clear.",
+          "finding": "The usage2 descriptor adds clear placement of the separate reason as a condition beyond correct natural target use, without restricting that condition to errors that alter the target construction. A missing or poorly placed separate reason can therefore withhold usage2 even when the complete 证明 construction is correct.",
+          "rule": "content/specifications/product.md:282-286: no required reason gives content0; usage2 depends on correct natural target sense, construction and register; errors obscuring reasoning affect content and errors in the target construction affect usage. Starter guide requires separate content and target-usage 0–2 dimensions.",
+          "counterexample": {
+            "response": "这张照片证明以前这里有一座桥。",
+            "required_content_score": 0,
+            "required_usage_score": 2,
+            "rationale": "Given the supplied photograph scenario, this is the exact natural evidence-subject + 证明 + complete affirmative 有 claim. It omits only the separate reason. Authored usage2 appends a reason-placement condition, while usage1 describes a target word-order or claim-form error that this response does not have. The rubric needs to explicitly preserve usage2 here rather than require a grader to disregard its appended condition."
+          },
+          "scope_reasoning": "payload.target_construction itself distinguishes the complete scaffolded 有 claim from a separate 因为 reason. In the reference response the target sentence ends before 因为 begins. An error in that separate sentence belongs in content unless it actually changes or obscures the target sense/construction; mere absence or placement cannot automatically reduce usage. The concern is the written scoring instruction, not a defect in the reference target construction.",
+          "next_action": "Remove the independent reason-placement requirement from usage2 or explicitly limit any usage penalty to an error that changes/obscures the target construction. State that a missing required reason receives content0 while a correct natural target sentence can still receive usage2. Preserve the reason requirement and its content rubric. A fresh independent audit must review changed content."
+        }
+      ],
+      "minor_findings": [],
+      "rationale": "Selected evidence-subject verbal 证明 and zheng4 ming2 match the frozen objective; short affirmative clausal frame and contextual support are appropriate. Simplified Mandarin, bilingual meaning, canonical annotations, and supplied evidence links checked. Photograph visibly supplies bridge, 1980 date and recognizable site. Prompt requires a separate reason, and reference coherently connects both date and site; past-time 以前 and 一座 are scaffolded. Content0 for missing reason and content1 for thin date-only/site-only reason are explicit, and reference/feedback are post-submission. Target sentence and bilingual task are otherwise acceptable. Usage2 adds an unrelated clear-reason-placement condition, requiring repair before this record passes."
+    },
+    {
+      "asset_id": "a-000634-introduction-001",
+      "revision": 1,
+      "content_sha256": "c76f9eee716593a49f1369147aeb00347f43840bdbf9d44e6b4814541e608568",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [],
+      "rationale": "Selected evidence-subject verbal 证明 and zheng4 ming2 match the frozen objective; short affirmative clausal frame and contextual support are appropriate. Simplified Mandarin, bilingual meaning, canonical annotations, and supplied evidence links checked. The salt-specific positive test warrants the example claim. Meaning explanation and 有 claim are natural and translated accurately; no inventory answer fact is disclosed."
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-634-exposure-listening",
+    "AUTH-634-exposure-reading"
+  ],
+  "unresolved_flag_ids": [
+    "LEAD-WRITING-RUBRIC-634-001"
+  ],
+  "flag_decisions": [
+    {
+      "flag_id": "AUTH-634-exposure-listening",
+      "asset_id": "a-000634-listening-001",
+      "revision": 1,
+      "content_sha256": "abb172900239457597aecc16267964bdd3869f6fd9dc867be402b3526dd27921",
+      "decision": "resolved_for_written_metadata",
+      "rationale": "All three declared visibility fields are post_submission_only; support_notes explicitly withhold target gloss, full passage translation and explanation until submission and classify exposure as assisted. Ordinary glosses scaffold the claim without supplying the evidential relation. This resolves the written metadata concern only. No renderer was inspected or approved; downstream use must enforce these boundaries or count assisted meaning practice."
+    },
+    {
+      "flag_id": "AUTH-634-exposure-reading",
+      "asset_id": "a-000634-reading-001",
+      "revision": 1,
+      "content_sha256": "e06041b7633ff3932a9505a796b229ef375c535de3054453fa99bdf027836b95",
+      "decision": "resolved_for_written_metadata",
+      "rationale": "All three declared visibility fields are post_submission_only; support_notes explicitly withhold target gloss, full passage translation and explanation until submission and classify exposure as assisted. Ordinary glosses scaffold the claim without supplying the evidential relation. This resolves the written metadata concern only. No renderer was inspected or approved; downstream use must enforce these boundaries or count assisted meaning practice."
+    },
+    {
+      "flag_id": "LEAD-WRITING-RUBRIC-634-001",
+      "asset_id": "a-000634-writing-001",
+      "revision": 1,
+      "content_sha256": "d96310d24199cbf528a642b95409d3e6b7ab1c805c21ce28c6fa08abb628a3f9",
+      "decision": "blocking",
+      "rationale": "payload.target_construction itself distinguishes the complete scaffolded 有 claim from a separate 因为 reason. In the reference response the target sentence ends before 因为 begins. An error in that separate sentence belongs in content unless it actually changes or obscures the target sense/construction; mere absence or placement cannot automatically reduce usage. The concern is the written scoring instruction, not a defect in the reference target construction."
+    }
+  ],
+  "family_review": {
+    "decision": "pass",
+    "unique_families": 4,
+    "rationale": "Introduction teaches an experimental salt-presence conclusion; receptive work interprets the inventory report relation with decisive count evidence withheld; speaking justifies present ownership using a purchase record and 是 claim; writing documents historical bridge existence from photograph/date/site evidence with a separate reason. These differ materially in purpose, proposition and evidence. Only listening and reading share text/question and family, with reading adaptation_of explicitly linked."
+  },
+  "limits": [
+    "Written starter audit only; no renderer, audio, human editorial, publication, mastery, full sense inventory or general application approval.",
+    "Exposure decisions remain conditional on downstream renderer hiding target gloss, full translation and explanation until submission.",
+    "No source, lesson content, current state, ledger, or shared files were changed."
+  ],
+  "validation": {
+    "mechanical_errors": [],
+    "exact_bindings_match": true,
+    "standalone_reveal_matches_released_helper": true,
+    "blind_file_sha256": "7564c0b340e026a1094c7e283f1a2fddc8e558b91d6c9b2b02edb8cb0999ce76",
+    "current_sha256_at_review": "71d6f2b9e203330ef5644f08716255731eb9939b7e28105b2b845a26b46c86ea",
+    "audit_pass": false,
+    "expected_audit_pass": false,
+    "reason": "Written semantic/rubric blocker on writing and unresolved LEAD-WRITING-RUBRIC-634-001; structural validation alone passes."
+  }
+}

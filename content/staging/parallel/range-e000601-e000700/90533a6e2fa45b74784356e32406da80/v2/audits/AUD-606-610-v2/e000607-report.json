@@ -1,0 +1,104 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-606-610-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T07:39:59.311426+00:00",
+  "entry_id": "e000607",
+  "reveal_sha256": "713acce28a7b2fdbde030da3ae84e57e020122780067399f8e63800c041fd8bb",
+  "bindings": {
+    "a-000607-listening-001": {
+      "revision": 1,
+      "content_sha256": "4af98a91288a0d7a5a62d186a016037dc484420f268bdd5c88d8d6570e842510"
+    },
+    "a-000607-reading-001": {
+      "revision": 1,
+      "content_sha256": "30e8de5323c85f10b3a3b46e755d31897939fed1a55b98712da32f65c64d0bdb"
+    },
+    "a-000607-speaking-001": {
+      "revision": 1,
+      "content_sha256": "2e016bea8d41937cf9f36de25c8e77b203c3301532fd9bc9f72c5eddbfe2ac4f"
+    },
+    "a-000607-writing-001": {
+      "revision": 1,
+      "content_sha256": "a196dbb3f98d93e9d1b59937c8e5c27fd310e444821c2aa9430945f3f0780429"
+    },
+    "a-000607-introduction-001": {
+      "revision": 1,
+      "content_sha256": "aceeb62fb58092e79bcc2711170e3f68ea672fc11633baeab4b62216fa3063a3"
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000607-listening-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "finding_id": "AUD-606-610-v2-e000607-listening-target-dependency",
+          "asset_id": "a-000607-listening-001",
+          "revision": 1,
+          "content_sha256": "4af98a91288a0d7a5a62d186a016037dc484420f268bdd5c88d8d6570e842510",
+          "severity": "blocking",
+          "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+          "evidence": "他每天照顾别人，不只照顾自己 contains a second, independent paraphrase: 不只照顾自己 entails care for people besides himself. That clause supplies option A even if 别人 is unknown. The visiting friend is introduced only later as today’s visitor, and B directly contradicts 不只.",
+          "recommended_next_action": "Remove the direct paraphrase 不只照顾自己 and revise the surrounding context/distractors so the object reference carried by 别人 is needed to distinguish the answer. Keep the collective person-object use. Independently re-answer both revised modalities before keys."
+        }
+      ],
+      "assessment": "bie2 ren5 is preserved as the collective object of 照顾. A is unique on the full material and matches the blind answer/evidence, but 不只照顾自己 independently reveals the tested relation."
+    },
+    {
+      "asset_id": "a-000607-reading-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "finding_id": "AUD-606-610-v2-e000607-reading-target-dependency",
+          "asset_id": "a-000607-reading-001",
+          "revision": 1,
+          "content_sha256": "30e8de5323c85f10b3a3b46e755d31897939fed1a55b98712da32f65c64d0bdb",
+          "severity": "blocking",
+          "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+          "evidence": "他每天照顾别人，不只照顾自己 contains a second, independent paraphrase: 不只照顾自己 entails care for people besides himself. That clause supplies option A even if 别人 is unknown. The visiting friend is introduced only later as today’s visitor, and B directly contradicts 不只.",
+          "recommended_next_action": "Remove the direct paraphrase 不只照顾自己 and revise the surrounding context/distractors so the object reference carried by 别人 is needed to distinguish the answer. Keep the collective person-object use. Independently re-answer both revised modalities before keys."
+        }
+      ],
+      "assessment": "Exact listening adaptation/family and correct A evidence, with the same redundant-paraphrase target-dependency blocker."
+    },
+    {
+      "asset_id": "a-000607-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The school-help scenario supplies an independent task requiring 别人 after 帮助; example and error/correction are hidden after submission and completion is rehearsal_only."
+    },
+    {
+      "asset_id": "a-000607-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The park directions task asks whom to help and why the writer can help; the reference provides park knowledge as its reason. Hidden reference/feedback and independent 0–2 content/usage scales enforce missing reason 0 and thin reason 1."
+    },
+    {
+      "asset_id": "a-000607-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The station-help example teaches collective object 别人 with source-exact bie2 ren5, states reference relative to the focal person and lack of grammatical number, and does not disclose the hospital answer."
+    }
+  ],
+  "minor_findings": [],
+  "resolved_flag_ids": [],
+  "blind_answer_verification": {
+    "answers_file": "e000607-answers.json",
+    "answers_sha256": "a24e61ddda1efc6b19dfeda50f69a5b879e5162bd3f21845458f13f48ec00ff3",
+    "blind_sha256": "44c63b552d927b07cb670bc259e186ecb5cce627b008124cb1b456f3b501b3cf",
+    "saved_before_reveal": true,
+    "all_actual_choices_match_revealed_keys": true
+  },
+  "inspection": {
+    "asset_records_inspected": 5,
+    "text_tokens_and_all_field_annotations_inspected": true,
+    "contextual_glossed_exceptions_inspected": true,
+    "exact_reveal_current_assets_objective_and_bindings": true,
+    "utf16_token_spans_coverage_and_evidence_quotes_checked": true,
+    "scope_limit": "Bounded independent starter sample only; contextual annotation inspection is not full annotation, human, whole-entry or publication approval. Listening audio has not been produced or auditioned."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "actual_model": null,
+  "bindings": {
+    "a-000619-introduction-001": {
+      "content_sha256": "81334e4d665a4647f39b31eb4f338e0f4f327de07a63f9f89cfdfedfaf65f829",
+      "revision": 1
+    },
+    "a-000619-listening-001": {
+      "content_sha256": "67a309e1dbf33e544bea6ebaaabdcbe8dc89fc2b79af05c9e90224cbf733ead5",
+      "revision": 1
+    },
+    "a-000619-reading-001": {
+      "content_sha256": "00368130d6f8f9b1a9a24bea7e93eb0e0c0d628eb90be9159502def0b993fe38",
+      "revision": 1
+    },
+    "a-000619-speaking-001": {
+      "content_sha256": "01cbddec0fec1a9852f01ea247d916056ae3a44be299e0332d55cb1b70c26b81",
+      "revision": 1
+    },
+    "a-000619-writing-001": {
+      "content_sha256": "a540a595861e22c1892ac2d869d88c3274ffa374f53747afd7c1d7f6f18d3c68",
+      "revision": 1
+    }
+  },
+  "blinding_breach": false,
+  "decisions": [
+    {
+      "asset_id": "a-000619-listening-001",
+      "blocking_findings": [],
+      "decision": "pass"
+    },
+    {
+      "asset_id": "a-000619-reading-001",
+      "blocking_findings": [],
+      "decision": "pass"
+    },
+    {
+      "asset_id": "a-000619-speaking-001",
+      "blocking_findings": [],
+      "decision": "pass"
+    },
+    {
+      "asset_id": "a-000619-writing-001",
+      "blocking_findings": [],
+      "decision": "pass"
+    },
+    {
+      "asset_id": "a-000619-introduction-001",
+      "blocking_findings": [],
+      "decision": "pass"
+    }
+  ],
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "minor_findings": [
+    {
+      "asset_id": "a-000619-listening-001",
+      "content_sha256": "67a309e1dbf33e544bea6ebaaabdcbe8dc89fc2b79af05c9e90224cbf733ead5",
+      "evidence": "payload.questions[0].prompt.zh: 雨伞在大厅哪里？; grammar_prerequisites contains g-location-zai, g-shi, g-you, g-possessive-de, g-svo. The bilingual question and contextual 哪里 gloss make this usable at the starter milestone.",
+      "field": "grammar_prerequisites",
+      "finding": "The learner-facing question uses the where-question construction but g-question-word is not declared.",
+      "next_action": "At the next editorial revision, declare g-question-word for this question and preserve explicit support.",
+      "responsible_role": "asset_author",
+      "revision": 1,
+      "severity": "minor"
+    },
+    {
+      "asset_id": "a-000619-reading-001",
+      "content_sha256": "00368130d6f8f9b1a9a24bea7e93eb0e0c0d628eb90be9159502def0b993fe38",
+      "evidence": "payload.questions[0].prompt.zh: 雨伞在大厅哪里？; grammar_prerequisites contains g-location-zai, g-shi, g-you, g-possessive-de, g-svo. The bilingual question and contextual 哪里 gloss make this usable at the starter milestone.",
+      "field": "grammar_prerequisites",
+      "finding": "The learner-facing question uses the where-question construction but g-question-word is not declared.",
+      "next_action": "At the next editorial revision, declare g-question-word for this question and preserve explicit support.",
+      "responsible_role": "asset_author",
+      "revision": 1,
+      "severity": "minor"
+    }
+  ],
+  "reasoning_effort": "high",
+  "requested_model": "gpt-6.1-sol",
+  "resolved_flag_ids": [],
+  "reveal_sha256": "e749cddbeef61bdde2374d46fb653c2a7b0e7630ea365c85767db8aa7c453672",
+  "review_notes": {
+    "actual_family_comparison": "Compared all six pairs among the four actual situations. Introduction supplies scenic pond/courtyard background; receptive task communicates a found umbrella location for retrieval; speaking reports a participant position for photographic composition; writing proposes and justifies an exhibition service-desk arrangement using access from all sides. These differ in facts, actions, and communicative goals beyond changed nouns. No material situation reuse needs extra linking. Listening and reading intentionally share text, question, f-000619-listening-001, and reading.adaptation_of explicitly points to listening.",
+    "annotations": "Inspected main-text and learner-facing field token surfaces, readings, and glosses. Target bindings and reading are correct; support analysis remains provisional rather than comprehensively approved. No blocking segmentation or contextual gloss error identified.",
+    "blind_solve": "Both independently sealed receptive answers are B and match the revealed keys. No keys, source semantics, or answer evidence were read before sealing.",
+    "independent_use_and_visibility": "Each module supplies its own scenario or example and necessary bilingual scaffolding. Speaking has a proactive location question, a hidden sample response, and a valid 是-to-在 correction. Writing requires and scaffolds a reason, hides reference and feedback, and separates content from target usage at 0–2: missing reason gives content 0 and thin reason at most 1.",
+    "introduction_leakage": "Pond/courtyard example teaches the common meaning and pattern without disclosing the umbrella/lobby answer or reusing its situation.",
+    "meaning_and_language": "All five assets use the physical middle-area meaning of 中央 in the selected entity + 在 + bounded place + 中央 construction. Mandarin is usable and the numbered target reading zhong1 yang1 is consistent. The lost-property message repeats the name-checking procedure but remains natural enough for this bounded starter audit. Bilingual instructions, questions, options, scenarios, and examples preserve their communicative meaning.",
+    "receptive": "The only decisive spatial relation is 您的雨伞在大厅中央. Its evidence quote and UTF-16 span 10:19 agree. Same umbrella and lobby are held constant across all alternatives; center is paraphrased in B, with entrance and wall-edge alternatives. Nonspatial name/collection details provide no independent spatial shortcut. The passage has 54 Han characters, and the listening duration is an estimate with audio explicitly not produced.",
+    "scope_limit": "This is a complete five-record starter sample audit, not full later editorial or annotation approval."
+  },
+  "reviewed_at": "2026-11-06T09:27:08.215875+00:00",
+  "reviewer_identity": "AUD-619-v2",
+  "scope": "starter_sample"
+}

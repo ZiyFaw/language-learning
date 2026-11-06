@@ -1,0 +1,118 @@
+{
+  "actual_model": null,
+  "bindings": {
+    "a-000602-introduction-001": {
+      "content_sha256": "fa3cfdc19814c1fab8118a996ae9fb1d8284ab711a693e241548eb18072c7614",
+      "revision": 2
+    },
+    "a-000602-listening-001": {
+      "content_sha256": "0b6c76786b89bb053d4600890a0aba1e8c83f8232516164cc5a41c81e11bcc3e",
+      "revision": 2
+    },
+    "a-000602-reading-001": {
+      "content_sha256": "f1b482d09490909e4befcb17ba7cf3a9b3ee897c73191a0d405da8fab0f0ef94",
+      "revision": 2
+    },
+    "a-000602-speaking-001": {
+      "content_sha256": "be0852989b1e95652edf974f68884ab6f1ed3c360d5b4eaa50e0a323e072bd5e",
+      "revision": 2
+    },
+    "a-000602-writing-001": {
+      "content_sha256": "43ad91112ff69a9dd8c8780c8ae13297dfab387aa1bd8db3929bf55d5c50cf03",
+      "revision": 2
+    }
+  },
+  "decisions": [
+    {
+      "assessment": "Independent blind answer C agrees with the revealed key. Evidence 爸爸是警察 at UTF-16 [15,20) uniquely supports it; alternatives are contradicted or unsupported. Mandarin and passage translation preserve the selected meaning.",
+      "asset_id": "a-000602-listening-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": [
+        "AUD-602r2-605-v2-e000602-L01"
+      ]
+    },
+    {
+      "assessment": "Independent blind answer C agrees with the revealed key. Evidence 爸爸是警察 at UTF-16 [15,20) uniquely supports it; alternatives are contradicted or unsupported. Mandarin and passage translation preserve the selected meaning.",
+      "asset_id": "a-000602-reading-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": [
+        "AUD-602r2-605-v2-e000602-R01"
+      ]
+    },
+    {
+      "assessment": "The scenario independently supplies the person, role and relevant facts. The target response and correction are natural and use the selected construction. reference_visibility is post_submission_only and the instructions require speaking before viewing the example; the common-mistake correction is reference material within that payload. This is declared rehearsal material, not a completed speaking assessment.",
+      "asset_id": "a-000602-speaking-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": []
+    },
+    {
+      "assessment": "The task is self-contained, asks for the selected construction and a reason, and supplies sufficient local context without the listening/reading passage. The hidden reference gives a specific relevant reason. reason_required=true; missing_reason_content_score=0; thin_reason_content_score=1. Content guidance separately grades reason quality at 0/1/2, while usage guidance separately grades target-form accuracy at 0/1/2. Both reference and feedback visibility are post_submission_only.",
+      "asset_id": "a-000602-writing-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": []
+    },
+    {
+      "assessment": "Independently inspected revision 2: the definition 维护治安、保护大家安全的人 naturally describes the individual occupation, with appropriate support for 维护/治安/保护/安全. 小陈是警察 exemplifies person + 是 + 警察. English explanation, lexical reading jing3 cha2 and contextual support agree. This different person does not disclose Dad’s occupation in the receptive passage.",
+      "asset_id": "a-000602-introduction-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_finding_ids": []
+    }
+  ],
+  "entry_id": "e000602",
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "limitations": [
+    "Bounded starter_sample review of these five records only; no full annotation, whole-entry lexical, human-review, or publication approval.",
+    "Contextual support inspected in these records; annotation statuses remain pending, and no runtime visibility behavior or produced audio was tested.",
+    "Current flags are empty; no historical or external flag is asserted resolved."
+  ],
+  "minor_findings": [
+    {
+      "asset_id": "a-000602-listening-001",
+      "content_sha256": "0b6c76786b89bb053d4600890a0aba1e8c83f8232516164cc5a41c81e11bcc3e",
+      "evidence": "The scenario says 学校和朋友的事情 / school and friends, but the passage introduces family members at school and mentions no friends.",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.scenario.en"
+      ],
+      "id": "AUD-602r2-605-v2-e000602-L01",
+      "next_action": "Use a family-at-school scenario label in both languages and update its annotated support; do not disclose Dad’s occupation in the label.",
+      "revision": 2,
+      "severity": "minor"
+    },
+    {
+      "asset_id": "a-000602-reading-001",
+      "content_sha256": "f1b482d09490909e4befcb17ba7cf3a9b3ee897c73191a0d405da8fab0f0ef94",
+      "evidence": "The scenario says 学校和朋友的事情 / school and friends, but the passage introduces family members at school and mentions no friends.",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.scenario.en"
+      ],
+      "id": "AUD-602r2-605-v2-e000602-R01",
+      "next_action": "Use a family-at-school scenario label in both languages and update its annotated support; do not disclose Dad’s occupation in the label.",
+      "revision": 2,
+      "severity": "minor"
+    }
+  ],
+  "provenance_checks": {
+    "all_receptive_evidence_spans_match_quotes": true,
+    "all_token_surfaces_and_annotated_field_texts_match": true,
+    "answers_bind_blind_digest": true,
+    "answers_digest_matches_reveal": true,
+    "blind_digest_matches_reveal": true,
+    "blind_reveal_current_bindings_match": true,
+    "listening_reading_same_family_and_explicit_adaptation": true,
+    "reveal_assets_and_objective_match_current": true
+  },
+  "reasoning_effort": "high",
+  "requested_model": "gpt-6.1-sol",
+  "resolved_flag_ids": [],
+  "reveal_sha256": "098fc0b94a2a1fc224e322d7077debb72c43223bf9e3bb49429dbb82ff7d50d6",
+  "reviewed_at": "2026-11-06T06:47:14.784552Z",
+  "reviewer_identity": "AUD-602r2-605-v2",
+  "scope": "starter_sample"
+}

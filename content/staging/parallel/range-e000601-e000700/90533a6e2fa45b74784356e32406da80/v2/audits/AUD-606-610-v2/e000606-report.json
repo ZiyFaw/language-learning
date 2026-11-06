@@ -1,0 +1,125 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-606-610-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T07:39:59.304692+00:00",
+  "entry_id": "e000606",
+  "reveal_sha256": "10f2167401c7f34b51d4e96571ef1a772819f2cc89f7d5dbc0c830345f89b15f",
+  "bindings": {
+    "a-000606-listening-001": {
+      "revision": 1,
+      "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6"
+    },
+    "a-000606-reading-001": {
+      "revision": 1,
+      "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae"
+    },
+    "a-000606-speaking-001": {
+      "revision": 1,
+      "content_sha256": "d4f7c48a38ebdb5624bc6ed74e66b529cfacc361948675f3ec05c360a61d44c5"
+    },
+    "a-000606-writing-001": {
+      "revision": 1,
+      "content_sha256": "ad49168bf792b1cb1fdf078ceea467d5f9701f13c0f768465912a0aea51a20c6"
+    },
+    "a-000606-introduction-001": {
+      "revision": 1,
+      "content_sha256": "195dcc3cf9d9735a138097001873e7e3bcfcce06e441351fa10be161a9611471"
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000606-listening-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "finding_id": "AUD-606-610-v2-e000606-listening-target-dependency",
+          "asset_id": "a-000606-listening-001",
+          "revision": 1,
+          "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6",
+          "severity": "blocking",
+          "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+          "evidence": "The passage establishes 我们三位同学 and states 我们共买了六本书. Even without knowing 共, the remaining group purchase statement 我们买了六本书 already reports six as the group quantity. Option A introduces an unstated each-person quantity; C attributes a purchase to a teacher who only comes to see/read the books. Thus B is available from the group subject and purchase statement without interpreting the target total adverb.",
+          "recommended_next_action": "Rebuild the short passage and options so a genuinely competing distributive versus combined quantity interpretation is resolved by 共 itself; retain the exact selected preverbal 共 + verb + number/classifier/noun construction. Independently re-answer revised listening and reading before revealing keys."
+        }
+      ],
+      "assessment": "The objective reading gong4 and summed-total construction are natural; B and the exact evidence span match the blind answer, but the question has the independent answer path recorded as blocking."
+    },
+    {
+      "asset_id": "a-000606-reading-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "finding_id": "AUD-606-610-v2-e000606-reading-target-dependency",
+          "asset_id": "a-000606-reading-001",
+          "revision": 1,
+          "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae",
+          "severity": "blocking",
+          "field": "payload.questions[0].target_dependent; text; payload.questions[0].options",
+          "evidence": "The passage establishes 我们三位同学 and states 我们共买了六本书. Even without knowing 共, the remaining group purchase statement 我们买了六本书 already reports six as the group quantity. Option A introduces an unstated each-person quantity; C attributes a purchase to a teacher who only comes to see/read the books. Thus B is available from the group subject and purchase statement without interpreting the target total adverb.",
+          "recommended_next_action": "Rebuild the short passage and options so a genuinely competing distributive versus combined quantity interpretation is resolved by 共 itself; retain the exact selected preverbal 共 + verb + number/classifier/noun construction. Independently re-answer revised listening and reading before revealing keys."
+        }
+      ],
+      "assessment": "Same source text, questions and content family as listening, with correct adaptation_of; B and its evidence match the saved blind answer. Target-dependency blocker is inherited."
+    },
+    {
+      "asset_id": "a-000606-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "Self-contained two-plus-three chair scenario elicits five chairs with 共 before 买了; hidden example and correction, post_submission_only reference and rehearsal_only protocol are present."
+    },
+    {
+      "asset_id": "a-000606-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "Self-contained two-plus-two bread task requires a reason for buying bread; hidden reference/feedback and separate content/usage 0–2 scales are present, with missing reason 0 and thin reason 1."
+    },
+    {
+      "asset_id": "a-000606-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "assessment": "The tickets example teaches gong4, the total adverb and the selected preverbal quantity construction without leaking the later books/chairs/bread answers; relatively formal register and excluded meanings are stated."
+    }
+  ],
+  "minor_findings": [
+    {
+      "finding_id": "AUD-606-610-v2-e000606-listening-reading-gloss",
+      "asset_id": "a-000606-listening-001",
+      "revision": 1,
+      "content_sha256": "51c88af98dd0661ba6846cbbd7c642e5b9f85c22bba01141b1efbb94620f96d6",
+      "severity": "minor",
+      "field": "tokens[25].gloss; glossed_exceptions; payload.translation_en",
+      "evidence": "In 老师下午来教室看书, 看 is glossed look at; view and the translation says see the books. The ordinary contextual reading of 看书 is read books; no checking/inspecting context is supplied.",
+      "recommended_next_action": "Use read for 看 in 看书 and align the sentence translation with reading, or explicitly author a viewing/checking context. Keep contextual annotations and gloss exceptions synchronized."
+    },
+    {
+      "finding_id": "AUD-606-610-v2-e000606-reading-reading-gloss",
+      "asset_id": "a-000606-reading-001",
+      "revision": 1,
+      "content_sha256": "8ac6bafba1a12c68f703c391a75d1e55f6beb6f19e7d7dee6e889861c9be2aae",
+      "severity": "minor",
+      "field": "tokens[25].gloss; glossed_exceptions; payload.translation_en",
+      "evidence": "In 老师下午来教室看书, 看 is glossed look at; view and the translation says see the books. The ordinary contextual reading of 看书 is read books; no checking/inspecting context is supplied.",
+      "recommended_next_action": "Use read for 看 in 看书 and align the sentence translation with reading, or explicitly author a viewing/checking context. Keep contextual annotations and gloss exceptions synchronized."
+    }
+  ],
+  "resolved_flag_ids": [],
+  "blind_answer_verification": {
+    "answers_file": "e000606-answers.json",
+    "answers_sha256": "3159827ebaa12e0c7567fc60e17a6b5883b7cecaa32c9f7eb3525b50813805ba",
+    "blind_sha256": "63e3c0cdfe66613c4806b0d39e0da8f4792432029b467661dc00faf2069133ed",
+    "saved_before_reveal": true,
+    "all_actual_choices_match_revealed_keys": true
+  },
+  "inspection": {
+    "asset_records_inspected": 5,
+    "text_tokens_and_all_field_annotations_inspected": true,
+    "contextual_glossed_exceptions_inspected": true,
+    "exact_reveal_current_assets_objective_and_bindings": true,
+    "utf16_token_spans_coverage_and_evidence_quotes_checked": true,
+    "scope_limit": "Bounded independent starter sample only; contextual annotation inspection is not full annotation, human, whole-entry or publication approval. Listening audio has not been produced or auditioned."
+  }
+}

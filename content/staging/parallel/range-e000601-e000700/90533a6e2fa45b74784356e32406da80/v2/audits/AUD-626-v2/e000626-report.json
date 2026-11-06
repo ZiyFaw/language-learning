@@ -1,0 +1,194 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-626-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-06T10:10:40.016402+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "entry_id": "e000626",
+  "reveal_sha256": "0319ce232077072da68e48b5e07eb0f8092966cf42537da00b879c0bedf5b090",
+  "bindings": {
+    "a-000626-listening-001": {
+      "revision": 1,
+      "content_sha256": "12845e3e260bd74d26d026c9f075bbdaeda0b4263ebc2e243011ec0081a531be"
+    },
+    "a-000626-reading-001": {
+      "revision": 1,
+      "content_sha256": "fc6be01a087f97fc86e40d979334c1d650dbc7fb4b6e483214a4dc4f3ac7e4a3"
+    },
+    "a-000626-speaking-001": {
+      "revision": 1,
+      "content_sha256": "2903d5bcfccc4e6cc30e5508acaab683846620dd18ebcf0b74da846f77d79e63"
+    },
+    "a-000626-writing-001": {
+      "revision": 1,
+      "content_sha256": "c4b0096bd3341b52f3972730602cac85c21a5285ef641aae102db98d74fee3f6"
+    },
+    "a-000626-introduction-001": {
+      "revision": 1,
+      "content_sha256": "d7820a37f77e817a6f7e03139c9bcde274c7fbae54a8b59829b0754e9416dd73"
+    }
+  },
+  "flags_sha256": "93bdb8c59b268316831e4a4ed19f030900403978ac037bfbd4d6f8c85f4384d8",
+  "blind_phase": {
+    "blind_sha256": "ebdf644a7755382905630e5f5576d8e93342605ea467da574d8fb22baa39aad2",
+    "answers_sha256": "c0d60cd229a20908d0a9468f86290cb8a24eb93d4726a429c866c588fb76558e",
+    "recorded_at": "2026-11-06T10:06:30.154150+00:00",
+    "actual_choices": [
+      {
+        "asset_id": "a-000626-listening-001",
+        "question_id": "q1",
+        "answer": "A"
+      },
+      {
+        "asset_id": "a-000626-reading-001",
+        "question_id": "q1",
+        "answer": "A"
+      }
+    ],
+    "blinding_breach": false,
+    "note": "Before explicit reveal, only the bounded packet and its blind input were read; starter helper import was authorized. A/A choices are unchanged."
+  },
+  "decisions": [
+    {
+      "asset_id": "a-000626-listening-001",
+      "revision": 1,
+      "content_sha256": "12845e3e260bd74d26d026c9f075bbdaeda0b4263ebc2e243011ec0081a531be",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "AUD-626-v2-listening-target-shortcut",
+          "asset_id": "a-000626-listening-001",
+          "revision": 1,
+          "content_sha256": "12845e3e260bd74d26d026c9f075bbdaeda0b4263ebc2e243011ec0081a531be",
+          "field": "payload.questions[0].target_dependent; payload.grammar_scaffolds[0]; text; tokens[11].gloss; glossed_exceptions[7].gloss",
+          "severity": "blocking",
+          "finding": "The redesigned item does not require understanding the target noun: the construction-site domain plus the supplied undertaking/classifier support lets the learner eliminate the completed-building and academic-subject options. A is the best conventional answer, but target dependence is not established.",
+          "evidence": "The passage says 今天在建筑现场介绍“同心” and invites people to 来看计划/提出意见. The non-target 项 is glossed classifier for an undertaking. grammar_scaffolds[0] says 这 + 项 + 工程 identifies this undertaking. A is 有组织的建造工作; B is 建成后的实体建筑; C is 研究建造技术的学科. Masking 工程 while retaining declared non-target support still yields an undertaking in a construction setting, favoring A without retrieving 工程. B additionally asserts completion that the passage never supplies; C describes an academic subject rather than an undertaking.",
+          "next_action": "Redesign the target question and all pre-answer scaffolds so the exact tested distinction remains undecidable without 工程; retain necessary support without naming the keyed ontological category, or explicitly label this as assisted practice outside the target-dependent assessment requirement. Recheck the work/result contrast and obtain a fresh blind solve on any materially changed assessment."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000626-reading-001",
+      "revision": 1,
+      "content_sha256": "fc6be01a087f97fc86e40d979334c1d650dbc7fb4b6e483214a4dc4f3ac7e4a3",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "AUD-626-v2-reading-target-shortcut",
+          "asset_id": "a-000626-reading-001",
+          "revision": 1,
+          "content_sha256": "fc6be01a087f97fc86e40d979334c1d650dbc7fb4b6e483214a4dc4f3ac7e4a3",
+          "field": "payload.questions[0].target_dependent; payload.grammar_scaffolds[0]; text; tokens[11].gloss; glossed_exceptions[7].gloss",
+          "severity": "blocking",
+          "finding": "The redesigned item does not require understanding the target noun: the construction-site domain plus the supplied undertaking/classifier support lets the learner eliminate the completed-building and academic-subject options. A is the best conventional answer, but target dependence is not established.",
+          "evidence": "The passage says 今天在建筑现场介绍“同心” and invites people to 来看计划/提出意见. The non-target 项 is glossed classifier for an undertaking. grammar_scaffolds[0] says 这 + 项 + 工程 identifies this undertaking. A is 有组织的建造工作; B is 建成后的实体建筑; C is 研究建造技术的学科. Masking 工程 while retaining declared non-target support still yields an undertaking in a construction setting, favoring A without retrieving 工程. B additionally asserts completion that the passage never supplies; C describes an academic subject rather than an undertaking.",
+          "next_action": "Redesign the target question and all pre-answer scaffolds so the exact tested distinction remains undecidable without 工程; retain necessary support without naming the keyed ontological category, or explicitly label this as assisted practice outside the target-dependent assessment requirement. Recheck the work/result contrast and obtain a fresh blind solve on any materially changed assessment."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000626-speaking-001",
+      "revision": 1,
+      "content_sha256": "2903d5bcfccc4e6cc30e5508acaab683846620dd18ebcf0b74da846f77d79e63",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000626-writing-001",
+      "revision": 1,
+      "content_sha256": "c4b0096bd3341b52f3972730602cac85c21a5285ef641aae102db98d74fee3f6",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000626-introduction-001",
+      "revision": 1,
+      "content_sha256": "d7820a37f77e817a6f7e03139c9bcde274c7fbae54a8b59829b0754e9416dd73",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_decisions": [
+    {
+      "flag_id": "AUTH-626-626-v2-listening-redesign",
+      "asset_id": "a-000626-listening-001",
+      "revision": 1,
+      "content_sha256": "12845e3e260bd74d26d026c9f075bbdaeda0b4263ebc2e243011ec0081a531be",
+      "decision": "block",
+      "resolved": false,
+      "evidence": "Blind A/A agrees with the declared key, but does not establish target dependence. The physical setting reduces the broader institutional-reading problem while the new work/result/academic options are defeatable from construction context and explicit undertaking/classifier support. The author’s redesign guard therefore remains unresolved.",
+      "blocking_finding_id": "AUD-626-v2-listening-target-shortcut"
+    },
+    {
+      "flag_id": "AUTH-626-626-v2-reading-redesign",
+      "asset_id": "a-000626-reading-001",
+      "revision": 1,
+      "content_sha256": "fc6be01a087f97fc86e40d979334c1d650dbc7fb4b6e483214a4dc4f3ac7e4a3",
+      "decision": "block",
+      "resolved": false,
+      "evidence": "Blind A/A agrees with the declared key, but does not establish target dependence. The physical setting reduces the broader institutional-reading problem while the new work/result/academic options are defeatable from construction context and explicit undertaking/classifier support. The author’s redesign guard therefore remains unresolved.",
+      "blocking_finding_id": "AUD-626-v2-reading-target-shortcut"
+    }
+  ],
+  "checks": {
+    "source_frozen_objective": "The exact released e000626 row has 工程 工程 [gong1 cheng2] /engineering/an engineering project/project/undertaking/CL:個|个[ge4],項|项[xiang4]/; its row digest and frozen source evidence agree. The bounded concrete undertaking use, s001285/pr000647/p002561 and gong1 cheng2 are defensible. No first-gloss, exhaustive sense, HSK, frequency-preference or traditional-equivalence approval is inferred. The broader/figurative and academic inventories remain outstanding.",
+    "redesign_vs_screen": "The author changed a neutral activity-category question to undertaking/result/academic-field at an actual construction site. This is a material change to the screened contrast, not prior approved wording. The screen allowed a redesign to be considered; it did not approve this actual redesign. Removal of a lesson-scoped qualifier does not itself establish a unique lexical reading or defeat shortcuts.",
+    "literal_broader_and_field": "建筑现场 gives a natural physical construction reading to the announced 同心 undertaking. A broader institutional initiative could theoretically be announced at such a location, but that is not comparably natural here; a categorical rule that 工程 always denotes physical work would still be false. The academic engineering subject is a different use and is strongly disfavored by this local undertaking announcement and classifier support. A is the best conventional in-context meaning among these options.",
+    "result_extension_and_completion": "工程 can refer to a project even after completion and can contextually extend to the resulting works; it is too strong to use this item to establish a universal ban on result reference. In this passage no particular completed building or completion status is established, so B is an over-specific weaker interpretation, not an equally defensible necessary key. The block is the target-free elimination route, not a claim that my blind answer was B or that 工程 means unfinished.",
+    "key_evidence_bilingual": "Both declared keys are A and match the preserved blind A/A. Evidence quote 这项工程很重要 at UTF-16 [17,24) is exact. Chinese/English prompt and all options align. The full translation and target gloss are marked post_submission_only. The English explanation correctly declines to infer completion; Chinese explanation is shorter and lacks that caveat but preserves the intended local contrast. Exact spans establish location, not semantic entailment or target dependence.",
+    "visible_support_and_target_removal": "The decisive review includes passage, bilingual scenario/options, grammar scaffolds and contextual token/exception glosses. Site context alone strongly favors a construction activity over a discipline; combined with 项 = classifier for an undertaking and the grammar scaffold this undertaking, it supplies A’s distinguishing undertaking category. The support_notes assertion that the site does not distinguish the three options overlooks the combined context/classifier/support route. Hiding the full translation and target token gloss is therefore insufficient.",
+    "naturalness_and_annotations": "Chinese uses a natural announcement, neutral adjective predicate and polite invitations. 建筑现场 is understandable; 施工现场 would be more idiomatic but is not needed for usability. The actual token pinyin and Chinese field segmentations were inspected, with 工程 consistently gong1 cheng2 and correct entry binding. All annotations remain author-contextual/pending; this bounded audit is not exhaustive annotation approval. 安排 has a minor contextual gloss issue recorded below.",
+    "family_and_independence": "Actual contexts: bridge-tour scale illustration; site briefing about 同心 and plan/comment registration; hospital ventilation crew staffing; school roof-reinforcement funding and pupil safety. Listening and reading are exact adaptations sharing f-000626-listening-001 and the explicit adaptation link. The other three differ in facts, participants and communicative goals. The introduction and receptive redesign now share the generic work/result distinction, but no bridge-tour facts or specific scale answer are copied into the briefing, so a new adaptation link is not required on that basis alone. The inaccurate separation claim is a minor. All modules supply their own task context and scaffold the selected frame.",
+    "introduction": "The introduction teaches the bounded engineering undertaking and a natural 这项工程很大 example with pinyin/translation. Its bridge context identifies the referent, distinguishes work from physical result and explicitly states that completion is compatible with 工程. It supplies demonstrative/classifier and adjective-predicate support without claiming 项 is the sole classifier. The learned lexical distinction is expected curricular exposure; it is not itself a copied bridge-story answer. No standalone introduction blocker found.",
+    "speaking": "Hospital ventilation installation is a concrete physical-system undertaking, with technical context explicitly scaffolded. The cue requests scale evaluation and a staffing discussion; the hidden model does both. 这项工程是很大 can be emphatic in other discourse, but the likely error and correction are explicitly scoped to the intended neutral evaluation. 这项工程很大 is correct; no blanket ban on discourse-emphatic 是 is inferred. The task is self-contained, reference hidden and completion_protocol rehearsal_only. Minor 安排 gloss does not invalidate the task.",
+    "writing": "The roof funding task requires an evaluation, priority support and a pupil-safety reason with 因为. Its hidden reference gives the safety reason and support request. Content and target-usage dimensions are separate 0–2; missing reason always content 0, thin reason at most 1. Reference/feedback are post-submission. The declared g-reason-yinwei and possession scaffold fit the response. Safety is supplied context, not entailed by 工程; the reference does not assume unfinished status as a lexical property. The usage rubric assesses the selected subject-plus-adjective frame. No writing blocker found."
+  },
+  "minor_findings": [
+    {
+      "id": "AUD-626-v2-speaking-arrangements",
+      "asset_id": "a-000626-speaking-001",
+      "revision": 1,
+      "content_sha256": "2903d5bcfccc4e6cc30e5508acaab683846620dd18ebcf0b74da846f77d79e63",
+      "field": "tokens[12].gloss; glossed_exceptions[10].gloss; field_annotations[4].tokens[12].gloss; field_annotations[5].tokens[14].gloss; field_annotations[6].tokens[9].gloss; field_annotations[7].tokens[16].gloss",
+      "severity": "minor",
+      "finding": "The contextual gloss of 安排 should describe arrangements/planning, not an activity.",
+      "evidence": "The response and prompts use 人员安排 for staffing arrangements; every 安排 token is glossed planned activity.",
+      "next_action": "In a later exact revision, use arrangements or planning for these 安排 glosses and matching exceptions, then regenerate affected bindings."
+    },
+    {
+      "id": "AUD-626-v2-introduction-separation-note",
+      "asset_id": "a-000626-introduction-001",
+      "revision": 1,
+      "content_sha256": "d7820a37f77e817a6f7e03139c9bcde274c7fbae54a8b59829b0754e9416dd73",
+      "field": "payload.usage_notes[0]",
+      "severity": "minor",
+      "finding": "The separation note contains a stale claim after the receptive redesign.",
+      "evidence": "It says No other practice situation uses this bridge or a work-versus-result explanation. The listening/reading question explanation now explicitly contrasts the organized undertaking with its finished physical result. No bridge facts themselves are reused.",
+      "next_action": "Replace the stale claim with the accurate narrower statement that the bridge-tour facts are confined to the introduction; continue comparing actual stories and answers for family links."
+    }
+  ],
+  "verification": {
+    "validate_bundle_errors": [],
+    "standalone_reveal_equals_helper": true,
+    "bindings_match_reveal": true,
+    "release_manifest_hash_mismatches": [],
+    "audit_pass_signature": "(bundle, audit)",
+    "audit_pass_expected": false,
+    "audit_pass_reason": "Two receptive decisions block and both redesign flags remain unresolved.",
+    "actual_audit_pass": false,
+    "unchanged_input_file_sha256": {
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/current/e000626.json": "3b90392458f22c2de15755b63ad3a9713423eb8c6b1cd5e9cfe23c45822b60e8",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/packet.json": "e04d98cfa00be1747d8c8004144fcd972b7097b6fd0e2ea15b659b15654b4b8e",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/e000626-blind.json": "ebdf644a7755382905630e5f5576d8e93342605ea467da574d8fb22baa39aad2",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/e000626-answers.json": "812194717f51a9791029bdc79a58cf98af27f6620d8e1ad78dacd7b91b507c50",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/e000626-reveal.json": "0319ce232077072da68e48b5e07eb0f8092966cf42537da00b879c0bedf5b090",
+      "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/flags/AUTH-626-626-v2/flags.json": "93bdb8c59b268316831e4a4ed19f030900403978ac037bfbd4d6f8c85f4384d8"
+    }
+  },
+  "limitations": "Bounded independent starter audit of these exact five revision-1 records; no full linguistic, whole-entry, human, application, publication or mastery approval. No content was repaired or changed."
+}

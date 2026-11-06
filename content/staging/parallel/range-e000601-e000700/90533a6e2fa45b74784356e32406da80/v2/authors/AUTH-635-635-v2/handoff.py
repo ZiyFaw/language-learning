@@ -1,0 +1,44 @@
+from pathlib import Path
+import sys,datetime
+ROOT=Path('/workspace/mandarin-starter-v2-d9ee1b41');BASE=ROOT/'content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2';OWN=BASE/'authors/AUTH-635-635-v2'
+sys.path.insert(0,str(ROOT/'content/production/starter'));import starter
+packet_path=BASE/'packets/AUTH-635-635-v2.json'; packet=starter.read(packet_path);p=packet['items'][0]
+semantic_path=OWN/'e000635-semantic.json'; semantic=starter.read(semantic_path)
+bundle=starter.read(OWN/'e000635-dry-bundle.json'); binding=starter.bindings(bundle)
+flags=[];issues=[]
+for kind in ['listening','reading']:
+    aid=p['job']['allocations'][kind]['asset_id']
+    evidence='The required accurate full English translation and exact-target contextual gloss explicitly disclose the employed-method relation. The payload labels this support_assisted_meaning_practice. Chinese question design alone passes the author masking check, but the complete supported learner view is not independent target-meaning evidence.'
+    action='Independent reviewer should verify the Mandarin contrast and support accuracy, retain the support-assisted classification, and avoid counting these supported responses as an unassisted assessment. A future unassisted renderer would need verified exposure controls before any stronger claim.'
+    flags.append({'id':'AUTH-635-assisted-'+kind,'asset_id':aid,**binding[aid],'field':'payload.translation_en; tokens target gloss; payload.practice_evidence_scope','severity':'review_required','evidence':evidence,'next_action':action})
+    issues.append({'asset_type':kind,'entry_id':'e000635','field':'payload.practice_evidence_scope','severity':'review_required','evidence':evidence,'next_action':action})
+situations={
+'introduction':'A teacher employs small-group discussion for a classroom lesson; explanation openly describes pupil discussion to teach the lexical relation.',
+'shared_receptive':'A neutral dispatch-team work note identifies a parcel arrangement method named color arrangement and reports the team’s relation to that method. Date, recorder and location are neutral; no procedure execution or adoption announcement is described.',
+'speaking':'A learner answers a tutor about the learner’s current personal vocabulary-review routine: daily flashcard review. The output is a first-person method-employment statement.',
+'writing':'A volunteer reports to other volunteers that a community kitchen employs daily counts of bowlfuls of leftover cooked rice to measure food waste, then explains that the count is easy to record.'}
+comparisons=[
+(['introduction','shared_receptive'],'Classroom interaction is openly explained to establish the lexical meaning. A dispatch note instead withholds procedural execution and asks the status of a parcel-arrangement method; the domain, information gap and decisive evidence change.'),
+(['introduction','speaking'],'The teacher organizes pupil discussion in a classroom. The learner reports an individual flashcard-review routine to a tutor. Agency, activity, method facts, audience and communicative output differ despite both touching learning.'),
+(['introduction','writing'],'A classroom demonstration of discussion introduces meaning. The writing task accounts for collective kitchen waste measurement and requires a practical reason about recording a bowl count. No classroom method or explanatory procedure transfers.'),
+(['shared_receptive','speaking'],'The receptive task interprets a third-party note’s method status. Speaking produces a personal study-method statement from supplied flashcard facts, with no parcel procedure, workplace note or multiple-choice status inference.'),
+(['shared_receptive','writing'],'The note neutrally names a parcel-arrangement method without showing it executed and tests employment versus discussion versus rejection. Writing supplies a food-waste measurement procedure and asks for a collective report plus a recording reason. Facts, audience, evidence available and required output differ beyond the shared target construction.'),
+(['speaking','writing'],'Speaking reports a personal vocabulary routine orally to a tutor. Writing explains a collective food-waste measure to volunteers and justifies it through ease of recording a count. Responsibility, procedure, audience, medium and reason requirement change.')]
+record={
+'worker_identity':packet['worker_identity'],'entry_id':'e000635','job_id':p['job']['job_id'],'job_sha256':starter.digest(p['job']),
+'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'requested_model':packet['requested_model'],'actual_model':None,'reasoning_effort':packet['reasoning_effort'],'prompt_version':packet['prompt_version'],
+'profile':packet['profile'],'template_id':packet['template_id'],'execution_release':packet['execution_release'],'release_commit':packet['release_commit'],
+'packet_sha256':starter.file_hash(packet_path),'objective_path':p['objective_path'],'objective_sha256':p['job']['objective_sha256'],'objective_file_sha256':starter.file_hash(ROOT/p['objective_path']),
+'selected_semantic_path':str(semantic_path.relative_to(ROOT)),'selected_semantic_sha256':starter.file_hash(semantic_path),
+'assets':{a['type']:{'asset_id':a['id'],'family_id':a['content_family_id'],**binding[a['id']]} for a in bundle['assets']},
+'outputs':[{'path':str(f.relative_to(ROOT)),'sha256':starter.file_hash(f)} for f in sorted(OWN.iterdir()) if f.is_file()],
+'mechanical_validation':starter.read(OWN/'preflight-001.json'),
+'four_situations':situations,'six_material_comparisons':[{'pair':pair,'difference':why} for pair,why in comparisons],
+'annotations':'All canonical text and all 27 Chinese fields discovered by pinned field_coverage are covered by manually authored contextual word/chunk map readings and meanings. Longest matching expansion only copies those authored rows; it does not select dictionary candidates. Only the exact target 采用 maps to e000635 and always has frozen cai3 yong4. All other mappings are null. Whitespace/punctuation coverage follows the pinned interface. Numbered citation tones are used, not a claim of phonetic tone-sandhi transcription.',
+'annotation_uncertainties':[],
+'semantic_self_checks':{'status':'Author checks only; pending independent review','actual_sense_definition':'采用表示实际使用某种方法。 defines employment of a particular method, rather than naming a domain or implying success.','role_alignment':'Listening is one staff narrator reading a note, not a caller/respondent dialogue. Tutor opening asks the learner about the learner’s own review routine; the hidden answer uses 我. Kitchen report uses 我们 for the volunteer group.','writing_causal_scope':'Both prompt languages require two sentences: group + 采用 + the identified method, then a 因为 reason for employing that method. The reference says 我们采用这种方法。因为碗数容易记录。 Its because clause justifies employment through recordability of the bowlful count, not the cause of waste. Reference translation and explanation agree. Both scored dimensions are 0–2; missing reason is content 0, thin reason content 1.','form_error_scope':'Speaking contrasts a card object with an identified review method and explicitly calls this a correction to the selected practice frame, not a universal claim of ungrammaticality.'},
+ 'target_dependency_check':{'tested_distinction':'The same dispatch team currently employs the identified method versus only discusses that method versus rejects using that method.','evidence_quote':'配送组采用这种方法。','aligned_options':'All options retain the same team, current reporting time and anaphoric method. Only the method-status relation differs. No option swaps the team, method name, number or task.','masking_check':'Masking only 采用 leaves the existence/name of a parcel-arrangement method, date, recorder and north-gate location. These facts remain compatible with employment, discussion and rejection. There is no action execution, praise, decision, future cue, negated target clause or second adoption paraphrase. This is an author semantic diagnostic, not a grammatical-deletion test.','exposure_limit':'The mandatory full translation and target gloss reveal the target relation. The current payload explicitly classifies the exercise as support-assisted meaning practice; no unassisted assessment or mastery is claimed.'},
+'flags':flags,'unresolved_issues':issues,'independent_approval':False,'review_status':'pending fresh independent asset review','retained_preflight_attempts':['preflight-001.json; includes earlier builder assertion stop before any source save'],
+'stopped_at':'Stable author handoff. Only assigned author files and this assigned handoff were written; no current bundle, ledger, shared file, consumed job/objective or Git changes.'}
+starter.save(BASE/'handoffs/AUTH-635-635-v2.json',record)
+print(starter.file_hash(BASE/'handoffs/AUTH-635-635-v2.json'))
