@@ -1,0 +1,220 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-611-613-v2",
+  "reviewer_assignment": "AUD-611-613-v2",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "reviewed_at": "2026-11-06T08:40:19.591169+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "reveal_sha256": "b64b2680b479c216bd5ad93023c4e4fa9ca4f7a711c1027575d64e8a3119bbaa",
+  "bindings": {
+    "a-000611-listening-001": {
+      "revision": 1,
+      "content_sha256": "0034896d026474124b27ebc0e73509863dd738e79cb77074d3a6e7c5fa570d82"
+    },
+    "a-000611-reading-001": {
+      "revision": 1,
+      "content_sha256": "2265f2430ff78fa4f00dc1a53368de05f12b9631bd8bee1cd83f231097fb27f8"
+    },
+    "a-000611-speaking-001": {
+      "revision": 1,
+      "content_sha256": "4eb20247d74a03fa1cf745301ef4558ce8f43d9a5c1f3f711a412dda84f2a467"
+    },
+    "a-000611-writing-001": {
+      "revision": 1,
+      "content_sha256": "bd82e771660a8da44fd766a1f3d01eba4eefaf594aa93381392b4350de5ba6ca"
+    },
+    "a-000611-introduction-001": {
+      "revision": 1,
+      "content_sha256": "d557a707c40a5cf0b562128003fc84f343a01c4930e708381a342881f5e7b750"
+    }
+  },
+  "flags_sha256": "53b6c9275476e4c89171b97716f51e27d269966e521db5b7e5ef37c89063466b",
+  "decisions": [
+    {
+      "asset_id": "a-000611-listening-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000611-reading-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000611-speaking-001",
+      "decision": "block",
+      "blocking_findings": [
+        {
+          "id": "AUD-e000611-family-reuse-r1",
+          "asset_id": "a-000611-speaking-001",
+          "revision": 1,
+          "content_sha256": "4eb20247d74a03fa1cf745301ef4558ce8f43d9a5c1f3f711a412dda84f2a467",
+          "field": "content_family_id; payload.scenario",
+          "severity": "blocking",
+          "evidence": "Receptive text establishes a team's settled cleaning plan and 我们今天执行这个计划。 Speaking establishes a team's settled park-cleaning plan, the scheduled time, and 我们现在执行这个计划。 The park/volunteer label and today/now shift preserve the same team-cleanup action situation, beyond the mandatory 执行+plan pattern. Speaking uses f-000611-speaking-001 while its materially reused receptive situation uses f-000611-listening-001.",
+          "next_action": "Link the materially adapted speaking situation to the receptive family through an authorized repair, or replace it with a genuinely different action situation; preserve prior-exposure accounting and obtain the required independent recheck."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000611-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000611-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000611-speaking-2-r1",
+    "AUTH-e000611-listening-5-r1",
+    "AUTH-e000611-reading-5-r1"
+  ],
+  "flag_resolutions": [
+    {
+      "asset_id": "a-000611-speaking-001",
+      "content_sha256": "4eb20247d74a03fa1cf745301ef4558ce8f43d9a5c1f3f711a412dda84f2a467",
+      "evidence": "The hidden mistake 我们现在执行。 is corrected to 我们现在执行这个计划。 An omitted object can be licensed by discourse; the correction enforces the objective’s explicit-plan requirement rather than proving universal ungrammaticality.",
+      "field": "payload.common_mistakes[0]",
+      "id": "AUTH-e000611-speaking-2-r1",
+      "next_action": "Independent review should assess the scope-only correction; if needed, revise it to a concrete target-meaning error.",
+      "revision": 1,
+      "severity": "review_required",
+      "resolution": "reviewed_nonblocking",
+      "rationale": "Resolved as a nonblocking scope-only correction: the explicit-plan objective and bilingual goal require the full object here; discourse object omission remains valid Mandarin and is not condemned universally. This resolution does not resolve the separate speaking-family blocking finding.",
+      "action_taken": "Independent semantic disposition only; source annotation bytes remain unchanged."
+    },
+    {
+      "asset_id": "a-000611-listening-001",
+      "content_sha256": "0034896d026474124b27ebc0e73509863dd738e79cb77074d3a6e7c5fa570d82",
+      "evidence": "In 在会议上说, 上 carries the meeting-location reading. The authored scaffold is “at (a meeting); on”, which retains a contextually unnecessary literal alternative.",
+      "field": "segments[上].gloss and matching reading segments",
+      "id": "AUTH-e000611-listening-5-r1",
+      "next_action": "In a bounded annotation repair, use “at the meeting” or “meeting-location marker” as appropriate to segmentation.",
+      "revision": 1,
+      "severity": "review_required",
+      "resolution": "reviewed_nonblocking",
+      "rationale": "Resolved as minor contextual-gloss overbreadth: 上 in 在会议上 is the meeting-location marker; the supplied gloss begins with the correct at (a meeting), and the extra on does not change target 执行, pronunciation, option meanings, or evidence. Narrowing remains an editorial recommendation, not a condition for this bounded semantic pass.",
+      "action_taken": "Independent semantic disposition only; source annotation bytes remain unchanged."
+    },
+    {
+      "asset_id": "a-000611-reading-001",
+      "content_sha256": "2265f2430ff78fa4f00dc1a53368de05f12b9631bd8bee1cd83f231097fb27f8",
+      "evidence": "In 在会议上说, 上 carries the meeting-location reading. The authored scaffold is “at (a meeting); on”, which retains a contextually unnecessary literal alternative.",
+      "field": "segments[上].gloss and matching reading segments",
+      "id": "AUTH-e000611-reading-5-r1",
+      "next_action": "In a bounded annotation repair, use “at the meeting” or “meeting-location marker” as appropriate to segmentation.",
+      "revision": 1,
+      "severity": "review_required",
+      "resolution": "reviewed_nonblocking",
+      "rationale": "Resolved as minor contextual-gloss overbreadth: 上 in 在会议上 is the meeting-location marker; the supplied gloss begins with the correct at (a meeting), and the extra on does not change target 执行, pronunciation, option meanings, or evidence. Narrowing remains an editorial recommendation, not a condition for this bounded semantic pass.",
+      "action_taken": "Independent semantic disposition only; source annotation bytes remain unchanged."
+    }
+  ],
+  "minor_findings": [
+    {
+      "id": "AUD-e000611-context-do-gloss-listening-r1",
+      "asset_id": "a-000611-listening-001",
+      "revision": 1,
+      "content_sha256": "0034896d026474124b27ebc0e73509863dd738e79cb77074d3a6e7c5fa570d82",
+      "field": "field_annotations: payload.questions[0].explanation.zh and options[2].text.zh, token 做",
+      "severity": "minor",
+      "evidence": "按计划做 / 按这个计划做 uses 做 as do/act, but the contextual scaffold gloss is make. The option's complete bilingual text and 执行 target annotation nevertheless convey implementation correctly.",
+      "next_action": "In a bounded annotation revision, change these contextual 做 glosses to do or act; do not broaden this limited audit into full annotation approval."
+    },
+    {
+      "id": "AUD-e000611-context-do-gloss-reading-r1",
+      "asset_id": "a-000611-reading-001",
+      "revision": 1,
+      "content_sha256": "2265f2430ff78fa4f00dc1a53368de05f12b9631bd8bee1cd83f231097fb27f8",
+      "field": "field_annotations: payload.questions[0].explanation.zh and options[2].text.zh, token 做",
+      "severity": "minor",
+      "evidence": "按计划做 / 按这个计划做 uses 做 as do/act, but the contextual scaffold gloss is make. The option's complete bilingual text and 执行 target annotation nevertheless convey implementation correctly.",
+      "next_action": "In a bounded annotation revision, change these contextual 做 glosses to do or act; do not broaden this limited audit into full annotation approval."
+    },
+    {
+      "id": "AUD-e000611-ellipsis-scope-r1",
+      "asset_id": "a-000611-speaking-001",
+      "revision": 1,
+      "content_sha256": "4eb20247d74a03fa1cf745301ef4558ce8f43d9a5c1f3f711a412dda84f2a467",
+      "field": "payload.common_mistakes[0]",
+      "severity": "minor",
+      "evidence": "我们现在执行。 can omit a salient plan object in discourse. The task goal and frozen selected construction nevertheless explicitly require an established plan object; the correction practices that full construction and contains no universal ungrammaticality claim.",
+      "next_action": "Retain only as task-specific full-form feedback; for clearer future feedback explain that the object is required by this exercise, or use a genuine meaning error."
+    },
+    {
+      "asset_id": "a-000611-speaking-001",
+      "content_sha256": "4eb20247d74a03fa1cf745301ef4558ce8f43d9a5c1f3f711a412dda84f2a467",
+      "evidence": "The hidden mistake 我们现在执行。 is corrected to 我们现在执行这个计划。 An omitted object can be licensed by discourse; the correction enforces the objective’s explicit-plan requirement rather than proving universal ungrammaticality.",
+      "field": "payload.common_mistakes[0]",
+      "id": "AUTH-e000611-speaking-2-r1",
+      "next_action": "Independent review should assess the scope-only correction; if needed, revise it to a concrete target-meaning error.",
+      "revision": 1,
+      "severity": "minor",
+      "audit_rationale": "Resolved as a nonblocking scope-only correction: the explicit-plan objective and bilingual goal require the full object here; discourse object omission remains valid Mandarin and is not condemned universally. This resolution does not resolve the separate speaking-family blocking finding."
+    },
+    {
+      "asset_id": "a-000611-listening-001",
+      "content_sha256": "0034896d026474124b27ebc0e73509863dd738e79cb77074d3a6e7c5fa570d82",
+      "evidence": "In 在会议上说, 上 carries the meeting-location reading. The authored scaffold is “at (a meeting); on”, which retains a contextually unnecessary literal alternative.",
+      "field": "segments[上].gloss and matching reading segments",
+      "id": "AUTH-e000611-listening-5-r1",
+      "next_action": "In a bounded annotation repair, use “at the meeting” or “meeting-location marker” as appropriate to segmentation.",
+      "revision": 1,
+      "severity": "minor",
+      "audit_rationale": "Resolved as minor contextual-gloss overbreadth: 上 in 在会议上 is the meeting-location marker; the supplied gloss begins with the correct at (a meeting), and the extra on does not change target 执行, pronunciation, option meanings, or evidence. Narrowing remains an editorial recommendation, not a condition for this bounded semantic pass."
+    },
+    {
+      "asset_id": "a-000611-reading-001",
+      "content_sha256": "2265f2430ff78fa4f00dc1a53368de05f12b9631bd8bee1cd83f231097fb27f8",
+      "evidence": "In 在会议上说, 上 carries the meeting-location reading. The authored scaffold is “at (a meeting); on”, which retains a contextually unnecessary literal alternative.",
+      "field": "segments[上].gloss and matching reading segments",
+      "id": "AUTH-e000611-reading-5-r1",
+      "next_action": "In a bounded annotation repair, use “at the meeting” or “meeting-location marker” as appropriate to segmentation.",
+      "revision": 1,
+      "severity": "minor",
+      "audit_rationale": "Resolved as minor contextual-gloss overbreadth: 上 in 在会议上 is the meeting-location marker; the supplied gloss begins with the correct at (a meeting), and the extra on does not change target 执行, pronunciation, option meanings, or evidence. Narrowing remains an editorial recommendation, not a condition for this bounded semantic pass."
+    }
+  ],
+  "asset_assessments": [
+    {
+      "asset_id": "a-000611-listening-001",
+      "rationale": "Pass: C is uniquely supported by 我们今天执行这个计划。 Same agent/plan in every option, with implementation contrasted against discussion and plan creation. The established-plan context excludes creation but does not independently choose implementation over discussion. No name/number shortcut or redundant action paraphrase supplies C. Exact evidence, neutral delivery, 58 Han characters, bilingual question/options and scope are sound."
+    },
+    {
+      "asset_id": "a-000611-reading-001",
+      "rationale": "Pass: self-contained reading directions and the same valid target-dependent question/key/evidence as listening. Explicit adaptation_of and the shared listening family correctly retain prior exposure."
+    },
+    {
+      "asset_id": "a-000611-speaking-001",
+      "rationale": "Block for the unlinked cleanup-situation reuse detailed below. Otherwise the goal/opening elicit the scoped transitive use, hidden example is natural, and bilingual cue is self-contained. The omitted-object correction is acceptable only as practice of the expressly selected full construction, not a universal grammatical judgment."
+    },
+    {
+      "asset_id": "a-000611-writing-001",
+      "rationale": "Pass: established travel plan is a distinct situation. Both languages request implementation tomorrow and a reason; both instructions request two sentences. The hidden reference explicitly supplies the plan object and a relevant available-time reason, without a completion claim. Missing reason=content 0 and thin reason<=1; content and usage dimensions remain separate and 0–2."
+    },
+    {
+      "asset_id": "a-000611-introduction-001",
+      "rationale": "Pass: established equipment-inspection plan supplies a natural, different example; zhi2 xing2 and explicit plan object match the frozen objective. It teaches implementation without claiming successful completion or revealing the cleanup/report answer facts."
+    }
+  ],
+  "blinding": {
+    "breach": false,
+    "independent_choices_saved_before_explicit_reveal": true,
+    "blind_answers_match_revealed_keys": true
+  },
+  "verification": {
+    "starter_validate_bundle_errors": [],
+    "standalone_reveal_matches_current_and_saved_blind_answers": true
+  },
+  "limitations": [
+    "Bounded five-record starter sample and current flagged-case review only.",
+    "No full independent annotation/pedagogical approval, human approval, publication approval or mastery evidence.",
+    "Minor findings are hash-bound editorial dispositions, not claims that their source text was repaired."
+  ]
+}

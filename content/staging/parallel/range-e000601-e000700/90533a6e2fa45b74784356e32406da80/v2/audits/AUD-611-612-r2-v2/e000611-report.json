@@ -1,0 +1,124 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-611-612-r2-v2",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "reviewed_at": "2026-11-06T09:02:18.605251+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "reveal_sha256": "5a20c3fc244a46016cbf36bccbc20f57339423a43b315bbd75479203bdab0a36",
+  "bindings": {
+    "a-000611-listening-001": {
+      "revision": 2,
+      "content_sha256": "1bc98b9b44f70da9ebf00da032e659c65347d08ffdb56370c8a9eebb969dfa5d"
+    },
+    "a-000611-reading-001": {
+      "revision": 2,
+      "content_sha256": "56d6fa5d63c4a99200dc92da4b63a5dbe9edddb2c26352d761dc4670d740c3c1"
+    },
+    "a-000611-speaking-001": {
+      "revision": 2,
+      "content_sha256": "41754dedc70d223f5bade29341de9df19d8b678788230581db140f093f71c9ae"
+    },
+    "a-000611-writing-001": {
+      "revision": 2,
+      "content_sha256": "86a9f74b222b16c2f79abbd7283e5c4f5593efdea013bed86be0384e4db14c91"
+    },
+    "a-000611-introduction-001": {
+      "revision": 2,
+      "content_sha256": "39e6ffeddc3ef4e303dada396707c8f5502fb2634bc66d3993a46f57911292a4"
+    }
+  },
+  "flags_sha256": "53b6c9275476e4c89171b97716f51e27d269966e521db5b7e5ef37c89063466b",
+  "decisions": [
+    {
+      "asset_id": "a-000611-listening-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000611-reading-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000611-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000611-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000611-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000611-speaking-2-r1",
+    "AUTH-e000611-listening-5-r1",
+    "AUTH-e000611-reading-5-r1"
+  ],
+  "flag_dispositions": [
+    {
+      "flag_id": "AUTH-e000611-speaking-2-r1",
+      "decision": "resolved",
+      "current_binding": {
+        "asset_id": "a-000611-speaking-001",
+        "revision": 2,
+        "content_sha256": "41754dedc70d223f5bade29341de9df19d8b678788230581db140f093f71c9ae"
+      },
+      "rationale": "Resolved in revision 2: the omission-only example is replaced by 我今天制定旧书扫描计划。 The explanation explicitly accepts its grammar and identifies the wrong phase for this scenario; correction uses 执行 with the named established plan. It no longer labels discourse object omission universally ungrammatical."
+    },
+    {
+      "flag_id": "AUTH-e000611-listening-5-r1",
+      "decision": "resolved",
+      "current_binding": {
+        "asset_id": "a-000611-listening-001",
+        "revision": 2,
+        "content_sha256": "1bc98b9b44f70da9ebf00da032e659c65347d08ffdb56370c8a9eebb969dfa5d"
+      },
+      "rationale": "Resolved in revision 2: the canonical token 上 in 在会议上说 and its glossed exception both use meeting-location marker, removing the irrelevant literal on alternative."
+    },
+    {
+      "flag_id": "AUTH-e000611-reading-5-r1",
+      "decision": "resolved",
+      "current_binding": {
+        "asset_id": "a-000611-reading-001",
+        "revision": 2,
+        "content_sha256": "56d6fa5d63c4a99200dc92da4b63a5dbe9edddb2c26352d761dc4670d740c3c1"
+      },
+      "rationale": "Resolved in revision 2: the reading canonical token 上 and glossed exception likewise use meeting-location marker; the reading adaptation remains aligned."
+    }
+  ],
+  "minor_findings": [],
+  "assessments": {
+    "target_review": "执行 is consistently the transitive zhi2 xing2 verb carrying out an already established explicit plan. No use licenses successful completion; the introduction, receptive explanation, speaking correction and writing reference preserve that limit.",
+    "receptive_review": "Saved independent C/C choices match both revealed keys. Exact evidence 我们今天执行这个计划。 supports putting the same plan into action, rather than discussing or drawing it up. The settled-plan context establishes the object but does not separately state implementation. All options hold the team and plan constant; this is a genuine phase/meaning distinction, not entity matching. Mandarin, translation and bilingual options are usable and equivalent; UTF-16 evidence spans are exact.",
+    "introduction_review": "The teacher/equipment-inspection example teaches the selected sense and reading with natural Mandarin and equivalent English. Its actor, plan and facts differ from the cleaning report, library scanning and travel tasks; it supplies no practice answer facts.",
+    "speaking_review": "The library worker must correct a colleague who thinks a new plan is being created, using 执行 with the explicitly named old-book scanning plan. Situation, goal and opening provide enough context independently. The hidden model is natural and source-aligned. The hidden 制定 mistake is correctly described as grammatical but factually wrong for the established-plan situation; the correction makes no completion claim. Example/correction visibility is post-submission and the protocol is rehearsal_only.",
+    "writing_review": "Both languages require two sentences, carrying out the established travel plan tomorrow, and a reason. The hidden reference supplies the explicit plan object and available time as a relevant simple reason without claiming completion. References and feedback are post-submission. Content and usage have separate 0–2 guidance; a missing reason is explicitly content 0 and a thin stated reason at most 1. Acceptable variation remains within the selected construction.",
+    "annotations_review": "All canonical-text and Chinese-field token scaffolds were inspected. Target mappings retain 执行 / zhi2 xing2 and the selected meaning. Agent/plan vocabulary and other support have contextual pinyin/glosses. In both receptive assets 上 is now meeting-location marker. No unresolved target reading or materially wrong contextual scaffold was found; provisional support annotations do not imply full later annotation approval.",
+    "family_review": {
+      "introduction": "Teacher carries out an equipment-inspection plan: illustrative lexical example.",
+      "receptive": "Team announces implementation of a settled cleaning plan at a meeting: meaning comprehension.",
+      "speaking": "Library worker corrects a colleague’s mistaken belief about planning versus implementation: corrective communicative act.",
+      "writing": "Friends explain tomorrow’s travel-plan implementation with a reason: reason-bearing message.",
+      "decision": "All four families compared. Speaking differs materially in communicative problem and response function, beyond renamed agents or plans. Writing adds a separate reason-bearing travel decision. Listening and reading intentionally share the same family and explicit adaptation link; no additional material reuse requiring family merger was found."
+    }
+  },
+  "verification": {
+    "mechanical_errors": [],
+    "reveal_matches_current_assets_and_objective": true,
+    "blind_answers_saved_before_reveal": true,
+    "blinding_breach": null
+  },
+  "limitations": [
+    "Bounded independent starter sample and flagged-case audit of these ten revised records only.",
+    "No full-bank, full independent annotation, human, application, mastery or publication approval. No current, ledger or shared content changes."
+  ]
+}

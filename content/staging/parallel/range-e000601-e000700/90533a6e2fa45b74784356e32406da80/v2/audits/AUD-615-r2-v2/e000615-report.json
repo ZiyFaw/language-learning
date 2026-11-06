@@ -1,0 +1,142 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-615-r2-v2",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "reviewed_at": "2026-11-06T08:50:37.910265+00:00",
+  "release_commit": "d9ee1b4167850a3ccab9809d8e53cb36379cc7dd",
+  "profile": "mandarin-starter-1.0.1",
+  "reveal_sha256": "11ef2ec866ec9d971d33c49a909fa4ce96a977354b8028bb29cb776e5ba737d5",
+  "bindings": {
+    "a-000615-listening-001": {
+      "revision": 2,
+      "content_sha256": "d6a2310d97efc9fa4bf8d73954e72a7cb58510cdc5ac2f4d58c3cf9d3236326b"
+    },
+    "a-000615-reading-001": {
+      "revision": 2,
+      "content_sha256": "8a4d53ebdea06f5a7d43c7ce0c6e11fbc7d88ecc98570f8dcd0c6a50b04a8734"
+    },
+    "a-000615-speaking-001": {
+      "revision": 2,
+      "content_sha256": "711d2d7db7e203256d0bf4a86005e3e6a7d6d39565d328db4f8d0c8dd6d3cc1b"
+    },
+    "a-000615-writing-001": {
+      "revision": 2,
+      "content_sha256": "7689fa68bf2885e80be9a9eb47a4c2447dad064a9aea639ff1b6faab1641319f"
+    },
+    "a-000615-introduction-001": {
+      "revision": 2,
+      "content_sha256": "49c8c34fc0db6f8e1f36c856fa3415efdfaf8efaf0f4ce35e6d4bfc382d0c0d7"
+    }
+  },
+  "flags_sha256": "c145e67404bd232c8d1a0acbcbfd8296d35fc3aaf082b5c5308540cf363d640c",
+  "decisions": [
+    {
+      "asset_id": "a-000615-listening-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000615-reading-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000615-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000615-writing-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000615-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000615-speaking-1-r1"
+  ],
+  "flag_resolutions": [
+    {
+      "flag_id": "AUTH-e000615-speaking-1-r1",
+      "asset_id": "a-000615-speaking-001",
+      "revision": 2,
+      "content_sha256": "711d2d7db7e203256d0bf4a86005e3e6a7d6d39565d328db4f8d0c8dd6d3cc1b",
+      "rationale": "The preserved flag concerns the revision-1 scope-only correction. Current revision 2 explicitly says in both languages that 我想吃生黄瓜 has no grammatical error and that 的 is added only to meet this exercise’s 生的 + food noun requirement. Current goal requests that form, the hidden correction supplies it, and the direct form’s contextual annotation also acknowledges grammaticality. The false-universal-prohibition concern is therefore resolved in the reviewed current bytes."
+    }
+  ],
+  "asset_assessments": [
+    {
+      "asset_id": "a-000615-listening-001",
+      "revision": 2,
+      "content_sha256": "d6a2310d97efc9fa4bf8d73954e72a7cb58510cdc5ac2f4d58c3cf9d3236326b",
+      "findings": {
+        "blind_solve": "Independently selected B before reveal; no material ambiguity.",
+        "meaning_dependence_and_evidence": "The same potatoes are contrasted as cooked, uncooked, or spoiled. 这是生的土豆。 supports only B. The passage has no duplicate uncooked paraphrase; lunch preparation alone does not establish the particular potatoes’ cookedness. The task requires the raw-food sense rather than food-name matching or a safety stereotype.",
+        "language_and_annotations": "The 54-Han school cooking narrative is usable Mandarin with equivalent English. Target sheng1, supporting numbered readings/glosses, neutral syllables, and evidence offsets are appropriate. Exact quoted evidence spans UTF-16 offsets 25–32. Audio remains explicitly not produced."
+      }
+    },
+    {
+      "asset_id": "a-000615-reading-001",
+      "revision": 2,
+      "content_sha256": "8a4d53ebdea06f5a7d43c7ce0c6e11fbc7d88ecc98570f8dcd0c6a50b04a8734",
+      "findings": {
+        "blind_solve": "Independently selected B before reveal; no material ambiguity.",
+        "meaning_dependence_and_evidence": "The question independently tests 生 as uncooked potatoes and has the unique defensible key B; exact evidence is 这是生的土豆。 at UTF-16 offsets 25–32.",
+        "usability_and_adaptation": "Reading instructions and the passage/question are self-contained. Passage and question match listening, share f-000615-listening-001, and adaptation_of names the listening asset. The two modalities are one receptive family.",
+        "language_and_annotations": "Natural enough for the bounded starter exercise; Chinese/English meaning, target sheng1 and all inspected contextual field/main-text annotations agree."
+      }
+    },
+    {
+      "asset_id": "a-000615-speaking-001",
+      "revision": 2,
+      "content_sha256": "711d2d7db7e203256d0bf4a86005e3e6a7d6d39565d328db4f8d0c8dd6d3cc1b",
+      "findings": {
+        "task_and_language": "The bilingual restaurant salad context, raw-cucumber preference, opening and explicit 生的-before-food goal support an independent rehearsal response. Hidden example 我想吃生的黄瓜。 is natural and matches its translation/pinyin.",
+        "correction_scope": "Both Chinese and English explanations explicitly state that 我想吃生黄瓜 is grammatical. Adding 的 is accurately framed as meeting this exercise’s chosen form, not correcting a universal Mandarin grammar error. Omission of the requested form is a legitimate task-specific failure.",
+        "visibility_and_annotations": "Reference response and correction are post_submission_only. 生 is mapped separately in the selected construction, while quoted direct 生黄瓜 is correctly treated as an unmapped contextual form. Supporting readings/glosses are suitable."
+      }
+    },
+    {
+      "asset_id": "a-000615-writing-001",
+      "revision": 2,
+      "content_sha256": "7689fa68bf2885e80be9a9eb47a4c2447dad064a9aea639ff1b6faab1641319f",
+      "findings": {
+        "bilingual_requirements": "Both Chinese and English tasks and expectations explicitly require 生的 + food noun for the first box and an explanation for different labels. Both instructions require two sentences and a reason. This is not optional in either language.",
+        "independence": "Working in a food shop to label uncooked and cooked chicken boxes has a different role, food, communicative purpose, and information structure from home guest/carrot preparation, school raw-potato comprehension, and restaurant cucumber-salad ordering. Shared target grammar alone does not make these situations adaptations.",
+        "target_and_reference": "The learner must encode the supplied uncooked state with the required modifier. The hidden reference uses 生的鸡肉 accurately and explains different labels by the boxes’ different preparation states. Chinese and English contexts agree; no safety inference is needed.",
+        "rubric_and_visibility": "References and feedback are post_submission_only. Content and target usage retain separate 0–2 guidance. Missing required reason explicitly scores content 0, a thin stated reason at most 1, and accurate raw-food meaning plus requested form is required for target usage 2. Acceptable variation retains relevant label information and reasons.",
+        "annotations": "Main-text reference and all Chinese instruction, task and expectation annotations have suitable contextual readings/glosses, including yi4 he2, ling4 yi4 he2, di4 yi1, ji1 rou4 and separately mapped sheng1."
+      }
+    },
+    {
+      "asset_id": "a-000615-introduction-001",
+      "revision": 2,
+      "content_sha256": "49c8c34fc0db6f8e1f36c856fa3415efdfaf8efaf0f4ce35e6d4bfc382d0c0d7",
+      "findings": {
+        "meaning_and_language": "生 is accurately taught as raw or uncooked food in the selected 生的 + food noun construction. The natural guest/carrot example and its English translation agree; it makes no unsupported freshness, spoilage, safety, or eating inference.",
+        "non_leakage": "Preparing raw carrots for guests at home discloses no teacher/potato assessment facts, restaurant cucumber preference, or chicken-box labeling decision. Teaching the meaning and construction is appropriate introductory support.",
+        "annotations": "Target sheng1 is separately mapped to e000615. Example pinyin, including hu2 luo2 bo5, and contextual Chinese-field glosses are suitable."
+      }
+    }
+  ],
+  "minor_findings": [],
+  "verification": {
+    "mechanical_errors": [],
+    "reveal_regeneration_matches": true,
+    "reviewer_independent": true,
+    "all_main_and_field_token_utf16_surfaces_checked": true,
+    "all_receptive_evidence_spans_exact": true,
+    "all_current_flags_inspected": true
+  },
+  "repair_outcome": "All five current revision-2 records pass this independent bounded starter audit; the single preserved flag is genuinely resolved. No remaining blocker requires quarantine.",
+  "limitations": [
+    "This report covers exactly the five bound current records and the exact current flag set. It is not full-bank, human editorial, publication, audio, or mastery approval.",
+    "Support annotations remain represented by their existing provisional status; this report does not rewrite asset review statuses."
+  ]
+}

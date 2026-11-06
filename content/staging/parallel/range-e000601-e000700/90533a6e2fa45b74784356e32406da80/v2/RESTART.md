@@ -1,29 +1,29 @@
-# Staged starter production checkpoint
+# Starter production checkpoint 004
 
-Execution pin `d9ee1b4167850a3ccab9809d8e53cb36379cc7dd`, release `mandarin-starter-20261106-v2`, profile `mandarin-starter-1.0.1`, template `starter-five-v2`. Allocation/claim release remains `mandarin-starter-20261106-v1`.
-Run `90533a6e2fa45b74784356e32406da80`, branch `content/mandarin-starter-v2-e000601-e000700-90533a6e`, draft PR #68. PR #65/#67 preparation and their exact historical evidence remain unchanged.
+Execution pin `d9ee1b4167850a3ccab9809d8e53cb36379cc7dd`, release `mandarin-starter-20261106-v2`, profile `mandarin-starter-1.0.1`, template `starter-five-v2`. Allocation/claim release `mandarin-starter-20261106-v1` is intentionally unchanged.
 
-Intermediate delivery: `delivery-003/delivery.json`, SHA-256 `cd28deb61601bf5c12147849a6254c9b3bbf1ea24c5a560603f81108802c5d8b`. Snapshot includes 15 current packs/75 mechanically valid records. Categories: 0 starter-complete, 13 partial/in progress, 2 quarantined, 85 unstarted. Quarantined e000606/e000607 exhausted one repair. The pinned required-audit cohort gate keeps usable-pack count zero; failures remain present. Nine packs pass their individual checks (45 current records with passing scoped audit evidence). Fifty-five current records have actually been audited; history covers 90 distinct asset revisions/100 review decisions. There are 35 predecessor revisions alongside 75 current records. Full independent/human/publication approvals and initial-primary/full-reserve readiness remain false.
+Run `90533a6e2fa45b74784356e32406da80`; branch `content/mandarin-starter-v2-e000601-e000700-90533a6e`; draft PR #68. PR #65/#67 historical preparation is retained unchanged.
 
-Current pending work: full flagged-case audit `AUD-611-613-v2` is active; revised e000615 awaits fresh audit `AUD-615-r2-v2` (blind packet prepared but not dispatched at snapshot). e000615's one repair is consumed. Its source, handoff and exact revision are included. No second first-pass repair is allowed. Final worker results may have advanced locally after this snapshot: inspect live agents and ledger before resuming.
+Delivery `content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-004/delivery.json`, SHA-256 `be54c7c90c0000df71b7f04292b772204e721fa28b130d46f82274311f57d205`. This intermediate snapshot has 15 packs/75 current mechanically valid records and 45 predecessor records. All 75 current records have actual audit evidence; 65 records in 13 packs have passing whole-pack scoped audits. Across history: 120 unique asset revisions audited, 130 recorded review decisions. Full independent and human approval remain zero; initial-primary/full-reserve/publication readiness remain false.
 
-Ownership remains active/working. This is not final owner-authenticated delivery and no ownership is released by this checkpoint. Inspect a fresh remote ownership ref and exact ledger, using the release README's connector/claim bridge protocol and private identity `/tmp/starter-601-700-identity.json` outside Git. An active claim cannot be taken over merely because time elapsed.
+The pinned cohort gate reports 0 starter-complete, 18 partial/in progress, 2 quarantined, 80 unstarted. e000606/e000607 retain blocking revision-2 audits after their one permitted repair, so the cohort claim stays blocked. Do not discard failing evidence or attempt a second first-pass repair. Entries 601–615 have lesson packs; objectives 616–618 are independently screened and frozen, with fresh AUTH-616-618-v2 packet ready. LEX-619-620-v2 is active at snapshot; its owned output directory and handoff are excluded to prevent races. Its complete immutable input packet is included. Inspect live workers and local ledger before restarting; later local work may have advanced beyond this snapshot.
 
-The active AUD-611-613-v2 output directory is excluded from this snapshot. Its ten immutable packet/blind/answer/reveal inputs are preserved under `checkpoint-handoffs/push-003/`; hashes and original paths are in `inputs.json`. The restore command below refuses to overwrite a differing artifact. It restores inputs only, never asserts a completed review or grants a lease.
+Ownership was freshly confirmed active/working at commit `6d9c01372dd712915faef6dd7e58437cdb61ea7f`, with exact scope and private identity verified. This checkpoint does not bind final delivery or release ownership. Inspect a new remote snapshot before any transition. Private identity remains outside Git at `/tmp/starter-601-700-identity.json`; elapsed time never grants a takeover.
 
 ```sh
 python content/production/starter/verify_release.py
-python content/production/starter/starter.py delivery content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-003
-python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/restore_inputs.py content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/checkpoint-handoffs/push-003/inputs.json
+python content/production/starter/starter.py delivery content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-004
 python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/status.py
 ```
 
-Reconcile existing worker leases before dispatch. After the active audit actually provides stable reports, record them once:
+After the active lexical author has actually supplied a stable handoff, reconcile its lease, then prepare its fresh independent screen:
 
 ```sh
-python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/coordinate.py record e000611,e000612,e000613 AUD-611-613-v2
+python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/objective_packets.py prepare 619 620
 ```
 
-Use one fresh gpt-6.1-sol high reviewer for the queued e000615 revision-2 blind packet. Save its own answers before creating its reveal; then require complete five-record audit and decisions on the retained flag. New blocking cases in 611–613 may receive one bounded high-reasoning repair and fresh recheck; preserve all predecessors and exact IDs. Never replay a consumed immutable output path. Continue with 616–620 only within the five-active-entry limit, then through e000700. The 90-minute target was missed and is not a stopping rule.
+Dispatch a fresh gpt-6.1-sol high reviewer using that bounded packet. Once the author slot is free, dispatch fresh gpt-6.1-sol medium to the existing `packets/AUTH-616-618-v2.json`; do not rewrite the consumed packet. Use at most one author and one reviewer, and at most five active entries. Freeze 619–620 only after passing source-bound screens, then prepare its new author packet. Save blind answers before reveal and preserve exact revisions, flags and review bindings. No second repairs for 602/603/605/606/607/608/611/612/615. Unsampled records remain pending independent review.
 
-Current source, objective, job and review provenance is retained; actual model identities remain unknown when not exposed. `status.json`, `report.json`, `assignment-forms.json`, `ledger.json` and `improvement-queue.json` provide exact counts, forms, flags, leases, open scope and restart evidence. No canonical integration, publication, merge, audio or human approval is included. Before stopping, reconcile every worker, create/validate a new final delivery, bind its exact hash through ownership, push/update PR and release/suspend ownership as documented.
+Continue through e000700 without treating the missed 90-minute planning target as a stop. `assignment-forms.json`, `ledger.json`, `status.json`, `report.json` and `improvement-queue.json` carry exact forms, phases, provenance, open inventory and findings. The normal Git transport has recovered; bare transport path is recorded in the ledger, while the production checkout remains at the pinned release. Publish only the run-owned staging paths with normal fast-forward pushes.
+
+Before stopping: reconcile every worker and lease, package and validate actual current output, bind its exact final manifest hash through the released ownership protocol, push/update draft PR, and release/suspend from the actual state. No merge, canonical integration, audio, publication or human approval is included.
