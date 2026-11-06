@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-06T09:46:59.803538+00:00",
+  "as_of": "2026-11-06T10:17:53.516779+00:00",
   "items": [
     {
       "issue_id": "BLOCK-AUD-601-602-v2-a-000602-introduction-001-1",
@@ -432,6 +432,46 @@
       }
     },
     {
+      "issue_id": "BLOCK-AUD-626-v2-a-000626-listening-001-1",
+      "priority": 0,
+      "status": "blocking",
+      "asset_id": "a-000626-listening-001",
+      "content_sha256": "12845e3e260bd74d26d026c9f075bbdaeda0b4263ebc2e243011ec0081a531be",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/e000626-report.json",
+      "evidence": {
+        "asset_id": "a-000626-listening-001",
+        "content_sha256": "12845e3e260bd74d26d026c9f075bbdaeda0b4263ebc2e243011ec0081a531be",
+        "evidence": "The passage says 今天在建筑现场介绍“同心” and invites people to 来看计划/提出意见. The non-target 项 is glossed classifier for an undertaking. grammar_scaffolds[0] says 这 + 项 + 工程 identifies this undertaking. A is 有组织的建造工作; B is 建成后的实体建筑; C is 研究建造技术的学科. Masking 工程 while retaining declared non-target support still yields an undertaking in a construction setting, favoring A without retrieving 工程. B additionally asserts completion that the passage never supplies; C describes an academic subject rather than an undertaking.",
+        "field": "payload.questions[0].target_dependent; payload.grammar_scaffolds[0]; text; tokens[11].gloss; glossed_exceptions[7].gloss",
+        "finding": "The redesigned item does not require understanding the target noun: the construction-site domain plus the supplied undertaking/classifier support lets the learner eliminate the completed-building and academic-subject options. A is the best conventional answer, but target dependence is not established.",
+        "id": "AUD-626-v2-listening-target-shortcut",
+        "next_action": "Redesign the target question and all pre-answer scaffolds so the exact tested distinction remains undecidable without 工程; retain necessary support without naming the keyed ontological category, or explicitly label this as assisted practice outside the target-dependent assessment requirement. Recheck the work/result contrast and obtain a fresh blind solve on any materially changed assessment.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "BLOCK-AUD-626-v2-a-000626-reading-001-1",
+      "priority": 0,
+      "status": "blocking",
+      "asset_id": "a-000626-reading-001",
+      "content_sha256": "fc6be01a087f97fc86e40d979334c1d650dbc7fb4b6e483214a4dc4f3ac7e4a3",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/e000626-report.json",
+      "evidence": {
+        "asset_id": "a-000626-reading-001",
+        "content_sha256": "fc6be01a087f97fc86e40d979334c1d650dbc7fb4b6e483214a4dc4f3ac7e4a3",
+        "evidence": "The passage says 今天在建筑现场介绍“同心” and invites people to 来看计划/提出意见. The non-target 项 is glossed classifier for an undertaking. grammar_scaffolds[0] says 这 + 项 + 工程 identifies this undertaking. A is 有组织的建造工作; B is 建成后的实体建筑; C is 研究建造技术的学科. Masking 工程 while retaining declared non-target support still yields an undertaking in a construction setting, favoring A without retrieving 工程. B additionally asserts completion that the passage never supplies; C describes an academic subject rather than an undertaking.",
+        "field": "payload.questions[0].target_dependent; payload.grammar_scaffolds[0]; text; tokens[11].gloss; glossed_exceptions[7].gloss",
+        "finding": "The redesigned item does not require understanding the target noun: the construction-site domain plus the supplied undertaking/classifier support lets the learner eliminate the completed-building and academic-subject options. A is the best conventional answer, but target dependence is not established.",
+        "id": "AUD-626-v2-reading-target-shortcut",
+        "next_action": "Redesign the target question and all pre-answer scaffolds so the exact tested distinction remains undecidable without 工程; retain necessary support without naming the keyed ontological category, or explicitly label this as assisted practice outside the target-dependent assessment requirement. Recheck the work/result contrast and obtain a fresh blind solve on any materially changed assessment.",
+        "revision": 1,
+        "severity": "blocking"
+      }
+    },
+    {
       "issue_id": "BLOCK-AUD-TARGET-603-605-v2-a-000603-listening-001-1",
       "priority": 0,
       "status": "resolved_by_revision_recheck",
@@ -505,6 +545,38 @@
         "next_action": "One bounded receptive redesign, shared by listening and reading: retain explicit novel context and the frozen 小说里的人物 use, but replace the current student/teacher/friend elimination with a question requiring the human story-character category. For example, introduce a named character and a named setting within the same novel context, then ask which counts as its 人物, with plausible character/place/object alternatives that share the novel setting. Do not make the only correct option independently identifiable by student status, in-the-novel wording, or exact full-phrase copying. Keep 50–70 Han characters, rebuild bilingual options/key/explanation/exact evidence and annotations, increment revisions through the released helper, and obtain a fresh blind-before-reveal review.",
         "revision": 1,
         "severity": "blocking"
+      }
+    },
+    {
+      "issue_id": "AUTH-626-626-v2-listening-redesign",
+      "priority": 1,
+      "status": "pending_independent_case_review",
+      "entry_id": "e000626",
+      "evidence": {
+        "asset_id": "a-000626-listening-001",
+        "content_sha256": "12845e3e260bd74d26d026c9f075bbdaeda0b4263ebc2e243011ec0081a531be",
+        "evidence": "The screened neutral briefing contrasted engineering work with celebration/training, but neutral 工程 can have an institutional/metaphorical use. The final draft instead explicitly locates the public briefing at a construction site and tests undertaking versus physical result versus academic field. This preserves the frozen concrete-project sense but changes the proposed contrast under the screen’s redesign guard. A fresh auditor must decide whether the actual physical context and lexical distinction establish a unique key without contextual elimination. No “this lesson” qualifier remains.",
+        "field": "payload.questions[0]",
+        "id": "AUTH-626-626-v2-listening-redesign",
+        "next_action": "Fresh high-reasoning blind solve and bounded review of all visible context, the work-versus-result contrast, and target-removal check; retain pending status until resolved.",
+        "revision": 1,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "AUTH-626-626-v2-reading-redesign",
+      "priority": 1,
+      "status": "pending_independent_case_review",
+      "entry_id": "e000626",
+      "evidence": {
+        "asset_id": "a-000626-reading-001",
+        "content_sha256": "fc6be01a087f97fc86e40d979334c1d650dbc7fb4b6e483214a4dc4f3ac7e4a3",
+        "evidence": "The screened neutral briefing contrasted engineering work with celebration/training, but neutral 工程 can have an institutional/metaphorical use. The final draft instead explicitly locates the public briefing at a construction site and tests undertaking versus physical result versus academic field. This preserves the frozen concrete-project sense but changes the proposed contrast under the screen’s redesign guard. A fresh auditor must decide whether the actual physical context and lexical distinction establish a unique key without contextual elimination. No “this lesson” qualifier remains.",
+        "field": "payload.questions[0]",
+        "id": "AUTH-626-626-v2-reading-redesign",
+        "next_action": "Fresh high-reasoning blind solve and bounded review of all visible context, the work-versus-result contrast, and target-removal check; retain pending status until resolved.",
+        "revision": 1,
+        "severity": "review_required"
       }
     },
     {
@@ -636,60 +708,84 @@
       }
     },
     {
-      "issue_id": "LEXICAL-e000624",
+      "issue_id": "FLAG-AUTH-622-623-v2-e000622-001",
       "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000624",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "status": "resolved_by_current_audit",
+      "entry_id": "e000622",
+      "evidence": {
+        "asset_id": "a-000622-listening-001",
+        "content_sha256": "a5e3a4be732ef72c0194d6eb59f09873c47dff4396a9cf354f339c39e3a915af",
+        "evidence": "The explicitly scaffolded strings 请在这里等 and 可以坐着等 include a polite request, permission and durative seated posture. The pinned foundation has no exact request/可以-permission/着-posture IDs. No ID is invented and no mastery is inferred.",
+        "field": "payload.turns[0].text / payload.turns[2].text",
+        "id": "FLAG-AUTH-622-623-v2-e000622-001",
+        "next_action": "Independent reviewer to decide adequacy of these bounded contextual support phrases. This is a fixed-phrase support/prerequisite gap, not an unsupported claim that g-svo alone licenses the constructions.",
+        "revision": 1,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "LEXICAL-e000625",
+      "issue_id": "FLAG-AUTH-622-623-v2-e000622-002",
       "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000625",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "status": "resolved_by_current_audit",
+      "entry_id": "e000622",
+      "evidence": {
+        "asset_id": "a-000622-reading-001",
+        "content_sha256": "611c7d2a37a693bb96a48d7c501be6af7f72fe815f6204f495e08d5ef5be18ec",
+        "evidence": "The explicitly scaffolded strings 请在这里等 and 可以坐着等 include a polite request, permission and durative seated posture. The pinned foundation has no exact request/可以-permission/着-posture IDs. No ID is invented and no mastery is inferred.",
+        "field": "text (intentional listening adaptation)",
+        "id": "FLAG-AUTH-622-623-v2-e000622-002",
+        "next_action": "Independent reviewer to decide adequacy of these bounded contextual support phrases. This is a fixed-phrase support/prerequisite gap, not an unsupported claim that g-svo alone licenses the constructions.",
+        "revision": 1,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "LEXICAL-e000626",
+      "issue_id": "FLAG-AUTH-622-623-v2-e000622-003",
       "priority": 1,
-      "status": "outstanding",
+      "status": "resolved_by_current_audit",
+      "entry_id": "e000622",
+      "evidence": {
+        "asset_id": "a-000622-writing-001",
+        "content_sha256": "d76e5bfd5699a6912ece1bea2963506308d2344dcb433b60e6f48933a27ab8e8",
+        "evidence": "请修走廊的灯 is an explicitly scaffolded courteous repair request. The screened situation requires a request, while the pinned foundation has no exact polite-request ID.",
+        "field": "payload.reference_response / target-construction support",
+        "id": "FLAG-AUTH-622-623-v2-e000622-003",
+        "next_action": "Independent reviewer to assess bounded request scaffolding; retain g-svo, g-possessive-de, g-reason-yinwei and g-time-before-verb for their actual uses. Do not invent a grammar ID or claim assumed request mastery.",
+        "revision": 1,
+        "severity": "review_required"
+      }
+    },
+    {
+      "issue_id": "FLAG-REPAIR-626-v2-1-listening-literal-reading",
+      "priority": 1,
+      "status": "pending_independent_case_review",
       "entry_id": "e000626",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "evidence": {
+        "asset_id": "a-000626-listening-001",
+        "content_sha256": "cc946f347986f2990dc85249480b4c6b00eb250ccc2d5dc14341a5517ee3d6a0",
+        "evidence": "工程 has broader or figurative institutional uses outside this frozen concrete-project objective. A safety programme could be metaphorically described as an 工程 in another context. The physical site supports the ordinary construction reading here, but does not make figurative usage impossible; the auditor must decide whether the intended key is sufficiently unique in this exact announcement.",
+        "field": "payload.questions[0]",
+        "id": "FLAG-REPAIR-626-v2-1-listening-literal-reading",
+        "next_action": "Fresh blind solve then full-visible-context/scaffold review of key uniqueness and truthful ordinary literal use; decide exact revision2 case, no second repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
     },
     {
-      "issue_id": "LEXICAL-e000627",
+      "issue_id": "FLAG-REPAIR-626-v2-1-reading-literal-reading",
       "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000627",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
-    },
-    {
-      "issue_id": "LEXICAL-e000628",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000628",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
-    },
-    {
-      "issue_id": "LEXICAL-e000629",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000629",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
-    },
-    {
-      "issue_id": "LEXICAL-e000630",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000630",
-      "reason": "unresolved_lexical_objective",
-      "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
+      "status": "pending_independent_case_review",
+      "entry_id": "e000626",
+      "evidence": {
+        "asset_id": "a-000626-reading-001",
+        "content_sha256": "b8e8cef16e1d8d0f2bff0f88008665014087cda681af3116bb059a83d0594d2b",
+        "evidence": "工程 has broader or figurative institutional uses outside this frozen concrete-project objective. A safety programme could be metaphorically described as an 工程 in another context. The physical site supports the ordinary construction reading here, but does not make figurative usage impossible; the auditor must decide whether the intended key is sufficiently unique in this exact announcement.",
+        "field": "payload.questions[0]",
+        "id": "FLAG-REPAIR-626-v2-1-reading-literal-reading",
+        "next_action": "Fresh blind solve then full-visible-context/scaffold review of key uniqueness and truthful ordinary literal use; decide exact revision2 case, no second repair.",
+        "revision": 2,
+        "severity": "review_required"
+      }
     },
     {
       "issue_id": "LEXICAL-e000631",
@@ -1250,111 +1346,6 @@
       "entry_id": "e000700",
       "reason": "unresolved_lexical_objective",
       "next_action": "Source-supported high-reasoning proposal and fresh independent high-reasoning screen."
-    },
-    {
-      "issue_id": "MISSING-e000622",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000622",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000623",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000623",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000624",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000624",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000625",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000625",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000626",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000626",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000627",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000627",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
-    },
-    {
-      "issue_id": "MISSING-e000628",
-      "priority": 1,
-      "status": "outstanding",
-      "entry_id": "e000628",
-      "reason": "missing_starter_assets",
-      "missing_types": [
-        "listening",
-        "reading",
-        "speaking",
-        "writing",
-        "introduction"
-      ],
-      "next_action": "Screen objective, author five records, validate, then run any required independent audit."
     },
     {
       "issue_id": "MISSING-e000629",
@@ -2591,6 +2582,35 @@
       "next_action": "Fresh independent blind-before-reveal starter audit."
     },
     {
+      "issue_id": "REVIEW-e000626",
+      "priority": 1,
+      "status": "pending",
+      "entry_id": "e000626",
+      "bindings": {
+        "a-000626-listening-001": {
+          "revision": 2,
+          "content_sha256": "cc946f347986f2990dc85249480b4c6b00eb250ccc2d5dc14341a5517ee3d6a0"
+        },
+        "a-000626-reading-001": {
+          "revision": 2,
+          "content_sha256": "b8e8cef16e1d8d0f2bff0f88008665014087cda681af3116bb059a83d0594d2b"
+        },
+        "a-000626-speaking-001": {
+          "revision": 2,
+          "content_sha256": "7286f1b573a94bd171c0da04321d6260ecebc6d474af974ab1b1511d227b281c"
+        },
+        "a-000626-writing-001": {
+          "revision": 2,
+          "content_sha256": "b1425eddc8b9d0251247e7ca11624a582ddd53e2b4ca88d3d2fa610db1ab9602"
+        },
+        "a-000626-introduction-001": {
+          "revision": 2,
+          "content_sha256": "833319f42b87b6411e70458ffdd041c30941292e7cd17e920823e3f53143fac9"
+        }
+      },
+      "next_action": "Fresh independent blind-before-reveal starter audit."
+    },
+    {
       "issue_id": "TARGET-DEPENDENCY-e000603-listening-r1",
       "priority": 1,
       "status": "resolved_by_current_audit",
@@ -3069,6 +3089,23 @@
       }
     },
     {
+      "issue_id": "MIN-1ea892e675d9",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/e000626-report.json",
+      "evidence": {
+        "asset_id": "a-000626-introduction-001",
+        "content_sha256": "d7820a37f77e817a6f7e03139c9bcde274c7fbae54a8b59829b0754e9416dd73",
+        "evidence": "It says No other practice situation uses this bridge or a work-versus-result explanation. The listening/reading question explanation now explicitly contrasts the organized undertaking with its finished physical result. No bridge facts themselves are reused.",
+        "field": "payload.usage_notes[0]",
+        "finding": "The separation note contains a stale claim after the receptive redesign.",
+        "id": "AUD-626-v2-introduction-separation-note",
+        "next_action": "Replace the stale claim with the accurate narrower statement that the bridge-tour facts are confined to the introduction; continue comparing actual stories and answers for family links.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-1f0f0e8c3c4b",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -3175,6 +3212,40 @@
       }
     },
     {
+      "issue_id": "MIN-3ec16c47647e",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-623-v2/e000623-report.json",
+      "evidence": {
+        "asset_id": "a-000623-speaking-001",
+        "content_sha256": "2a202d54dddb6e80cb701eeb258cea41654676a902b384af36da7c895af8572f",
+        "evidence": "任务 at UTF-16 [4,6) has ren4 wu5.",
+        "field": "field_annotations[0].tokens[2].pinyin (instructions.zh)",
+        "finding": "The second syllable of 任务 should use fourth-tone wu4 in citation pinyin.",
+        "next_action": "In a later reviewed annotation revision, change this support reading to ren4 wu4 and regenerate affected exact hashes/annotations.",
+        "responsible_role": "future independent annotation editor",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-457eabbd2b61",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-623-v2/e000623-report.json",
+      "evidence": {
+        "asset_id": "a-000623-writing-001",
+        "content_sha256": "d9163c49b5fc37ad59ea2a19fff8b6ec6513c99e1ed67fe15eaa8ddfe8e5959d",
+        "evidence": "短消息 at instructions.zh [1,4), payload.expectations.zh [4,7), payload.task.zh [4,7) has duan3 xiao3 xi1.",
+        "field": "field_annotations[0].tokens[1].pinyin; field_annotations[1].tokens[3].pinyin; field_annotations[2].tokens[3].pinyin",
+        "finding": "The support reading gives the wrong tone for 消 and inconsistent 消息 syllable tones; 消 is xiao1, with 消息 normally xiao1 xi5 in this register.",
+        "next_action": "In a later reviewed annotation revision, replace these three support readings with reviewed duan3 xiao1 xi5 (or a documented full-tone convention) and regenerate affected exact hashes.",
+        "responsible_role": "future independent annotation editor",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-4a809d500361",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -3243,6 +3314,23 @@
         "next_action": "Retain for later contextual annotation/editorial review; this limited audit does not confer full annotation approval.",
         "rationale": "In this comitative use, with is more precise. The target total scope and question are unaffected.",
         "revision": 2,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-561631db6999",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-626-v2/e000626-report.json",
+      "evidence": {
+        "asset_id": "a-000626-speaking-001",
+        "content_sha256": "2903d5bcfccc4e6cc30e5508acaab683846620dd18ebcf0b74da846f77d79e63",
+        "evidence": "The response and prompts use 人员安排 for staffing arrangements; every 安排 token is glossed planned activity.",
+        "field": "tokens[12].gloss; glossed_exceptions[10].gloss; field_annotations[4].tokens[12].gloss; field_annotations[5].tokens[14].gloss; field_annotations[6].tokens[9].gloss; field_annotations[7].tokens[16].gloss",
+        "finding": "The contextual gloss of 安排 should describe arrangements/planning, not an activity.",
+        "id": "AUD-626-v2-speaking-arrangements",
+        "next_action": "In a later exact revision, use arrangements or planning for these 安排 glosses and matching exceptions, then regenerate affected bindings.",
+        "revision": 1,
         "severity": "minor"
       }
     },
@@ -3868,6 +3956,21 @@
       }
     },
     {
+      "issue_id": "MIN-caecd67ba62f",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-622-v2/e000622-report.json",
+      "evidence": {
+        "asset_id": "a-000622-writing-001",
+        "content_sha256": "d76e5bfd5699a6912ece1bea2963506308d2344dcb433b60e6f48933a27ab8e8",
+        "evidence": "短消息 is annotated duan3 xiao3 xi1; 消息 has standard reading xiao1 xi5. This is a non-target instruction annotation; the title reading and task remain clear.",
+        "field": "field_annotations[path=[instructions,zh]].tokens[surface=短消息].pinyin",
+        "next_action": "In a separately assigned later revision, correct to duan3 xiao1 xi5 and regenerate/revalidate the affected annotation binding; preserve this reviewed revision.",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
       "issue_id": "MIN-cfd0818b7246",
       "priority": 2,
       "status": "open_for_later_editorial_pass",
@@ -3884,6 +3987,22 @@
         "finding": "建议 is a noun here, while its provisional gloss is the verb suggest.",
         "next_action": "During later contextual annotation review, gloss this noun as recommendation or suggestion and retain provisional status until reviewed.",
         "responsible_role": "lead_and_asset_author",
+        "revision": 1,
+        "severity": "minor"
+      }
+    },
+    {
+      "issue_id": "MIN-d13744340425",
+      "priority": 2,
+      "status": "open_for_later_editorial_pass",
+      "source_report": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-624-v2/e000624-report.json",
+      "evidence": {
+        "asset_id": "a-000624-speaking-001",
+        "content_sha256": "2a35adda3190e6214ee52f0b41ca98692050a441e347db943d3e32d65929b26c",
+        "evidence": "你和哥哥商量电话祝福。",
+        "field": "payload.scenario.zh",
+        "finding": "电话祝福 is understandable but compressed as the object of 商量; an explicit call-and-greeting phrase would read more smoothly. Meaning and task remain usable.",
+        "next_action": "At later editorial revision, consider 你和哥哥商量怎样打电话给妈妈送上生日祝福。; keep bilingual wording aligned and regenerate field annotations for the revised text.",
         "revision": 1,
         "severity": "minor"
       }
@@ -4405,6 +4524,64 @@
       "next_action": "Fresh independent blind-before-reveal starter audit."
     },
     {
+      "issue_id": "REVIEW-e000625",
+      "priority": 2,
+      "status": "pending",
+      "entry_id": "e000625",
+      "bindings": {
+        "a-000625-listening-001": {
+          "revision": 1,
+          "content_sha256": "bceffeb07afee640556704594a80cf7f4b46b6f55dadffbffbff6e3326ab258e"
+        },
+        "a-000625-reading-001": {
+          "revision": 1,
+          "content_sha256": "a425c2cfa6d99d8e0da252428233711d91ba09ed4f82bba2083a3b6ea5fd6e87"
+        },
+        "a-000625-speaking-001": {
+          "revision": 1,
+          "content_sha256": "33da03c926470765ef47518011dbca98aaaaaa5d5c5d3d8a7e3ccefdd15fbb1e"
+        },
+        "a-000625-writing-001": {
+          "revision": 1,
+          "content_sha256": "bc857f25712b6a8ac7894716c6de97e89e596006947893f4356e3091c53159ba"
+        },
+        "a-000625-introduction-001": {
+          "revision": 1,
+          "content_sha256": "166fb62609e6a491901e188376a46daa3aa11231ee54544197fc2570f7b3b7c4"
+        }
+      },
+      "next_action": "Fresh independent blind-before-reveal starter audit."
+    },
+    {
+      "issue_id": "REVIEW-e000628",
+      "priority": 2,
+      "status": "pending",
+      "entry_id": "e000628",
+      "bindings": {
+        "a-000628-listening-001": {
+          "revision": 1,
+          "content_sha256": "dc80e451fefdbd18456540f9214f095e052c42262881d556243d61bd3cdf805e"
+        },
+        "a-000628-reading-001": {
+          "revision": 1,
+          "content_sha256": "13858de95a2df0c861747509d93aa868d7e44529e9c98a7a1a8153beb57ec0e5"
+        },
+        "a-000628-speaking-001": {
+          "revision": 1,
+          "content_sha256": "130114cf73394d2b2a17743086851a25edcf987708094263218230986db182a4"
+        },
+        "a-000628-writing-001": {
+          "revision": 1,
+          "content_sha256": "1174f3a9a8bcc5013f836b6c70c6f37f5c5261b9375cb20be70810e627c046bf"
+        },
+        "a-000628-introduction-001": {
+          "revision": 1,
+          "content_sha256": "50afbc9241e96fc0e2264a3e2cf6a7ca3cd0c9bba7ffebd31d20e86d8fdf0ee8"
+        }
+      },
+      "next_action": "Fresh independent blind-before-reveal starter audit."
+    },
+    {
       "issue_id": "SCOPE-e000601",
       "priority": 3,
       "status": "outstanding",
@@ -4722,6 +4899,115 @@
         "People/nationality, language and other compound or adjectival expressions containing the country name require their own evidence and usage decisions. Country, citizenship, language and ethnicity must not be collapsed into one sense.",
         "Institutional/governmental or team metonymy, historical referents, shortened names and geopolitical/geographic facts are unadjudicated extensions and excluded from this objective.",
         "Traditional-form mapping for 俄羅斯, any alternate names/readings beyond the supplied row, HSK edition mappings, sense-level frequency and whole-entry completeness remain unresolved."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000622",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000622",
+      "objective_sha256": "36129fe3c11835d688849da44cc6583d69c60f4fa1cfebc45a0ab1fe029d9fdc",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "Teacher is an explicit additional source gloss. Its contemporary/historical domains, respected-scholar uses and overlap with titles require separate adjudication; do not merge it with every surname + polite address.",
+        "Husband is an explicit additional source gloss, including potential spouse-referring constructions such as possessive + 先生. Relationship, register, regional distribution and construction limits remain unresolved.",
+        "The source explicitly marks doctor as dialectal. Preserve that candidate for later regional/domain research; do not teach it as unrestricted Standard Mandarin medical address.",
+        "The broader gentleman and sir uses, standalone address, third-person reference and full-name/title combinations remain outstanding construction scope beyond direct surname + title address.",
+        "The source classifier reference CL:位[wei4] is preserved. Counted-person/classifier constructions are not selected here and require their own evidence and support decisions.",
+        "Other readings, homograph adjudication, traditional/alternate-form mapping if later proposed, HSK mappings, sense frequencies and the full inventory remain unresolved. The source supplies xian1 sheng5; no extra reading is invented."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000623",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000623",
+      "objective_sha256": "fbd497d67f726abead5ae05c035d3cf876ba2eb6144c4c433049d3b2c6232f84",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "The source-attested social-media follow meaning, its platform operation, account objects and subscription conventions remain unresolved separate scope.",
+        "The source’s nominal concern, interest and attention glosses remain preserved. Noun uses such as receiving or attracting attention, and their syntax and collocations, need separate selection and evidence.",
+        "Broader verbal uses with people, general topics and immediate matters remain unadjudicated beyond the selected issue/process-development frame; do not claim those objects are prohibited in Mandarin.",
+        "Imperative requests to pay attention/follow, passive or nominalized constructions, aspectual variants, degree adverbs, topic fronting, 对 + object frames with other predicates and compounds require independent construction decisions.",
+        "Any emotional-concern, advocacy, endorsement or participation interpretations require contextual evidence; they are not equivalent by default to the selected attention verb. No additional dictionary sense is asserted merely from a plausible scenario.",
+        "Traditional 關注 mapping, potential other readings/homographs, HSK editions, sense-level frequency and whole-entry inventory remain unresolved. The sole supplied citation reading guan1 zhu4 is preserved without inventing extras."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000624",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000624",
+      "objective_sha256": "e5632fd3051854e44b37129474e6ad2d493ce3682787ce195d2f868195a064bb",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "Verbal to part/leave each other and verbal to distinguish/tell apart remain unadjudicated outside this objective.",
+        "Nominal difference/distinction and manner in different ways/differently remain unadjudicated; no automatic slash-to-sense split is made.",
+        "Ordered respectively mappings, including 分别是 plus listed values, distinct destinations/objects, nonhuman distributed subjects, combined 分别都/各自 constructions, numerical distribution, negated distribution and aspect/scope interactions require separate usage work.",
+        "Additional readings or pronunciation variation, traditional-form mapping, homograph adjudication, sense frequencies, edition-specific HSK mappings and the whole-entry inventory remain unresolved. A source spelling column is not a reviewed interchangeable-variant claim."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000625",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000625",
+      "objective_sha256": "90497bfb24bc82cce93527291ba577de0ce6f5d9dc5cf3fd3b4bbd7f757863c0",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "Broader geographical region/district applications and any legal or administrative interpretation remain outside this local physical-area objective; their boundaries and register are unadjudicated.",
+        "Nominal predicates, possessive/modifying constructions, classifier alternatives such as 片, attributive 区域 compounds, area-size descriptions, motion into/out of an area and demonstrative-free references require separate construction work.",
+        "Abstract, technical, mathematical, interface and metaphorical extensions, as well as contrasts with 地区/地方/地带/范围/区, require independent evidence and adjudication.",
+        "The source glosses area/region/district are overlapping candidate descriptions, not a finalized sense count. Additional readings or pronunciation variation, traditional-form mapping, homograph adjudication, sense frequencies, edition-specific HSK mappings and the whole-entry inventory remain unresolved. A source spelling column is not a reviewed interchangeable-variant claim."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000626",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000626",
+      "objective_sha256": "593cd9abadd38253bf693efb0a26e79cf9ce07964c66fb868c1dd5e32148367b",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "Engineering as an academic or technical field remains outside this concrete-project objective. The broader project/undertaking glosses, including abstract or figurative undertakings, require separate adjudication; the slash glosses are not treated as a finalized list of distinct senses.",
+        "Classifier 个, numerical counting and plural project contrasts, attributive compounds naming engineering branches or project types, and professional titles or degree subjects remain untaught by this frame.",
+        "工程 as object of verbs for taking responsibility, undertaking, carrying out, finishing or inspecting work; progress/completion constructions; negation, aspect, comparison and specialized technical collocations need later usage work.",
+        "Additional readings or pronunciation variation, script/variant equivalence, homograph adjudication, sense-frequency preference, edition-specific HSK mapping and the whole-entry inventory remain unresolved."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000627",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000627",
+      "objective_sha256": "3a16a45f7ea1ebded4326364acbc56d0bfea574b95dcfd31ba7cfbb7124d8d27",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "Source-listed alternate pronunciation fu4 qin5 remains unallocated and unadjudicated for contextual use; pronunciation variation is not a newly finalized sense.",
+        "Source classifier 个, numerical counting of fathers, direct address, bare kinship noun phrases, omission of 的, other possessors and embedding in longer attributive clauses require separate construction work.",
+        "Register comparison with 爸爸, 爸, 父 and other parental labels; metaphorical or honorific uses; extended kinship expressions and compound words remain outside the selected referential frame. No supplemental sense inventory is asserted from these possibilities.",
+        "Traditional 父親 equivalence, alternate-form mapping, homograph adjudication, sense frequency, edition-specific HSK mapping and the complete entry inventory remain unresolved."
+      ],
+      "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
+    },
+    {
+      "issue_id": "SCOPE-e000628",
+      "priority": 3,
+      "status": "outstanding",
+      "entry_id": "e000628",
+      "objective_sha256": "fac273eaee8ce2874e95692db0a33f2a09afcd6b5e98a9ae3ca74da3bcee8efa",
+      "remaining_inventory": "unresolved",
+      "outstanding_scope": [
+        "The source verbal glosses to argue and to take notice of remain unresolved candidates requiring their own construction and contemporary-usage adjudication; no slash-to-sense inventory is finalized.",
+        "Theory as a field, body of disciplinary knowledge, or contrast with practice; 理论上 and other adverbial constructions; 理论 + discipline/technical compounds; and generalized mass uses remain outside this count-noun identification objective.",
+        "Other classifiers, attributive noun phrases, statements evaluating or testing a theory, complements expressing theory content, argumentative exchanges, negation and aspect require later construction work.",
+        "Traditional 理論 equivalence, variant mappings, additional readings, homograph adjudication, sense frequency, edition-specific HSK mapping and the whole-entry inventory remain unresolved."
       ],
       "next_action": "Expand and independently review remaining senses/constructions before whole-entry completion."
     }

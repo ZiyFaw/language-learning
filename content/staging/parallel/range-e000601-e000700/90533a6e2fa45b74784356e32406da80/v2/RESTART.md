@@ -1,35 +1,35 @@
-# Starter checkpoint 006
+# Starter checkpoint 007
 
-Execution pin `d9ee1b4167850a3ccab9809d8e53cb36379cc7dd`, release `mandarin-starter-20261106-v2`, profile `mandarin-starter-1.0.1`, template `starter-five-v2`; allocation/claim release `mandarin-starter-20261106-v1`. Run `90533a6e2fa45b74784356e32406da80`, branch `content/mandarin-starter-v2-e000601-e000700-90533a6e`, draft PR #68. PR #65/#67 historical evidence retained unchanged.
+Execution pin `d9ee1b4167850a3ccab9809d8e53cb36379cc7dd`; release `mandarin-starter-20261106-v2`; profile `mandarin-starter-1.0.1`; template `starter-five-v2`. Allocation/claim release remains `mandarin-starter-20261106-v1`. Run `90533a6e2fa45b74784356e32406da80`, branch `content/mandarin-starter-v2-e000601-e000700-90533a6e`, draft PR #68. PR #65/#67 preparation and migrated screens are unchanged.
 
-Delivery `content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-006/delivery.json`, SHA-256 `43bf3b89bd5941364dd8d1f527d59e89fc1df7508e024bc07cef3a5d9a964bcc`. This follow-up includes the corrected safe-input restore helper, tested against both checkpoint003 and005 manifests; copied input hashes never changed. It also includes the completed AUD-621 pass and LEX-624-625 proposals. The earlier005 snapshot remains intact.
+Delivery `content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-007/delivery.json`, SHA-256 `4ab9c538e543158fd3fc5813bdb0e0b1843de28931de886bceeea7e6297b6964`. Snapshot:28 packs/140 current mechanically valid records;50 predecessor records.120 current records actually audited,110 records in22 passing scoped-audit packs;170 distinct asset revisions audited and185 review decisions across history. Unsampled e000617/e000625/e000628 retain pending independent review. Full independent/human approvals0; initial-primary/full-reserve/publication readiness false.
 
-Actual categories: 0 starter-complete, 23 partial/in progress, 2 quarantined, 75 not started. There are21 current packs/105 mechanically valid records and45 predecessor records. One hundred current records actually audited;90 records in18 packs have passing scoped audits. e000617 is unsampled and pending independent review. Across history145 distinct asset revisions were audited with160 review decisions. Full independent/human approval0; initial-primary/full-reserve/publication readiness false. Approximately 204.3 minutes elapsed;90-minute target missed, not a stop rule.
+Categories:0 starter-complete,28 partial/in progress,2 quarantined,70 not started. e000606/e000607 revision2 blocking findings remain after their one repair; required-audit cohort gate remains closed. Do not erase failures or attempt another first-pass repair. e000626 revision1 failed receptive target dependence; its one high-reasoning repair is now revision2 and mechanically valid, with fresh independent audit pending. Four flags (two retained r1, two new exact-r2 reading concerns) require actual decisions. No second repair for626. Predecessor, original report and all source/preflight records retained. Exact repair source SHA `bb2ac3d12ce3d182ac9258ad86fef12341858aa614fecefb69ab153de28a0001`.
 
-Quarantined e000606/e000607 retain revision2 blocking reports after one repair. The pinned required-audit cohort gate remains closed; no second repair or deletion of failing evidence. e000618's original contestable block, exact Astra high adjudication and fresh independent all-five passing recheck are all retained, with hash-bound queue resolution and open minor findings. No content change or fabricated review occurred.
+At snapshot, AUTH-629-630-v2 is active; its output directory/handoff are excluded to avoid races. Input packet is included. AUD-626-r2-v2 blind packet is prepared and included but not dispatched at snapshot; later local state may be newer. Reconcile live agents, leases and hashes before dispatch, never duplicate an active job. Objectives601–630 are frozen. Remaining631–700 not started. Approx235.2 minutes elapsed;90-minute target missed and not a stop instruction.
 
-Active jobs at snapshot: AUTH-622-623-v2 (authoring/early sealed sources, final handoff pending) and LEX-SCREEN-624-625-v2 (independent objective screen). Their output directories and handoffs are excluded; complete immutable input packets remain. Later local state may be newer. Reconcile actual live agents and leases before dispatch/restart; never infer reviews from waiting or overwrite consumed outputs.
+User explicitly authorized parallel authors/reviewers; runtime uses2 authors/2 independent reviewers, maximum5 active entries, no child workers. Routes remain medium routine authors, high lexical/repair and fresh high screens/audits; Astra high for bound disputes. Actual models unknown when unexposed. e000618 original disputed block, Astra adjudication and fresh same-byte passing recheck remain preserved with exact queue resolution; minor findings open.
 
-Later explicit user authorization permits multiple authors/reviewers. Runtime uses2 author slots and2 fresh independent reviewer slots, max5 active entries, no nested workers. Shared release controls and gates unchanged. All routes/provenance are recorded; actual models unknown when unexposed.
-
-Ownership active/working, last exact readback `6d9c01372dd712915faef6dd7e58437cdb61ea7f`. No final delivery bind/release at an intermediate checkpoint. Read a fresh snapshot before transitions; retained private identity `/tmp/starter-601-700-identity.json` stays outside Git.
+Ownership freshly verified active/working at `6d9c01372dd712915faef6dd7e58437cdb61ea7f` around10:15UTC with exact100-entry scope and retained private identity. No final manifest bind/release at intermediate checkpoint. Fetch fresh ownership before transitions. Private `/tmp/starter-601-700-identity.json` stays outside Git. No takeover by elapsed time.
 
 ```sh
 python content/production/starter/verify_release.py
-python content/production/starter/starter.py delivery content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-006
-python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/restore_inputs.py content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/checkpoint-handoffs/push-005/inputs.json
+python content/production/starter/starter.py delivery content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/delivery-007
 python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/status.py
 ```
 
-After actual stable handoff/review confirmation, reconcile leases and run only the applicable next commands once:
+Next: fresh sol high worker reads ONLY `audits/AUD-626-r2-v2/packet.json` and its blind input; saves its own answers before reveal. Then:
 
 ```sh
-python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/coordinate.py assemble_one e000622 AUTH-622-623-v2
-python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/coordinate.py assemble_one e000623 AUTH-622-623-v2
-python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/objective_packets.py freeze 624 625
-python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/prepare_author.py 624 625
+python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/coordinate.py reveal e000626 AUD-626-r2-v2
 ```
 
-Before auditing622, bind its specific author-reported scaffold/grammar concerns to exact assets/revisions/hashes; this entry is in base sample regardless. Read the final author handoff for623 concerns too. Save blind answers before reveal. Do not assemble an entry already present in current; later local state may include these steps. Freeze only passing source-bound reviews. Preserve all originals and scope. No second first-pass repair for602/603/605/606/607/608/611/612/615. e000621 selected source filename semantic-r2 is a preflight iteration; contracted assets are revision1, with selection bound in handoff/receipt.
+Only after actual full5 recheck with all four flag decisions, record the stable report once:
 
-Continue exact remaining assignment through700 without asking to proceed. Assignment forms, ledger, report, status and improvement queue contain exact IDs/forms/phases/issues. Before stopping reconcile every worker/lease, validate actual package, bind final manifest hash through released ownership, push/update PR, then release/suspend from actual state. No merge, canonical integration, audio, learner publication or human approval.
+```sh
+python content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/coordinate.py record e000626 AUD-626-r2-v2
+```
+
+If failed, quarantine626 without a second repair. Read AUTH-629-630's actual stable handoff before assembly; bind genuine flags, rerun sampler, audit selected/flagged records. Never assemble an entry already in current or replay original builders over repaired output. Preserve pending review on unsampled drafts. Continue631–700 using complete bounded packets and centrally reserved IDs. Ledger, assignment-forms, status, report and improvement queue carry exact states and forms. The corrected restore helper handles both historical safe-input manifest shapes.
+
+Before stopping reconcile every worker/lease, validate actual delivery, bind final manifest hash through released ownership, push/update draft PR and release/suspend from actual state. No merge, canonical integration, shared validator change, audio, learner publication or human approval.
