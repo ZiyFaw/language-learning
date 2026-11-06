@@ -17,7 +17,8 @@ def freeze(start,end=None):
  for n in range(start,end+1):
   e=f'e{n:06}';f=R/'objectives'/f'LEX-{start}-{end}-v2'/f'{e}.json';rv=R/'objectives'/f'LEX-SCREEN-{start}-{end}-v2'/f'{e}.json'
   if not rv.exists():rv=rv.with_name(f'{e}-screen.json')
-  if not f.exists() or not rv.exists():continue
+  if not rv.exists():rv=rv.with_name(f'{e}-report.json')
+  s.require(f.exists() and rv.exists(),f'missing objective or independent screen for {e}')
   obj=s.read(f);obj['review']=s.read(rv)
   if obj['review']['decision']!='screened_for_starter':continue
   s.check_objective(obj);dest=R/'objectives/frozen'/f'{e}.json';s.save(dest,obj);results.append({'entry_id':e,'path':str(dest.relative_to(ROOT)),'sha256':s.file_hash(dest),'objective_sha256':s.objective_hash(obj)})

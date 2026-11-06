@@ -73,6 +73,7 @@ def main():
    for a in h['assets']:all_revisions.add((a['id'],a['revision'],s.common.content_hash(a)))
  stat={'as_of':now.isoformat(),'elapsed_seconds':(now-datetime.datetime.fromisoformat(ledger['started_at'].replace('Z','+00:00'))).total_seconds(),'counts':counts,'entry_ids':categories,'current_assets_authored':report['authored_records'],'current_assets_mechanically_valid':report['mechanically_valid_records'],'actual_audited_asset_revisions':len(unique),'passing_audited_asset_revisions':len(passing),'current_passing_audited_records':sum(len(b['assets']) for b in current_passing_packs),'current_passing_audited_packs':len(current_passing_packs),'released_audit_coverage_records':report['audited_records'],'full_independent_approvals':0,'human_approvals':0,'initial_primary_ready':False,'full_reserve_ready':False,'whole_entry_inventory_complete':False,'ownership_state':ledger['ownership_state']}
  stat.update(authored_asset_revisions_including_predecessors=len(all_revisions),retained_predecessor_asset_revisions=len(all_revisions-current_revisions),current_assets_actually_audited=len(unique & current_revisions),actual_recorded_review_decisions=review_decisions)
+ findings.extend(ledger.get('central_proposals',[]))
  write(R/'status.json',stat);write(R/'improvement-queue.json',{'as_of':now.isoformat(),'items':sorted(findings,key=lambda f:(f['priority'],f['issue_id']))})
  print(json.dumps({k:v for k,v in stat.items() if k!='entry_ids'},ensure_ascii=False))
 if __name__=='__main__':main()

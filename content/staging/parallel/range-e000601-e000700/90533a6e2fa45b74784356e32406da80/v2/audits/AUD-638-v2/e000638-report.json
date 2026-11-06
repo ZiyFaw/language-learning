@@ -1,0 +1,152 @@
+{
+  "actual_model": null,
+  "annotation_review": "All canonical and learner-facing Chinese field annotations inspected. Target tokens bind e000638 and quan2 bu4; exact offsets and coverage mechanically pass. Support readings/glosses are usable provisional scaffolds, with the noted intentional-error gloss issue. This bounded audit is not comprehensive later contextual annotation approval.",
+  "answers_sha256": "65fcf793d033583d097c54c09e0103bafd7e6b04bd6c99e8e6908514266bbcee",
+  "assignment_id": "AUD-638-v2",
+  "bindings": {
+    "a-000638-introduction-001": {
+      "content_sha256": "d33376ec907fa695e03b10353951587a87ec44ff7836db015df931c7cc17bd6e",
+      "revision": 1
+    },
+    "a-000638-listening-001": {
+      "content_sha256": "ecc32201e27d73605881a59207d9f1fbff5b4aa5eed8940a58e57694263f113e",
+      "revision": 1
+    },
+    "a-000638-reading-001": {
+      "content_sha256": "9f9f47d46f70467c362e173ac82c58843637fe6306c186458f68fe8ddce465c1",
+      "revision": 1
+    },
+    "a-000638-speaking-001": {
+      "content_sha256": "0b3228716b8b91ecc0772f56b71f73f2deb3f402712d7612c539b8888c8cd7d1",
+      "revision": 1
+    },
+    "a-000638-writing-001": {
+      "content_sha256": "8c6831dadc146f12cf027ab4ff28e5aa5b48a509876aeb0085cc8994e335743a",
+      "revision": 1
+    }
+  },
+  "blind_sha256": "61319baad9bb0f8bc5e3defa957deff9f0ca6d53f5550d9da40b933e01b996d1",
+  "blinding": {
+    "answers_sealed_at": "2026-11-06T11:12:43.659414+00:00",
+    "breach": false,
+    "note": "Only assignment packet, listed blind input and immutable starter import were accessed before answers were sealed; root explicitly authorized reveal afterward. Answers preserved B/B.",
+    "sealed_answers_file_sha256": "a2007fbceff5086d84cdffcceab39c91feaaa9bc4109d815610c558688700898"
+  },
+  "decisions": [
+    {
+      "asset_id": "a-000638-listening-001",
+      "blocking_findings": [],
+      "content_sha256": "ecc32201e27d73605881a59207d9f1fbff5b4aa5eed8940a58e57694263f113e",
+      "decision": "pass",
+      "findings": [
+        "The neutral 55-Han workshop report uses 木工组的成员 + 全部 + 戴防护眼镜 to assert that every member of the bounded craft group wears protective glasses. No totality over glasses, completion or simultaneity is implied. Mandarin is usable and the English passage, prompt and all three options preserve the intended meaning.",
+        "Independently sealed q1=B before reveal. B alone follows from 全部. A means only some but not all and C means none; all options retain the same member group and action. Exact unique evidence 木工组的成员全部戴防护眼镜。 occupies UTF-16 [12,26).",
+        "Masking 全部 removes the sole explicit subject-coverage quantifier. No counts, exhaustive member list, compliance rule, universal paraphrase or other decisive totality clue appears in passage/scenario/instructions. Work habits, recorder activity and note location do not resolve all versus part versus none.",
+        "Authored visibility policy explicitly withholds translation, target gloss including every target annotation, key, explanation and evidence until submission. Actual renderer behavior was not inspected. Listening is a script with one neutral narrator, no recording, and an estimated 18.33 seconds."
+      ],
+      "minor_findings": [],
+      "revision": 1
+    },
+    {
+      "asset_id": "a-000638-reading-001",
+      "blocking_findings": [],
+      "content_sha256": "9f9f47d46f70467c362e173ac82c58843637fe6306c186458f68fe8ddce465c1",
+      "decision": "pass",
+      "findings": [
+        "Independently sealed q1=B before reveal, and the revealed key is correct. The target meaning, Mandarin, bilingual question/options, exact evidence and absence of count/list/paraphrase shortcuts are the same as in listening.",
+        "Reading has its own pinned instructions and can be attempted alone. Passage and question exactly match listening, with shared family f-000638-listening-001 and explicit adaptation_of a-000638-listening-001. This is one assessment family, not fresh independent assessment after listening exposure.",
+        "Translation, target glosses/annotation glosses, explanation, key and evidence are explicitly post-submission authored help; renderer behavior was not tested."
+      ],
+      "minor_findings": [],
+      "revision": 1
+    },
+    {
+      "asset_id": "a-000638-speaking-001",
+      "blocking_findings": [],
+      "content_sha256": "0b3228716b8b91ecc0772f56b71f73f2deb3f402712d7612c539b8888c8cd7d1",
+      "decision": "pass",
+      "findings": [
+        "The bilingual household-to-host situation supplies every-member dietary coverage and elicits 我们家的成员全部吃素食。 The explicit household-member subject fixes subject scope; 全部 precedes 吃 and does not quantify every food object. Supplied coverage is production rehearsal, honestly labeled rehearsal_only.",
+        "Opening and goal are usable and self-contained with bilingual/annotated support. The English model and pinyin preserve the member-coverage sense and frozen quan2 bu4 reading. Reference and feedback visibility are authored post_submission_only.",
+        "The likely error 我们家的成员吃全部素食。 moves the target into object position; the correction restores the selected subject + 全部 + action frame. Feedback accurately distinguishes wrong scope for this task from a blanket claim that all alternative constructions are ungrammatical."
+      ],
+      "minor_findings": [
+        {
+          "field": "field_annotations[payload.common_mistakes[0].mistake].tokens[全部].gloss",
+          "finding": "The intentionally object-positioned error 吃全部素食 carries the same every-subject-member gloss as correct target tokens. Feedback itself correctly explains object attachment, so this hidden feedback annotation does not invalidate the otherwise usable speaking rehearsal.",
+          "next_action": "At later annotation review, distinguish the target token scope in the intentional error from the correct subject-member frame without dropping required annotations.",
+          "severity": "minor"
+        }
+      ],
+      "revision": 1
+    },
+    {
+      "asset_id": "a-000638-writing-001",
+      "blocking_findings": [
+        {
+          "evidence": {
+            "analysis": "The coordinated phrase 服务聋人的原因 means the reason for serving deaf people. The task instead supplies 他们服务聋人 as the reason for 学手语.",
+            "en": "State coverage of the members, the action of studying sign language, and serving deaf people as the reason for that learning.",
+            "zh": "写明成员范围、学手语的行为和服务聋人的原因。"
+          },
+          "field": "payload.expectations.zh",
+          "finding": "Chinese expectation asks for the cause of serving deaf people rather than identifying that service as the cause of learning sign language; it is not equivalent to the English expectation and contradicts the required causal task.",
+          "id": "AUD-638-v2-WRITING-CAUSAL-SCOPE-001",
+          "next_action": "Repair expectations.zh to state the learning reason explicitly, for example 写明成员范围、学手语的行为，以及学手语是因为他们服务聋人。 Preserve the predecessor, increment the revision through the pinned repair workflow, revalidate and independently recheck affected content.",
+          "severity": "blocking"
+        }
+      ],
+      "content_sha256": "8c6831dadc146f12cf027ab4ff28e5aa5b48a509876aeb0085cc8994e335743a",
+      "decision": "fail",
+      "findings": [
+        "The main bilingual task, reference 志愿队的成员全部学手语，因为他们服务聋人。, translation and explanation correctly report universal volunteer-member learning and give serving deaf people as the reason for learning sign language. The target remains subject scoped, unmodalized and affirmative, with a separate supported 因为 clause.",
+        "The content and usage rubrics follow the pinned independent 0/1/2 dimensions: no required reason gives content 0 even when target use is correct; thin reason gives content 1; unrelated reason-clause grammar is not automatically a usage penalty. Reference and feedback are authored post-submission; actual renderer behavior was not inspected.",
+        "However expectations.zh contradicts expectations.en and the otherwise clear task/reference on causal scope. This learner-facing bilingual expectation requires repair before the writing record passes."
+      ],
+      "minor_findings": [],
+      "revision": 1
+    },
+    {
+      "asset_id": "a-000638-introduction-001",
+      "blocking_findings": [],
+      "content_sha256": "d33376ec907fa695e03b10353951587a87ec44ff7836db015df931c7cc17bd6e",
+      "decision": "pass",
+      "findings": [
+        "小班的学生全部读这本书。 is a natural bounded-person-group affirmative example with target quan2 bu4. English translation and Chinese meaning preserve every-member coverage. Explicit placement teaching is present and does not pretend that g-svo by itself teaches the target.",
+        "Usage notes correctly separate subject coverage from every object, completing the book or simultaneous action. Classroom book facts do not disclose the workshop equipment answer. Explanation openly uses universal paraphrases as teaching, rather than as hidden receptive evidence."
+      ],
+      "minor_findings": [],
+      "revision": 1
+    }
+  ],
+  "entry_id": "e000638",
+  "family_review": "Four material situations: classroom reading teaches; workshop protective-equipment report assesses; household food practice rehearses speaking to a host; volunteer sign-language study explains a service rationale in writing. All six situation pairs differ in decisive action/domain and communicative purpose. Only listening/reading reuse passage and question, correctly sharing a family/adaptation link.",
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "input_file_sha256": {
+    "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-638-v2/e000638-blind.json": "61319baad9bb0f8bc5e3defa957deff9f0ca6d53f5550d9da40b933e01b996d1",
+    "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-638-v2/e000638-reveal.json": "d16a9f2f7f0045dd3ab52fc38c984b37479485d6a5ceefc8650e9c5238f75963",
+    "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/audits/AUD-638-v2/packet.json": "85b60a765f2907bb6c899d5006162fd6de998edfe7438769b47635f0f1e72430",
+    "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/current/e000638.json": "d2be22a7dc84e6d10ef9f2b26bbd3d89280a333dcf2e70d8142f3ab5468390c7"
+  },
+  "limitations": [
+    "Written content and authored help visibility only; no renderer, audio, application compatibility, human approval, full-bank coverage or whole-entry inventory approval."
+  ],
+  "pinned_rules": {
+    "content/production/starter/guide-1.0.md": "3a2e75805ea0dbde74f848a796a266d796f4280f6ec46cb8ce465e8abcbdea1e",
+    "content/schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "content/specifications/implementation.md": "96c1a2b27f198fc1b3d3e513bb082fd0748582b4dbcb27ec1186f70215055863",
+    "content/specifications/product.md": "3294d67697c6a11dfff2fa6291d56915d5f091d2c3b89e2519151da363680b22"
+  },
+  "reasoning_effort": "high",
+  "requested_model": "gpt-6.1-sol",
+  "resolved_flag_ids": [],
+  "reveal_sha256": "d16a9f2f7f0045dd3ab52fc38c984b37479485d6a5ceefc8650e9c5238f75963",
+  "reviewed_at": "2026-11-06T11:15:50.363842+00:00",
+  "reviewer_identity": "AUD-638-v2",
+  "scope": "starter_sample",
+  "validation": {
+    "audit_pass": false,
+    "reveal_matches_pinned_helper": true,
+    "validate_bundle_errors": []
+  }
+}

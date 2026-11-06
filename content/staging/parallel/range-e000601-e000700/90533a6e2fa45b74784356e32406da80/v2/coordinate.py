@@ -45,7 +45,10 @@ def record(ids,job):
  for e in ids:
   b=s.read(R/'current'/f'{e}.json');audit={k:s.read(out/f'{e}-{k}.json') for k in ['blind','answers','reveal','report']}
   # Same released CLI behavior; preserve all actual reports including blocking ones.
-  s.require(audit['report']['bindings']==s.bindings(b),'audit must bind current assets');b['audits'].append(audit);dest=out/f'{e}-audited.json';s.save(dest,b);shutil.copyfile(dest,R/'current'/f'{e}.json');res.append({'entry_id':e,'pass':s.audit_pass(b,audit)})
+  s.require(audit['report']['bindings']==s.bindings(b),'audit must bind current assets');b['audits'].append(audit);dest=out/f'{e}-audited.json'
+  if dest.exists():s.require(s.read(dest)==b,'existing audited artifact differs from exact recorded audit')
+  else:s.save(dest,b)
+  shutil.copyfile(dest,R/'current'/f'{e}.json');res.append({'entry_id':e,'pass':s.audit_pass(b,audit)})
  ledger_event({'job_id':job,'state':'audit_recorded','results':res});print(json.dumps(res));report()
 def lexical(start,end=None):
  end=min(start+4,700) if end is None else end;s.require(601<=start<=end<=700 and end-start<5,'invalid bounded batch');j=f'LEX-{start}-{end}-v2'
