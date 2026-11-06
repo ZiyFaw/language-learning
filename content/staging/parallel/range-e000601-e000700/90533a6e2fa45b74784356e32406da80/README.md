@@ -39,7 +39,7 @@ Initial-primary readiness: false. Full-reserve readiness: false. Starter usabili
 
 The release's actual bridge prepared the standard claims.apply transition. Connector publication used the exact parent, expected-SHA fast-forward, and readback. Claim commit: `40c688fac42fda95accd19901cee70ceadd3d4da`; transition to working: `f3f753cdec70394acb957bb28bb34fe3091f73d3`. The private identity remains outside Git at `/tmp/starter-601-700-identity.json`; no token is in these files.
 
-The stopped checkpoint is released from its actual working state only after durable push. Final ownership receipt is in `ownership-final.json` once that transition completes. No claim of delivered/integrated state is made. No workers or leases remain after the final ledger closes.
+After durable push 44afeb0448a7f79da50bb8ed86076246f7181acd and draft PR #67, ownership was released from working at 8253e68d3c157c5e7227da9a3c746e4610f14eaf. Exact readback confirmed status released, last state working. The receipt is in `ownership-final.json`. No claim of delivered/integrated state is made. All three workers have completed and all local leases are released. Execution has stopped on the documented central dependency.
 
 No release-defined delivery.json exists: the package helper rejects an empty current-bundle directory with `bundle directory is empty` (receipt: empty-delivery-attempt.txt). Creating fake assets or a private delivery manifest would be incorrect. Therefore no delivery-manifest hash can be bound. CHECKPOINT-SHA256SUMS identifies preparation files only and is not a delivery manifest. Canonical integration remains with the central owner.
 
