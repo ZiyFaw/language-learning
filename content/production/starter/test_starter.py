@@ -17,7 +17,7 @@ def fixture():
     entry=s.inputs()['entries'][0];p=s.pool(entry['id']);source=entry['lexical_candidates'][0]
     obj={'entry_id':entry['id'],'sense':{'id':p['sense_ids'][0],'entry_id':entry['id'],'source_refs':entry['source_refs']},'pronunciation':{'id':p['pronunciation_ids'][0],'pinyin_numbered':source['pinyin_numbered']},'patterns':[{'id':p['pattern_ids'][0],'sense_id':p['sense_ids'][0]}],'meaning_en':'SYNTHETIC TEST ONLY','usage_constraints':['Synthetic regression fixture, not instructional content'],'remaining_inventory':'unresolved','source_evidence':[{'source_row':source['source_row'],'row_sha256':source['row_sha256']}],'author':{'identity':'fixture-lexical-author','requested_model':'fixture','actual_model':None,'reasoning_effort':'high'}}
     obj['review']={'objective_sha256':s.objective_hash(obj),'reviewer_identity':'fixture-objective-reviewer','decision':'screened_for_starter','requested_model':'fixture','actual_model':None,'reasoning_effort':'high','reviewed_at':'fixture-only','blocking_findings':[]}
-    job={'job_id':'fixture-author-job','author_identity':'fixture-asset-author','requested_model':'fixture','actual_model':None,'reasoning_effort':'medium','objective_sha256':s.objective_hash(obj),'template_id':'starter-five-v1','allocations':{t:{'asset_id':next(i for i in p['asset_ids'] if '-'+t+'-' in i),'family_id':next(i for i in p['family_ids'] if '-'+('listening' if t=='reading' else t)+'-' in i)} for t in s.TYPES}}
+    job={'job_id':'fixture-author-job','author_identity':'fixture-asset-author','requested_model':'fixture','actual_model':None,'reasoning_effort':'medium','objective_sha256':s.objective_hash(obj),'template_id':'starter-five-v2','allocations':{t:{'asset_id':next(i for i in p['asset_ids'] if '-'+t+'-' in i),'family_id':next(i for i in p['family_ids'] if '-'+('listening' if t=='reading' else t)+'-' in i)} for t in s.TYPES}}
     bi={'en':'Synthetic fixture','zh':'测试'}
     text=entry['canonical_form']+'甲'*50+'。'
     q={'id':'q1','prompt':bi,'options':[{'id':k,'text':{'en':k,'zh':k}} for k in 'ABC'],'answer':'A','explanation':bi,'evidence_quote':entry['canonical_form'],'target_dependent':True}
@@ -38,7 +38,7 @@ def fixture():
             payload={'explanation_en':'fixture','meaning_zh':'测试','example':{'zh':current_text,'pinyin':source['pinyin_numbered'],'en':'fixture'},'usage_notes':['fixture'],'pronunciation_notes':'fixture'}
         item={'text':current_text,'instructions':bi,'payload':payload,'grammar_prerequisites':[]}
         if kind in ('listening','reading'):
-            item['instructions']=next(c['value'] for c in s.read(s.ROOT/'content/production/components/receptive-directions-v1.json')['components'] if c['modality']==kind)
+            item['instructions']=s.directions.for_modality(s.ROOT,kind)
         def segments(value):
             result=[];at=0
             while at<len(value):
@@ -220,7 +220,7 @@ class StarterTests(unittest.TestCase):
 
     def test_delivery_roundtrip_and_tampering(self):
         self.bundle['audits']=[passing_audit(self.bundle)]
-        ownership={'assignment_id':s.ASSIGNMENT,'release_id':s.RELEASE,'run_id':'fixture','claim_commit':'a'*40}
+        ownership={'assignment_id':s.ASSIGNMENT,'release_id':s.ALLOCATION_RELEASE,'run_id':'fixture','claim_commit':'a'*40}
         with tempfile.TemporaryDirectory() as d:
             current=Path(d)/'current';current.mkdir();s.save(current/'pack.json',self.bundle)
             output=Path(d)/'delivery'
@@ -228,6 +228,8 @@ class StarterTests(unittest.TestCase):
                 result=s.package(current,output,'seed',ownership,'b'*40)
             self.assertEqual(result['report'],s.validate_delivery(output))
             manifest=s.read(output/'delivery.json');manifest['report']['usable_starter_packs']=100
+            self.assertEqual(s.RELEASE,manifest['release_id'])
+            self.assertEqual(s.ALLOCATION_RELEASE,manifest['ownership']['release_id'])
             (output/'delivery.json').write_bytes(s.encoded(manifest))
             with self.assertRaisesRegex(ValueError,'quantities'):s.validate_delivery(output)
             manifest['report']=result['report'];(output/'delivery.json').write_bytes(s.encoded(manifest))
@@ -237,7 +239,7 @@ class StarterTests(unittest.TestCase):
     def test_delivery_no_secret_tokens(self):
         with tempfile.TemporaryDirectory() as d:
             current=Path(d)/'current';current.mkdir();s.save(current/'pack.json',self.bundle)
-            ownership={'assignment_id':s.ASSIGNMENT,'release_id':s.RELEASE,'run_id':'fixture','claim_commit':'a'*40,'token':'private'}
+            ownership={'assignment_id':s.ASSIGNMENT,'release_id':s.ALLOCATION_RELEASE,'run_id':'fixture','claim_commit':'a'*40,'token':'private'}
             with self.assertRaisesRegex(ValueError,'token'):s.package(current,Path(d)/'out','seed',ownership,'b'*40)
 
     def test_release_pins_and_allocation(self):
@@ -263,6 +265,7 @@ class StarterTests(unittest.TestCase):
         self.assertEqual({},snapshot['claims'])
         claim=candidate['ledger']['claims'][s.ASSIGNMENT]
         self.assertEqual(s.inputs()['entry_ids'],claim['entry_ids'])
+        self.assertEqual(s.ALLOCATION_RELEASE,claim['release_id'])
         self.assertNotIn('secret'*12,json.dumps(candidate))
         with self.assertRaises(ValueError):claim_bridge.prepare(candidate['ledger'],'b'*40,{'run_id':'other','token':'other'*12},'claim')
 

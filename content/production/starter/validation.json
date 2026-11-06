@@ -5,7 +5,7 @@
   "commands": [
     {
       "command": "python -m unittest discover -s content/production/starter -p 'test_*.py' -q",
-      "tests": 41,
+      "tests": 50,
       "result": "passed"
     },
     {
@@ -21,9 +21,14 @@
     {
       "command": "python content/production/starter/verify_release.py",
       "result": "passed"
+    },
+    {
+      "command": "python content/production/starter/verify_objective_migration.py --directory HISTORICAL_FROZEN_OBJECTIVES",
+      "objects": 5,
+      "result": "passed without changes to bytes or review evidence"
     }
   ],
-  "total_tests": 72,
+  "total_tests": 81,
   "scope": [
     "assembly and exact UTF-16 annotations",
     "profile isolation from unchanged full-bank validator",
@@ -34,7 +39,11 @@
     "revision history and stale-review rejection",
     "delivery hash/count tampering",
     "shared claim protocol and connector candidate preparation",
-    "exact sparse Git reconstruction and tampering rejection"
+    "exact sparse Git reconstruction and tampering rejection",
+    "one-question directions accepted; legacy and bilingual-mismatched directions rejected",
+    "template/schema/profile/component/review pin consistency",
+    "unchanged v1 allocation claims with v2 execution/delivery",
+    "five existing objective screens retained without reapproval"
   ],
   "transport": "Shell Git cannot connect to configured proxy; authenticated GitHub connector available. Claim bridge prepares shared-protocol ledger transitions; remote claim CAS was not performed during setup.",
   "fixtures": "Synthetic engineering fixtures only, with clearly labeled fabricated test identities. Not language lessons, actual audits, model benchmarks, or human approvals.",
@@ -48,5 +57,12 @@
     "No live production claim or learner publication",
     "Linguistic correctness and actual reviewer independence remain procedural evidence requirements",
     "One author plus one reviewer authorized; four-author throughput not promised"
-  ]
+  ],
+  "directions_review": {
+    "path": "content/production/starter/reviews/directions-v1.json",
+    "sha256": "13709008685298a18baf18bc01ff6c098f47eefa36344fa8648a2696e3d19ef1",
+    "independent": true,
+    "components_approved": 2,
+    "scope": "Bilingual directions and one-question reuse only; no lesson/human/publication approval"
+  }
 }

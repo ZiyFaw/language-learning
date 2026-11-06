@@ -1,8 +1,31 @@
-# Mandarin starter release v1
+# Mandarin starter release v2
 
-This central draft-production release allocates **e000601–e000700, 联系 through 声音**, exactly 100 stable entry IDs. It resolves the missing starter profile and missing allocation reported in PR #65. The profile is `mandarin-starter-1.0.0`; the release ID is `mandarin-starter-20261106-v1`. Use the full commit containing this release as `RELEASE_COMMIT`, never a moving branch.
+This central draft-production release allocates **e000601–e000700, 联系 through 声音**, exactly 100 stable entry IDs. It corrects the contradictory receptive directions reported in PR #67 while retaining the allocation introduced for PR #65. The profile is `mandarin-starter-1.0.1`; the execution release ID is `mandarin-starter-20261106-v2`. The preserved allocation/claim release ID is `mandarin-starter-20261106-v1`. Use the full commit containing this release as `RELEASE_COMMIT`, never a moving branch.
 
-This is an additive release under `content/production/starter/`. All previous parallel-release files, reservations, frozen assignments, content, and ownership history remain byte-identical. Existing runs continue using their own release. Do not pass starter bundles to the full-bank integrator: starter outputs remain staged draft deliveries. Learner publication, canonical full-bank acceptance, audio, human approval, and mastery remain separate gates. The user authorized central implementation; this release does not start production workers or claim their assignment.
+This is a patch to the central starter release under `content/production/starter/`. All previous full-bank files, allocation/reservation files, frozen lexical inputs, content, and ownership history remain byte-identical. The consumed v1 release remains available at its immutable commit and its manifest is archived under `releases/`. Existing runs continue using their own release. Do not pass starter bundles to the full-bank integrator: starter outputs remain staged draft deliveries. Learner publication, canonical full-bank acceptance, audio, human approval, and mastery remain separate gates. The user authorized central implementation; this release does not start production workers or claim their assignment.
+
+## Resume PR #67 without discarding screened work
+
+The consumed v1 pin is `8817996795452ceff95ad17c5be56f6708c402ff`. It is unsuitable for starter authoring because it enforces three-question directions. Use the new immutable v2 commit supplied with this release. New asset provenance uses profile `mandarin-starter-1.0.1` and new author jobs use `starter-five-v2`; never edit an already consumed job or relabel an old asset/review.
+
+`migration-v2.json` pins the unchanged allocation, source inputs, claim bridge and old direction component, and records the exact five frozen objective hashes from checkpoint `afed3fefea5321bdbc587b8e88bb44a6dedc388e`. Retrieve that checkpoint read-only and verify its five objects before reuse:
+
+```sh
+python content/production/starter/verify_objective_migration.py \
+  --directory "$OLD_RUN_PATH/objectives/frozen"
+```
+
+This checks the exact old bytes and existing independent objective screens. It does not rewrite a hash, job, review date or approval. Preserve the original author/reviewer packets and checkpoint paths; create fresh author jobs that bind those existing objective hashes and the new template. The remaining 95 objectives still require screening. No lesson assets existed in PR #67, so no lesson revision migration is authorized or needed.
+
+The prior claim was released. Inspect a fresh ledger snapshot and claim the unchanged v1 allocation using the existing claim command/bridge below. The same run identity can be reused only with its retained token and validated remote state; otherwise use a new identity while retaining old evidence. Do not use the execution release ID v2 in the legacy claim command and do not rewrite another owner's claim. An existing active v1 claim remains a v1 claim; migration does not transfer ownership or alter its state.
+
+The independent direction review is bound to the new component bytes under `reviews/directions-v1.json`. It covers bilingual wording and one-question reuse only, not lesson semantics, objective screening, human editorial approval, or publication. Run the focused regression before dispatch:
+
+```sh
+python -m unittest discover -s content/production/starter -p 'test_directions.py' -v
+```
+
+Empty-bundle preparation still is not a delivery package. Keep PR #67's checksum list as historical preparation evidence; never substitute it for a delivery manifest.
 
 ## Scope and concurrency
 
@@ -74,9 +97,9 @@ Use `starter.py --help` and each subcommand's help. `test_starter.py` is a compl
 
 Each objective document records `entry_id`, a reserved `sense` with `id`, `entry_id` and `source_refs`, a reserved `pronunciation` with `id` and source-exact `pinyin_numbered`, reserved `patterns` with `id` and `sense_id`, `meaning_en`, `usage_constraints`, `remaining_inventory: unresolved`, exact `source_evidence` rows and hashes, and lexical `author` provenance. A separate high-reasoning reviewer supplies `review`, binding `starter.objective_hash(objective)` with decision `screened_for_starter`, identity, requested/actual model, reasoning, timestamp and an empty blocking-findings list. This limited screen is not a full sense inventory. The helper checks source and identity bindings; signed human editorial approval is not claimed.
 
-An author job records job ID, author identity, requested/actual model, reasoning effort, objective hash, `template_id: starter-five-v1`, and all five `allocations` (`asset_id`, `family_id`). Listening and reading share one reserved listening family. The other situations must be independent or use the same family where materially adapted. Additional cross-entry family reuse requires central reconciliation.
+An author job records job ID, author identity, requested/actual model, reasoning effort, objective hash, `template_id: starter-five-v2`, and all five `allocations` (`asset_id`, `family_id`). Listening and reading share one reserved listening family. The other situations must be independent or use the same family where materially adapted. Additional cross-entry family reuse requires central reconciliation.
 
-Semantic input is a mapping of the five types to `text`, `instructions`, `payload`, `grammar_prerequisites`, `segments`, and `field_segments`. Payloads follow `asset.schema.json`. Receptive instructions must reuse the exact reviewed `value` of the matching modality in the pinned `receptive-directions-v1.json`, whose provenance remains unchanged. Other prompts are self-contained bilingual fields; they are audited with the pack.
+Semantic input is a mapping of the five types to `text`, `instructions`, `payload`, `grammar_prerequisites`, `segments`, and `field_segments`. Payloads follow `asset.schema.json`. Receptive instructions must reuse the exact independently reviewed `value` of the profile-selected component in `content/production/starter/receptive-directions-v1.json`. Both modalities explicitly address one question. `directions.py` verifies the profile, modality/count reuse boundary and exact review hash; release verification additionally checks template/schema consistency. The original `content/production/components/receptive-directions-v1.json` remains unchanged and is for the older three-question format. Other prompts are self-contained bilingual fields; they are audited with the pack.
 
 Authors provide contextual segmentation, pinyin, and glosses. Each segment has `surface`, nullable `entry_id`, `gloss`, and `pinyin`; only the frozen target may carry an entry mapping in this profile. Other tokens use explicit contextual scaffolds. Field segments contain `path` arrays and segments for every Chinese payload/instruction field discovered by `field_coverage.discover_fields`. The assembler computes exact UTF-16 offsets, evidence spans, duration estimates, counts and provenance. It does not select dictionary senses. Uncertain readings or semantic annotations become explicit flags for independent review.
 
@@ -130,6 +153,6 @@ python content/production/starter/starter.py delivery "$RUN_PATH/delivery-001"
 sha256sum "$RUN_PATH/delivery-001/delivery.json"
 ```
 
-The public ownership binding contains exactly `assignment_id`, `release_id`, `run_id`, and `claim_commit`, never the token. The new `starter-1.0` manifest carries exact file hashes, immutable release commit, all 100 states, audit coverage and honest quantities. Incomplete checkpoints are permitted and explicitly counted. Validation of files does not establish remote ownership: before delivering, verify the active run/scope and bind the exact manifest hash through the normal owner-authenticated transition. The coordinator independently verifies the delivered ledger hash before accepting staged output.
+The public ownership binding contains exactly `assignment_id`, `release_id`, `run_id`, and `claim_commit`, never the token. Its `release_id` is the preserved allocation release `mandarin-starter-20261106-v1`; the delivery manifest’s top-level `release_id` is the execution release `mandarin-starter-20261106-v2`. These identities deliberately differ and are validated separately. The new `starter-1.0` manifest carries exact file hashes, immutable release commit, all 100 states, audit coverage and honest quantities. Incomplete checkpoints are permitted and explicitly counted. Validation of files does not establish remote ownership: before delivering, verify the active run/scope and bind the exact manifest hash through the normal owner-authenticated transition. The coordinator independently verifies the delivered ledger hash before accepting staged output.
 
 Retain PR #65's historical preparation, new draft PR/branch and commit, manifest path/hash, elapsed timings, open findings, ownership state, and exact next commands. Initial-primary and full-reserve readiness remain false; sampled audits are not full independent approvals. Stop/release or continue only within authorized scope. No unattended workers exist after this setup conversation ends.

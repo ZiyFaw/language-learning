@@ -19,9 +19,11 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'content/tools'))
 import validate as common
 import field_coverage
+import directions
 
-PROFILE = 'mandarin-starter-1.0.0'
-RELEASE = 'mandarin-starter-20261106-v1'
+PROFILE = 'mandarin-starter-1.0.1'
+RELEASE = 'mandarin-starter-20261106-v2'
+ALLOCATION_RELEASE = 'mandarin-starter-20261106-v1'
 TYPES = ('listening', 'reading', 'speaking', 'writing', 'introduction')
 ASSIGNMENT = 'range-e000601-e000700'
 
@@ -199,8 +201,7 @@ def validate_bundle(bundle):
             if kind in ('listening','reading'):
                 check(50<=han<=70 and len(p['questions'])==1, 'starter requires 50–70 Han and one question')
                 check([o['id'] for o in p['questions'][0]['options']]==list('ABC'), 'starter options must be A/B/C in order')
-                component=next(c for c in read(ROOT/'content/production/components/receptive-directions-v1.json')['components'] if c['modality']==kind)
-                check(a['instructions']==component['value'], 'receptive instructions must use pinned reviewed component')
+                check(a['instructions']==directions.for_modality(ROOT,kind), 'receptive instructions must use pinned reviewed starter component')
             if kind=='listening':
                 check(p['rate_han_per_minute']==180 and p['audio_status']=='not_produced', 'starter is an unaudited audio script')
             if kind=='speaking':
@@ -387,7 +388,7 @@ def package(directory, output, seed, ownership, release_commit):
     bundles=[read(p) for p in paths]
     require(not any(p.is_symlink() for p in paths), 'bundle symlinks are not allowed')
     report=delivery_report(bundles,seed)
-    require(ownership['assignment_id']==ASSIGNMENT and ownership['release_id']==RELEASE and ownership['run_id'] and re.fullmatch('[0-9a-f]{40}',ownership['claim_commit']), 'ownership binding incomplete')
+    require(ownership['assignment_id']==ASSIGNMENT and ownership['release_id']==ALLOCATION_RELEASE and ownership['run_id'] and re.fullmatch('[0-9a-f]{40}',ownership['claim_commit']), 'ownership binding incomplete')
     require(set(ownership)=={'assignment_id','release_id','run_id','claim_commit'}, 'do not put a token in delivery')
     inventory={}
     for path in paths:
@@ -415,7 +416,7 @@ def validate_delivery(directory):
         require(file_hash(path)==sha, 'delivery file hash mismatch')
         bundles.append(read(path))
     require(m['report']==delivery_report(bundles,m['seed']), 'delivery quantities/audit claims differ from evidence')
-    require(m['assignment_id']==ASSIGNMENT and m['ownership']['assignment_id']==ASSIGNMENT and m['ownership']['release_id']==RELEASE, 'delivery ownership scope mismatch')
+    require(m['assignment_id']==ASSIGNMENT and m['ownership']['assignment_id']==ASSIGNMENT and m['ownership']['release_id']==ALLOCATION_RELEASE, 'delivery ownership scope mismatch')
     require(set(m['ownership'])=={'assignment_id','release_id','run_id','claim_commit'} and m['ownership']['run_id'] and re.fullmatch('[0-9a-f]{40}',m['ownership']['claim_commit']), 'invalid ownership binding')
     require(m['integration']=='staging_only; full-bank integration and learner publication are not authorized', 'invalid integration status')
     return m['report']
