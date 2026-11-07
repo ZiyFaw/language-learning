@@ -54,6 +54,29 @@ import XCTest
         if !button.isHittable { app.swipeUp() }
         button.tap()
     }
+    func setModule(_ skill:String,enabled:Bool) async throws {
+        let control=app.switches["module-"+skill]
+        try require(control.waitForExistence(timeout:5))
+        for _ in 0..<5 where !control.isHittable { app.swipeDown() }
+        try require(control.isHittable,"Switch \(skill) is not visible")
+        let requested=enabled ? "1" : "0"
+        for _ in 0..<3 {
+            if (control.value as? String)==requested { return }
+            // SwiftUI exposes both a row and a nested UISwitch. Use the native
+            // switch's coordinates to avoid XCTest choosing the row's hit point.
+            let nativeSwitch=control.switches.firstMatch
+            if nativeSwitch.exists {
+                nativeSwitch.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5)).tap()
+            } else {
+                control.coordinate(withNormalizedOffset:CGVector(dx:0.9,dy:0.5)).tap()
+            }
+            let changed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",requested),object:control)
+            // A missed tap may be retried only while the requested state is absent.
+            // XCTWaiter does not record a test failure for an intermediate timeout.
+            if await XCTWaiter.fulfillment(of:[changed],timeout:3) == .completed { return }
+        }
+        try require((control.value as? String)==requested,"Switch \(skill) did not change to \(enabled)")
+    }
     func testAllSixteenModuleSelectionsPersistAndEmptyLeavesFreeConversation() async throws {
         _=try await preferences();app.launch()
         try require(app.tabBars.buttons["Settings"].waitForExistence(timeout:15));app.tabBars.buttons["Settings"].tap()
@@ -61,20 +84,7 @@ import XCTest
         for bits in 0..<16 {
             let selected=skills.enumerated().compactMap { bits & (1 << $0.offset) != 0 ? $0.element : nil }
             for (offset,skill) in skills.enumerated() {
-                let control=app.switches["module-"+skill]
-                if !control.isHittable { app.swipeDown() }
-                try require(control.waitForExistence(timeout:3))
-                let enabled=(control.value as? String)=="1"
-                let requested=(bits & (1 << offset) != 0)
-                if enabled != requested {
-                    // SwiftUI exposes a row wrapper and a nested native UISwitch.
-                    // Activate the actual control, rather than the row's label midpoint.
-                    let nativeSwitch=control.switches.firstMatch
-                    if nativeSwitch.exists { nativeSwitch.tap() } else { control.tap() }
-                    let changed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",requested ? "1" : "0"),object:control)
-                    await fulfillment(of:[changed],timeout:3)
-                    try require((control.value as? String)==(requested ? "1" : "0"),"Switch \(skill) did not change to \(requested)")
-                }
+                try await setModule(skill,enabled:bits & (1 << offset) != 0)
             }
             let save=app.buttons["save-preferences"]
             for _ in 0..<5 where !save.isHittable { app.swipeUp() }
