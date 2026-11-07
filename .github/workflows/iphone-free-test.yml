@@ -1,0 +1,90 @@
+name: Free iPhone test build
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: Windows Wi-Fi API URL, such as http://192.168.1.20:8000
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: iphone-free-test
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      API_BASE_URL: ${{ inputs.api_base_url }}
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Require successful project CI for this commit
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion > "$RUNNER_TEMP/iphone-free-ci.json"
+          python3 -c 'import json,os; runs=json.load(open(os.environ["RUNNER_TEMP"]+"/iphone-free-ci.json")); assert any(r["conclusion"] == "success" for r in runs), "Wait for successful project CI on this commit, then rerun"'
+
+      - name: Prepare native toolchain
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+          curl --fail --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
+          echo "a760b4bf97460341316a2c00d8c87b2946c6c2729eb57e9a72abb3ef7bc0ef82  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          sudo bash "$RUNNER_TEMP/xcodegen/xcodegen/install.sh" /usr/local
+
+      - name: Build unsigned iPhone Debug app
+        run: |
+          python3 - <<'PY'
+          import ipaddress, os
+          from urllib.parse import urlsplit
+          url = urlsplit(os.environ['API_BASE_URL'])
+          ip = ipaddress.IPv4Address(url.hostname or '')
+          networks = ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16')
+          assert any(ip in ipaddress.IPv4Network(n) for n in networks), 'Use your Windows private Wi-Fi IPv4'
+          assert url.scheme == 'http' and url.port == 8000, 'Use http://PRIVATE_IPV4:8000'
+          assert not url.username and not url.password and not url.query and not url.fragment
+          assert url.path in ('', '/')
+          PY
+
+          xcodegen generate --spec apps/ios/project.yml
+
+          python3 - <<'PY'
+          import os, plistlib
+          from pathlib import Path
+          path = Path('apps/ios/Info.plist')
+          p = plistlib.loads(path.read_bytes())
+          p['NSLocalNetworkUsageDescription'] = 'Connect to your Windows PC for private app testing.'
+          p['NSAppTransportSecurity'] = {'NSAllowsArbitraryLoads': True, 'NSAllowsLocalNetworking': True}
+          p['CFBundleVersion'] = os.environ['GITHUB_RUN_NUMBER']
+          path.write_bytes(plistlib.dumps(p))
+          PY
+
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
+            -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/iphone-free-build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            API_BASE_URL="$API_BASE_URL" SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG build
+
+      - name: Package for signing on Windows
+        run: |
+          test -d "$RUNNER_TEMP/iphone-free-build/Build/Products/Debug-iphoneos/LanguageLearning.app"
+          mkdir -p "$RUNNER_TEMP/iphone-free-package/Payload" "$GITHUB_WORKSPACE/artifacts/iphone-free"
+          ditto "$RUNNER_TEMP/iphone-free-build/Build/Products/Debug-iphoneos/LanguageLearning.app" "$RUNNER_TEMP/iphone-free-package/Payload/LanguageLearning.app"
+          cd "$RUNNER_TEMP/iphone-free-package"
+          ditto -c -k --keepParent Payload "$GITHUB_WORKSPACE/artifacts/iphone-free/LanguageLearning-unsigned.ipa"
+
+      - name: Upload unsigned app
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: iphone-free-test-${{ github.run_number }}
+          path: artifacts/iphone-free/LanguageLearning-unsigned.ipa
+          retention-days: 3
