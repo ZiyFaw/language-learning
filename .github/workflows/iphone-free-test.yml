@@ -28,8 +28,21 @@ jobs:
 
       - name: Require successful project CI for this commit
         run: |
-          gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion > "$RUNNER_TEMP/iphone-free-ci.json"
-          python3 -c 'import json,os; runs=json.load(open(os.environ["RUNNER_TEMP"]+"/iphone-free-ci.json")); assert any(r["conclusion"] == "success" for r in runs), "Wait for successful project CI on this commit, then rerun"'
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion,status,url > "$RUNNER_TEMP/iphone-free-ci.json"
+          python3 - <<'PY'
+          import json, os, sys
+          with open(os.path.join(os.environ['RUNNER_TEMP'], 'iphone-free-ci.json')) as source:
+              runs = json.load(source)
+          if any(run['conclusion'] == 'success' for run in runs):
+              sys.exit(0)
+          for run in runs:
+              print(f"Project CI: {run['conclusion'] or run['status']} — {run['url']}", flush=True)
+          if not runs:
+              sys.exit('::error::No project CI run exists for this commit. Run the CI workflow on this branch, then rerun this build.')
+          if any(run['status'] != 'completed' for run in runs):
+              sys.exit('::error::Project CI is still running. Wait for it to succeed, then rerun this build.')
+          sys.exit('::error::Project CI did not succeed. Open the CI run above, fix or rerun its failing jobs, then rerun this build.')
+          PY
 
       - name: Prepare native toolchain
         run: |
