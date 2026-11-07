@@ -105,6 +105,13 @@ jobs:
           xcodegen --version
       - name: Generate project
         run: xcodegen generate --spec apps/ios/project.yml
+      - name: Build unsigned iPhone Debug app
+        run: |
+          # Keep SwiftPM's compilation conditions; a global override breaks GRDB.
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
+            -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath /tmp/language-learning-iphone-derived \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' build
       - name: Build and test simulator
         run: |
           destination=$(python3 scripts/ops/ios_destination.py)

@@ -24,7 +24,7 @@ jobs:
       API_BASE_URL: ${{ inputs.api_base_url }}
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node.js 24
 
       - name: Require successful project CI for this commit
         run: |
@@ -85,7 +85,7 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/iphone-free-build" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' \
             CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
-            API_BASE_URL="$API_BASE_URL" SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG build
+            API_BASE_URL="$API_BASE_URL" build
 
       - name: Package for signing on Windows
         run: |
@@ -96,7 +96,7 @@ jobs:
           ditto -c -k --keepParent Payload "$GITHUB_WORKSPACE/artifacts/iphone-free/LanguageLearning-unsigned.ipa"
 
       - name: Upload unsigned app
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node.js 24
         with:
           name: iphone-free-test-${{ github.run_number }}
           path: artifacts/iphone-free/LanguageLearning-unsigned.ipa
