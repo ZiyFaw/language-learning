@@ -271,4 +271,58 @@ import XCTest
         // Synthetic tone proves transport/player/state integration, never Mandarin quality.
     }
 
+    func testStarterDraftsExerciseFourModulesWithoutFormalProgress() async throws {
+        // This path deliberately works even with every formal module disabled.
+        try await configure([])
+        let before=try await api("GET","/v1/progress") as! [String:Any]
+        app.launch()
+        try tapVisible(app.buttons["starter-practice-link"],up:false)
+        try require(app.staticTexts["starter-entry-count"].waitForExistence(timeout:15))
+        try require(app.staticTexts["starter-entry-count"].label.contains("50 entries loaded"))
+        try tapVisible(app.buttons["starter-entry-e000601"])
+        try tapVisible(app.buttons["starter-module-reading"])
+        try require(app.staticTexts["starter-reading-passage"].waitForExistence(timeout:10))
+        try require(app.staticTexts.matching(identifier:"starter-question").count==1)
+        try tapVisible(app.buttons["starter-answer-0"])
+        try tapVisible(app.buttons["starter-check-answer"])
+        try require(app.staticTexts["starter-answer-result"].waitForExistence(timeout:10))
+        XCTAssertEqual(app.staticTexts["starter-answer-result"].label,"Correct")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        try tapVisible(app.buttons["starter-module-writing"])
+        try require(app.staticTexts["starter-writing-task"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts["starter-writing-task"].label.contains("address"))
+        XCTAssertFalse(app.staticTexts["starter-reference"].exists)
+        let response=app.textViews["starter-response"]
+        try tapVisible(response);response.typeText("I will contact my friend because I need the address.")
+        try tapVisible(app.buttons["starter-self-review"])
+        try require(app.staticTexts["starter-reference"].waitForExistence(timeout:10))
+        app.navigationBars.buttons.firstMatch.tap()
+
+        try tapVisible(app.buttons["starter-module-speaking"])
+        try require(app.staticTexts["starter-speaking-scenario"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts["starter-speaking-scenario"].label.contains("homework"))
+        let record=app.buttons["starter-record-response"]
+        try require(record.waitForExistence(timeout:5))
+        XCTAssertFalse(record.isEnabled,"Local microphone consent is required before recording")
+        // Microphone capture is checked on a physical phone; use the allowed text rehearsal here.
+        let speaking=app.textViews["starter-response"]
+        try tapVisible(speaking);speaking.typeText("I will contact Xiaowang to ask about homework.")
+        try tapVisible(app.buttons["starter-self-review"])
+        try require(app.staticTexts["starter-reference"].waitForExistence(timeout:10))
+        app.navigationBars.buttons.firstMatch.tap()
+
+        try tapVisible(app.buttons["starter-module-listening"])
+        let play=app.buttons["starter-play-audio"]
+        try tapVisible(play)
+        let played=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS 'Replay listening audio'"),object:play)
+        try require(await XCTWaiter.fulfillment(of:[played],timeout:15) == .completed,"Starter MP3 must download and start playing")
+        try tapVisible(app.buttons["starter-answer-0"])
+        try tapVisible(app.buttons["starter-check-answer"])
+        try require(app.staticTexts["starter-answer-result"].waitForExistence(timeout:10))
+        XCTAssertEqual(app.staticTexts["starter-answer-result"].label,"Correct")
+        let after=try await api("GET","/v1/progress") as! [String:Any]
+        XCTAssertEqual(try JSONSerialization.data(withJSONObject:before,options:.sortedKeys),try JSONSerialization.data(withJSONObject:after,options:.sortedKeys),"Starter rehearsal cannot change formal progress")
+    }
+
 }

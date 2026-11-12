@@ -4,6 +4,9 @@ struct PracticeView:View {
     @EnvironmentObject var model:AppModel
     var body:some View {
         List {
+            #if DEBUG
+            StarterPracticeLink()
+            #endif
             Section("Conversation") {
                 NavigationLink { ConversationScreen(cycle:nil,mode:"free") } label: { Label("Free AI conversation",systemImage:"bubble.left.and.bubble.right") }
                 Text("Explore recent vocabulary and your interests. Free conversation stays available when structured modules are paused. It does not grant mastery.").font(.caption)
