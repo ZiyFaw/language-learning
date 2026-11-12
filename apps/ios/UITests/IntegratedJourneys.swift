@@ -277,8 +277,8 @@ import XCTest
         let before=try await api("GET","/v1/progress") as! [String:Any]
         app.launch()
         try tapVisible(app.buttons["starter-practice-link"],up:false)
-        try require(app.staticTexts["starter-entry-count"].waitForExistence(timeout:15))
-        try require(app.staticTexts["starter-entry-count"].label.contains("50 entries loaded"))
+        let loaded=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS '50 entries loaded'"),object:app.staticTexts["starter-entry-count"])
+        try require(await XCTWaiter.fulfillment(of:[loaded],timeout:15) == .completed,"All 50 starter entries must finish loading")
         try tapVisible(app.buttons["starter-entry-e000601"])
         try tapVisible(app.buttons["starter-module-reading"])
         try require(app.staticTexts["starter-reading-passage"].waitForExistence(timeout:10))
