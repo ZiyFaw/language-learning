@@ -25,13 +25,19 @@ struct SettingsView:View {
                 Toggle("Show pinyin",isOn:$draft.pinyinEnabled)
                 Picker("Script",selection:$draft.script) { Text("Simplified Chinese").tag("Hans");Text("Traditional · reviewed content pending").tag("Hant") }
                 if draft.script=="Hant" { Notice(text:"Traditional forms are preserved in vocabulary details, but a complete traditional-script curriculum is awaiting reviewed mappings. Current exercises remain labeled with their source script.") }
+            } }
+            Section { DisclosureGroup("Audio") {
                 Picker("Audio speed",selection:$draft.audioSpeed) { Text("0.5×").tag(0.5);Text("0.75×").tag(0.75);Text("1×").tag(1.0);Text("1.25×").tag(1.25);Text("1.5×").tag(1.5) }
                 Toggle("Automatically play listening audio",isOn:$draft.autoplayAudio)
+            } }
+            Section { DisclosureGroup("Study schedule and interests") {
                 Stepper("Daily study time: \(draft.dailyMinutes) minutes",value:$draft.dailyMinutes,in:1...180)
                 Picker("Question language",selection:$draft.questionLanguage) { Text("English").tag("en");Text("Chinese").tag("zh") }
                 TextField("Time zone",text:$draft.timezone).textInputAutocapitalization(.never).autocorrectionDisabled()
                 Text("Question language changes apply to the next unstarted item.").font(.caption)
                 TextField("Interests, separated by commas",text:$interests)
+            } }
+            Section { DisclosureGroup("Reminders") {
                 Toggle("Practice reminders",isOn:$draft.reminders)
                 Stepper("Quiet hours start: \(draft.quietStart):00",value:$draft.quietStart,in:0...23)
                 Stepper("Quiet hours end: \(draft.quietEnd):00",value:$draft.quietEnd,in:0...23)
@@ -128,6 +134,7 @@ struct ProgressScreen:View {
             Section {
                 LabeledContent("Mastered in selected skills",value:String(model.progress["selected_mastered_senses"].int ?? model.progress["selected_mastered_senses"].array.count))
                 LabeledContent("Mastered across all four skills",value:String(model.progress["all_four_mastered_senses"].int ?? model.progress["all_four_mastered_senses"].array.count))
+                LabeledContent("Due for review",value:String(model.plan["due"].array.count))
                 Text("Immediate success and delayed confirmation are separate evidence. Changing selected modules never awards new mastery.").font(.caption)
             } header: { Text("Mastery scope").accessibilityIdentifier("mastery-scope") }
             ForEach(Skill.allCases) { skill in
@@ -138,9 +145,9 @@ struct ProgressScreen:View {
                         VStack(alignment:.leading,spacing:4) {
                             Text(meaningLabel(record["sense_id"].string)).font(.headline)
                             Text(record["status"].string?.replacingOccurrences(of:"_",with:" ").capitalized ?? "Not assessed").foregroundStyle(LearningTheme.secondary)
-                            if let due=record["due_at"].string { Text("Due: \(due)").font(.caption) }
-                            if let mastered=record["mastered_at"].string { Text("Immediate mastery: \(mastered)").font(.caption) }
-                            if let delayed=record["delayed_confirmed_at"].string { Text("Delayed confirmation: \(delayed)").font(.caption) }
+                            if let due=record["due_at"].string { Text("Due: \(displayDate(due))").font(.caption) }
+                            if let mastered=record["mastered_at"].string { Text("Immediate mastery: \(displayDate(mastered))").font(.caption) }
+                            if let delayed=record["delayed_confirmed_at"].string { Text("Delayed confirmation: \(displayDate(delayed))").font(.caption) }
                         }
                     }
                 }
@@ -179,6 +186,13 @@ struct ProgressScreen:View {
             }
             }
         }.navigationTitle("Progress").learningScreen().refreshable { await model.refresh() }
+    }
+    private func displayDate(_ value:String) -> String {
+        let parser=ISO8601DateFormatter()
+        parser.formatOptions=[.withInternetDateTime,.withFractionalSeconds]
+        var date=parser.date(from:value)
+        if date == nil { parser.formatOptions=[.withInternetDateTime];date=parser.date(from:value) }
+        return date?.formatted(date:.abbreviated,time:.omitted) ?? value
     }
     private func meaningLabel(_ senseID:String?) -> String {
         guard let senseID,let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) else { return "Vocabulary meaning" }

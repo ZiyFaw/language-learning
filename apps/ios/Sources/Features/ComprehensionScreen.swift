@@ -21,8 +21,7 @@ struct ComprehensionScreen:View {
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:20) {
-                ExerciseHeading(skill:skill,detail:"Item \(slot+1) of 3")
-                Text("Item \(slot+1) of 3").font(.caption).foregroundStyle(LearningTheme.secondary).accessibilityIdentifier("item-position")
+                ExerciseHeading(skill:skill,detail:"Item \(slot+1) of 3",detailIdentifier:"item-position")
                 ProgressView(value:Double(slot),total:3).accessibilityLabel("Completed items")
                 if let asset {
                     if asset.demo { Notice(text:"Development material · not approved for learning pilots") }
@@ -57,10 +56,6 @@ struct ComprehensionScreen:View {
                             }
                             if let score=try? attempt["score"].decode(ExactScore.self) {
                                 Notice(text:"First submitted result: \(score.numerator) of \(score.denominator) correct.")
-                                AsyncButton(title:slot<2 ? "Next item" : "Complete module") { await next() }
-                            } else {
-                                AsyncButton(title:"Submit answers") { await submit() }.buttonStyle(PrimaryActionStyle()).disabled(pending)
-                                Text("Unanswered questions count as incorrect when submitted.").font(.caption)
                             }
                         }
                         Button("Flag and open assistance",systemImage:"flag") { warning=true }.disabled(pending).accessibilityIdentifier("flag-item")
@@ -76,6 +71,18 @@ struct ComprehensionScreen:View {
                 } else { ContentUnavailableView("Practice pending",systemImage:"clock",description:Text("No eligible item is currently available. Your completed work is preserved."));AsyncButton(title:"Retry") { await load() } }
             }.padding(24).frame(maxWidth:680).frame(maxWidth:.infinity)
         }.navigationTitle(skill.title).navigationBarTitleDisplayMode(.inline).learningScreen()
+        .safeAreaInset(edge:.bottom) {
+            if asset != nil,!assisted,!pending,(skill == .reading || played) {
+                VStack(spacing:8) {
+                    if (try? attempt["score"].decode(ExactScore.self)) != nil {
+                        AsyncButton(title:slot<2 ? "Next item" : "Complete module") { await next() }.buttonStyle(PrimaryActionStyle())
+                    } else {
+                        AsyncButton(title:"Submit answers") { await submit() }.buttonStyle(PrimaryActionStyle())
+                        Text("Unanswered questions count as incorrect when submitted.").font(.caption).foregroundStyle(LearningTheme.secondary)
+                    }
+                }.padding(.horizontal,24).padding(.vertical,12).frame(maxWidth:680).frame(maxWidth:.infinity).background(LearningTheme.background)
+            }
+        }
         .task { speed=Float(model.preferences.audioSpeed);slot=(try? model.local.get(Int.self,for:"position:\(cycle.id):\(skill.rawValue)")) ?? 0;await load() }
         .onDisappear { model.audio.stopAll() }
         .onReceive(model.audio.$playbackFinished) { finished in

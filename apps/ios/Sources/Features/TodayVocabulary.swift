@@ -181,7 +181,7 @@ struct CollectionScreen:View {
         List {
             if entries.isEmpty { Text("Select a word or phrase during assistance to save it here.") }
             ForEach(Array(entries.enumerated()),id:\.offset) { _,entry in
-                VStack(alignment:.leading) { Text(entry["span"]["text"].string ?? entry["lexeme_id"].string ?? "Saved lookup");Text("Saved from practice").font(.caption).foregroundStyle(LearningTheme.secondary) }
+                VStack(alignment:.leading) { Text(entry["span"]["text"].string ?? model.catalog.first(where:{$0.id==entry["lexeme_id"].string})?.form ?? "Saved lookup");Text(entry["sense_id"].string == nil ? "Meaning not yet matched" : "Saved from practice").font(.caption).foregroundStyle(LearningTheme.secondary) }
             }
         }.navigationTitle("Collected vocabulary").learningScreen().task { await model.perform { entries=try await model.api.cached("/v1/vocabulary-queue").array } }
     }

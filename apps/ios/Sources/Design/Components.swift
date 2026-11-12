@@ -143,10 +143,11 @@ struct WordRow: View {
 struct ExerciseHeading: View {
     let skill: Skill
     let detail: String
+    var detailIdentifier = "exercise-detail"
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(skill.title, systemImage: skill.symbol).font(.subheadline.weight(.semibold)).foregroundStyle(LearningTheme.accent)
-            Text(detail).font(.headline)
+            Text(detail).font(.headline).accessibilityIdentifier(detailIdentifier)
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
