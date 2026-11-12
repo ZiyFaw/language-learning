@@ -21,7 +21,8 @@ struct ComprehensionScreen:View {
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:20) {
-                Text("Item \(slot+1) of 3").font(.headline).accessibilityIdentifier("item-position")
+                ExerciseHeading(skill:skill,detail:"Item \(slot+1) of 3",detailIdentifier:"item-position")
+                ProgressView(value:Double(slot),total:3).accessibilityLabel("Completed items")
                 if let asset {
                     if asset.demo { Notice(text:"Development material · not approved for learning pilots") }
                     if skill == .listening && !assisted {
@@ -36,7 +37,7 @@ struct ComprehensionScreen:View {
                             Button("Pause audio") { model.audio.pausePlayback() }
                         }.buttonStyle(.bordered)
                         Picker("Playback speed",selection:$speed) { Text("0.75×").tag(Float(0.75));Text("1×").tag(Float(1));Text("1.25×").tag(Float(1.25)) }.pickerStyle(.segmented).onChange(of:speed) { _,value in model.audio.playbackSpeed(value) }
-                    } else { Text(asset.text).font(.body).textSelection(.enabled) }
+                    } else { Text(asset.text).font(.title3).lineSpacing(8).textSelection(.enabled).learningCard() }
                     if assisted {
                         Notice(text:"Assistance has been recorded. This item cannot become fresh, unassisted evidence. Continue to a replacement even if you save no words.").accessibilityIdentifier("assistance-state")
                         Button("Select vocabulary") { showCollection=true }
@@ -48,17 +49,13 @@ struct ComprehensionScreen:View {
                                     Text(question.prompt).font(.headline)
                                     ForEach(Array(question.options.enumerated()),id:\.offset) { option,text in
                                         Button { answers[index]=option;try? model.local.put(answers,for:answerKey) } label: {
-                                            HStack(alignment:.top) { Image(systemName:answers[index]==option ? "checkmark.circle.fill" : "circle");Text(text);Spacer() }.padding(8)
+                                            AnswerLabel(text:text,selected:answers[index]==option)
                                         }.buttonStyle(.plain).disabled(pending || attempt["state"].string=="submitted" || attempt["state"].string=="completed").accessibilityLabel("\(text)\(answers[index]==option ? ", selected" : "")").accessibilityIdentifier("answer-\(index)-\(option)")
                                     }
                                 }
                             }
                             if let score=try? attempt["score"].decode(ExactScore.self) {
                                 Notice(text:"First submitted result: \(score.numerator) of \(score.denominator) correct.")
-                                AsyncButton(title:slot<2 ? "Next item" : "Complete module") { await next() }
-                            } else {
-                                AsyncButton(title:"Submit answers") { await submit() }.buttonStyle(.borderedProminent).disabled(pending)
-                                Text("Unanswered questions count as incorrect when submitted.").font(.caption)
                             }
                         }
                         Button("Flag and open assistance",systemImage:"flag") { warning=true }.disabled(pending).accessibilityIdentifier("flag-item")
@@ -72,8 +69,20 @@ struct ComprehensionScreen:View {
                     AsyncButton(title:"Download module for offline practice") { await downloadModule() }
 
                 } else { ContentUnavailableView("Practice pending",systemImage:"clock",description:Text("No eligible item is currently available. Your completed work is preserved."));AsyncButton(title:"Retry") { await load() } }
-            }.padding()
-        }.navigationTitle(skill.title)
+            }.padding(24).frame(maxWidth:680).frame(maxWidth:.infinity)
+        }.navigationTitle(skill.title).navigationBarTitleDisplayMode(.inline).learningScreen()
+        .safeAreaInset(edge:.bottom) {
+            if asset != nil,!assisted,!pending,(skill == .reading || played) {
+                VStack(spacing:8) {
+                    if (try? attempt["score"].decode(ExactScore.self)) != nil {
+                        AsyncButton(title:slot<2 ? "Next item" : "Complete module") { await next() }.buttonStyle(PrimaryActionStyle())
+                    } else {
+                        AsyncButton(title:"Submit answers") { await submit() }.buttonStyle(PrimaryActionStyle())
+                        Text("Unanswered questions count as incorrect when submitted.").font(.caption).foregroundStyle(LearningTheme.secondary)
+                    }
+                }.padding(.horizontal,24).padding(.vertical,12).frame(maxWidth:680).frame(maxWidth:.infinity).background(LearningTheme.background)
+            }
+        }
         .task { speed=Float(model.preferences.audioSpeed);slot=(try? model.local.get(Int.self,for:"position:\(cycle.id):\(skill.rawValue)")) ?? 0;await load() }
         .onDisappear { model.audio.stopAll() }
         .onReceive(model.audio.$playbackFinished) { finished in
@@ -218,7 +227,7 @@ struct VocabularySelection:View {
             }
             if let span {
                 Section("Selected: \(span.text)") {
-                    Text("UTF-16 positions \(span.start)–\(span.end). Adjust the selection above for a longer phrase.").font(.caption)
+                    Text("Adjust the selection above to choose a longer phrase.").font(.caption)
                     Picker("Intended meaning",selection:$chosenSense) {
                         Text("Save unresolved lookup").tag("")
                         ForEach(candidates,id:\.1.id) { lexeme,sense in Text("\(lexeme.form): \(sense.meaning)").tag(sense.id) }
@@ -230,6 +239,6 @@ struct VocabularySelection:View {
                     } }
                 }
             }
-        }.navigationTitle("Collect vocabulary").toolbar { Button("Done") { dismiss() } }
+        }.navigationTitle("Collect vocabulary").learningScreen().toolbar { Button("Done") { dismiss() } }
     }
 }

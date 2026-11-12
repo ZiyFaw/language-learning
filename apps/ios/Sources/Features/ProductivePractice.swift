@@ -3,20 +3,26 @@ import SwiftUI
 struct PracticeView:View {
     @EnvironmentObject var model:AppModel
     var body:some View {
-        List {
-            #if DEBUG
-            StarterPracticeLink()
-            #endif
-            Section("Conversation") {
-                NavigationLink { ConversationScreen(cycle:nil,mode:"free") } label: { Label("Free AI conversation",systemImage:"bubble.left.and.bubble.right") }
-                Text("Explore recent vocabulary and your interests. Free conversation stays available when structured modules are paused. It does not grant mastery.").font(.caption)
-            }
-            Section("Structured practice") {
-                NavigationLink("Optional starting check") { DiagnosticScreen() }
-                if model.activeCycle != nil { NavigationLink("Continue current cycle") { CycleScreen() } }
-                Text("Choose vocabulary from Today to practice your selected skills in order.")
-            }
-        }.navigationTitle("Practice")
+        ScrollView {
+            VStack(alignment:.leading,spacing:24) {
+                SectionHeading(title:"Make it a conversation",detail:"Put familiar words to use, and find new ones along the way.")
+                VStack(alignment:.leading,spacing:16) {
+                    Image(systemName:"bubble.left.and.bubble.right").font(.largeTitle).foregroundStyle(LearningTheme.accent).accessibilityHidden(true)
+                    Text("Follow your curiosity").font(.title2.bold())
+                    Text("Explore recent vocabulary and your interests. Free conversation stays available when structured modules are paused. It does not grant mastery.").font(.callout).foregroundStyle(LearningTheme.secondary)
+                    NavigationLink("Free AI conversation") { ConversationScreen(cycle:nil,mode:"free") }.buttonStyle(PrimaryActionStyle())
+                }.learningCard()
+                #if DEBUG
+                VStack(alignment:.leading,spacing:12) { StarterPracticeLink() }.learningCard()
+                #endif
+                VStack(alignment:.leading,spacing:16) {
+                    SectionHeading(title:"Structured practice")
+                    NavigationLink("Optional starting check") { DiagnosticScreen() }
+                    if model.activeCycle != nil { NavigationLink("Continue current cycle") { CycleScreen() } }
+                    Text("Choose vocabulary from Today to practice your selected skills in order.").font(.callout).foregroundStyle(LearningTheme.secondary)
+                }.learningCard()
+            }.padding(24).frame(maxWidth:680).frame(maxWidth:.infinity)
+        }.navigationTitle("Practice").learningScreen()
     }
 }
 struct ConversationScreen:View {
@@ -55,10 +61,10 @@ struct ConversationScreen:View {
                             catch { model.message=error.localizedDescription }
                         }
                     }
-                    AsyncButton(title:"Start conversation") { await start() }.buttonStyle(.borderedProminent).disabled(!model.api.online || !model.preferences.aiConsent || expiredCreationMissingID)
+                    AsyncButton(title:"Start conversation") { await start() }.buttonStyle(PrimaryActionStyle()).disabled(!model.api.online || !model.preferences.aiConsent || expiredCreationMissingID)
                 } else {
                     if mode=="guided" { Text("Independent successes: \(conversation["success_count"].int ?? 0) / 3").font(.headline);Text("Assessable opportunities: \(conversation["assessable_count"].int ?? 0)").font(.caption) }
-                    Text(conversation["prompt"].string ?? conversation["prompt"]["text"].string ?? "The tutor is preparing your next opportunity.").font(.title3)
+                    Text(conversation["prompt"].string ?? conversation["prompt"]["text"].string ?? "The tutor is preparing your next opportunity.").font(.title2).lineSpacing(8).learningCard()
                     ForEach(conversation["last_tutor_turn"]["glosses"].object.keys.sorted(),id:\.self) { term in
                         LabeledContent(term,value:conversation["last_tutor_turn"]["glosses"][term].string ?? "").accessibilityElement(children:.combine)
                     }
@@ -109,8 +115,8 @@ struct ConversationScreen:View {
                     }
                 }
                 if !history.isEmpty { DisclosureGroup("Recent feedback") { ForEach(Array(history.enumerated()),id:\.offset) { _,line in Text(line) } } }
-            }.padding()
-        }.navigationTitle(mode=="free" ? "Free conversation" : "Speaking")
+            }.padding(24).frame(maxWidth:680).frame(maxWidth:.infinity)
+        }.navigationTitle(mode=="free" ? "Free conversation" : "Speaking").navigationBarTitleDisplayMode(.inline).learningScreen()
         .task { await restore() }
         .onReceive(model.audio.$state) { recordingActive=($0 == .recording) }
         .onDisappear { pauseForInterruption() }
@@ -233,9 +239,9 @@ struct RecordingControls:View {
         VStack(alignment:.leading) {
             if audio.state == .recording {
                 Label("Recording · \(Int(audio.elapsed)) seconds",systemImage:"record.circle").accessibilityAddTraits(.updatesFrequently)
-                Button("Stop recording") { finished(audio.finishRecording()) }.buttonStyle(.borderedProminent)
+                Button("Stop recording") { finished(audio.finishRecording()) }.buttonStyle(PrimaryActionStyle())
             } else {
-                AsyncButton(title:"Record response") { do { try await audio.beginRecording(consent:consent) } catch { failure=error.localizedDescription } }.buttonStyle(.borderedProminent).disabled(!consent || working)
+                AsyncButton(title:"Record response") { do { try await audio.beginRecording(consent:consent) } catch { failure=error.localizedDescription } }.buttonStyle(PrimaryActionStyle()).disabled(!consent || working)
             }
             if audio.state == .interrupted { Notice(text:"Recording paused after an interruption. Start a fresh recording or send the saved recording; no result was inferred.");Button("Use saved recording") { finished(audio.recordingURL) } }
             if let failure { Text(failure).font(.caption) }
@@ -254,11 +260,11 @@ struct WritingScreen:View {
         Form {
             Section("Your writing task") { Text("Use the target meaning in a sentence or short paragraph. Give a reason, explanation, comparison, or justification.");Text("Meaning: \(model.catalog.flatMap(\.senses).first(where:{$0.id==cycle.senseId})?.meaning ?? cycle.senseId)") }
             Section(revisionOf == nil ? "First response" : "Practice revision") {
-                TextEditor(text:$text).frame(minHeight:180).accessibilityLabel("Writing response").disabled(submission != .null)
+                TextEditor(text:$text).frame(minHeight:220).padding(8).scrollContentBackground(.hidden).background(LearningTheme.surface,in:RoundedRectangle(cornerRadius:12)).accessibilityLabel("Writing response").disabled(submission != .null)
                 if let saveError { Text(saveError).foregroundStyle(.red) }
                 Text("Your draft is saved on this device. Grading needs a connection and AI consent.").font(.caption)
                 if submission == .null {
-                    AsyncButton(title:"Submit for assessment") { await submit() }.disabled(text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty || !model.preferences.aiConsent)
+                    AsyncButton(title:"Submit for assessment") { await submit() }.buttonStyle(PrimaryActionStyle()).disabled(text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty || !model.preferences.aiConsent)
                     Button("Delete draft",role:.destructive) { do { try model.local.deleteDraft(id:key);text="" } catch { saveError=error.localizedDescription } }
                 }
             }
@@ -277,7 +283,7 @@ struct WritingScreen:View {
                     }
                 }
             }
-        }.navigationTitle("Writing")
+        }.navigationTitle("Writing").navigationBarTitleDisplayMode(.inline).learningScreen().scrollDismissesKeyboard(.interactively)
         .task { do { text=try model.local.draft(id:key);submission=(try model.local.get(JSON.self,for:"submission:\(key)")) ?? .null;if submission != .null { await poll() } } catch { saveError=error.localizedDescription } }
         .onChange(of:text) { _,new in do { try model.local.saveDraft(id:key,text:new);saveError=nil } catch { saveError="Draft could not be saved. Free storage before leaving this screen." } }
     }
@@ -309,6 +315,6 @@ struct ReportScreen:View {
     let kind:String
     @State private var reason=""
     var body:some View {
-        Form { Text("Explain what seems incorrect. A support operator can inspect retained evidence only under the disclosed support process.");TextEditor(text:$reason).frame(minHeight:180);AsyncButton(title:"Submit report") { await model.perform { _=try await model.api.mutate("/v1/reports",body:.object(["kind":.string(kind),"resource_id":.string(resourceID),"reason":.string(reason)]));dismiss() } }.disabled(reason.isEmpty) }.navigationTitle("Report a problem")
+        Form { Text("Explain what seems incorrect. A support operator can inspect retained evidence only under the disclosed support process.");TextEditor(text:$reason).frame(minHeight:180);AsyncButton(title:"Submit report") { await model.perform { _=try await model.api.mutate("/v1/reports",body:.object(["kind":.string(kind),"resource_id":.string(resourceID),"reason":.string(reason)]));dismiss() } }.disabled(reason.isEmpty) }.navigationTitle("Report a problem").learningScreen()
     }
 }

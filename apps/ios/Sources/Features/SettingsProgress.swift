@@ -20,40 +20,46 @@ struct SettingsView:View {
                 Text(draft.paused ? "New structured practice and reminders are paused. Free conversation remains available." : "New cycles use these skills in order. Existing cycles and past results keep their original scope.").font(.caption)
                 if model.preferencePending { Notice(text:"These choices are pending sync. If another device changed them, choose which complete set to keep.") }
             }
-            Section("Study preferences") {
+            Section { DisclosureGroup("Study preferences") {
                 Picker("Vocabulary goal",selection:$draft.goalFrequency) { Text("Top 3,000").tag(3000);Text("Top 5,000").tag(5000);Text("Top 10,000").tag(10000) }
                 Toggle("Show pinyin",isOn:$draft.pinyinEnabled)
                 Picker("Script",selection:$draft.script) { Text("Simplified Chinese").tag("Hans");Text("Traditional · reviewed content pending").tag("Hant") }
                 if draft.script=="Hant" { Notice(text:"Traditional forms are preserved in vocabulary details, but a complete traditional-script curriculum is awaiting reviewed mappings. Current exercises remain labeled with their source script.") }
+            } }
+            Section { DisclosureGroup("Audio") {
                 Picker("Audio speed",selection:$draft.audioSpeed) { Text("0.5×").tag(0.5);Text("0.75×").tag(0.75);Text("1×").tag(1.0);Text("1.25×").tag(1.25);Text("1.5×").tag(1.5) }
                 Toggle("Automatically play listening audio",isOn:$draft.autoplayAudio)
+            } }
+            Section { DisclosureGroup("Study schedule and interests") {
                 Stepper("Daily study time: \(draft.dailyMinutes) minutes",value:$draft.dailyMinutes,in:1...180)
                 Picker("Question language",selection:$draft.questionLanguage) { Text("English").tag("en");Text("Chinese").tag("zh") }
                 TextField("Time zone",text:$draft.timezone).textInputAutocapitalization(.never).autocorrectionDisabled()
                 Text("Question language changes apply to the next unstarted item.").font(.caption)
                 TextField("Interests, separated by commas",text:$interests)
+            } }
+            Section { DisclosureGroup("Reminders") {
                 Toggle("Practice reminders",isOn:$draft.reminders)
                 Stepper("Quiet hours start: \(draft.quietStart):00",value:$draft.quietStart,in:0...23)
                 Stepper("Quiet hours end: \(draft.quietEnd):00",value:$draft.quietEnd,in:0...23)
                 Text("Reminders use acknowledged due work and respect quiet hours \(draft.quietStart):00–\(draft.quietEnd):00 in your selected time zone.").font(.caption)
-            }
-            Section("Consent") {
+            } }
+            Section { DisclosureGroup("Consent") {
                 Toggle("Allow third-party AI processing",isOn:$draft.aiConsent)
                 Text("Speech and writing are sent to the configured provider to tutor and assess vocabulary use. Uploaded assessment audio is removed from our service after processing or within 24 hours; submissions and quoted evidence are retained for 30 days. Provider retention depends on deployment configuration.").font(.caption)
                 Toggle("Allow microphone practice",isOn:$draft.microphoneConsent)
                 Text("iOS asks for microphone permission only when you record. Turning it off preserves your history.").font(.caption)
-            }
-            Section("Synchronization") {
-                Text("Preference revision \(model.preferences.revision)").accessibilityIdentifier("preference-revision")
+            } }
+            Section { DisclosureGroup("Synchronization") {
+                Text(model.preferencePending ? "Changes awaiting sync" : "Your preferences are up to date").accessibilityIdentifier("preference-revision")
                 AsyncButton(title:"Synchronize now") { await model.refresh() }
                 NavigationLink("Resolve pending operations (\(model.api.pendingCount))") { SyncScreen() }
-            }
-            Section("On this device") {
+            } }
+            Section { DisclosureGroup("On this device") {
                 Text("Downloaded audio: \(ByteCountFormatter.string(fromByteCount:Int64(storageBytes),countStyle:.file))")
                 Button("Remove downloaded audio",role:.destructive) { do { try model.local.clearDownloads();storageBytes=0 } catch { model.message=error.localizedDescription } }
                 Button("Delete unsent recordings",role:.destructive) { deletingRecordings=true }
                 Text("Drafts and unsent recordings are protected on this device and excluded from cache cleanup. They remain until sent, explicitly deleted, or cleared when you sign out. Local drafts are separate from uploaded assessment retention.").font(.caption)
-            }
+            } }
             Section("Account and privacy") {
                 AsyncButton(title:"Export my data") { await model.perform {
                     let result=try await model.api.request("/v1/account/export")
@@ -64,7 +70,7 @@ struct SettingsView:View {
                 Button("Delete my account",role:.destructive) { deleting=true }
                 Button("Sign out",role:.destructive) { if model.api.pendingCount>0 { model.message="Synchronize or resolve pending work before signing out. Signing out clears local learner data." } else { model.signOut() } }
             }
-        }.navigationTitle("Settings")
+        }.navigationTitle("Settings").learningScreen()
         .toolbar { ToolbarItem(placement:.confirmationAction) {
             AsyncButton(title:"Save") {
                 draft.interests=interests.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty }
@@ -117,7 +123,7 @@ struct SyncScreen:View {
                     } else { AsyncButton(title:"Retry") { try? model.local.retry(operation.id);await model.api.flush();await reload() } }
                 }
             }
-        }.navigationTitle("Pending sync").task { await reload() }.refreshable { await model.api.flush();await reload() }
+        }.navigationTitle("Pending sync").learningScreen().task { await reload() }.refreshable { await model.api.flush();await reload() }
     }
     func reload() async { operations=(try? model.local.pending(includeBlocked:true)) ?? [];model.api.refreshPending() }
 }
@@ -128,6 +134,7 @@ struct ProgressScreen:View {
             Section {
                 LabeledContent("Mastered in selected skills",value:String(model.progress["selected_mastered_senses"].int ?? model.progress["selected_mastered_senses"].array.count))
                 LabeledContent("Mastered across all four skills",value:String(model.progress["all_four_mastered_senses"].int ?? model.progress["all_four_mastered_senses"].array.count))
+                LabeledContent("Due for review",value:String(model.plan["due"].array.count))
                 Text("Immediate success and delayed confirmation are separate evidence. Changing selected modules never awards new mastery.").font(.caption)
             } header: { Text("Mastery scope").accessibilityIdentifier("mastery-scope") }
             ForEach(Skill.allCases) { skill in
@@ -136,24 +143,25 @@ struct ProgressScreen:View {
                     if records.isEmpty { Text("Not yet assessed") }
                     ForEach(Array(records.enumerated()),id:\.offset) { _,record in
                         VStack(alignment:.leading,spacing:4) {
-                            Text(record["sense_id"].string ?? "Meaning").font(.headline)
-                            Text(record["status"].string?.capitalized ?? "Not assessed")
-                            if let due=record["due_at"].string { Text("Due: \(due)").font(.caption) }
-                            if let mastered=record["mastered_at"].string { Text("Immediate mastery: \(mastered)").font(.caption) }
-                            if let delayed=record["delayed_confirmed_at"].string { Text("Delayed confirmation: \(delayed)").font(.caption) }
+                            Text(meaningLabel(record["sense_id"].string)).font(.headline)
+                            Text(record["status"].string?.replacingOccurrences(of:"_",with:" ").capitalized ?? "Not assessed").foregroundStyle(LearningTheme.secondary)
+                            if let due=record["due_at"].string { Text("Due: \(displayDate(due))").font(.caption) }
+                            if let mastered=record["mastered_at"].string { Text("Immediate mastery: \(displayDate(mastered))").font(.caption) }
+                            if let delayed=record["delayed_confirmed_at"].string { Text("Delayed confirmation: \(displayDate(delayed))").font(.caption) }
                         }
                     }
                 }
             }
-            Section("Exposure and assessment") {
+            Section { DisclosureGroup("Exposure and assessment") {
                 ForEach(Array(model.progress["exposure_coverage"].array.enumerated()),id:\.offset) { _,entry in
                     VStack(alignment:.leading) {
-                        Text(entry["sense_id"].string ?? "Meaning")
+                        Text(meaningLabel(entry["sense_id"].string))
                         Text("Served \(entry["served_count"].int ?? 0) · Exposed \(entry["exposed_count"].int ?? 0) · Assessed \(entry["assessed_count"].int ?? 0)").font(.caption)
                     }
                 }
             }
-            Section("Coverage") {
+            }
+            Section { DisclosureGroup("Curriculum coverage") {
                 ForEach(Array(model.progress["frequency_coverage"].array.enumerated()),id:\.offset) { _,dataset in
                     VStack(alignment:.leading,spacing:6) {
                         Text("\(dataset["dataset"].string ?? "Frequency dataset") · \(dataset["version"].string ?? "")").font(.headline)
@@ -176,6 +184,19 @@ struct ProgressScreen:View {
                 }
                 Text("Coverage counts use the selected dataset and HSK edition. They are not proficiency certificates.").font(.caption)
             }
-        }.navigationTitle("Progress").refreshable { await model.refresh() }
+            }
+        }.navigationTitle("Progress").learningScreen().refreshable { await model.refresh() }
     }
+    private func displayDate(_ value:String) -> String {
+        let parser=ISO8601DateFormatter()
+        parser.formatOptions=[.withInternetDateTime,.withFractionalSeconds]
+        var date=parser.date(from:value)
+        if date == nil { parser.formatOptions=[.withInternetDateTime];date=parser.date(from:value) }
+        return date?.formatted(date:.abbreviated,time:.omitted) ?? value
+    }
+    private func meaningLabel(_ senseID:String?) -> String {
+        guard let senseID,let entry=model.catalog.first(where:{$0.senses.contains(where:{$0.id==senseID})}) else { return "Vocabulary meaning" }
+        return entry.form+" · "+(entry.senses.first(where:{$0.id==senseID})?.meaning ?? "")
+    }
+
 }

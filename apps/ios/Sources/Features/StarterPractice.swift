@@ -38,8 +38,9 @@ extension APIClient {
 
 struct StarterPracticeLink:View {
     var body:some View {
-        Section("Development rehearsal") {
-            NavigationLink { StarterPracticeView() } label: { Label("Starter practice · 50 words",systemImage:"play.rectangle") }
+        VStack(alignment:.leading,spacing:10) {
+            Label("Development rehearsal",systemImage:"hammer").font(.caption.weight(.semibold)).foregroundStyle(LearningTheme.secondary)
+            NavigationLink { StarterPracticeView() } label: { Label("Starter practice · 50 words",systemImage:"play.rectangle").font(.headline).frame(minHeight:44) }
                 .accessibilityIdentifier("starter-practice-link")
             Text("Try short listening, reading, speaking and writing exercises. Draft content; no mastery credit.").font(.caption)
         }
@@ -71,14 +72,12 @@ struct StarterPracticeView:View {
             ForEach(Array(visible.enumerated()),id:\.offset) { _,entry in
                 NavigationLink { StarterEntryView(summary:entry).id(model.authentication.account+":"+(entry["id"].string ?? "")) } label: {
                     VStack(alignment:.leading,spacing:4) {
-                        Text(entry["form"].string ?? "").font(.title2)
-                        Text(entry["pinyin"].string ?? "")
-                        Text(entry["meaning"].string ?? "")
+                        WordRow(form:entry["form"].string ?? "",pinyin:entry["pinyin"].string ?? "",meaning:entry["meaning"].string ?? "")
                         if entry["quarantined"].bool==true { Label("Quarantined draft",systemImage:"exclamationmark.triangle").font(.caption) }
                     }
                 }.accessibilityIdentifier("starter-entry-"+(entry["id"].string ?? ""))
             }
-        }.navigationTitle("Starter practice")
+        }.navigationTitle("Starter practice").learningScreen()
             .searchable(text:$query,prompt:"Word, pinyin, meaning, or entry ID")
             .task { await load() }.refreshable { await load() }
     }
@@ -98,9 +97,7 @@ struct StarterEntryView:View {
     var body:some View {
         List {
             Section {
-                Text(summary["form"].string ?? "").font(.largeTitle)
-                Text(summary["pinyin"].string ?? "")
-                Text(summary["meaning"].string ?? "")
+                WordHeading(form:summary["form"].string ?? "",pinyin:summary["pinyin"].string ?? "",meaning:summary["meaning"].string ?? "")
                 Text((summary["review_status"].string ?? "Draft — human review pending").replacingOccurrences(of:"_",with:" ")).font(.caption)
             }
             if summary["quarantined"].bool==true {
@@ -127,7 +124,7 @@ struct StarterEntryView:View {
                 }
             }
             if let failure { Section { Text(failure);AsyncButton(title:"Retry") { await load() } } }
-        }.navigationTitle(summary["form"].string ?? "Starter word")
+        }.navigationTitle(summary["form"].string ?? "Starter word").navigationBarTitleDisplayMode(.inline).learningScreen()
             .task { await load() }.onDisappear { model.audio.stopAll() }
     }
     func load() async {
@@ -160,7 +157,7 @@ struct StarterExerciseView:View {
     var body:some View {
         Form {
             Section {
-                Text("\(entry["form"].string ?? "") · \(entry["meaning"].string ?? "")")
+                ExerciseHeading(skill:skill,detail:"\(entry["form"].string ?? "") · \(entry["meaning"].string ?? "")")
                 Text(localized(module["instructions"]))
                 Text("Draft rehearsal · no mastery credit").font(.caption)
             }
@@ -168,7 +165,7 @@ struct StarterExerciseView:View {
             else { productiveSections }
             if let failure { Section { Text(failure).foregroundStyle(.red) } }
             if result != .null { feedbackSections }
-        }.navigationTitle("Starter \(skill.title)")
+        }.navigationTitle("Starter \(skill.title)").navigationBarTitleDisplayMode(.inline).learningScreen().scrollDismissesKeyboard(.interactively)
             .task { restore() }
             .onChange(of:response) { _,value in saveResponse(value) }
             .onReceive(model.audio.$state) { audioState=$0 }
@@ -178,18 +175,18 @@ struct StarterExerciseView:View {
         Section(skill == .listening ? "Listen" : "Read") {
             if skill == .listening {
                 Text("Synthetic Mandarin audio for prototype testing.").font(.caption)
-                AsyncButton(title:played ? "Replay listening audio" : "Play listening audio") { await playListening() }.accessibilityIdentifier("starter-play-audio")
+                AsyncButton(title:played ? "Replay listening audio" : "Play listening audio") { await playListening() }.buttonStyle(PrimaryActionStyle()).accessibilityIdentifier("starter-play-audio")
                 Button("Pause audio") { model.audio.pausePlayback() }
-            } else { Text(module["text"].string ?? "").font(.title3).textSelection(.enabled).accessibilityIdentifier("starter-reading-passage") }
+            } else { Text(module["text"].string ?? "").font(.title3).lineSpacing(8).textSelection(.enabled).accessibilityIdentifier("starter-reading-passage") }
         }
         Section("One question") {
             Text(localized(question["prompt"])).accessibilityIdentifier("starter-question")
             ForEach(Array(question["options"].array.enumerated()),id:\.offset) { index,option in
                 Button { selectedAnswer=index } label: {
-                    HStack { Image(systemName:selectedAnswer==index ? "largecircle.fill.circle" : "circle");Text(localized(option["text"])) }
-                }.accessibilityIdentifier("starter-answer-\(index)").disabled(result != .null)
+                    AnswerLabel(text:localized(option["text"]),selected:selectedAnswer==index)
+                }.buttonStyle(.plain).accessibilityLabel(localized(option["text"])+(selectedAnswer==index ? ", selected" : "")).accessibilityIdentifier("starter-answer-\(index)").disabled(result != .null)
             }
-            AsyncButton(title:"Check answer") { await check() }
+            AsyncButton(title:"Check answer") { await check() }.buttonStyle(PrimaryActionStyle())
                 .disabled(selectedAnswer==nil || result != .null || (skill == .listening && !played))
                 .accessibilityIdentifier("starter-check-answer")
         }
@@ -222,9 +219,9 @@ struct StarterExerciseView:View {
             }
         }
         Section(skill == .writing ? "Your response" : "Optional typed response") {
-            TextEditor(text:$response).frame(minHeight:140).accessibilityLabel("Starter response").accessibilityIdentifier("starter-response")
+            TextEditor(text:$response).frame(minHeight:200).padding(8).accessibilityLabel("Starter response").accessibilityIdentifier("starter-response")
             Text("Your draft is saved on this device. Checking sends typed text to your development server for self-review only.").font(.caption)
-            AsyncButton(title:"Show reference and self-review") { await check() }
+            AsyncButton(title:"Show reference and self-review") { await check() }.buttonStyle(PrimaryActionStyle())
                 .disabled((response.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && !(skill == .speaking && recording != nil)) || isRecording)
                 .accessibilityIdentifier("starter-self-review")
             Button("Delete typed draft",role:.destructive) { response="";result = .null;do { try model.local.deleteDraft(id:key);try model.local.put(JSON.null,for:key+":result") } catch { failure=error.localizedDescription } }

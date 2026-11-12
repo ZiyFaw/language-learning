@@ -202,6 +202,28 @@ import XCTest
         try require(app.staticTexts["Assessable opportunities: 1"].exists)
     }
 
+    func testVocabularyFiltersAndDarkAppearanceNavigation() async throws {
+        _=try await preferences()
+        app.launchArguments += ["-AppleInterfaceStyle", "Dark"]
+        app.launch()
+        try require(app.tabBars.buttons["Vocabulary"].waitForExistence(timeout:15))
+        for tab in ["Today", "Practice", "Progress", "Settings", "Vocabulary"] {
+            app.tabBars.buttons[tab].tap()
+            let image=XCTAttachment(screenshot:app.screenshot())
+            image.name="Dark appearance — \(tab)";image.lifetime = .keepAlways;add(image)
+        }
+        try tapVisible(app.buttons["vocabulary-filters"])
+        try require(app.navigationBars["Vocabulary filters"].waitForExistence(timeout:5))
+        try tapVisible(app.buttons["Reset filters"])
+        try tapVisible(app.buttons["Done"])
+        try require(app.searchFields.firstMatch.waitForExistence(timeout:5))
+        app.searchFields.firstMatch.tap();app.searchFields.firstMatch.typeText("no-such-vocabulary-123")
+        try require(app.staticTexts["No matching words"].waitForExistence(timeout:5))
+        let clear=app.searchFields.firstMatch.buttons["Clear text"]
+        try require(clear.exists);clear.tap()
+        try require(!app.staticTexts["No matching words"].exists)
+    }
+
     func testLargeTypeSettingsRemainUsableWithNamedControls() async throws {
         _=try await preferences()
         app.launchArguments += ["-UIPreferredContentSizeCategoryName","UICTContentSizeCategoryAccessibilityXXXL"]
@@ -276,7 +298,7 @@ import XCTest
         try await configure([])
         let before=try await api("GET","/v1/progress") as! [String:Any]
         app.launch()
-        try tapVisible(app.buttons["starter-practice-link"],up:false)
+        try tapVisible(app.buttons["starter-practice-link"])
         let loaded=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS '50 entries loaded'"),object:app.staticTexts["starter-entry-count"])
         try require(await XCTWaiter.fulfillment(of:[loaded],timeout:15) == .completed,"All 50 starter entries must finish loading")
         try tapVisible(app.buttons["starter-entry-e000601"])
