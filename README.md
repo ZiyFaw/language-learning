@@ -6,6 +6,8 @@ Listening, reading, speaking and writing can each be selected independently. Cyc
 
 ## Local setup
 
+For the 50-entry starter package on a physical iPhone, follow the [Windows and iPhone starter-practice guide](docs/runbooks/starter-iphone-test.md). The development backend serves the checked-in lessons and MP3s automatically, and the Debug app opens them from **Starter practice**. No separate content import or audio generation is needed.
+
 Requires Python 3.12, uv 0.7.8, Docker Compose and Node 22 for administration. Native builds require macOS, Xcode 16.4 and XcodeGen 2.42.0.
 
 ```bash

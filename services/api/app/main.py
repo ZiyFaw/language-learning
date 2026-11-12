@@ -892,6 +892,9 @@ def create_app(settings=None, engine=None, ai=None):
 
     register_admin(app, mutation, reader, sessions, settings)
     register_media(app, mutation, reader, sessions, settings, operations)
+    from services.api.app.dev_starter import register_dev_starter
+
+    register_dev_starter(app, reader, settings)
 
     @app.get("/v1/admin/metrics", response_class=Response)
     def operational_metrics(request: Request):

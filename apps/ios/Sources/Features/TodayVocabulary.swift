@@ -6,6 +6,9 @@ struct TodayView:View {
     @State private var mismatch=false
     var body:some View {
         List {
+            #if DEBUG
+            StarterPracticeLink()
+            #endif
             Section {
                 Text("A little practice, with a clear next step.").font(.title2.bold())
                 Text("\(model.preferences.dailyMinutes) minutes · \(model.preferences.enabledModules.map(\.title).joined(separator:", "))")

@@ -35,6 +35,7 @@ if ($env:DATABASE_URL -ne $LocalDatabase) {
 $env:APP_ENV = 'development'
 $env:AUTH_MODE = 'development'
 $env:DEMO_CONTENT = 'true'
+$env:DEV_STARTER_CONTENT = 'true'
 $env:AI_PROVIDER = 'mock'
 $env:ENABLE_STRUCTURAL_AUDIO = 'false'
 
@@ -57,6 +58,10 @@ Invoke-TestCommand -Exe uv -CommandArgs @(
     'sync', '--frozen', '--python', '3.12.14'
 )
 
+Invoke-TestCommand -Exe uv -CommandArgs @(
+    'run', 'python', 'scripts/content/build_dev_starter.py', '--check'
+)
+
 Invoke-TestCommand -Exe docker -CommandArgs @(
     'compose', 'up', '-d', '--wait', 'postgres', 'localstack'
 )
@@ -68,6 +73,9 @@ Invoke-TestCommand -Exe uv -CommandArgs @(
 Invoke-TestCommand -Exe uv -CommandArgs @(
     'run', 'python', '-m', 'services.api.app.seed', '--demo'
 )
+
+Write-Host 'Starter practice is enabled: 50 packaged entries with generated listening audio.'
+Write-Host 'Open Starter practice in the Debug iPhone app. Keep this window running.'
 
 Invoke-TestCommand -Exe uv -CommandArgs @(
     'run', 'uvicorn', 'services.api.app.main:create_app',
