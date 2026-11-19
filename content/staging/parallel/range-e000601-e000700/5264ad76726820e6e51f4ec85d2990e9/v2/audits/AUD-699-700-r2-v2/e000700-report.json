@@ -1,0 +1,88 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-699-700-r2-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T08:48:07.781850+00:00",
+  "reveal_sha256": "3e2daebb33f52314cba9e7b5ca6d78c9b1b2d6df76f1935e19a6e5f4a18287ce",
+  "bindings": {
+    "a-000700-introduction-001": {
+      "content_sha256": "ac43c3b6c55b2ae9243fd1da9f8e73bd6fdcf60ea95e8e8b5087b176966a9aa2",
+      "revision": 2
+    },
+    "a-000700-listening-001": {
+      "content_sha256": "996e6cace5b4e65a894ee021e05f08d74a5ebd5ab715f907e7a1354835c9f3bd",
+      "revision": 2
+    },
+    "a-000700-reading-001": {
+      "content_sha256": "5ce5dfd119b921cf3ec565183a3af31e05774da375dd96ccc3bbff559d7744e2",
+      "revision": 2
+    },
+    "a-000700-speaking-001": {
+      "content_sha256": "b1cb171c939c77aa11f5cea2473c2c6dcb0d42e985bdb89bf2d71b17ddcc0db1",
+      "revision": 2
+    },
+    "a-000700-writing-001": {
+      "content_sha256": "510ae50153f88b827badac572403523d37c61819d61492b69e6303da6d40b3d2",
+      "revision": 2
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000700-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Independent blind B matches the unique key. Evidence 我选的主题是钟的声音。 is exact at [20,31). All choices concern the same clock and distinguish sound from outward shape and color. The natural paraphrase 钟发出的声响 avoids copying the target 声音, and surrounding exhibition details do not select the answer.",
+        "Revision-1 relative-clause concern is resolved. Main 我选的主题 and question use a clause-link gloss, with explicit subject 我, verb 选, head noun 主题 and understood chosen-object scaffold. 钟发出的声响 in option/explanation has the appropriate clause-link gloss and emitted-object scaffold. 今天的展览 has its accurate time-modifier gloss. 什么 is supported with g-question-word.",
+        "Complete target 声音 sheng1 yin1 at [28,30) denotes the audible sound of the explicitly stated plausible inanimate clock. Its direct source + 的 relation remains distinct from the support relative clauses. Chinese passage, question and all alternatives match English; revised 声响 wording also resolves the old strained 内容 paraphrase."
+      ]
+    },
+    {
+      "asset_id": "a-000700-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Independent blind B agrees with the sole defensible key and exact evidence [20,31). Clock sound, clock shape and clock color are materially different meanings; the correct option paraphrases the selected audible-sound meaning without copying 声音. The module is self-contained; its shared family with listening is intentional.",
+        "The old main/question 我选的主题 and option/explanation relative-clause 的 concerns are concretely repaired with contextual glosses and full subject/verb/head-noun/object-gap scaffolds. The source-noun + 的 + 声音 construction is explicitly distinguished. 今天的展览 is accurately annotated as a time modifier, and the identity question 什么 is supported.",
+        "声音 remains the complete mapped target with sheng1 yin1 and an explicit inanimate source. 钟发出的声响 is idiomatic and equivalent to the English sound-emitted option. No voice, quantity, loudness or hearing predicate is introduced as a target construction."
+      ]
+    },
+    {
+      "asset_id": "a-000700-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "风的声音 is a natural source-to-sound noun phrase, with explicit wind support and complete target 声音 sheng1 yin1 [2,4). The toy-catalog scenario, wind opening and phrase goal supply a self-contained naming rehearsal without disclosing the completed phrase.",
+        "The source-link 的 gloss is correct locally. The example and correction are hidden until submission; the correction is explicitly limited to practising the selected construction and does not assert that every 的-less compound is impossible. Chinese and English agree."
+      ]
+    },
+    {
+      "asset_id": "a-000700-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "我选火车的声音 uses an explicit plausible inanimate train source with the selected noun phrase and complete target 声音 sheng1 yin1 [5,7). The railway-station story setting is a relevant reason for choosing this sound for a game menu. The full reference is natural and bilingual meaning is equivalent.",
+        "The task requires two sentences and a reason, with missing/thin/clear-reason content scores separate from target use. Both reference and feedback are post-submission only. Contextual 选择 is correctly choose before 火车 and choice after 说明; source-link 的 is accurate."
+      ]
+    },
+    {
+      "asset_id": "a-000700-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "雨的声音 naturally illustrates the selected audible sound of an explicitly named inanimate rain source. 声音 is the complete target [2,4), sheng1 yin1; source-link 的 and rain reading are correct. The introduction does not reproduce the later complete productive responses.",
+        "Revision-1 等 issue is resolved in meaning_zh: deng3 is list-ending and other such / rain as an example, rather than wait for. 雨等来源发出的声响 is natural and matches the English definition. Its 的 at [6,7) has an accurate clause-link gloss, with explicit source subject, 发出 verb, 声响 head noun and understood emitted object. This support relative clause is distinguished from direct source + 的 + 声音. The old strained 内容 wording and extra 可听见 modifier have been removed."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_dispositions": [],
+  "pack_notes": [
+    "All five revision-2 records, exact narrow objective, main-text tokens and every Chinese-field annotation were inspected after both independent blind answers were saved. Complete main/field token coverage, UTF-16 surfaces and question evidence spans were verified. Recheck decisions bind the new revision-2 hashes; predecessor reports remain unchanged.",
+    "Four materially distinct situations are present: Rain-source introduction; clock-theme exhibition comprehension (listening/reading shared); wind-item naming for a toy catalog; train-sound selection and justification for a game menu. Shared lexical relations across these settings do not alone constitute family reuse.",
+    "Written starter sample review only; no audio realization, application renderer enforcement, human approval, whole-entry inventory or full-bank approval is implied."
+  ]
+}

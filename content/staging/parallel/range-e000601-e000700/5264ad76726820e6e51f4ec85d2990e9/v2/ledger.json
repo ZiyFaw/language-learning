@@ -2944,6 +2944,74 @@
       "job_id": "REPAIR-699-700-v2",
       "state": "repair",
       "agent": "/root/repair_699_700"
+    },
+    {
+      "at": "2026-11-19T08:42:12.643590+00:00",
+      "job_id": "AUD-696-v2",
+      "state": "blind_review",
+      "agent": "/root/audit_696"
+    },
+    {
+      "at": "2026-11-19T08:42:38.619712+00:00",
+      "job_id": "AUD-696-v2",
+      "state": "revealed_review",
+      "agent": "/root/audit_696"
+    },
+    {
+      "at": "2026-11-19T08:44:18.458604+00:00",
+      "job_id": "REPAIR-699-700-v2",
+      "state": "mechanical_validation_passed",
+      "agent": "/root/repair_699_700"
+    },
+    {
+      "at": "2026-11-19T08:44:47.543559+00:00",
+      "job_id": "AUD-696-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000696",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T08:44:54.483222+00:00",
+      "job_id": "AUD-696-v2",
+      "state": "audit_passed_with_minor_findings",
+      "agent": "/root/audit_696"
+    },
+    {
+      "at": "2026-11-19T08:45:50.089930+00:00",
+      "job_id": "AUD-699-700-r2-v2",
+      "state": "blind_review",
+      "agent": "/root/audit_699_700_r2"
+    },
+    {
+      "at": "2026-11-19T08:45:50.572207+00:00",
+      "job_id": "AUD-699-700-r2-v2",
+      "state": "revealed_review",
+      "agent": "/root/audit_699_700_r2"
+    },
+    {
+      "at": "2026-11-19T08:48:59.057927+00:00",
+      "job_id": "AUD-699-700-r2-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000699",
+          "pass": true
+        },
+        {
+          "entry_id": "e000700",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T08:49:06.098331+00:00",
+      "job_id": "AUD-699-700-r2-v2",
+      "state": "audit_passed",
+      "agent": "/root/audit_699_700_r2"
     }
   ],
   "jobs": [
@@ -3643,8 +3711,28 @@
       "actual_model": null,
       "reasoning_effort": "high",
       "started_at": "2026-11-19T08:39:41.962353+00:00",
-      "state": "repair",
-      "updated_at": "2026-11-19T08:39:41.962353+00:00"
+      "state": "mechanical_validation_passed",
+      "updated_at": "2026-11-19T08:44:18.458604+00:00"
+    },
+    {
+      "job_id": "AUD-696-v2",
+      "agent": "/root/audit_696",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T08:42:12.643590+00:00",
+      "state": "audit_passed_with_minor_findings",
+      "updated_at": "2026-11-19T08:44:54.483222+00:00"
+    },
+    {
+      "job_id": "AUD-699-700-r2-v2",
+      "agent": "/root/audit_699_700_r2",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T08:45:50.089930+00:00",
+      "state": "audit_passed",
+      "updated_at": "2026-11-19T08:49:06.098331+00:00"
     }
   ],
   "lead": {
@@ -3663,5 +3751,17 @@
   },
   "timing_note": "Job timestamps are coordinator-observed event logging times, not exact worker CPU time. Run started_at is recorded initialization after repository discovery/initial release tests/claim setup; exact earlier discovery elapsed is unavailable and must not be fabricated.",
   "token_usage": null,
-  "monetary_cost": null
+  "monetary_cost": null,
+  "worker_reconciliation": {
+    "active_workers": 0,
+    "receipt": "validation/worker-reconciliation.json",
+    "receipt_sha256": "8841f85a98c7f7f8ab8cc8bb1b8d017411303d23042c1ae9d19bda69a36c5a5c"
+  },
+  "production_state": "generation_complete_pending_delivery_binding",
+  "final_delivery": {
+    "path": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/delivery-final-100",
+    "manifest_sha256": "306a97400d3b35f2b59450de0b8920685356a28b60cb02b8887417f5a4fb10d3",
+    "current_records": 500,
+    "new_records": 250
+  }
 }
