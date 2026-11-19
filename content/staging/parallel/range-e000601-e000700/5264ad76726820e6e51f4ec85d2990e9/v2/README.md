@@ -1,0 +1,5 @@
+# Resumed Mandarin starter generation
+
+Resume of PR #68 after explicit user instruction on 2026-11-19. New work: e000651–e000700. Preserve original 50 packs and all review evidence in the preceding run. Execution release d9ee1b4167850a3ccab9809d8e53cb36379cc7dd, profile mandarin-starter-1.0.1. One author and one fresh independent reviewer, at most five entries active. Written staged drafts only; no human approval, audio, canonical integration, publication or mastery claims.
+
+Validation: pinned release verification and prior delivery verification passed; 50 starter tests passed. Prior quarantine e000606/e000607/e000618 remains unresolved and untouched. Original audit seed retained. A new private identity claimed the exact 100-ID allocation and transitioned to working with verified readback. See ownership.json for public claim binding. Private token is outside Git.
