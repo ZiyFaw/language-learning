@@ -1,0 +1,26 @@
+{
+  "measured_at": "2026-11-19T08:56:14.579644+00:00",
+  "recorded_initialization_at": "2026-11-19T05:35:14.682381+00:00",
+  "stopped_at": "2026-11-19T08:56:14.536064+00:00",
+  "elapsed_seconds_since_recorded_initialization": 12059.854,
+  "observed_job_span_union_seconds_by_stage": {
+    "lexical_preparation": 1737.318,
+    "objective_screening": 1432.915,
+    "authoring": 4478.875,
+    "audit": 3428.779,
+    "repair": 1363.901
+  },
+  "observed_union_seconds_across_all_job_spans": 9902.49,
+  "earlier_discovery_setup_elapsed_seconds": null,
+  "one_time_engineering_elapsed_seconds": null,
+  "separate_assembly_waiting_packaging_elapsed_seconds": null,
+  "summed_agent_compute_seconds": null,
+  "token_usage": null,
+  "monetary_cost": null,
+  "notes": [
+    "Job timestamps are coordinator-observed event logging times, not exact worker CPU time. Run started_at is recorded initialization after repository discovery/initial release tests/claim setup; exact earlier discovery elapsed is unavailable and must not be fabricated.",
+    "Stage values are unions of coordinator-observed job spans, including waiting; overlapping stages must not be added as elapsed runtime or CPU time.",
+    "Missing startup and engineering timing prevents a complete end-to-end elapsed-time claim.",
+    "The 90-minute target is not an execution limit; usable-pack yield remains governed by the released audit gates."
+  ]
+}

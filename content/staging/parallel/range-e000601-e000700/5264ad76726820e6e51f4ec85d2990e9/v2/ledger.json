@@ -3012,6 +3012,13 @@
       "job_id": "AUD-699-700-r2-v2",
       "state": "audit_passed",
       "agent": "/root/audit_699_700_r2"
+    },
+    {
+      "at": "2026-11-19T08:56:14.536064+00:00",
+      "state": "stopped",
+      "active_workers": 0,
+      "ownership_status": "released",
+      "manifest_sha256": "306a97400d3b35f2b59450de0b8920685356a28b60cb02b8887417f5a4fb10d3"
     }
   ],
   "jobs": [
@@ -3757,11 +3764,21 @@
     "receipt": "validation/worker-reconciliation.json",
     "receipt_sha256": "8841f85a98c7f7f8ab8cc8bb1b8d017411303d23042c1ae9d19bda69a36c5a5c"
   },
-  "production_state": "generation_complete_pending_delivery_binding",
+  "production_state": "stopped",
   "final_delivery": {
     "path": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/delivery-final-100",
     "manifest_sha256": "306a97400d3b35f2b59450de0b8920685356a28b60cb02b8887417f5a4fb10d3",
     "current_records": 500,
     "new_records": 250
+  },
+  "stopped_at": "2026-11-19T08:56:14.536064+00:00",
+  "ownership_closure": {
+    "receipt": "validation/ownership-closure.json",
+    "receipt_sha256": "6a7d5401aeb83e04b7090f1530c98de05ed0093868e8ff900db070d718578f5a",
+    "content_commit": "5047b2b72d28242d94cb4bde9247e738f9d2b037",
+    "delivery_transition_commit": "ec23c1de0d80364327d8e4885659777f9bde02f0",
+    "release_commit": "3fc3905fc8c5a781cd36d11b6fb59bb7b3e5581a",
+    "status": "released",
+    "state": "delivered"
   }
 }

@@ -12,8 +12,8 @@ Released usable starter-pack yield remains 0/100. Current quarantines: e000606, 
 - Allocation/claim release remains `mandarin-starter-20261106-v1`; exact 100-ID scope, no substitutions.
 - Delivery: `content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/delivery-final-100/delivery.json`.
 - Manifest SHA-256: `306a97400d3b35f2b59450de0b8920685356a28b60cb02b8887417f5a4fb10d3`.
-- Durable content commit: `to be recorded in validation/ownership-closure.json after the durable push`.
-- Ownership: working; durable delivery binding and closure pending. Private token remains outside Git.
+- Durable content commit: `5047b2b72d28242d94cb4bde9247e738f9d2b037`.
+- Ownership: released, retaining delivered state and the exact manifest hash. Private token remains outside Git.
 - Improvement queue SHA-256: `ac45ed42853eb2ba7598e1d372894ca0a380d514b36daad20ddb2338ed4eef0d`; queue accompanies the released-format package in this same run and commit.
 
 ## Evidence quantities
@@ -43,13 +43,13 @@ Unreviewed current entry IDs: e000617, e000625, e000628, e000637, e000641, e0006
 
 Pinned release verification, final package validation, exact 100-ID scope, unchanged retained 50 bundles, selected-source hashes, independently frozen objectives, bounded repair history and the owned-run diff check passed. The 50 pinned starter tests passed at startup; shared release tools and contracts were unchanged. No app export, audio generation, renderer enforcement, canonical integration or publication was performed.
 
-Observed elapsed time from recorded initialization: 196.4 minutes. The 90-minute planning target was missed. Exact earlier discovery/setup and one-time engineering timings are unavailable. Stage spans in final-timing.json are coordinator-observed intervals including waiting, not CPU time; overlapping spans must not be summed as elapsed time. Token usage and monetary cost remain null.
+Observed elapsed time from recorded initialization: 201.0 minutes. The 90-minute planning target was missed. Exact earlier discovery/setup and one-time engineering timings are unavailable. Stage spans in final-timing.json are coordinator-observed intervals including waiting, not CPU time; overlapping spans must not be summed as elapsed time. Token usage and monetary cost remain null.
 
 The pinned release allowed one author and one independent reviewer, at most five active entries and two waiting audit packets. Explicit requested model routes and actual-model unknowns are recorded in the ledger. No measured model advantage is claimed. Both workspace restarts were reconciled without duplicate consumed work; exact recovery receipts are retained.
 
 ## Restart and stop state
 
-Content generation is complete; final durable delivery/ownership closure is still in progress. This document will be finalized after readback.
+Execution is stopped, all workers are reconciled, and ownership is released. No unattended work continues.
 
 For a future authorized editorial cycle, read this handoff, improvement-queue.json, the ledger and fresh ownership state. Preserve consumed sources, audits and packages; do not replay original builders over repaired outputs or silently reassign objectives. Canonical integration belongs to the integration owner.
 
