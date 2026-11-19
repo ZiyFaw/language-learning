@@ -1,0 +1,107 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-664-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T06:19:01.112523+00:00",
+  "reveal_sha256": "dc81165e7c61f33e51f5f2e17c9d7cc25728eaf20eb86145866e276d2fda5efa",
+  "bindings": {
+    "a-000664-introduction-001": {
+      "content_sha256": "82ee42b5b9cbfdea70ff47b791ca1704770c8ce3e5d8b3bab53e021da3ec05c7",
+      "revision": 1
+    },
+    "a-000664-listening-001": {
+      "content_sha256": "a6d70c1c42bc5996e8ad3f4469cd91b9131b6ef2262214250ae2196ccce7dfdb",
+      "revision": 1
+    },
+    "a-000664-reading-001": {
+      "content_sha256": "269543e72cad62c0d28733070e54632555a913a4241ebb8502f88282546d509d",
+      "revision": 1
+    },
+    "a-000664-speaking-001": {
+      "content_sha256": "d09567c053e0f15987d547c66669245f4d6b69caa4be43755c6f2bd027d53e0b",
+      "revision": 1
+    },
+    "a-000664-writing-001": {
+      "content_sha256": "20c0762b6630191a96d65b7e583a621031529f8ba9ebf9f89bf0d365d6607472",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000664-listening-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].options / payload.questions[0].target_dependent",
+          "evidence": "A alone contains 校长 (principal); B and C instead contain 学生 (student) and 老师 (teacher). All three options already describe previous roles. The passage directly supplies 校长 in 原校长, so matching that role noun selects A without interpreting 原 as former. 去年已经退休 additionally supplies ended tenure. My blind A answer matches the key, but does not establish target dependence.",
+          "proposed_action": "Redesign the passage/question and parallel alternatives so the selected former-office-holder meaning must be interpreted, rather than allowing the principal/student/teacher noun contrast to determine the answer. Preserve a unique supported answer and update evidence/explanation accordingly."
+        }
+      ],
+      "notes": [
+        "Natural Chinese and equivalent English; evidence span and key A are correct. Main text and all Chinese field annotations were inspected; yuan2 and the selected contextual gloss are correct. Written exposure metadata withholds translations/glosses/explanation until submission; audio and renderer were not reviewed."
+      ]
+    },
+    {
+      "asset_id": "a-000664-reading-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].options / payload.questions[0].target_dependent",
+          "evidence": "A alone contains 校长 (principal); B and C instead contain 学生 (student) and 老师 (teacher). All three options already describe previous roles. The passage directly supplies 校长 in 原校长, so matching that role noun selects A without interpreting 原 as former. 去年已经退休 additionally supplies ended tenure. My blind A answer matches the key, but does not establish target dependence.",
+          "proposed_action": "Redesign the passage/question and parallel alternatives so the selected former-office-holder meaning must be interpreted, rather than allowing the principal/student/teacher noun contrast to determine the answer. Preserve a unique supported answer and update evidence/explanation accordingly."
+        }
+      ],
+      "notes": [
+        "Natural Chinese and equivalent English; evidence span and key A are correct. Main text and all Chinese field annotations were inspected; yuan2 and the selected contextual gloss are correct. Written exposure metadata withholds translations/glosses/explanation until submission; audio and renderer were not reviewed."
+      ]
+    },
+    {
+      "asset_id": "a-000664-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "field": "payload.opening",
+          "evidence": "Chinese gives the usable opening 这位是陈老师。; English instead instructs the learner to address the listener and give the requested statement. These are different opening content.",
+          "proposed_action": "Translate the supplied Chinese opening as “This is Teacher Chen.”, or align both fields to the same opening instruction."
+        }
+      ],
+      "notes": [
+        "Self-contained home photograph introduction, distinct from the school-history listening/reading event. Correct former-principal construction and yuan2. Example and correction are marked post_submission_only; rehearsal-only scope is explicit. Main and Chinese-field contextual annotations inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000664-writing-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.task.zh / payload.expectations.zh",
+          "evidence": "The visible task supplies 张老师是学校的原校长，现在已经退休。 Learners can copy the complete target-bearing clause 张老师是学校的原校长 into the suggestion/reason and receive correct target-use credit without independently producing 原 + 校长. The same sentence is repeated in expectations. Hiding reference_response does not hide this copyable clause.",
+          "proposed_action": "Replace the factual scaffold in both visible Chinese fields with a paraphrase that conveys prior tenure without supplying the complete target-bearing answer clause, while retaining the invitation decision, required reason, construction cue, and separate scoring."
+        }
+      ],
+      "minor_findings": [
+        {
+          "field": "tokens[1].gloss",
+          "evidence": "建议 in 我建议邀请张老师 is the verb “suggest,” but its contextual gloss is the noun “suggestion.”",
+          "proposed_action": "Use “suggest” for this main-text token."
+        }
+      ],
+      "notes": [
+        "Newspaper guest-invitation scenario is self-contained and materially distinct from the history event and home photo introduction. Reference response is natural and bilingual meaning is equivalent. Reason is explicitly required, missing/thin reasons are scored separately, and target-use scoring remains independent. Reference and feedback metadata withhold examples until submission. All main and Chinese-field annotations inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000664-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Correct narrow former-office-holder explanation, natural example, equivalent translation, and correct yuan2/main/Chinese-field annotations. Explicit retirement selects the intended former sense; the first-principal/founder interpretation is excluded. The example teaches the same narrow construction but does not supply the later event, participant identity, or productive task answer. The four activity contexts are a basic role introduction, school-history visit (shared listening/reading family), home photograph introduction, and newspaper guest invitation."
+      ]
+    }
+  ],
+  "resolved_flag_ids": []
+}
