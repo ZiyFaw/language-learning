@@ -2,6 +2,49 @@
 
 This record describes the native lane. The coordinator's CI runs are the authority for pass/fail results; source review from Linux is not an iOS build.
 
+## Personal offline practice — 2026-11-19
+
+Implemented on `feat/personal-offline-practice`, based on `6e5fb92`:
+bundled personal practice in Debug and Release, isolated on-device history/drafts/audio,
+local answer checking, self-rated productive practice, daily review planning, export/deletion,
+and a separate connected-learning entry point. Content remains draft and self-review
+does not award canonical mastery. The bundled 50-entry package excludes three quarantined
+entries from personal practice.
+
+Checks executed in Linux:
+
+- Full Python suite against disposable PostgreSQL 16.8: **263 passed, zero skipped**;
+  JUnit gate verified all 25 required system cases. One pre-existing Starlette
+  deprecation warning remains. Ruff lint/format, contract-model mypy and secret scan passed.
+- Both pack generators' `--check` passed: 250 modules, 50 MP3/script bindings,
+  exact source labels and quarantine exclusions. No audio/content generation service was called.
+- Swift 6.1.3 parsing in Swift 5 mode passed for all 31 Swift files, with and without
+  `DEBUG`. This is syntax validation, not native typechecking.
+- Eight personal-core XCTest cases passed in a temporary Linux harness using the actual
+  domain/model source and Transport encoder, OpenSSL SHA-256, and explicit stand-ins for
+  SwiftUI observation, local storage and audio. Real bundled content loaded all 50 entries
+  and verified MP3 checksums and local answer feedback for all 47 eligible entries.
+  The harness does not verify GRDB, SwiftUI rendering or AVFoundation behavior.
+- Independent source review covered account/recording isolation, mode-switch cancellation,
+  content identity, saved-attempt decoding, idempotent completion and review dates.
+- Actionlint passed. Mocked workflow cases covered standalone Release versus private-LAN
+  Debug dispatch, URL validation and the unchanged exact-commit CI gate.
+
+Native checks authored and wired into CI, pending an actual successful macOS run:
+
+- `PersonalPracticeTests`, `ConnectedModeLifecycleTests`, plus audio-account and
+  starter-revision regressions in the existing native unit targets.
+- `PersonalPracticeJourneys`: both offline journeys run before backend services start;
+  they cover four skills, relaunch, saved drafts/answers, repeat listening, productive
+  self-rating, pinyin search and confirmed local deletion. Microphone recording itself
+  is intentionally not faked by these journeys.
+- Unsigned Debug and Release iPhone builds, exact bundle catalog/attribution/audio checks,
+  and the existing connected-learning simulator suite.
+
+Physical microphone/permissions, interruptions, headphones/Bluetooth, VoiceOver, signing
+and iPhone installation remain device/Apple-access checks. The previous native evidence
+below belongs to older commits and does not establish this change's native pass.
+
 ## Executable checks
 
 - `DomainTests`: all 16 skill selections, immutable cycle scope, UTF-16 surrogate boundaries, paused reminders, rounded-score display without evidence mutation.
