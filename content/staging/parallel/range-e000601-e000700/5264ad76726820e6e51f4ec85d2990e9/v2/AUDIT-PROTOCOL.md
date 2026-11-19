@@ -22,3 +22,5 @@ Save `ENTRY-report.json` beside reveal, with:
 - resolved_flag_ids: only supplied flag IDs actually decided, with explicit disposition of each
 
 Use precise field, evidence and proposed action for findings. A repair recheck binds the NEW revision/hashes and explicitly checks old concerns without erasing old reports. Keep these reports immutable. Tell coordinator paths and outcome; do not append audits to current bundles yourself.
+
+Format check before handoff: `resolved_flag_ids` must be a list of ID strings, never objects. Put detailed dispositions in a separate `flag_dispositions` field. For an all-pass report, after reveal you may read the current bundle and use `starter.audit_pass(bundle, {blind, answers, reveal, report})` in memory to check serialization/bindings. Genuine blocking reports should remain blocking; never change a linguistic decision merely to make this check true. Preserve an incorrect saved report and issue a separately named format correction instead of overwriting it.
