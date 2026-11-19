@@ -1,20 +1,29 @@
 """Collect exact audit findings without altering any review or content gate."""
 import datetime
 import json
+import sys
 from pathlib import Path
 
 R = Path(__file__).resolve().parent
 ROOT = R.parents[5]
+sys.path.insert(0, str(ROOT / "content/production/starter"))
+import starter as s
+current = {b["objective"]["entry_id"]: b for b in (s.read(p) for p in (R/"current").glob("*.json"))}
 items = []
 for path in sorted((R / 'audits').glob('*/*-report.json')):
     report = json.loads(path.read_text())
     for decision in report['decisions']:
         aid = decision['asset_id']
+        bundle = current['e' + aid.split('-')[1]]
+        superseded = report['bindings'][aid] != s.bindings(bundle)[aid]
+        status = 'open_editorial'
+        if superseded:
+            status = 'resolved_by_revision_recheck' if any(s.audit_pass(bundle, a) for a in bundle['audits']) else 'superseded_pending_recheck'
         for severity, key in [('blocking', 'blocking_findings'), ('minor', 'minor_findings')]:
             for n, finding in enumerate(decision.get(key, []), 1):
                 items.append({
                     'issue_id': f'{severity}-{report["reviewer_identity"]}-{aid}-{n}',
-                    'severity': severity, 'status': 'open_editorial', 'asset_id': aid,
+                    'severity': severity, 'status': status, 'asset_id': aid,
                     **report['bindings'][aid], 'source_report': str(path.relative_to(ROOT)),
                     'finding': finding,
                     'next_action': 'Bounded revision and independent affected recheck; preserve original evidence.',

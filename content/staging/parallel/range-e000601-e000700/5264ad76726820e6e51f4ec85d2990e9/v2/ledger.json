@@ -556,6 +556,47 @@
       "job_id": "REPAIR-656-v2",
       "state": "repair",
       "agent": "/root/repair_656"
+    },
+    {
+      "at": "2026-11-19T06:06:16.375582+00:00",
+      "job_id": "REPAIR-656-v2",
+      "state": "mechanical_validation_passed",
+      "agent": "/root/repair_656"
+    },
+    {
+      "at": "2026-11-19T06:06:54.678007+00:00",
+      "job_id": "AUD-656-r2-v2",
+      "state": "blind_review",
+      "agent": "/root/audit_656_r2"
+    },
+    {
+      "at": "2026-11-19T06:07:37.371522+00:00",
+      "job_id": "AUD-656-r2-v2",
+      "state": "revealed_review",
+      "agent": "/root/audit_656_r2"
+    },
+    {
+      "at": "2026-11-19T06:09:36.787592+00:00",
+      "job_id": "AUD-656-r2-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000656",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T06:09:40.687626+00:00",
+      "job_id": "AUD-656-r2-v2",
+      "state": "audit_passed",
+      "agent": "/root/audit_656_r2"
+    },
+    {
+      "at": "2026-11-19T06:10:10.639986+00:00",
+      "job_id": "LEX-661-665-v2",
+      "state": "lexical_preparation",
+      "agent": "/root/lex_661_665"
     }
   ],
   "jobs": [
@@ -664,8 +705,28 @@
       "actual_model": null,
       "reasoning_effort": "high",
       "started_at": "2026-11-19T06:02:35.108543+00:00",
-      "state": "repair",
-      "updated_at": "2026-11-19T06:02:35.108543+00:00"
+      "state": "mechanical_validation_passed",
+      "updated_at": "2026-11-19T06:06:16.375582+00:00"
+    },
+    {
+      "job_id": "AUD-656-r2-v2",
+      "agent": "/root/audit_656_r2",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T06:06:54.678007+00:00",
+      "state": "audit_passed",
+      "updated_at": "2026-11-19T06:09:40.687626+00:00"
+    },
+    {
+      "job_id": "LEX-661-665-v2",
+      "agent": "/root/lex_661_665",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T06:10:10.639986+00:00",
+      "state": "lexical_preparation",
+      "updated_at": "2026-11-19T06:10:10.639986+00:00"
     }
   ]
 }
