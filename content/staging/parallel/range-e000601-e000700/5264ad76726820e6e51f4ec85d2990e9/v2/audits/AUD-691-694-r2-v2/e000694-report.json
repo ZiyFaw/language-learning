@@ -1,0 +1,104 @@
+{
+  "actual_model": null,
+  "bindings": {
+    "a-000694-introduction-001": {
+      "content_sha256": "d99a42e446e26cd5caedc84786f046266911f162d6d63db6a4d918deaa1a37a5",
+      "revision": 2
+    },
+    "a-000694-listening-001": {
+      "content_sha256": "43bb8c70ba8fa58bde0d6656f09436bb591fe9ba61df7780234b1f506bff30b9",
+      "revision": 2
+    },
+    "a-000694-reading-001": {
+      "content_sha256": "ccffe74741afd08d96db0febe53714c6ed5af731fa69fa84b756d4f2b95e8ca2",
+      "revision": 2
+    },
+    "a-000694-speaking-001": {
+      "content_sha256": "f418e2da32c552af464ab7589f568d5b9415dce838ab42865cf35913792e02ba",
+      "revision": 2
+    },
+    "a-000694-writing-001": {
+      "content_sha256": "cb2a3745d64228b07ce6d701205ad7e6eb93fddde0a78407a67adaf9ce657f3c",
+      "revision": 2
+    }
+  },
+  "cross_record_notes": [
+    "Inspected all five records, the frozen objective, every main-text token and every Chinese-field contextual annotation.",
+    "Four materially distinct situations: hospital/city-center model introduction, museum/riverside visitor information (shared listening/reading), station/park orientation to a friend, and a mountain-foot inn recommendation supported by quietness. A shared lexical location action does not itself reuse the narrative family.",
+    "This bounded independent starter sample audit does not provide full-bank, human, audio or renderer approval."
+  ],
+  "decisions": [
+    {
+      "asset_id": "a-000694-listening-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "notes": [
+        "Fresh blind answer A agrees with the unique supported key and exact evidence 博物馆位于河边 at [14,21). The selected wei4 yu2 fixed-location meaning distinguishes present location from the future-to and completed-away relocation alternatives; the options do not repeat 位于.",
+        "Revision 2 explicitly repairs prior B precision: 博物馆将搬到那里 and The museum will move there both express future relocation. C now reads 博物馆已从那里搬走 / The museum has already moved away from there. Institutional relocation is realistic and no longer asks an ordinary building to pass by a river.",
+        "Entrance maps, visitor sequence and opening hours could describe the current museum under any of these location histories; they do not independently fix its relation to the river. All bilingual fields, main-text annotations and Chinese-field annotations are acceptable, including jiang1/will, yi3/already, cong2/from, ban1 dao4/move to and ban1 zou3/move away.",
+        "The separate hospital introduction does not reveal the museum’s location. Declared unassisted withholding is retained; audio production and renderer enforcement are outside this sample."
+      ]
+    },
+    {
+      "asset_id": "a-000694-reading-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "notes": [
+        "Fresh blind answer A agrees with the unique supported key and evidence 博物馆位于河边 at [14,21). Understanding the present fixed-location meaning distinguishes A from future relocation to the site and completed relocation away; no option copies the target.",
+        "Revision 2 repairs the unrealistic passes-by museum option with natural completed institutional relocation away, 博物馆已从那里搬走 / The museum has already moved away from there. B now explicitly matches future Chinese 将 with English will move there.",
+        "The map, visitor order and hours do not independently identify the museum’s current relation to the river. The passage, translation, question, options and explanation align; main-text and every Chinese-field contextual annotation, including all changed option tokens, are acceptable.",
+        "Listening and reading intentionally share this family. Introductory hospital information gives no museum answer; declared unassisted withholding is retained."
+      ]
+    },
+    {
+      "asset_id": "a-000694-speaking-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "notes": [
+        "The station south of the park is a natural concrete location phrase in the selected 位于 frame. The bilingual scenario, opening, goal and example align; wei4 yu2 and all main-text and Chinese-field annotations are acceptable.",
+        "The prompt provides facts to express without a completed target sentence. Example and correction are post-submission only; rehearsal_only is appropriately bounded. This record is self-contained."
+      ]
+    },
+    {
+      "asset_id": "a-000694-writing-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "notes": [
+        "The mountain-foot inn recommendation with quietness as the reason is natural and bilingually equivalent. The selected literal location frame, wei4 yu2, lu:3 guan3 and every main-text and Chinese-field contextual annotation are acceptable.",
+        "Two sentences and a 因为 reason are explicitly required and demonstrated in the hidden reference. Missing/thin reasons receive content scores independently of target-use scoring. Reference, explanation and feedback are post-submission only."
+      ]
+    },
+    {
+      "asset_id": "a-000694-introduction-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "notes": [
+        "The hospital-in-the-city-center example naturally teaches the literal fixed-location objective and wei4 yu2 reading. Bilingual meaning/example and all main-text and Chinese-field contextual annotations are acceptable.",
+        "The direct location complement and no inserted 是/在 guidance are appropriate to this frame. This hospital model does not disclose the museum, station or inn task answers."
+      ]
+    }
+  ],
+  "flag_dispositions": [
+    {
+      "details": "Rechecked the exact prior report and repair handoff against this revision-2 reveal. C is now plausible completed institutional relocation away, rather than a museum passing by; B explicitly marks future relocation in Chinese 将 and English will. Changed annotations match. The independent blind answer remains A, target understanding distinguishes current fixed location from relocation histories, and no residual blocker or bilingual precision issue remains.",
+      "disposition": "resolved_by_revision_2",
+      "flag_id": "LEAD-694-listening-distractor-plausibility"
+    },
+    {
+      "details": "Rechecked the exact prior report and repair handoff against this revision-2 reveal. C is now plausible completed institutional relocation away, rather than a museum passing by; B explicitly marks future relocation in Chinese 将 and English will. Changed annotations match. The independent blind answer remains A, target understanding distinguishes current fixed location from relocation histories, and no residual blocker or bilingual precision issue remains.",
+      "disposition": "resolved_by_revision_2",
+      "flag_id": "LEAD-694-reading-distractor-plausibility"
+    }
+  ],
+  "flags_sha256": "2216c887296e8cf11840b1926752692cd552574d8c11e465c8c0a5aa51dee2f4",
+  "reasoning_effort": "high",
+  "requested_model": "gpt-6.1-sol",
+  "resolved_flag_ids": [
+    "LEAD-694-listening-distractor-plausibility",
+    "LEAD-694-reading-distractor-plausibility"
+  ],
+  "reveal_sha256": "ba299bc173d55a360ebb849f6d228f2a55d73bf423b77da83424e65e7288e1d7",
+  "reviewed_at": "2026-11-19T08:24:21.442768+00:00",
+  "reviewer_identity": "AUD-691-694-r2-v2",
+  "scope": "starter_sample"
+}

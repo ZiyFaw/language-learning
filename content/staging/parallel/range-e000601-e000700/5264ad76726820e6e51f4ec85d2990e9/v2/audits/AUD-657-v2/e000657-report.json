@@ -1,0 +1,121 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-657-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T05:56:02.327727+00:00",
+  "reveal_sha256": "62a182fce63d881a34a156c0fc173948829f7da5433f66caf956d560d959960c",
+  "bindings": {
+    "a-000657-introduction-001": {
+      "content_sha256": "9629cdc5b836a4ba16dd546642f2b8c97b196ed9b88931c339301994a7907ee2",
+      "revision": 1
+    },
+    "a-000657-listening-001": {
+      "content_sha256": "a59c19566306121412e8e17da63b48f8259857b19aeaf67e478dd6fd0c391401",
+      "revision": 1
+    },
+    "a-000657-reading-001": {
+      "content_sha256": "44152f3cb7587e3aabae931062faf32aa07079ab7081eaddcafbd4f64182674f",
+      "revision": 1
+    },
+    "a-000657-speaking-001": {
+      "content_sha256": "e46c335d707489e28cb565b9949a63944e9ae79fe72742364e19eea0a2cc3a62",
+      "revision": 1
+    },
+    "a-000657-writing-001": {
+      "content_sha256": "ca738c04b6f2722d21754dc60aac25dd8ba3e0ad5e482d3560ceb5a9d74943f9",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000657-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "category": "naturalness",
+          "location": "payload.scenario and text",
+          "finding": "The scenario labels this a library notice, but its single narrator shifts from 我们图书馆 to 我只是来借书，不参加活动. A local library user can say our library, so this is interpretable, but the personal aside is awkward in an institutional notice. The organizer meaning and keyed answer remain clear."
+        }
+      ],
+      "review_notes": [
+        "Independently selected A before reveal; A matches the exact evidence 我们图书馆搞读书活动 at UTF-16 [2,12). B confuses organizing with attending and C transfers the narrator’s nonattendance to the library.",
+        "The assessed distinction is the selected event-organizer meaning of 搞; preparation details support the situation without stating a competing answer. Target dependency is appropriate to this bounded construction.",
+        "Chinese script, English translation, bilingual question/options/explanation, numbered pinyin, text tokens and all field tokens were inspected. No target reading/sense mismatch found.",
+        "This is a written listening script with audio_status not_produced. Exposure metadata withholds translation, target gloss and explanation until submission; actual audio and renderer behavior were not reviewed."
+      ]
+    },
+    {
+      "asset_id": "a-000657-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "category": "naturalness",
+          "location": "payload.scenario and text",
+          "finding": "The scenario labels this a library notice, but its single narrator shifts from 我们图书馆 to 我只是来借书，不参加活动. A local library user can say our library, so this is interpretable, but the personal aside is awkward in an institutional notice. The organizer meaning and keyed answer remain clear."
+        }
+      ],
+      "review_notes": [
+        "Independently selected A before reveal; the evidence quote and UTF-16 [2,12) span match the passage. One answer is correct; B/C distinguish attending and nonattending from library organization.",
+        "The selected target meaning is assessed through 搞读书活动. The reading is independently usable with its own passage, instructions, question, options and scaffolds.",
+        "The exact listening adaptation correctly shares f-000657-listening-001 and explicitly names adaptation_of. It is not treated as an independent story. Bilingual content, pinyin and all contextual annotation fields were inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000657-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "category": "contextual_annotation",
+          "location": "field_annotations: payload.goal.zh / 打算",
+          "finding": "In 你们的打算, 打算 is a noun meaning plan/intention; its gloss intend to is verbal. Use a noun gloss. This does not obscure the organizer target or task."
+        }
+      ],
+      "review_notes": [
+        "The company welcome-event scenario establishes the learner and coworker as preparers; the opening asks the learner to initiate and the goal directly requests the organizer construction. The example naturally realizes 搞欢迎活动.",
+        "The correction is explicitly limited to this standalone response and selected event-object pattern; it does not claim that object ellipsis is always impossible. The rehearsal_only protocol is coherent.",
+        "The module contains sufficient local scenario/goal/opening information and does not depend on the library passage or school introduction. Bilingual content, pinyin and text/field annotations were inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000657-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "category": "contextual_annotation",
+          "location": "field_annotations: payload.task.zh / 建议",
+          "finding": "In 给邻居写建议, 建议 is a noun meaning suggestion/advice; its gloss suggest is verbal. Use a noun gloss. The full bilingual task remains clear."
+        }
+      ],
+      "review_notes": [
+        "The neighbor/community suggestion is self-contained and requests a concrete event plus a reason. The dance-event model provides the relevant reason of meeting new neighbors. 搞跳舞活动 is a natural bounded organizer use.",
+        "Content and target usage are independent: missing reason is content 0 while correct 搞活动 may receive usage 2; a thin reason is content 1; usage 2 does not depend on reason presence, placement or unrelated grammar.",
+        "Task, expectations, acceptable variations, reference explanation/translation, pinyin and contextual text/field annotations were inspected. The task does not require another module’s story."
+      ]
+    },
+    {
+      "asset_id": "a-000657-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [],
+      "review_notes": [
+        "The definition and informal-register note accurately teach the bounded organizer use of 搞活动 and avoid extending it to every meaning of 搞. gao3 matches the selected reading.",
+        "The school music-event example is natural and bilingual equivalence is sound. It teaches the construction without disclosing the later library, company, or community response. Its separate family is appropriate.",
+        "Text and all Chinese field annotations, their pinyin/glosses and target links were inspected."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [],
+  "validation_notes": [
+    "Read the assigned packet and blind input only before recording independent answers; reveal was read only after answers were saved.",
+    "All five actual records, selected objective, all text tokens and Chinese field annotation tables inspected. UTF-16 token slices and complete token surface coverage checked on the inspected tables.",
+    "Listening and reading share one disclosed adaptation family; introduction, speaking and writing use distinct school/company/community contexts. Repeating the lexical organizer action is not itself a shared story.",
+    "This report is a bounded starter sample review, not full lexical, human, audio or renderer approval."
+  ]
+}

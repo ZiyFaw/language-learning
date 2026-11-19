@@ -1,0 +1,811 @@
+{
+  "as_of": "2026-11-19T08:49:25.013168+00:00",
+  "inherited_queue": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/improvement-queue.json",
+  "inherited_blockers": [
+    "e000606 exhausted repair",
+    "e000607 exhausted repair",
+    "e000618 central report precedence"
+  ],
+  "items": [
+    {
+      "issue_id": "blocking-AUD-656-v2-a-000656-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "finding_id": "AUD-656-listening-target-meaning-bypass",
+        "field": "payload.questions[0].options[1].text",
+        "evidence": "The passage says 我想提高我的汉语水平, while option B is 提高。 / Improve. The question asks what Xiao Lin wants to happen to his proficiency.",
+        "finding": "Option B repeats the exact target and supplies its English meaning. Literal matching selects B without understanding the selected meaning of 提高. In this question the bilingual option is also answer-equivalent target-gloss exposure before submission, contrary to assessment_exposure.required_attempt.",
+        "repair": "Replace the answer options with outcome paraphrases that do not repeat 提高 or supply its direct bilingual gloss, preserving a single key that requires interpreting the passage target. Recheck the revised item in a fresh blind audit."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-listening-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "flag_id": "AUTH-656-listening-contextual-gloss",
+        "field": "tokens[38].gloss; glossed_exceptions for 没有",
+        "finding": "In 今天没有上课, 没有 negates attendance; have not is relevant but do not have is an irrelevant possession alternative. Narrow to did not / have not (attended). This distractor-sentence gloss does not change the target meaning or key.",
+        "disposition": "minor"
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-listening-001-2",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "text: 上个月我买很多书",
+        "finding": "The past time is clear, but 上个月我买了很多书 is a more natural completed-event narrative model. This does not affect interpretation of the target clause."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-listening-001-3",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "field_annotations payload.questions[0].explanation.zh 表示",
+        "finding": "表示 is used as means/indicates here; express is a less precise contextual gloss."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-656-v2-a-000656-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "finding_id": "AUD-656-reading-target-meaning-bypass",
+        "field": "payload.questions[0].options[1].text",
+        "evidence": "The passage says 我想提高我的汉语水平, while option B is 提高。 / Improve. The question asks what Xiao Lin wants to happen to his proficiency.",
+        "finding": "Option B repeats the exact target and supplies its English meaning. Literal matching selects B without understanding the selected meaning of 提高. In this question the bilingual option is also answer-equivalent target-gloss exposure before submission, contrary to assessment_exposure.required_attempt.",
+        "repair": "Replace the answer options with outcome paraphrases that do not repeat 提高 or supply its direct bilingual gloss, preserving a single key that requires interpreting the passage target. Recheck the revised item in a fresh blind audit."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-reading-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "flag_id": "AUTH-656-reading-contextual-gloss",
+        "field": "tokens[38].gloss; glossed_exceptions for 没有",
+        "finding": "In 今天没有上课, 没有 negates attendance; have not is relevant but do not have is an irrelevant possession alternative. Narrow to did not / have not (attended). This distractor-sentence gloss does not change the target meaning or key.",
+        "disposition": "minor"
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-reading-001-2",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "text: 上个月我买很多书",
+        "finding": "The past time is clear, but 上个月我买了很多书 is a more natural completed-event narrative model. This does not affect interpretation of the target clause."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-reading-001-3",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "field_annotations payload.questions[0].explanation.zh 表示",
+        "finding": "表示 is used as means/indicates here; express is a less precise contextual gloss."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-speaking-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-speaking-001",
+      "content_sha256": "36f5711abe830c3911b173b33335d40ba338ca5cc319ec459d15f7a8829fecd1",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "field_annotations payload.scenario.zh 谈话",
+        "finding": "谈话 functions as a verb in 你第一次和中文老师谈话; talk or converse is a more precise contextual gloss than the noun conversation."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-writing-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-writing-001",
+      "content_sha256": "1264785985de7abaf113783c10426672ffab46c00daede1078e5768233694747",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "flag_id": "AUTH-656-writing-contextual-gloss",
+        "field": "field_annotations payload.task.zh 建议 at [4,6)",
+        "finding": "建议 is the nominal object of 写 in 给朋友写建议. Replace suggest with suggestion/advice/recommendation. The bilingual task and surrounding phrase make the requested activity recoverable; this does not compromise target usage or scoring.",
+        "disposition": "minor"
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-writing-001-2",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000656-writing-001",
+      "content_sha256": "1264785985de7abaf113783c10426672ffab46c00daede1078e5768233694747",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "payload.expectations.zh",
+        "finding": "说录音练习的帮助 is awkward; 说明录音练习有什么帮助 would be more idiomatic. The intended request remains clear."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-657-v2-a-000657-listening-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000657-listening-001",
+      "content_sha256": "a59c19566306121412e8e17da63b48f8259857b19aeaf67e478dd6fd0c391401",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-657-v2/e000657-report.json",
+      "finding": {
+        "category": "naturalness",
+        "location": "payload.scenario and text",
+        "finding": "The scenario labels this a library notice, but its single narrator shifts from 我们图书馆 to 我只是来借书，不参加活动. A local library user can say our library, so this is interpretable, but the personal aside is awkward in an institutional notice. The organizer meaning and keyed answer remain clear."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-657-v2-a-000657-reading-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000657-reading-001",
+      "content_sha256": "44152f3cb7587e3aabae931062faf32aa07079ab7081eaddcafbd4f64182674f",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-657-v2/e000657-report.json",
+      "finding": {
+        "category": "naturalness",
+        "location": "payload.scenario and text",
+        "finding": "The scenario labels this a library notice, but its single narrator shifts from 我们图书馆 to 我只是来借书，不参加活动. A local library user can say our library, so this is interpretable, but the personal aside is awkward in an institutional notice. The organizer meaning and keyed answer remain clear."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-657-v2-a-000657-speaking-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000657-speaking-001",
+      "content_sha256": "e46c335d707489e28cb565b9949a63944e9ae79fe72742364e19eea0a2cc3a62",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-657-v2/e000657-report.json",
+      "finding": {
+        "category": "contextual_annotation",
+        "location": "field_annotations: payload.goal.zh / 打算",
+        "finding": "In 你们的打算, 打算 is a noun meaning plan/intention; its gloss intend to is verbal. Use a noun gloss. This does not obscure the organizer target or task."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-657-v2-a-000657-writing-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000657-writing-001",
+      "content_sha256": "ca738c04b6f2722d21754dc60aac25dd8ba3e0ad5e482d3560ceb5a9d74943f9",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-657-v2/e000657-report.json",
+      "finding": {
+        "category": "contextual_annotation",
+        "location": "field_annotations: payload.task.zh / 建议",
+        "finding": "In 给邻居写建议, 建议 is a noun meaning suggestion/advice; its gloss suggest is verbal. Use a noun gloss. The full bilingual task remains clear."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-661-662-r2-v2-a-000662-listening-001-1",
+      "severity": "blocking",
+      "status": "open_editorial",
+      "asset_id": "a-000662-listening-001",
+      "content_sha256": "514133c100c221bef26e98c0e276b803ddd64ed249b3e9110c413fd1ceb93a19",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-661-662-r2-v2/e000662-report.json",
+      "finding": {
+        "field": "payload.questions[0].target_dependent; payload.questions[0].options; text",
+        "evidence": "The passage independently states 每天在田里工作. Among A 种植农作物, B 在商店卖衣服 and C 在医院照顾病人, the field-work clause supplies a concrete route to A by location/activity elimination without interpreting 农业. The question therefore does not require the target meaning despite target_dependent=true. This is a specific competing-cue issue for these distractors, not a universal optional-word deletion test.",
+        "proposed_action": "Keep the agricultural-work context required by the objective, but redesign the question and alternatives to distinguish what 农业 names in 从事农业 (a field of work versus a person, place, or particular crop), or provide another target-sensitive contrast that the field-work clause alone cannot resolve. Recheck both listening and reading keys, evidence, and bilingual options."
+      },
+      "next_action": "Later editorial work; first-pass repair exhausted. Preserve blocking evidence and obtain a new authorized review cycle."
+    },
+    {
+      "issue_id": "blocking-AUD-661-662-r2-v2-a-000662-reading-001-1",
+      "severity": "blocking",
+      "status": "open_editorial",
+      "asset_id": "a-000662-reading-001",
+      "content_sha256": "6b864b9cc49ada99e7d193c8ea1e736837c407c3578d0d57450b767bd591d353",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-661-662-r2-v2/e000662-report.json",
+      "finding": {
+        "field": "payload.questions[0].target_dependent; payload.questions[0].options; text",
+        "evidence": "The passage independently states 每天在田里工作. Among A 种植农作物, B 在商店卖衣服 and C 在医院照顾病人, the field-work clause supplies a concrete route to A by location/activity elimination without interpreting 农业. The question therefore does not require the target meaning despite target_dependent=true. This is a specific competing-cue issue for these distractors, not a universal optional-word deletion test.",
+        "proposed_action": "Keep the agricultural-work context required by the objective, but redesign the question and alternatives to distinguish what 农业 names in 从事农业 (a field of work versus a person, place, or particular crop), or provide another target-sensitive contrast that the field-work clause alone cannot resolve. Recheck both listening and reading keys, evidence, and bilingual options."
+      },
+      "next_action": "Later editorial work; first-pass repair exhausted. Preserve blocking evidence and obtain a new authorized review cycle."
+    },
+    {
+      "issue_id": "minor-AUD-663-664-r2-v2-a-000663-listening-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000663-listening-001",
+      "content_sha256": "49687f6f0ef4620fb38f4127f4fa4db0fe82b06b0fd117068f872497ed34fba7",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-663-664-r2-v2/e000663-report.json",
+      "finding": {
+        "field": "payload.questions[0].prompt.zh",
+        "evidence": "老师说明小陈什么？ is understandable but uses 说明 awkwardly for “What does the teacher say about Xiaochen?”",
+        "proposed_action": "Use 老师说小陈怎么样？ or 老师是怎么说小陈的？ and synchronize its annotations."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-663-664-r2-v2-a-000663-reading-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000663-reading-001",
+      "content_sha256": "0a898e6a48c996be5c24c801b1954f3dd3438caee31f918334746ffe9a4f06dd",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-663-664-r2-v2/e000663-report.json",
+      "finding": {
+        "field": "payload.questions[0].prompt.zh",
+        "evidence": "老师说明小陈什么？ is understandable but uses 说明 awkwardly for “What does the teacher say about Xiaochen?”",
+        "proposed_action": "Use 老师说小陈怎么样？ or 老师是怎么说小陈的？ and synchronize its annotations."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-663-664-r2-v2-a-000663-writing-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000663-writing-001",
+      "content_sha256": "87e66adf87ab381083e58722dde563fc03fa6ac798f37076337f46c0906bb456",
+      "revision": 2,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-663-664-r2-v2/e000663-report.json",
+      "finding": {
+        "field": "payload.task.zh / payload.expectations.zh",
+        "evidence": "一位队员举重木头 is parseable as lifting heavy timber, but the adjacent 举重 can initially suggest the sport “weightlifting.”",
+        "proposed_action": "Prefer 一位队员举起重木头 or 抬起重木头 for smoother wording, keeping bilingual text and annotations aligned."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-664-v2-a-000664-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000664-listening-001",
+      "content_sha256": "a6d70c1c42bc5996e8ad3f4469cd91b9131b6ef2262214250ae2196ccce7dfdb",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-664-v2/e000664-report.json",
+      "finding": {
+        "field": "payload.questions[0].options / payload.questions[0].target_dependent",
+        "evidence": "A alone contains 校长 (principal); B and C instead contain 学生 (student) and 老师 (teacher). All three options already describe previous roles. The passage directly supplies 校长 in 原校长, so matching that role noun selects A without interpreting 原 as former. 去年已经退休 additionally supplies ended tenure. My blind A answer matches the key, but does not establish target dependence.",
+        "proposed_action": "Redesign the passage/question and parallel alternatives so the selected former-office-holder meaning must be interpreted, rather than allowing the principal/student/teacher noun contrast to determine the answer. Preserve a unique supported answer and update evidence/explanation accordingly."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-664-v2-a-000664-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000664-reading-001",
+      "content_sha256": "269543e72cad62c0d28733070e54632555a913a4241ebb8502f88282546d509d",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-664-v2/e000664-report.json",
+      "finding": {
+        "field": "payload.questions[0].options / payload.questions[0].target_dependent",
+        "evidence": "A alone contains 校长 (principal); B and C instead contain 学生 (student) and 老师 (teacher). All three options already describe previous roles. The passage directly supplies 校长 in 原校长, so matching that role noun selects A without interpreting 原 as former. 去年已经退休 additionally supplies ended tenure. My blind A answer matches the key, but does not establish target dependence.",
+        "proposed_action": "Redesign the passage/question and parallel alternatives so the selected former-office-holder meaning must be interpreted, rather than allowing the principal/student/teacher noun contrast to determine the answer. Preserve a unique supported answer and update evidence/explanation accordingly."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-664-v2-a-000664-speaking-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000664-speaking-001",
+      "content_sha256": "d09567c053e0f15987d547c66669245f4d6b69caa4be43755c6f2bd027d53e0b",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-664-v2/e000664-report.json",
+      "finding": {
+        "field": "payload.opening",
+        "evidence": "Chinese gives the usable opening 这位是陈老师。; English instead instructs the learner to address the listener and give the requested statement. These are different opening content.",
+        "proposed_action": "Translate the supplied Chinese opening as “This is Teacher Chen.”, or align both fields to the same opening instruction."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-664-v2-a-000664-writing-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000664-writing-001",
+      "content_sha256": "20c0762b6630191a96d65b7e583a621031529f8ba9ebf9f89bf0d365d6607472",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-664-v2/e000664-report.json",
+      "finding": {
+        "field": "payload.task.zh / payload.expectations.zh",
+        "evidence": "The visible task supplies 张老师是学校的原校长，现在已经退休。 Learners can copy the complete target-bearing clause 张老师是学校的原校长 into the suggestion/reason and receive correct target-use credit without independently producing 原 + 校长. The same sentence is repeated in expectations. Hiding reference_response does not hide this copyable clause.",
+        "proposed_action": "Replace the factual scaffold in both visible Chinese fields with a paraphrase that conveys prior tenure without supplying the complete target-bearing answer clause, while retaining the invitation decision, required reason, construction cue, and separate scoring."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-664-v2-a-000664-writing-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000664-writing-001",
+      "content_sha256": "20c0762b6630191a96d65b7e583a621031529f8ba9ebf9f89bf0d365d6607472",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-664-v2/e000664-report.json",
+      "finding": {
+        "field": "tokens[1].gloss",
+        "evidence": "建议 in 我建议邀请张老师 is the verb “suggest,” but its contextual gloss is the noun “suggestion.”",
+        "proposed_action": "Use “suggest” for this main-text token."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-666-v2-a-000666-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000666-listening-001",
+      "content_sha256": "8b6da62265dd3b6aafa98b292c3dc4c013e836360e9cb424a978e4b608bc8502",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-666-v2/e000666-report.json",
+      "finding": {
+        "field": "payload.questions[0].prompt, options and target_dependent",
+        "evidence": "The prompt already states that the objects share an aspect (哪一点相同 / which aspect ... share). All three choices assert sameness and differ only in color, size or price. In the assistant sentence, recognizing the supporting noun 颜色 identifies A; no choice distinguishes the target meaning of 同样 from a different color relation. The separate price mention does not repair this shortcut because it is outside the assistant statement.",
+        "proposed_action": "Replace q1 with a question and plausible alternatives that require interpreting the shared-color relation expressed by 同样, without giving that relation away in the prompt. Keep a unique evidence-supported key and conduct a fresh blind recheck."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-666-v2-a-000666-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000666-reading-001",
+      "content_sha256": "66f76b4f4c72fe27fe700636e3d6899e54a4a4e61960eb55790e62e7c3def9db",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-666-v2/e000666-report.json",
+      "finding": {
+        "field": "payload.questions[0].prompt, options and target_dependent",
+        "evidence": "The prompt already states that the objects share an aspect (哪一点相同 / which aspect ... share). All three choices assert sameness and differ only in color, size or price. In the assistant sentence, recognizing the supporting noun 颜色 identifies A; no choice distinguishes the target meaning of 同样 from a different color relation. The separate price mention does not repair this shortcut because it is outside the assistant statement.",
+        "proposed_action": "Replace q1 with a question and plausible alternatives that require interpreting the shared-color relation expressed by 同样, without giving that relation away in the prompt. Keep a unique evidence-supported key and conduct a fresh blind recheck."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-667-v2-a-000667-listening-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000667-listening-001",
+      "content_sha256": "ccc193cc1bd9b5e6e5397d71d0e8ffdb0bc13e018c65b727d4c8534a7d6289d5",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-667-v2/e000667-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[0].text.zh",
+        "evidence": "栽种的一处地面。",
+        "finding": "The intended area-of-ground meaning is clear and equivalent to English, but 栽种的 modifies 地面 awkwardly in this answer fragment.",
+        "proposed_action": "Prefer 用于栽种的一处地面。 or 供栽种的一块地面。 while preserving the contrast with soil material and ownership."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-667-v2-a-000667-reading-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000667-reading-001",
+      "content_sha256": "a628aecd26ec706a34d7d32a20ccc2d8a6bc2f2f1154f00ccd9ce47a5f85c97a",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-667-v2/e000667-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[0].text.zh",
+        "evidence": "栽种的一处地面。",
+        "finding": "The intended area-of-ground meaning is clear and equivalent to English, but 栽种的 modifies 地面 awkwardly in this answer fragment.",
+        "proposed_action": "Prefer 用于栽种的一处地面。 or 供栽种的一块地面。 while preserving the contrast with soil material and ownership."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-678-679-v2-a-000678-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000678-listening-001",
+      "content_sha256": "5d5e767eeaa0e02dfb8d96eb0ecf7d76e6afbddc1f6903b66e5902f46c52734d",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-678-679-v2/e000678-report.json",
+      "finding": "payload.questions[0].prompt/options: the question asks what kind of description was given, while the evidence already names 身体 (physical condition). A is the only physical-condition answer; B concerns mood and C finances. A learner can match 身体 to A without interpreting 健康 as good physical health. This is a concrete domain-cue shortcut, although A is the unique true key. Revise the question and distractors to contrast plausible physical-condition claims so interpreting 健康 is needed, retaining an unambiguous evidence-supported key.",
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-678-679-v2-a-000678-listening-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000678-listening-001",
+      "content_sha256": "5d5e767eeaa0e02dfb8d96eb0ecf7d76e6afbddc1f6903b66e5902f46c52734d",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-678-679-v2/e000678-report.json",
+      "finding": "payload.questions[0].options[2].text.zh: 经济状况富裕 is understandable but an awkward collocation. Prefer 经济宽裕 or 家境富裕 when revising the distractors, with a corresponding contextual annotation update.",
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-678-679-v2-a-000678-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000678-reading-001",
+      "content_sha256": "3b048ac7c71c1c1d26adf729f65e5f5f784fae85841a4349a8b0d7584cb31e4a",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-678-679-v2/e000678-report.json",
+      "finding": "payload.questions[0].prompt/options: the question asks what kind of description was given, while the evidence already names 身体 (physical condition). A is the only physical-condition answer; B concerns mood and C finances. A learner can match 身体 to A without interpreting 健康 as good physical health. This is a concrete domain-cue shortcut, although A is the unique true key. Revise the question and distractors to contrast plausible physical-condition claims so interpreting 健康 is needed, retaining an unambiguous evidence-supported key.",
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-678-679-v2-a-000678-reading-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000678-reading-001",
+      "content_sha256": "3b048ac7c71c1c1d26adf729f65e5f5f784fae85841a4349a8b0d7584cb31e4a",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-678-679-v2/e000678-report.json",
+      "finding": "payload.questions[0].options[2].text.zh: 经济状况富裕 is understandable but an awkward collocation. Prefer 经济宽裕 or 家境富裕 when revising the distractors, with a corresponding contextual annotation update.",
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-678-679-v2-a-000678-writing-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000678-writing-001",
+      "content_sha256": "4e73cfb0b36d00dbc44b4de5780fe93bd71c18caa2c9829084a85b4bdf34038d",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-678-679-v2/e000678-report.json",
+      "finding": "instructions.en/zh ask for two sentences (写两句), but payload.reference_response/text use one sentence joined by 因为. Align the requested sentence count with the reference, or split the claim and reason into two sentences. Required reason and separate content/target-use scoring are otherwise clear.",
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-678-679-v2-a-000679-writing-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000679-writing-001",
+      "content_sha256": "8046bb333bbdfae4d6a68a891f5d85c92278f145128935309af29e9224df4ed5",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-678-679-v2/e000679-report.json",
+      "finding": "instructions.en/zh ask for two sentences (写两句), but payload.reference_response/text use one sentence joined by 因为. Align the requested sentence count with the reference, or split the claim and reason into two sentences. Required reason and separate content/target-use scoring are otherwise clear.",
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-684-v2-a-000684-introduction-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000684-introduction-001",
+      "content_sha256": "eee227b6fd7930af4f94ca312bdeb7d9fe69fe65e95b12b208e352198497b9e6",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-684-v2/e000684-report.json",
+      "finding": {
+        "field": "field_annotations[path=payload.meaning_zh].tokens[surface=表示活动].gloss",
+        "evidence": "表示活动 is glossed as “indicates an event”, but 表示 takes the complete following duration phrase as its object in 表示活动从开始到结束的时间长度。",
+        "proposed_action": "For clearer contextual chunk glossing, segment 表示 separately from 活动从开始到结束的时间长度, or annotate the complete clause as one phrase. The full Chinese definition and English explanation remain intelligible."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-687-v2-a-000687-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000687-listening-001",
+      "content_sha256": "e7636afbd84507e7bf80fb56b9ef3ef7f1e39ec40bcc09fb5379b9dc3ad2f9b2",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-687-v2/e000687-report.json",
+      "finding": {
+        "field": "text; payload.questions[0].prompt/options/target_dependent",
+        "evidence": "The content after the colon is the explicit event announcement 下个月有读书活动. Option A labels it 活动的新情况; B requires an individual proposed method and C a question to answer, neither present in the passage.",
+        "finding": "A is uniquely defensible and matches the saved independent answer, but the question can be solved by classifying the supplied event assertion as information. The target noun is not needed to distinguish the choices. This is a concrete context shortcut, not an exact-target answer-copying issue.",
+        "proposed_action": "Revise the assessment so the distinction actually tested depends on the selected news meaning of 消息, with plausible alternatives that cannot be rejected merely from the announcement being a declarative event statement; retain recoverable news content and regenerate/re-audit both paired records."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-687-v2-a-000687-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000687-reading-001",
+      "content_sha256": "954ba59c8ee3359d5504e44c873ab7204644ca11dc2fa33c3ea1b97572a0ae9b",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-687-v2/e000687-report.json",
+      "finding": {
+        "field": "text; payload.questions[0].prompt/options/target_dependent",
+        "evidence": "The content after the colon is the explicit event announcement 下个月有读书活动. Option A labels it 活动的新情况; B requires an individual proposed method and C a question to answer, neither present in the passage.",
+        "finding": "A is uniquely defensible and matches the saved independent answer, but the question can be solved by classifying the supplied event assertion as information. The target noun is not needed to distinguish the choices. This is a concrete context shortcut, not an exact-target answer-copying issue.",
+        "proposed_action": "Revise the assessment so the distinction actually tested depends on the selected news meaning of 消息, with plausible alternatives that cannot be rejected merely from the announcement being a declarative event statement; retain recoverable news content and regenerate/re-audit both paired records."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-687-v2-a-000687-speaking-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000687-speaking-001",
+      "content_sha256": "b7aca715762c9b5403665fa4ac1cb3965c0d237b76fea4ab0d0a1894099d939d",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-687-v2/e000687-report.json",
+      "finding": {
+        "field": "field_annotations: instructions.zh token 看; payload.scenario.zh token 和",
+        "evidence": "看例句 is annotated 看 = watch; 你和同学说话 is annotated 和 = and.",
+        "finding": "These glosses do not select the local contextual senses: looking at/reading an example and talking with a classmate.",
+        "proposed_action": "Change the contextual glosses to read/look at and with, respectively."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-694-v2-a-000694-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000694-listening-001",
+      "content_sha256": "e4ed8e83933ef7fe177841d75a7119194b8db9ed96b5dec91a1364477a2e15f2",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-694-v2/e000694-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[2].text",
+        "evidence": "C is 博物馆经过那里。 / The museum passes by there. In this ordinary museum-building introduction, a museum does not travel past a riverside spot. No mobile museum context makes this interpretation plausible.",
+        "proposed_action": "Replace C with a natural, contextually plausible incorrect interpretation that a learner must distinguish from the fixed-location meaning of 位于, and update bilingual wording and Chinese-field annotations together."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-694-v2-a-000694-listening-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000694-listening-001",
+      "content_sha256": "e4ed8e83933ef7fe177841d75a7119194b8db9ed96b5dec91a1364477a2e15f2",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-694-v2/e000694-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[1].text",
+        "evidence": "博物馆搬到那里。 is aspectually unmarked relocation wording; it does not by itself assert completed relocation, but it also does not explicitly encode the ongoing event asserted by English is moving there.",
+        "proposed_action": "Align the relocation option explicitly in both languages when revising the distractors; for example use matching future relocation wording 博物馆将搬到那里。 / The museum will move there."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-694-v2-a-000694-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000694-reading-001",
+      "content_sha256": "cc20dd25b3832cb045a70a6656bd00c8d66b2b5d178ff34f81aeef90ab6d82f9",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-694-v2/e000694-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[2].text",
+        "evidence": "C is 博物馆经过那里。 / The museum passes by there. In this ordinary museum-building introduction, a museum does not travel past a riverside spot. No mobile museum context makes this interpretation plausible.",
+        "proposed_action": "Replace C with a natural, contextually plausible incorrect interpretation that a learner must distinguish from the fixed-location meaning of 位于, and update bilingual wording and Chinese-field annotations together."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-694-v2-a-000694-reading-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000694-reading-001",
+      "content_sha256": "cc20dd25b3832cb045a70a6656bd00c8d66b2b5d178ff34f81aeef90ab6d82f9",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-694-v2/e000694-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[1].text",
+        "evidence": "博物馆搬到那里。 is aspectually unmarked relocation wording; it does not by itself assert completed relocation, but it also does not explicitly encode the ongoing event asserted by English is moving there.",
+        "proposed_action": "Align the relocation option explicitly in both languages when revising the distractors; for example use matching future relocation wording 博物馆将搬到那里。 / The museum will move there."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-696-v2-a-000696-listening-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000696-listening-001",
+      "content_sha256": "fba011438bc31531cfd74077ec991a4ea9124b2546695435e2ad0445453067c0",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-696-v2/e000696-report.json",
+      "finding": {
+        "evidence": "我们 is a grammatical subject here but is glossed “us”.",
+        "field": "tokens.a-000696-listening-001-t20.gloss",
+        "proposed_action": "Use “we” as the contextual subject gloss.",
+        "severity": "minor"
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-696-v2-a-000696-reading-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000696-reading-001",
+      "content_sha256": "3f2eb7efb4663b6bf44a257465d4f9bbbf16e9cee4a0eaceed15a585636fd7cd",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-696-v2/e000696-report.json",
+      "finding": {
+        "evidence": "我们 is a grammatical subject here but is glossed “us”.",
+        "field": "tokens.a-000696-reading-001-t20.gloss",
+        "proposed_action": "Use “we” as the contextual subject gloss.",
+        "severity": "minor"
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-696-v2-a-000696-writing-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000696-writing-001",
+      "content_sha256": "016a52562ca3318672ef1657abd532143289225ce3a364393635bde86603f343",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-696-v2/e000696-report.json",
+      "finding": {
+        "evidence": "我们 is a grammatical subject here but is glossed “us”.",
+        "field": "tokens.a-000696-writing-001-t11.gloss",
+        "proposed_action": "Use “we” as the contextual subject gloss.",
+        "severity": "minor"
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-699-700-v2-a-000699-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000699-listening-001",
+      "content_sha256": "c893a8c71f47f9cf984820ed64c0e8d14db4b739ff542c3c399496269f3377b5",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000699-report.json",
+      "finding": {
+        "field": "tokens[surface=空白].pinyin; payload.pinyin",
+        "evidence": "旁边的姓名、日期都空白。 uses 空白 meaning blank, but both the token and passage support read kong4 bai2. In this lexical item the pronunciation is kong1 bai2 (kōngbái).",
+        "proposed_action": "Change 空白 support to kong1 bai2 consistently in the token and passage pinyin, retaining the text, gloss and other bindings through a new revision."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-699-700-v2-a-000699-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000699-reading-001",
+      "content_sha256": "50a247697bf13985c52f45a79e6dbe1474e7948e73e1bd2f8e0c1c53dad64224",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000699-report.json",
+      "finding": {
+        "field": "tokens[surface=空白].pinyin; payload.pinyin",
+        "evidence": "旁边的姓名、日期都空白。 uses 空白 meaning blank, but both the token and passage support read kong4 bai2. In this lexical item the pronunciation is kong1 bai2 (kōngbái).",
+        "proposed_action": "Change 空白 support to kong1 bai2 consistently in the token and passage pinyin, retaining the text, gloss and other bindings through a new revision."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-699-700-v2-a-000700-listening-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000700-listening-001",
+      "content_sha256": "02a2a4061dd7460072484792544f1962f06403aca8bf0b8c9529a0233cae082c",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000700-report.json",
+      "finding": {
+        "field": "tokens[surface=的 after 选].gloss; field_annotations for payload.questions[0].prompt.zh, options[1].text.zh and explanation.zh (relative-clause 的 tokens)",
+        "evidence": "In 我选的主题, and in 钟发出的可听见的内容, the contextual gloss of 的 is uniformly “links the stated source or possessor to the following noun”. Here 的 attaches a preceding modifying clause (我选 / 钟发出 / 可听见) to its noun; those clauses are not possessors or sound sources. The supplied grammar note describes only source/possessive 的.",
+        "proposed_action": "Give the relative-clause 的 occurrences a context-appropriate modifier-link gloss and explicitly scaffold the complete relative-clause construction; alternatively simplify the affected prose/question paraphrases to constructions that are accurately scaffolded. Preserve source + 的 + 声音 support for its different local role."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-699-700-v2-a-000700-listening-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000700-listening-001",
+      "content_sha256": "02a2a4061dd7460072484792544f1962f06403aca8bf0b8c9529a0233cae082c",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000700-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[1].text.zh; payload.questions[0].explanation.zh",
+        "evidence": "钟发出的可听见的内容 is comprehensible but a strained paraphrase of a clock sound; 内容 usually suggests content rather than an acoustic phenomenon.",
+        "proposed_action": "Use a more natural paraphrase that preserves the meaning contrast and avoids simply copying 声音 from the passage."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-699-700-v2-a-000700-reading-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000700-reading-001",
+      "content_sha256": "f9c6bd5482d3246061259224f32581b2b99dfb7d316e009b76e99e719762e048",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000700-report.json",
+      "finding": {
+        "field": "tokens[surface=的 after 选].gloss; field_annotations for payload.questions[0].prompt.zh, options[1].text.zh and explanation.zh (relative-clause 的 tokens)",
+        "evidence": "In 我选的主题, and in 钟发出的可听见的内容, the contextual gloss of 的 is uniformly “links the stated source or possessor to the following noun”. Here 的 attaches a preceding modifying clause (我选 / 钟发出 / 可听见) to its noun; those clauses are not possessors or sound sources. The supplied grammar note describes only source/possessive 的.",
+        "proposed_action": "Give the relative-clause 的 occurrences a context-appropriate modifier-link gloss and explicitly scaffold the complete relative-clause construction; alternatively simplify the affected prose/question paraphrases to constructions that are accurately scaffolded. Preserve source + 的 + 声音 support for its different local role."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-699-700-v2-a-000700-reading-001-1",
+      "severity": "minor",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000700-reading-001",
+      "content_sha256": "f9c6bd5482d3246061259224f32581b2b99dfb7d316e009b76e99e719762e048",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000700-report.json",
+      "finding": {
+        "field": "payload.questions[0].options[1].text.zh; payload.questions[0].explanation.zh",
+        "evidence": "钟发出的可听见的内容 is comprehensible but a strained paraphrase of a clock sound; 内容 usually suggests content rather than an acoustic phenomenon.",
+        "proposed_action": "Use a more natural paraphrase that preserves the meaning contrast and avoids simply copying 声音 from the passage."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-699-700-v2-a-000700-introduction-001-1",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000700-introduction-001",
+      "content_sha256": "aee646f7c5f065e4f44e768126f7ef0043a2e9647b3180aef419bcd24c1d8fa7",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000700-report.json",
+      "finding": {
+        "field": "field_annotations[path=[payload,meaning_zh]].tokens[surface=等].gloss",
+        "evidence": "雨等来源发出的可听见的内容。 annotates 等 as “wait for”. In 雨等来源 it means “such as rain / rain and other sources”, not waiting.",
+        "proposed_action": "Replace the contextual gloss with “and other such / such as” appropriate to the list-ending 等, retaining deng3."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-699-700-v2-a-000700-introduction-001-2",
+      "severity": "blocking",
+      "status": "resolved_by_revision_recheck",
+      "asset_id": "a-000700-introduction-001",
+      "content_sha256": "aee646f7c5f065e4f44e768126f7ef0043a2e9647b3180aef419bcd24c1d8fa7",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-699-700-v2/e000700-report.json",
+      "finding": {
+        "field": "field_annotations[path=[payload,meaning_zh]].tokens for 的 after 发出 and after 听见",
+        "evidence": "Both relative-clause 的 tokens in 雨等来源发出的可听见的内容 are glossed as linking a “source or possessor” to the following noun. These attach clauses modifying 内容, rather than the selected source-noun + 的 + 声音 relation.",
+        "proposed_action": "Supply an accurate relative-clause modifier gloss and construction scaffold, or simplify the Chinese definition so its actual grammar is supported."
+      },
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    }
+  ],
+  "supplemental_dispositions": [
+    "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-657-v2/e000657-supplemental-he.json"
+  ],
+  "whole_entry_inventory": "unresolved for all 100 entries",
+  "pending_work": "Run progress.py for missing packs and required audit evidence."
+}

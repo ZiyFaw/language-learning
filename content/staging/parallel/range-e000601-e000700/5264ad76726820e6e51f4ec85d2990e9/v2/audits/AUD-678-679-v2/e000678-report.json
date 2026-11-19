@@ -1,0 +1,79 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-678-679-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T07:20:04.315547+00:00",
+  "reveal_sha256": "67768b7bb20290ccd638aeadcfe5d9a26ba1bc556abd4b6006091185bf381608",
+  "bindings": {
+    "a-000678-introduction-001": {
+      "content_sha256": "7b2c17fdb4e7ef0034f458b667a48f2573647151452f28b90b73af82d3bc8cb6",
+      "revision": 1
+    },
+    "a-000678-listening-001": {
+      "content_sha256": "5d5e767eeaa0e02dfb8d96eb0ecf7d76e6afbddc1f6903b66e5902f46c52734d",
+      "revision": 1
+    },
+    "a-000678-reading-001": {
+      "content_sha256": "3b048ac7c71c1c1d26adf729f65e5f5f784fae85841a4349a8b0d7584cb31e4a",
+      "revision": 1
+    },
+    "a-000678-speaking-001": {
+      "content_sha256": "376e25085d41fdbcd9afcefb01ad18e6a3b995fa6d16e0e6d6b2b7d0ccc25afa",
+      "revision": 1
+    },
+    "a-000678-writing-001": {
+      "content_sha256": "4e73cfb0b36d00dbc44b4de5780fe93bd71c18caa2c9829084a85b4bdf34038d",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000678-listening-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        "payload.questions[0].prompt/options: the question asks what kind of description was given, while the evidence already names 身体 (physical condition). A is the only physical-condition answer; B concerns mood and C finances. A learner can match 身体 to A without interpreting 健康 as good physical health. This is a concrete domain-cue shortcut, although A is the unique true key. Revise the question and distractors to contrast plausible physical-condition claims so interpreting 健康 is needed, retaining an unambiguous evidence-supported key."
+      ],
+      "minor_findings": [
+        "payload.questions[0].options[2].text.zh: 经济状况富裕 is understandable but an awkward collocation. Prefer 经济宽裕 or 家境富裕 when revising the distractors, with a corresponding contextual annotation update."
+      ]
+    },
+    {
+      "asset_id": "a-000678-reading-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        "payload.questions[0].prompt/options: the question asks what kind of description was given, while the evidence already names 身体 (physical condition). A is the only physical-condition answer; B concerns mood and C finances. A learner can match 身体 to A without interpreting 健康 as good physical health. This is a concrete domain-cue shortcut, although A is the unique true key. Revise the question and distractors to contrast plausible physical-condition claims so interpreting 健康 is needed, retaining an unambiguous evidence-supported key."
+      ],
+      "minor_findings": [
+        "payload.questions[0].options[2].text.zh: 经济状况富裕 is understandable but an awkward collocation. Prefer 经济宽裕 or 家境富裕 when revising the distractors, with a corresponding contextual annotation update."
+      ]
+    },
+    {
+      "asset_id": "a-000678-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000678-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        "instructions.en/zh ask for two sentences (写两句), but payload.reference_response/text use one sentence joined by 因为. Align the requested sentence count with the reference, or split the claim and reason into two sentences. Required reason and separate content/target-use scoring are otherwise clear."
+      ]
+    },
+    {
+      "asset_id": "a-000678-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_dispositions": [],
+  "notes": [
+    "Reviewed all five written records, objective, main-text tokens and Chinese-field contextual annotations. Target readings and selected meanings match the pinned objective; bilingual scenarios, openings, explanations and translations are materially equivalent.",
+    "Four situations are materially distinct: introduction, shared listening/reading story, speaking interaction and writing task. Reuse of the lexical construction itself is not family reuse. Introductory examples do not reproduce the receptive story or productive response.",
+    "Speaking examples/corrections are marked post_submission_only; writing references/feedback are likewise hidden until submission. Productive modules are self-contained, with writing reasons required and content scored separately from target usage. This is starter sample review only, with no audio, renderer, human or full-bank approval."
+  ]
+}

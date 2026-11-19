@@ -1,0 +1,94 @@
+{
+  "actual_model": null,
+  "bindings": {
+    "a-000696-introduction-001": {
+      "content_sha256": "26e01e7f393fc0c664ff96ca24faf6a53b3e6d03f65c14e197fe63356881b904",
+      "revision": 1
+    },
+    "a-000696-listening-001": {
+      "content_sha256": "fba011438bc31531cfd74077ec991a4ea9124b2546695435e2ad0445453067c0",
+      "revision": 1
+    },
+    "a-000696-reading-001": {
+      "content_sha256": "3f2eb7efb4663b6bf44a257465d4f9bbbf16e9cee4a0eaceed15a585636fd7cd",
+      "revision": 1
+    },
+    "a-000696-speaking-001": {
+      "content_sha256": "c7f9a84bb8419c77b89abbd0e3cec54116f89339e43bc6a84929608df9600fab",
+      "revision": 1
+    },
+    "a-000696-writing-001": {
+      "content_sha256": "016a52562ca3318672ef1657abd532143289225ce3a364393635bde86603f343",
+      "revision": 1
+    }
+  },
+  "decisions": [
+    {
+      "asset_id": "a-000696-listening-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_findings": [
+        {
+          "evidence": "我们 is a grammatical subject here but is glossed “us”.",
+          "field": "tokens.a-000696-listening-001-t20.gloss",
+          "proposed_action": "Use “we” as the contextual subject gloss.",
+          "severity": "minor"
+        }
+      ],
+      "notes": "Independent blind answer C matches the unique key. 小周在印度 is exact evidence. School/city/country are defensible category alternatives, and the correct choice does not copy 印度. Understanding the target country meaning is needed. Natural script and equivalent bilingual prompt/scenario/explanation; all contextual annotations inspected. Required-attempt metadata withholds target gloss, translation and explanation; audio remains an unproduced script."
+    },
+    {
+      "asset_id": "a-000696-reading-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_findings": [
+        {
+          "evidence": "我们 is a grammatical subject here but is glossed “us”.",
+          "field": "tokens.a-000696-reading-001-t20.gloss",
+          "proposed_action": "Use “we” as the contextual subject gloss.",
+          "severity": "minor"
+        }
+      ],
+      "notes": "Independent blind answer C matches the unique key. Exact evidence 小周在印度 identifies the country category; city and school are meaningful alternatives. Understanding 印度 is necessary, without copying target characters into the answer. Script, prompt, scenario and explanation are natural/equivalent; all annotations inspected. Listening/reading intentionally share one family, with target gloss and translations deferred by metadata."
+    },
+    {
+      "asset_id": "a-000696-speaking-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "notes": "Chess-team teammate location is distinct from family, work and birthday contexts. Bilingual goal/opening are equivalent and elicit person + 在 + 印度. The response/correction is designated post-submission-only and completion is rehearsal_only. The 是在 example is properly qualified as outside this neutral form rather than universally ungrammatical. All main/Chinese-field tokens inspected."
+    },
+    {
+      "asset_id": "a-000696-writing-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "minor_findings": [
+        {
+          "evidence": "我们 is a grammatical subject here but is glossed “us”.",
+          "field": "tokens.a-000696-writing-001-t11.gloss",
+          "proposed_action": "Use “we” as the contextual subject gloss.",
+          "severity": "minor"
+        }
+      ],
+      "notes": "Birthday video-call recommendation is a materially distinct situation. Bilingual task requires two sentences, states the location target and explicitly requires that location as the reason. Reference gives a coherent reason and exactly two sentences. Content and target-use scores are explicitly independent; missing/thin reasons have specified content scores. Reference and feedback visibility are post-submission-only. All main/Chinese-field tokens inspected."
+    },
+    {
+      "asset_id": "a-000696-introduction-001",
+      "blocking_findings": [],
+      "decision": "pass",
+      "notes": "Mother location example teaches country-name 印度 as one whole target with source-exact Yin4 du4, and the location construction is natural and equivalent bilingually. Present location is kept distinct from nationality/origin/language. Person and 在 scaffolds are supplied; no receptive person-location answer or productive reference is disclosed by the introduction. All contextual annotations inspected."
+    }
+  ],
+  "flag_dispositions": [],
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "reasoning_effort": "high",
+  "requested_model": "gpt-6.1-sol",
+  "resolved_flag_ids": [],
+  "reveal_sha256": "7bd65df6c7bcc8b683ebfa99c3f98284d448ae4731e0cb0f611082ae7e67c6bb",
+  "review_notes": [
+    "Inspected objective, five complete assets, every main-text token and every Chinese-field contextual annotation. Selected source row 印度 印度 [Yin4 du4] /India/ supports country meaning and exact capitalization/tones. Offsets, token surfaces and evidence slices verified. Four material situations: family mother location; colleagues work locations (shared receptive family); chess-team teammate location; birthday video-call recommendation. Shared location construction does not itself collapse those situations.",
+    "Starter sample only. Written metadata was reviewed; audio and renderer enforcement were not independently observed."
+  ],
+  "reviewed_at": "2026-11-19T08:44:19.326976+00:00",
+  "reviewer_identity": "AUD-696-v2",
+  "scope": "starter_sample"
+}

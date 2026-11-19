@@ -1,0 +1,101 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-687-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T07:51:15.870725+00:00",
+  "reveal_sha256": "7c2fee44cf25ba2cdc61dca09f1fff2cc2dce6702f07e4388ca40944398c0c45",
+  "bindings": {
+    "a-000687-introduction-001": {
+      "content_sha256": "0f78dcd0cdebe563afa60f5953c44b777d64b029c5e4b70fcf424f285c3b6b5c",
+      "revision": 1
+    },
+    "a-000687-listening-001": {
+      "content_sha256": "e7636afbd84507e7bf80fb56b9ef3ef7f1e39ec40bcc09fb5379b9dc3ad2f9b2",
+      "revision": 1
+    },
+    "a-000687-reading-001": {
+      "content_sha256": "954ba59c8ee3359d5504e44c873ab7204644ca11dc2fa33c3ea1b97572a0ae9b",
+      "revision": 1
+    },
+    "a-000687-speaking-001": {
+      "content_sha256": "b7aca715762c9b5403665fa4ac1cb3965c0d237b76fea4ab0d0a1894099d939d",
+      "revision": 1
+    },
+    "a-000687-writing-001": {
+      "content_sha256": "4324f8bb13d1163b955ebc642a15e9e84113f3e0a504d4f346753145dafbbc82",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000687-listening-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "text; payload.questions[0].prompt/options/target_dependent",
+          "evidence": "The content after the colon is the explicit event announcement 下个月有读书活动. Option A labels it 活动的新情况; B requires an individual proposed method and C a question to answer, neither present in the passage.",
+          "finding": "A is uniquely defensible and matches the saved independent answer, but the question can be solved by classifying the supplied event assertion as information. The target noun is not needed to distinguish the choices. This is a concrete context shortcut, not an exact-target answer-copying issue.",
+          "proposed_action": "Revise the assessment so the distinction actually tested depends on the selected news meaning of 消息, with plausible alternatives that cannot be rejected merely from the announcement being a declarative event statement; retain recoverable news content and regenerate/re-audit both paired records."
+        }
+      ],
+      "notes": [
+        "Main-text and Chinese-field annotations inspected; selected xiao1 xi5 news reading, translation, A key, and evidence span are otherwise consistent. Listening and reading intentionally share one family."
+      ]
+    },
+    {
+      "asset_id": "a-000687-reading-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "text; payload.questions[0].prompt/options/target_dependent",
+          "evidence": "The content after the colon is the explicit event announcement 下个月有读书活动. Option A labels it 活动的新情况; B requires an individual proposed method and C a question to answer, neither present in the passage.",
+          "finding": "A is uniquely defensible and matches the saved independent answer, but the question can be solved by classifying the supplied event assertion as information. The target noun is not needed to distinguish the choices. This is a concrete context shortcut, not an exact-target answer-copying issue.",
+          "proposed_action": "Revise the assessment so the distinction actually tested depends on the selected news meaning of 消息, with plausible alternatives that cannot be rejected merely from the announcement being a declarative event statement; retain recoverable news content and regenerate/re-audit both paired records."
+        }
+      ],
+      "notes": [
+        "Main-text and Chinese-field annotations inspected; selected xiao1 xi5 news reading, translation, A key, and evidence span are otherwise consistent. Listening and reading intentionally share one family."
+      ]
+    },
+    {
+      "asset_id": "a-000687-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "field": "field_annotations: instructions.zh token 看; payload.scenario.zh token 和",
+          "evidence": "看例句 is annotated 看 = watch; 你和同学说话 is annotated 和 = and.",
+          "finding": "These glosses do not select the local contextual senses: looking at/reading an example and talking with a classmate.",
+          "proposed_action": "Change the contextual glosses to read/look at and with, respectively."
+        }
+      ],
+      "notes": [
+        "School classroom relocation is separate from the airport, library, and park situations. The response and classifier correction are post_submission_only; the learner-facing opening does not supply the target construction verbatim. Main text, selected reading, scenario, and English/Chinese openings are acceptable."
+      ]
+    },
+    {
+      "asset_id": "a-000687-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Park-gate news task is self-contained and materially separate. Reference and feedback are post_submission_only. A reason for telling the friend is explicitly required; the example supplies the evening walk as that reason. Content and target-use scores are independent with missing/thin reason handling. Main-text and Chinese-field annotations inspected; selected meaning, reading, and translation are acceptable."
+      ]
+    },
+    {
+      "asset_id": "a-000687-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Airport delay introduction is materially separate from the library, classroom, and park situations and reveals no later answers. The selected news meaning and neutral-syllable xiao1 xi5 reading are natural and source-consistent. Main text and Chinese-field contextual annotations inspected."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_dispositions": [],
+  "notes": [
+    "Independent blind answers saved before coordinator reveal. All five revealed records, objective, main-text annotations, and Chinese-field annotations were inspected. This is a starter sample written-content audit; it makes no human, full-bank, audio, or renderer approval claim."
+  ]
+}

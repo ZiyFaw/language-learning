@@ -1,0 +1,128 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-694-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T08:16:52.900835+00:00",
+  "reveal_sha256": "07396c3621a16522923a15c46611d307ff59b7e96c15454f08a52fd7c4cbab88",
+  "bindings": {
+    "a-000694-introduction-001": {
+      "content_sha256": "a6db222e20eda2659ba8636a885712b3713522cd22da905f09719257d9b1b417",
+      "revision": 1
+    },
+    "a-000694-listening-001": {
+      "content_sha256": "e4ed8e83933ef7fe177841d75a7119194b8db9ed96b5dec91a1364477a2e15f2",
+      "revision": 1
+    },
+    "a-000694-reading-001": {
+      "content_sha256": "cc20dd25b3832cb045a70a6656bd00c8d66b2b5d178ff34f81aeef90ab6d82f9",
+      "revision": 1
+    },
+    "a-000694-speaking-001": {
+      "content_sha256": "e8d65ea39e4f9b1e72507b72db6071d63b738aefd83f6d43b4404b34b1a58876",
+      "revision": 1
+    },
+    "a-000694-writing-001": {
+      "content_sha256": "4d41d2ed431c2601289eda8a8c9617be0bb17403dc200ff3f1fb7aebe6de728c",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "2216c887296e8cf11840b1926752692cd552574d8c11e465c8c0a5aa51dee2f4",
+  "decisions": [
+    {
+      "asset_id": "a-000694-listening-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].options[2].text",
+          "evidence": "C is 博物馆经过那里。 / The museum passes by there. In this ordinary museum-building introduction, a museum does not travel past a riverside spot. No mobile museum context makes this interpretation plausible.",
+          "proposed_action": "Replace C with a natural, contextually plausible incorrect interpretation that a learner must distinguish from the fixed-location meaning of 位于, and update bilingual wording and Chinese-field annotations together."
+        }
+      ],
+      "minor_findings": [
+        {
+          "field": "payload.questions[0].options[1].text",
+          "evidence": "博物馆搬到那里。 is aspectually unmarked relocation wording; it does not by itself assert completed relocation, but it also does not explicitly encode the ongoing event asserted by English is moving there.",
+          "proposed_action": "Align the relocation option explicitly in both languages when revising the distractors; for example use matching future relocation wording 博物馆将搬到那里。 / The museum will move there."
+        }
+      ],
+      "notes": [
+        "Independent blind answer A agrees with the unique key and exact evidence 博物馆位于河边 at [14,21). The passage and translation naturally express fixed location; wei4 yu2 and the main-text and Chinese-field contextual annotations are acceptable.",
+        "The stationary-building assumption makes C easy to eliminate. B can describe a museum relocating, so the flaw does not prove the entire question can be answered without target understanding. The remaining A/B distinction does concern fixed location versus relocation.",
+        "The introduction teaches a hospital in the city center and does not reveal this museum answer. Receptive exposure controls withhold translations, target glosses, answer, explanation and evidence before submission; renderer/audio enforcement is outside this starter sample audit."
+      ]
+    },
+    {
+      "asset_id": "a-000694-reading-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].options[2].text",
+          "evidence": "C is 博物馆经过那里。 / The museum passes by there. In this ordinary museum-building introduction, a museum does not travel past a riverside spot. No mobile museum context makes this interpretation plausible.",
+          "proposed_action": "Replace C with a natural, contextually plausible incorrect interpretation that a learner must distinguish from the fixed-location meaning of 位于, and update bilingual wording and Chinese-field annotations together."
+        }
+      ],
+      "minor_findings": [
+        {
+          "field": "payload.questions[0].options[1].text",
+          "evidence": "博物馆搬到那里。 is aspectually unmarked relocation wording; it does not by itself assert completed relocation, but it also does not explicitly encode the ongoing event asserted by English is moving there.",
+          "proposed_action": "Align the relocation option explicitly in both languages when revising the distractors; for example use matching future relocation wording 博物馆将搬到那里。 / The museum will move there."
+        }
+      ],
+      "notes": [
+        "Independent blind answer A agrees with the unique key and exact evidence 博物馆位于河边 at [14,21). The passage and translation naturally express fixed location; wei4 yu2 and the main-text and Chinese-field contextual annotations are acceptable.",
+        "The stationary-building assumption makes C easy to eliminate. B can describe a museum relocating, so the flaw does not prove the entire question can be answered without target understanding. The remaining A/B distinction does concern fixed location versus relocation.",
+        "The introduction teaches a hospital in the city center and does not reveal this museum answer. Receptive exposure controls withhold translations, target glosses, answer, explanation and evidence before submission; renderer/audio enforcement is outside this starter sample audit."
+      ]
+    },
+    {
+      "asset_id": "a-000694-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The station south of the park is a natural concrete location noun phrase in the taught 位于 frame; the intended construction, wei4 yu2 reading, English equivalent and all main-text/Chinese-field annotations are acceptable.",
+        "The scenario supplies content without a completed target answer. The example and corrected common error are post-submission only, and rehearsal_only accurately limits the completion claim. This record is self-contained."
+      ]
+    },
+    {
+      "asset_id": "a-000694-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The inn at the foot of the mountain with a quiet-location recommendation is natural and bilingually equivalent. Main-text and Chinese-field annotations, including lu:3 guan3 and wei4 yu2, are acceptable.",
+        "The task requires two sentences and a clear reason using 因为. The reference response supplies that reason and is post-submission only. Content scoring explicitly handles missing/thin reasons separately from target-use scoring; no additional completion gate is needed."
+      ]
+    },
+    {
+      "asset_id": "a-000694-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The hospital example naturally realizes the selected literal fixed-location construction. Its meaning, wei4 yu2 reading, bilingual example and all contextual annotations are acceptable. The direct-complement guidance correctly avoids adding 是 or 在 in this frame.",
+        "This introduction teaches the construction without giving away the museum, station or inn task answers."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [
+    "LEAD-694-listening-distractor-plausibility",
+    "LEAD-694-reading-distractor-plausibility"
+  ],
+  "flag_dispositions": [
+    {
+      "flag_id": "LEAD-694-listening-distractor-plausibility",
+      "disposition": "confirmed_blocking_in_part",
+      "details": "Confirmed the implausible passes-by museum distractor as blocking. The stationary-building assumption eliminates C, but relocation B remains possible, so no claim of a complete target-free shortcut is made. Aspectual unmarkedness of 搬到那里 is a minor English/Chinese precision issue, not proof of completed relocation or a separate blocker."
+    },
+    {
+      "flag_id": "LEAD-694-reading-distractor-plausibility",
+      "disposition": "confirmed_blocking_in_part",
+      "details": "Confirmed the implausible passes-by museum distractor as blocking. The stationary-building assumption eliminates C, but relocation B remains possible, so no claim of a complete target-free shortcut is made. Aspectual unmarkedness of 搬到那里 is a minor English/Chinese precision issue, not proof of completed relocation or a separate blocker."
+    }
+  ],
+  "cross_record_notes": [
+    "All five records, the objective, main-text annotations and every Chinese-field annotation were inspected.",
+    "Four materially distinct situations are present: hospital/city-center introduction, museum/riverside visitor information (shared listening/reading family), station/park orientation for a friend, and inn/mountain-foot recommendation. Reusing the lexical location action across these stories is not itself family reuse.",
+    "This is a bounded independent starter sample review; it does not provide full-bank, human, audio or renderer approval."
+  ]
+}

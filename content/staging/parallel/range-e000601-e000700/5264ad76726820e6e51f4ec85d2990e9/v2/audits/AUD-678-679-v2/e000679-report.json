@@ -1,0 +1,75 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-678-679-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T07:20:04.319221+00:00",
+  "reveal_sha256": "0e3feffe99ef2a4cf169ebd93a453b8f0e0e2b9e1b7a0ebaf174ffbde1bfadeb",
+  "bindings": {
+    "a-000679-introduction-001": {
+      "content_sha256": "88a89fc1e10e4bbd3592111f1baf305d19b564aeaf605a9a54b1318b978ac6c4",
+      "revision": 1
+    },
+    "a-000679-listening-001": {
+      "content_sha256": "c4341fbd55a78d659500199f28b83c39d1296fe5f97f1d36c42db5d6af4ee1bf",
+      "revision": 1
+    },
+    "a-000679-reading-001": {
+      "content_sha256": "7c3473384a891b96ed5edc47f58cf0f1c6f1e3c1e16a614b1d9ed95e55db7975",
+      "revision": 1
+    },
+    "a-000679-speaking-001": {
+      "content_sha256": "81fe5815940be4a44193f8c167d4ccf7fdf4fd4c6689092d51dea6fe2b027706",
+      "revision": 1
+    },
+    "a-000679-writing-001": {
+      "content_sha256": "8046bb333bbdfae4d6a68a891f5d85c92278f145128935309af29e9224df4ed5",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000679-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "B is uniquely supported by 三场足球比赛; the numeral counts distinct soccer matches, not athletes or points. The question checks interpretation of the selected numeral + 场 + sporting 比赛 construction. The fact that the noun also identifies the counted entity is not alone a blocker for this classifier construction."
+      ]
+    },
+    {
+      "asset_id": "a-000679-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "B is uniquely supported by 三场足球比赛; the numeral counts distinct soccer matches, not athletes or points. The question checks interpretation of the selected numeral + 场 + sporting 比赛 construction. The fact that the noun also identifies the counted entity is not alone a blocker for this classifier construction."
+      ]
+    },
+    {
+      "asset_id": "a-000679-speaking-001",
+      "decision": "pass",
+      "blocking_findings": []
+    },
+    {
+      "asset_id": "a-000679-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        "instructions.en/zh ask for two sentences (写两句), but payload.reference_response/text use one sentence joined by 因为. Align the requested sentence count with the reference, or split the claim and reason into two sentences. Required reason and separate content/target-use scoring are otherwise clear."
+      ]
+    },
+    {
+      "asset_id": "a-000679-introduction-001",
+      "decision": "pass",
+      "blocking_findings": []
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_dispositions": [],
+  "notes": [
+    "Reviewed all five written records, objective, main-text tokens and Chinese-field contextual annotations. Target readings and selected meanings match the pinned objective; bilingual scenarios, openings, explanations and translations are materially equivalent.",
+    "Four situations are materially distinct: introduction, shared listening/reading story, speaking interaction and writing task. Reuse of the lexical construction itself is not family reuse. Introductory examples do not reproduce the receptive story or productive response.",
+    "Speaking examples/corrections are marked post_submission_only; writing references/feedback are likewise hidden until submission. Productive modules are self-contained, with writing reasons required and content scored separately from target usage. This is starter sample review only, with no audio, renderer, human or full-bank approval."
+  ]
+}

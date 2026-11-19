@@ -1,0 +1,96 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-667-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T06:43:35.626986+00:00",
+  "reveal_sha256": "72e6f71d738c03341322ac2cf65b98a1f6f145638ae20aa3e982dd1ac02ec667",
+  "bindings": {
+    "a-000667-introduction-001": {
+      "content_sha256": "3f6e54decc1ee1f49acb753d7e4e60158107936785957b020f7fc2c6503148f7",
+      "revision": 1
+    },
+    "a-000667-listening-001": {
+      "content_sha256": "ccc193cc1bd9b5e6e5397d71d0e8ffdb0bc13e018c65b727d4c8534a7d6289d5",
+      "revision": 1
+    },
+    "a-000667-reading-001": {
+      "content_sha256": "a628aecd26ec706a34d7d32a20ccc2d8a6bc2f2f1154f00ccd9ce47a5f85c97a",
+      "revision": 1
+    },
+    "a-000667-speaking-001": {
+      "content_sha256": "411015085c3541b8ad23f61b7e8ba91efeca52525d4c4ee9a06620c668131882",
+      "revision": 1
+    },
+    "a-000667-writing-001": {
+      "content_sha256": "b01baa6e246b525fdddb0f642560524a6f3d17f6fdfd9b5a815f81a730cfa077",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000667-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "field": "payload.questions[0].options[0].text.zh",
+          "evidence": "栽种的一处地面。",
+          "finding": "The intended area-of-ground meaning is clear and equivalent to English, but 栽种的 modifies 地面 awkwardly in this answer fragment.",
+          "proposed_action": "Prefer 用于栽种的一处地面。 or 供栽种的一块地面。 while preserving the contrast with soil material and ownership."
+        }
+      ],
+      "notes": [
+        "Independent blind choice A matches the unique defensible key: 这块土地用来种菜 denotes the physical cultivation plot; neither soil as material nor ownership is asserted. The question tests the selected referent rather than copying the target into an answer option.",
+        "The evidence span matches its quote. Main text, translation, numbered pinyin, and all Chinese-field contextual annotations were inspected. Assessment exposure explicitly withholds translation, target gloss, answer-equivalent scaffolds, key and explanation until submission; this is written metadata, not renderer or audio approval."
+      ]
+    },
+    {
+      "asset_id": "a-000667-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "minor_findings": [
+        {
+          "field": "payload.questions[0].options[0].text.zh",
+          "evidence": "栽种的一处地面。",
+          "finding": "The intended area-of-ground meaning is clear and equivalent to English, but 栽种的 modifies 地面 awkwardly in this answer fragment.",
+          "proposed_action": "Prefer 用于栽种的一处地面。 or 供栽种的一块地面。 while preserving the contrast with soil material and ownership."
+        }
+      ],
+      "notes": [
+        "Independent blind choice A matches the unique defensible key: 这块土地用来种菜 denotes the physical cultivation plot; neither soil as material nor ownership is asserted. The question tests the selected referent rather than copying the target into an answer option.",
+        "The evidence span matches its quote. Main text, translation, numbered pinyin, and all Chinese-field contextual annotations were inspected. Assessment exposure explicitly withholds translation, target gloss, answer-equivalent scaffolds, key and explanation until submission; this is written metadata, not renderer or audio approval."
+      ]
+    },
+    {
+      "asset_id": "a-000667-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The farm/new-colleague introduction is self-contained and materially distinct from the grandfather, school-visit and community-garden settings. The example uses the concrete plot meaning with tu3 di4 and natural 用来种菜.",
+        "Example and correction are marked post_submission_only; the word-order error and correction, main tokens, and all Chinese-field annotations were inspected. Rehearsal-only completion does not imply spoken performance approval."
+      ]
+    },
+    {
+      "asset_id": "a-000667-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The community choosing a vegetable-garden site near a tap supplies a self-contained recommendation and reason task. Chinese/English instructions, expectations and reference match; the reason coherently supports choosing this plot.",
+        "Reason is required, missing reason receives content 0, thin reason content 1, and target usage is independently scored. Reference and feedback are post_submission_only. Main-text and all Chinese-field annotations were inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000667-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The introduction accurately bounds 土地 tu3 di4 to the physical cultivation plot rather than soil material, ownership or the separate local-god reading. The grandfather-home example is natural and its bilingual text and contextual annotations agree.",
+        "The grandfather, school-visit, farm orientation and community-garden recommendation form four distinct situations; listening/reading intentionally share the school family. Repetition of the bounded cultivation construction across these stories does not itself establish family reuse. The introduction teaches that construction without leaking the school narrative or the community reason."
+      ]
+    }
+  ],
+  "resolved_flag_ids": []
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-666-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T06:45:54.811999+00:00",
+  "reveal_sha256": "0fe48c542da7dbba348fcb9c0d6b80d747f6835b969020908b6fcaf1926793a0",
+  "bindings": {
+    "a-000666-introduction-001": {
+      "content_sha256": "d8dc734f18354c9eed9389a1809a4de62a25122550d682274994a214f587a331",
+      "revision": 1
+    },
+    "a-000666-listening-001": {
+      "content_sha256": "8b6da62265dd3b6aafa98b292c3dc4c013e836360e9cb424a978e4b608bc8502",
+      "revision": 1
+    },
+    "a-000666-reading-001": {
+      "content_sha256": "66f76b4f4c72fe27fe700636e3d6899e54a4a4e61960eb55790e62e7c3def9db",
+      "revision": 1
+    },
+    "a-000666-speaking-001": {
+      "content_sha256": "ec5ddbc9ff90ef71f6323a4e25d9459ea1c7e1d062631da74dfafcc0c689ec6e",
+      "revision": 1
+    },
+    "a-000666-writing-001": {
+      "content_sha256": "7f16272d5710bfe682b454ae30457b8776dc355045288d5004285bb95248a245",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "4d5d021a57df0496b2ed6094aeb21e0d41b7e19f1238b7f6dbdf905de7aa1138",
+  "decisions": [
+    {
+      "asset_id": "a-000666-listening-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].prompt, options and target_dependent",
+          "evidence": "The prompt already states that the objects share an aspect (哪一点相同 / which aspect ... share). All three choices assert sameness and differ only in color, size or price. In the assistant sentence, recognizing the supporting noun 颜色 identifies A; no choice distinguishes the target meaning of 同样 from a different color relation. The separate price mention does not repair this shortcut because it is outside the assistant statement.",
+          "proposed_action": "Replace q1 with a question and plausible alternatives that require interpreting the shared-color relation expressed by 同样, without giving that relation away in the prompt. Keep a unique evidence-supported key and conduct a fresh blind recheck."
+        }
+      ],
+      "notes": [
+        "Blind independent answer A matches the key; evidence quote and span support it, but unique correctness alone does not establish target dependence.",
+        "Passage, translations, target tong2 yang4 reading and contextual main-text/Chinese-field annotations are sound for the selected narrow attributive objective. Withholding target/answer-equivalent assistance is specified; audio and renderer behavior were not inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000666-reading-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].prompt, options and target_dependent",
+          "evidence": "The prompt already states that the objects share an aspect (哪一点相同 / which aspect ... share). All three choices assert sameness and differ only in color, size or price. In the assistant sentence, recognizing the supporting noun 颜色 identifies A; no choice distinguishes the target meaning of 同样 from a different color relation. The separate price mention does not repair this shortcut because it is outside the assistant statement.",
+          "proposed_action": "Replace q1 with a question and plausible alternatives that require interpreting the shared-color relation expressed by 同样, without giving that relation away in the prompt. Keep a unique evidence-supported key and conduct a fresh blind recheck."
+        }
+      ],
+      "notes": [
+        "Blind independent answer A matches the key; evidence quote and span support it, but unique correctness alone does not establish target dependence.",
+        "Passage, translations, target tong2 yang4 reading and contextual main-text/Chinese-field annotations are sound for the selected narrow attributive objective. Withholding target/answer-equivalent assistance is specified; audio and renderer behavior were not inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000666-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Self-contained art-class situation explicitly supplies red poster and flag; learner must produce the selected comparison using 同样的颜色. Chinese/English prompts, main-text and Chinese-field pinyin/glosses are appropriate.",
+        "Example and correction are governed by post_submission_only visibility; the correction preserves the selected 的 construction. Rehearsal-only completion makes no conversation-completion claim."
+      ]
+    },
+    {
+      "asset_id": "a-000666-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Self-contained performance-costume task supplies two blue garments and requires a reason for wearing them together. The reference comparison and reason are natural and bilingual equivalents; contextual annotations fit their fields.",
+        "Content and target-use scores are explicitly independent, missing reason receives content 0, thin reason content 1, and coherent alternative reasons are permitted. Reference and feedback visibility are post-submission."
+      ]
+    },
+    {
+      "asset_id": "a-000666-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Cup-and-plate example and explanations correctly teach the selected same-color attributive use, with tong2 yang4 and contextual Chinese annotations. The example does not disclose the assessed hat-and-scarf situation.",
+        "Four situations are materially distinct: cup/plate introduction, winter shopping listening/reading, art-class reporting speaking, and performance costume choice writing. Shared comparison construction is appropriate to the narrow objective; listening and reading intentionally share a family."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [
+    {
+      "flag_id": "LEAD-666-listening-target-dependency",
+      "disposition": "confirmed_blocking",
+      "rationale": "Prompt supplies sameness and choices test only supporting property-noun recognition; target meaning is unnecessary to distinguish the answer."
+    },
+    {
+      "flag_id": "LEAD-666-reading-target-dependency",
+      "disposition": "confirmed_blocking",
+      "rationale": "Prompt supplies sameness and choices test only supporting property-noun recognition; target meaning is unnecessary to distinguish the answer."
+    }
+  ]
+}
