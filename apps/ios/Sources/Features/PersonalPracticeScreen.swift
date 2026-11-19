@@ -472,6 +472,11 @@ private struct PersonalExerciseAttempt: Codable {
     var needsReview: Bool?
     var reviewedAt: Date?
     var savedToHistory = false
+
+    private enum CodingKeys: String, CodingKey {
+        case operationID = "operationId"
+        case answer, response, recordingFilename, result, needsReview, reviewedAt, savedToHistory
+    }
 }
 
 private struct PersonalExerciseView: View {
@@ -743,6 +748,9 @@ private struct PersonalExerciseView: View {
             if attempt.needsReview != nil && !attempt.savedToHistory { saveHistory() }
         } catch {
             loaded = false
+            attempt = .init()
+            recording = nil
+            played = false
             failure = "Your saved exercise could not be restored. \(error.localizedDescription)"
         }
     }
