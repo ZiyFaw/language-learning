@@ -55,6 +55,8 @@ jobs:
           uv run python -m compileall -q packages services
           uv run python scripts/generate_contracts.py
           git diff --exit-code -- contracts apps/ios/Generated
+      - name: Verify the bundled personal practice pack
+        run: uv run python scripts/content/build_personal_pack.py --check
       - name: Migrate fresh database
         run: uv run alembic -c services/api/alembic.ini upgrade head
       - name: Verify migration upgrade repeat
@@ -78,7 +80,6 @@ jobs:
       AI_PROVIDER: mock
       DATABASE_URL: postgresql+psycopg://learner@127.0.0.1:55433/language_learning
       UV_CACHE_DIR: /tmp/uv-cache-ios
-      LL_UI_BACKEND: '1'
       ENABLE_STRUCTURAL_AUDIO: 'true'
       DEV_STARTER_CONTENT: 'true'
     steps:
@@ -87,8 +88,6 @@ jobs:
         with:
           python-version: '3.12.10'
       - run: python -m pip install uv==0.7.8
-      - name: Start isolated PostgreSQL and mock-provider backend
-        run: bash scripts/ops/start_ui_backend.sh
       - name: Select Xcode 16.4
         run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
       - name: Record native toolchain and simulator inventory
@@ -113,16 +112,46 @@ jobs:
             -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath /tmp/language-learning-iphone-derived \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' build
-      - name: Build and test simulator
+      - name: Build unsigned iPhone Release app
+        run: |
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath /tmp/language-learning-iphone-derived \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' build
+      - name: Verify personal practice resources in the Release app
+        run: |
+          app=/tmp/language-learning-iphone-derived/Build/Products/Release-iphoneos/LanguageLearning.app
+          cmp apps/ios/Resources/PersonalStarter/catalog.json "$app/PersonalStarter/catalog.json"
+          cmp apps/ios/Resources/PersonalStarter/NOTICE.md "$app/PersonalStarter/NOTICE.md"
+          diff -r content/dev_starter/audio "$app/audio"
+      - name: Test personal practice without backend services
         run: |
           destination=$(python3 scripts/ops/ios_destination.py)
-          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -destination "$destination" -derivedDataPath /tmp/language-learning-derived -resultBundlePath /tmp/LanguageLearning.xcresult CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES DEVELOPMENT_TEAM='' test
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
+            -destination "$destination" -derivedDataPath /tmp/language-learning-derived \
+            -resultBundlePath /tmp/PersonalPractice.xcresult \
+            -only-testing:LanguageLearningUITests/PersonalPracticeJourneys \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES DEVELOPMENT_TEAM='' test
+      - name: Start isolated PostgreSQL and mock-provider backend
+        run: bash scripts/ops/start_ui_backend.sh
+      - name: Test unit and connected simulator suites
+        env:
+          LL_UI_BACKEND: '1'
+        run: |
+          destination=$(python3 scripts/ops/ios_destination.py)
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
+            -destination "$destination" -derivedDataPath /tmp/language-learning-derived \
+            -resultBundlePath /tmp/LanguageLearning.xcresult \
+            -skip-testing:LanguageLearningUITests/PersonalPracticeJourneys \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES DEVELOPMENT_TEAM='' test
       - name: Print native test result summary
         if: always()
         run: |
-          if [ -d /tmp/LanguageLearning.xcresult ]; then
-            xcrun xcresulttool get test-results summary --path /tmp/LanguageLearning.xcresult
-          fi
+          for result in /tmp/PersonalPractice.xcresult /tmp/LanguageLearning.xcresult; do
+            if [ -d "$result" ]; then
+              xcrun xcresulttool get test-results summary --path "$result"
+            fi
+          done
       - name: Stop isolated UI test services
         if: always()
         run: bash scripts/ops/stop_ui_backend.sh
@@ -131,7 +160,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ios-test-results
-          path: /tmp/LanguageLearning.xcresult
+          path: |
+            /tmp/PersonalPractice.xcresult
+            /tmp/LanguageLearning.xcresult
   admin:
     runs-on: ubuntu-24.04
     steps:
