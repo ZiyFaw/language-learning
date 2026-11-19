@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-19T05:59:56.971045+00:00",
+  "as_of": "2026-11-19T06:02:35.144392+00:00",
   "inherited_queue": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/improvement-queue.json",
   "inherited_blockers": [
     "e000606 exhausted repair",
@@ -7,6 +7,172 @@
     "e000618 central report precedence"
   ],
   "items": [
+    {
+      "issue_id": "blocking-AUD-656-v2-a-000656-listening-001-1",
+      "severity": "blocking",
+      "status": "open_editorial",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "finding_id": "AUD-656-listening-target-meaning-bypass",
+        "field": "payload.questions[0].options[1].text",
+        "evidence": "The passage says 我想提高我的汉语水平, while option B is 提高。 / Improve. The question asks what Xiao Lin wants to happen to his proficiency.",
+        "finding": "Option B repeats the exact target and supplies its English meaning. Literal matching selects B without understanding the selected meaning of 提高. In this question the bilingual option is also answer-equivalent target-gloss exposure before submission, contrary to assessment_exposure.required_attempt.",
+        "repair": "Replace the answer options with outcome paraphrases that do not repeat 提高 or supply its direct bilingual gloss, preserving a single key that requires interpreting the passage target. Recheck the revised item in a fresh blind audit."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-listening-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "flag_id": "AUTH-656-listening-contextual-gloss",
+        "field": "tokens[38].gloss; glossed_exceptions for 没有",
+        "finding": "In 今天没有上课, 没有 negates attendance; have not is relevant but do not have is an irrelevant possession alternative. Narrow to did not / have not (attended). This distractor-sentence gloss does not change the target meaning or key.",
+        "disposition": "minor"
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-listening-001-2",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "text: 上个月我买很多书",
+        "finding": "The past time is clear, but 上个月我买了很多书 is a more natural completed-event narrative model. This does not affect interpretation of the target clause."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-listening-001-3",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-listening-001",
+      "content_sha256": "ce822f48f56c1ed3b5d05db9c9298e9a174c744f50dfa490e9aa9390fb242858",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "field_annotations payload.questions[0].explanation.zh 表示",
+        "finding": "表示 is used as means/indicates here; express is a less precise contextual gloss."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "blocking-AUD-656-v2-a-000656-reading-001-1",
+      "severity": "blocking",
+      "status": "open_editorial",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "finding_id": "AUD-656-reading-target-meaning-bypass",
+        "field": "payload.questions[0].options[1].text",
+        "evidence": "The passage says 我想提高我的汉语水平, while option B is 提高。 / Improve. The question asks what Xiao Lin wants to happen to his proficiency.",
+        "finding": "Option B repeats the exact target and supplies its English meaning. Literal matching selects B without understanding the selected meaning of 提高. In this question the bilingual option is also answer-equivalent target-gloss exposure before submission, contrary to assessment_exposure.required_attempt.",
+        "repair": "Replace the answer options with outcome paraphrases that do not repeat 提高 or supply its direct bilingual gloss, preserving a single key that requires interpreting the passage target. Recheck the revised item in a fresh blind audit."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-reading-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "flag_id": "AUTH-656-reading-contextual-gloss",
+        "field": "tokens[38].gloss; glossed_exceptions for 没有",
+        "finding": "In 今天没有上课, 没有 negates attendance; have not is relevant but do not have is an irrelevant possession alternative. Narrow to did not / have not (attended). This distractor-sentence gloss does not change the target meaning or key.",
+        "disposition": "minor"
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-reading-001-2",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "text: 上个月我买很多书",
+        "finding": "The past time is clear, but 上个月我买了很多书 is a more natural completed-event narrative model. This does not affect interpretation of the target clause."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-reading-001-3",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-reading-001",
+      "content_sha256": "5865556497174be38ab68628cc7471e7870fc29cee31609ebadf930a246fe743",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "field_annotations payload.questions[0].explanation.zh 表示",
+        "finding": "表示 is used as means/indicates here; express is a less precise contextual gloss."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-speaking-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-speaking-001",
+      "content_sha256": "36f5711abe830c3911b173b33335d40ba338ca5cc319ec459d15f7a8829fecd1",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "field_annotations payload.scenario.zh 谈话",
+        "finding": "谈话 functions as a verb in 你第一次和中文老师谈话; talk or converse is a more precise contextual gloss than the noun conversation."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-writing-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-writing-001",
+      "content_sha256": "1264785985de7abaf113783c10426672ffab46c00daede1078e5768233694747",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "flag_id": "AUTH-656-writing-contextual-gloss",
+        "field": "field_annotations payload.task.zh 建议 at [4,6)",
+        "finding": "建议 is the nominal object of 写 in 给朋友写建议. Replace suggest with suggestion/advice/recommendation. The bilingual task and surrounding phrase make the requested activity recoverable; this does not compromise target usage or scoring.",
+        "disposition": "minor"
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-656-v2-a-000656-writing-001-2",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000656-writing-001",
+      "content_sha256": "1264785985de7abaf113783c10426672ffab46c00daede1078e5768233694747",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-656-v2/e000656-report.json",
+      "finding": {
+        "field": "payload.expectations.zh",
+        "finding": "说录音练习的帮助 is awkward; 说明录音练习有什么帮助 would be more idiomatic. The intended request remains clear."
+      },
+      "next_action": "Bounded revision and independent affected recheck; preserve original evidence."
+    },
     {
       "issue_id": "minor-AUD-657-v2-a-000657-listening-001-1",
       "severity": "minor",

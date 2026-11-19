@@ -533,6 +533,29 @@
       "job_id": "AUD-656-v2",
       "state": "revealed_review",
       "agent": "/root/audit_656"
+    },
+    {
+      "at": "2026-11-19T06:02:07.246130+00:00",
+      "job_id": "AUD-656-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000656",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T06:02:11.629475+00:00",
+      "job_id": "AUD-656-v2",
+      "state": "blocking_finding",
+      "agent": "/root/audit_656"
+    },
+    {
+      "at": "2026-11-19T06:02:35.108543+00:00",
+      "job_id": "REPAIR-656-v2",
+      "state": "repair",
+      "agent": "/root/repair_656"
     }
   ],
   "jobs": [
@@ -631,8 +654,18 @@
       "actual_model": null,
       "reasoning_effort": "high",
       "started_at": "2026-11-19T05:58:58.639617+00:00",
-      "state": "revealed_review",
-      "updated_at": "2026-11-19T05:59:24.305993+00:00"
+      "state": "blocking_finding",
+      "updated_at": "2026-11-19T06:02:11.629475+00:00"
+    },
+    {
+      "job_id": "REPAIR-656-v2",
+      "agent": "/root/repair_656",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T06:02:35.108543+00:00",
+      "state": "repair",
+      "updated_at": "2026-11-19T06:02:35.108543+00:00"
     }
   ]
 }
