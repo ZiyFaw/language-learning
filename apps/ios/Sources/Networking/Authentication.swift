@@ -49,11 +49,18 @@ enum Keychain {
     private var session:ASWebAuthenticationSession?
     private let refreshes=CredentialRefresh()
     private var sessionRevision=UUID()
+    private var active=true
+    private var transport=URLSession(configuration:.ephemeral)
+    deinit { transport.invalidateAndCancel() }
+    private func activate() {
+        if !active { transport=URLSession(configuration:.ephemeral);active=true }
+    }
     var account: String { Keychain.read()?.subject ?? "signed-out" }
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first(where: \.isKeyWindow) ?? ASPresentationAnchor()
     }
     func signIn() async throws {
+        activate()
         refreshes.invalidate()
         let revision=UUID();sessionRevision=revision
         guard let authorize=Bundle.main.object(forInfoDictionaryKey:"OIDCAuthorizeURL") as? String, authorize.hasPrefix("https://"),
@@ -75,6 +82,7 @@ enum Keychain {
             self.session?.prefersEphemeralWebBrowserSession=true
             if self.session?.start() != true { continuation.resume(throwing:URLError(.cannotConnectToHost)) }
         }
+        guard active,sessionRevision==revision else { throw CancellationError() }
         let query=URLComponents(url:callback,resolvingAgainstBaseURL:false)?.queryItems ?? []
         guard query.first(where:{$0.name=="state"})?.value==state, let code=query.first(where:{$0.name=="code"})?.value else { throw APIProblem(code:"invalid_login",message:"The sign-in response could not be verified.",retryable:false,status:401) }
         let tokens=try await exchange(["grant_type":"authorization_code","code":code,"code_verifier":verifier,"client_id":client,"redirect_uri":redirect],previous:nil)
@@ -83,10 +91,11 @@ enum Keychain {
         signedIn=true
     }
     private func exchange(_ fields:[String:String],previous:SessionTokens?) async throws -> SessionTokens {
+        guard active else { throw CancellationError() }
         guard let raw=Bundle.main.object(forInfoDictionaryKey:"OIDCTokenURL") as? String, let url=URL(string:raw),url.scheme=="https" else { throw URLError(.badURL) }
         var parts=URLComponents(); parts.queryItems=fields.map { URLQueryItem(name:$0.key,value:$0.value) }
         var request=URLRequest(url:url); request.httpMethod="POST"; request.setValue("application/x-www-form-urlencoded",forHTTPHeaderField:"Content-Type"); request.httpBody=parts.percentEncodedQuery?.data(using:.utf8)
-        let (data,response)=try await URLSession.shared.data(for:request)
+        let (data,response)=try await transport.data(for:request)
         guard (response as? HTTPURLResponse)?.statusCode==200 else { throw APIProblem(code:"login_expired",message:"Please sign in again.",retryable:false,status:401) }
         let result=try JSONDecoder().decode(JSON.self,from:data)
         guard let token=result["id_token"].string else { throw URLError(.cannotParseResponse) }
@@ -101,6 +110,7 @@ enum Keychain {
         return SessionTokens(subject:account,accessToken:token,refreshToken:result["refresh_token"].string ?? previous?.refreshToken,expiresAt:Date().addingTimeInterval(Double(result["expires_in"].int ?? 3600)))
     }
     func accessToken() async throws -> String {
+        guard active else { throw CancellationError() }
         guard let tokens=Keychain.read() else { throw APIProblem(code:"sign_in_required",message:"Sign in to synchronize your learning.",retryable:false,status:401) }
         if tokens.expiresAt.timeIntervalSinceNow < 60, let refresh=tokens.refreshToken,
            let client=Bundle.main.object(forInfoDictionaryKey:"OIDCClientID") as? String {
@@ -119,12 +129,13 @@ enum Keychain {
     #if DEBUG
     func useDevelopmentAccount(_ subject:String) throws {
         guard !subject.isEmpty, subject.allSatisfy({$0.isLetter || $0.isNumber || $0=="-"}) else { throw URLError(.userAuthenticationRequired) }
+        activate()
         refreshes.invalidate();sessionRevision=UUID()
         try Keychain.save(.init(subject:"development|"+subject,accessToken:"dev:\(subject)",expiresAt:Date().addingTimeInterval(86400)))
         signedIn=true
     }
     #endif
-    func suspend() { refreshes.invalidate();sessionRevision=UUID();session?.cancel();session=nil }
+    func suspend() { active=false;refreshes.invalidate();sessionRevision=UUID();session?.cancel();session=nil;transport.invalidateAndCancel() }
     func signOut() { suspend();Keychain.clear();signedIn=false }
 }
 private extension Data { var base64URL:String { base64EncodedString().replacingOccurrences(of:"+",with:"-").replacingOccurrences(of:"/",with:"_").replacingOccurrences(of:"=",with:"") } }

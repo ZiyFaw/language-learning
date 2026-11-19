@@ -74,8 +74,7 @@ import UserNotifications
             if usePersonal && personal == nil { personal = try PersonalPracticeModel() }
             if !usePersonal && model == nil { model = AppModel(local: try LocalStore()) }
             if usePersonal {
-                model?.api.stop()
-                model?.authentication.suspend()
+                model?.deactivate()
                 model = nil
                 UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["study-reminder"])
             }
