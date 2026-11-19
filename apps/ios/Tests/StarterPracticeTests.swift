@@ -3,10 +3,11 @@ import XCTest
 @testable import LanguageLearning
 
 final class StarterPracticeTests:XCTestCase {
-    func testMediaPathAcceptsOnlyDeliveredEntryIDs() throws {
+    func testMediaPathAcceptsSafeIDsBeyondTheFirstPack() throws {
         XCTAssertEqual(try StarterPresentation.path("e000601"),"/v1/dev/starter/e000601")
         XCTAssertEqual(try StarterPresentation.path("e000650"),"/v1/dev/starter/e000650")
-        for invalid in ["e000600","e000651","../e000601","e000601?x=1","e０００６０１"] {
+        XCTAssertEqual(try StarterPresentation.path("e000651"),"/v1/dev/starter/e000651")
+        for invalid in ["e00060","e0006501","../e000601","e000601?x=1","e０００６０１"] {
             XCTAssertThrowsError(try StarterPresentation.path(invalid))
         }
     }

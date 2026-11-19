@@ -13,6 +13,7 @@ import CryptoKit
     private var recorder:AVAudioRecorder?
     private var observers=[NSObjectProtocol]()
     private var timer:Timer?
+    private var recordingGeneration:UInt64=0
     private let speech=AVSpeechSynthesizer()
     override init() {
         super.init()
@@ -39,16 +40,19 @@ import CryptoKit
         let utterance=AVSpeechUtterance(string:text);utterance.voice=voice;utterance.rate=0.42
         speech.speak(utterance);return true
     }
-    func beginRecording(consent:Bool) async throws {
-        guard consent else { throw APIProblem(code:"consent_required",message:"Enable microphone and AI processing consent before recording.",retryable:false,status:403) }
+    func beginRecording(consent:Bool,account:String?=nil) async throws {
+        guard consent else { throw APIProblem(code:"consent_required",message:"Allow microphone recording before starting.",retryable:false,status:403) }
+        recordingGeneration &+= 1
+        let permissionGeneration=recordingGeneration
         let allowed=await AVAudioApplication.requestRecordPermission()
+        guard permissionGeneration==recordingGeneration,!Task.isCancelled else { throw CancellationError() }
         guard allowed else { state = .denied; throw APIProblem(code:"microphone_denied",message:"Microphone access is off. Enable it in iOS Settings; no failed attempt was recorded.",retryable:false,status:0) }
         guard UIApplication.shared.applicationState == .active else { throw APIProblem(code:"recording_interrupted",message:"Return to the app and resume practice before recording. No result was recorded.",retryable:true,status:0) }
         stopAll()
         let session=AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord,mode:.voiceChat,options:[.defaultToSpeaker,.allowBluetooth])
         try session.setActive(true)
-        let directory=try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings").appendingPathComponent(Self.accountFolder(Keychain.read()?.subject ?? "signed-out"))
+        let directory=try Self.recordingDirectory(account:account ?? Keychain.read()?.subject ?? "signed-out")
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true,attributes:[.protectionKey:FileProtectionType.complete])
         var values=URLResourceValues();values.isExcludedFromBackup=true;var excluded=directory;try excluded.setResourceValues(values)
         let url=directory.appendingPathComponent(UUID().uuidString+".m4a")
@@ -59,17 +63,19 @@ import CryptoKit
         timer=Timer.scheduledTimer(withTimeInterval:0.2,repeats:true) { [weak self] _ in Task { @MainActor in self?.elapsed=self?.recorder?.currentTime ?? 0 } }
     }
     func finishRecording() -> URL? {
-        recorder?.stop();timer?.invalidate();timer=nil
+        recorder?.stop();recorder=nil;timer?.invalidate();timer=nil
         state = .paused;try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
         return recordingURL
     }
     func interrupt() {
+        recordingGeneration &+= 1
         if state == .recording { _=finishRecording() }
         player?.pause();speech.stopSpeaking(at:.immediate);state = .interrupted
         // The conversation remains paused; this is never an incorrect response.
     }
     func stopAll() {
-        playbackFinished=false;recorder?.stop();timer?.invalidate();timer=nil;player?.stop();speech.stopSpeaking(at:.immediate);state = .idle
+        recordingGeneration &+= 1
+        playbackFinished=false;recorder?.stop();recorder=nil;timer?.invalidate();timer=nil;player?.stop();player=nil;speech.stopSpeaking(at:.immediate);state = .idle
         try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
     }
     func discardRecording(_ savedURL:URL?=nil) {
@@ -78,14 +84,37 @@ import CryptoKit
         if target==recordingURL { recordingURL=nil }
     }
     nonisolated func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool) {
-        Task { @MainActor in self.playbackFinished=flag;self.state = flag ? .idle : .failed("Audio playback did not finish. Retry without changing your result.") }
+        Task { @MainActor in
+            guard self.player === player else { return }
+            self.playbackFinished=flag;self.state = flag ? .idle : .failed("Audio playback did not finish. Retry without changing your result.")
+        }
     }
     nonisolated func audioRecorderDidFinishRecording(_ recorder:AVAudioRecorder,successfully flag:Bool) {
-        Task { @MainActor in self.timer?.invalidate();self.timer=nil;self.state=flag ? .paused : .failed("Recording interrupted. Try again; no score was changed.") }
+        Task { @MainActor in
+            guard self.recorder === recorder else { return }
+            self.timer?.invalidate();self.timer=nil;self.state=flag ? .paused : .failed("Recording interrupted. Try again; no score was changed.")
+        }
     }
     private static func accountFolder(_ account:String) -> String { SHA256.hash(data:Data(account.utf8)).map { String(format:"%02x",$0) }.joined() }
-    func eraseAccountRecordings(_ account:String) {
+    private static func recordingDirectory(account:String) throws -> URL {
+        try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
+            .appendingPathComponent("Recordings").appendingPathComponent(accountFolder(account))
+    }
+    /// Personal drafts persist a filename, never an arbitrary filesystem path.
+    func personalRecordingURL(filename:String,account:String) -> URL? {
+        guard filename.hasSuffix(".m4a"),UUID(uuidString:String(filename.dropLast(4))) != nil,
+              let directory=try? Self.recordingDirectory(account:account) else { return nil }
+        let candidate=directory.appendingPathComponent(filename)
+        guard candidate.resolvingSymlinksInPath().deletingLastPathComponent()==directory.resolvingSymlinksInPath(),
+              FileManager.default.fileExists(atPath:candidate.path) else { return nil }
+        return candidate
+    }
+    func erasePersonalRecordings(_ account:String) throws {
         stopAll();recordingURL=nil
-        if let directory=try? FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("Recordings").appendingPathComponent(Self.accountFolder(account)) { try? FileManager.default.removeItem(at:directory) }
+        let directory=try Self.recordingDirectory(account:account)
+        if FileManager.default.fileExists(atPath:directory.path) { try FileManager.default.removeItem(at:directory) }
+    }
+    func eraseAccountRecordings(_ account:String) {
+        try? erasePersonalRecordings(account)
     }
 }

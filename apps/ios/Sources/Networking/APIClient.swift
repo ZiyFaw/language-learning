@@ -12,6 +12,8 @@ import Network
     private var inFlight=Set<String>()
     private var flushing=false
     private var retryTask:Task<Void,Never>?
+    private var active=true
+    let transport=URLSession(configuration:.ephemeral)
     init(authentication: Authentication, store: LocalStore) {
         self.authentication=authentication; self.store=store
         let configured=Bundle.main.object(forInfoDictionaryKey:"APIBaseURL") as? String ?? ""
@@ -30,10 +32,15 @@ import Network
             }
         }
     }
-    deinit { monitor.cancel();retryTask?.cancel() }
+    deinit { monitor.cancel();retryTask?.cancel();transport.invalidateAndCancel() }
+    /// Leaving connected learning stops its network work without discarding the outbox.
+    func stop() {
+        active=false;monitor.cancel();retryTask?.cancel();transport.invalidateAndCancel()
+    }
     func request(_ path:String) async throws -> JSON { try await request("GET",path) }
     func mutate(_ path:String,body:JSON,key:String?=nil) async throws -> JSON { try await mutate("POST",path,body:body,key:key) }
     func request(_ method:String,_ path:String,body:JSON?=nil,key:String?=nil) async throws -> JSON {
+        guard active else { throw CancellationError() }
         guard path.hasPrefix("/v1/"), !path.contains(".."), var components=URLComponents(url:baseURL,resolvingAgainstBaseURL:false) else { throw URLError(.badURL) }
         let parts=path.split(separator:"?",maxSplits:1,omittingEmptySubsequences:false)
         components.path=String(parts[0]); components.percentEncodedQuery=parts.count==2 ? String(parts[1]) : nil
@@ -44,11 +51,12 @@ import Network
         let requestAccount=authentication.account
         var request=URLRequest(url:url); request.httpMethod=method; request.timeoutInterval=30
         request.setValue("Bearer \(try await authentication.accessToken())",forHTTPHeaderField:"Authorization")
+        guard active else { throw CancellationError() }
         guard requestAccount==authentication.account,requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Your account changed. Reopen the activity.",retryable:false,status:409) }
         request.setValue("application/json",forHTTPHeaderField:"Accept")
         if let body { request.httpBody=try Transport.encoder.encode(body); request.setValue("application/json",forHTTPHeaderField:"Content-Type") }
         if let key { request.setValue(key,forHTTPHeaderField:"Idempotency-Key") }
-        let (data,response)=try await URLSession.shared.data(for:request)
+        let (data,response)=try await transport.data(for:request)
         guard requestAccount==authentication.account,requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Your account changed. Reopen the activity.",retryable:false,status:409) }
         guard let http=response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
         let result=data.isEmpty ? JSON.object([:]) : (try JSONDecoder().decode(JSON.self,from:data))
@@ -64,6 +72,7 @@ import Network
     }
     /// Mutations are durable first. Failure leaves the exact request available for retry.
     func mutate(_ method:String,_ path:String,body:JSON,key:String?=nil) async throws -> JSON {
+        guard active else { throw CancellationError() }
         guard store.account==authentication.account else { throw APIProblem(code:"account_changed",message:"Wait for your account to finish loading.",retryable:false,status:409) }
         let operation=try store.enqueue(method:method,path:path,body:body,id:key ?? UUID().uuidString)
         refreshPending()
@@ -83,12 +92,13 @@ import Network
         }
     }
     func flush() async {
-        guard !flushing,authentication.signedIn,online,store.account==authentication.account else { return }
+        guard active,!flushing,authentication.signedIn,online,store.account==authentication.account else { return }
         flushing=true; defer { flushing=false; refreshPending() }
         do {
             let due=Set(try store.pending().map(\.id))
             var waitingResources=Set<String>()
             for operation in try store.pending(includeBlocked:true) {
+                guard active else { return }
                 let resource=Self.resourceKey(operation.path)
                 if operation.blocked || !due.contains(operation.id) || inFlight.contains(operation.id) { waitingResources.insert(resource);continue }
                 if waitingResources.contains(resource) { continue }
@@ -123,7 +133,7 @@ import Network
             mediaRequest.setValue("Bearer \(try await authentication.accessToken())",forHTTPHeaderField:"Authorization")
         }
         guard account==authentication.account,account==store.account else { throw URLError(.cancelled) }
-        let (data,response)=try await URLSession.shared.data(for:mediaRequest)
+        let (data,response)=try await transport.data(for:mediaRequest)
         guard account==authentication.account,account==store.account,(response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cannotLoadFromNetwork) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
     }
@@ -136,7 +146,7 @@ import Network
         #endif
         if let local=try store.mediaURL(key:key) { return local }
         let account=authentication.account
-        let (data,response)=try await URLSession.shared.data(from:url)
+        let (data,response)=try await transport.data(from:url)
         guard account==authentication.account,account==store.account,(response as? HTTPURLResponse)?.statusCode==200 else { throw URLError(.cancelled) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
     }
@@ -157,7 +167,7 @@ import Network
         request.setValue("audio/mp4",forHTTPHeaderField:"Content-Type")
         request.setValue("true",forHTTPHeaderField:"X-Microphone-Consent")
         request.setValue(uploadKey,forHTTPHeaderField:"Idempotency-Key")
-        let (result,response)=try await URLSession.shared.upload(for:request,from:data)
+        let (result,response)=try await transport.upload(for:request,from:data)
         guard requestAccount==authentication.account,requestAccount==store.account else { throw APIProblem(code:"account_changed",message:"Account changed during upload. Reopen your own session.",retryable:false,status:409) }
         guard let http=response as? HTTPURLResponse,(200..<300).contains(http.statusCode) else { throw APIProblem(code:"audio_upload_pending",message:"Recording saved. Audio upload could not finish; retry while connected.",retryable:true,status:503) }
         let json=try JSONDecoder().decode(JSON.self,from:result)

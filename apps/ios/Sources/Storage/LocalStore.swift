@@ -11,7 +11,7 @@ final class LocalStore: @unchecked Sendable {
     private func scoped(_ key:String) -> String { namespace+key }
     func useAccount(_ account:String) { self.account=account }
 
-    init(directory: URL? = nil) throws {
+    init(directory: URL? = nil, account: String? = nil) throws {
         let root = try directory ?? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("LanguageLearning", isDirectory: true)
         self.directory = root
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true, attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
@@ -27,7 +27,7 @@ final class LocalStore: @unchecked Sendable {
             try db.execute(sql:"ALTER TABLE outbox ADD COLUMN owner TEXT NOT NULL DEFAULT 'quarantined-legacy'")
         }
         try migrator.migrate(database)
-        account=Keychain.read()?.subject ?? "signed-out"
+        self.account=account ?? Keychain.read()?.subject ?? "signed-out"
         var values = URLResourceValues(); values.isExcludedFromBackup = true
         var excluded = root; try excluded.setResourceValues(values)
     }

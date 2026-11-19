@@ -124,6 +124,7 @@ enum Keychain {
         signedIn=true
     }
     #endif
-    func signOut() { refreshes.invalidate();sessionRevision=UUID();session?.cancel();session=nil;Keychain.clear();signedIn=false }
+    func suspend() { refreshes.invalidate();sessionRevision=UUID();session?.cancel();session=nil }
+    func signOut() { suspend();Keychain.clear();signedIn=false }
 }
 private extension Data { var base64URL:String { base64EncodedString().replacingOccurrences(of:"+",with:"-").replacingOccurrences(of:"/",with:"_").replacingOccurrences(of:"=",with:"") } }
