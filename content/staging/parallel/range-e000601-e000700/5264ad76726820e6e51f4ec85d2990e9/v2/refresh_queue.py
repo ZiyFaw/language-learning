@@ -26,7 +26,7 @@ for path in sorted((R / 'audits').glob('*/*-report.json')):
                     'severity': severity, 'status': status, 'asset_id': aid,
                     **report['bindings'][aid], 'source_report': str(path.relative_to(ROOT)),
                     'finding': finding,
-                    'next_action': 'Bounded revision and independent affected recheck; preserve original evidence.',
+                    'next_action': ('Later editorial work; first-pass repair exhausted. Preserve blocking evidence and obtain a new authorized review cycle.' if severity == 'blocking' and report['bindings'][aid]['revision'] >= 2 else 'Later bounded revision and independent affected recheck; preserve original evidence.'),
                 })
 queue = {
     'as_of': datetime.datetime.now(datetime.UTC).isoformat(),

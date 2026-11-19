@@ -1,0 +1,110 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-665-r2-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T06:34:10.392610+00:00",
+  "reveal_sha256": "5422a0616bb9da73f1619a90601ca071f5df36ca4786a82fd5c68ee9f9d5aa67",
+  "bindings": {
+    "a-000665-introduction-001": {
+      "content_sha256": "4e18ee14736628535d30b394bf7ca3369802199f1594de048aafa1b2adad03ce",
+      "revision": 2
+    },
+    "a-000665-listening-001": {
+      "content_sha256": "4a57952fe8a28384b5b782bce77459ee9513ebf34841623c2daeb04436a487cf",
+      "revision": 2
+    },
+    "a-000665-reading-001": {
+      "content_sha256": "56f92cfd44e857dac61f83d0f5adefe984c30b277005b923534682761f04df49",
+      "revision": 2
+    },
+    "a-000665-speaking-001": {
+      "content_sha256": "32eb7e429be8f11cdd1fec20d891995916e3143a9e3ef6054654d4d7adfb718b",
+      "revision": 2
+    },
+    "a-000665-writing-001": {
+      "content_sha256": "c801ff285527c6c228d9e15d4e763c52f3c7c8c5cbe446c082aecc3765172cc5",
+      "revision": 2
+    }
+  },
+  "flags_sha256": "8b7252779f787816dba9e262f53918422ad9877709b0d624b30f2ffa4e49bfca",
+  "decisions": [
+    {
+      "asset_id": "a-000665-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Independent blind choice A agrees with the only successful-outcome statement 他们的演出取得成功. The evidence quote/span is exact; B contradicts the result and C confuses preparation with outcome. Choices paraphrase outcomes rather than copy the target. Understanding the selected success-attainment expression supplies the reported result; the rehearsal and future meeting do not independently state it.",
+        "Translation, script, numbered pinyin and all main/Chinese-field annotations inspected. 表示 in the explanation is correctly glossed indicate; 努力 is nominal effort and 会面 is verbal meet. Required unassisted exposure withholds answer-revealing support. Written script only; audio/renderer not assessed."
+      ]
+    },
+    {
+      "asset_id": "a-000665-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Independent blind choice A agrees with exact evidence 他们的演出取得成功. Key/evidence/distractors, bilingual parity, target meaning, main-text and Chinese-field annotations inspected independently of the stored key. Shared performance family with listening is intentional.",
+        "The result options avoid exact target copying. Preparation and future meeting provide context rather than an alternate success statement. 表示 as indicate, 努力 as effort and 会面 as meet fit their actual roles. Exposure metadata withholds translations, glosses and explanations for the required unassisted attempt."
+      ]
+    },
+    {
+      "asset_id": "a-000665-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The used-book charity sale raised enough money, giving a concrete success outcome to report with 取得成功. This is materially different from the introduction experiment, receptive performance and writing art exhibition; using the same target lexical action does not make those situations one family.",
+        "The Chinese scenario/opening/goal, English counterparts, example, pinyin and correction were inspected. The opening now matches Teacher, I have some news. All Chinese-field annotations are contextually defensible. Example and correction are post-submission only; completion protocol is rehearsal_only."
+      ]
+    },
+    {
+      "asset_id": "a-000665-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Self-contained art-exhibition task and expectations agree in both languages: report the successful outcome with 取得成功 and explain why. Visible content supplies preparation facts and a construction cue, without a complete target-bearing answer clause. Reference response/pinyin/translation/explanation are coherent and withheld until after submission.",
+        "Required reason is explicit. Missing reason receives content 0, a thin reason content 1; content and target-use scores are separate, and target use is scored independently of reason presence/placement or unrelated grammar. Main text and every Chinese-field annotation inspected."
+      ]
+    },
+    {
+      "asset_id": "a-000665-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Natural experiment example teaches the selected qu3 de2 reading and intact transitive collocation 取得成功. English/Chinese meanings agree. The example teaches the target without revealing any later performance, charity-sale or exhibition answer. Main-text and Chinese-field readings/glosses inspected."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000665-context-1",
+    "AUTH-e000665-context-2",
+    "AUTH-e000665-family"
+  ],
+  "flag_dispositions": [
+    {
+      "flag_id": "AUTH-e000665-context-1",
+      "disposition": "resolved_by_revision_2",
+      "asset_id": "a-000665-listening-001",
+      "field": "field_annotations[path=payload.questions.0.explanation.zh].tokens[surface=表示].gloss",
+      "evidence": "In 取得成功表示获得成功的结果，不只是努力。, 表示 now has gloss indicate, accurately marking the metalinguistic meaning relation. The old express concern is absent in the bound revision."
+    },
+    {
+      "flag_id": "AUTH-e000665-context-2",
+      "disposition": "resolved_by_revision_2",
+      "asset_id": "a-000665-reading-001",
+      "field": "field_annotations[path=payload.questions.0.explanation.zh].tokens[surface=表示].gloss",
+      "evidence": "The reading explanation likewise glosses 表示 as indicate in its metalinguistic use; the old express concern is absent in the bound revision."
+    },
+    {
+      "flag_id": "AUTH-e000665-family",
+      "disposition": "resolved_by_revision_2",
+      "asset_id": "a-000665-speaking-001",
+      "field": "payload.scenario; payload.example_response; payload.common_mistakes",
+      "evidence": "Machine testing has been replaced throughout by a used-book charity sale with enough money raised. Scenario, example, pinyin and correction consistently express this undertaking. This removes experiment/testing overlap and preserves four materially distinct situations."
+    }
+  ],
+  "verification_notes": [
+    "All five records, frozen objective/sense/reading, main-text annotations and Chinese-field contextual annotations inspected. Exact new revision-2 bindings match coordinator flag context. Flags digest, annotation surfaces and question evidence spans mechanically checked.",
+    "This starter sample report supplies no full-bank, human, produced-audio or renderer approval."
+  ]
+}

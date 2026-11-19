@@ -1,0 +1,131 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-661-662-r2-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T06:28:33.491937+00:00",
+  "reveal_sha256": "dd716dabbca3b6e2cc6a44d9ed4b7a561879e6585bce5b400edd569005150525",
+  "bindings": {
+    "a-000662-introduction-001": {
+      "content_sha256": "49d72dc93bf594ba89349459e69fae3022129c34f50c6d8fb656814d9bc8daa2",
+      "revision": 2
+    },
+    "a-000662-listening-001": {
+      "content_sha256": "514133c100c221bef26e98c0e276b803ddd64ed249b3e9110c413fd1ceb93a19",
+      "revision": 2
+    },
+    "a-000662-reading-001": {
+      "content_sha256": "6b864b9cc49ada99e7d193c8ea1e736837c407c3578d0d57450b767bd591d353",
+      "revision": 2
+    },
+    "a-000662-speaking-001": {
+      "content_sha256": "06345dc705d9eb63b22c7cff0ed2d95e4260821bd533d05e6e0fb2248f4b95fc",
+      "revision": 2
+    },
+    "a-000662-writing-001": {
+      "content_sha256": "46c1033f07a7221717c4c494ef2d820789e88b24541dc82a97bcf87c49da5a8d",
+      "revision": 2
+    }
+  },
+  "flags_sha256": "ff23989432cb53097f3d80c2b0171175bad4cd7e044e685246de7e80f2c81bef",
+  "decisions": [
+    {
+      "asset_id": "a-000662-listening-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].target_dependent; payload.questions[0].options; text",
+          "evidence": "The passage independently states 每天在田里工作. Among A 种植农作物, B 在商店卖衣服 and C 在医院照顾病人, the field-work clause supplies a concrete route to A by location/activity elimination without interpreting 农业. The question therefore does not require the target meaning despite target_dependent=true. This is a specific competing-cue issue for these distractors, not a universal optional-word deletion test.",
+          "proposed_action": "Keep the agricultural-work context required by the objective, but redesign the question and alternatives to distinguish what 农业 names in 从事农业 (a field of work versus a person, place, or particular crop), or provide another target-sensitive contrast that the field-work clause alone cannot resolve. Recheck both listening and reading keys, evidence, and bilingual options."
+        }
+      ],
+      "notes": [
+        "Inspected the main text and every Chinese-field token annotation, including supporting readings and contextual glosses; selected target meaning and numbered reading match the objective.",
+        "Independent blind choice A matches the current key; evidence quote and span are correct and the bilingual alternatives are equivalent. The blocking finding concerns what knowledge the question measures, not ambiguity of its answer. Existential 有 is correctly glossed there is/are in both village-event and tabletop contexts.",
+        "Module is self-contained. Passage translation, target gloss, revealing support annotations and explanation are explicitly withheld until submission; written metadata only, with no audio or renderer approval. Listening and reading intentionally share one family.",
+        "Across the pack, introduction, shared listening/reading, speaking and writing use four materially distinct situations: grandfather growing rice as the teaching example; village occupational exchange with uncle; course-registration introduction of mother growing vegetables; reporter invitation of father based on firsthand rice-growing experience."
+      ]
+    },
+    {
+      "asset_id": "a-000662-reading-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "payload.questions[0].target_dependent; payload.questions[0].options; text",
+          "evidence": "The passage independently states 每天在田里工作. Among A 种植农作物, B 在商店卖衣服 and C 在医院照顾病人, the field-work clause supplies a concrete route to A by location/activity elimination without interpreting 农业. The question therefore does not require the target meaning despite target_dependent=true. This is a specific competing-cue issue for these distractors, not a universal optional-word deletion test.",
+          "proposed_action": "Keep the agricultural-work context required by the objective, but redesign the question and alternatives to distinguish what 农业 names in 从事农业 (a field of work versus a person, place, or particular crop), or provide another target-sensitive contrast that the field-work clause alone cannot resolve. Recheck both listening and reading keys, evidence, and bilingual options."
+        }
+      ],
+      "notes": [
+        "Inspected the main text and every Chinese-field token annotation, including supporting readings and contextual glosses; selected target meaning and numbered reading match the objective.",
+        "Independent blind choice A matches the current key; evidence quote and span are correct and the bilingual alternatives are equivalent. The blocking finding concerns what knowledge the question measures, not ambiguity of its answer. Existential 有 is correctly glossed there is/are in both village-event and tabletop contexts.",
+        "Module is self-contained. Passage translation, target gloss, revealing support annotations and explanation are explicitly withheld until submission; written metadata only, with no audio or renderer approval. Listening and reading intentionally share one family.",
+        "Across the pack, introduction, shared listening/reading, speaking and writing use four materially distinct situations: grandfather growing rice as the teaching example; village occupational exchange with uncle; course-registration introduction of mother growing vegetables; reporter invitation of father based on firsthand rice-growing experience."
+      ]
+    },
+    {
+      "asset_id": "a-000662-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Inspected the main text and every Chinese-field token annotation, including supporting readings and contextual glosses; selected target meaning and numbered reading match the objective.",
+        "The scenario and goal are self-contained and naturally elicit the selected construction. Example and correction are covered by post_submission_only reference visibility; the invalid word order is intentionally a correction exercise. rehearsal_only is recorded without claiming productive assessment completion.",
+        "Across the pack, introduction, shared listening/reading, speaking and writing use four materially distinct situations: grandfather growing rice as the teaching example; village occupational exchange with uncle; course-registration introduction of mother growing vegetables; reporter invitation of father based on firsthand rice-growing experience."
+      ]
+    },
+    {
+      "asset_id": "a-000662-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Inspected the main text and every Chinese-field token annotation, including supporting readings and contextual glosses; selected target meaning and numbered reading match the objective.",
+        "Self-contained task explicitly requires a reason; the reference supplies a specific coherent reason for the requested plan or invitation. Missing and thin reasons have distinct content outcomes; target-use scoring is separate and independent of reason placement and unrelated grammar. Reference and feedback are post_submission_only.",
+        "建议 is correctly suggestion as the noun in 写出邀请爸爸的建议 in both task and expectations; the main response 我建议邀请爸爸 correctly retains the verb gloss suggest.",
+        "Across the pack, introduction, shared listening/reading, speaking and writing use four materially distinct situations: grandfather growing rice as the teaching example; village occupational exchange with uncle; course-registration introduction of mother growing vegetables; reporter invitation of father based on firsthand rice-growing experience."
+      ]
+    },
+    {
+      "asset_id": "a-000662-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Inspected the main text and every Chinese-field token annotation, including supporting readings and contextual glosses; selected target meaning and numbered reading match the objective.",
+        "Introduction teaches the selected meaning and construction with a natural bilingual example; it does not disclose a later item answer or reproduce a later productive response. Shared lexical action across distinct stories is not itself family reuse.",
+        "Across the pack, introduction, shared listening/reading, speaking and writing use four materially distinct situations: grandfather growing rice as the teaching example; village occupational exchange with uncle; course-registration introduction of mother growing vegetables; reporter invitation of father based on firsthand rice-growing experience."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [
+    "AUTH-e000662-context-1",
+    "AUTH-e000662-context-2",
+    "AUTH-e000662-context-3",
+    "AUTH-e000662-context-4"
+  ],
+  "flag_dispositions": [
+    {
+      "flag_id": "AUTH-e000662-context-1",
+      "disposition": "resolved_by_revision_2",
+      "evidence": "In 桌子上有茶和纸, 有 is existential; revision-2 main-text token gloss is there is/are. The event-introducing 有 is likewise correct."
+    },
+    {
+      "flag_id": "AUTH-e000662-context-2",
+      "disposition": "resolved_by_revision_2",
+      "evidence": "In 桌子上有茶和纸, 有 is existential; revision-2 main-text token gloss is there is/are. The event-introducing 有 is likewise correct."
+    },
+    {
+      "flag_id": "AUTH-e000662-context-3",
+      "disposition": "resolved_by_revision_2",
+      "evidence": "In 写出邀请爸爸的建议, 建议 is a noun meaning suggestion; the revision-2 expectations and task annotations both read suggestion. This does not change the correct verb gloss suggest in 我建议邀请爸爸."
+    },
+    {
+      "flag_id": "AUTH-e000662-context-4",
+      "disposition": "resolved_by_revision_2",
+      "evidence": "In 写出邀请爸爸的建议, 建议 is a noun meaning suggestion; the revision-2 expectations and task annotations both read suggestion. This does not change the correct verb gloss suggest in 我建议邀请爸爸."
+    }
+  ],
+  "review_notes": [
+    "Repair recheck binds only the revision-2 hashes in this report. All supplied previous contextual-gloss concerns were explicitly inspected and decided; old reports are not superseded or edited.",
+    "Starter sample written-content audit only; no full-bank, human, audio or renderer approval."
+  ]
+}
