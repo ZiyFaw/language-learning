@@ -4,9 +4,38 @@ Private native iOS Mandarin learning application backed by FastAPI and PostgreSQ
 
 Listening, reading, speaking and writing can each be selected independently. Cycles retain their original module scope and exact score components. Exposure, immediate success, delayed retention, selected-skill mastery and all-four mastery remain distinct. AI returns evidence; backend domain rules commit progress.
 
-## Local setup
+## Personal practice on iPhone
 
-For the 50-entry starter package on a physical iPhone, follow the [Windows and iPhone starter-practice guide](docs/runbooks/starter-iphone-test.md). The development backend serves the checked-in lessons and MP3s automatically, and the Debug app opens them from **Starter practice**. No separate content import or audio generation is needed.
+The app opens an on-device Mandarin practice library without an account, development
+server, or AI credentials. It bundles 50 draft entries and their synthetic listening
+audio; 47 entries are available and three remain quarantined. Listening and reading
+check answers locally. Speaking supports local recording and playback; speaking and
+writing offer references followed by an explicit self-rating.
+
+Today prioritizes due exercises and new practice within your chosen daily goal and
+skills. Words supports Chinese, pinyin and English search. History keeps practice
+counts and next review dates. Settings offers question language, history export,
+local data deletion, and access to the separate connected learning system. Personal
+practice is available in both Debug and Release builds. It records rehearsal, not
+formal mastery or validated AI assessment. Draft content and synthetic audio have
+not received qualified human approval.
+
+Follow the [iPhone build and installation guide](docs/runbooks/starter-iphone-test.md).
+The unsigned iPhone workflow supports a standalone Release build with no API address.
+Installing still requires Apple signing or the user's sideloading method and successful
+native CI. The source includes offline UI and unit tests; see [verification](apps/ios/VERIFICATION.md)
+for checks actually executed.
+
+The packaged catalog is generated from the existing source without network access:
+
+```sh
+uv run python scripts/content/build_personal_pack.py --check
+```
+
+## Connected development setup
+
+Use this setup for the separate synced learning system, development API, or content
+administration. Personal practice does not require these services.
 
 Requires Python 3.12, uv 0.7.8, Docker Compose and Node 22 for administration. Native builds require macOS, Xcode 16.4 and XcodeGen 2.42.0.
 
