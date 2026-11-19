@@ -1,0 +1,122 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-699-700-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T08:36:40.580515+00:00",
+  "reveal_sha256": "c9174c82aa0e9b41b6a2a5be08c70695ec0433d9c5687646ea1486e8b00bc183",
+  "bindings": {
+    "a-000700-introduction-001": {
+      "content_sha256": "aee646f7c5f065e4f44e768126f7ef0043a2e9647b3180aef419bcd24c1d8fa7",
+      "revision": 1
+    },
+    "a-000700-listening-001": {
+      "content_sha256": "02a2a4061dd7460072484792544f1962f06403aca8bf0b8c9529a0233cae082c",
+      "revision": 1
+    },
+    "a-000700-reading-001": {
+      "content_sha256": "f9c6bd5482d3246061259224f32581b2b99dfb7d316e009b76e99e719762e048",
+      "revision": 1
+    },
+    "a-000700-speaking-001": {
+      "content_sha256": "6e5e6e9e947e2eaf1de7f45ee466ac1c3fa5eb4e20ee260d22820d0b866688d8",
+      "revision": 1
+    },
+    "a-000700-writing-001": {
+      "content_sha256": "a4a2066a010a8d3583b62497b29182c4274e7b10cb11462ced0ac9989e42c5b3",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000700-listening-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "tokens[surface=的 after 选].gloss; field_annotations for payload.questions[0].prompt.zh, options[1].text.zh and explanation.zh (relative-clause 的 tokens)",
+          "evidence": "In 我选的主题, and in 钟发出的可听见的内容, the contextual gloss of 的 is uniformly “links the stated source or possessor to the following noun”. Here 的 attaches a preceding modifying clause (我选 / 钟发出 / 可听见) to its noun; those clauses are not possessors or sound sources. The supplied grammar note describes only source/possessive 的.",
+          "proposed_action": "Give the relative-clause 的 occurrences a context-appropriate modifier-link gloss and explicitly scaffold the complete relative-clause construction; alternatively simplify the affected prose/question paraphrases to constructions that are accurately scaffolded. Preserve source + 的 + 声音 support for its different local role."
+        }
+      ],
+      "notes": [
+        "声音 remains the complete target span with sheng1 yin1 and an explicitly stated plausible inanimate source. Source + 的 + 声音 and its English interpretation stay within the selected audible-sound objective.",
+        "Independent blind B agrees with the unique key and exact valid evidence. All options concern the same clock but distinguish sound, shape and color, so interpreting 声音 is necessary; no exact-target answer-copying shortcut is present. Bilingual passage, prompt and choices have equivalent meanings."
+      ],
+      "minor_findings": [
+        {
+          "field": "payload.questions[0].options[1].text.zh; payload.questions[0].explanation.zh",
+          "evidence": "钟发出的可听见的内容 is comprehensible but a strained paraphrase of a clock sound; 内容 usually suggests content rather than an acoustic phenomenon.",
+          "proposed_action": "Use a more natural paraphrase that preserves the meaning contrast and avoids simply copying 声音 from the passage."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000700-reading-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "tokens[surface=的 after 选].gloss; field_annotations for payload.questions[0].prompt.zh, options[1].text.zh and explanation.zh (relative-clause 的 tokens)",
+          "evidence": "In 我选的主题, and in 钟发出的可听见的内容, the contextual gloss of 的 is uniformly “links the stated source or possessor to the following noun”. Here 的 attaches a preceding modifying clause (我选 / 钟发出 / 可听见) to its noun; those clauses are not possessors or sound sources. The supplied grammar note describes only source/possessive 的.",
+          "proposed_action": "Give the relative-clause 的 occurrences a context-appropriate modifier-link gloss and explicitly scaffold the complete relative-clause construction; alternatively simplify the affected prose/question paraphrases to constructions that are accurately scaffolded. Preserve source + 的 + 声音 support for its different local role."
+        }
+      ],
+      "notes": [
+        "声音 remains the complete target span with sheng1 yin1 and an explicitly stated plausible inanimate source. Source + 的 + 声音 and its English interpretation stay within the selected audible-sound objective.",
+        "Independent blind B agrees with the unique key and exact valid evidence. All options concern the same clock but distinguish sound, shape and color, so interpreting 声音 is necessary; no exact-target answer-copying shortcut is present. Bilingual passage, prompt and choices have equivalent meanings."
+      ],
+      "minor_findings": [
+        {
+          "field": "payload.questions[0].options[1].text.zh; payload.questions[0].explanation.zh",
+          "evidence": "钟发出的可听见的内容 is comprehensible but a strained paraphrase of a clock sound; 内容 usually suggests content rather than an acoustic phenomenon.",
+          "proposed_action": "Use a more natural paraphrase that preserves the meaning contrast and avoids simply copying 声音 from the passage."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000700-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "声音 remains the complete target span with sheng1 yin1 and an explicitly stated plausible inanimate source. Source + 的 + 声音 and its English interpretation stay within the selected audible-sound objective.",
+        "The toy-catalog naming scenario, wind source, bilingual opening and goal are self-contained. 风的声音 is a suitable name/phrase for rehearsal. Full response and correction are hidden until submission; the correction is expressly limited to the selected 的 construction rather than a false universal ban on compounds."
+      ]
+    },
+    {
+      "asset_id": "a-000700-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "声音 remains the complete target span with sheng1 yin1 and an explicitly stated plausible inanimate source. Source + 的 + 声音 and its English interpretation stay within the selected audible-sound objective.",
+        "The game-menu writing task supplies the train choice and requires a reason in two sentences. The train-station story setting is a relevant reason in the hidden reference. Content scoring explicitly separates missing/thin/clear reason, and the target-use score is independent of that reason and its grammar. English and Chinese task agree."
+      ]
+    },
+    {
+      "asset_id": "a-000700-introduction-001",
+      "decision": "blocking",
+      "blocking_findings": [
+        {
+          "field": "field_annotations[path=[payload,meaning_zh]].tokens[surface=等].gloss",
+          "evidence": "雨等来源发出的可听见的内容。 annotates 等 as “wait for”. In 雨等来源 it means “such as rain / rain and other sources”, not waiting.",
+          "proposed_action": "Replace the contextual gloss with “and other such / such as” appropriate to the list-ending 等, retaining deng3."
+        },
+        {
+          "field": "field_annotations[path=[payload,meaning_zh]].tokens for 的 after 发出 and after 听见",
+          "evidence": "Both relative-clause 的 tokens in 雨等来源发出的可听见的内容 are glossed as linking a “source or possessor” to the following noun. These attach clauses modifying 内容, rather than the selected source-noun + 的 + 声音 relation.",
+          "proposed_action": "Supply an accurate relative-clause modifier gloss and construction scaffold, or simplify the Chinese definition so its actual grammar is supported."
+        }
+      ],
+      "notes": [
+        "声音 remains the complete target span with sheng1 yin1 and an explicitly stated plausible inanimate source. Source + 的 + 声音 and its English interpretation stay within the selected audible-sound objective.",
+        "雨的声音 is a natural introductory noun phrase and translates accurately as the sound of rain. It does not reproduce the later full productive responses. The Chinese definition is intended as an audible-sound explanation, but its contextual support requires the listed corrections."
+      ]
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_dispositions": [],
+  "pack_notes": [
+    "All five concrete records, main-text tokens and all Chinese-field annotations inspected. Evidence spans, token coverage and target-only mappings verified. Listening/reading intentionally share one family; introduction, hospital-document / exhibition-theme comprehension, first-aid-drill / toy-catalog speaking, and fictional-file / game-menu writing supply distinct situations without treating repeated lexical action as family reuse.",
+    "Written starter sample only. No audio realization, renderer enforcement, human approval, whole-entry inventory or full-bank approval is claimed."
+  ]
+}
