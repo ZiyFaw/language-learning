@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 
 from services.api.app.auth import Authenticator, Identity
 from services.api.app.config import Settings
-from services.api.app.dev_starter import load_catalog, register_dev_starter
+from services.api.app.dev_starter import learner_entry, load_catalog, register_dev_starter
 
 
 @pytest.fixture
@@ -24,7 +24,7 @@ def starter_root(tmp_path):
         "prompt": {"en": "Who?", "zh": "谁？"},
         "options": [
             {"id": "A", "text": {"en": "Teacher", "zh": "老师"}},
-            {"id": "B", "text": {"en": "Friend", "zh": "朋友"}},
+            {"id": "B", "text": {"en": "Friend", "zh": "朋友"}, "editor_note": "secret-option-note"},
         ],
         "answer": "B",
         "evidence_quote": "secret-evidence",
@@ -116,7 +116,7 @@ def test_prompts_hide_answers_transcripts_and_productive_samples(starter):
     entry = starter.get("/v1/dev/starter/e000601").json()
     assert entry["reading"]["text"] == "secret-reading-text"
     assert entry["introduction"]["text"] == "secret-introduction-text"
-    for skill in ("listening", "reading", "speaking", "writing"):
+    for skill in ("introduction", "listening", "reading", "speaking", "writing"):
         module = entry[skill]
         serialized = json.dumps(module)
         for secret in (
@@ -126,9 +126,10 @@ def test_prompts_hide_answers_transcripts_and_productive_samples(starter):
             "secret-correction",
             "secret-pinyin",
             "secret-translation",
+            "secret-option-note",
         ):
             assert secret not in serialized
-        if skill != "reading":
+        if skill not in {"introduction", "reading"}:
             assert "text" not in module
         if skill in {"listening", "reading"}:
             assert "answer" not in module["payload"]["questions"][0]
@@ -154,6 +155,81 @@ def test_single_question_checks_and_productive_reveal(starter):
         assert response.json()["reference"]["reference_response"] == "secret-reference"
         assert response.json()["mastery_credit"] is False
     assert starter.post(path, json={"skill": "writing", "text": "x" * 8001}).status_code == 422
+
+
+def test_checks_match_the_version_of_the_selected_module(starter):
+    detail_path = "/v1/dev/starter/e000601"
+    modules = starter.get(detail_path).json()
+    check_path = f"{detail_path}/check"
+    for skill, submission in (
+        ("listening", {"answer": 1}),
+        ("reading", {"answer": 1}),
+        ("speaking", {"recorded": True}),
+        ("writing", {"text": "我的回答。"}),
+    ):
+        module = modules[skill]
+        version = {
+            "module_id": module["id"],
+            "expected_revision": module["revision"],
+            "content_sha256": module["content_sha256"],
+        }
+        body = {"skill": skill} | submission
+        assert starter.post(check_path, json=body | version).status_code == 200
+        assert starter.post(check_path, json=body).status_code == 200
+
+        # Check identity before rejecting the unfilled response or revealing any feedback.
+        empty = {"skill": skill}
+        for invalid in (
+            version | {"expected_revision": module["revision"] + 1},
+            version | {"content_sha256": "0" * 64},
+            version | {"module_id": modules["introduction"]["id"]},
+            version | {"content_sha256": modules["introduction"]["content_sha256"]},
+            {"expected_revision": module["revision"]},
+            {"module_id": None, "expected_revision": None, "content_sha256": None},
+        ):
+            result = starter.post(check_path, json=empty | invalid)
+            assert result.status_code == 409
+            assert result.json() == {"detail": "starter_module_revision_conflict"}
+
+
+def test_content_hashes_bind_hidden_content_and_are_stable(starter, starter_root):
+    entry = load_catalog(starter_root)["entries"][0]
+    path = "/v1/dev/starter/e000601"
+    before = starter.get(path).json()
+    assert starter.get(path).json() == before
+    reading = entry["reading"]
+    canonical = json.dumps(reading, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    checksum = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    assert before["reading"]["content_sha256"] == checksum
+
+    reading["payload"]["questions"][0]["answer"] = "A"
+    after = learner_entry(entry)
+    assert after["reading"]["content_sha256"] != checksum
+    assert after["reading"]["revision"] == before["reading"]["revision"]
+    assert after["reading"]["payload"] == before["reading"]["payload"]
+    assert after["listening"] == before["listening"]
+
+    # Exercise a fresh server with the changed answer key and unchanged revision.
+    app = FastAPI()
+    catalog_path = starter_root / "catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    catalog["entries"][0] = entry
+    catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
+    register_dev_starter(
+        app, lambda _: None, Settings(environment="test", dev_starter_content=True), content_root=starter_root
+    )
+    with TestClient(app) as updated:
+        result = updated.post(
+            f"{path}/check",
+            json={
+                "skill": "reading",
+                "answer": 1,
+                "module_id": reading["id"],
+                "expected_revision": reading["revision"],
+                "content_sha256": checksum,
+            },
+        )
+    assert result.status_code == 409
 
 
 def test_audio_checksums_and_paths(starter, starter_root):

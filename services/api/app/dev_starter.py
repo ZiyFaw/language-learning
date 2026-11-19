@@ -22,6 +22,9 @@ METADATA = ("id", "form", "pinyin", "meaning", "sense_id", "review_status", "qua
 class StarterCheck(BaseModel):
     model_config = ConfigDict(extra="forbid")
     skill: Literal["listening", "reading", "speaking", "writing"]
+    module_id: str | None = Field(default=None, min_length=1, max_length=100)
+    expected_revision: int | None = Field(default=None, ge=1, strict=True)
+    content_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     answer: int | None = Field(default=None, ge=0, strict=True)
     text: str = Field(default="", max_length=8000)
     recorded: bool = False
@@ -63,21 +66,43 @@ def metadata(entry: dict) -> dict:
     return {key: copy.deepcopy(entry[key]) for key in METADATA}
 
 
+def module_digest(module: dict) -> str:
+    """Bind displayed prompts and concealed grading material to one snapshot."""
+    encoded = json.dumps(module, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
 def learner_entry(entry: dict) -> dict:
     """Allowlist learner prompts, so new source annotations cannot leak answer material."""
     result = metadata(entry) | {"notice": NOTICE, "mastery_credit": False}
     for skill in ("introduction", "listening", "reading", "speaking", "writing"):
         source = entry[skill]
         module = {key: copy.deepcopy(source[key]) for key in ("id", "revision", "family_id", "instructions")}
+        module["content_sha256"] = module_digest(source)
         payload = source["payload"]
         if skill == "introduction":
             module["text"] = source["text"]
-            module["payload"] = copy.deepcopy(payload)
+            fields = (
+                "example",
+                "explanation_en",
+                "meaning_zh",
+                "pronunciation_notes",
+                "scenario",
+                "usage_notes",
+            )
+            module["payload"] = {key: copy.deepcopy(payload[key]) for key in fields if key in payload}
         elif skill in {"listening", "reading"}:
             module["payload"] = {
                 "scenario": copy.deepcopy(payload.get("scenario", {})),
                 "questions": [
-                    {key: copy.deepcopy(question[key]) for key in ("id", "prompt", "options")}
+                    {
+                        "id": question["id"],
+                        "prompt": copy.deepcopy(question["prompt"]),
+                        "options": [
+                            {key: copy.deepcopy(option[key]) for key in ("id", "text")}
+                            for option in question["options"]
+                        ],
+                    }
                     for question in payload["questions"]
                 ],
             }
@@ -98,7 +123,16 @@ def learner_entry(entry: dict) -> dict:
 
 
 def check_response(entry: dict, body: StarterCheck) -> dict:
-    payload = entry[body.skill]["payload"]
+    module = entry[body.skill]
+    # Older clients omit all three fields. Once a client sends any version
+    # information, require the complete identity of the displayed module.
+    if body.model_fields_set & {"module_id", "expected_revision", "content_sha256"} and (
+        body.module_id != module["id"]
+        or body.expected_revision != module["revision"]
+        or body.content_sha256 != module_digest(module)
+    ):
+        raise HTTPException(409, "starter_module_revision_conflict")
+    payload = module["payload"]
     result = {"skill": body.skill, "notice": NOTICE, "mastery_credit": False}
     if body.skill in {"listening", "reading"}:
         question = payload["questions"][0]
@@ -109,7 +143,7 @@ def check_response(entry: dict, body: StarterCheck) -> dict:
             "correct": body.answer == answer,
             "answer": answer,
             "explanation": copy.deepcopy(question["explanation"]),
-            "transcript": entry[body.skill]["text"],
+            "transcript": module["text"],
         }
     if not body.text.strip() and not (body.skill == "speaking" and body.recorded):
         raise HTTPException(422, "starter_response_required")
