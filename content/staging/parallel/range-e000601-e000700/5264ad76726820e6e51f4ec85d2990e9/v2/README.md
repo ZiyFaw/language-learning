@@ -11,3 +11,7 @@ Checkpoint e000656–e000660: five further packs / 25 records. Seed-selected e00
 Checkpoint e000661–e000665: five packs received their one formal repair, preserving all predecessor/source/review bytes. Fresh complete-pack audits pass e000661/e000663/e000664/e000665; e000662 retains receptive target-dependency blockers and is quarantined with no second first-pass repair. Combined: 65 packs / 325 mechanically valid current records; 15 new packs / 75 records. New and inherited quarantines remain explicit in delivery-065 and progress.py.
 
 Checkpoint e000666–e000670: 20 new packs / 100 new records overall, 70 combined packs / 350 mechanically valid records. e000667 sampled audit passed with minor wording notes; lead-flagged e000666 used one formal revision and passed fresh audit. Its first r2 report had a flag-list serialization error; the reviewer preserved it and issued an exact-decision format correction. Latest package is delivery-070-reviewed (delivery-070 preserves the earlier pending-format state).
+
+### Checkpoint: 75 combined packs
+
+Completed e000671–e000675; e000671 passed the fixed sample audit on all five records. New work totals 25 packs / 125 records, and combined current content totals 75 packs / 375 mechanically valid records. Immutable delivery-075 validated with SHA-256 `667a4a17447ede4a4393b7185b2c5873ea8e108d7a0982be9db197f815170990`. The cohort usable gate remains zero; quarantines and pending reviews are preserved. Next lexical batch e000676–e000680 is independently screened before authoring.
