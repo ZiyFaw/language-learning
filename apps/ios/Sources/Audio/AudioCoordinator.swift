@@ -29,7 +29,13 @@ import CryptoKit
         stopAll()
         try AVAudioSession.sharedInstance().setCategory(.playback,mode:.spokenAudio)
         try AVAudioSession.sharedInstance().setActive(true)
-        player=try AVAudioPlayer(contentsOf:url);player?.delegate=self;playbackFinished=false; player?.prepareToPlay(); player?.play(); state = .playing
+        do {
+            player=try AVAudioPlayer(contentsOf:url);player?.delegate=self;playbackFinished=false
+            guard player?.prepareToPlay()==true,player?.play()==true else { throw URLError(.cannotLoadFromNetwork) }
+            state = .playing
+        } catch {
+            stopAll();state = .failed("Audio could not play. Try again.");throw error
+        }
     }
     func pausePlayback() { player?.pause(); state = .paused }
     func replay() { playbackFinished=false;player?.currentTime=0; player?.play(); state = .playing }
@@ -56,9 +62,13 @@ import CryptoKit
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true,attributes:[.protectionKey:FileProtectionType.complete])
         var values=URLResourceValues();values.isExcludedFromBackup=true;var excluded=directory;try excluded.setResourceValues(values)
         let url=directory.appendingPathComponent(UUID().uuidString+".m4a")
-        recorder=try AVAudioRecorder(url:url,settings:[AVFormatIDKey:kAudioFormatMPEG4AAC,AVSampleRateKey:24000,AVNumberOfChannelsKey:1,AVEncoderAudioQualityKey:AVAudioQuality.high.rawValue])
-        recorder?.delegate=self
-        guard recorder?.record(forDuration:120)==true else { throw URLError(.cannotCreateFile) }
+        do {
+            recorder=try AVAudioRecorder(url:url,settings:[AVFormatIDKey:kAudioFormatMPEG4AAC,AVSampleRateKey:24000,AVNumberOfChannelsKey:1,AVEncoderAudioQualityKey:AVAudioQuality.high.rawValue])
+            recorder?.delegate=self
+            guard recorder?.record(forDuration:120)==true else { throw URLError(.cannotCreateFile) }
+        } catch {
+            stopAll();try? FileManager.default.removeItem(at:url);throw error
+        }
         recordingURL=url; elapsed=0; state = .recording
         timer=Timer.scheduledTimer(withTimeInterval:0.2,repeats:true) { [weak self] _ in Task { @MainActor in self?.elapsed=self?.recorder?.currentTime ?? 0 } }
     }

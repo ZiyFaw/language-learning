@@ -3,6 +3,14 @@ import XCTest
 @testable import LanguageLearning
 
 final class StarterPracticeTests:XCTestCase {
+    func testHashIdentitySeparatesResultsWithoutChangingLegacyDraftKeys() {
+        let legacy:JSON = .object(["id":.string("e000601"),"reading":.object(["id":.string("read-601"),"revision":.number(1)])])
+        XCTAssertEqual(StarterPresentation.cacheKey(entry:legacy,skill:.reading),"starter:e000601:read-601:1")
+        func entry(_ hash:String) -> JSON {
+            .object(["id":.string("e000601"),"reading":.object(["id":.string("read-601"),"revision":.number(1),"content_sha256":.string(hash)])])
+        }
+        XCTAssertNotEqual(StarterPresentation.cacheKey(entry:entry(String(repeating:"a",count:64)),skill:.reading),StarterPresentation.cacheKey(entry:entry(String(repeating:"b",count:64)),skill:.reading))
+    }
     func testMediaPathAcceptsSafeIDsBeyondTheFirstPack() throws {
         XCTAssertEqual(try StarterPresentation.path("e000601"),"/v1/dev/starter/e000601")
         XCTAssertEqual(try StarterPresentation.path("e000650"),"/v1/dev/starter/e000650")
