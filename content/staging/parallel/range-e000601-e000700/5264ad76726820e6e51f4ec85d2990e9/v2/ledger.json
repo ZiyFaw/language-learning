@@ -1772,6 +1772,65 @@
       "job_id": "REPAIR-678-v2",
       "state": "repair",
       "agent": "/root/repair_678"
+    },
+    {
+      "at": "2026-11-19T07:25:06.137441+00:00",
+      "job_id": "REPAIR-678-v2",
+      "state": "mechanical_validation_passed",
+      "agent": "/root/repair_678"
+    },
+    {
+      "at": "2026-11-19T07:25:35.136625+00:00",
+      "job_id": "AUD-678-r2-v2",
+      "state": "blind_review",
+      "agent": "/root/audit_678_r2"
+    },
+    {
+      "at": "2026-11-19T07:25:35.184910+00:00",
+      "job_id": "LEX-681-684-v2",
+      "state": "lexical_preparation",
+      "agent": "/root/lex_681_684"
+    },
+    {
+      "at": "2026-11-19T07:25:57.261065+00:00",
+      "job_id": "AUD-678-r2-v2",
+      "state": "revealed_review",
+      "agent": "/root/audit_678_r2"
+    },
+    {
+      "at": "2026-11-19T07:27:02.056394+00:00",
+      "job_id": "AUD-678-r2-v2",
+      "state": "audit_recorded",
+      "results": [
+        {
+          "entry_id": "e000678",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T07:27:08.006438+00:00",
+      "job_id": "AUD-678-r2-v2",
+      "state": "audit_passed",
+      "agent": "/root/audit_678_r2"
+    },
+    {
+      "at": "2026-11-19T07:27:48.237394+00:00",
+      "job_id": "LEX-681-684-v2",
+      "state": "handoff_complete",
+      "agent": "/root/lex_681_684"
+    },
+    {
+      "at": "2026-11-19T07:29:03.799875+00:00",
+      "job_id": "LEX-SCREEN-681-684-v2",
+      "state": "independent_review",
+      "agent": "/root/screen_681_684_resume"
+    },
+    {
+      "at": "2026-11-19T07:29:03.841362+00:00",
+      "job_id": "LEX-685-685-v2",
+      "state": "lexical_preparation",
+      "agent": "/root/lex_685"
     }
   ],
   "jobs": [
@@ -2181,8 +2240,48 @@
       "actual_model": null,
       "reasoning_effort": "high",
       "started_at": "2026-11-19T07:22:51.048661+00:00",
-      "state": "repair",
-      "updated_at": "2026-11-19T07:22:51.048661+00:00"
+      "state": "mechanical_validation_passed",
+      "updated_at": "2026-11-19T07:25:06.137441+00:00"
+    },
+    {
+      "job_id": "AUD-678-r2-v2",
+      "agent": "/root/audit_678_r2",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T07:25:35.136625+00:00",
+      "state": "audit_passed",
+      "updated_at": "2026-11-19T07:27:08.006438+00:00"
+    },
+    {
+      "job_id": "LEX-681-684-v2",
+      "agent": "/root/lex_681_684",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T07:25:35.184910+00:00",
+      "state": "handoff_complete",
+      "updated_at": "2026-11-19T07:27:48.237394+00:00"
+    },
+    {
+      "job_id": "LEX-SCREEN-681-684-v2",
+      "agent": "/root/screen_681_684_resume",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T07:29:03.799875+00:00",
+      "state": "independent_review",
+      "updated_at": "2026-11-19T07:29:03.799875+00:00"
+    },
+    {
+      "job_id": "LEX-685-685-v2",
+      "agent": "/root/lex_685",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T07:29:03.841362+00:00",
+      "state": "lexical_preparation",
+      "updated_at": "2026-11-19T07:29:03.841362+00:00"
     }
   ],
   "lead": {
