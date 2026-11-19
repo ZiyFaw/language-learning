@@ -1,0 +1,2096 @@
+{
+  "introduction": {
+    "text": "医院位于市中心。",
+    "instructions": {
+      "zh": "看例句。",
+      "en": "Look at the example."
+    },
+    "payload": {
+      "explanation_en": "位于 states the fixed spatial location of a building or geographical place.",
+      "meaning_zh": "建筑或地理地点的固定位置。",
+      "example": {
+        "zh": "医院位于市中心。",
+        "en": "The hospital is located in the city center.",
+        "pinyin": "yi1 yuan4 wei4 yu2 shi4 zhong1 xin1."
+      },
+      "usage_notes": [
+        "A building/place subject is followed by 位于 and a literal location noun phrase. Do not insert 是 before 位于 or 在 after it. The target location frame is explicitly scaffolded here."
+      ],
+      "pronunciation_notes": [
+        "Use the frozen reading wei4 yu2."
+      ]
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-possessive-de",
+      "g-shi",
+      "g-location-zai",
+      "g-reason-yinwei",
+      "g-time-before-verb",
+      "g-you",
+      "g-question-word"
+    ],
+    "segments": [
+      {
+        "surface": "医院",
+        "entry_id": null,
+        "gloss": "hospital",
+        "pinyin": "yi1 yuan4"
+      },
+      {
+        "surface": "位于",
+        "entry_id": "e000694",
+        "gloss": "be located at",
+        "pinyin": "wei4 yu2"
+      },
+      {
+        "surface": "市中心",
+        "entry_id": null,
+        "gloss": "city center",
+        "pinyin": "shi4 zhong1 xin1"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      }
+    ],
+    "field_segments": [
+      {
+        "path": [
+          "instructions",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "看",
+            "entry_id": null,
+            "gloss": "look at",
+            "pinyin": "kan4"
+          },
+          {
+            "surface": "例句",
+            "entry_id": null,
+            "gloss": "example sentence",
+            "pinyin": "li4 ju4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "meaning_zh"
+        ],
+        "segments": [
+          {
+            "surface": "建筑",
+            "entry_id": null,
+            "gloss": "building",
+            "pinyin": "jian4 zhu4"
+          },
+          {
+            "surface": "或",
+            "entry_id": null,
+            "gloss": "or",
+            "pinyin": "huo4"
+          },
+          {
+            "surface": "地理",
+            "entry_id": null,
+            "gloss": "geographical",
+            "pinyin": "di4 li3"
+          },
+          {
+            "surface": "地点",
+            "entry_id": null,
+            "gloss": "location",
+            "pinyin": "di4 dian3"
+          },
+          {
+            "surface": "的",
+            "entry_id": null,
+            "gloss": "modifier linker",
+            "pinyin": "de5"
+          },
+          {
+            "surface": "固定",
+            "entry_id": null,
+            "gloss": "fixed",
+            "pinyin": "gu4 ding4"
+          },
+          {
+            "surface": "位置",
+            "entry_id": null,
+            "gloss": "position",
+            "pinyin": "wei4 zhi4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "example",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "医院",
+            "entry_id": null,
+            "gloss": "hospital",
+            "pinyin": "yi1 yuan4"
+          },
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "市中心",
+            "entry_id": null,
+            "gloss": "city center",
+            "pinyin": "shi4 zhong1 xin1"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "text": "今天上午我们介绍这座博物馆。博物馆位于河边，门口有地图。游客可以先看地图再进去。星期六上午九点开门，下午五点关门。",
+    "instructions": {
+      "en": "Read the passage and answer the question.",
+      "zh": "读短文，回答这个问题。"
+    },
+    "payload": {
+      "scenario": {
+        "zh": "博物馆介绍。",
+        "en": "A museum introduction."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "博物馆和河是什么关系？",
+            "en": "What is the museum’s relationship to the river?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "博物馆就在那里。",
+                "en": "The museum stands there."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "博物馆搬到那里。",
+                "en": "The museum is moving there."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "博物馆经过那里。",
+                "en": "The museum passes by there."
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "位于表示固定位置，不是移动。",
+            "en": "位于 expresses a fixed location, rather than movement."
+          },
+          "evidence_quote": "博物馆位于河边",
+          "target_dependent": true
+        }
+      ],
+      "pinyin": "jin1 tian1 shang4 wu3 wo3 men5 jie4 shao4 zhe4 zuo4 bo2 wu4 guan3. bo2 wu4 guan3 wei4 yu2 he2 bian1, men2 kou3 you3 di4 tu2. you2 ke4 ke3 yi3 xian1 kan4 di4 tu2 zai4 jin4 qu4. xing1 qi1 liu4 shang4 wu3 jiu3 dian3 kai1 men2, xia4 wu3 wu3 dian3 guan1 men2.",
+      "translation_en": "This morning we introduce this museum. The museum is located beside the river, and there is a map at the entrance. Visitors may look at the map first and then go inside. On Saturday it opens at nine in the morning and closes at five in the afternoon.",
+      "exposure_control": {
+        "required_attempt": "unassisted",
+        "pre_submission_withhold": [
+          "translation_en",
+          "target_gloss",
+          "explanation",
+          "answer",
+          "evidence_quote"
+        ],
+        "optional_assisted_view": "Separate assisted practice; excluded from unassisted attempt evidence.",
+        "renderer_enforcement": "not_inspected"
+      }
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-possessive-de",
+      "g-shi",
+      "g-location-zai",
+      "g-reason-yinwei",
+      "g-time-before-verb",
+      "g-you",
+      "g-question-word"
+    ],
+    "segments": [
+      {
+        "surface": "今天",
+        "entry_id": null,
+        "gloss": "today",
+        "pinyin": "jin1 tian1"
+      },
+      {
+        "surface": "上午",
+        "entry_id": null,
+        "gloss": "morning",
+        "pinyin": "shang4 wu3"
+      },
+      {
+        "surface": "我们",
+        "entry_id": null,
+        "gloss": "we",
+        "pinyin": "wo3 men5"
+      },
+      {
+        "surface": "介绍",
+        "entry_id": null,
+        "gloss": "introduce",
+        "pinyin": "jie4 shao4"
+      },
+      {
+        "surface": "这座",
+        "entry_id": null,
+        "gloss": "this (building classifier)",
+        "pinyin": "zhe4 zuo4"
+      },
+      {
+        "surface": "博物馆",
+        "entry_id": null,
+        "gloss": "museum",
+        "pinyin": "bo2 wu4 guan3"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "博物馆",
+        "entry_id": null,
+        "gloss": "museum",
+        "pinyin": "bo2 wu4 guan3"
+      },
+      {
+        "surface": "位于",
+        "entry_id": "e000694",
+        "gloss": "be located at",
+        "pinyin": "wei4 yu2"
+      },
+      {
+        "surface": "河边",
+        "entry_id": null,
+        "gloss": "riverside",
+        "pinyin": "he2 bian1"
+      },
+      {
+        "surface": "，",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "门口",
+        "entry_id": null,
+        "gloss": "entrance",
+        "pinyin": "men2 kou3"
+      },
+      {
+        "surface": "有",
+        "entry_id": null,
+        "gloss": "there is",
+        "pinyin": "you3"
+      },
+      {
+        "surface": "地图",
+        "entry_id": null,
+        "gloss": "map",
+        "pinyin": "di4 tu2"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "游客",
+        "entry_id": null,
+        "gloss": "visitors",
+        "pinyin": "you2 ke4"
+      },
+      {
+        "surface": "可以",
+        "entry_id": null,
+        "gloss": "may",
+        "pinyin": "ke3 yi3"
+      },
+      {
+        "surface": "先",
+        "entry_id": null,
+        "gloss": "first",
+        "pinyin": "xian1"
+      },
+      {
+        "surface": "看地图",
+        "entry_id": null,
+        "gloss": "look at the map",
+        "pinyin": "kan4 di4 tu2"
+      },
+      {
+        "surface": "再",
+        "entry_id": null,
+        "gloss": "then",
+        "pinyin": "zai4"
+      },
+      {
+        "surface": "进去",
+        "entry_id": null,
+        "gloss": "go inside",
+        "pinyin": "jin4 qu4"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "星期六",
+        "entry_id": null,
+        "gloss": "Saturday",
+        "pinyin": "xing1 qi1 liu4"
+      },
+      {
+        "surface": "上午",
+        "entry_id": null,
+        "gloss": "morning",
+        "pinyin": "shang4 wu3"
+      },
+      {
+        "surface": "九点",
+        "entry_id": null,
+        "gloss": "nine o'clock",
+        "pinyin": "jiu3 dian3"
+      },
+      {
+        "surface": "开门",
+        "entry_id": null,
+        "gloss": "open for visitors",
+        "pinyin": "kai1 men2"
+      },
+      {
+        "surface": "，",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "下午",
+        "entry_id": null,
+        "gloss": "afternoon",
+        "pinyin": "xia4 wu3"
+      },
+      {
+        "surface": "五点",
+        "entry_id": null,
+        "gloss": "five o'clock",
+        "pinyin": "wu3 dian3"
+      },
+      {
+        "surface": "关门",
+        "entry_id": null,
+        "gloss": "close",
+        "pinyin": "guan1 men2"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      }
+    ],
+    "field_segments": [
+      {
+        "path": [
+          "instructions",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "读",
+            "entry_id": null,
+            "gloss": "read",
+            "pinyin": "du2"
+          },
+          {
+            "surface": "短文",
+            "entry_id": null,
+            "gloss": "short passage",
+            "pinyin": "duan3 wen2"
+          },
+          {
+            "surface": "，",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "回答",
+            "entry_id": null,
+            "gloss": "answer",
+            "pinyin": "hui2 da2"
+          },
+          {
+            "surface": "这个",
+            "entry_id": null,
+            "gloss": "this",
+            "pinyin": "zhe4 ge5"
+          },
+          {
+            "surface": "问题",
+            "entry_id": null,
+            "gloss": "question",
+            "pinyin": "wen4 ti2"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "介绍",
+            "entry_id": null,
+            "gloss": "introduce",
+            "pinyin": "jie4 shao4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "prompt",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "和",
+            "entry_id": null,
+            "gloss": "and",
+            "pinyin": "he2"
+          },
+          {
+            "surface": "河",
+            "entry_id": null,
+            "gloss": "river",
+            "pinyin": "he2"
+          },
+          {
+            "surface": "是什么",
+            "entry_id": null,
+            "gloss": "is what",
+            "pinyin": "shi4 shen2 me5"
+          },
+          {
+            "surface": "关系",
+            "entry_id": null,
+            "gloss": "relationship",
+            "pinyin": "guan1 xi4"
+          },
+          {
+            "surface": "？",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          0,
+          "text",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "就在",
+            "entry_id": null,
+            "gloss": "is right at",
+            "pinyin": "jiu4 zai4"
+          },
+          {
+            "surface": "那里",
+            "entry_id": null,
+            "gloss": "there",
+            "pinyin": "na4 li3"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          1,
+          "text",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "搬到",
+            "entry_id": null,
+            "gloss": "move to",
+            "pinyin": "ban1 dao4"
+          },
+          {
+            "surface": "那里",
+            "entry_id": null,
+            "gloss": "there",
+            "pinyin": "na4 li3"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          2,
+          "text",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "经过",
+            "entry_id": null,
+            "gloss": "pass by",
+            "pinyin": "jing1 guo4"
+          },
+          {
+            "surface": "那里",
+            "entry_id": null,
+            "gloss": "there",
+            "pinyin": "na4 li3"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "表示",
+            "entry_id": null,
+            "gloss": "indicates",
+            "pinyin": "biao3 shi4"
+          },
+          {
+            "surface": "固定",
+            "entry_id": null,
+            "gloss": "fixed",
+            "pinyin": "gu4 ding4"
+          },
+          {
+            "surface": "位置",
+            "entry_id": null,
+            "gloss": "position",
+            "pinyin": "wei4 zhi4"
+          },
+          {
+            "surface": "，",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "不是",
+            "entry_id": null,
+            "gloss": "is not",
+            "pinyin": "bu2 shi4"
+          },
+          {
+            "surface": "移动",
+            "entry_id": null,
+            "gloss": "movement",
+            "pinyin": "yi2 dong4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "text": "今天上午我们介绍这座博物馆。博物馆位于河边，门口有地图。游客可以先看地图再进去。星期六上午九点开门，下午五点关门。",
+    "instructions": {
+      "en": "Listen to the recording and answer the question.",
+      "zh": "听录音，回答这个问题。"
+    },
+    "payload": {
+      "scenario": {
+        "zh": "博物馆介绍。",
+        "en": "A museum introduction."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "博物馆和河是什么关系？",
+            "en": "What is the museum’s relationship to the river?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "博物馆就在那里。",
+                "en": "The museum stands there."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "博物馆搬到那里。",
+                "en": "The museum is moving there."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "博物馆经过那里。",
+                "en": "The museum passes by there."
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "位于表示固定位置，不是移动。",
+            "en": "位于 expresses a fixed location, rather than movement."
+          },
+          "evidence_quote": "博物馆位于河边",
+          "target_dependent": true
+        }
+      ],
+      "pinyin": "jin1 tian1 shang4 wu3 wo3 men5 jie4 shao4 zhe4 zuo4 bo2 wu4 guan3. bo2 wu4 guan3 wei4 yu2 he2 bian1, men2 kou3 you3 di4 tu2. you2 ke4 ke3 yi3 xian1 kan4 di4 tu2 zai4 jin4 qu4. xing1 qi1 liu4 shang4 wu3 jiu3 dian3 kai1 men2, xia4 wu3 wu3 dian3 guan1 men2.",
+      "translation_en": "This morning we introduce this museum. The museum is located beside the river, and there is a map at the entrance. Visitors may look at the map first and then go inside. On Saturday it opens at nine in the morning and closes at five in the afternoon.",
+      "exposure_control": {
+        "required_attempt": "unassisted",
+        "pre_submission_withhold": [
+          "translation_en",
+          "target_gloss",
+          "explanation",
+          "answer",
+          "evidence_quote"
+        ],
+        "optional_assisted_view": "Separate assisted practice; excluded from unassisted attempt evidence.",
+        "renderer_enforcement": "not_inspected"
+      },
+      "speakers": [
+        {
+          "id": "n",
+          "role": "narrator"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "n",
+          "text": "今天上午我们介绍这座博物馆。博物馆位于河边，门口有地图。游客可以先看地图再进去。星期六上午九点开门，下午五点关门。"
+        }
+      ],
+      "delivery_notes": "Natural clear narration; brief pauses at punctuation.",
+      "pronunciation_notes": "Standard Mandarin; preserve the target reading.",
+      "rate_han_per_minute": 180,
+      "estimated_seconds": 0,
+      "audio_status": "not_produced"
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-possessive-de",
+      "g-shi",
+      "g-location-zai",
+      "g-reason-yinwei",
+      "g-time-before-verb",
+      "g-you",
+      "g-question-word"
+    ],
+    "segments": [
+      {
+        "surface": "今天",
+        "entry_id": null,
+        "gloss": "today",
+        "pinyin": "jin1 tian1"
+      },
+      {
+        "surface": "上午",
+        "entry_id": null,
+        "gloss": "morning",
+        "pinyin": "shang4 wu3"
+      },
+      {
+        "surface": "我们",
+        "entry_id": null,
+        "gloss": "we",
+        "pinyin": "wo3 men5"
+      },
+      {
+        "surface": "介绍",
+        "entry_id": null,
+        "gloss": "introduce",
+        "pinyin": "jie4 shao4"
+      },
+      {
+        "surface": "这座",
+        "entry_id": null,
+        "gloss": "this (building classifier)",
+        "pinyin": "zhe4 zuo4"
+      },
+      {
+        "surface": "博物馆",
+        "entry_id": null,
+        "gloss": "museum",
+        "pinyin": "bo2 wu4 guan3"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "博物馆",
+        "entry_id": null,
+        "gloss": "museum",
+        "pinyin": "bo2 wu4 guan3"
+      },
+      {
+        "surface": "位于",
+        "entry_id": "e000694",
+        "gloss": "be located at",
+        "pinyin": "wei4 yu2"
+      },
+      {
+        "surface": "河边",
+        "entry_id": null,
+        "gloss": "riverside",
+        "pinyin": "he2 bian1"
+      },
+      {
+        "surface": "，",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "门口",
+        "entry_id": null,
+        "gloss": "entrance",
+        "pinyin": "men2 kou3"
+      },
+      {
+        "surface": "有",
+        "entry_id": null,
+        "gloss": "there is",
+        "pinyin": "you3"
+      },
+      {
+        "surface": "地图",
+        "entry_id": null,
+        "gloss": "map",
+        "pinyin": "di4 tu2"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "游客",
+        "entry_id": null,
+        "gloss": "visitors",
+        "pinyin": "you2 ke4"
+      },
+      {
+        "surface": "可以",
+        "entry_id": null,
+        "gloss": "may",
+        "pinyin": "ke3 yi3"
+      },
+      {
+        "surface": "先",
+        "entry_id": null,
+        "gloss": "first",
+        "pinyin": "xian1"
+      },
+      {
+        "surface": "看地图",
+        "entry_id": null,
+        "gloss": "look at the map",
+        "pinyin": "kan4 di4 tu2"
+      },
+      {
+        "surface": "再",
+        "entry_id": null,
+        "gloss": "then",
+        "pinyin": "zai4"
+      },
+      {
+        "surface": "进去",
+        "entry_id": null,
+        "gloss": "go inside",
+        "pinyin": "jin4 qu4"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "星期六",
+        "entry_id": null,
+        "gloss": "Saturday",
+        "pinyin": "xing1 qi1 liu4"
+      },
+      {
+        "surface": "上午",
+        "entry_id": null,
+        "gloss": "morning",
+        "pinyin": "shang4 wu3"
+      },
+      {
+        "surface": "九点",
+        "entry_id": null,
+        "gloss": "nine o'clock",
+        "pinyin": "jiu3 dian3"
+      },
+      {
+        "surface": "开门",
+        "entry_id": null,
+        "gloss": "open for visitors",
+        "pinyin": "kai1 men2"
+      },
+      {
+        "surface": "，",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "下午",
+        "entry_id": null,
+        "gloss": "afternoon",
+        "pinyin": "xia4 wu3"
+      },
+      {
+        "surface": "五点",
+        "entry_id": null,
+        "gloss": "five o'clock",
+        "pinyin": "wu3 dian3"
+      },
+      {
+        "surface": "关门",
+        "entry_id": null,
+        "gloss": "close",
+        "pinyin": "guan1 men2"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      }
+    ],
+    "field_segments": [
+      {
+        "path": [
+          "instructions",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "听",
+            "entry_id": null,
+            "gloss": "listen to",
+            "pinyin": "ting1"
+          },
+          {
+            "surface": "录音",
+            "entry_id": null,
+            "gloss": "recording",
+            "pinyin": "lu4 yin1"
+          },
+          {
+            "surface": "，",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "回答",
+            "entry_id": null,
+            "gloss": "answer",
+            "pinyin": "hui2 da2"
+          },
+          {
+            "surface": "这个",
+            "entry_id": null,
+            "gloss": "this",
+            "pinyin": "zhe4 ge5"
+          },
+          {
+            "surface": "问题",
+            "entry_id": null,
+            "gloss": "question",
+            "pinyin": "wen4 ti2"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "介绍",
+            "entry_id": null,
+            "gloss": "introduce",
+            "pinyin": "jie4 shao4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "prompt",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "和",
+            "entry_id": null,
+            "gloss": "and",
+            "pinyin": "he2"
+          },
+          {
+            "surface": "河",
+            "entry_id": null,
+            "gloss": "river",
+            "pinyin": "he2"
+          },
+          {
+            "surface": "是什么",
+            "entry_id": null,
+            "gloss": "is what",
+            "pinyin": "shi4 shen2 me5"
+          },
+          {
+            "surface": "关系",
+            "entry_id": null,
+            "gloss": "relationship",
+            "pinyin": "guan1 xi4"
+          },
+          {
+            "surface": "？",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          0,
+          "text",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "就在",
+            "entry_id": null,
+            "gloss": "is right at",
+            "pinyin": "jiu4 zai4"
+          },
+          {
+            "surface": "那里",
+            "entry_id": null,
+            "gloss": "there",
+            "pinyin": "na4 li3"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          1,
+          "text",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "搬到",
+            "entry_id": null,
+            "gloss": "move to",
+            "pinyin": "ban1 dao4"
+          },
+          {
+            "surface": "那里",
+            "entry_id": null,
+            "gloss": "there",
+            "pinyin": "na4 li3"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          2,
+          "text",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "博物馆",
+            "entry_id": null,
+            "gloss": "museum",
+            "pinyin": "bo2 wu4 guan3"
+          },
+          {
+            "surface": "经过",
+            "entry_id": null,
+            "gloss": "pass by",
+            "pinyin": "jing1 guo4"
+          },
+          {
+            "surface": "那里",
+            "entry_id": null,
+            "gloss": "there",
+            "pinyin": "na4 li3"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "表示",
+            "entry_id": null,
+            "gloss": "indicates",
+            "pinyin": "biao3 shi4"
+          },
+          {
+            "surface": "固定",
+            "entry_id": null,
+            "gloss": "fixed",
+            "pinyin": "gu4 ding4"
+          },
+          {
+            "surface": "位置",
+            "entry_id": null,
+            "gloss": "position",
+            "pinyin": "wei4 zhi4"
+          },
+          {
+            "surface": "，",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "不是",
+            "entry_id": null,
+            "gloss": "is not",
+            "pinyin": "bu2 shi4"
+          },
+          {
+            "surface": "移动",
+            "entry_id": null,
+            "gloss": "movement",
+            "pinyin": "yi2 dong4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      }
+    ]
+  },
+  "speaking": {
+    "text": "车站位于公园南边。",
+    "instructions": {
+      "zh": "练习说话。",
+      "en": "Practice speaking."
+    },
+    "payload": {
+      "scenario": {
+        "zh": "你给朋友介绍车站：公园南边。",
+        "en": "You are introducing a station to a friend: south side of the park."
+      },
+      "goal": {
+        "zh": "用位于说明车站的位置。",
+        "en": "Use 位于 to state the station’s location."
+      },
+      "opening": {
+        "zh": "请开始介绍车站的位置。",
+        "en": "Begin by introducing the station’s location."
+      },
+      "example_response": {
+        "zh": "车站位于公园南边。",
+        "en": "The station is located on the south side of the park.",
+        "pinyin": "che1 zhan4 wei4 yu2 gong1 yuan2 nan2 bian1."
+      },
+      "reference_visibility": "post_submission_only",
+      "completion_protocol": "rehearsal_only",
+      "common_mistakes": [
+        {
+          "mistake": "车站位于在公园南边。",
+          "correction": "车站位于公园南边。"
+        }
+      ]
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-possessive-de",
+      "g-shi",
+      "g-location-zai",
+      "g-reason-yinwei",
+      "g-time-before-verb",
+      "g-you",
+      "g-question-word"
+    ],
+    "segments": [
+      {
+        "surface": "车站",
+        "entry_id": null,
+        "gloss": "station",
+        "pinyin": "che1 zhan4"
+      },
+      {
+        "surface": "位于",
+        "entry_id": "e000694",
+        "gloss": "be located at",
+        "pinyin": "wei4 yu2"
+      },
+      {
+        "surface": "公园",
+        "entry_id": null,
+        "gloss": "park",
+        "pinyin": "gong1 yuan2"
+      },
+      {
+        "surface": "南边",
+        "entry_id": null,
+        "gloss": "south side",
+        "pinyin": "nan2 bian1"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      }
+    ],
+    "field_segments": [
+      {
+        "path": [
+          "instructions",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "练习",
+            "entry_id": null,
+            "gloss": "practice",
+            "pinyin": "lian4 xi2"
+          },
+          {
+            "surface": "说话",
+            "entry_id": null,
+            "gloss": "speak",
+            "pinyin": "shuo1 hua4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "你",
+            "entry_id": null,
+            "gloss": "you",
+            "pinyin": "ni3"
+          },
+          {
+            "surface": "给",
+            "entry_id": null,
+            "gloss": "to",
+            "pinyin": "gei3"
+          },
+          {
+            "surface": "朋友",
+            "entry_id": null,
+            "gloss": "friend",
+            "pinyin": "peng2 you5"
+          },
+          {
+            "surface": "介绍",
+            "entry_id": null,
+            "gloss": "introduce",
+            "pinyin": "jie4 shao4"
+          },
+          {
+            "surface": "车站",
+            "entry_id": null,
+            "gloss": "station",
+            "pinyin": "che1 zhan4"
+          },
+          {
+            "surface": "：",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "公园",
+            "entry_id": null,
+            "gloss": "park",
+            "pinyin": "gong1 yuan2"
+          },
+          {
+            "surface": "南边",
+            "entry_id": null,
+            "gloss": "south side",
+            "pinyin": "nan2 bian1"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "goal",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "用",
+            "entry_id": null,
+            "gloss": "use",
+            "pinyin": "yong4"
+          },
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "说明",
+            "entry_id": null,
+            "gloss": "explain",
+            "pinyin": "shuo1 ming2"
+          },
+          {
+            "surface": "车站",
+            "entry_id": null,
+            "gloss": "station",
+            "pinyin": "che1 zhan4"
+          },
+          {
+            "surface": "的",
+            "entry_id": null,
+            "gloss": "modifier linker",
+            "pinyin": "de5"
+          },
+          {
+            "surface": "位置",
+            "entry_id": null,
+            "gloss": "position",
+            "pinyin": "wei4 zhi4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "opening",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "请",
+            "entry_id": null,
+            "gloss": "please",
+            "pinyin": "qing3"
+          },
+          {
+            "surface": "开始",
+            "entry_id": null,
+            "gloss": "begin",
+            "pinyin": "kai1 shi3"
+          },
+          {
+            "surface": "介绍",
+            "entry_id": null,
+            "gloss": "introduce",
+            "pinyin": "jie4 shao4"
+          },
+          {
+            "surface": "车站",
+            "entry_id": null,
+            "gloss": "station",
+            "pinyin": "che1 zhan4"
+          },
+          {
+            "surface": "的",
+            "entry_id": null,
+            "gloss": "modifier linker",
+            "pinyin": "de5"
+          },
+          {
+            "surface": "位置",
+            "entry_id": null,
+            "gloss": "position",
+            "pinyin": "wei4 zhi4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "example_response",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "车站",
+            "entry_id": null,
+            "gloss": "station",
+            "pinyin": "che1 zhan4"
+          },
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "公园",
+            "entry_id": null,
+            "gloss": "park",
+            "pinyin": "gong1 yuan2"
+          },
+          {
+            "surface": "南边",
+            "entry_id": null,
+            "gloss": "south side",
+            "pinyin": "nan2 bian1"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "common_mistakes",
+          0,
+          "mistake"
+        ],
+        "segments": [
+          {
+            "surface": "车站",
+            "entry_id": null,
+            "gloss": "station",
+            "pinyin": "che1 zhan4"
+          },
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "在",
+            "entry_id": null,
+            "gloss": "at",
+            "pinyin": "zai4"
+          },
+          {
+            "surface": "公园",
+            "entry_id": null,
+            "gloss": "park",
+            "pinyin": "gong1 yuan2"
+          },
+          {
+            "surface": "南边",
+            "entry_id": null,
+            "gloss": "south side",
+            "pinyin": "nan2 bian1"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "common_mistakes",
+          0,
+          "correction"
+        ],
+        "segments": [
+          {
+            "surface": "车站",
+            "entry_id": null,
+            "gloss": "station",
+            "pinyin": "che1 zhan4"
+          },
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "公园",
+            "entry_id": null,
+            "gloss": "park",
+            "pinyin": "gong1 yuan2"
+          },
+          {
+            "surface": "南边",
+            "entry_id": null,
+            "gloss": "south side",
+            "pinyin": "nan2 bian1"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "text": "旅馆位于山脚下。因为那里很安静，我推荐这个旅馆。",
+    "instructions": {
+      "zh": "写两句。",
+      "en": "Write two sentences."
+    },
+    "payload": {
+      "task": {
+        "zh": "推荐旅馆：山脚下，很安静。写两句：第一句用位于说明旅馆的位置；第二句用因为说明推荐的原因。",
+        "en": "Recommend an inn: at the foot of the mountain, very quiet. Write two sentences: first use 位于 to state the inn’s location; second use 因为 to explain why you recommend it."
+      },
+      "target_construction": "[building/geographical place] + 位于 + [location noun phrase]",
+      "expectations": {
+        "zh": "说明位置和推荐的原因。",
+        "en": "State the location and the reason for the recommendation."
+      },
+      "reference_response": "旅馆位于山脚下。因为那里很安静，我推荐这个旅馆。",
+      "reference_translation_en": "The inn is located at the foot of the mountain. Because it is quiet there, I recommend this inn.",
+      "reference_explanation": "The first sentence supplies the requested target statement. The second gives the requested reason: The inn is located at the foot of the mountain. Because it is quiet there, I recommend this inn.",
+      "acceptable_variation": [
+        "Other relevant, explicit reasons are acceptable; preserve the selected target construction."
+      ],
+      "common_failures": [
+        "Missing reason: content 0. Thin reason: content 1. Score target usage independently."
+      ],
+      "content_guidance": {
+        "0": "Off task or missing required reason.",
+        "1": "Relevant response with a stated but thin reason, or another requested content detail missing.",
+        "2": "Both requested sentences and a clear relevant reason satisfying the task."
+      },
+      "usage_guidance": {
+        "0": "Target absent or wrong meaning.",
+        "1": "Intended target meaning recognizable but target construction has an error.",
+        "2": "Correct target meaning and selected construction; reason presence or because-clause grammar does not determine this score."
+      },
+      "reference_visibility": "post_submission_only",
+      "feedback_visibility": "post_submission_only",
+      "reason_required": true,
+      "missing_reason_content_score": 0,
+      "thin_reason_content_score": 1
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-possessive-de",
+      "g-shi",
+      "g-location-zai",
+      "g-reason-yinwei",
+      "g-time-before-verb",
+      "g-you",
+      "g-question-word"
+    ],
+    "segments": [
+      {
+        "surface": "旅馆",
+        "entry_id": null,
+        "gloss": "inn",
+        "pinyin": "lu:3 guan3"
+      },
+      {
+        "surface": "位于",
+        "entry_id": "e000694",
+        "gloss": "be located at",
+        "pinyin": "wei4 yu2"
+      },
+      {
+        "surface": "山脚下",
+        "entry_id": null,
+        "gloss": "foot of the mountain",
+        "pinyin": "shan1 jiao3 xia4"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "因为",
+        "entry_id": null,
+        "gloss": "because",
+        "pinyin": "yin1 wei4"
+      },
+      {
+        "surface": "那里",
+        "entry_id": null,
+        "gloss": "there",
+        "pinyin": "na4 li3"
+      },
+      {
+        "surface": "很",
+        "entry_id": null,
+        "gloss": "very",
+        "pinyin": "hen3"
+      },
+      {
+        "surface": "安静",
+        "entry_id": null,
+        "gloss": "quiet",
+        "pinyin": "an1 jing4"
+      },
+      {
+        "surface": "，",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      },
+      {
+        "surface": "我",
+        "entry_id": null,
+        "gloss": "I",
+        "pinyin": "wo3"
+      },
+      {
+        "surface": "推荐",
+        "entry_id": null,
+        "gloss": "recommend",
+        "pinyin": "tui1 jian4"
+      },
+      {
+        "surface": "这个",
+        "entry_id": null,
+        "gloss": "this",
+        "pinyin": "zhe4 ge5"
+      },
+      {
+        "surface": "旅馆",
+        "entry_id": null,
+        "gloss": "inn",
+        "pinyin": "lu:3 guan3"
+      },
+      {
+        "surface": "。",
+        "entry_id": null,
+        "gloss": null,
+        "pinyin": null
+      }
+    ],
+    "field_segments": [
+      {
+        "path": [
+          "instructions",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "写",
+            "entry_id": null,
+            "gloss": "write",
+            "pinyin": "xie3"
+          },
+          {
+            "surface": "两句",
+            "entry_id": null,
+            "gloss": "two sentences",
+            "pinyin": "liang3 ju4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "task",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "推荐",
+            "entry_id": null,
+            "gloss": "recommend",
+            "pinyin": "tui1 jian4"
+          },
+          {
+            "surface": "旅馆",
+            "entry_id": null,
+            "gloss": "inn",
+            "pinyin": "lu:3 guan3"
+          },
+          {
+            "surface": "：",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "山脚下",
+            "entry_id": null,
+            "gloss": "foot of the mountain",
+            "pinyin": "shan1 jiao3 xia4"
+          },
+          {
+            "surface": "，",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "很",
+            "entry_id": null,
+            "gloss": "very",
+            "pinyin": "hen3"
+          },
+          {
+            "surface": "安静",
+            "entry_id": null,
+            "gloss": "quiet",
+            "pinyin": "an1 jing4"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "写",
+            "entry_id": null,
+            "gloss": "write",
+            "pinyin": "xie3"
+          },
+          {
+            "surface": "两句",
+            "entry_id": null,
+            "gloss": "two sentences",
+            "pinyin": "liang3 ju4"
+          },
+          {
+            "surface": "：",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "第一句",
+            "entry_id": null,
+            "gloss": "first sentence",
+            "pinyin": "di4 yi1 ju4"
+          },
+          {
+            "surface": "用",
+            "entry_id": null,
+            "gloss": "use",
+            "pinyin": "yong4"
+          },
+          {
+            "surface": "位于",
+            "entry_id": "e000694",
+            "gloss": "be located at",
+            "pinyin": "wei4 yu2"
+          },
+          {
+            "surface": "说明",
+            "entry_id": null,
+            "gloss": "explain",
+            "pinyin": "shuo1 ming2"
+          },
+          {
+            "surface": "旅馆",
+            "entry_id": null,
+            "gloss": "inn",
+            "pinyin": "lu:3 guan3"
+          },
+          {
+            "surface": "的",
+            "entry_id": null,
+            "gloss": "modifier linker",
+            "pinyin": "de5"
+          },
+          {
+            "surface": "位置",
+            "entry_id": null,
+            "gloss": "position",
+            "pinyin": "wei4 zhi4"
+          },
+          {
+            "surface": "；",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          },
+          {
+            "surface": "第二句",
+            "entry_id": null,
+            "gloss": "second sentence",
+            "pinyin": "di4 er4 ju4"
+          },
+          {
+            "surface": "用",
+            "entry_id": null,
+            "gloss": "use",
+            "pinyin": "yong4"
+          },
+          {
+            "surface": "因为",
+            "entry_id": null,
+            "gloss": "because",
+            "pinyin": "yin1 wei4"
+          },
+          {
+            "surface": "说明",
+            "entry_id": null,
+            "gloss": "explain",
+            "pinyin": "shuo1 ming2"
+          },
+          {
+            "surface": "推荐",
+            "entry_id": null,
+            "gloss": "recommend",
+            "pinyin": "tui1 jian4"
+          },
+          {
+            "surface": "的",
+            "entry_id": null,
+            "gloss": "modifier linker",
+            "pinyin": "de5"
+          },
+          {
+            "surface": "原因",
+            "entry_id": null,
+            "gloss": "reason",
+            "pinyin": "yuan2 yin1"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      },
+      {
+        "path": [
+          "payload",
+          "expectations",
+          "zh"
+        ],
+        "segments": [
+          {
+            "surface": "说明",
+            "entry_id": null,
+            "gloss": "explain",
+            "pinyin": "shuo1 ming2"
+          },
+          {
+            "surface": "位置",
+            "entry_id": null,
+            "gloss": "position",
+            "pinyin": "wei4 zhi4"
+          },
+          {
+            "surface": "和",
+            "entry_id": null,
+            "gloss": "and",
+            "pinyin": "he2"
+          },
+          {
+            "surface": "推荐",
+            "entry_id": null,
+            "gloss": "recommend",
+            "pinyin": "tui1 jian4"
+          },
+          {
+            "surface": "的",
+            "entry_id": null,
+            "gloss": "modifier linker",
+            "pinyin": "de5"
+          },
+          {
+            "surface": "原因",
+            "entry_id": null,
+            "gloss": "reason",
+            "pinyin": "yuan2 yin1"
+          },
+          {
+            "surface": "。",
+            "entry_id": null,
+            "gloss": null,
+            "pinyin": null
+          }
+        ]
+      }
+    ]
+  }
+}
