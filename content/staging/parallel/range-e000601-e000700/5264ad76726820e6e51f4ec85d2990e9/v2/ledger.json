@@ -57,5 +57,70 @@
     "e000699",
     "e000700"
   ],
-  "events": []
+  "events": [
+    {
+      "at": "2026-11-19T05:37:38.202286+00:00",
+      "job_id": "LEX-651-655-v2",
+      "state": "handoff_complete",
+      "agent": "/root/lex_651_655"
+    },
+    {
+      "at": "2026-11-19T05:37:38.229792+00:00",
+      "job_id": "LEX-SCREEN-651-655-v2",
+      "state": "independent_review",
+      "agent": "/root/screen_651_655"
+    },
+    {
+      "at": "2026-11-19T05:39:25.927926+00:00",
+      "job_id": "LEX-SCREEN-651-655-v2",
+      "state": "screened_for_starter",
+      "agent": "/root/screen_651_655"
+    },
+    {
+      "at": "2026-11-19T05:39:52.244679+00:00",
+      "job_id": "AUTH-651-655-v2",
+      "state": "authoring",
+      "agent": "/root/author_651_655"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "LEX-651-655-v2",
+      "agent": "/root/lex_651_655",
+      "role": "lexical_author",
+      "state": "handoff_complete",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "entries": [
+        "e000651",
+        "e000652",
+        "e000653",
+        "e000654",
+        "e000655"
+      ],
+      "started_at": "2026-11-19T05:36:19.783618+00:00",
+      "updated_at": "2026-11-19T05:37:38.202286+00:00"
+    },
+    {
+      "job_id": "LEX-SCREEN-651-655-v2",
+      "agent": "/root/screen_651_655",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "high",
+      "started_at": "2026-11-19T05:37:38.229792+00:00",
+      "state": "screened_for_starter",
+      "updated_at": "2026-11-19T05:39:25.927926+00:00"
+    },
+    {
+      "job_id": "AUTH-651-655-v2",
+      "agent": "/root/author_651_655",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "reasoning_effort": "medium",
+      "started_at": "2026-11-19T05:39:52.244679+00:00",
+      "state": "authoring",
+      "updated_at": "2026-11-19T05:39:52.244679+00:00"
+    }
+  ]
 }
