@@ -1,0 +1,83 @@
+{
+  "scope": "starter_sample",
+  "reviewer_identity": "AUD-684-v2",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "reviewed_at": "2026-11-19T07:37:56.200632+00:00",
+  "reveal_sha256": "b3fcbd350a3aeaeef83636a4ffd2c306b29551b0397bc8e0464b211a2796002c",
+  "bindings": {
+    "a-000684-introduction-001": {
+      "content_sha256": "eee227b6fd7930af4f94ca312bdeb7d9fe69fe65e95b12b208e352198497b9e6",
+      "revision": 1
+    },
+    "a-000684-listening-001": {
+      "content_sha256": "5350936c3eeaba478205f4449063fcafdb152f14efe6d3f77ec9af799764862b",
+      "revision": 1
+    },
+    "a-000684-reading-001": {
+      "content_sha256": "89bc471aec943475e2051867b469c60481c8afea70cac4645d2e0d7a1ce24b0c",
+      "revision": 1
+    },
+    "a-000684-speaking-001": {
+      "content_sha256": "931f4b74d5ed09011bea4f74075a5a4c00978950ac681abb3bc329e8ef596e0e",
+      "revision": 1
+    },
+    "a-000684-writing-001": {
+      "content_sha256": "afa2080a5a7e9437154b3c679eea329915cd88a227497bc30ebd05c1d1a8524b",
+      "revision": 1
+    }
+  },
+  "flags_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "decisions": [
+    {
+      "asset_id": "a-000684-listening-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Independently answered B. The sentence 这次课程持续两个小时 makes the duration belong to the class itself, with a unique paraphrase in B and same-domain pre-class waiting and post-class tidying alternatives. No answer option repeats 持续. The event-duration relation is the assessed meaning; no universal word-deletion rule was used. Main text, translation, pinyin, Chinese-field annotations and evidence span agree. Written exposure metadata withholds target glosses, translation, explanations and evidence; no audio or renderer approval is claimed."
+      ]
+    },
+    {
+      "asset_id": "a-000684-reading-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "Independently answered B. The question and evidence test the same unique event-duration relation as the deliberately shared listening family. Main text, translation, pinyin and all Chinese-field annotations are contextually suitable; the distractors distinguish adjacent periods rather than unrelated facts. No exact-target copying shortcut appears."
+      ]
+    },
+    {
+      "asset_id": "a-000684-speaking-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The match introduction is self-contained and materially distinct from the concert, craft class and company training. Bilingual scenario, goal and opening agree; 比赛持续三十分钟 naturally realizes the pinned construction. Reference visibility is post-submission only, including the example and correction reference material; the intentionally malformed 三十点 is correctly identified as a mistake. Main-text and Chinese-field annotations, including the reference correction, were inspected. Rehearsal-only status is explicit."
+      ]
+    },
+    {
+      "asset_id": "a-000684-writing-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The company-training task naturally elicits 培训持续三天 and separately requires an attendance choice with a reason. Chinese and English task/expectations agree. Reference response, main-text and Chinese-field annotations are contextually suitable. Reference and feedback visibility are post-submission only. Missing and thin reasons receive content 0 and 1, while target usage is independently scored 0–2; the reference reason supports attendance rather than the three-day duration."
+      ]
+    },
+    {
+      "asset_id": "a-000684-introduction-001",
+      "decision": "pass",
+      "blocking_findings": [],
+      "notes": [
+        "The concert example naturally illustrates the selected event-duration sense and chi2 xu4 reading without reproducing another module’s story or answer. Bare 持续 is acceptable with context supplying tense; 了 is not mandatory. The four material situations are concert, craft class (shared receptive family), match and company training. Chinese and English teaching content agree overall."
+      ],
+      "minor_findings": [
+        {
+          "field": "field_annotations[path=payload.meaning_zh].tokens[surface=表示活动].gloss",
+          "evidence": "表示活动 is glossed as “indicates an event”, but 表示 takes the complete following duration phrase as its object in 表示活动从开始到结束的时间长度。",
+          "proposed_action": "For clearer contextual chunk glossing, segment 表示 separately from 活动从开始到结束的时间长度, or annotate the complete clause as one phrase. The full Chinese definition and English explanation remain intelligible."
+        }
+      ]
+    }
+  ],
+  "resolved_flag_ids": [],
+  "flag_dispositions": []
+}

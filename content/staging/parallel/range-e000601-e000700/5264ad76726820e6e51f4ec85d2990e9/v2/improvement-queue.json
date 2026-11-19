@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-19T07:27:20.911178+00:00",
+  "as_of": "2026-11-19T07:41:32.098322+00:00",
   "inherited_queue": "content/staging/parallel/range-e000601-e000700/90533a6e2fa45b74784356e32406da80/v2/improvement-queue.json",
   "inherited_blockers": [
     "e000606 exhausted repair",
@@ -509,6 +509,21 @@
       "revision": 1,
       "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-678-679-v2/e000679-report.json",
       "finding": "instructions.en/zh ask for two sentences (写两句), but payload.reference_response/text use one sentence joined by 因为. Align the requested sentence count with the reference, or split the claim and reason into two sentences. Required reason and separate content/target-use scoring are otherwise clear.",
+      "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
+    },
+    {
+      "issue_id": "minor-AUD-684-v2-a-000684-introduction-001-1",
+      "severity": "minor",
+      "status": "open_editorial",
+      "asset_id": "a-000684-introduction-001",
+      "content_sha256": "eee227b6fd7930af4f94ca312bdeb7d9fe69fe65e95b12b208e352198497b9e6",
+      "revision": 1,
+      "source_report": "content/staging/parallel/range-e000601-e000700/5264ad76726820e6e51f4ec85d2990e9/v2/audits/AUD-684-v2/e000684-report.json",
+      "finding": {
+        "field": "field_annotations[path=payload.meaning_zh].tokens[surface=表示活动].gloss",
+        "evidence": "表示活动 is glossed as “indicates an event”, but 表示 takes the complete following duration phrase as its object in 表示活动从开始到结束的时间长度。",
+        "proposed_action": "For clearer contextual chunk glossing, segment 表示 separately from 活动从开始到结束的时间长度, or annotate the complete clause as one phrase. The full Chinese definition and English explanation remain intelligible."
+      },
       "next_action": "Later bounded revision and independent affected recheck; preserve original evidence."
     }
   ],
