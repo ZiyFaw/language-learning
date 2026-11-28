@@ -1,0 +1,208 @@
+{
+  "frozen_objective": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json",
+  "family_plan": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json",
+  "allocated_assets": [
+    {
+      "asset_id": "a-000507-speaking-001",
+      "family_id": "f-000507-speaking-001",
+      "type": "speaking",
+      "situation": "A neighborhood meeting identifies fundamental parking problems as new evidence about space and signs arrives."
+    },
+    {
+      "asset_id": "a-000507-speaking-002",
+      "family_id": "f-000507-speaking-002",
+      "type": "speaking",
+      "situation": "An apprentice discusses the most fundamental training problem across three fresh work situations."
+    },
+    {
+      "asset_id": "a-000507-speaking-003",
+      "family_id": "f-000507-speaking-003",
+      "type": "speaking",
+      "situation": "A small shop considers fundamental changes to its business process as customers request custom orders."
+    },
+    {
+      "asset_id": "a-000507-introduction-001",
+      "family_id": "f-000507-introduction-001",
+      "type": "introduction",
+      "situation": "Independent neutral example: a plan needs a fundamental change. No practice plot or solution disclosed."
+    }
+  ],
+  "development_examples": [
+    {
+      "type": "speaking",
+      "text": "",
+      "instructions": {
+        "en": "Choose tasks you can do and explain one preference.",
+        "zh": "选你能做的事，说明一个选择。"
+      },
+      "payload": {
+        "scenario": {
+          "en": "Helping at a shared meal",
+          "zh": "一起准备吃饭"
+        },
+        "roles": [
+          {
+            "id": "tutor",
+            "role": "friend organizing a meal"
+          },
+          {
+            "id": "learner",
+            "role": "friend choosing tasks"
+          }
+        ],
+        "goal": {
+          "en": "Choose tasks you can do and explain one preference.",
+          "zh": "选你能做的事，说明一个选择。"
+        },
+        "opening": {
+          "en": "We need water, bowls, and a clean table. Tell me what you can do.",
+          "zh": "我们需要水、碗和干净的桌子。说说你能做什么。"
+        },
+        "opportunities": [
+          {
+            "en": "Choose one task you can do first.",
+            "zh": "先选一件你能做的事。"
+          },
+          {
+            "en": "The bowls are ready now. Tell me what you would like to do next.",
+            "zh": "碗准备好了。说说接下来你想做什么。"
+          },
+          {
+            "en": "We also need someone to buy water. Explain whether you can help.",
+            "zh": "还需要一个人买水。说说你能不能帮忙。"
+          }
+        ],
+        "acceptable_patterns": [
+          "我 + 能 / 想 + action"
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Using 他 to describe your own choice",
+            "correction": "Use 我 when the choice belongs to you as speaker."
+          }
+        ],
+        "avoidance_redirection": {
+          "en": "Return to this situation and refer explicitly to yourself with the target expression. Give a fresh idea in your own words.",
+          "zh": "回到这个情况，请用目标词说一个新的想法，用自己的话表达。"
+        },
+        "closing_strategy": "After the application confirms three independent successful uses, offer a brief positive close. The application owns opportunity counts, assessable limits, pauses and termination. Do not count correction repetition, repeated identical utterances or multiple target mentions in one turn as new successes. If the application pauses or ends earlier, preserve its state and close supportively.",
+        "difficulty_constraints": {
+          "mode": "scaffolded",
+          "support_policy": "Check each tutor turn against approved actual learner knowledge; gloss listed exceptions before asking. Keep corrective examples out of subsequent independent prompts.",
+          "register": "friendly peer interaction",
+          "approved_support_forms": [
+            "碗",
+            "干净",
+            "桌子",
+            "准备好",
+            "帮忙"
+          ],
+          "grammar_exceptions": []
+        }
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-negation-bu",
+        "g-reason-yinwei"
+      ]
+    },
+    {
+      "type": "introduction",
+      "text": "这是我的书，我想带回家。",
+      "instructions": {
+        "en": "Read the meaning and example. This introduction is practice support, not a test.",
+        "zh": "请看意思和例句。这个介绍是学习帮助，不是测试。"
+      },
+      "payload": {
+        "explanation_en": "Use 我 to refer to yourself as the speaker. It can mean I or me. For possession, this lesson uses 我的 plus a noun.",
+        "meaning_zh": "说话的人自己。",
+        "example": {
+          "zh": "这是我的书，我想带回家。",
+          "pinyin": "Zhè shì wǒ de shū, wǒ xiǎng dài huí jiā.",
+          "en": "This is my book; I want to take it home."
+        },
+        "usage_notes": [
+          "The person referred to by 我 changes when the speaker changes.",
+          "The same 我 form works as subject and object. Use 我的 for the possessive pattern taught here; do not omit 的 as a general rule."
+        ],
+        "pronunciation_notes": [
+          "Citation pinyin for 我 is available in the linked pronunciation record. Example pinyin is authored display guidance and requires review; connected speech and tone realization remain unverified without audio."
+        ]
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-shi",
+        "g-possessive-de"
+      ]
+    }
+  ],
+  "semantic_authoring_contract": "# Content interchange contract 0.1.0 (draft; no application contract yet)\nDataset zh-Hans-en-3000-0.1.0. Coordinator owns schemas, source registry, stable ID allocation and merged reports. UTF-16 half-open offsets against immutable text. No Unicode normalization after annotation. IDs do not change when spelling/rank changes; registry keys are initial allocation aids only.\n\nEvery authored JSONL asset: id, revision (1), dataset_version, type (reading/listening/speaking/writing/introduction), entry_id, sense_id, pattern_ids (nonempty), content_family_id, source_refs (lexical evidence only), text (canonical Chinese assessed passage, reference response, or example), instructions {en,zh}, payload (type-specific below), grammar_prerequisites (IDs), status {generation:authored, mechanical:pending, model_review:pending, human_review:pending, publication:draft}, lineage {supersedes:null, generator:ChatGPT, prompt_version:brief-0.1.0}. No source endorses generated text. Tokens/difficulty/support metadata added reproducibly by coordinator before validation, then manually review ambiguity.\n\nReading/listening payload: scenario {en,zh}, questions exactly 3, each {id,prompt:{en,zh},options:[{id:A|B|C,text:{en,zh}}],answer:A|B|C,explanation:{en,zh},evidence_quote:exact substring of text,target_dependent:boolean}. At least one target-dependent. Evidence spans added by coordinator; reject ambiguous repeated quote. Listening additionally speakers [{id,role}], delivery_notes, turns [{speaker,text}], pronunciation_notes, rate_han_per_minute:180; text is newline-joined turn text (without labels); estimated_seconds derived; audio_status:not_produced. Aim 45–90 Han characters = 15–30 seconds, pause estimate separate. Reading use 50–110 Han characters for scaffolded beginner.\n\nSpeaking payload: scenario {en,zh}, roles, goal {en,zh}, opening {en,zh}, opportunities (>=3 bilingual elicitation prompts, distinct uses), acceptable_patterns [strings], common_mistakes [{mistake,correction}], avoidance_redirection {en,zh}, closing_strategy (application owns counters and termination; never count correction repetitions), difficulty_constraints. Text may be empty (no static assessed passage); support annotations include elicitation Chinese in separate annotations at integration.\n\nWriting payload: task {en,zh}, target_construction, expectations {en,zh}, content_guidance (0/1/2), usage_guidance (0/1/2), reference_response (same as text), reference_explanation, acceptable_variation [strings], common_failures [strings], reference_visibility:post_submission_only.\n\nIntroduction payload: explanation_en, meaning_zh, example {zh,pinyin,en} (zh same as text), usage_notes [strings], pronunciation_notes. Independent module operation: no asset depends on completing another module.\n\nAsset IDs: a-<entry numeric ID>-<type>-001 etc; family f-<same>. New contexts distinct, translations/adaptations share family. No held-out evaluation answers in authoring prompts; this corpus is authoring/development only.\n\nFoundation grammar: g-svo, g-time-before-verb, g-negation-bu, g-negation-mei, g-shi, g-you, g-possessive-de, g-question-ma, g-question-word, g-reason-yinwei, g-modal-hui, g-aspect-le, g-location-zai, g-comparison-bi. Foundation is scaffolded, not presumed known. Every non-target token must resolve to entry ID or be declared glossed exception; ambiguous segmentation stays a review issue, never fabricated certainty. All frequency coverage estimates refer to a documented scaffolded reference profile, not all learners.\n",
+  "policy": "# Bounded authoring policy 0.4.0\n\nRead the job envelope and its frozen lexical packet. The packet's exact dictionary evidence supports the target meaning, not the new fictional material. All examples are development material, not human-approved gold. No held-out material is available to authors. No worker may spawn agents or modify anything outside its staging directory.\n\nWrite the allocated assets to `assets.jsonl`. Author the semantic content; leave tokens, field annotations, evidence spans, and derived measurements for coordinator assembly. Each record supplies id, revision 1, dataset_version, type, entry_id, sense_id, pattern_ids, content_family_id, source_refs, text, bilingual instructions, payload, grammar_prerequisites, status (authored, mechanical pending, model_review pending, human_review pending, publication draft) and lineage (supersedes null, actual assigned model, prompt_version production-envelope-0.2.0). Use schemas/contract.md and the pertinent type in asset.schema.json. Do not self-review or claim acceptance.\n\nOne primary assessed sense per asset. Every pattern claim must actually be realized, not just listed. Select common, natural usage under the packet's constraints. Declare extra grammar with `grammar_exceptions` including construction, explanation and explicit scaffold status; do not invent canonical grammar IDs. Use `payload.author_support_glosses` [{surface,gloss}] for contextual English scaffolds and `payload.named_entities` [{surface,gloss}] for fictional people/place labels. Foundation vocabulary is not assumed learner knowledge. No inferred HSK levels. No module may require a preceding module to make sense.\n\nReading/listening: exactly three bilingual questions, each with aligned A/B/C bilingual options, one correct answer, bilingual explanation and an exact unique evidence_quote. At least one must require the target meaning; remove redundant paraphrases and shortcuts. Use plausible distractors. Vary answer positions without predictable cycles. Readings are coherent 50–110 Han-character passages at declared scaffolded difficulty. Listening has named speaker IDs/roles, turns, delivery and pronunciation notes, rate 180 Han/minute, estimated_seconds calculated later, audio_status not_produced; canonical text is newline-joined turns without labels. Aim 45–90 Han characters, approximately 15–30 seconds excluding pauses. Never claim measured duration.\n\nSpeaking: three distinct scenario briefs per job, each with roles, scenario, communicative goal, proactive opening and at least three fresh opportunities. Include acceptable patterns, common mistakes/corrections, avoidance redirection and difficulty constraints. Application alone counts and terminates; corrections or immediate repetitions are assisted and never independent successes. Text can be empty, but all Chinese payload fields will be annotated. Do not supply the entire desired response in an elicitation prompt.\n\nWriting: three distinct tasks per job requiring a reason, explanation, comparison or justification. Two separate dimensions only: content 0/1/2 and usage 0/1/2. No required reason means content 0; a stated thin/unclear reason may be 1. Unrelated grammar is not a third dimension. Include hidden reference_response equal to text, reference explanation, acceptable variations and common failures. Reference visibility is post_submission_only.\n\nIntroductions: one sense explanation, natural example, pinyin, translation and necessary usage/pronunciation notes. Exposure never establishes mastery.\n\nUse materially different situations and causal structures. Do not clone exemplars or another modality's story with renamed people. In handoff describe each scenario/family so coordinator can check cross-modal overlap. Mark translations/adaptations as related; never claim difference just from separate IDs. The family planner must reserve three primary and two replacement receptive families, productive families and introduction exclusions across all 15 module subsets.\n\nRun local author checks for exact allocated IDs/quantity, target use, required type payload, bilingual structure, question key-option alignment and unique exact quotations. Do not run annotation or the legacy CLI validator yourself: the coordinator owns assembly, and the legacy validator writes a canonical report. The current annotator ignores the historical gloss cache. Coordinator will assemble, annotate and validate, then give a fresh reviewer a key-free projection before revealing keys. Handoff JSON includes produced IDs, actual checks/results, output SHA-256s, unresolved issues and exact next step.\n\nNew-batch amendments (2026-11-04): Historical scaffold-glosses.json is an audit artifact, never a contextual meaning authority. Annotation ignores it. Give asset-local concise editorial glosses for unranked forms; don't copy global one-card/loud/open meanings. Dictionary candidates are not selected meanings. Supply explicit field-scoped segmentation decisions for literal grammar that overlaps lexical compounds; all target use must reflect the frozen lexical unit. Keep grammar and vocabulary load as low as the coherent task allows.\n\nSpeaking Chinese-only flow must contain the same situation facts as English. Use bilingual scene cards and digit/brief labels so a complete target utterance is not supplied before a first attempt. Make acceptable_patterns Chinese-only model strings, with English explanations in separate fields and bilingual model_examples if helpful. Common mistake/correction strings must be Chinese utterances; put metalinguistic caveats in separate English fields. Every zh field, Chinese model string and Chinese mistake/correction requires annotations even if canonical text is empty. All models are hidden before independent elicitation; correction repetitions remain assisted.\n\nKeep productive failure examples natural enough to diagnose the intended error; distinguish task mismatch from universally ungrammatical. Do not add unsupported HSK metadata: authoritative edition-specific unresolved mappings are data/hsk-mappings.jsonl. No source rank or known learner vocabulary can replace an actual knowledge check.\n\nThroughput revision (user instruction, 2026-11-04): initial production requires three listening and three reading assets per taught sense, three speaking briefs, three writing tasks and one introduction. All selected common senses and required patterns remain in scope. Existing additional requirements are retained. Runtime reserves remain three primary plus two replacements per enabled receptive modality; a three-asset bank alone does not meet that release gate. Existing surplus assets remain available.\n\nUse one frozen objective packet and family plan across modalities, with bounded receptive and productive sections. Reuse the exact relevant component in production/components/receptive-directions-v1.json for new receptive directions; components are model-reviewed, human-pending. Do not copy passages, plots, keys or distractors from exemplars. Standard wording is reusable; contextual assessment meaning still needs independent review.\n\nSupply contextual lexical decisions only where needed. Annotation overrides address canonical text or actual discovered Chinese learner fields; evidence_quote and listening turns mirror canonical text and should not receive duplicate overrides. English provenance and metalinguistic notes are not Chinese learner fields. Never apply a global replacement for 我去, numeral+个+人, or verb+一+verb: select a field/occurrence with evidence and explicit construction intent. Each pronunciation record starts with contextual status unresolved unless a same-reading source example supports a narrower explicit exception.\n\nKeep work within a cohort of at most three entries. Complete required initial modalities and independent acceptance before opening more authoring objectives. Record authoring, mechanical, review, repair and accepted timestamps, handoffs and revision counts. Context and tool delays must remain separate from claimed model capability or cost. Full corpus reports/shards are checkpoint outputs; individual batches retain local diagnostics.\n",
+  "cross_modal_exclusions": [
+    {
+      "asset_id": "a-000507-listening-001",
+      "family_id": "f-000507-listening-001",
+      "type": "listening",
+      "situation": "An apartment caretaker distinguishes wiping water away from the fundamental problem of a cracked pipe."
+    },
+    {
+      "asset_id": "a-000507-listening-002",
+      "family_id": "f-000507-listening-002",
+      "type": "listening",
+      "situation": "A choir rehearsal identifies the most fundamental problem as breathing coordination, not costume color."
+    },
+    {
+      "asset_id": "a-000507-listening-003",
+      "family_id": "f-000507-listening-003",
+      "type": "listening",
+      "situation": "A school canteen announces a fundamental change from fixed meals to advance individual orders."
+    },
+    {
+      "asset_id": "a-000507-reading-001",
+      "family_id": "f-000507-reading-001",
+      "type": "reading",
+      "situation": "A village library considers its fundamental access problem: opening only when residents are at work."
+    },
+    {
+      "asset_id": "a-000507-reading-002",
+      "family_id": "f-000507-reading-002",
+      "type": "reading",
+      "situation": "A workshop seeks a fundamental change to unreliable power supply after machine stoppages."
+    },
+    {
+      "asset_id": "a-000507-reading-003",
+      "family_id": "f-000507-reading-003",
+      "type": "reading",
+      "situation": "A student describes a fundamental change in study habits from copying answers to analyzing mistakes."
+    },
+    {
+      "asset_id": "a-000507-writing-001",
+      "family_id": "f-000507-writing-001",
+      "type": "writing",
+      "situation": "Explain why poor sound insulation is a fundamental problem in a music practice room."
+    },
+    {
+      "asset_id": "a-000507-writing-002",
+      "family_id": "f-000507-writing-002",
+      "type": "writing",
+      "situation": "Justify a fundamental change to a lengthy commute arrangement."
+    },
+    {
+      "asset_id": "a-000507-writing-003",
+      "family_id": "f-000507-writing-003",
+      "type": "writing",
+      "situation": "Choose and justify the most fundamental problem behind misdelivered parcels: incorrect addresses, using the supplied facts."
+    }
+  ],
+  "support_rules": "Supply concise asset-local contextual glosses for unranked vocabulary. Include 短文 = short passage when used. Treat segmentation as context-specific; flag forced splits e.g. 我 + 去, 不 + 知道 and verb/number/classifier boundaries. Do not blanket-replace substrings. Canonical turns/evidence are mirrors and get no duplicate overrides. Every realized non-target word must be scaffolded or knowledge-checked; rank/foundation never proves mastery.",
+  "source_evidence": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 57583,
+      "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+      "line_sha256_utf8_without_newline": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    }
+  ],
+  "objective_constraints": "ADJECTIVE fundamental/basic. Use only p000801 scoped compact 根本问题, explicit 根本的 + noun and 最根本的 + noun. Avoid interpreting basic as easy; no noun-basis or emphatic adverb assessments."
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "derived_disposable_validation_context",
+  "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "verified_at": "2026-11-05T08:09:26.414020+00:00",
+  "input_hashes": {
+    "content/data/lexicon.jsonl": "b82534e2c89c8a15cd2a09b320d4306d0f8aded5219068d09611010cd6354d07",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/lexicon.jsonl": "ef5b15e8e1047e8e336f389e30c9c4dacffce2c92918b79d904b76f3ca95b74b",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca"
+  },
+  "algorithm": "Read immutable materialized base as byte lines preserving newline and order. Parse each owned delta row and serialize with Python json.dumps(row,ensure_ascii=False,separators=(comma,colon)) plus LF, preserving JSON insertion order. For each matching ID, substitute that compact UTF-8 delta line. Leave every other base byte line unchanged. Concatenate. Root delta had spaces; compact serialization reproduces the original overlay bytes without any semantic change.",
+  "replaced_entry_ids": [
+    "e000506",
+    "e000507",
+    "e000508"
+  ],
+  "result_virtual_path": "content/data/lexicon.jsonl",
+  "result_sha256": "213622539856810f1d02e98664221cc1bf2d061287e366fb37167f948f489e8f",
+  "verified_against_physical_overlay": true,
+  "original_review_reference": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/review.json additional_inspected_inputs[1]",
+  "interpretation": "The original report explicitly identifies the physical-overlay lexical sanity check. This is a derived context, not a changed release dependency or canonical aggregate. Original review bytes/hash remain unchanged. Base plus owned deltas reconstruct the exact inspected bytes. No global aggregate is copied into the package."
+}

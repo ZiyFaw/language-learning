@@ -1,0 +1,149 @@
+{
+  "job_id": "V2-REVIEW-LEX-ROOT-5dbb0394",
+  "role": "lexical_review",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_runtime_model": null,
+  "actual_runtime_model_status": "The exact runtime model identifier is not exposed. gpt-6.1-sol/high records the frozen assignment configuration and is not runtime model verification.",
+  "assignment_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/assignment.json",
+  "assignment_sha256": "93ad2e1cf4ceac81139baaadba027999276a7225f86bcbb3bd54fee1ad95eb8a",
+  "author_job": "V2-LEX-ROOT-5dbb0394",
+  "author_assignment_sha256": "3c23de3a62aa5c57fad916166c4c6b21111bd256c848ba456e331ea8488f7f83",
+  "author_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+  "procedural_independence": {
+    "author": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+    "reviewer": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394",
+    "author_conversation_received": false,
+    "distinct_workers": true,
+    "fresh_full_review": true,
+    "authoring_or_repair_performed_by_reviewer": false,
+    "historical_report_relabelled": false,
+    "historical_acceptance_used_as_substitute_for_review": false
+  },
+  "review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/review.json",
+  "review_sha256": "f230970f29ff7ca5df9917460718ac107ed958d3c40d648627468d54e129c8e0",
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/senses.jsonl": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/patterns.jsonl": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/pronunciations.jsonl": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/evidence.json": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/freeze-proposal.json": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "entry_decisions": [
+    {
+      "entry_id": "e000507",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000405",
+        "s000406",
+        "s000407"
+      ],
+      "whole_entry_inventory_finalized": true,
+      "explanation": "Independent editorial review accepts the complete selected common inventory: fundamental/basic adjective s000405, abstract root/basis noun s000406, and categorical emphatic adverb s000407. Negative and affirmative emphasis share the adverb sense and have separate constructions. 从根本上 is a noun-based construction, classifier metadata is not a sense, and 根本法 is a separate headword. Every gloss is accounted for, no supported common selected sense is deferred, and no further ID is required on the permitted evidence. Finalization is for this selected draft inventory; it does not assert exhaustive corpus research or resolve contextual phonetics or external delivery gates."
+    }
+  ],
+  "ready_sense_ids": [
+    "s000405",
+    "s000406",
+    "s000407"
+  ],
+  "ready_pattern_ids": [
+    "p000801",
+    "p000802",
+    "p000803",
+    "p000804",
+    "p000805"
+  ],
+  "whole_entry_inventory_finalized": true,
+  "reviewed_examples": 13,
+  "reviewed_support_segments": 75,
+  "required_semantic_repairs": [],
+  "lexical_findings": [],
+  "unresolved_issues": [
+    {
+      "id": "V2-REVIEW-LEX-ROOT-U01",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000207"
+      ],
+      "field": "contextual_pronunciation",
+      "reason": "The pinned row supports citation gen1 ben3 only. Contextual third-tone contour, stress, phrasing, sandhi and any reduction are not established by the available evidence.",
+      "repair": "No current-file repair required: retain unresolved contextual pronunciation and audio not produced; obtain separate phonetic/editorial review before making contextual phonetic claims.",
+      "blocks_scoped_lexical_acceptance": false,
+      "evidence": "contextual_pronunciation",
+      "next_action": "No current-file repair required: retain unresolved contextual pronunciation and audio not produced; obtain separate phonetic/editorial review before making contextual phonetic claims."
+    },
+    {
+      "id": "V2-REVIEW-LEX-ROOT-U02",
+      "severity": "minor",
+      "affected_ids": [
+        "e000507",
+        "s000405",
+        "s000406",
+        "s000407"
+      ],
+      "field": "commonness_register_HSK",
+      "reason": "Commonness and the three-way grouping are independent editorial judgments; no sense-frequency measurement, corpus-wide exhaustiveness or official HSK membership is established. No source register or regional label occurs.",
+      "repair": "No current-file repair required: retain null sense_frequency and unresolved HSK editions; do not recast editorial judgments as retrieved or measured facts. Reopen inventory only if new authorized evidence supports a distinct common meaning.",
+      "blocks_scoped_lexical_acceptance": false,
+      "evidence": "commonness_register_HSK",
+      "next_action": "No current-file repair required: retain null sense_frequency and unresolved HSK editions; do not recast editorial judgments as retrieved or measured facts. Reopen inventory only if new authorized evidence supports a distinct common meaning."
+    },
+    {
+      "id": "V2-REVIEW-LEX-ROOT-U03",
+      "severity": "minor",
+      "affected_ids": [
+        "s000406",
+        "p000802"
+      ],
+      "field": "classifier_productivity",
+      "reason": "CL:個|个[ge4] is retrieved metadata, not evidence that arbitrary abstract 根本 can be counted freely or that classifier citation tone applies unchanged in every phrase.",
+      "repair": "No current-file repair required: preserve metadata and keep productive counting and contextual classifier pronunciation outside the accepted construction scope.",
+      "blocks_scoped_lexical_acceptance": false,
+      "evidence": "classifier_productivity",
+      "next_action": "No current-file repair required: preserve metadata and keep productive counting and contextual classifier pronunciation outside the accepted construction scope."
+    },
+    {
+      "id": "V2-REVIEW-LEX-ROOT-G01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000507"
+      ],
+      "field": "inherited_delivery_identity_gate",
+      "scope": "integration_and_lesson_authoring_only",
+      "reason": "The retained repair report records an inherited delivery identity blocker. A fresh full lexical review establishes lexical acceptance and author provenance for its six reviewed files, but does not independently adjudicate that separate delivery gate.",
+      "evidence": {
+        "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair-report.json",
+        "sha256": "5ebab2c82bc32d909c1e63dfec77bc7937a0eb477f3fdc898ab7e4eb2a9451e2",
+        "issue_id": "REPAIR-LEX-507-U02"
+      },
+      "repair": "Integration owner must explicitly adjudicate and record the delivery identity gate before lesson authoring; do not infer resolution from this lexical report.",
+      "next_action": "Integration owner adjudicates the inherited delivery gate.",
+      "blocks_scoped_lexical_acceptance": false
+    }
+  ],
+  "validation": {
+    "json_parse": true,
+    "all_review_envelope_pins_match": true,
+    "all_author_envelope_pins_match": true,
+    "six_current_output_hashes_match": true,
+    "exact_source_row_verified": true,
+    "complete_snapshot_scanned": true,
+    "owned_output_scope_and_allocation_verified": true,
+    "same_original_and_repair_author_verified": true,
+    "original_revisions_and_attribution_preserved": true,
+    "all_examples_and_segments_checked": true
+  },
+  "writes": [
+    "review.json",
+    "handoff.json"
+  ],
+  "historical_files_modified": false,
+  "author_outputs_modified": false,
+  "freeze_written": false,
+  "lesson_authoring_authorized": false,
+  "next_action": "Integration owner may bind this fresh report and the actual author assignment in v1.1 lexical_provenance and independently adjudicate the inherited delivery identity gate. Retain contextual pronunciation limits. No lexical repair is requested."
+}

@@ -1,0 +1,142 @@
+{
+  "job_id": "RECHECK-LEX-507-5dbb0394",
+  "batch_id": "RECHECK-LEX-507-5dbb0394",
+  "role": "lexical_review",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "review_mode": "focused_nonblind_repair_recheck",
+  "repair_round": 1,
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_runtime_model": null,
+  "actual_runtime_model_limitation": "The frozen assignment configures gpt-6.1-sol/high. Exact actual runtime model identifier is not exposed; configuration is not runtime verification.",
+  "assignment_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/assignment.json",
+  "assignment_sha256": "b192ac75b846dc898c0033d196b645429b20c4586dd5c4d7b81a9b3a20e43ce4",
+  "prior_review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/review.json",
+  "prior_review_sha256": "43bcc5646cf421e1d773fd0afba60522e25ae99aa8e919ad56564ecb66f23d12",
+  "procedural_independence": {
+    "author": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+    "repair_author": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+    "reviewer": "5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394",
+    "same_reviewer_as_prior_review": true,
+    "author_conversation_received": false,
+    "author_handoff_read": false,
+    "prior_review_received": true,
+    "repair_report_received": true,
+    "blind_review_claimed": false,
+    "reviewer_authored_missing_material": false
+  },
+  "actual_review_input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/inputs.json": "164571a208803c1a39bd1d9d780c3f7a71dcffda7dd691fdd861ee301ad1828c",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/senses.jsonl": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/patterns.jsonl": "30800196dede2f95ab42b56499a6a7521366f7f69c9fde74d76fc00762a83ec1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/pronunciations.jsonl": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/evidence.json": "2cf9c0bc506dac39a5d85fbd291e65c7fa9880a250ffad281c289133e679aa0e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/freeze-proposal.json": "02671ec33be1f8f73a990926c94bc4a65f8c303e056acfa8459ac79edc99a1f9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/assignment.json": "a1d8e05cfa2c0af36be36093b2a782eecbea86557b8135c50407a3b0a3ee2055",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/inputs.json": "884784eab6a7fd1eb72110dcc717db04ca3db98ff0f69694f31b3e1482387d2b",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/evidence.json": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/freeze-proposal.json": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair-report.json": "5ebab2c82bc32d909c1e63dfec77bc7937a0eb477f3fdc898ab7e4eb2a9451e2",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/assignment.json": "d88be5374c394f93598bb9ae942b96b73ecfef5ca55343e717894815e887789a",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/review.json": "43bcc5646cf421e1d773fd0afba60522e25ae99aa8e919ad56564ecb66f23d12",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/inputs.json": "f5dd17179fe5382830ef5518d4d20ca8727c56592de27aaa528fbceae1e2dcea",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/assignment.json": "b192ac75b846dc898c0033d196b645429b20c4586dd5c4d7b81a9b3a20e43ce4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/inputs.json": "bbe5e7e9a19d324faf50af6daa0e435bc7ee7917124052b08430e1ed5f20d240"
+  },
+  "all_pinned_input_hashes_match_envelope": true,
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/senses.jsonl": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/pronunciations.jsonl": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/evidence.json": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/freeze-proposal.json": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "decision": "frozen_for_draft",
+  "decision_scope": "Independent lexical acceptance for the exact current outputs and selected common inventory; no freeze record, asset approval or authoring authorization.",
+  "entry_decisions": [
+    {
+      "entry_id": "e000507",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000405",
+        "s000406",
+        "s000407"
+      ],
+      "whole_entry_inventory_finalized": true,
+      "whole_entry_inventory_scope": "Selected common contemporary Standard Mandarin inventory for this dataset draft, adjudicated editorially under the pinned source constraint.",
+      "explanation": "All three functions and all source glosses are accounted for: adjective fundamental/basic, abstract noun root/basis, and one categorical-emphasis adverb with separate negative and affirmative patterns. 从根本上 remains a noun-based construction; classifier metadata is not a new sense. Repairs resolve all six original findings. No unsupported essential common meaning, deferred common sense, or additional ID is identified. The selected common whole-entry inventory can now be finalized for the draft, and all five supplied pattern scopes are lexically ready. This is an independent review decision only: no freeze record was written and no lesson or publication authorization is granted.",
+      "limitations": [
+        "The inventory decision is editorial, not a proof of exhaustive rare, historical, specialized or regional coverage.",
+        "Dictionary slash glosses do not supply POS, corpus examples, register labels or sense-frequency measurements.",
+        "Pattern readiness is conditional on teaching the supplied scaffolds; new contexts need their own vocabulary and grammar support.",
+        "Contextual pronunciation and audio remain unresolved; citation gēnběn is supported.",
+        "The inherited delivery identity gate remains unresolved and blocks lesson authoring."
+      ]
+    }
+  ],
+  "ready_pattern_ids": [
+    "p000801",
+    "p000802",
+    "p000803",
+    "p000804",
+    "p000805"
+  ],
+  "findings": [],
+  "external_gates": [
+    {
+      "id": "RECHECK-LEX-507-G01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000507"
+      ],
+      "field": "inherited_delivery_identity_gate",
+      "scope": "lesson_authoring_gate_outside_lexical_acceptance",
+      "evidence": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair-report.json:unresolved_issues[REPAIR-LEX-507-U02]; parent recheck task explicitly preserves the delivery identity blocker.",
+      "explanation": "The pinned repair report records an inherited delivery identity blocker. This focused lexical recheck does not independently resolve that defect or authorize lessons.",
+      "next_action": "Integration owner must resolve and record the delivery identity blocker before lesson authoring; lexical readiness may be recorded separately."
+    }
+  ],
+  "lesson_authoring_allowed": false,
+  "next_action": "Integration owner may record this exact hash-bound lexical acceptance and the selected common inventory separately. Resolve the inherited delivery identity gate before lesson authoring. New examples require their own contextual support and ordinary asset review.",
+  "freeze_records_written": false,
+  "human_approval_claimed": false,
+  "publication_approved": false,
+  "assets_authored": false,
+  "author_files_modified": false,
+  "original_review_modified": false,
+  "author_handoff_read": false,
+  "no_external_sources_used": true,
+  "git_access_performed": false,
+  "output_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/review.json": "e5a798544ebb74279c5dec4e8e109424c0e3ee6d3a64ad8bdcb8f8da4e450fbc"
+  },
+  "hash_binding_note": "Handoff binds review.json and all six reviewed current lexical outputs. Its own digest is reported externally to avoid a self-referential hash.",
+  "original_finding_statuses": {
+    "REVIEW-LEX-507-I01": "resolved",
+    "REVIEW-LEX-507-I02": "resolved",
+    "REVIEW-LEX-507-I03": "resolved",
+    "REVIEW-LEX-507-I04": "resolved",
+    "REVIEW-LEX-507-I05": "resolved",
+    "REVIEW-LEX-507-I06": "resolved"
+  },
+  "validation": {
+    "review_json_parses": true,
+    "handoff_json_parses": true,
+    "review_hash_rechecked": true
+  }
+}

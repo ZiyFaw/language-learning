@@ -1,0 +1,272 @@
+{
+  "job_id": "REPAIR-LEX-507-5dbb0394",
+  "batch_id": "REPAIR-LEX-507-5dbb0394",
+  "role": "lexical_repair",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_status": "Exact actual runtime model is not exposed. Assignment configuration gpt-6.1-sol/high is not independent runtime verification.",
+  "role_boundary": "Original lexical author repairing own work only; independent acceptance, grammar approval, freeze and lesson authoring are not claimed.",
+  "repair_round": 1,
+  "status": "repair_submitted_pending_independent_recheck",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/inputs.json": "164571a208803c1a39bd1d9d780c3f7a71dcffda7dd691fdd861ee301ad1828c",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/assignment.json": "a1d8e05cfa2c0af36be36093b2a782eecbea86557b8135c50407a3b0a3ee2055",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/lexicon.jsonl": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/senses.jsonl": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/patterns.jsonl": "30800196dede2f95ab42b56499a6a7521366f7f69c9fde74d76fc00762a83ec1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/pronunciations.jsonl": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/evidence.json": "2cf9c0bc506dac39a5d85fbd291e65c7fa9880a250ffad281c289133e679aa0e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/freeze-proposal.json": "02671ec33be1f8f73a990926c94bc4a65f8c303e056acfa8459ac79edc99a1f9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/review.json": "43bcc5646cf421e1d773fd0afba60522e25ae99aa8e919ad56564ecb66f23d12",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/inputs.json": "bbe5e7e9a19d324faf50af6daa0e435bc7ee7917124052b08430e1ed5f20d240"
+  },
+  "assignment_sha256": "d88be5374c394f93598bb9ae942b96b73ecfef5ca55343e717894815e887789a",
+  "review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-507-5dbb0394/review.json",
+  "review_sha256": "43bcc5646cf421e1d773fd0afba60522e25ae99aa8e919ad56564ecb66f23d12",
+  "changed_paths": [
+    {
+      "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl",
+      "revision": 2,
+      "predecessor": {
+        "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/patterns.jsonl",
+        "sha256": "30800196dede2f95ab42b56499a6a7521366f7f69c9fde74d76fc00762a83ec1"
+      },
+      "current_sha256": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+      "prior_explicit_revision": 1,
+      "prior_delivery_revision": 1
+    },
+    {
+      "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/evidence.json",
+      "revision": 2,
+      "predecessor": {
+        "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/evidence.json",
+        "sha256": "2cf9c0bc506dac39a5d85fbd291e65c7fa9880a250ffad281c289133e679aa0e"
+      },
+      "current_sha256": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+      "prior_explicit_revision": null,
+      "prior_delivery_revision": 1
+    },
+    {
+      "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/freeze-proposal.json",
+      "revision": 2,
+      "predecessor": {
+        "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/freeze-proposal.json",
+        "sha256": "02671ec33be1f8f73a990926c94bc4a65f8c303e056acfa8459ac79edc99a1f9"
+      },
+      "current_sha256": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd",
+      "prior_explicit_revision": null,
+      "prior_delivery_revision": 1
+    }
+  ],
+  "created_administrative_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair-report.json",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/handoff.json",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair.py"
+  ],
+  "edited_predecessor_paths": [],
+  "record_repairs": [
+    {
+      "finding_id": "REVIEW-LEX-507-I01",
+      "status": "author_repair_submitted_pending_independent_recheck",
+      "affected_ids": [
+        "p000801"
+      ],
+      "changed_fields": [
+        "construction",
+        "constraints",
+        "scaffold_rules",
+        "unresolved_grammar",
+        "grammar_support",
+        "examples",
+        "revision",
+        "predecessor"
+      ],
+      "response_en": "Supplied scoped English instruction and 3 complete original example(s), each translated, contextualized and segmented with support for every non-target word. Retained the original semantic analysis without new source claims.",
+      "prior_revision": 1,
+      "current_revision": 2,
+      "prior_record_sha256_utf8_without_newline": "7bb9e03f80a5da782df37bdc321c7229f4ea3817ecde6f5dda35b0f07d468367",
+      "current_record_sha256_utf8_without_newline": "1856616fd20543d4f03fe0e0e1f5be338262b8f362a64bcb8b617bb0d769ff65"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I02",
+      "status": "author_repair_submitted_pending_independent_recheck",
+      "affected_ids": [
+        "p000802"
+      ],
+      "changed_fields": [
+        "construction",
+        "constraints",
+        "scaffold_rules",
+        "unresolved_grammar",
+        "grammar_support",
+        "examples",
+        "revision",
+        "predecessor"
+      ],
+      "response_en": "Supplied scoped English instruction and 2 complete original example(s), each translated, contextualized and segmented with support for every non-target word. Retained the original semantic analysis without new source claims.",
+      "prior_revision": 1,
+      "current_revision": 2,
+      "prior_record_sha256_utf8_without_newline": "c090943856af6e5daf404d598db0706f634ea0ad55cc1c1bca373c25fc9380e5",
+      "current_record_sha256_utf8_without_newline": "97b198d9400665130a26f0b0dc50c4e413a8f8382d8e71a45dba15130b143ce8"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I03",
+      "status": "author_repair_submitted_pending_independent_recheck",
+      "affected_ids": [
+        "p000803"
+      ],
+      "changed_fields": [
+        "construction",
+        "constraints",
+        "scaffold_rules",
+        "unresolved_grammar",
+        "grammar_support",
+        "examples",
+        "revision",
+        "predecessor"
+      ],
+      "response_en": "Supplied scoped English instruction and 5 complete original example(s), each translated, contextualized and segmented with support for every non-target word. Retained the original semantic analysis without new source claims.",
+      "prior_revision": 1,
+      "current_revision": 2,
+      "prior_record_sha256_utf8_without_newline": "d54a4a828c93452b0c53b111092b0ab3be61d7b5f1681facbea5a6a642a953fb",
+      "current_record_sha256_utf8_without_newline": "122b63ec4b0d057ec45299cdc2a8b1cc94926f3c85d56cb4fb2648321db498cf"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I04",
+      "status": "author_repair_submitted_pending_independent_recheck",
+      "affected_ids": [
+        "p000804"
+      ],
+      "changed_fields": [
+        "construction",
+        "constraints",
+        "scaffold_rules",
+        "unresolved_grammar",
+        "grammar_support",
+        "examples",
+        "revision",
+        "predecessor"
+      ],
+      "response_en": "Supplied scoped English instruction and 1 complete original example(s), each translated, contextualized and segmented with support for every non-target word. Restricted the complement to a noun phrase.",
+      "prior_revision": 1,
+      "current_revision": 2,
+      "prior_record_sha256_utf8_without_newline": "eab4c5914c9e69daad5c357e83d7d8617a66d7f9681af2ef2e0eabba467ae48a",
+      "current_record_sha256_utf8_without_newline": "ced847897e115f9c31b572e65afebba7cbb3f342936d8604a58b89c652127946"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I05",
+      "status": "author_repair_submitted_pending_independent_recheck",
+      "affected_ids": [
+        "p000805"
+      ],
+      "changed_fields": [
+        "construction",
+        "constraints",
+        "scaffold_rules",
+        "unresolved_grammar",
+        "grammar_support",
+        "examples",
+        "revision",
+        "predecessor"
+      ],
+      "response_en": "Supplied scoped English instruction and 2 complete original example(s), each translated, contextualized and segmented with support for every non-target word. Retained the original semantic analysis without new source claims.",
+      "prior_revision": 1,
+      "current_revision": 2,
+      "prior_record_sha256_utf8_without_newline": "558e90072bc33da4409045f216b3e8e27b793a6365c3656de7261cb99cb9b02c",
+      "current_record_sha256_utf8_without_newline": "d66ae5621c29c5ce8a0a5c48536a248558498160926cc23389724060ca2ce771"
+    },
+    {
+      "finding_id": "REVIEW-LEX-507-I06",
+      "status": "author_repair_submitted_pending_independent_recheck",
+      "affected_ids": [
+        "p000801",
+        "p000802",
+        "p000803",
+        "p000804",
+        "p000805"
+      ],
+      "changed_paths": [
+        "evidence.json",
+        "freeze-proposal.json"
+      ],
+      "response_en": "Revised author-side next_action to document author-supplied scaffolds followed by fresh independent hash-bound recheck; any further missing scaffolds return to the author. Reviewer is not assigned authoring work."
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/lexicon.jsonl",
+      "sha256": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+      "unchanged": true,
+      "copied_or_edited": false
+    },
+    {
+      "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/senses.jsonl",
+      "sha256": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+      "unchanged": true,
+      "copied_or_edited": false
+    },
+    {
+      "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/pronunciations.jsonl",
+      "sha256": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+      "unchanged": true,
+      "copied_or_edited": false
+    }
+  ],
+  "verification": {
+    "all_input_hashes_match": true,
+    "revision_2_for_all_five_patterns": true,
+    "predecessor_bindings_match": true,
+    "source_evidence_unchanged": true,
+    "protected_predecessor_files_unchanged": true,
+    "source_facts_and_sense_decisions_unchanged": true,
+    "all_example_segments_contextually_supported": true,
+    "all_output_json_parses": true,
+    "new_ids_allocated": false,
+    "no_external_sources_used": true,
+    "no_assets_authored": true
+  },
+  "unresolved_issues": [
+    {
+      "id": "REPAIR-LEX-507-U01",
+      "severity": "major",
+      "affected_ids": [
+        "p000801",
+        "p000802",
+        "p000803",
+        "p000804",
+        "p000805"
+      ],
+      "evidence": "patterns.jsonl revision 2; six author repair responses in repair-report.json. These are author submissions, not independent acceptance.",
+      "next_action": "Fresh independent reviewer rechecks the exact repaired records and documents under their output hashes, then determines whether the six findings are resolved."
+    },
+    {
+      "id": "REPAIR-LEX-507-U02",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000507"
+      ],
+      "evidence": "Parent repair task explicitly states: The delivery identity blocker still prevents lesson authoring. This gate is inherited; its resolution is outside this lexical repair scope.",
+      "next_action": "Integration owner resolves and records the inherited delivery identity blocker before permitting lesson authoring. Do not treat this lexical repair as resolving it."
+    }
+  ],
+  "wider_repair_required": false,
+  "scope_contradictions": [],
+  "additional_ids_required": [],
+  "self_approval": false,
+  "frozen": false,
+  "lesson_authoring_allowed": false,
+  "next_action": "The original lexical author has supplied scoped grammar explanations, completed examples, translations and word support in revision-2 patterns. An independent reviewer must now recheck these exact hash-bound outputs. If defects remain, return precise findings to the original author for repair; the reviewer must not author the missing scaffolds. Do not author lessons while the inherited delivery identity blocker remains."
+}

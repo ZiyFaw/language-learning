@@ -1,0 +1,64 @@
+{
+  "job_id": "V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394",
+  "role": "independent_linguistic_review",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394",
+  "reviewer_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_status": "not exposed by runtime",
+  "completed_at": "2026-11-05T06:20:36.409870+00:00",
+  "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394/assignment.json",
+  "assignment_sha256": "d9bfe2638e21b9b6a7ecfc1a70cfab61b7dcd53a6f15897726c5da257385ec47",
+  "inputs_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394/inputs.json",
+  "inputs_sha256": "b3d733f3838c43602233c48b62b9d194d248876ab6101b3f13d68a784a5ab2fa",
+  "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "review_report": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394/review.json",
+  "review_report_sha256": "8abde5f964772e93ebce09f5962fea539cd3748c82d34ec9d90834e209dc5d43",
+  "source_hashes": {
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assembled/assets.jsonl": "65fd54346e7fe29fd3181cd665ce5fdc8a0a2b350df6985df2e7fcdd37c0d762"
+  },
+  "assets": [
+    {
+      "asset_id": "a-000506-speaking-002",
+      "revision": 2,
+      "input_content_sha256": "27f63b5e9d6251e0a4ca52fc9ef75d39bba8e61e8eaa194f0a63795a3a969ddb",
+      "decision": "accepted_draft",
+      "independent": true,
+      "nonblocking": true
+    },
+    {
+      "asset_id": "a-000506-writing-003",
+      "revision": 2,
+      "input_content_sha256": "5519d69438a3df2bdb9a2db903ae6fb40a368428b700182ffd65d1b5bc009076",
+      "decision": "accepted_draft",
+      "independent": true,
+      "nonblocking": true
+    }
+  ],
+  "checks": [
+    {
+      "check": "Trusted envelope, all input pins, current full-record hashes and compact/source equality",
+      "result": "passed"
+    },
+    {
+      "check": "Full bilingual productive semantics, all current source scaffolds/overrides, target scope, freshness, visibility and assessment",
+      "result": "passed; both exact revision-2 assets accepted_draft"
+    },
+    {
+      "check": "Writing unchanged Chinese field and annotation/support equality",
+      "result": "passed"
+    },
+    {
+      "check": "Actual family plot comparison and ancestry",
+      "result": "reviewed; no cross-modal answer leakage found"
+    }
+  ],
+  "independent": true,
+  "decision": "accepted_draft",
+  "nonblocking": true,
+  "unresolved_issues": [],
+  "human_approved": false,
+  "publication_approved": false,
+  "next_step": "Coordinator may record these exact revision-2 hashes as independently model-accepted drafts. Preserve original rejected revisions/reports and the five previously accepted productive revisions. Human review and publication remain pending."
+}

@@ -1,0 +1,469 @@
+{
+  "job_id": "V2-REVIEW-507-000405-RECEPTIVE-5dbb0394",
+  "batch_id": "V2-REVIEW-507-000405-RECEPTIVE-5dbb0394",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/inputs.json": "30452752bccf5d543045977c6e83179a7d532359eb0341e608a96f9f1bc31b2e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876",
+    "tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/inputs.json": "8e6ad9448d0e0c55ea18c69341fc918fe56b870368dc9364539db40b5a5029bb"
+  },
+  "entry_ids": [
+    "e000507"
+  ],
+  "sense_ids": [
+    "s000405"
+  ],
+  "pronunciation_ids": [
+    "pr000207"
+  ],
+  "pattern_ids": [
+    "p000801"
+  ],
+  "allocated_asset_ids": [
+    "a-000507-listening-001",
+    "a-000507-listening-002",
+    "a-000507-listening-003",
+    "a-000507-reading-001",
+    "a-000507-reading-002",
+    "a-000507-reading-003"
+  ],
+  "required_outputs": {
+    "phase_A_answers": 6,
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 57583,
+      "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+      "line_sha256_utf8_without_newline": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and data/lexicon.jsonl are scaffolded references only; use contextual support, not presumed learner mastery.",
+  "grammar_prerequisites": [
+    "g-svo",
+    "g-shi",
+    "g-time-before-verb",
+    "g-negation-bu",
+    "g-negation-mei",
+    "g-reason-yinwei",
+    "g-location-zai",
+    "g-possessive-de"
+  ],
+  "scaffold_rules": "Supply concise asset-local contextual glosses for unranked vocabulary. Include 短文 = short passage when used. Treat segmentation as context-specific; flag forced splits e.g. 我 + 去, 不 + 知道 and verb/number/classifier boundaries. Do not blanket-replace substrings. Canonical turns/evidence are mirrors and get no duplicate overrides. Every realized non-target word must be scaffolded or knowledge-checked; rank/foundation never proves mastery.",
+  "development_examples": [
+    {
+      "type": "listening",
+      "text": "您好，电钻声音很大，今天可以修吗？\n今天师傅不在店里。明天上午送来吧。\n好，我们明天九点送电钻过去。店门口能停车吗？\n可以，车停在右边。",
+      "instructions": {
+        "zh": "请听对话，选择每题的正确答案。",
+        "en": "Listen and choose the correct answer for each question."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "电钻维修电话。",
+          "en": "A phone call about repairing an electric drill."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "谁明天送电钻？",
+              "en": "Who will bring the drill tomorrow?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "只有打电话的人",
+                  "en": "Only the caller"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "打电话的人和至少另一个人",
+                  "en": "The caller and at least one other person"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "只有接电话的人",
+                  "en": "Only the receptionist"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "“我们”包括打电话的人和至少另一个人。",
+              "en": "The subject pronoun includes the caller who says it and at least one other person."
+            },
+            "evidence_quote": "我们明天九点送电钻过去。",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 38,
+              "end": 50
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "几点送电钻？",
+              "en": "At what time will the drill be brought?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "上午九点",
+                  "en": "Nine in the morning"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "下午两点",
+                  "en": "Two in the afternoon"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "上午十点",
+                  "en": "Ten in the morning"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "打电话的人说“明天九点”，前面说的是明天上午。",
+              "en": "The caller says nine tomorrow, after the receptionist specifies tomorrow morning."
+            },
+            "evidence_quote": "我们明天九点送电钻过去。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 38,
+              "end": 50
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "车停在哪里？",
+              "en": "Where can the car be parked?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "店门口左边",
+                  "en": "On the left of the shop entrance"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "店里",
+                  "en": "Inside the shop"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "右边",
+                  "en": "On the right"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "接电话的人说“车停在右边”。",
+              "en": "The receptionist says to park on the right."
+            },
+            "evidence_quote": "车停在右边。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "caller",
+            "role": "Caller asking about a drill repair; no named co-owner or sole pair is specified."
+          },
+          {
+            "id": "repair_desk",
+            "role": "Repair-shop receptionist answering the call."
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "caller",
+            "text": "您好，电钻声音很大，今天可以修吗？"
+          },
+          {
+            "speaker": "repair_desk",
+            "text": "今天师傅不在店里。明天上午送来吧。"
+          },
+          {
+            "speaker": "caller",
+            "text": "好，我们明天九点送电钻过去。店门口能停车吗？"
+          },
+          {
+            "speaker": "repair_desk",
+            "text": "可以，车停在右边。"
+          }
+        ],
+        "delivery_notes": [
+          "Use distinct natural conversational voices where there are two speakers.",
+          "Read at about 180 Han characters per minute; pause naturally between turns and sentences. Duration is an estimate only.",
+          "Do not add a translation, named group members, or a spoken paraphrase of the target before the questions."
+        ],
+        "pronunciation_notes": [
+          "Citation 我们 is wǒmen / wo3 men5; men is neutral tone. Contextual realization is not a measured acoustic claim.",
+          "Read connected speech naturally; do not mechanically prescribe a full dipping third tone in every context."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "grammar_exceptions": [
+          {
+            "construction": "degree + adjective predicate",
+            "explanation": "声音很大 describes the noise as loud; no copula is inserted.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "can/permission questions with 可以 or 能 and 吗",
+            "explanation": "The modal precedes the verb; 吗 makes a yes/no question.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "motion complements 来 and 过去",
+            "explanation": "送来 is bring here; 送过去 is bring over there.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "suggestion-final 吧",
+            "explanation": "Softens the suggestion to bring the drill tomorrow.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          }
+        ],
+        "authoring_provenance": {
+          "target_evidence": "Frozen CC-CEDICT lexical evidence supports the target core only; all scene content is original fictional development material.",
+          "target_masking_check": "Without the target pronoun, no separately stated sole pair or group synonym supplies the first-person plural answer.",
+          "listener_membership": "Do not infer addressee inclusion solely from 我们; no question requires identifying unnamed other members.",
+          "scaffolding": "All local glosses and grammar supports are editorial and require review; keys and explanations are post-answer material."
+        },
+        "estimated_seconds": 18.33
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-time-before-verb",
+        "g-negation-bu",
+        "g-location-zai",
+        "g-question-ma",
+        "g-question-word"
+      ]
+    },
+    {
+      "type": "reading",
+      "text": "安，我是梅。今天办公室里很忙。我们上午检查打印机。机器声音很大，请先用旁边的小机器。样纸放在蓝色盒子里，下午请来拿。",
+      "instructions": {
+        "zh": "阅读短文，选择每题的正确答案。",
+        "en": "Read the passage and choose the correct answer for each question."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "办公室便条：设备检查和样纸安排。",
+          "en": "An office note about checking equipment and collecting sample sheets."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "谁上午检查打印机？",
+              "en": "Who checks the printer in the morning?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "梅一个人",
+                  "en": "Mei alone"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "梅和至少一个其他人",
+                  "en": "Mei and at least one other person"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "不包括梅的一组人",
+                  "en": "A group that excludes Mei"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "梅写便条。“我们”包括梅和至少一个其他人。",
+              "en": "Mei writes the note. The subject pronoun includes Mei and at least one other person."
+            },
+            "evidence_quote": "我们上午检查打印机。",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 15,
+              "end": 25
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "便条建议先用哪台机器？",
+              "en": "Which machine does the note suggest using first?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "旁边的小机器",
+                  "en": "The small machine beside it"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "声音很大的机器",
+                  "en": "The very noisy machine"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "旁边的大机器",
+                  "en": "The large machine beside it"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "便条说“请先用旁边的小机器”。",
+              "en": "The note says to use the small machine beside it first."
+            },
+            "evidence_quote": "请先用旁边的小机器。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 32,
+              "end": 42
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "样纸在哪里？",
+              "en": "Where are the sample sheets?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "打印机旁边",
+                  "en": "Beside the printer"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "小机器旁边",
+                  "en": "Beside the small machine"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "蓝色盒子里",
+                  "en": "In the blue box"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "样纸放在蓝色盒子里。",
+              "en": "The sample sheets are in the blue box."
+            },
+            "evidence_quote": "样纸放在蓝色盒子里",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 42,
+              "end": 51
+            }
+          }
+        ],
+        "authoring_provenance": {
+          "target_evidence": "CC-CEDICT line 43946 supports the frozen first-person plural lexical core only.",
+          "teaching_content": "Original fictional passage, scenario, questions and explanations; not source quotations or approved gold.",
+          "assessed_target_support": "No English passage translation or target-pronoun gloss is displayed before answering. Explanations, keys, evidence and author metadata are post-answer/internal. q1 distinguishes the writer plus at least one other person, the writer alone, and a group excluding the writer; no exact group size or listener membership is assessed.",
+          "scaffolded_difficulty": "Short scaffolded reading; all non-target vocabulary and grammar require local support, with no learner mastery presumed."
+        },
+        "family_description": "Office equipment note: printer noise leads to use of a small machine; sample sheets wait in a blue box."
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ]
+    }
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No other IDs or entries as assessed targets",
+    "No agents, Git writes, tokens, audio, publication, self-review or shared-file edits",
+    "Do not copy exemplar plots, distractors or keys",
+    "Do not edit assignment.json, inputs.json or any historical file"
+  ],
+  "handoff_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local issue ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "concrete action"
+  },
+  "task": "Phase A only: solve independently from this packet. Record answers, rationale and concerns in answers_A.json. Do not open source assets, keys, sibling paths or author output. Stop for Phase B; no approval claims. Product policy supplied for this review: Independent full linguistic/assessment review of exact revisions. All Mandarin instructions, prompts, models, corrections, rubrics, English/Chinese equivalents, pinyin and contextual bindings/scaffolds require review. Confirm intended frozen sense and realized patterns, self-contained scaffolded modules, no mastery assumed, fresh scenario opportunities, hidden complete model before attempts, application-owned success counts/termination and assisted corrections. Writing missing required reason gives content0, thin reason may give1; target use is separate 0–2, no third grammar score. Introduction is exposure not mastery; example/text equality and pinyin. Inspect actual family plots and possible cross-modal leakage; target word/construction or generic topic alone does not imply equivalence. Distinct from actual author and annotation contributor 5dbb03946b9e6cf573bd845b257d938b/lead. Mechanical validity does not establish any linguistic decision. Pass only exact hashes; human approval and publication remain false. Phase A blind only before reveal: do not open source/author/freeze/family pins. Solve every question and preserve ambiguity notes. Phase B compare keys/evidence and ensure at least one question per asset truly depends on target meaning, without clue-only elimination, redundant paraphrase or named-pair matching. This is independent review; do not claim human approval.",
+  "state": "independent_review",
+  "reserved_id_fields": [],
+  "source_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876"
+  },
+  "product_policy": "Independent full linguistic/assessment review of exact revisions. All Mandarin instructions, prompts, models, corrections, rubrics, English/Chinese equivalents, pinyin and contextual bindings/scaffolds require review. Confirm intended frozen sense and realized patterns, self-contained scaffolded modules, no mastery assumed, fresh scenario opportunities, hidden complete model before attempts, application-owned success counts/termination and assisted corrections. Writing missing required reason gives content0, thin reason may give1; target use is separate 0–2, no third grammar score. Introduction is exposure not mastery; example/text equality and pinyin. Inspect actual family plots and possible cross-modal leakage; target word/construction or generic topic alone does not imply equivalence. Distinct from actual author and annotation contributor 5dbb03946b9e6cf573bd845b257d938b/lead. Mechanical validity does not establish any linguistic decision. Pass only exact hashes; human approval and publication remain false. Phase A blind only before reveal: do not open source/author/freeze/family pins. Solve every question and preserve ambiguity notes. Phase B compare keys/evidence and ensure at least one question per asset truly depends on target meaning, without clue-only elimination, redundant paraphrase or named-pair matching."
+}

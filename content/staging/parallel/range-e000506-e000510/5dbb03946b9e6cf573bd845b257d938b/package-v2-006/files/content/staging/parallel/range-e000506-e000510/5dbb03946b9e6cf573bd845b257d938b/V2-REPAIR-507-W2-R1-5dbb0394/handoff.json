@@ -1,0 +1,128 @@
+{
+  "job_id": "V2-REPAIR-507-W2-R1-5dbb0394",
+  "role": "semantic_repair",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394",
+  "actual_agent_name": "/root/v2_author_507_405_writing_5dbb0394",
+  "identity_attestation": "This repair is authored by the same actual worker that authored V2-AUTH-507-000405-WRITING-5dbb0394. The original frozen author identity is retained; the repair job is a new bounded output location.",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_note": "Runtime model identity is not exposed; requested model is not asserted as actual.",
+  "assignment_sha256": "2c3c37f34341a642bec1b1285c7dd5214e2d441f6610882fcc03c0503b83f628",
+  "inputs_sha256": "53475f6c68ef06529eb34d9137573c3027741b142aaddd0279ca725e50eb40e2",
+  "verified_input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/inputs.json": "53475f6c68ef06529eb34d9137573c3027741b142aaddd0279ca725e50eb40e2",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl": "a79e32c1d513add05d054be6a10983aed82c46185fb2cfc2e70883c023b199a9",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assignment.json": "005aace87b23e3417de6cf87d0a3da8b752284a078cf783717dfd0375a8de819",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/review.json": "64a139cde3331c543ef5e660f67039278fd136d6b3c5311b7478274dc1b872a3",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/delivery-review.json": "92094fcaecb400f3da1a325650cae7dfc114505f5af3cf2921fe9a268a5e2965",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/delivery-review-v2.json": "c56c059429af3f386497d0af52d49fb0356fdf6d25932d04e32d05e1e007b552"
+  },
+  "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "input_verification": "Exact assignment, inputs, release commit and all assignment dependency pins verified before the repair. Embedded predecessor equals the specified pinned assembled record.",
+  "produced_ids": [
+    "a-000507-writing-002"
+  ],
+  "revision": 2,
+  "repair_round": 1,
+  "repair_job_id": "V2-REPAIR-507-W2-R1-5dbb0394",
+  "authoring_completed_at": "2026-11-05T07:08:13.763345+00:00",
+  "state": "authored_pending_coordinator_retention_checks_and_actual_reviewer_recheck",
+  "predecessor_source": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl",
+  "predecessor_source_sha256": "a79e32c1d513add05d054be6a10983aed82c46185fb2cfc2e70883c023b199a9",
+  "predecessor_content_sha256": "ddcdf92a242511f39534d7b5f12e22e23abe8ec2de47802f838b61c977fa2450",
+  "finding_addressed": "writing-002-grammar-001",
+  "repair_summary": "Appended exactly two English pre-task grammar explanations: a descriptive relative clause before the noun phrase and an embedded why-clause after explain. Both explicitly require asset-local scaffolding before the task with no presumed mastery. Neither supplies a proposed arrangement or its answer reason.",
+  "exact_json_value_diff": [
+    {
+      "path": "lineage.predecessor_content_sha256",
+      "operation": "add",
+      "after": "ddcdf92a242511f39534d7b5f12e22e23abe8ec2de47802f838b61c977fa2450"
+    },
+    {
+      "path": "lineage.predecessor_source",
+      "operation": "add",
+      "after": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl"
+    },
+    {
+      "path": "lineage.repair_job_id",
+      "operation": "add",
+      "after": "V2-REPAIR-507-W2-R1-5dbb0394"
+    },
+    {
+      "path": "lineage.supersedes",
+      "operation": "replace",
+      "before": null,
+      "after": "a-000507-writing-002@1"
+    },
+    {
+      "path": "payload.grammar_exceptions[7]",
+      "operation": "add",
+      "after": {
+        "construction": "relative clause + 的 + noun",
+        "explanation": "In the task phrase 减少通勤时间的新安排, the clause 减少通勤时间 modifies the following noun phrase 新安排: 'a new arrangement that reduces commuting time'. Put the describing clause before the noun and link it with 的. 新 means 'new' and modifies 安排. Here 的 connects a descriptive clause to its noun; it does not express possession. This explains the instruction without choosing an arrangement for the learner.",
+        "scaffold_status": "explicit_asset_local_scaffold_before_task; mastery_not_presumed"
+      }
+    },
+    {
+      "path": "payload.grammar_exceptions[8]",
+      "operation": "add",
+      "after": {
+        "construction": "说明 + embedded why-clause",
+        "explanation": "In 说明它为什么能减少通勤时间, the whole clause 它为什么能减少通勤时间 is what must be explained: 'explain why it can reduce commuting time'. Within that clause, 它 is the subject and refers to the proposed arrangement; it is followed by 为什么, then 能 and the predicate 减少通勤时间. Keep that subject–why–modal–predicate order; do not invert the subject and modal as in an English direct question. The instruction asks for a reason without supplying that reason.",
+        "scaffold_status": "explicit_asset_local_scaffold_before_task; mastery_not_presumed"
+      }
+    },
+    {
+      "path": "revision",
+      "operation": "replace",
+      "before": 1,
+      "after": 2
+    }
+  ],
+  "retention_checks": [
+    {
+      "check": "reverse_narrow_diff_equals_full_predecessor",
+      "result": "passed",
+      "detail": "Restoring only revision, lineage, status and the original seven grammar_exceptions yields full JSON-value equality with the predecessor."
+    },
+    {
+      "check": "annotation_and_support_values_retained",
+      "result": "passed",
+      "detail": "tokens, field_annotations, annotation_overrides, supporting_entry_ids, glossed_exceptions, required_known_vocabulary, frequency_support_exceptions and difficulty are unchanged as JSON values."
+    },
+    {
+      "check": "all_existing_content_retained",
+      "result": "passed",
+      "detail": "All original Chinese and bilingual task/expectations, canonical/reference text, rubrics, visibility settings, glosses and seven existing grammar scaffolds are unchanged as JSON values."
+    },
+    {
+      "check": "exact_id_revision_and_output_count",
+      "result": "passed",
+      "detail": "Exactly a-000507-writing-002 revision2; no accepted writing001/003 record output or modified."
+    },
+    {
+      "check": "exact_diff_allowlist",
+      "result": "passed",
+      "detail": "Only the seven listed JSON-value paths changed. Status reset was applied and was already pending/draft, so it creates no value difference."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/workspace/mandarin-e000506-e000510/content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assets.jsonl",
+      "sha256": "db83d13f82835d3517a2678f4562e76ac061461b086a26f0cdff83b6bc2969e9",
+      "records": 1
+    }
+  ],
+  "unresolved_issues": [],
+  "next_step": "Coordinator verifies retained annotation and support values rather than rebuilding unchanged annotations, checks the exact new output hash and sends this revision to the actual independent reviewer for a narrow nonblind recheck of writing-002-grammar-001. No review decision, acceptance, human approval or publication is asserted by this author."
+}

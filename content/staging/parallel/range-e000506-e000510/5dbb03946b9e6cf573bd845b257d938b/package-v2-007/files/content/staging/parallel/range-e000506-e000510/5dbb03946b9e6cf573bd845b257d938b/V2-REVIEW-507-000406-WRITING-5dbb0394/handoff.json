@@ -1,0 +1,85 @@
+{
+  "job_id": "V2-REVIEW-507-000406-WRITING-5dbb0394",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394",
+  "reviewer_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394",
+  "reviewer_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "actual_agent_name": "/root/v2_review_507_406_writing_5dbb0394",
+  "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/assignment.json",
+  "assignment_sha256": "5aa045642748be2f44215e8184f6fb0af79533a35fd8e8cc838030527f1b239b",
+  "inputs_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/inputs.json",
+  "inputs_sha256": "feaa43973dd6fc823d94fe6966c29e6b7d8ac2ad0b40f4a778f92b1302458311",
+  "state": "review_complete",
+  "completed_at": "2026-11-05T07:54:20.377438+00:00",
+  "independent": true,
+  "decision": "changes_required",
+  "nonblocking": false,
+  "human_approval": false,
+  "publication": false,
+  "review_report": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/review.json",
+  "review_report_sha256": "badc051cf900f9896c674ce7cf2832892abe1ce9d7a43577941cf42775c4c879",
+  "outputs": [
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/review.json",
+      "sha256": "badc051cf900f9896c674ce7cf2832892abe1ce9d7a43577941cf42775c4c879"
+    }
+  ],
+  "accepted_exact_assets": [
+    {
+      "asset_id": "a-000507-writing-005",
+      "revision": 1,
+      "content_sha256": "16ae98480d42b0f196b21841a671929c84cbbb5e096aa1f1790d3b62d5c8bcaa"
+    }
+  ],
+  "changes_required_exact_assets": [
+    {
+      "asset_id": "a-000507-writing-004",
+      "revision": 1,
+      "content_sha256": "5c08c25a2271d7874f161d547f6238e03e8d46dfa5eeb5f83eb3720099382c8e",
+      "finding_ids": [
+        "W406-004-SENTENCES"
+      ]
+    },
+    {
+      "asset_id": "a-000507-writing-006",
+      "revision": 1,
+      "content_sha256": "81827b49e80cbc35f807394c9446df2350e558af24ec67b7cc05996259c7b845",
+      "finding_ids": [
+        "W406-006-PREDICATE-SUPPORT"
+      ]
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "W406-004-SENTENCES",
+      "affected_field": [
+        "text",
+        "payload.reference_response",
+        "payload.expectations.en",
+        "payload.expectations.zh"
+      ],
+      "severity": "major",
+      "explanation": "Both expectations require 2 to 3 sentences. The exact text/reference is 准确的记录是历史展览的根本，因为错误的日期和姓名会误导观众。 This is one sentence, ending in a single full stop; the comma-separated because-clause does not make it two sentences. The Mandarin, basis claim and reason are otherwise sound, but the model does not meet the stated task.",
+      "proposed_repair": "Create a new revision with a two-sentence reference and equal text, for example 准确的记录是历史展览的根本。错误的日期和姓名会误导观众。 Preserve the reason requirement; reannotate the changed canonical text, update derived metadata and independently recheck its exact new hash.",
+      "affected_ids": [
+        "a-000507-writing-004"
+      ]
+    },
+    {
+      "id": "W406-006-PREDICATE-SUPPORT",
+      "affected_field": [
+        "text",
+        "payload.reference_response",
+        "payload.grammar_support_en",
+        "grammar_exceptions"
+      ],
+      "severity": "major",
+      "explanation": "The model reason 两人的学习目标不同 realizes a noun phrase followed by the adjective predicate 不同 without 是. Local support explains the possessive noun phrase, basis-identifying 是, durations and sequencing, and glosses 不同 as different, but it never explains this predicate structure. The generic statement that SVO is supported and the g-shi prerequisite do not teach an adjective predicate or establish learner knowledge. No meaningful knowledge gate for this structure is supplied. The reference itself is natural and meets the two-sentence and half-hour plan requirements.",
+      "proposed_repair": "Add a concise asset-local pre-task explanation that 两人的学习目标 is the subject and 不同 directly predicates that the goals differ, without 是. Scope it to this realized non-target structure, retain the hidden target-bearing model, and require actual knowledge verification or this support before serving. Record a new revision and exact-hash independent recheck; do not add a third grammar score.",
+      "affected_ids": [
+        "a-000507-writing-006"
+      ]
+    }
+  ],
+  "next_step": "Root may use acceptance only for exact writing-005 revision 1/hash. Make bounded new revisions of writing-004 for reference sentence count and writing-006 for the missing local predicate support, preserve predecessors, reannotate/check and obtain exact-hash independent rechecks. Finish the authorized noun round, then root handles push and stop; open no new batch."
+}

@@ -1,0 +1,148 @@
+{
+  "job_id": "V2-REVIEW-506-WRITING-5dbb0394",
+  "batch_id": "V2-REVIEW-506-WRITING-5dbb0394",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000385.json": "16afe7e673d84132a0e239b719a1b0675594c74bdd37e494ca80dd47f6cf06ab",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000385.json": "ad6b87484269a3d1edf18e18a8e9dd61866e65a1a7c6eca48291e8948d738619",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/inputs.json": "048e4aaecfcc5d036de95e15749923f35e4347368c3571bc65c4ade6cca711d5",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assignment.json": "c3ce957dcea14bc13cb8cadad0d203ab0b071a8001d4507b8e087008c0f510a1",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl": "e0591159fe7370c14ca9874ccddd35aed771f1e7b115092d17e39de891b9a08a",
+    "tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/inputs.json": "cb4c91473963353b81d543959b8114accd4476b08eb8b76de9fb48b154a00107"
+  },
+  "entry_ids": [
+    "e000506"
+  ],
+  "sense_ids": [
+    "s000385"
+  ],
+  "pronunciation_ids": [
+    "pr000197"
+  ],
+  "pattern_ids": [
+    "p000761",
+    "p000762",
+    "p000763"
+  ],
+  "allocated_asset_ids": [
+    "a-000506-writing-001",
+    "a-000506-writing-002",
+    "a-000506-writing-003"
+  ],
+  "required_outputs": {
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 48042,
+      "line_text": "控制 控制 [kong4 zhi4] /to control/",
+      "line_sha256_utf8_without_newline": "8df0098548675da22cdb80de4dd3982f29d6ba193b84f97de45e4bf17e98223b"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and data/lexicon.jsonl are scaffolded references only; use contextual support, not presumed learner mastery.",
+  "grammar_prerequisites": [
+    "g-svo",
+    "g-shi",
+    "g-time-before-verb",
+    "g-negation-bu",
+    "g-negation-mei",
+    "g-reason-yinwei",
+    "g-location-zai",
+    "g-possessive-de"
+  ],
+  "scaffold_rules": "Supply concise asset-local contextual glosses for unranked vocabulary. Include 短文 = short passage when used. Treat segmentation as context-specific; flag forced splits e.g. 我 + 去, 不 + 知道 and verb/number/classifier boundaries. Do not blanket-replace substrings. Canonical turns/evidence are mirrors and get no duplicate overrides. Every realized non-target word must be scaffolded or knowledge-checked; rank/foundation never proves mastery.",
+  "development_examples": [
+    {
+      "type": "writing",
+      "text": "我想在家看书，因为我有一本新书。",
+      "instructions": {
+        "en": "Choose one activity for yourself after class. Use 我 and explain why you want to do it.",
+        "zh": "下课后你想做什么？请用“我”说明一个选择和原因。"
+      },
+      "payload": {
+        "task": {
+          "en": "Choose one activity for yourself after class. Use 我 and explain why you want to do it.",
+          "zh": "下课后你想做什么？请用“我”说明一个选择和原因。"
+        },
+        "target_construction": "我 + predicate",
+        "expectations": {
+          "en": "Write one to three short sentences stating your activity choice and a clear reason.",
+          "zh": "请写一到三个短句，说明你选择做什么，并给出清楚的理由。"
+        },
+        "content_guidance": {
+          "0": "The response is uninterpretable, off task, or gives no required reason.",
+          "1": "The response addresses part of the task, but the explanation, comparison or reason is thin or unclear.",
+          "2": "The response addresses the specified task and gives a coherent relevant reason, explanation or comparison."
+        },
+        "usage_guidance": {
+          "0": "The target is absent or has the wrong intended meaning.",
+          "1": "The intended target meaning is recoverable, but its construction or register is awkward and needs correction.",
+          "2": "The intended target sense and construction are natural for the learner level and this scenario."
+        },
+        "reference_response": "我想在家看书，因为我有一本新书。",
+        "reference_explanation": "The speaker states their own choice and a relevant reason.",
+        "acceptable_variation": [
+          "A different activity or personal reason is welcome.",
+          "One clear choice plus a short reason is enough."
+        ],
+        "common_failures": [
+          "A statement about another person only does not meet the self-reference target.",
+          "Listing an activity without a reason leaves the content requirement unmet."
+        ],
+        "reference_visibility": "post_submission_only",
+        "assessment_notes": "These dimensions are separate. Unrelated errors may receive feedback without an invented third score. Application computes scores and retains the first submission; revisions are separate. Reference wording is not required."
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-reason-yinwei"
+      ]
+    }
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No other IDs or entries as assessed targets",
+    "No agents, Git writes, tokens, audio, publication, self-review or shared-file edits",
+    "Do not copy exemplar plots, distractors or keys",
+    "Do not edit assignment.json, inputs.json or any historical file"
+  ],
+  "handoff_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local issue ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "concrete action"
+  },
+  "task": "Independently review exact revisions and semantic fields, Chinese prompts and models, contextual annotations, target dependence, scaffolding and family diversity. Record findings and decisions in review.json and handoff.json; do not fabricate approval. Product policy supplied for this review: Independent full linguistic/assessment review of exact revisions. All Mandarin instructions, prompts, models, corrections, rubrics, English/Chinese equivalents, pinyin and contextual bindings/scaffolds require review. Confirm intended frozen sense and realized patterns, self-contained scaffolded modules, no mastery assumed, fresh scenario opportunities, hidden complete model before attempts, application-owned success counts/termination and assisted corrections. Writing missing required reason gives content0, thin reason may give1; target use is separate 0–2, no third grammar score. Introduction is exposure not mastery; example/text equality and pinyin. Inspect actual family plots and possible cross-modal leakage; target word/construction or generic topic alone does not imply equivalence. Distinct from actual author and annotation contributor 5dbb03946b9e6cf573bd845b257d938b/lead. Mechanical validity does not establish any linguistic decision. Pass only exact hashes; human approval and publication remain false. This is independent review; do not claim human approval.",
+  "state": "independent_review",
+  "reserved_id_fields": [],
+  "source_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl": "e0591159fe7370c14ca9874ccddd35aed771f1e7b115092d17e39de891b9a08a"
+  },
+  "product_policy": "Independent full linguistic/assessment review of exact revisions. All Mandarin instructions, prompts, models, corrections, rubrics, English/Chinese equivalents, pinyin and contextual bindings/scaffolds require review. Confirm intended frozen sense and realized patterns, self-contained scaffolded modules, no mastery assumed, fresh scenario opportunities, hidden complete model before attempts, application-owned success counts/termination and assisted corrections. Writing missing required reason gives content0, thin reason may give1; target use is separate 0–2, no third grammar score. Introduction is exposure not mastery; example/text equality and pinyin. Inspect actual family plots and possible cross-modal leakage; target word/construction or generic topic alone does not imply equivalence. Distinct from actual author and annotation contributor 5dbb03946b9e6cf573bd845b257d938b/lead. Mechanical validity does not establish any linguistic decision. Pass only exact hashes; human approval and publication remain false."
+}
