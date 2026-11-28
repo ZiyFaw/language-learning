@@ -1,53 +1,111 @@
 import SwiftUI
+import UserNotifications
 
-@main struct LanguageLearningApp:App {
-    @State private var model:AppModel?
-    private let storageFailure:String?
+@main struct LanguageLearningApp: App {
+    @State private var model: AppModel?
+    @State private var personal: PersonalPracticeModel?
+    @State private var showingPersonal: Bool
+    @State private var storageFailure: String?
+    private static let modeKey = "preferred-practice-mode"
+
     init() {
+        var usePersonal = UserDefaults.standard.string(forKey: Self.modeKey) != "connected"
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting") || arguments.contains("--uitesting-signout") { usePersonal = false }
+        if arguments.contains("--personal-practice-test") { usePersonal = true }
+        #endif
+        _showingPersonal = State(initialValue: usePersonal)
         do {
-            #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--uitesting-signout") { Keychain.clear() }
-            if ProcessInfo.processInfo.arguments.contains("--uitesting"),let subject=ProcessInfo.processInfo.environment["LL_UI_SUBJECT"] {
-                Keychain.clear();try Keychain.save(.init(subject:"development|"+subject,accessToken:"dev:"+subject,expiresAt:Date().addingTimeInterval(86400)))
+            if usePersonal {
+                #if DEBUG
+                let testDirectory = arguments.contains("--personal-practice-test")
+                    ? FileManager.default.temporaryDirectory.appendingPathComponent("PersonalPracticeUITests", isDirectory: true) : nil
+                let practice = try PersonalPracticeModel(directory: testDirectory)
+                if arguments.contains("--personal-practice-test") && arguments.contains("--personal-practice-reset") { try practice.reset() }
+                #else
+                let practice = try PersonalPracticeModel()
+                #endif
+                _personal = State(initialValue: practice)
+            } else {
+                #if DEBUG
+                if arguments.contains("--uitesting-signout") { Keychain.clear() }
+                if arguments.contains("--uitesting"), let subject = ProcessInfo.processInfo.environment["LL_UI_SUBJECT"] {
+                    Keychain.clear()
+                    try Keychain.save(.init(subject: "development|" + subject, accessToken: "dev:" + subject, expiresAt: Date().addingTimeInterval(86400)))
+                }
+                #endif
+                let store = try LocalStore()
+                #if DEBUG
+                if arguments.contains("--uitesting"), let subject = ProcessInfo.processInfo.environment["LL_UI_SUBJECT"] {
+                    store.useAccount("development|" + subject)
+                    try store.put(true, for: "onboarded")
+                }
+                #endif
+                _model = State(initialValue: AppModel(local: store))
             }
-            #endif
-            let store=try LocalStore()
-            #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--uitesting"),let subject=ProcessInfo.processInfo.environment["LL_UI_SUBJECT"] { store.useAccount("development|"+subject);try store.put(true,for:"onboarded") }
-            #endif
-            _model=State(initialValue:AppModel(local:store));storageFailure=nil
-        }
-        catch {
-            _model=State(initialValue:nil)
-            #if DEBUG
-            storageFailure="Initialization failed: \((error as NSError).domain) code \((error as NSError).code). Practice is disabled until credentials and local data can be saved."
-            #else
-            storageFailure="Local storage could not open. Free device storage and reopen the app. Practice is disabled until data can be saved."
-            #endif
+        } catch {
+            _storageFailure = State(initialValue: error.localizedDescription)
         }
     }
-    var body:some Scene {
+
+    var body: some Scene {
         WindowGroup {
-            if let storageFailure { ContentUnavailableView("Storage unavailable",systemImage:"externaldrive.badge.exclamationmark",description:Text(storageFailure)) }
-            else if let model { RootView().environmentObject(model).environmentObject(model.authentication).environmentObject(model.api) }
+            if let storageFailure {
+                VStack(spacing: 16) {
+                    ContentUnavailableView("Practice unavailable", systemImage: "externaldrive.badge.exclamationmark", description: Text(storageFailure))
+                    Button("Try again") { switchMode(personal: showingPersonal) }
+                    Button(showingPersonal ? "Open connected learning" : "Open personal practice") { switchMode(personal: !showingPersonal) }
+                }
+            } else if showingPersonal, let personal {
+                PersonalPracticeHomeView(onClose: { switchMode(personal: false) })
+                    .environmentObject(personal)
+            } else if let model {
+                RootView(onPersonalPractice: { switchMode(personal: true) })
+                    .environmentObject(model).environmentObject(model.authentication).environmentObject(model.api)
+            }
         }
+    }
+
+    private func switchMode(personal usePersonal: Bool) {
+        model?.audio.stopAll()
+        personal?.audio.stopAll()
+        do {
+            if usePersonal && personal == nil { personal = try PersonalPracticeModel() }
+            if !usePersonal && model == nil { model = AppModel(local: try LocalStore()) }
+            if usePersonal {
+                model?.deactivate()
+                model = nil
+                UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["study-reminder"])
+            }
+            showingPersonal = usePersonal
+            UserDefaults.standard.set(usePersonal ? "personal" : "connected", forKey: Self.modeKey)
+            storageFailure = nil
+        } catch { storageFailure = error.localizedDescription }
     }
 }
 struct RootView:View {
+    var onPersonalPractice: () -> Void = {}
     @EnvironmentObject var model:AppModel
     @EnvironmentObject var auth:Authentication
     @EnvironmentObject var api:APIClient
     @Environment(\.scenePhase) private var scenePhase
     var body:some View {
         Group {
-            if !auth.signedIn { SignInView() }
+            if !auth.signedIn { SignInView(onPersonalPractice: onPersonalPractice) }
             else {
                 TabView {
                     NavigationStack { TodayView() }.tabItem { Label("Today",systemImage:"sun.max") }
                     NavigationStack { VocabularyView() }.tabItem { Label("Vocabulary",systemImage:"character.book.closed") }
                     NavigationStack { PracticeView() }.tabItem { Label("Practice",systemImage:"bubble.left.and.bubble.right") }
                     NavigationStack { ProgressScreen() }.tabItem { Label("Progress",systemImage:"chart.bar") }
-                    NavigationStack { SettingsView() }.tabItem { Label("Settings",systemImage:"gearshape") }
+                    NavigationStack {
+                        SettingsView().toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button("Personal practice", action: onPersonalPractice)
+                            }
+                        }
+                    }.tabItem { Label("Settings",systemImage:"gearshape") }
                 }
                 .safeAreaInset(edge:.top) {
                     if !api.online || api.pendingCount>0 { Text(!api.online ? "Offline · downloaded practice and drafts are available" : "\(api.pendingCount) changes awaiting synchronization").font(.caption).frame(maxWidth:.infinity).padding(6).background(.thinMaterial).accessibilityIdentifier("sync-status") }
@@ -63,6 +121,7 @@ struct RootView:View {
     }
 }
 struct SignInView:View {
+    var onPersonalPractice: () -> Void = {}
     @EnvironmentObject var model:AppModel
     @EnvironmentObject var auth:Authentication
     #if DEBUG
@@ -75,6 +134,9 @@ struct SignInView:View {
                     Image(systemName:"character.bubble.fill").font(.system(size:64)).foregroundStyle(.tint).accessibilityHidden(true)
                     Text("Learn words in context").font(.largeTitle.bold())
                     Text("Build understanding across listening, reading, speaking, and writing. Choose the skills you want to practice and keep your progress across devices.")
+                    Button("Practice on this iPhone", action: onPersonalPractice)
+                        .accessibilityIdentifier("open-personal-practice")
+                    Text("Personal practice includes offline lessons and local history. Connected learning requires a configured service.").font(.caption)
                     AsyncButton(title:"Sign in securely") { await model.perform { try await auth.signIn() } }.buttonStyle(PrimaryActionStyle())
                     DisclosureGroup("Your privacy") { Notice(text:"AI practice requires your consent. Uploaded assessment audio is removed from our service after processing or within 24 hours. Unsent recordings stay protected on this device until sent, deleted, or signed out. You can export or delete your account from Settings.") }
                     #if DEBUG

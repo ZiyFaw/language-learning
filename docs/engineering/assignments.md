@@ -1,5 +1,24 @@
 # Assignments and ownership
 
+## Personal offline practice — 2026-11-19
+
+Base `6e5fb92`; integration branch `feat/personal-offline-practice`. The user's current
+authorization covers independent implementation and validation of a personal app.
+Existing unreviewed content keeps its labels; local practice never grants formal mastery.
+
+| Lane | Branch / isolated worktree | Owned paths |
+|---|---|---|
+| Core | `feat/personal-practice-core` / `ll-core` | New personal domain, model, unit tests |
+| iOS UI | `feat/personal-practice-ui` / `ll-ui` | New personal screens and UI journeys |
+| Content/backend | `fix/starter-revisions-pack` / `ll-pack` | Personal pack generator/resources/tests; starter API revision checks |
+| Delivery | `test/personal-practice-delivery` / `ll-delivery` | CI, unsigned iPhone workflow, iOS and starter setup guides |
+| Coordinator | `feat/personal-offline-practice` / `language-learning-app` | App composition, Xcode resources, audio/store isolation, legacy client, integration |
+| Independent review | Read-only across the above | Lifecycle, persistence, resource packaging, isolation and verification review |
+
+All lanes use the existing wire contract; the optional starter revision envelope is
+backward compatible. No canonical learning-policy changes, production content approval,
+live-provider calls or infrastructure apply are part of this implementation.
+
 Updated 2026-11-04. Reviewed runtime `0badeaa469ad689e10a297191b745d2fedcde488`; populated restore helper integration `fb9f44d0bdf3c0bbd75f0a75d5781ff2d0e6d9a9`, wire contract1.0.1/policy1.1.0; coordinator integrated reviewed commits on `feat/core-application`, [PR #1](https://github.com/ZiyFaw/language-learning/pull/1). Both imported source-document hashes were reverified unchanged. The current board supersedes initial setup-era blocked/remaining states.
 
 | Lane / agent | Branch / worktree | Ownership | Current outcome / activity |

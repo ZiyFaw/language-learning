@@ -7,10 +7,15 @@ enum StarterPresentation {
         value[language].string ?? value["en"].string ?? value["zh"].string ?? value.string ?? ""
     }
     static func path(_ entryID:String) throws -> String {
-        guard entryID.count==7,entryID.first=="e",entryID.dropFirst().allSatisfy({ $0.isASCII && $0.isNumber }),let number=Int(entryID.dropFirst()),(601...650).contains(number) else { throw URLError(.badURL) }
+        guard entryID.count==7,entryID.first=="e",entryID.dropFirst().allSatisfy({ $0.isASCII && $0.isNumber }) else { throw URLError(.badURL) }
         return "/v1/dev/starter/"+entryID
     }
     static func cacheKey(entry:JSON,skill:Skill) -> String {
+        let module=entry[skill.rawValue]
+        let original=legacyCacheKey(entry:entry,skill:skill)
+        return module["content_sha256"].string.map { original+":"+$0 } ?? original
+    }
+    static func legacyCacheKey(entry:JSON,skill:Skill) -> String {
         let module=entry[skill.rawValue]
         return "starter:\(entry["id"].string ?? ""):\(module["id"].string ?? skill.rawValue):\(module["revision"].int ?? 0)"
     }
@@ -29,7 +34,7 @@ extension APIClient {
         var request=URLRequest(url:url);request.timeoutInterval=30
         request.setValue("Bearer \(try await authentication.accessToken())",forHTTPHeaderField:"Authorization")
         guard account==authentication.account,account==store.account else { throw URLError(.cancelled) }
-        let (data,response)=try await URLSession.shared.data(for:request)
+        let (data,response)=try await transport.data(for:request)
         guard account==authentication.account,account==store.account else { throw URLError(.cancelled) }
         guard (response as? HTTPURLResponse)?.statusCode==200 else { throw APIProblem(code:"starter_audio_unavailable",message:"The starter audio could not download. Check the development server and retry.",retryable:true,status:503) }
         return try store.storeMedia(key:key,data:data,expectedChecksum:checksum)
@@ -253,7 +258,7 @@ struct StarterExerciseView:View {
                 }
             }
             Text("Rehearsal complete. Your normal progress and mastery are unchanged.").font(.caption)
-            Button("Practice again") { result = .null;selectedAnswer=nil;do { try model.local.put(JSON.null,for:key+":result") } catch { failure=error.localizedDescription } }
+            Button("Practice again") { result = .null;selectedAnswer=nil;played=false;do { try model.local.put(JSON.null,for:key+":result") } catch { failure=error.localizedDescription } }
         }
     }
     func rubric(_ value:JSON) -> some View {
@@ -262,6 +267,19 @@ struct StarterExerciseView:View {
     func restore() {
         owner=model.authentication.account
         do {
+            // Preserve existing user work when the server first supplies a content hash.
+            // Old answer feedback is intentionally not carried across an unverified revision.
+            let legacyKey=StarterPresentation.legacyCacheKey(entry:entry,skill:skill)
+            if key != legacyKey,try model.local.get(Bool.self,for:key+":legacy-migrated") != true {
+                let draft=try model.local.draft(id:legacyKey)
+                if try model.local.draft(id:key).isEmpty,!draft.isEmpty { try model.local.saveDraft(id:key,text:draft) }
+                if try model.local.get(String.self,for:key+":recording")==nil,
+                   let old=try model.local.get(String.self,for:legacyKey+":recording"),
+                   let saved=model.audio.personalRecordingURL(filename:URL(fileURLWithPath:old).lastPathComponent,account:owner) {
+                    try model.local.put(saved.path,for:key+":recording")
+                }
+                try model.local.put(true,for:key+":legacy-migrated")
+            }
             response=try model.local.draft(id:key)
             result=(try model.local.get(JSON.self,for:key+":result")) ?? .null
             if let raw=try model.local.get(String.self,for:key+":recording"),!raw.isEmpty,FileManager.default.fileExists(atPath:raw) { recording=URL(fileURLWithPath:raw) }
@@ -282,7 +300,11 @@ struct StarterExerciseView:View {
     func check() async {
         do {
             guard owner==model.authentication.account,owner==model.local.account else { throw URLError(.cancelled) }
-            var fields:[String:JSON]=["skill":.string(skill.rawValue)]
+            guard let moduleID=module["id"].string,let revision=module["revision"].int,
+                  let checksum=module["content_sha256"].string else {
+                throw APIProblem(code:"starter_update_required",message:"Reconnect and reload this lesson from the updated server before checking an answer.",retryable:true,status:409)
+            }
+            var fields:[String:JSON]=["skill":.string(skill.rawValue),"module_id":.string(moduleID),"expected_revision":.number(Double(revision)),"content_sha256":.string(checksum)]
             if receptive { guard let selectedAnswer else { return };fields["answer"] = .number(Double(selectedAnswer)) }
             else { fields["text"] = .string(response);if skill == .speaking { fields["recorded"] = .bool(recording != nil) } }
             let checked=try await model.api.request("POST",StarterPresentation.path(entry["id"].string ?? "")+"/check",body:.object(fields))

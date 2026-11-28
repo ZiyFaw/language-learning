@@ -24,6 +24,13 @@ targets:
       - Generated
       - path: Resources
         buildPhase: resources
+        excludes: [PersonalStarter]
+      - path: Resources/PersonalStarter
+        type: folder
+        buildPhase: resources
+      - path: ../../content/dev_starter/audio
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: GRDB
     info:

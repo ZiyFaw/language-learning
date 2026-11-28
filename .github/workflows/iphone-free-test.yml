@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       api_base_url:
-        description: Windows Wi-Fi API URL, such as http://192.168.1.20:8000
-        required: true
+        description: Leave blank for offline practice. For connected Debug testing, enter your private Wi-Fi API URL (e.g. http://192.168.1.20:8000).
+        required: false
         type: string
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     runs-on: macos-15
     env:
       GH_TOKEN: ${{ github.token }}
-      API_BASE_URL: ${{ inputs.api_base_url }}
+      REQUESTED_API_BASE_URL: ${{ inputs.api_base_url }}
 
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node.js 24
@@ -44,6 +44,34 @@ jobs:
           sys.exit('::error::Project CI did not succeed. Open the CI run above, fix or rerun its failing jobs, then rerun this build.')
           PY
 
+      - name: Select offline Release or connected Debug
+        run: |
+          python3 - <<'PY'
+          import ipaddress, os
+          from urllib.parse import urlsplit
+
+          api_base_url = os.environ['REQUESTED_API_BASE_URL']
+          configuration = 'Release'
+          if api_base_url:
+              try:
+                  url = urlsplit(api_base_url)
+                  ip = ipaddress.IPv4Address(url.hostname or '')
+                  networks = ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16')
+                  valid = (
+                      url.scheme == 'http' and url.port == 8000
+                      and any(ip in ipaddress.IPv4Network(network) for network in networks)
+                      and api_base_url in (f'http://{ip}:8000', f'http://{ip}:8000/')
+                  )
+              except ValueError:
+                  valid = False
+              if not valid:
+                  raise SystemExit('::error::Use http://PRIVATE_IPV4:8000 or leave the API URL blank for offline practice.')
+              configuration = 'Debug'
+
+          with open(os.environ['GITHUB_ENV'], 'a') as environment_file:
+              environment_file.write(f'BUILD_CONFIGURATION={configuration}\n')
+          PY
+
       - name: Prepare native toolchain
         run: |
           sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
@@ -53,20 +81,8 @@ jobs:
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
           sudo bash "$RUNNER_TEMP/xcodegen/xcodegen/install.sh" /usr/local
 
-      - name: Build unsigned iPhone Debug app
+      - name: Build unsigned iPhone app
         run: |
-          python3 - <<'PY'
-          import ipaddress, os
-          from urllib.parse import urlsplit
-          url = urlsplit(os.environ['API_BASE_URL'])
-          ip = ipaddress.IPv4Address(url.hostname or '')
-          networks = ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16')
-          assert any(ip in ipaddress.IPv4Network(n) for n in networks), 'Use your Windows private Wi-Fi IPv4'
-          assert url.scheme == 'http' and url.port == 8000, 'Use http://PRIVATE_IPV4:8000'
-          assert not url.username and not url.password and not url.query and not url.fragment
-          assert url.path in ('', '/')
-          PY
-
           xcodegen generate --spec apps/ios/project.yml
 
           python3 - <<'PY'
@@ -74,24 +90,29 @@ jobs:
           from pathlib import Path
           path = Path('apps/ios/Info.plist')
           p = plistlib.loads(path.read_bytes())
-          p['NSLocalNetworkUsageDescription'] = 'Connect to your Windows PC for private app testing.'
-          p['NSAppTransportSecurity'] = {'NSAllowsArbitraryLoads': True, 'NSAllowsLocalNetworking': True}
+          if os.environ['BUILD_CONFIGURATION'] == 'Debug':
+              p['NSLocalNetworkUsageDescription'] = 'Connect to your Windows PC for private app testing.'
+              p['NSAppTransportSecurity'] = {'NSAllowsArbitraryLoads': True, 'NSAllowsLocalNetworking': True}
           p['CFBundleVersion'] = os.environ['GITHUB_RUN_NUMBER']
           path.write_bytes(plistlib.dumps(p))
           PY
 
+          build_arguments=()
+          if [ "$BUILD_CONFIGURATION" = 'Debug' ]; then
+            build_arguments+=("API_BASE_URL=$REQUESTED_API_BASE_URL")
+          fi
           xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
-            -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
+            -configuration "$BUILD_CONFIGURATION" -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/iphone-free-build" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' \
-            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
-            API_BASE_URL="$API_BASE_URL" build
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${build_arguments[@]}" build
 
       - name: Package for signing on Windows
         run: |
-          test -d "$RUNNER_TEMP/iphone-free-build/Build/Products/Debug-iphoneos/LanguageLearning.app"
+          app="$RUNNER_TEMP/iphone-free-build/Build/Products/$BUILD_CONFIGURATION-iphoneos/LanguageLearning.app"
+          test -d "$app"
           mkdir -p "$RUNNER_TEMP/iphone-free-package/Payload" "$GITHUB_WORKSPACE/artifacts/iphone-free"
-          ditto "$RUNNER_TEMP/iphone-free-build/Build/Products/Debug-iphoneos/LanguageLearning.app" "$RUNNER_TEMP/iphone-free-package/Payload/LanguageLearning.app"
+          ditto "$app" "$RUNNER_TEMP/iphone-free-package/Payload/LanguageLearning.app"
           cd "$RUNNER_TEMP/iphone-free-package"
           ditto -c -k --keepParent Payload "$GITHUB_WORKSPACE/artifacts/iphone-free/LanguageLearning-unsigned.ipa"
 

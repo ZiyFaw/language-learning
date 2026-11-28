@@ -17,6 +17,11 @@ import UserNotifications
     @Published var ready=false
     @Published var activeCycle:JSON?
     @Published var onboarding=false
+    private var connectedActive=true
+    func deactivate() {
+        connectedActive=false;audio.stopAll();api.stop();authentication.suspend()
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers:["study-reminder"])
+    }
     init(local:LocalStore) {
         self.local=local; authentication=Authentication(); api=APIClient(authentication:authentication,store:local)
         preferences=(try? local.get(Preferences.self,for:"preferences")) ?? Preferences()
@@ -34,7 +39,7 @@ import UserNotifications
         } else { catalog=[] }
     }
     func refresh() async {
-        guard authentication.signedIn else { ready=true; return }
+        guard connectedActive,authentication.signedIn else { ready=true; return }
         if local.account != authentication.account {
             local.useAccount(authentication.account)
             preferences=(try? local.get(Preferences.self,for:"preferences")) ?? Preferences()
@@ -111,11 +116,12 @@ import UserNotifications
     }
     func finishOnboarding() { do { try local.put(true,for:"onboarded"); onboarding=false } catch { message=error.localizedDescription } }
     func scheduleReminder() async {
+        guard connectedActive else { return }
         let center=UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers:["study-reminder"])
         guard !preferencePending,let date=ReminderPolicy.nextDate(now:Date(),preferences:preferences,dueCount:plan["due"].array.count) else { return }
         do {
-            guard try await center.requestAuthorization(options:[.alert,.sound]) else { return }
+            guard try await center.requestAuthorization(options:[.alert,.sound]),connectedActive else { return }
             let content=UNMutableNotificationContent(); content.title="Your next practice is ready"; content.body="Continue a short review at a time that works for you."; content.sound = .default
             var calendar=Calendar.current; calendar.timeZone=TimeZone(identifier:preferences.timezone) ?? .current
             let trigger=UNCalendarNotificationTrigger(dateMatching:calendar.dateComponents([.year,.month,.day,.hour,.minute,.timeZone],from:date),repeats:false)
