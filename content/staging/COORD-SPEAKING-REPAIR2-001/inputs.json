@@ -1,0 +1,71 @@
+{
+  "source": "staging/REPAIR2-e000012-speaking-001/assets.jsonl",
+  "review_report": "staging/REVIEW-PROD-SPEAKING-001/recheck-2.json",
+  "exact_findings": [
+    {
+      "id": "SPK-R3-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-001"
+      ],
+      "evidence": {
+        "source": "staging/REPAIR2-e000012-speaking-001/assets.jsonl",
+        "asset_id": "a-000012-speaking-001",
+        "path": [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        "text": "你在窗边，同事看不见窗外。你看中英对照的文字卡片，告诉同事窗外的情况。",
+        "annotation_path": [
+          "field_annotations",
+          1,
+          "tokens",
+          9
+        ],
+        "token_id": "a-000012-speaking-001-field1-t10",
+        "utf16_span": [
+          14,
+          16
+        ],
+        "surface": "看中",
+        "gloss": "to have a preference for; to fancy; to choose after consideration; to settle on"
+      },
+      "problem": "The intended structure is 看 + 中英对照 (consult a card with parallel Chinese and English). Longest-match instead consumes the 中 of 中英 into 看中, which means fancy/choose and has a different contextual reading. The author_support_glosses entry for 中英对照 is therefore not applied at this occurrence. 英 is also left falsely isolated.",
+      "next_action": "Add an exact occurrence override for 看中英对照 -> 看 / 中英对照 at payload.scenario.zh, retaining 看 as look at/consult and the already authored 中英对照 gloss parallel Chinese and English. Regenerate this field, its glossed_exceptions, supporting-entry/required-vocabulary summaries and the content hash. Do not retain the 看中 preference gloss or an isolated 英 binding for this occurrence."
+    },
+    {
+      "id": "SPK-R3-02",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-002"
+      ],
+      "evidence": {
+        "source": "staging/REPAIR2-e000012-speaking-001/assets.jsonl",
+        "asset_id": "a-000012-speaking-002",
+        "path": [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        "text": "你在社区休息区帮忙，告诉负责拿东西的同事谁需要帮助。这不是急救。每张中英对照的文字卡片都有新的需求。",
+        "annotation_path": [
+          "field_annotations",
+          1,
+          "tokens",
+          16
+        ],
+        "token_id": "a-000012-speaking-002-field1-t17",
+        "utf16_span": [
+          26,
+          28
+        ],
+        "surface": "这不",
+        "gloss": "(coll.) As a matter of fact, ... (used to introduce evidence for what one has just asserted)"
+      },
+      "problem": "This occurrence is ordinary demonstrative 这 + negative copula 不是, not the discourse idiom 这不. The current scaffold loses the intended negation and instead supplies an irrelevant idiomatic discourse gloss. The local author glossary already supplies 不是 = is not, but it is not used here.",
+      "next_action": "Add an exact occurrence override for 这不是 -> 这 / 不是 (with the existing contextual 不是 = is not scaffold), or 这 / 不 / 是 with explicit ordinary negation support. Remove the 这不 idiom gloss for this occurrence and regenerate field exceptions, support summaries and content hash."
+    }
+  ],
+  "scope": "Only speaking001/002; speaking003 revision3 already accepted and must not change."
+}

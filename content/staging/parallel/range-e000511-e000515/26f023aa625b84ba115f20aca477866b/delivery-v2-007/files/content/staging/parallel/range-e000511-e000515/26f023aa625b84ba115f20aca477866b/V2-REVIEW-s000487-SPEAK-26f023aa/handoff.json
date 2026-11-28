@@ -1,0 +1,83 @@
+{
+  "job_id": "V2-REVIEW-s000487-SPEAK-26f023aa",
+  "reviewer_identity": "v2-review-s000487-speak-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-SPEAK-26f023aa/assignment.json",
+  "assignment_sha256": "fd37a512236e506402582922f82bfeba0fccc7dab625ebcd726987bc18e48c26",
+  "status": "completed_changes_required",
+  "independent": true,
+  "produced_asset_ids": [
+    "a-000511-speaking-007",
+    "a-000511-speaking-008",
+    "a-000511-speaking-009"
+  ],
+  "review_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-SPEAK-26f023aa/review.json",
+  "output_sha256": {
+    "review.json": "d662c8aaa8850b7e94e4c75078818fb41373f77bf09a1666d5d5ddd8ad995813"
+  },
+  "checks_performed": {
+    "all_assignment_input_pins": "matched",
+    "source_content_hashes": "matched compact packet using production_queue content-hash convention excluding status/review_refs",
+    "full_source_review": "3 assets, 72 Chinese learner fields, 924 occurrence tokens and all local author support glosses",
+    "target_lexical_source_rows": "6 exact quoted rows and compressed artifact hash verified",
+    "local_offsets_and_scaffold_presence": "offsets/gaps pass; false 再说/明 split creates two missing support entries per asset",
+    "json_parse": "review.json and handoff.json serialized and parsed locally; no global validators executed"
+  },
+  "decisions": [
+    {
+      "asset_id": "a-000511-speaking-007",
+      "revision": 1,
+      "input_content_sha256": "bdc67d74f726b2176ea9c143dc191194b853b09679bb4b110cf05298977e498d",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000511-speaking-008",
+      "revision": 1,
+      "input_content_sha256": "352b5c1e6f81ebe8657f1fbe14397404491cd02f730a5c2b0f44bb3a1927e428",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000511-speaking-009",
+      "revision": 1,
+      "input_content_sha256": "d8269f02ae3d63ed3b1866e6b28125d9237a8dc3056bf76cbf2b2f421c41e63d",
+      "decision": "changes_required"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "a-000511-speaking-007-F1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000511-speaking-007"
+      ],
+      "evidence": "field_annotations[path=payload.avoidance_redirection.zh] splits 再说明 as 再说 + 明",
+      "next_action": "Add a field-scoped, occurrence-specific override for surface 再说明 in payload.avoidance_redirection.zh with pieces [再, 说明], retaining the existing contextual support for both. Reassemble this revised asset and derived support metadata, remove spurious 再说/明 support references if no longer used, and submit the new exact revision/content hash for independent review. Do not use a global text replacement."
+    },
+    {
+      "id": "a-000511-speaking-008-F1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000511-speaking-008"
+      ],
+      "evidence": "field_annotations[path=payload.avoidance_redirection.zh] splits 再说明 as 再说 + 明",
+      "next_action": "Add a field-scoped, occurrence-specific override for surface 再说明 in payload.avoidance_redirection.zh with pieces [再, 说明], retaining the existing contextual support for both. Reassemble this revised asset and derived support metadata, remove spurious 再说/明 support references if no longer used, and submit the new exact revision/content hash for independent review. Do not use a global text replacement."
+    },
+    {
+      "id": "a-000511-speaking-009-F1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000511-speaking-009"
+      ],
+      "evidence": "field_annotations[path=payload.avoidance_redirection.zh] splits 再说明 as 再说 + 明",
+      "next_action": "Add a field-scoped, occurrence-specific override for surface 再说明 in payload.avoidance_redirection.zh with pieces [再, 说明], retaining the existing contextual support for both. Reassemble this revised asset and derived support metadata, remove spurious 再说/明 support references if no longer used, and submit the new exact revision/content hash for independent review. Do not use a global text replacement."
+    }
+  ],
+  "limits": [
+    "Exactly three speaking assets receive decisions here. Additional receptive sources were inspected only for family comparison, without receptive answer keys or a receptive acceptance claim.",
+    "Actual writing/introduction assets were not available in the known assigned sibling source path during this review; cross-modal comparison for those modalities is limited to the pinned objective/family plan. Coordinator must complete actual cross-modal exposure checks before coverage acceptance.",
+    "Productive review has no blind-answer phase; full models were inspected as review evidence. No author conversation, subworkers, held-out material, global validators, audio evaluation, human approval or publication approval was used.",
+    "Findings require repaired revisions and new exact hash review; mechanical passes cannot supersede this decision."
+  ],
+  "next_action": "Repair only the field-specific 再说明 segmentation in each affected asset, reassemble derived annotations/support, and obtain review of the new revision/content hashes. Keep these revisions unaccepted."
+}

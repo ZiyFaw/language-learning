@@ -1,0 +1,97 @@
+{
+  "job_id": "REVIEW-WE-FAMILY-REPAIR-001",
+  "batch_id": "REVIEW-WE-FAMILY-REPAIR-001",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "batches/e000027-listening-001/assets.jsonl": "2ca68441247e6fb60a30a64213fe50a414627118b5e558af70949c7d33dc28e8",
+    "staging/REVIEW-FAMILY-e000027-001/family-review.json": "156d2ae450562888e9d0ed8c4d5087d43c4c206f4586cd0b78903d8a43c2682f",
+    "staging/REPAIR-WE-FAMILY-001/inputs.json": "8f7a8aee9ab2bd9fc3ff55ae25feda4e987e21f662cdb2aab86b94c5c3d1f3ad",
+    "production/jobs/REPAIR-WE-FAMILY-001.json": "b676a11bf75ef462db9a515c64720bc4c3ac3e690162a4864e14b0ca6091d3bb",
+    "staging/REPAIR-WE-FAMILY-001/assets.jsonl": "d6abedca00af81156111b2b9e1b7ad883b298ae277b474b9f3a5593d5ea29d6e",
+    "tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "staging/REVIEW-WE-FAMILY-REPAIR-001/inputs.json": "523f05c037979057fe1c24760c0917e17d35c934c7de60c29db1eed965e8588c",
+    "tools/integrate_drafts.py": "910adcad1a46a983d5325b3eb621807f2dddc4bb3c8131508ae72bf841839f8f",
+    "tools/revision_integrate.py": "810b417d847295a1df4b3452023addb930a96dea1d7b3714f8e8268dd1d5793a"
+  },
+  "entry_ids": [
+    "e000027"
+  ],
+  "sense_ids": [
+    "s000009"
+  ],
+  "pattern_ids": [
+    "p000016"
+  ],
+  "pronunciation_ids": [
+    "pr000007"
+  ],
+  "allocated_asset_ids": [
+    "a-000027-listening-002"
+  ],
+  "required_outputs": {
+    "phase_A_answers": 1,
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/REVIEW-WE-FAMILY-REPAIR-001/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 43946,
+      "line_text": "我們 我们 [wo3 men5] /we; us; ourselves/",
+      "line_sha256_utf8_without_newline": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and explicit asset-local contextual support; never historicalglosscache",
+  "grammar_prerequisites": [
+    "g-svo"
+  ],
+  "scaffold_rules": "Explicit local vocabulary/grammar, no presumed mastery. Context establishes group membership; neither inclusive nor exclusive listener membership is automatic. Only frozen patterns. New annotation has no global gloss cache.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REVIEW-WE-FAMILY-REPAIR-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REVIEW-WE-FAMILY-REPAIR-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REVIEW-WE-FAMILY-REPAIR-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Phase A only: solve independently from this packet. Record answers, rationale and concerns in answers_A.json. Do not open source assets, keys, sibling paths or author output. Stop for Phase B; no approval claims. Product policy supplied for this review: One specific family repair, not a new quota batch. Exact one-primary-assessed-sense policy, three bilingual questions, genuine target dependence, independent module scaffolds, estimated duration only. Phase A must stay key-free; Phase B reviews complete Mandarin and annotations. No human approval or serving readiness inferred. This is independent review; do not claim human approval.",
+  "worker_identity": "/root/review_we_family_repair_001",
+  "reserved_id_fields": [],
+  "state": "independent_review",
+  "source_hashes": {
+    "staging/REPAIR-WE-FAMILY-001/assets.jsonl": "d6abedca00af81156111b2b9e1b7ad883b298ae277b474b9f3a5593d5ea29d6e"
+  },
+  "product_policy": "One specific family repair, not a new quota batch. Exact one-primary-assessed-sense policy, three bilingual questions, genuine target dependence, independent module scaffolds, estimated duration only. Phase A must stay key-free; Phase B reviews complete Mandarin and annotations. No human approval or serving readiness inferred."
+}

@@ -1,5 +1,5 @@
 {
-  "version": "family-links-0.1.0",
+  "version": "content-family-links-0.4.0",
   "dataset_version": "zh-Hans-en-3000-0.1.0",
   "owner": "coordinator",
   "purpose": "Versioned conservative cross-modal exposure-exclusion groups; not a claim that all linked texts are identical.",
@@ -291,6 +291,105 @@
         }
       ],
       "review_status": "model_identified_requires_human_adjudication"
+    },
+    {
+      "id": "family-edge-0014",
+      "equivalence_id": "f-equivalence-000009-v1",
+      "asset_ids": [
+        "a-000012-listening-001",
+        "a-000012-speaking-001"
+      ],
+      "relationship": "conservative_exposure_exclusion",
+      "reason": "Both use an observer-to-colleague visual information gap to report exactly two people at the doorway/gate. The full listening target clause is an accepted speaking answer for the matching gate/count card. This is a specific scenario and response overlap, beyond 人 or numeral + 个 + 人 alone.",
+      "evidence": [
+        {
+          "path": "staging/REVIEW-FAMILY-e000012-001/family-review.json",
+          "review_id": "REVIEW-FAMILY-e000012-001",
+          "finding_id": "FAM-01",
+          "report_sha256": "bcec66e70d3bea6ce19ee661025a92a73a3fb9a71d9eda4fa5c2ec6fd635fdd2"
+        }
+      ],
+      "review_status": "independent_model_identified_human_pending",
+      "reviewed_asset_revisions": [
+        {
+          "asset_id": "a-000012-listening-001",
+          "revision": 2,
+          "content_sha256": "6aada5fa76c68b176b7cd8e6f19cb4786a0c1d6c8d03b7472583264171992cac",
+          "content_family_id": "f-000012-listening-001"
+        },
+        {
+          "asset_id": "a-000012-speaking-001",
+          "revision": 4,
+          "content_sha256": "abbc4a45c5837e5d4b82f333e474862e662b0ee4d745a0bb5ec811f477811c6f",
+          "content_family_id": "f-000012-speaking-001"
+        }
+      ]
+    },
+    {
+      "id": "family-edge-0015",
+      "equivalence_id": "f-equivalence-000010-v1",
+      "asset_ids": [
+        "a-000012-reading-003",
+        "a-000012-reading-005"
+      ],
+      "relationship": "conservative_exposure_exclusion",
+      "reason": "Both start from an event record containing six people and three groups and require one physical item per participant. The target-dependent first question maps the same human total to six cards/chairs, with three as the competing group count. Replacing cards with chairs and the event setting leaves this decision structure and numerical answer intact.",
+      "evidence": [
+        {
+          "path": "staging/REVIEW-FAMILY-e000012-001/family-review.json",
+          "review_id": "REVIEW-FAMILY-e000012-001",
+          "finding_id": "FAM-02",
+          "report_sha256": "bcec66e70d3bea6ce19ee661025a92a73a3fb9a71d9eda4fa5c2ec6fd635fdd2"
+        }
+      ],
+      "review_status": "independent_model_identified_human_pending",
+      "reviewed_asset_revisions": [
+        {
+          "asset_id": "a-000012-reading-003",
+          "revision": 3,
+          "content_sha256": "35bbfc24a5d7c76e059707cf11b5b7272a125199ad07b84afa7c80974f201254",
+          "content_family_id": "f-000012-reading-003"
+        },
+        {
+          "asset_id": "a-000012-reading-005",
+          "revision": 3,
+          "content_sha256": "0aad85d0ebe29dc2440671dfe8b8315cd4669d4c213f28597ed868910f2dcf0e",
+          "content_family_id": "f-000012-reading-005"
+        }
+      ]
+    },
+    {
+      "id": "family-edge-0016",
+      "equivalence_id": "f-equivalence-000011-v1",
+      "asset_ids": [
+        "a-000012-listening-002",
+        "a-000012-reading-001"
+      ],
+      "relationship": "conservative_exposure_exclusion",
+      "reason": "Both ask the learner to resolve an unclear view of a desired usable place from 有人, establish that the resource is occupied, and therefore use an alternative or wait until available. A seat versus classroom and a spoken report versus sign change the props and medium while preserving the occupied-resource access scenario.",
+      "evidence": [
+        {
+          "path": "staging/REVIEW-FAMILY-e000012-001/family-review.json",
+          "review_id": "REVIEW-FAMILY-e000012-001",
+          "finding_id": "FAM-03",
+          "report_sha256": "bcec66e70d3bea6ce19ee661025a92a73a3fb9a71d9eda4fa5c2ec6fd635fdd2"
+        }
+      ],
+      "review_status": "independent_model_identified_human_pending",
+      "reviewed_asset_revisions": [
+        {
+          "asset_id": "a-000012-listening-002",
+          "revision": 3,
+          "content_sha256": "aac20cebd8d19455a25ed6f6b49a69983685767aa788aaa9b83acf22f9d5b24f",
+          "content_family_id": "f-000012-listening-002"
+        },
+        {
+          "asset_id": "a-000012-reading-001",
+          "revision": 3,
+          "content_sha256": "2d79dcecda1353a36eb7eaebebb8a027a9c298e5062aaf2a6c28c8d7f223349e",
+          "content_family_id": "f-000012-reading-001"
+        }
+      ]
     }
   ],
   "excluded_from_claim": "No exhaustive guarantee that other semantic duplicates do not exist. Runtime selector must enforce the family relation; data linking alone does not implement app selection."

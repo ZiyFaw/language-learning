@@ -1,0 +1,917 @@
+{
+  "task": "Focused narrow correction round2. No new story, target premise or key change.",
+  "asset": {
+    "id": "a-000506-listening-002",
+    "revision": 2,
+    "dataset_version": "zh-Hans-en-3000-0.1.0",
+    "type": "listening",
+    "entry_id": "e000506",
+    "sense_id": "s000385",
+    "pattern_ids": [
+      "p000762"
+    ],
+    "content_family_id": "f-000506-listening-002",
+    "source_refs": [
+      "cedict-20261103"
+    ],
+    "text": "这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+    "instructions": {
+      "zh": "听录音，回答三个问题。",
+      "en": "Listen to the recording and answer the three questions."
+    },
+    "payload": {
+      "scenario": {
+        "zh": "下棋后的交谈。",
+        "en": "A conversation after a board game."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "“我控制情绪”表达的是哪种做法？",
+            "en": "Which action is expressed by 我控制情绪?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "记录自己的情绪",
+                "en": "Records their own emotions"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "观察自己的情绪",
+                "en": "Observes their own emotions"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "约束自己的情绪",
+                "en": "Keeps their own emotions in check"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "“控制情绪”表示约束自己的情绪，不只是记录或观察情绪。",
+            "en": "控制情绪 means keeping one’s own emotions in check, rather than just recording or observing them."
+          },
+          "evidence_quote": "我控制情绪。",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 25,
+            "end": 31
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "棋室几点关门？",
+            "en": "At what time does the game room close?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "五点",
+                "en": "Five o’clock"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "七点",
+                "en": "Seven o’clock"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "六点",
+                "en": "Six o’clock"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "朋友说棋室六点关门。",
+            "en": "The friend says that the game room closes at six."
+          },
+          "evidence_quote": "不过棋室六点关门。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 42,
+            "end": 51
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "窗边有什么？",
+            "en": "What is beside the window?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "有台灯的桌子",
+                "en": "A table with a desk lamp"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "没有灯的桌子",
+                "en": "A table without a lamp"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "放水的柜子",
+                "en": "A cabinet with water on it"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "下棋的人提议换到窗边的桌子，那里有台灯。",
+            "en": "The player suggests moving to the table by the window, where there is a desk lamp."
+          },
+          "evidence_quote": "我们换到窗边的桌子吧，那里有台灯。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 58,
+            "end": 75
+          }
+        }
+      ],
+      "named_entities": [],
+      "grammar_exceptions": [
+        {
+          "construction": "single explicit subject + verb + ordinary noun object 情绪",
+          "explanation": "In 我控制情绪, 我 is the explicit person subject and 情绪 is the ordinary noun object meaning emotions. The word order is subject, verb, object. This clause contains no reflexive. This syntax support does not translate the verb.",
+          "scaffold_status": "explicit asset-local scaffold before practice; editorial pending fresh independent review"
+        },
+        {
+          "construction": "下 + 完 + 了; degree adjective; 想 + verb; 再; 才; 吧; 换到 + place",
+          "explanation": "下完了 marks completion of the game. 输了 states a loss; 很生气 describes anger. 想再下一盘 means wants to play another game. 不过 means but. 现在才五点 means it is only five now. 换到 introduces moving to another location, and final 吧 softens the suggestion. 窗边的桌子 is the table by the window; 那里有台灯 states that a desk lamp is there. These details do not state the action on the emotion.",
+          "scaffold_status": "explicit asset-local scaffold before practice; editorial pending fresh independent review"
+        }
+      ],
+      "family_description": "A board-game loser discusses feelings and another game; the game room closes at six and a window-side table has a lamp. The player states 控制情绪 without silence or a delayed conversation.",
+      "authoring_provenance": {
+        "target_evidence": "CC-CEDICT cedict-20261103 line 48042 supports only the lexical core to control and citation kong4 zhi4. Fictional text, collocations, construction interpretation and scaffolds are editorial development content.",
+        "target_dependency": "q1 is authored as a verb-meaning distinction with alternatives about the same referent/object and, when present, the same stated numerical bound. Fresh blinded review of the exact successor hash must determine whether target meaning is actually necessary; no acceptance is asserted.",
+        "support_visibility": "Before answering, display the Chinese assessed passage/recording, bilingual scenario, instructions, prompts/options, and the non-target local vocabulary/grammar support. Keys, explanations, evidence quotes, speaker-role metadata, family descriptions, lineage and provenance are post-answer/internal. Do not display a passage translation or a target-word gloss before the attempt. No mastery is presumed.",
+        "semantic_repair": {
+          "job_id": "V2-REPAIR-506-RECEPTIVE-R1-5dbb0394",
+          "round": 1,
+          "addressed_finding_ids": [
+            "L2-01"
+          ],
+          "changes": "L2-01: remove silence, delayed discussion and controlling-subject scaffold; use three actions on the same player’s own emotions; replace other details/questions with closing time and table location.",
+          "family_impact": "Retains post-loss board-game conversation and p000762. Drops the prior restraint-before-speaking sequence; a possible next game supplies neutral logistics.",
+          "approval_status": "pending fresh independent review"
+        }
+      },
+      "speakers": [
+        {
+          "id": "friend",
+          "role": "First speaker, the other board-game player; internal casting metadata."
+        },
+        {
+          "id": "player",
+          "role": "Second speaker, the player who lost; internal casting metadata."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "friend",
+          "text": "这盘棋下完了，你觉得怎么样？"
+        },
+        {
+          "speaker": "player",
+          "text": "我输了，心里很生气。我控制情绪。你呢？"
+        },
+        {
+          "speaker": "friend",
+          "text": "我想再下一盘，不过棋室六点关门。"
+        },
+        {
+          "speaker": "player",
+          "text": "现在才五点。我们换到窗边的桌子吧，那里有台灯。"
+        }
+      ],
+      "delivery_notes": [
+        "Use distinct natural voices for the two speakers.",
+        "Use natural sentence and turn pauses at an editorial target rate of 180 Han characters per minute. Coordinator derives the estimate; no audio or measured duration exists.",
+        "Read only the Chinese turns; do not speak explanations, translations, keys or extra paraphrases."
+      ],
+      "pronunciation_notes": [
+        "控制 has citation kòngzhì / kong4 zhi4, both fourth tones.",
+        "Read connected speech naturally; contextual pitch and timing remain editorial pending review."
+      ],
+      "rate_han_per_minute": 180,
+      "audio_status": "not_produced",
+      "author_support_glosses": [
+        {
+          "surface": "我",
+          "gloss": "I; the current speaker or writer"
+        },
+        {
+          "surface": "你",
+          "gloss": "you"
+        },
+        {
+          "surface": "我们",
+          "gloss": "we"
+        },
+        {
+          "surface": "在",
+          "gloss": "at/in for a location; introduces the following numerical interval in a quantity clause"
+        },
+        {
+          "surface": "的",
+          "gloss": "links a modifier or possessor to its noun"
+        },
+        {
+          "surface": "是",
+          "gloss": "is; identifies a person or thing"
+        },
+        {
+          "surface": "不",
+          "gloss": "not; general negation"
+        },
+        {
+          "surface": "没有",
+          "gloss": "did not; has not; there is no, according to the clause"
+        },
+        {
+          "surface": "了",
+          "gloss": "marks completion or a changed situation"
+        },
+        {
+          "surface": "呢",
+          "gloss": "asks the same question about the other person"
+        },
+        {
+          "surface": "这",
+          "gloss": "this"
+        },
+        {
+          "surface": "那",
+          "gloss": "that"
+        },
+        {
+          "surface": "里",
+          "gloss": "inside"
+        },
+        {
+          "surface": "后",
+          "gloss": "after"
+        },
+        {
+          "surface": "再",
+          "gloss": "again; next"
+        },
+        {
+          "surface": "很",
+          "gloss": "very"
+        },
+        {
+          "surface": "有",
+          "gloss": "have; there is"
+        },
+        {
+          "surface": "到",
+          "gloss": "to the following destination"
+        },
+        {
+          "surface": "什么",
+          "gloss": "what"
+        },
+        {
+          "surface": "哪",
+          "gloss": "which"
+        },
+        {
+          "surface": "怎么",
+          "gloss": "how"
+        },
+        {
+          "surface": "说",
+          "gloss": "say"
+        },
+        {
+          "surface": "做",
+          "gloss": "do; make"
+        },
+        {
+          "surface": "表示",
+          "gloss": "expresses; means"
+        },
+        {
+          "surface": "表达",
+          "gloss": "express"
+        },
+        {
+          "surface": "哪种做法",
+          "gloss": "which action"
+        },
+        {
+          "surface": "听录音",
+          "gloss": "listen to the recording"
+        },
+        {
+          "surface": "回答",
+          "gloss": "answer"
+        },
+        {
+          "surface": "三个问题",
+          "gloss": "three questions"
+        },
+        {
+          "surface": "只",
+          "gloss": "only"
+        },
+        {
+          "surface": "自己的",
+          "gloss": "one's own"
+        },
+        {
+          "surface": "自己",
+          "gloss": "oneself; in the single-subject clause, the same person as the explicit subject"
+        },
+        {
+          "surface": "观察",
+          "gloss": "observe"
+        },
+        {
+          "surface": "记录",
+          "gloss": "record"
+        },
+        {
+          "surface": "约束",
+          "gloss": "restrain; keep in check"
+        },
+        {
+          "surface": "点",
+          "gloss": "o'clock"
+        },
+        {
+          "surface": "几点",
+          "gloss": "what time"
+        },
+        {
+          "surface": "五点",
+          "gloss": "five o'clock"
+        },
+        {
+          "surface": "六点",
+          "gloss": "six o'clock"
+        },
+        {
+          "surface": "七点",
+          "gloss": "seven o'clock"
+        },
+        {
+          "surface": "三",
+          "gloss": "three"
+        },
+        {
+          "surface": "一",
+          "gloss": "one"
+        },
+        {
+          "surface": "下棋",
+          "gloss": "play a board game"
+        },
+        {
+          "surface": "交谈",
+          "gloss": "conversation"
+        },
+        {
+          "surface": "这盘棋",
+          "gloss": "this game; 盘 counts a game"
+        },
+        {
+          "surface": "下完",
+          "gloss": "finish playing"
+        },
+        {
+          "surface": "觉得怎么样",
+          "gloss": "what do you think of it?"
+        },
+        {
+          "surface": "输",
+          "gloss": "lose a game"
+        },
+        {
+          "surface": "心里",
+          "gloss": "in one's mind; inwardly"
+        },
+        {
+          "surface": "生气",
+          "gloss": "angry"
+        },
+        {
+          "surface": "情绪",
+          "gloss": "emotions"
+        },
+        {
+          "surface": "想",
+          "gloss": "want to"
+        },
+        {
+          "surface": "下一盘",
+          "gloss": "play one more game"
+        },
+        {
+          "surface": "不过",
+          "gloss": "but"
+        },
+        {
+          "surface": "棋室",
+          "gloss": "game room"
+        },
+        {
+          "surface": "关门",
+          "gloss": "close for the day here"
+        },
+        {
+          "surface": "现在",
+          "gloss": "now"
+        },
+        {
+          "surface": "才",
+          "gloss": "only; earlier than might be expected here"
+        },
+        {
+          "surface": "换到",
+          "gloss": "move to another"
+        },
+        {
+          "surface": "窗边",
+          "gloss": "beside the window"
+        },
+        {
+          "surface": "桌子",
+          "gloss": "table"
+        },
+        {
+          "surface": "吧",
+          "gloss": "softens a suggestion"
+        },
+        {
+          "surface": "那里",
+          "gloss": "there"
+        },
+        {
+          "surface": "台灯",
+          "gloss": "desk lamp"
+        },
+        {
+          "surface": "灯",
+          "gloss": "lamp"
+        },
+        {
+          "surface": "放水的柜子",
+          "gloss": "a cabinet with water placed on it"
+        },
+        {
+          "surface": "朋友",
+          "gloss": "friend"
+        },
+        {
+          "surface": "提议",
+          "gloss": "suggest"
+        },
+        {
+          "surface": "棋",
+          "gloss": "board game; chess game"
+        },
+        {
+          "surface": "盘",
+          "gloss": "classifier for a game"
+        },
+        {
+          "surface": "柜子",
+          "gloss": "cabinet; cupboard"
+        }
+      ],
+      "estimated_seconds": 20.33
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-time-before-verb",
+      "g-negation-bu",
+      "g-location-zai",
+      "g-question-word",
+      "g-question-ma",
+      "g-aspect-le",
+      "g-possessive-de"
+    ],
+    "status": {
+      "generation": "authored",
+      "mechanical": "pending",
+      "model_review": "pending",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    "lineage": {
+      "supersedes": "a-000506-listening-002@1",
+      "generator": "ChatGPT",
+      "prompt_version": "production-envelope-0.2.0",
+      "job_id": "V2-AUTH-506-RECEPTIVE-5dbb0394",
+      "assigned_model": "gpt-6.1-sol",
+      "assigned_reasoning_effort": "medium",
+      "actual_model_identifier": null,
+      "predecessor_source": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "predecessor_content_sha256": "2bb42c3eff842d74287c328dbb5a33784c7611fa22f8253f7d9f7d853d280708",
+      "repair_job_id": "V2-REPAIR-506-RECEPTIVE-R1-5dbb0394",
+      "repair_worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394",
+      "repair_round": 1,
+      "repair_assigned_model": "gpt-6.1-sol",
+      "repair_assigned_reasoning_effort": "high",
+      "repair_actual_model_identifier": null,
+      "repair_actual_model_visibility": "Runtime does not expose a verifiable provider model identifier; assigned model is recorded separately."
+    },
+    "annotation_overrides": [
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "觉得怎么样",
+        "occurrence": 1,
+        "pieces": [
+          "觉得",
+          "怎么样"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          2,
+          "options",
+          2,
+          "text",
+          "zh"
+        ],
+        "surface": "放水的柜子",
+        "occurrence": 1,
+        "pieces": [
+          "放",
+          "水",
+          "的",
+          "柜子"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 放水的柜子",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "prompt",
+          "zh"
+        ],
+        "surface": "哪种做法",
+        "occurrence": 1,
+        "pieces": [
+          "哪",
+          "种",
+          "做法"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: “我控制情绪”表达的是哪种做法？",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "instructions",
+          "zh"
+        ],
+        "surface": "三个问题",
+        "occurrence": 1,
+        "pieces": [
+          "三",
+          "个",
+          "问题"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 听录音，回答三个问题。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "这盘棋",
+        "occurrence": 1,
+        "pieces": [
+          "这",
+          "盘",
+          "棋"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "下完了",
+        "occurrence": 1,
+        "pieces": [
+          "下",
+          "完",
+          "了"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "下一盘",
+        "occurrence": 1,
+        "pieces": [
+          "下",
+          "一",
+          "盘"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          0,
+          "text",
+          "zh"
+        ],
+        "surface": "自己的",
+        "occurrence": 1,
+        "pieces": [
+          "自己",
+          "的"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 记录自己的情绪",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          1,
+          "text",
+          "zh"
+        ],
+        "surface": "自己的",
+        "occurrence": 1,
+        "pieces": [
+          "自己",
+          "的"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 观察自己的情绪",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          2,
+          "text",
+          "zh"
+        ],
+        "surface": "自己的",
+        "occurrence": 1,
+        "pieces": [
+          "自己",
+          "的"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 约束自己的情绪",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "自己的",
+        "occurrence": 1,
+        "pieces": [
+          "自己",
+          "的"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: “控制情绪”表示约束自己的情绪，不只是记录或观察情绪。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "instructions",
+          "zh"
+        ],
+        "surface": "听录音",
+        "occurrence": 1,
+        "pieces": [
+          "听",
+          "录音"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 听录音，回答三个问题。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "不只是",
+        "occurrence": 1,
+        "pieces": [
+          "不",
+          "只",
+          "是"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: “控制情绪”表示约束自己的情绪，不只是记录或观察情绪。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "六点",
+        "occurrence": 1,
+        "pieces": [
+          "六",
+          "点"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          1,
+          "options",
+          2,
+          "text",
+          "zh"
+        ],
+        "surface": "六点",
+        "occurrence": 1,
+        "pieces": [
+          "六",
+          "点"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 六点",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          1,
+          "explanation",
+          "zh"
+        ],
+        "surface": "六点",
+        "occurrence": 1,
+        "pieces": [
+          "六",
+          "点"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 朋友说棋室六点关门。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "五点",
+        "occurrence": 1,
+        "pieces": [
+          "五",
+          "点"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          1,
+          "options",
+          0,
+          "text",
+          "zh"
+        ],
+        "surface": "五点",
+        "occurrence": 1,
+        "pieces": [
+          "五",
+          "点"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 五点",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          1,
+          "options",
+          1,
+          "text",
+          "zh"
+        ],
+        "surface": "七点",
+        "occurrence": 1,
+        "pieces": [
+          "七",
+          "点"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 七点",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "换到",
+        "occurrence": 1,
+        "pieces": [
+          "换",
+          "到"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 这盘棋下完了，你觉得怎么样？\n我输了，心里很生气。我控制情绪。你呢？\n我想再下一盘，不过棋室六点关门。\n现在才五点。我们换到窗边的桌子吧，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          2,
+          "explanation",
+          "zh"
+        ],
+        "surface": "换到",
+        "occurrence": 1,
+        "pieces": [
+          "换",
+          "到"
+        ],
+        "reason": "Context-specific compositional segmentation in this exact field: 下棋的人提议换到窗边的桌子，那里有台灯。",
+        "review_reference": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394 pending; lead annotation decision after full field inspection"
+      }
+    ]
+  },
+  "predecessor_content_sha256": "eb2a9452066fbb9060d72e051e2b46454eb269894756eb17e69899e121e62cf3",
+  "predecessor_source": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+  "predecessor_source_sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591",
+  "findings": [
+    {
+      "id": "B-L2-01",
+      "severity": "minor",
+      "field": "payload.questions[2].options[2].text.zh; payload.questions[2].options[2].text.en; payload.author_support_glosses[surface=放水的柜子]; annotation_overrides[surface=放水的柜子]",
+      "explanation": "放水的柜子 does not specify water on top of the cabinet. The English A cabinet with water on it and the local gloss a cabinet with water placed on it introduce that unsupported placement. The Chinese may describe a cabinet used to keep water, and 放水 also has another lexical reading. The override correctly avoids treating 放水 as a fixed compound here, but splitting 放/水 does not supply 上面. The correct q3 answer A is unaffected, yet the displayed bilingual distractor and its teaching gloss do not meet exact-equivalence requirements.",
+      "proposed_repair": "Use the minimal distractor 柜子 / A cabinet. Remove the obsolete 放水的柜子 phrase gloss and its annotation override; retain 柜子 = cabinet; cupboard. Regenerate derived annotations and obtain review of the successor exact hash.",
+      "required_for_acceptance": true
+    },
+    {
+      "id": "B-L2-02",
+      "severity": "minor",
+      "field": "text; payload.turns[1].text",
+      "explanation": "我输了，心里很生气。我控制情绪。你呢？ is understandable but 我控制情绪 sounds abrupt as an immediate conversational reaction. The bare assertion can express present action or a general practice; it is not a claim that the emotion is already fully controlled. The current q1 paraphrase does not require a completed result, so this stylistic weakness does not invalidate C.",
+      "proposed_repair": "Optional: use a natural effort or necessity frame such as 我试着控制情绪 or 我得控制一下情绪, then align q1/explanation with the effort/intention and scaffold the additional grammar. Avoid adding an independently sufficient restraint paraphrase before the question.",
+      "required_for_acceptance": false
+    }
+  ],
+  "original_review": {
+    "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/review.json",
+    "sha256": "6137944607be6882179feec617f38692c334477434d947440f2160bc0c07cd21"
+  },
+  "repair_scope": "Required B-L2-01 only. B-L2-02 is nonblocking optional style; preserve it to avoid unrelated premise changes."
+}

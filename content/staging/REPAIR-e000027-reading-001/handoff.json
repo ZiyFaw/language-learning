@@ -1,0 +1,56 @@
+{
+  "job_id": "REPAIR-e000027-reading-001",
+  "worker_identity": "/root/repair_e000027_reading_001",
+  "produced_ids": [
+    "a-000027-reading-001",
+    "a-000027-reading-002",
+    "a-000027-reading-003"
+  ],
+  "revision": 2,
+  "semantic_assets": "staging/REPAIR-e000027-reading-001/assets.jsonl",
+  "checks": "staging/REPAIR-e000027-reading-001/repair-checks.json",
+  "checks_command": "python staging/REPAIR-e000027-reading-001/check-repair.py",
+  "checks_result": "passed; author-local scope only",
+  "output_sha256": {
+    "staging/REPAIR-e000027-reading-001/assets.jsonl": "9f02a46e6b0f7e49fa673309a8f86c811ba0287f338fb1862381f23b0c0c261e",
+    "staging/REPAIR-e000027-reading-001/repair-checks.json": "37fb7a1d462bc17c0f2d847b6273351619422f1f9166471f72b7c94de203a930",
+    "staging/REPAIR-e000027-reading-001/author-repair.py": "df9cd37c2658b9f6bcada1a7f2ce002b7441bd9665484b42e7cfe1b0401dd15e",
+    "staging/REPAIR-e000027-reading-001/check-repair.py": "9f46b88e257b0923c6288a6293399a609b25ef47f84ce556ce594c549afaa261"
+  },
+  "predecessors": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "predecessor_content_sha256": "cf479a8129d2d7c14344620fd501c4bdde95b9a169e51962071f21fe79525084"
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "predecessor_content_sha256": "d81eee3bd377389b3a1cb9b04dcd84938dc2abe150d85590b10ba0270d0fcf99"
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "predecessor_content_sha256": "c234c43ac0f4edd4dd666e9dff3975a19646fe463584ac2434b00573b5cd5ee2"
+    }
+  ],
+  "families": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "family_id": "f-000027-reading-001",
+      "description": "Office equipment note: printer noise leads to use of a small machine; sample sheets wait in a blue box."
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "family_id": "f-000027-reading-002",
+      "description": "Community seed exchange: entrance registration, an afternoon interview and photographs displayed after the event; schedule and map stay on a table."
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "family_id": "f-000027-reading-003",
+      "description": "Lodging message: reception luggage and a table map; a leak prompts the owner to arrange a room change for guests."
+    }
+  ],
+  "annotation_contract": "Root assembles assets.jsonl. annotation_overrides supply field-scoped literal splits, including atomic 我们; explicit 我们+的; floor/localizer boundaries; reception/replacement room; group quantity/negation; beneficiary 给. No token annotations, evidence spans or derived measurements supplied. Asset-local glosses are editorial supports; no historical global cache used. All support displays must preserve target-gloss withholding before q1 and hide keys/explanations/evidence until after answering.",
+  "source_immutability": "All envelope input pins checked against original bytes. Original AUTH assets, frozen packet, review feedback, repair inputs and job envelope unchanged.",
+  "unresolved_issues": [],
+  "next_step": "Root: annotate and inspect contextual bindings/evidence, run mechanical validation, then send regenerated revision-2 key-free projection to the same independent reviewer for blind answer commitment and target-masking/counterfactual check; reveal keys only afterward. Human review remains pending.",
+  "approval_claims": false
+}

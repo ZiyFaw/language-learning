@@ -1,0 +1,117 @@
+{
+  "job_id": "REVIEW-AUTH-e000027-speaking-001",
+  "reviewer_identity": "/root/review_auth_e000027_speaking_001",
+  "reviewed_at": "2026-11-04T14:57:43.689062+00:00",
+  "review_type": "independent_model_review",
+  "scope": "Fresh independent review of all three assembled speaking records, bilingual semantic content, every Chinese field/token sequence, local contextual supports and frozen s000009 / p000015–p000017. No receptive blind solve is applicable.",
+  "reviews": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "revision": 1,
+      "content_sha256": "df20a82a2f5ed43d3b653504c36f41c599a3d08c69daea10577557721386ee77",
+      "review_type": "independent_model_review",
+      "reviewer_identity": "/root/review_auth_e000027_speaking_001",
+      "reviewed_at": "2026-11-04T14:57:43.689062+00:00",
+      "independent": true,
+      "decision": "accepted_draft",
+      "severity": null,
+      "findings": [],
+      "repairs_required": [],
+      "checks": {
+        "reference_and_pattern": "p000015 is genuinely realized by 我们 as subject. The learner and listening classmate participate together in every primary/reserve plan; listener inclusion follows explicit scene facts. Time-before-verb plans are declared and scaffolded.",
+        "language_and_models": "Bilingual roles, plans, opening and digit cards align. The three complete models are natural. Singular 我 and third-person 他们 errors are accurately identified as reference mismatches, not universal grammar errors. Redirection restores both participants and uses word hints.",
+        "annotation_review": "All 22 Chinese field paths / 267 tokens reviewed. Contextual binding of 就是 (precisely this listener), 这位 (this person), 一个 (one), 后面 (later in the schedule), and literal 作＋主语 / 一＋句＋话 / 另＋一＋位 is defensible. Entry bindings satisfy the contract even where author supports separately list 就/是 and 这/位."
+      },
+      "review_report": "staging/REVIEW-AUTH-e000027-speaking-001/review.json"
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "revision": 1,
+      "content_sha256": "5ea99af4def4c54eba998b972849ba6652a2824359bd28f6301845cb5d92c47a",
+      "review_type": "independent_model_review",
+      "reviewer_identity": "/root/review_auth_e000027_speaking_001",
+      "reviewed_at": "2026-11-04T14:57:43.689062+00:00",
+      "independent": true,
+      "decision": "accepted_draft",
+      "severity": "minor",
+      "findings": [
+        {
+          "id": "SPK-002-M1",
+          "severity": "minor",
+          "blocking": false,
+          "fields": [
+            [
+              "payload",
+              "opportunities",
+              2,
+              "situation_card",
+              "zh"
+            ]
+          ],
+          "evidence": "需要：时间换鞋",
+          "defect": "This compressed Chinese card fragment is awkward; the intended fact is the performers need time to change shoes. The cue 等 and English card still make the task unambiguous, so this does not block draft acceptance.",
+          "repair": "At the next editorial revision, use 需要：换鞋的时间 (or 需要：换鞋时间), then reannotate the changed field and bind review to the new content hash."
+        }
+      ],
+      "repairs_required": [],
+      "checks": {
+        "reference_and_pattern": "p000016 is genuinely realized by verb-object 我们 in natural polite requests with a declared understood second-person actor. The teacher acts on behalf of both performers and is explicitly outside that group. 教/帮/等 and reserve 陪 support person objects.",
+        "language_and_models": "The scene/card teaching cue and declared segmentation make 请＋教＋我们 a contextually valid please-teach-us request; it is not being taught as the lexical compound 请教 (ask advice). Models stay hidden. Error notes accurately identify group-reference mismatch. Redirection requests both recipients without supplying a full answer.",
+        "annotation_review": "All 22 Chinese field paths / 290 tokens reviewed. 请＋教＋我们, 2＋名, 表演者, 之一, literal 搬＋重＋道具 and the reserve location/accompaniment phrase are contextually sound. Local 教=teach, 重=heavy, 请=please supports the intended readings."
+      },
+      "review_report": "staging/REVIEW-AUTH-e000027-speaking-001/review.json"
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "revision": 1,
+      "content_sha256": "2b575f496ab321474c8d6859604c74b045dc6a58761243edf02af2aea3c5dd21",
+      "review_type": "independent_model_review",
+      "reviewer_identity": "/root/review_auth_e000027_speaking_001",
+      "reviewed_at": "2026-11-04T14:57:43.689062+00:00",
+      "independent": true,
+      "decision": "accepted_draft",
+      "severity": null,
+      "findings": [],
+      "repairs_required": [],
+      "checks": {
+        "reference_and_pattern": "p000017 is genuinely realized as 我们＋的＋noun inside a declared demonstrative identification clause. The learner and teammate are joint owners; the listening staff member is expressly a nonowner. All primary/reserve cards preserve those relations.",
+        "language_and_models": "Bilingual ownership facts align; the proactive opening and noun-explicit requests elicit the assigned construction. 这是我们的球/包/伞 are natural. The errors distinguish singular ownership, task-required 的 and task-required overt noun, explicitly allowing that noun ellipsis can be grammatical elsewhere. Redirection preserves both ownership and the explicit particle.",
+        "annotation_review": "All 24 Chinese field paths / 297 tokens reviewed. 我们 stays one lexical unit while 的 is separate; 这＋是, 一＋件 and 2＋名 are appropriate. 共有, 归=belong to, 归属=ownership, 运动用品, 不是, and the item nouns have appropriate contextual bindings/supports."
+      },
+      "review_report": "staging/REVIEW-AUTH-e000027-speaking-001/review.json"
+    }
+  ],
+  "shared_checks": {
+    "independent_elicitation": "Each brief supplies three primary fact cards and a fourth unused reserve. Cards provide facts and individual vocabulary, never a complete target utterance. Visibility is scoped to the corresponding first attempt. Whole models, corrections, prompted completions and repetitions are assisted; fresh unused facts are required after full modeling. Exhaustion reports to the application rather than manufacturing success.",
+    "application_boundary": "The three briefs are alternative scenario briefs, not a success threshold. The application alone decides eligibility, counts and termination. The conversational assistant reports observations and waits for the application closing signal.",
+    "scaffolding": "Foundation membership is expressly not mastery. Word-level local English supports and knowledge checks are required before practice. Declared construction scaffolds explain components/order without supplying a full answer. Additional response grammar is declared; unrelated grammar/accent/length do not become scored dimensions.",
+    "source_boundary": "The frozen CC-CEDICT line supports the pronoun gloss and citation pronunciation only. Scenarios, models, errors, supports and pattern interpretation are editorial. No reflexive/emphatic ourselves construction or omitted possessive linker/noun ellipsis is assessed.",
+    "family_scope": "The three reviewed families differ in communicative purpose and participant relations: shared future hobby plans, requests to a nonperforming rehearsal teacher, and joint equipment ownership explained to a nonowner staff member. Cross-modal family registry integration remains coordinator-owned; no unprovided cross-modal assets were reviewed."
+  },
+  "mechanical_evidence": {
+    "all_envelope_input_hashes_match": true,
+    "asset_content_hashes_match_packet": true,
+    "source_mechanical_status": [
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "field_coverage_check_assets_issues": [],
+    "field_counts": [
+      22,
+      22,
+      24
+    ],
+    "token_counts": [
+      267,
+      290,
+      297
+    ],
+    "all_field_text_reconstructions_and_UTF16_spans_match": true,
+    "reviewed_total_fields": 68,
+    "reviewed_total_tokens": 854
+  },
+  "human_review": "pending; no human approval claimed",
+  "audio_review": "No audio artifact supplied or reviewed; no audio or pronunciation-performance approval claimed.",
+  "unresolved_blocking_issues": []
+}

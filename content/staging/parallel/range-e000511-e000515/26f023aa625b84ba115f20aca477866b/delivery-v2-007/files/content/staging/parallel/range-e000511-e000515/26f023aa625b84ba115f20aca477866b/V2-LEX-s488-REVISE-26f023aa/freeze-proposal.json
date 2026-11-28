@@ -1,0 +1,604 @@
+{
+  "job_id": "V2-LEX-s488-REVISE-26f023aa",
+  "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "assignment_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/assignment.json",
+  "assignment_sha256": "9ec63dfc8e50bc6db257d5b0de71a1b59f83ed981b1693427dd941e224c29f7c",
+  "role": "lexical_semantic_scope_revision",
+  "model_route_provenance": {
+    "accepted_requested_route": "gpt-6.1-sol/high",
+    "actual_backend_telemetry_independently_exposed": false
+  },
+  "proposal_status": "pending_fresh_independent_joint_lexical_review",
+  "candidate_scope": "e000511 only; complete coherent candidate tables, not a new approval or canonical merge.",
+  "lexical_outputs": {
+    "lexicon.jsonl": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/lexicon.jsonl",
+      "sha256": "082ee0047e9c2cd89c13b6ebec00c1a9064e1f6d7e8ee2cd73b61af973b30d47"
+    },
+    "senses.jsonl": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "sha256": "e36fd58be0ec03a9ab8467b8814346b14dd5e1d7705b761be3bd3be90c3918cd"
+    },
+    "patterns.jsonl": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "sha256": "b98bcbcda9c9c2365deb198abe1492ddb4fd2b26f6f80b23301dcf6dc290a5c4"
+    },
+    "pronunciations.jsonl": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/pronunciations.jsonl",
+      "sha256": "edc724a63fcc47cedb64e3964aca0ccc650af27cb774648eb2215061667b1859"
+    }
+  },
+  "s488_revision": {
+    "id": "s000488",
+    "predecessor_revision": 1,
+    "revision": 2,
+    "predecessor_source": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6"
+    },
+    "current_source": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "sha256": "e36fd58be0ec03a9ab8467b8814346b14dd5e1d7705b761be3bd3be90c3918cd"
+    },
+    "old_content_sha256": "e38e71c352a27d6872747f717490aaef2ae86832af594d1d226c9b193776f35a",
+    "new_content_sha256": "a2d29aefd717eb99b22b3c1629dae7be053befff09ea7ebe239b60f38b852788",
+    "old_record_bytes_including_newline_sha256": "64a91f24b0d6fcc82b720e2ea6abcc4534851ccd3781772cf3d7eb5bdcd61ee7",
+    "new_record_bytes_including_newline_sha256": "1baa235b02c63cd735ccdbfb0a38282b77d396a28a6f56d0870127784a7721ed",
+    "old_record_utf8_without_newline_sha256": "40c8a114c77beb1d263b4238ca2e61582fcc4be028db8a7a9eaea2e87a34c1bb",
+    "new_record_utf8_without_newline_sha256": "559876dc2db6240f6a43bf85c92a8cced7ff035e4d9eeb6ddbf3c41f1c9d091e",
+    "content_hash_algorithm": "tools/validate.py:content_hash; remove only status/review_refs, then json.dumps ensure_ascii=False,sort_keys=True,separators=(comma,colon), UTF-8 SHA256",
+    "changed_top_level_fields": [
+      "revision",
+      "source_evidence",
+      "claims",
+      "pattern_ids",
+      "usage_register",
+      "readiness",
+      "unresolved_claims"
+    ],
+    "unchanged_definition_and_commonness": true,
+    "old_pattern_ids": [
+      "p000966"
+    ],
+    "new_pattern_ids": [
+      "p000966",
+      "p000967"
+    ],
+    "new_source_lines": [
+      75814,
+      75817
+    ]
+  },
+  "authorship_and_review_ancestry": {
+    "original_author": {
+      "job_id": "LEX-511-512-26f023aa",
+      "worker_identity": "26f023aa-lex511512-sol-high",
+      "assignment": {
+        "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/assignment.json",
+        "sha256": "e39509ac2ad7f07df2e0026001d5ae71a1550c20607c00cf5d679a50b9b0a6fd"
+      },
+      "authored_records": "All original e000511 lexical rows, including the revision-1 s000488 predecessor and p000966. These remain original authorship even when copied."
+    },
+    "supplemental_pattern_author": {
+      "job_id": "V2-LEX-s488-EXT-26f023aa",
+      "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+      "assignment": {
+        "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/assignment.json",
+        "sha256": "a79102e7ea9794f02f875006c8f18ee2b3f0438bfb20c389619cc9862ea67abc"
+      },
+      "pattern_source": {
+        "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl",
+        "sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83"
+      },
+      "proposal_source": {
+        "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/proposal.json",
+        "sha256": "2dfa1513c7c99b909b1859bbbbf776cca4feabfa5e2da11980f06ed03b8ab8c5"
+      },
+      "authored_records": [
+        "p000967 revision 1"
+      ]
+    },
+    "current_contributor": {
+      "job_id": "V2-LEX-s488-REVISE-26f023aa",
+      "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+      "assignment": {
+        "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/assignment.json",
+        "sha256": "9ec63dfc8e50bc6db257d5b0de71a1b59f83ed981b1693427dd941e224c29f7c"
+      },
+      "contribution": "Semantic s000488 revision 2 association/scope and deterministic e000511-only candidate assembly; not the semantic author of unchanged original rows."
+    },
+    "original_review": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json",
+      "sha256": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+      "job_id": "V2-REVIEW-LEX-511-512-26f023aa",
+      "reviewer_identity": "26f023aa-v2-review-lex511512-sol-high",
+      "author_job": "LEX-511-512-26f023aa",
+      "author_identity": "26f023aa-lex511512-sol-high",
+      "reviewed_output_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/freeze-proposal.json": "de291324abd11d6feb5b27f45dc10e21191dca1a8ac28a803417b8f98913c4fd",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/evidence-checks.json": "1db9d5ad61bb594986fe6536dab0885fe576b7f32cc95a1b5db55c22f7e7cdd7",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/handoff.json": "99467de65ab2006a6afad1dd14cf9c7e1ab6f6b82dfa89e1a8fbe8b08f2d1f8a"
+      }
+    },
+    "original_adjudication": {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json",
+      "sha256": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c",
+      "job_id": "V2-ADJUDICATE-511-26f023aa",
+      "decision": "uphold_v2_lexical_draft_approval_with_mandatory_asset_specific_target_dependence_gates",
+      "inherited_gates": [
+        "G1-OBJECTIVE",
+        "G2-ANNOTATION",
+        "G3-RECEPTIVE",
+        "G4-SUPPORT",
+        "G5-PRODUCTIVE",
+        "G6-ACCEPTANCE"
+      ]
+    },
+    "ancestry_limit": "Historical approval covers exact original rows only. It is retained as evidence and is not an approval of s000488 revision 2 or p000967. Full original historical files remain immutable dependencies; copied pending fields are not backdated or rewritten."
+  },
+  "record_provenance": [
+    {
+      "id": "e000511",
+      "revision": null,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/lexicon.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "082ee0047e9c2cd89c13b6ebec00c1a9064e1f6d7e8ee2cd73b61af973b30d47",
+      "content_sha256": "ea4a5a0881e2c401d076a65cd29b8913ccf51ef8659f74d44e1b8ac3def2746f",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl",
+      "origin_source_sha256": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+      "origin_record_bytes_including_newline_sha256": "082ee0047e9c2cd89c13b6ebec00c1a9064e1f6d7e8ee2cd73b61af973b30d47",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "s000485",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "79653319d1540aeb38fe3b71dfbf39878281f503d8f8258ee4e8937da350bb31",
+      "content_sha256": "8fcab422228d38a8a91c978ae0a294b9e2b434a86f56c3f6279893550f6da4ea",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "origin_source_sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "origin_record_bytes_including_newline_sha256": "79653319d1540aeb38fe3b71dfbf39878281f503d8f8258ee4e8937da350bb31",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "s000486",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "d61eea8a6314d7ceab993c754f93b331305038f6c5e973e3fcd8b024c335b4dd",
+      "content_sha256": "dcf363fad6f2d0aca237132df2a908083d783bd2f99d09c5d2b80a5914c0319b",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "origin_source_sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "origin_record_bytes_including_newline_sha256": "d61eea8a6314d7ceab993c754f93b331305038f6c5e973e3fcd8b024c335b4dd",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "s000487",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "a8b7564a60a82b599269a69a7d4026b32ec26d8c50e2d4ed73dab68af2b5fb79",
+      "content_sha256": "2eb252fcaccf28df27650a48384eb984aeb2315e76c94fda7692bb4eac2a2ed6",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "origin_source_sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "origin_record_bytes_including_newline_sha256": "a8b7564a60a82b599269a69a7d4026b32ec26d8c50e2d4ed73dab68af2b5fb79",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "s000488",
+      "revision": 2,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "1baa235b02c63cd735ccdbfb0a38282b77d396a28a6f56d0870127784a7721ed",
+      "content_sha256": "a2d29aefd717eb99b22b3c1629dae7be053befff09ea7ebe239b60f38b852788",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "origin_source_sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "origin_record_bytes_including_newline_sha256": "64a91f24b0d6fcc82b720e2ea6abcc4534851ccd3781772cf3d7eb5bdcd61ee7",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": false,
+      "current_contribution": "s000488 revision-2 semantic association/scope",
+      "semantic_contributors": [
+        "26f023aa-lex511512-sol-high",
+        "26f023aa-v2-lex-s488-extension-sol-high"
+      ]
+    },
+    {
+      "id": "s000489",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "691266f4f1c274296355e02f0fcafcbeee25b389bbacb3a7d85cf363ce920415",
+      "content_sha256": "4e6772ec4bb1692ac5d386a502715b00ff4f8f48db4f0d7edead4937c8582a30",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "origin_source_sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "origin_record_bytes_including_newline_sha256": "691266f4f1c274296355e02f0fcafcbeee25b389bbacb3a7d85cf363ce920415",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "p000961",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "f40a9ac361e123dc90698723252cbe42971d80383e7c7e1d46489843abcf2bc1",
+      "content_sha256": "296d7d682618ecdb1eaf16226104ac05a72784eac69bc4cee8dbdbcc31998b27",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "origin_source_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "origin_record_bytes_including_newline_sha256": "f40a9ac361e123dc90698723252cbe42971d80383e7c7e1d46489843abcf2bc1",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "p000962",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "0221af56e86e63626639eac242eb3be7a0399260aa8a7830098b61c6b1ea4678",
+      "content_sha256": "fa76f96fb2f3754bd029bebae5d31e23bff490e6c3bf9065658988bbb78201f5",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "origin_source_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "origin_record_bytes_including_newline_sha256": "0221af56e86e63626639eac242eb3be7a0399260aa8a7830098b61c6b1ea4678",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "p000963",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "3530c49a3fa79cc907f50247442807310d3000130ab28f24a36f9c526cbf638f",
+      "content_sha256": "6a32acc7facbaae183901120a49b076ff6226424120129941425dc32613b05c3",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "origin_source_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "origin_record_bytes_including_newline_sha256": "3530c49a3fa79cc907f50247442807310d3000130ab28f24a36f9c526cbf638f",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "p000964",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "eb055493657148a9d34eef70750f4fef57585c9a6de2b26585e5af989c7384fc",
+      "content_sha256": "b590d6c8683b33294b3857f22e3f4516b5fc42330861e93893e92345a79889f0",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "origin_source_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "origin_record_bytes_including_newline_sha256": "eb055493657148a9d34eef70750f4fef57585c9a6de2b26585e5af989c7384fc",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "p000965",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "2fef1137530a0117d23762d0e20ca6f6b5cc3db2fd071466d3de7b52b3b17e7d",
+      "content_sha256": "fa29a3239a19d60d0607f59ae10f3beb774d32244de1bfa1eb7660c0f0decd64",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "origin_source_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "origin_record_bytes_including_newline_sha256": "2fef1137530a0117d23762d0e20ca6f6b5cc3db2fd071466d3de7b52b3b17e7d",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "p000966",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "0d1d6cd0017501ba5b30213c162aa0d2194cbcde6ea4e04c27cbe127b5e117fb",
+      "content_sha256": "5d7a648ecb37015c9c93f2e87b927a2318cd7ba2bad1152e1e5bf7449043827b",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "origin_source_sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "origin_record_bytes_including_newline_sha256": "0d1d6cd0017501ba5b30213c162aa0d2194cbcde6ea4e04c27cbe127b5e117fb",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "p000967",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+      "content_sha256": "68584eac49a41cc1119ab2edb70368d366f713efddcf3994ccd2a5240f1460d1",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl",
+      "origin_source_sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+      "origin_record_bytes_including_newline_sha256": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+      "origin_author_job": "V2-LEX-s488-EXT-26f023aa",
+      "origin_author_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "pr000247",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/pronunciations.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "e440cbda35777f9ae1f279cd4b67aa669293b240063678a4362c4460c09dbfe4",
+      "content_sha256": "573257190c4106ccccb30f227e26b0afaa600d8f99890917ed27013f697a1a85",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl",
+      "origin_source_sha256": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+      "origin_record_bytes_including_newline_sha256": "e440cbda35777f9ae1f279cd4b67aa669293b240063678a4362c4460c09dbfe4",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    },
+    {
+      "id": "pr000248",
+      "revision": 1,
+      "candidate_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/pronunciations.jsonl",
+      "candidate_record_bytes_including_newline_sha256": "db514e065095917a1009fe2022f4d73606550f4b5a2756ef0b1d5412fbbe48d7",
+      "content_sha256": "26f068fd5f76e8b738c0157fa0a952ef4a2b139410f7e0741f7a5fec55e15868",
+      "origin_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl",
+      "origin_source_sha256": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+      "origin_record_bytes_including_newline_sha256": "db514e065095917a1009fe2022f4d73606550f4b5a2756ef0b1d5412fbbe48d7",
+      "origin_author_job": "LEX-511-512-26f023aa",
+      "origin_author_identity": "26f023aa-lex511512-sol-high",
+      "unchanged_copy": true,
+      "current_contribution": "deterministic byte-exact copy only"
+    }
+  ],
+  "sense_inventory": [
+    {
+      "entry_id": "e000511",
+      "supported_sense_ids": [
+        "s000485",
+        "s000486",
+        "s000487",
+        "s000488",
+        "s000489"
+      ],
+      "selected_common_sense_ids": [
+        "s000485",
+        "s000486",
+        "s000487",
+        "s000488"
+      ],
+      "taught_sense_ids": [
+        "s000485",
+        "s000486",
+        "s000487",
+        "s000488"
+      ],
+      "deferred_sense_ids": [
+        "s000489"
+      ],
+      "source_gloss_dispositions": [
+        {
+          "entry_id": "e000511",
+          "source_line": 54509,
+          "gloss": "abbr. for 書經|书经[Shu1 jing1]",
+          "disposition": "deferred_specialist_title",
+          "sense_ids": [
+            "s000489"
+          ],
+          "reason": "Distinct title row/readable capitalization retained; specialist classical abbreviation deferred."
+        },
+        {
+          "entry_id": "e000511",
+          "source_line": 54510,
+          "gloss": "book",
+          "disposition": "selected_common_taught",
+          "sense_ids": [
+            "s000485"
+          ],
+          "reason": "Common standalone book noun.",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "entry_id": "e000511",
+          "source_line": 54510,
+          "gloss": "letter",
+          "disposition": "selected_common_bound_taught",
+          "sense_ids": [
+            "s000486"
+          ],
+          "reason": "Common letter compounds taught; bare literary letter use deferred.",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "entry_id": "e000511",
+          "source_line": 54510,
+          "gloss": "document",
+          "disposition": "selected_common_bound_taught",
+          "sense_ids": [
+            "s000487"
+          ],
+          "reason": "Common document-name element taught; unrestricted bare use not proposed.",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "entry_id": "e000511",
+          "source_line": 54510,
+          "gloss": "CL:本[ben3],冊|册[ce4],部[bu4]",
+          "disposition": "grammatical_classifier_evidence_not_a_sense",
+          "sense_ids": [
+            "s000485"
+          ],
+          "pattern_ids": [
+            "p000962"
+          ],
+          "reason": "All three classifiers preserved; distribution/default usage remains editorial."
+        },
+        {
+          "entry_id": "e000511",
+          "source_line": 54510,
+          "gloss": "to write",
+          "disposition": "selected_common_bound_taught",
+          "sense_ids": [
+            "s000488"
+          ],
+          "reason": "Common writing element in 书写 taught; bare literary verb deferred.",
+          "claim_type": "editorial_interpretation"
+        }
+      ],
+      "candidate_pattern_ids": [
+        "p000961",
+        "p000962",
+        "p000963",
+        "p000964",
+        "p000965",
+        "p000966",
+        "p000967"
+      ],
+      "proposed_ready_pattern_ids": [
+        "p000961",
+        "p000962",
+        "p000963",
+        "p000964",
+        "p000965",
+        "p000966",
+        "p000967"
+      ],
+      "ready_sense_ids": [
+        "s000485",
+        "s000486",
+        "s000487",
+        "s000488"
+      ],
+      "readiness_definition": "Source-grounded joint review candidate; no new freeze until independent approval. Unchanged historical objectives retain their exact rows and historical approvals.",
+      "whole_entry_inventory_changed": false,
+      "unchanged_prior_objectives": [
+        "s000485/p000961-p000963",
+        "s000486/p000964",
+        "s000487/p000965"
+      ],
+      "specialist_deferral_unchanged": true,
+      "frozen_for_draft": false,
+      "new_association_independently_reviewed": false
+    }
+  ],
+  "coherent_writing_scope": {
+    "definition_preserved": "To write, especially the bound writing element in established words such as 书写.",
+    "core": {
+      "pattern_id": "p000966",
+      "construction": "书写 + written content",
+      "record_unchanged": true,
+      "must_be_taught_and_meaningfully_covered": true
+    },
+    "supplement": {
+      "pattern_id": "p000967",
+      "record_revision": 1,
+      "record_unchanged_from_proposal": true,
+      "meaning": "The same writing action of 书 in the established word 疾书, with 疾 rapid/swift explicitly supported.",
+      "register_and_syntax": "Qualified editorial formal/literary narrative use; subject + 疾书 activity predicate without an overt object in the selected scope. Not source labels or universal intransitivity.",
+      "not_inferred": [
+        "Commonness/frequency/HSK of 疾书.",
+        "Broad direct-object or complement productivity.",
+        "Free bare-书 write usage or general morpheme mastery."
+      ]
+    },
+    "facts_vs_judgment": "Exact to write, (bound form) swift, to scribble rapidly and ji2 shu1 are retrieved. Sense mapping, rapid-writing paraphrase, register, syntax and assessability are qualified editorial judgments requiring independent review.",
+    "support_and_assessment": "Teach the whole established word explicitly in each independent module. During independent receptive assessment, manner support 疾=rapid/swift may remain, but whole-word translations, writing paraphrases, scene/instrument cues and speed-only questions can invalidate target dependence. Preserve G3/G4 review of all actual learner-facing content. Exposure or supplied models earn no coverage.",
+    "productive_scope": "Preserve core appropriate independent 书写 selection/use under G5. The supplement is primarily a receptive opportunity and does not require contrived productive 疾书 usage.",
+    "pronunciation": "Reuse unchanged pr000247 shu1; exact 疾书 source ji2 shu1 supplies citation reading only. Contextual speech, prosody, narration and audio approval remain unresolved.",
+    "annotation": "Apply G2 at actual occurrence level without treating the entire compound as canonical 书 or inventing new companion IDs. Report an exact representation dependency if discovered; no invented app mapping."
+  },
+  "quota_preservation": {
+    "per_taught_sense_initial": {
+      "listening": 3,
+      "reading": 3,
+      "speaking": 3,
+      "writing": 3,
+      "introduction": 1,
+      "total": 13
+    },
+    "sense_count": 4,
+    "s000488_quota_unchanged": true,
+    "patterns_do_not_add_sense_quotas": true,
+    "core_pattern_coverage_required": true,
+    "extra_requirements_and_release_reserves": "unchanged",
+    "assets_authored_by_this_job": 0,
+    "assets_accepted_by_this_job": 0,
+    "canonical_coverage": 0,
+    "no_claim_about_existing_other_job_asset_counts": true
+  },
+  "inherited_future_asset_gates": [
+    {
+      "id": "G1-OBJECTIVE",
+      "stage": "before_bounded_asset_authoring",
+      "requirement": "Create one frozen objective/family plan with the exact sense/pattern restrictions above, primary assessed meaning, intended evidence by modality, explicit non-target lexical and grammar support, and exposure exclusions. Retain required modalities and counts; this adjudication does not waive them or assert feasibility of unwritten assets.",
+      "failure_action": "Repair the specific plan or record a concrete dependency before issuing the affected author assignment."
+    },
+    {
+      "id": "G2-ANNOTATION",
+      "stage": "coordinator_assembly_and_before_acceptance",
+      "requirement": "Resolve actual occurrence-level token boundaries and IDs under existing canonical forms; support the other material explicitly. Do not label an entire compound as the canonical form 书, invent a companion ID, force a false split to pass target checks, or infer a new app mapping. Asset-level sense/pattern attribution and token lexical identity must each be truthful.",
+      "failure_action": "Repair annotation/support for the exact occurrence; if existing representation cannot express it truthfully, report that concrete asset dependency centrally. No such demonstrated impossibility is present in the current lexical packet."
+    },
+    {
+      "id": "G3-RECEPTIVE",
+      "stage": "independent_review_of_each_reading_or_listening_asset",
+      "requirement": "At least one question must need the selected 书 meaning in its established-word context. Inspect the entire learner-facing passage, questions, bilingual options, glosses and other cues. Explain why the answer cannot be obtained solely from non-target components, translated support, a redundant paraphrase, syntax or scenario hints. A target_dependent flag, occurrence count or exact quote alone proves nothing.",
+      "failure_action": "Reject or repair the question/support; award zero target coverage until independently accepted. The check is task validity, not a universal morpheme-only test."
+    },
+    {
+      "id": "G4-SUPPORT",
+      "stage": "instruction_and_assessment_design",
+      "requirement": "Original patterns support_glosses are valid lexical/teaching information, not an instruction to expose whole-word answers during assessment. Provide explicit instruction/support for independent module operation and retain only assessment support that does not answer the target task. Do not assume foundation 写, 信 or any other form is known.",
+      "failure_action": "Rework support timing/content and assessability; do not remove necessary instruction silently or count answer-assisted performance as independent."
+    },
+    {
+      "id": "G5-PRODUCTIVE",
+      "stage": "independent_review_of_each_speaking_or_writing_asset",
+      "requirement": "Require meaningful appropriate selection/use of the attested word in the primary selected sense; explicitly state what observed use earns credit and what misses the target. Do not award independent success for copied words/responses, immediate corrections, unrelated fluency or incidental occurrence. Preserve fresh opportunities, bilingual situation facts, hidden models, writing reasoning and the existing content/usage dimensions.",
+      "failure_action": "Repair the exact elicitation/rubric or retain the asset as unaccepted. Never infer broad compound productivity or isolated bound-element mastery from contextual whole-word success."
+    },
+    {
+      "id": "G6-ACCEPTANCE",
+      "stage": "before_any_draft_coverage_credit",
+      "requirement": "Coordinator assembly, mechanical validation, required independent review (including blind receptive procedure), exact revision/hash provenance, family/exposure checks and modality-specific requirements still apply. Listening scripts confer no audio approval; contextual pronunciation and human/publication status remain pending where unresolved.",
+      "failure_action": "Keep affected coverage and readiness unaccepted until the actual gate passes."
+    }
+  ],
+  "proposal_evidence": {
+    "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/proposal.json",
+    "sha256": "2dfa1513c7c99b909b1859bbbbf776cca4feabfa5e2da11980f06ed03b8ab8c5"
+  },
+  "approval": {
+    "independent_joint_lexical_review": "pending",
+    "human_review": "pending",
+    "publication": "draft_only",
+    "self_approval": false,
+    "new_freeze_allowed_now": false
+  },
+  "unresolved_findings": [
+    {
+      "id": "S488REV-JOINT-LEXICAL-REVIEW",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000488",
+        "p000966",
+        "p000967"
+      ],
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl#s000488 revision2; staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl#p000966,p000967",
+      "next_action": "Obtain a fresh distinct-worker lexical review binding exact candidate output hashes and originating contributors before freezing the joint sense/pattern objective."
+    }
+  ],
+  "next_action": "Fresh distinct-worker review must bind all four exact e511 candidate tables, s488 revision2/p966/p967 association, prior author/review ancestry and qualified scope. After approval, coordinator may create a new immutable joint lexical freeze and objective/family plan preserving core p966, all existing objectives and 13-per-sense quotas. No assets or coverage are granted by this package."
+}

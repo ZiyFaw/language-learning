@@ -1,0 +1,65 @@
+{
+  "job_id": "TOOL-PACKETS-001",
+  "batch_id": "TOOL-PACKETS-001",
+  "role": "production_packet_tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/production_queue.py": "77e33afb98b7b3f9dee8562ceac8cb2e70dea368276d03b5c966429d04c97ac5",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "production/jobs/REVIEW-AUTH-e000012-reading-010.json": "8c2349d151555485f6ec7b585d10c82628ea82117492387c852114aa9d041086",
+    "staging/REVIEW-AUTH-e000012-reading-010/phase-B-assignment.json": "ffd1dcaebc7862ff8bff8bbded7d61b29da2f04f37d77401216990e2580fdafb",
+    "staging/REVIEW-AUTH-e000012-reading-007/recheck-1-assignment.json": "4eb84fb5323fa7ec4de35f3aded10d3658769447ad65540474993250a39b0706",
+    "staging/TOOL-PACKETS-001/inputs.json": "b7992b794423cac6048f0653bb95a95cede351c83efb6937f602ec612053d81f"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "production_packets.py": 1,
+    "test_production_packets.py": 1,
+    "README.md": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/TOOL-PACKETS-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "Not a language task; preserve semantic bytes exactly, no invented glosses",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Do not change content/annotations or infer linguistic correctness",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-PACKETS-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-PACKETS-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-PACKETS-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Implement portable deterministic immutable review packet tooling as staging proposal, not canonical install. Receptive PhaseA uses tools/production_queue.blind, 3–6 assets, keys/evidence/explanations withheld. Productive review compacts exact semantic fields plus per-field contextual token bindings, preserves all Chinese prompts/models, root targets3–6k approximate not claimedtokenmeasurement. RevealPhaseB requires persisted PhaseA first, pins immutable original and answer hashes, and refuses overwrite/reveal twice. Recheck creates uniquely numbered immutable packets for existing review job, exact changed revisions/lineage, no blindclaim; all source hashes verified. Envelopes must be complete and exact targets copied from authorjobs (no hardcoded personIDs/frozenpaths), currentvalidator and frozeninputs pinned. New review job workeridentity explicit; reviewers referenceIDs notreserve. Helpers never mutate authorassets/statuses/reviewledgers/canonical or manufacture acceptance. No root absolutepaths. Proposed CLI dry-run default? Choose explicit writes and strict no-overwrite, perjobstagingownership. Reviewerreport path belongsreviewer, toolonlyinputs/assignment, guardedoperation. Write proposal production_packets.py, meaningfultests incl phaseA key leakage/tamper, staleinput, overwrite, correctmultipleentrytargets, fullChinese payloadretention, noassetmutation, and README. Own staging only. No extraagents. Root will validate/install separately; do not edit tools/production_queue.py, testsoutsideownpath orcanonical manifests.",
+  "worker_identity": "/root/tool_packets_001",
+  "reserved_id_fields": [],
+  "state": "authoring"
+}

@@ -1,0 +1,73 @@
+{
+  "job_id": "COORD-SPEAKING-REPAIR2-001",
+  "batch_id": "COORD-SPEAKING-REPAIR2-001",
+  "role": "coordinator_exact_repair",
+  "model": "parent-runtime-not-exposed",
+  "reasoning_effort": "requested-high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "tools/annotate.py": "fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683",
+    "staging/REPAIR2-e000012-speaking-001/assets.jsonl": "22e0a48fba07ad034537008c8aedd0e631ce414d7d8cc314203400df34e5d5ce",
+    "staging/REVIEW-PROD-SPEAKING-001/recheck-2.json": "bc08471ff1e075086da3fbeac6a078a916e0bd6ac1e691f1087598ded6b62f3c",
+    "staging/COORD-SPEAKING-REPAIR2-001/inputs.json": "899776d3a5083848be77c54ab086aa203cea20b29ec4519591ba5ebb137ac199"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-speaking-001",
+    "a-000012-speaking-002"
+  ],
+  "required_outputs": {
+    "speaking": 2,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/COORD-SPEAKING-REPAIR2-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/COORD-SPEAKING-REPAIR2-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/COORD-SPEAKING-REPAIR2-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/COORD-SPEAKING-REPAIR2-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Implement final second independent-review repair round, exact two contextual token boundaries requested. Revision3 ->4; source immutable; no prose change or approval. Reannotate and verify all Chinese paths, then same reviewer final recheck.",
+  "worker_identity": "/root",
+  "reserved_id_fields": []
+}

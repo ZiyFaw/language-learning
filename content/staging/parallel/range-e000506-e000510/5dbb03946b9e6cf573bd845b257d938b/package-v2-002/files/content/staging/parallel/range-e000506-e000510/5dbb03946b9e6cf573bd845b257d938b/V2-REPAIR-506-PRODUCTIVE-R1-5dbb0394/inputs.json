@@ -1,0 +1,313 @@
+{
+  "task": "Focused semantic repair round1 for exactly two defective productive assets of one frozen objective. Do not alter the five accepted productive revisions.",
+  "records": [
+    {
+      "asset": {
+        "id": "a-000506-speaking-002",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "speaking",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000762"
+        ],
+        "content_family_id": "f-000506-speaking-002",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "",
+        "instructions": {
+          "en": "Use 控制 to state your own plan for each new scene card. Answer independently; do not read model sentences.",
+          "zh": "请用“控制”，根据每张新情境卡说你的安排。独立回答，不照读例句。"
+        },
+        "payload": {
+          "scenario": {
+            "en": "At the airport, a companion supports a frightened person taking their first flight.",
+            "zh": "机场：你第一次坐飞机，很害怕。同伴陪你。"
+          },
+          "roles": [
+            {
+              "id": "tutor",
+              "role": {
+                "en": "Companion at the airport",
+                "zh": "机场同伴"
+              }
+            },
+            {
+              "id": "learner",
+              "role": {
+                "en": "Frightened first-time flyer",
+                "zh": "你：第一次坐飞机，很害怕"
+              }
+            }
+          ],
+          "goal": {
+            "en": "Use 控制 to explain your plan for keeping your emotions in check as new airport events occur.",
+            "zh": "用“控制”说你的安排：你在机场的新情况中调节情绪。"
+          },
+          "opening": {
+            "en": "This is your first flight. I am with you at the airport. You feel afraid. First, tell me your plan.",
+            "zh": "这是你第一次坐飞机。我在机场陪你。你很害怕。先说你的安排。"
+          },
+          "opportunities": [
+            {
+              "en": "1. Your hands are sweating. You need to ask staff where the gate is. Explain your plan for keeping yourself composed before asking.",
+              "zh": "1. 你的手在出汗。你需要问工作人员登机口在哪儿。先说你的安排，再去问。"
+            },
+            {
+              "en": "2. You see dark clouds outside and feel afraid. An announcement has important information. Explain your plan for keeping your emotions in check so you can listen.",
+              "zh": "2. 你看见外面的乌云，很害怕。广播里有重要信息。说你的安排：先调节情绪，再听广播。"
+            },
+            {
+              "en": "3. The flight is delayed. You feel like crying. You need to speak to staff about the new departure time. Explain your plan for keeping yourself composed before that conversation.",
+              "zh": "3. 航班延误。你想哭。你需要问工作人员新的起飞时间。先说你的安排，再去问。"
+            }
+          ],
+          "acceptable_patterns": [
+            "我控制自己。",
+            "我控制情绪。"
+          ],
+          "pattern_explanation_en": "Both models use one explicit subject. With 自己, the speaker is the person doing the restraining and the same person being restrained. With 情绪, emotions are an ordinary noun object. The intended meaning is managing the response to fear, not claiming that fear or a flight delay can be erased.",
+          "common_mistakes": [
+            {
+              "mistake": "你控制情绪。",
+              "correction": "我控制情绪。",
+              "diagnosis_en": "The prompt asks for the flyer’s own plan. The first sentence is natural advice to the companion, so it mismatches the task; it is not a general grammar error."
+            },
+            {
+              "mistake": "我控制航班。",
+              "correction": "我控制自己。",
+              "diagnosis_en": "This flyer is deciding how to manage their own response, not directing the flight. The original is structurally possible in another context but does not express this learner role’s intended plan."
+            }
+          ],
+          "avoidance_redirection": {
+            "en": "Use 控制 to give your own plan for the new event on this scene card.",
+            "zh": "请用“控制”，按这张新情境卡说你的安排。"
+          },
+          "closing_strategy": "The application alone owns assessable opportunity counts, successful-use counts, limits, pauses and termination. These three briefs are alternative scenarios, not three credited successes. Close briefly and supportively when the application ends or pauses. Only if the application confirms three independent successful uses, acknowledge that completion. Immediate repetition after correction, reading a model, an identical repeated utterance and multiple target mentions in one turn never create additional independent successes. Preserve application state; do not maintain a separate tutor counter.",
+          "named_entities": [],
+          "difficulty_constraints": {
+            "mode": "scaffolded",
+            "support_policy": "Before each turn, check actual learner knowledge for every realized non-target item and required grammar. Supply the asset-local contextual gloss for any unchecked item, including foundation words. A reference rank, a previous exposure, or completion of another module establishes no mastery. Present word/grammar support without a complete target response. Check and scaffold learner-proposed vocabulary before using it in a tutor continuation.",
+            "register": "friendly practical conversation",
+            "grammar_exceptions": [
+              {
+                "construction": "one explicit person subject + 控制 + 自己",
+                "explanation_en": "For this single-clause frame only, 自己 refers to that one explicit subject. In the hidden model the subject is 我, the flyer, so 自己 is the same flyer. Present the subject–verb–object slots and this same-person relation before eliciting, without displaying a complete desired response. No embedded or long-distance reflexive reading is authorized. 情绪 is instead an ordinary noun object meaning emotions.",
+                "scope": [
+                  "payload.acceptable_patterns[0]",
+                  "payload.common_mistakes[1].correction"
+                ],
+                "scaffold_status": "explicit_support_required_before_prompt"
+              },
+              {
+                "construction": "第一次 + action; 很 + state",
+                "explanation_en": "第一次 marks the first occasion of flying, and 很害怕 says very afraid. Explain these locally before the opening.",
+                "scope": [
+                  "payload.scenario.zh",
+                  "payload.roles",
+                  "payload.opening.zh",
+                  "payload.opportunities[1].zh"
+                ],
+                "scaffold_status": "explicit_support_required_before_prompt"
+              },
+              {
+                "construction": "在 + action; 先 + action, 再 + action; 想 + action",
+                "explanation_en": "在出汗 marks sweating in progress. 先…再… orders a first step before a next step, without requiring the first step to remove all fear. 想哭 means feel like crying here. Scaffold these local prompt forms.",
+                "scope": [
+                  "payload.opportunities"
+                ],
+                "scaffold_status": "explicit_support_required_before_prompt"
+              },
+              {
+                "construction": "embedded question 问 + person + 登机口在哪儿",
+                "explanation_en": "The airport task asks staff where the gate is. 在哪儿 means where it is, and the whole location question follows 问 plus the staff member; it is not an additional independent assessed target. Teach or paraphrase this task language before card 1.",
+                "scope": [
+                  "payload.opportunities[0].zh"
+                ],
+                "scaffold_status": "explicit_support_required_before_prompt"
+              },
+              {
+                "construction": "有 + noun phrase",
+                "explanation_en": "广播里有重要信息 says the announcement contains important information. Here 有 expresses presence or content, not ownership. Explain this prompt language explicitly.",
+                "scope": [
+                  "payload.opportunities[1].zh"
+                ],
+                "scaffold_status": "explicit_support_required_before_prompt"
+              }
+            ],
+            "foundation_grammar_support": "Explain subject–verb–object order; explicitly scaffold each listed prerequisite as needed. Short scene-card labels are intentional factual fragments, not model response syntax."
+          },
+          "model_visibility": "acceptable_patterns and all common_mistakes/corrections are hidden tutor-only material. Never display a complete desired target response before an independent attempt. A correction may be shown only after that attempt and its repetition remains assisted. For the next independent attempt the application chooses unused situation facts; do not turn the correction into a cloze or repetition prompt.",
+          "freshness_policy": "Each numbered opportunity introduces its own facts. Treat factual consistency and the intended control meaning as necessary; mere target-string presence is insufficient. If opportunities run out, return control to the application rather than recycling an answer."
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-shi",
+          "g-location-zai",
+          "g-possessive-de",
+          "g-time-before-verb"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "model": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-SPEAK-INTRO-5dbb0394"
+        }
+      },
+      "predecessor_source": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "predecessor_source_sha256": "b809e946614f02325cecae7feab1269e2904ec151f797ab5b78e43ffeb6ba94b",
+      "predecessor_content_sha256": "aa41ad1ed2821d88e1f68e7b3c12a811aabda17ea1c66b8f8de17027650f6c3f",
+      "original_author_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394",
+      "original_author_assignment": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json",
+      "review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-SPEAK-INTRO-5dbb0394/review.json",
+      "review_sha256": "db51d08de33444775524e65f90c50fd5330391c9e8a0dfbe2df50de344d54443",
+      "findings": [
+        {
+          "id": "SP002-FRESHNESS-01",
+          "severity": "major",
+          "field": "payload.opportunities[0:3]; payload.acceptable_patterns; payload.freshness_policy",
+          "explanation": "The airport cards change background events but do not require a card-specific response component. All three can be answered with the same complete hidden model 我控制自己。 or 我控制情绪。 Neither the prompts nor the success condition requires the learner to name the current gate question, announcement, or departure-time conversation. Consequently a fully task-compatible answer to card 1 can be repeated unchanged for cards 2 and 3, although closing_strategy correctly forbids an identical repeated utterance from creating a new independent success. The brief therefore does not reliably furnish three fresh assessable opportunities under its own counting policy. The Chinese card 2 additionally supplies 调节情绪 as a paraphrase, but still elicits no new target-bearing proposition.",
+          "proposed_repair": "Require a short card-specific plan containing the target restraint clause plus the current next action or a reason tied to that event, in both English and Chinese prompts. Supply corresponding hidden examples and local vocabulary/grammar support, keeping the 自己 clause within the frozen single-explicit-subject scope. Make factual connection to the current event part of acceptance, while retaining application-owned counting and treating post-correction repetitions as assisted. Do not expose a complete model in any elicitation prompt."
+        }
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000506-writing-003",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "writing",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000763"
+        ],
+        "content_family_id": "f-000506-writing-003",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "我把客人人数控制在六个人以内，因为客厅很小。",
+        "instructions": {
+          "en": "You are holding a small party at home. The living room is small. The guest limit is six people. Use 控制 to state the guest limit and explain why.",
+          "zh": "你在家办小聚会。客厅很小。客人人数的上限是六个人。请用“控制”说明人数上限，并说明原因。"
+        },
+        "payload": {
+          "task": {
+            "en": "You are holding a small party at home. The living room is small. The guest limit is six people. Use 控制 to state the guest limit and explain why.",
+            "zh": "你在家办小聚会。客厅很小。客人人数的上限是六个人。请用“控制”说明人数上限，并说明原因。"
+          },
+          "target_construction": "subject + affected-object marker + identifiable guest count + target verb + range connector + concrete quantity-and-unit upper limit + within",
+          "expectations": {
+            "en": "Write short sentences using the frame subject + 把 + guest count + 控制在 + quantity + 以内 to state the guest limit and give one clear reason.",
+            "zh": "请写短句，用“把……控制在……以内”说明客人人数的上限和一个清楚的原因。"
+          },
+          "content_guidance": {
+            "0": "The response is uninterpretable, off task, or gives no explicit required reason. A plan or limit without a reason receives 0, even if the target use is accurate.",
+            "1": "The response gives an explicit reason, but that reason is thin or unclear, or the response addresses only part of the specified task.",
+            "2": "The response keeps the guest count within six people for the home party and gives a clear relevant reason consistent with the small living room."
+          },
+          "usage_guidance": {
+            "0": "The target verb is absent or does not express the intended control meaning.",
+            "1": "The intended control meaning is recognizable, but the target construction is incomplete or awkward and needs correction.",
+            "2": "The response naturally realizes the affirmative affected-object frame with the identifiable guest count before the target verb and an explicit upper limit of six people after the range connector."
+          },
+          "reference_response": "我把客人人数控制在六个人以内，因为客厅很小。",
+          "reference_explanation": "The speaker places the identifiable guest count before the verb with the affected-object marker, states the six-person upper limit, and gives the small living room as an explicit reason. The range connector introduces a limit rather than a physical location.",
+          "acceptable_variation": [
+            "A reason about fitting the guests comfortably in the small living room is welcome.",
+            "The reason and the limit may be stated in separate short sentences, provided the limit remains six guests and the required target construction is used."
+          ],
+          "common_failures": [
+            "A six-person limit with no explicit reason receives content 0.",
+            "Naming the home or living room after the range connector gives a place rather than the required upper limit.",
+            "Giving no numerical guest limit leaves an essential task detail unmet.",
+            "Using a different guest limit without preserving the six-person bound does not meet this task, even if the construction is otherwise natural."
+          ],
+          "reference_visibility": "post_submission_only",
+          "assessment_notes": "Score content and target usage separately on 0–2 only. Missing the required reason forces content 0; a stated but thin or unclear reason may receive content 1. Unrelated grammar may receive feedback without a third score. The application retains the first submission; revisions are separate. Reference wording is not required. Hide canonical text and all reference/failure material until after submission; show only task, expectations, construction support and contextual vocabulary support before the first attempt.",
+          "grammar_support": {
+            "en": "Order: person + 把 + guest count + 控制在 + quantity + 以内. Here 在 introduces an upper limit, not a physical place; 以内 includes that limit.",
+            "zh": "顺序：人 + 把 + 客人人数 + 控制在 + 数量 + 以内。这里的“在”说明上限，不是地点；“以内”包括上限。"
+          },
+          "named_entities": [],
+          "family_situation_en": "A home-party host caps guests at six because the living room is small; a people-capacity decision, without bag weights, plant watering or paint supplies."
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-shi",
+          "g-reason-yinwei",
+          "g-location-zai",
+          "g-possessive-de"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "Frozen affirmative affected-object and maintained-upper-limit frame",
+            "explanation": "Use one subject, then the affected-object marker, then the identifiable guest-count noun phrase, then the control verb and range connector, then six plus the classifier and person unit, followed by within. The connector introduces maintained bounds, not a place. The limit includes six people. This exception is restricted to this affirmative frame; general affected-object syntax, modal placement and spatial readings are outside it.",
+            "scaffold_status": "word order, object position, non-spatial interpretation and inclusive upper limit supplied explicitly in bilingual grammar_support; all realized number/unit/object forms glossed; required before practice"
+          },
+          {
+            "construction": "Adjectival predicate with a degree word",
+            "explanation": "The small living room is described by a degree word followed by the adjective small, without adding a copula to that predicate.",
+            "scaffold_status": "each realized form glossed in asset-local support; required before practice"
+          },
+          {
+            "construction": "Instructional coordination and noun phrase modification",
+            "explanation": "The instruction joins the upper-limit detail and a clear reason with and. The possessive/linking marker connects the guest count to its upper limit and the description clear to reason.",
+            "scaffold_status": "linking marker, conjunction and descriptive vocabulary explicitly glossed; required before practice"
+          },
+          {
+            "construction": "Instructional one-plus-classifier reason phrase",
+            "explanation": "The number one and classifier describe the required single clear reason. This is separate from the six-person bound in the target construction.",
+            "scaffold_status": "explicit local explanation plus number/classifier/reason glosses supplied; present before practice"
+          }
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-WRITING-5dbb0394",
+          "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394",
+          "requested_model": "gpt-6.1-sol",
+          "requested_reasoning_effort": "high",
+          "actual_model": null,
+          "actual_model_status": "not exposed by runtime"
+        }
+      },
+      "predecessor_source": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl",
+      "predecessor_source_sha256": "e0591159fe7370c14ca9874ccddd35aed771f1e7b115092d17e39de891b9a08a",
+      "predecessor_content_sha256": "c73d91852daa23b506641e0472aae0b3039bf62a618132f70ca5758e9c233ce8",
+      "original_author_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394",
+      "original_author_assignment": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assignment.json",
+      "review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/review.json",
+      "review_sha256": "bfb1d3cf3814cac21e5948c0691bc6f44583c2e7484ada59cca6d52454eb91aa",
+      "findings": [
+        {
+          "id": "W506-1",
+          "severity": "major",
+          "field": "payload.usage_guidance.2",
+          "explanation": "The full-credit target-use criterion requires an explicit upper limit of six people. Six is the supplied task fact; natural target use is the affirmative 把 + identifiable guest count + 控制在 + concrete quantity/unit + 以内 construction. For example, 我把客人人数控制在五个人以内，因为客厅很小。 uses the intended control sense and construction naturally but changes the stated ceiling. The current rubric denies usage 2 even though usage 1 is defined as incomplete/awkward construction and usage 0 as absent/wrong control meaning. This leaves a correct target construction without its proper usage category and mixes task accuracy into target-use scoring.",
+          "proposed_repair": "Remove the exact value six from usage_guidance.2; require the natural affirmative affected-object frame, guest-count object and an explicit number/person-unit upper limit in the intended control sense. Assess preservation of the given six-person ceiling under content_guidance only. Clarify there that the task asks the learner to state a ceiling of six, which includes six and allows actual attendance below six; it does not demand exactly six attendees. A changed ceiling with an explicit relevant reason may lose content credit while retaining usage 2."
+        }
+      ]
+    }
+  ],
+  "frozen_objective": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000385.json",
+  "family_plan": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000385.json"
+}

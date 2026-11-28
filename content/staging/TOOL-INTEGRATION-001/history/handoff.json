@@ -1,0 +1,32 @@
+{
+  "job_id": "TOOL-INTEGRATION-001",
+  "status": "proposal_for_root_review",
+  "files": {
+    "staging/TOOL-INTEGRATION-001/integrate_drafts.py": "19d7acc2c1a1e6dcdaeec80bb1af09e2e17ba3519fa23ed62c678abd5eaef897",
+    "staging/TOOL-INTEGRATION-001/test_integration.py": "21562a30dd595d208927be915ebe2515aa59de711dec47086b724757d7db4f12",
+    "staging/TOOL-INTEGRATION-001/README.md": "b245295555a69348476d9a60bfd8f7277743d13659d62dd53d9139989afae717"
+  },
+  "checks_run": [
+    "python -m unittest discover -s staging/TOOL-INTEGRATION-001 -p test_integration.py -v (8 passed; mechanical validator mocked)"
+  ],
+  "known_limitations": [
+    "Two-file writes are not crash-atomic; incomplete marker requires root inspection and recovery. Cooperative lock cannot stop other writers.",
+    "Existing example reports lack some explicit provenance fields; obtain actual bound evidence, never fabricate approvals.",
+    "Full canonical corpus validation was not run; validator requires existing jsonschema dependency."
+  ],
+  "install_command": "install -m 0755 staging/TOOL-INTEGRATION-001/integrate_drafts.py tools/integrate_drafts.py",
+  "restart_commands": [
+    "python tools/checkpoint.py",
+    "python tools/refresh_shards.py --write",
+    "python tools/materialize.py"
+  ],
+  "unresolved_issues": [
+    {
+      "id": "TI-001",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "README.md: crash-atomicity limitation",
+      "next_action": "Root must assess whether the guarded two-file transaction and manual recovery meet integration requirements before installation."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Context gloss annotator proposal
+
+This is a staged replacement for `tools/annotate.py`; it has not been installed. Run from the content repository after integration with `python tools/annotate.py --batch path/to/selected/batch --cedict research/lexical/snapshots/cedict-20261103.txt.gz`. `--batch` is mandatory and accepts an existing directory containing `assets.jsonl` or an existing assets JSONL file, relative to the content root or absolute. Select only an explicitly authorized, unaccepted batch. The optional dictionary must match the pinned compressed digest; without it unknown forms remain unresolved.
+
+The historical scaffold manifest is neither read nor written. Exact source rows are unselected candidates, even when there is only one. Local editorial choices and scenario names are pending review; local glosses apply asset-wide, so every occurrence requires review. Linked lexical entries are not assigned local glosses. Structural coverage does not approve contextual meanings or readings. The annotator retains existing duration values rather than inventing new ones and does not clear revalidation flags.
+
+Run `python staging/TOOL-CONTEXT-GLOSSES-001/test_context_glosses.py` for the staged regression suite. The source archive must be present for its integration tests. The existing six annotation and seven field-coverage tests were also executed separately with the proposed module injected into the annotation tests.

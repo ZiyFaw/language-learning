@@ -1,0 +1,166 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-010",
+  "phase": "A",
+  "reviewer_identity": "/root/review_auth_e000012_listening_010",
+  "blind_input_path": "staging/REVIEW-AUTH-e000012-listening-010/inputs.json",
+  "blind_input_sha256": "7bd0188bcfed3b2f691d9a28ee3a5f78384c5d4d08133b75ba4e3fd8efecdba8",
+  "scope": "Independent text-only blind solve of nine questions from three supplied scripts; no keys, explanations, author output, or source assets consulted.",
+  "assets": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "input_revision": 1,
+      "input_content_sha256": "c9f212de737f58c80a5778b1a6f9a41753dc472213c8364fddacb425438da3ac",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "confidence": "qualified",
+          "reasoning": "The missing piece has a person drawn on it (缺的那块上面画着人). Of the offered map, portrait, and flower picture, portrait is the closest intended choice, but a depiction of a person need not be a portrait."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "confidence": "high",
+          "reasoning": "下面是蓝色 explicitly identifies the bottom as blue."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "confidence": "high",
+          "reasoning": "你先找一下桌上的小盒子 explicitly directs the listener to the small box on the table first."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "L010-A1",
+          "severity": "major",
+          "question_ids": [
+            "q1"
+          ],
+          "category": "semantic_overreach",
+          "evidence": "Script: 上面画着人. Option B: A portrait / 肖像.",
+          "reasoning": "人 denotes a person/people, while portrait/肖像 adds a specific picture genre. A small full-body person in a landscape or crowd also satisfies the script. B is a best fit among weak alternatives rather than a fully entailed description. Both languages share this overreach."
+        },
+        {
+          "id": "L010-A2",
+          "severity": "minor",
+          "question_ids": [
+            "q1"
+          ],
+          "category": "target_dependence_and_distractors",
+          "evidence": "Options: map, portrait, flower picture.",
+          "reasoning": "Recognizing 人 strongly favors B, so the classification is target-sensitive, but the answer relies on an additional genre inference. The two alternatives are plainly unsupported, making elimination easy."
+        },
+        {
+          "id": "L010-A3",
+          "severity": "minor",
+          "question_ids": [
+            "q3"
+          ],
+          "category": "naturalness",
+          "evidence": "你先找一下桌上的小盒子; English question: Where should the listener look first?",
+          "reasoning": "The Chinese can mean find the box itself; the English question encourages interpreting it as a location to search for the missing piece. The intended answer remains clear, but 在桌上的小盒子里找一下 would express the search location more precisely."
+        }
+      ],
+      "overall_notes": "The voice note is broadly natural. Q2 and Q3 test explicit supporting facts independently of 人. No audible realization can be assessed from a written script."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "input_revision": 1,
+      "input_content_sha256": "03638b970b155613beaad14a871c4e5ccfef5c349729d309601d9e0929e63b5f",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "confidence": "high",
+          "reasoning": "它前面有人 places a person in front of the machine; a person is a living being, rather than furniture or food."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "confidence": "high",
+          "reasoning": "机器在门边 explicitly says the machine is beside the door."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "confidence": "high",
+          "reasoning": "电量也够 explicitly says the battery charge is sufficient."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "L011-A1",
+          "severity": "minor",
+          "question_ids": [
+            "q1"
+          ],
+          "category": "register_and_difficulty",
+          "evidence": "Which category does the obstacle ... belong to? / 障碍属于哪一类？; A living being / 生物.",
+          "reasoning": "Both languages are semantically compatible, but scientific/category language is more formal than the short household dialogue. Understanding 人 supports the human-to-living-being inference; it also requires understanding the broader category word."
+        },
+        {
+          "id": "L011-A2",
+          "severity": "minor",
+          "question_ids": [
+            "q1",
+            "q3"
+          ],
+          "category": "distractors",
+          "evidence": "q1 furniture/food; q3 insufficient/already depleted/sufficient.",
+          "reasoning": "Q1 alternatives are clean but easy category contrasts. Q3 A and B overlap because a depleted charge is also insufficient, yielding two related negative distractors against one positive answer. This does not make the selected answer ambiguous."
+        }
+      ],
+      "overall_notes": "All three questions have clear unique choices. Q1 depends on identifying 人 and its category; q2/q3 are answerable without it. The obstacle interpretation is a normal inference from the opening question and response. The dialogue is intelligible; the final water-fetching detail is incidental."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "input_revision": 1,
+      "input_content_sha256": "4c12749c6bb686d73552efe451e2a24c215cbcc66c6f3d2e35cf44238cfa54a0",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "confidence": "high",
+          "reasoning": "刚才秤上有一个人 identifies a person on the scale, so the measured quantity was body weight."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "confidence": "high",
+          "reasoning": "显示六十公斤 explicitly supplies a sixty-kilogram reading."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "confidence": "high",
+          "reasoning": "在门边的地上 explicitly locates the scale on the floor beside the door."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "L012-A1",
+          "severity": "minor",
+          "question_ids": [
+            "q1"
+          ],
+          "category": "target_dependence",
+          "evidence": "New household scale; reading sixty kilograms; placement on floor.",
+          "reasoning": "The explicit person makes body weight secure, but the sixty-kilogram reading and household floor-scale context also strongly cue it. Thus q1 has partial contextual answerability even if 人 is missed. A sixty-kilogram parcel is possible, so those cues alone are not deductive proof."
+        },
+        {
+          "id": "L012-A2",
+          "severity": "minor",
+          "question_ids": [
+            "q1"
+          ],
+          "category": "naturalness_and_register",
+          "evidence": "刚才秤上有一个人; 刚才测试的是哪一种重量？ / Which kind of weight was tested a moment ago?",
+          "reasoning": "The existential sentence is grammatical but marked for a report about testing a scale; a speaker would more readily say someone stood on it or weighed themself. The question is understandable but the abstract kind-of-weight phrasing sounds editorial in both languages. The answer options align in meaning."
+        }
+      ],
+      "overall_notes": "All three questions have clear unique choices. Q2 and Q3 do not depend on 人. Numerical options contrast listening discrimination, while location options each vary one component. No audio or speaker performance was available."
+    }
+  ],
+  "phase_A_status": "complete_pending_root_hash_and_Phase_B_reveal"
+}

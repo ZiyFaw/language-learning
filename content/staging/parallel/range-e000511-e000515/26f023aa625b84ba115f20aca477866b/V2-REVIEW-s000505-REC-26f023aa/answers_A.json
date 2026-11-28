@@ -1,0 +1,226 @@
+{
+  "job_id": "V2-REVIEW-s000505-REC-26f023aa",
+  "worker_identity": "v2-review-s000505-rec-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "requested_model": "gpt-6.1-sol",
+  "accepted_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "accepted_reasoning_effort": "high",
+  "backend_telemetry": "Unavailable; no hidden backend identity asserted.",
+  "phase": "A_blind_independent_solve",
+  "blind_input_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/inputs.json",
+  "blind_input_sha256": "e4c85538ab7a9793e6cab119f173fbb9bbcc3de7ca903338926121f2e7a6ea0a",
+  "assignment_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/assignment.json",
+  "assignment_sha256": "046e07285439827f18f56165954b33c526803dfd6c85724016a949dd6e7301fb",
+  "additional_support_inputs": [
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-V2-REVIEW-s000505-REC-26f023aa.json",
+      "sha256": "5ad3cc1d7e905808d355d7b9bf5625ffb864b609163fe658c6a6b9ea2f1256ba",
+      "role": "Hash-pinned key-free asset-local support permitted by assignment.product_policy; read in full before solving."
+    }
+  ],
+  "input_validation": {
+    "phase_A_permitted_pins": "Assignment, blind inputs, and sole permitted key-free support hashes match their supplied pins.",
+    "deferred_until_reveal": "All other assignment input_hashes and source_hashes, including full assembled assets, frozen evidence, source/answer-bearing siblings and author-job contents, remain unread and unvalidated. Only pins printed inside the assignment envelope have been seen.",
+    "independence": "Answers were derived independently from the permitted blind packet with the permitted local support; no answer keys or author explanations opened."
+  },
+  "family_observations": [
+    "All six q1 items ask for the same abstract additive relation with different option ordering; their scenarios differ, but the assessment operation is repeated. This is a Phase-A observation for later family-diversity review, not a decision.",
+    "No pre-assessment target gloss for 亦 is present in the permitted support file. Its addition glosses apply to the option surface 补充, not to 亦. The non-target support makes passage propositions accessible, exposing the contextual inference route described for q1."
+  ],
+  "assets": [
+    {
+      "asset_id": "a-000512-listening-001",
+      "input_revision": 1,
+      "input_content_sha256": "8c39be51c52d95ed23e506dbaf3624c0f0be08e365ce8e48f9d6b1aed972c257",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "亦 marks additive parallelism: accompanying teachers may visit free with tickets in addition to students. The ticket requirement is expressed by 凭票, not by 亦; no causal relation is asserted. Addition is the unique best relation. The target genuinely adds teachers to the set enjoying the permission, although the repeated predicate and two affirmative clauses make this relation recoverable even if 亦 is masked."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "九点开始入馆 explicitly says entry begins at nine. The other times are not stated. This factual answer does not require understanding 亦."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "服务台设在一楼 explicitly places the service desk on the first floor. This is unambiguous among the options and independent of the target relation."
+        }
+      ],
+      "concerns": [
+        {
+          "question_id": "q1",
+          "type": "target_dependence_observation",
+          "concern": "The target relation is semantically real, but necessity for choosing the answer is weak.",
+          "reasoning": "The prompt explicitly names 亦 and asks for its relation, so it does test recognition or contextual interpretation of the target at a basic level. With all permitted non-target support retained and only 亦 masked, however, the two affirmative parallel clauses still favor addition over the unrelated condition/cause/contrast distractors. The item therefore cannot establish strong target-dependent passage comprehension by itself. q2 and q3 are independent detail checks."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000512-listening-002",
+      "input_revision": 1,
+      "input_content_sha256": "8cb6cc208e33c6add9d1394a3746a31d88fd29b6973d9d4bb16adca7f3f98b75",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "The report first schedules outdoor running and then says indoor swimming 亦列入活动计划: swimming is also included. This is addition, not a condition or a contrast between incompatible plans. The target contributes the additive relation, but the two positive activity-plan statements and the support gloss for 列入 allow that relation to be inferred without knowing 亦."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "报名于周五中午结束 explicitly closes registration on Friday at noon. Neither Friday afternoon nor Saturday noon is stated. No target knowledge is needed."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "表格请向前台领取 explicitly names the front desk, so C is the best exact textual match. However, A, the service desk, can denote the same reception facility in an ordinary club; the passage does not establish two distinct desks. C is best on lexical matching, while real-world referential exclusivity is underdetermined. This question does not depend on 亦."
+        }
+      ],
+      "concerns": [
+        {
+          "question_id": "q1",
+          "type": "target_dependence_observation",
+          "concern": "The target relation is semantically real, but necessity for choosing the answer is weak.",
+          "reasoning": "The prompt explicitly names 亦 and asks for its relation, so it does test recognition or contextual interpretation of the target at a basic level. With all permitted non-target support retained and only 亦 masked, however, the two affirmative parallel clauses still favor addition over the unrelated condition/cause/contrast distractors. The item therefore cannot establish strong target-dependent passage comprehension by itself. q2 and q3 are independent detail checks."
+        },
+        {
+          "question_id": "q3",
+          "type": "option_distinctness_ambiguity",
+          "concern": "A 服务台/service desk and C 前台/front desk can refer to the same club reception desk.",
+          "reasoning": "The passage explicitly says 前台, making C the best exact wording match, but does not distinguish a separate 服务台. The local glosses preserve the English near-synonymy rather than establish distinct referents. This is an ambiguity in option exclusivity, not uncertainty about the stated Chinese word."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000512-listening-003",
+      "input_revision": 1,
+      "input_content_sha256": "21399496271209e697c7ee7609375ef9b3149f04d6436f27c892f7ae8a8b7219",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "北苑社区可预约送药 is followed by 南河社区亦可预约送药: Nanhe community shares the same booking eligibility in addition to Beiyuan. Nothing states cause or opposition. Addition is the unique best relation. The additive target matters to the explicit linking, but the parallel affirmative permissions already make the relation readily inferable when 亦 alone is masked."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "周二上午开始接听 says the booking line starts answering calls on Tuesday morning. B is directly stated; the other day/time combinations are absent. The answer is independent of 亦."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "预约电话公布在公告栏 places the booking number on the public notice board. The telephone-number sense of 电话 is clear in this publication context and supported locally. B is uniquely supported; target knowledge is unnecessary."
+        }
+      ],
+      "concerns": [
+        {
+          "question_id": "q1",
+          "type": "target_dependence_observation",
+          "concern": "The target relation is semantically real, but necessity for choosing the answer is weak.",
+          "reasoning": "The prompt explicitly names 亦 and asks for its relation, so it does test recognition or contextual interpretation of the target at a basic level. With all permitted non-target support retained and only 亦 masked, however, the two affirmative parallel clauses still favor addition over the unrelated condition/cause/contrast distractors. The item therefore cannot establish strong target-dependent passage comprehension by itself. q2 and q3 are independent detail checks."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000512-reading-001",
+      "input_revision": 1,
+      "input_content_sha256": "ef25bf9d146bdc2f774dd686b46a896c3dfc25eddc9aaaade7356de53738d60b",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "The shop opens normally Monday through Friday, and the next clause states that it 亦 opens normally on weekends. 亦 adds the weekend period to the weekday statement. It does not express a cause or condition. This is an actual additive use, but both affirmative opening statements and the repeated 正常营业 make the answer inferable if only 亦 is masked."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "每日十点开门 explicitly gives ten o’clock as the daily opening time. 六点 is the closing time, and 九点 is absent. This fact does not require the target relation."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "结账请到一楼柜台 directs payment to the first-floor counter. 二楼 is the location of the children’s reading area, not the payment counter. B is uniquely supported and independent of 亦."
+        }
+      ],
+      "concerns": [
+        {
+          "question_id": "q1",
+          "type": "target_dependence_observation",
+          "concern": "The target relation is semantically real, but necessity for choosing the answer is weak.",
+          "reasoning": "The prompt explicitly names 亦 and asks for its relation, so it does test recognition or contextual interpretation of the target at a basic level. With all permitted non-target support retained and only 亦 masked, however, the two affirmative parallel clauses still favor addition over the unrelated condition/cause/contrast distractors. The item therefore cannot establish strong target-dependent passage comprehension by itself. q2 and q3 are independent detail checks."
+        },
+        {
+          "question_id": "q1",
+          "type": "wording_precision",
+          "concern": "前一句/the preceding statement is understandable, although the two propositions are comma-separated clauses in one sentence.",
+          "reasoning": "This does not change the answer. 前一分句 or 前面的信息 would identify the referent more precisely."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000512-reading-002",
+      "input_revision": 1,
+      "input_content_sha256": "069fb98bbacb3e7db66814ac7742a89a9b8d1b5fd2966f30a4bbab5b0cfd6f2a",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The school won an award in a science competition and 亦 won an award in a music competition. The second award is additional to the first; there is no condition or contrast asserted. The target has a genuine additive function, but the two affirmative award clauses already support addition without requiring recognition of 亦."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "地点为学校礼堂 explicitly identifies the school auditorium as the event venue. 校门口 is where the award list is posted. A is uniquely supported; this is not target-dependent."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "获奖名单张贴在校门口 explicitly places the list at the school entrance. No alternative posting location is given. This answer is independent of 亦."
+        }
+      ],
+      "concerns": [
+        {
+          "question_id": "q1",
+          "type": "target_dependence_observation",
+          "concern": "The target relation is semantically real, but necessity for choosing the answer is weak.",
+          "reasoning": "The prompt explicitly names 亦 and asks for its relation, so it does test recognition or contextual interpretation of the target at a basic level. With all permitted non-target support retained and only 亦 masked, however, the two affirmative parallel clauses still favor addition over the unrelated condition/cause/contrast distractors. The item therefore cannot establish strong target-dependent passage comprehension by itself. q2 and q3 are independent detail checks."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000512-reading-003",
+      "input_revision": 1,
+      "input_content_sha256": "37f57db03f3123de3375f6cead37f4c26c682d5e467c81e4216eb0f0d0e20e43",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "The gardening society provides seeds and the youth team 亦 provides tools to the same garden. 亦 adds a second provider/contribution; the common predicate is providing supplies, even though both the giver and supplied item differ. Different items alone do not make the asserted relation contrastive. Addition is best, but the two affirmative contributions plus the question’s supplies framing make that relation readily inferable with 亦 masked."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "物资暂存西门旁的小屋 explicitly locates temporary storage in the small shed beside the west gate. The east and north gates are distractors. No understanding of 亦 is needed."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "负责人请各组在周五前交来清单 explicitly requests lists before Friday. This is separate from 下周六, the time for coordinated sorting. C is the unique textual match; the target relation is irrelevant to the answer."
+        }
+      ],
+      "concerns": [
+        {
+          "question_id": "q1",
+          "type": "target_dependence_observation",
+          "concern": "The target relation is semantically real, but necessity for choosing the answer is weak.",
+          "reasoning": "The prompt explicitly names 亦 and asks for its relation, so it does test recognition or contextual interpretation of the target at a basic level. With all permitted non-target support retained and only 亦 masked, however, the two affirmative parallel clauses still favor addition over the unrelated condition/cause/contrast distractors. The item therefore cannot establish strong target-dependent passage comprehension by itself. q2 and q3 are independent detail checks."
+        }
+      ]
+    }
+  ],
+  "phase_boundary": "No approval decisions made. Full semantic, annotation, evidence, pronunciation/register/difficulty and family review is deferred until Phase B reveal."
+}

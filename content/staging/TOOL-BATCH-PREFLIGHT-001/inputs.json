@@ -1,0 +1,19 @@
+{
+  "files": [
+    "tools/validate.py",
+    "tools/annotate.py",
+    "tools/field_coverage.py",
+    "tools/test_annotation.py",
+    "tools/test_context_glosses.py",
+    "production/decisions/prune-mirrored-overrides-002.py",
+    "staging/AUTH-e000027-listening-001/assembly-findings.json"
+  ],
+  "policy": "production/author-policy-0.4.md",
+  "recurring_issues": [
+    "old global glosscache leakage nowfixed; do not reintroduce",
+    "wrong longestmatches andrankedcompound collisions requireselected contextualsplit",
+    "overrides attached to transcriptmirrors/evidence/metalinguisticEnglish fields",
+    "perbatch validator currently writes aggregate reports causing repeatedhuge diffs"
+  ],
+  "limits": "Do not change the pinned basevalidator/annotation algorithm or canonical acceptances in this proposal. Name collision is a finding requiringreview, not permission to reinterpret everyhomograph."
+}

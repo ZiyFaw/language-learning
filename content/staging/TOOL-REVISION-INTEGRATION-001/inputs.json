@@ -1,0 +1,14 @@
+{
+  "requirements": [
+    "Propose revision_integrate.py wrapper/helper for root coordinator only; a canonical existing ID may advance exactly one revision, lineage.supersedes id@old and predecessor_content_sha256 must match old canonical. Immutable source/reviewer/author assignments and actual independent report must be verified, exact review binding and new input pins. Reuse existing integrate_drafts checks in an isolated temporary content root after removing the one superseded record/old matching acceptance rows there; never relax original helper. Then under root integration lock preserve full original canonical file as hash-named history, replace only accepted revised records, append NEW actual acceptance evidence while keeping prior evidence rows. No status alone creates approval. Atomic/rollback protection; no overwritten history or changed other IDs. Dry-run default or explicit flags. Reject revision skip, stale predecessor, self-review, stale inputs, unrelated destination, mismatched report and duplicate IDs; meaningful tests. Do not touch canonical records in this proposal.",
+    "Propose validate_sequences.py additive keyword primary_only=False. Default 3primary+2replacement behavior and publication gate MUST remain unchanged. Explicit primary_only=True diagnostic reserves exactly3 each receptive and1eachproductive acrossall15 combinations, same family resolution, intro/prior exclusions. Clearly label output as initial primary availability, no replacement readiness/publication approval. Do not change default CLI behavior. Tests: three perreceptive passprimary andfaildefault; sharedcrossmodalfamilyfailprimary whenneed6andonly5; intro/prior exclusions; explicitexistingtestsremain.",
+    "Do not edit existing tools in place; root will inspect/install staging proposal. Keep real validator bytes unchanged. Preserve generated/authored/mechanical/model/human distinctions. No agent spawning."
+  ],
+  "references": [
+    "tools/integrate_drafts.py",
+    "tools/test_integration.py",
+    "tools/validate_sequences.py",
+    "schemas/contract.md"
+  ],
+  "use_case": "Existing accepted listening-002 receives a genuinely new story and family, revision2. Old canonical exactrevision/history and accepting review must remain reproducible; recheck binds newrevision. This is not permission to fabricate acceptance."
+}

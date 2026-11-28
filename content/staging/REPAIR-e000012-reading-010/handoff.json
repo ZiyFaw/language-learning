@@ -1,0 +1,53 @@
+{
+  "job_id": "REPAIR-e000012-reading-010",
+  "worker_identity": "/root/repair_e000012_reading_010",
+  "produced_ids": [
+    "a-000012-reading-010"
+  ],
+  "revision": 2,
+  "owned_outputs": [
+    "assets.jsonl",
+    "repair-checks.json",
+    "handoff.json"
+  ],
+  "predecessor": {
+    "supersedes": "a-000012-reading-010@1",
+    "generator": "gpt-6.1-sol",
+    "prompt_version": "production-envelope-0.2.0",
+    "predecessor_path": "staging/AUTH-e000012-reading-010/assets.jsonl",
+    "predecessor_file_sha256": "703ee4c8ec3cfdafee5ac9ac1c3f8e5126a9b7ddac26987327d67c25ecd5ade2",
+    "predecessor_content_sha256": "997cd91bbe56db5d724888833baf524a677a8f94cbfd1256f8ead2d3e8a97af1",
+    "repair_job_id": "REPAIR-e000012-reading-010",
+    "repair_findings": [
+      "B010-01",
+      "B010-N2"
+    ]
+  },
+  "findings_addressed": [
+    "B010-01",
+    "B010-N2"
+  ],
+  "scenario_family": {
+    "id": "f-000012-reading-010",
+    "description": "A rescue-log check contrasts two named people with two ducks, then checks raincoat drying and forwarding the log to a group chat. This revision repairs the same family; no new family is asserted."
+  },
+  "scope_exclusions": [
+    "a-000012-reading-011",
+    "a-000012-reading-012"
+  ],
+  "checks_summary": {
+    "executed": "Inline Python local assertions; imported only read-only discover_fields helper, not annotation or validation CLI.",
+    "passed": 18,
+    "failed": 0,
+    "report": "staging/REPAIR-e000012-reading-010/repair-checks.json"
+  },
+  "output_sha256": {
+    "assets.jsonl": "ef659fb827ebe51a93b2bd784a231128497b222aa7706a3798ac8150fe948996",
+    "repair-checks.json": "f43a7c3a104623364911129fd19d38786c36546594a4583ca6befe2492753e6d"
+  },
+  "draft_content_sha256": "83c6e9b33b57d49d77ca0d06e47a9fab7e54ed0edaf38b7f317870bd115c74aa",
+  "hash_boundary": "This semantic draft has no derived arrays or evidence spans; coordinator must hash again after annotation. Handoff omits its own recursive file hash.",
+  "unresolved_issues": [],
+  "next_step": "Coordinator recomputes annotations, evidence offsets and assembled content hash, validates, then sends this revision for fresh independent review.",
+  "release_boundary": "Authored semantic repair only. Mechanical, independent model and human review remain pending; publication remains draft. No audio produced."
+}

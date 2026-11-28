@@ -1,0 +1,117 @@
+{
+  "job_id": "REVIEW-FAMILY-e000027-001",
+  "batch_id": "REVIEW-FAMILY-e000027-001",
+  "role": "independent_family_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/validate_sequences.py": "c47442d6a44f94cc448141a0792df5f0860807f2d7dd8b111a3a2918c52ed433",
+    "manifests/family-links.json": "8feb81b719c49d6cfa3eabd7ba13ef8bb03bd5ecb1f96ecb5863d674fcc9e714",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "staging/REVIEW-FAMILY-e000027-001/inputs.json": "67c704c0022d7e65811e313a2a580d165ccf49c20acb793598464665a324b769",
+    "batches/e000027-listening-001/assets.jsonl": "2ca68441247e6fb60a30a64213fe50a414627118b5e558af70949c7d33dc28e8",
+    "batches/e000027-reading-001/assets.jsonl": "ae9a472b6889dd5e7a5e3dd3a368035aeef1c1bc8da0c00a74312eed97fd42cc",
+    "batches/e000027-writing-001/assets.jsonl": "c93e31cb8a676605c3a28bbf9f87b6377d7bf9454d4cc576c4e145f7b84af359",
+    "batches/production-e000027/assets.jsonl": "71206928a4ff129d8f3f9e1deba8f19fc3563e7a582d2447b4b1ed70de0058e8",
+    "staging/REVIEW-FAMILY-e000027-001/inputs-family.json": "be350372aaf4e936e91740fefab89798ec21bee1cba87831311e35d97e67353f",
+    "staging/REVIEW-FAMILY-e000027-001/recheck-inputs.json": "301b305c7bfc62926395b59fa84d58607352fa3ac48ee1cae9cd853130f92f98",
+    "staging/REPAIR-WE-FAMILY-001/assets.jsonl": "d6abedca00af81156111b2b9e1b7ad883b298ae277b474b9f3a5593d5ea29d6e",
+    "staging/REVIEW-FAMILY-e000027-001/family-review.json": "156d2ae450562888e9d0ed8c4d5087d43c4c206f4586cd0b78903d8a43c2682f"
+  },
+  "entry_ids": [
+    "e000027"
+  ],
+  "sense_ids": [
+    "s000009"
+  ],
+  "pattern_ids": [
+    "p000015",
+    "p000016",
+    "p000017"
+  ],
+  "pronunciation_ids": [
+    "pr000007"
+  ],
+  "allocated_asset_ids": [
+    "a-000027-listening-001",
+    "a-000027-listening-002",
+    "a-000027-listening-003",
+    "a-000027-reading-001",
+    "a-000027-reading-002",
+    "a-000027-reading-003",
+    "a-000027-writing-001",
+    "a-000027-writing-002",
+    "a-000027-writing-003",
+    "a-000027-speaking-001",
+    "a-000027-speaking-002",
+    "a-000027-speaking-003",
+    "a-000027-introduction-001"
+  ],
+  "required_outputs": {
+    "recheck-family.json": 1,
+    "recheck-handoff.json": 1
+  },
+  "lexical_packet": "staging/REVIEW-FAMILY-e000027-001/recheck-inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 43946,
+      "line_text": "我們 我们 [wo3 men5] /we; us; ourselves/",
+      "line_sha256_utf8_without_newline": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and explicit asset-local contextual support; never historicalglosscache",
+  "grammar_prerequisites": [
+    "g-svo"
+  ],
+  "scaffold_rules": "Explicit local vocabulary/grammar, no presumed mastery. Context establishes group membership; neither inclusive nor exclusive listener membership is automatic. Only frozen patterns. New annotation has no global gloss cache.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REVIEW-FAMILY-e000027-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REVIEW-FAMILY-e000027-001/family-review.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REVIEW-FAMILY-e000027-001/recheck-handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Focused family recheck of one entirely new story and family; compare other12 unchanged records, bind all13 prospective revisions/hashes, assess whether former edge survives. Do not approve individual Mandarin or publication by this family review. No canonical edits.",
+  "worker_identity": "/root/review_family_e000027_001",
+  "state": "independent_review",
+  "reserved_id_fields": [],
+  "source_hashes": {
+    "batches/e000027-listening-001/assets.jsonl": "2ca68441247e6fb60a30a64213fe50a414627118b5e558af70949c7d33dc28e8",
+    "batches/e000027-reading-001/assets.jsonl": "ae9a472b6889dd5e7a5e3dd3a368035aeef1c1bc8da0c00a74312eed97fd42cc",
+    "batches/e000027-writing-001/assets.jsonl": "c93e31cb8a676605c3a28bbf9f87b6377d7bf9454d4cc576c4e145f7b84af359",
+    "batches/production-e000027/assets.jsonl": "71206928a4ff129d8f3f9e1deba8f19fc3563e7a582d2447b4b1ed70de0058e8"
+  },
+  "product_policy": "Initial quota is three assets of this modality per taught sense. Review each asset fully for sense, natural Mandarin, bilingual equivalence, contextual annotation/scaffolding, independent module use and genuine assessment. A quota or pending human approval never supplies semantic acceptance. Writing has exactly content and target-usage dimensions, each 0–2: absent required reason gives content 0, a thin/unclear stated reason can give 1; unrelated grammar is no third dimension. All generated dialogues/tasks are original teaching material; source evidence supports lexical use, not source endorsement.",
+  "review_method": "nonblinded_family_recheck",
+  "repair_round": 1,
+  "input_version_transition": {
+    "prior_assignment": "production/jobs/REVIEW-FAMILY-e000027-001.json",
+    "reason": "Known family edge17 added after prior audit; sequence0.4 adds primary-only diagnostic with unchanged default5; new story submitted for recheck. Original envelope and reports retained."
+  }
+}

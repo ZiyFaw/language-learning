@@ -1,0 +1,67 @@
+{
+  "job_id": "REVIEW-WE-FAMILY-REPAIR-001",
+  "worker_identity": "/root/review_we_family_repair_001",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "7fd54e2ca30f346a2d3d58db04e9eefb6b72cf9f4f53be3a1a5e62a5cbcb6f6a",
+  "reviewed_at": "2026-11-04T16:42:11.763487+00:00",
+  "review_type": "independent_linguistic_review",
+  "source_hashes": {
+    "staging/REVIEW-WE-FAMILY-REPAIR-001/phase-B-inputs.json": "1d08e887e8ef78473dfee430b335bbf2d16487ae23ca366efdf634321b11981d",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "staging/REPAIR-WE-FAMILY-001/assets.jsonl": "d6abedca00af81156111b2b9e1b7ad883b298ae277b474b9f3a5593d5ea29d6e",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/REVIEW-WE-FAMILY-REPAIR-001/answers_A.json": "54a30d2afe4abf041576f2370799d4b1e4dcf92ed40c639caee5a0f21ba31a11"
+  },
+  "phase_A_sha256": "54a30d2afe4abf041576f2370799d4b1e4dcf92ed40c639caee5a0f21ba31a11",
+  "review_path": "staging/REVIEW-WE-FAMILY-REPAIR-001/review.json",
+  "review_sha256": "6b5f812ec35130b8f42e846130ebe830958a51161b8e78547e765e517e45db67",
+  "assets": [
+    {
+      "asset_id": "a-000027-listening-002",
+      "revision": 2,
+      "content_sha256": "5bc8d143be397f84f100a2540ad573033558718d106e1d4c88e1c0cdaff6e31c",
+      "decision": "changes_required",
+      "finding_ids": [
+        "REVIEW-WE-FAMILY-REPAIR-001-annotation-01"
+      ]
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "REVIEW-WE-FAMILY-REPAIR-001-annotation-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000027-listening-002"
+      ],
+      "evidence": "不知道 at UTF-16 offsets [0,3) is tokenized as 不知 [0,2), entry e001456, plus 道 [2,3), entry e000321. Compact binding indices are 52 and 53. The author support table correctly gives 不=not and 知道=know, but neither corresponds to the emitted lexical segmentation. 道 is not a standalone lexical item in this realization.",
+      "next_action": "Add an asset-local segmentation override for this field with surface 不知道 and pieces [不, 知道], resolving each piece to its correct existing lexical entry or a contextual local gloss. Regenerate tokens, field supporting IDs, asset supporting/required-known IDs, frequency exceptions, and difficulty metrics so e001456 and e000321 do not survive solely because of this faulty split. Preserve the Chinese wording and answer C. Revalidate the new exact content hash and independently recheck the repaired annotation."
+    }
+  ],
+  "checks_actually_done": [
+    "blind_answer_comparison",
+    "all_chinese_and_english_equivalence",
+    "target_sense_and_frozen_pattern",
+    "necessary_target_contribution",
+    "three_question_policy_and_distractors",
+    "answer_evidence_and_turn_alignment",
+    "full_contextual_bindings",
+    "field_order_coverage_and_offsets",
+    "independent_module_scaffolds_and_grammar",
+    "speaker_naturalness_and_audio_notes",
+    "duration_estimate",
+    "provenance_and_scope",
+    "input_and_exact_content_integrity"
+  ],
+  "outputs": [
+    "staging/REVIEW-WE-FAMILY-REPAIR-001/answers_A.json",
+    "staging/REVIEW-WE-FAMILY-REPAIR-001/review.json",
+    "staging/REVIEW-WE-FAMILY-REPAIR-001/handoff.json"
+  ],
+  "human_approved": false,
+  "publication_approved": false,
+  "canonical_edits": false,
+  "remote_actions": false,
+  "audio_reviewed": false
+}

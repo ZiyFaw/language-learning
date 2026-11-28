@@ -1,0 +1,121 @@
+{
+  "job_id": "AUTH-e000012-listening-010",
+  "worker_identity": "/root/auth_e000012_listening_010",
+  "actual_assigned_model": "gpt-6.1-sol",
+  "produced_ids": [
+    "a-000012-listening-010",
+    "a-000012-listening-011",
+    "a-000012-listening-012"
+  ],
+  "produced_counts": {
+    "listening": 3,
+    "questions": 9
+  },
+  "outputs": [
+    "staging/AUTH-e000012-listening-010/assets.jsonl",
+    "staging/AUTH-e000012-listening-010/author-checks.json",
+    "staging/AUTH-e000012-listening-010/handoff.json"
+  ],
+  "output_sha256": {
+    "assets.jsonl": "0d6491e131e343bd7480c79e2d42876eb26c3d85012e9575f2598a0b24fc49cd",
+    "author-checks.json": "01febfb21ee50e1ae1db93c247a41f3c926fc7df8038c56647946d4978b813c0"
+  },
+  "input_integrity": {
+    "inputs.json_sha256": "67fc7db250651d50464f150a32002ccae88bc01dcd36520feacd3e21e5efe4cd",
+    "input_envelope_and_packet": "read only; not overwritten"
+  },
+  "scenarios_and_families": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "family_id": "f-000012-listening-010",
+      "task": "A short voice note asks a household member to find the missing physical jigsaw piece; identify its portrait content, bottom colour, and search location.",
+      "format": "single-speaker voice-note monologue",
+      "causal_structure": "Missing piece -> visual-content and colour description -> search in a specified box.",
+      "distinction": "Physical jigsaw completion, not photo sorting, illustration scale, or commissioning a decoration."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "family_id": "f-000012-listening-011",
+      "task": "Diagnose why a robot vacuum has paused and leave it paused while checking its location and battery state.",
+      "format": "three-turn household dialogue",
+      "causal_structure": "Paused appliance -> neutral spatial report of a person in front -> defer restart.",
+      "distinction": "Appliance obstruction diagnosis, not occupancy surveillance, seating, staffing, or a sound-source report."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "family_id": "f-000012-listening-012",
+      "task": "Confirm a newly received weighing scale works; distinguish body-weight testing from weighing luggage or food, report its reading, and locate the scale.",
+      "format": "short household dialogue",
+      "causal_structure": "New device test -> person on scale and numeric display -> confirm placement.",
+      "distinction": "Physical scale test and placement, not picture-scale editing, human-versus-automation help, or distributing/counting resources."
+    }
+  ],
+  "checks_performed": {
+    "allocated_ids_and_quantity": {
+      "result": "passed",
+      "ids": [
+        "a-000012-listening-010",
+        "a-000012-listening-011",
+        "a-000012-listening-012"
+      ],
+      "assets": 3,
+      "questions": 9
+    },
+    "draft_schema": {
+      "result": "passed",
+      "method": "jsonschema validation of a local in-memory schema copy with coordinator-derived tokens/support/difficulty/estimated_seconds/evidence_span removed from required lists; no canonical schema edited",
+      "full_schema_status": "pending coordinator assembly"
+    },
+    "bilingual_question_structure": {
+      "result": "passed",
+      "method": "Exactly three questions per asset; prompts, every A/B/C option and explanations have nonempty zh/en counterparts; one declared key references an option."
+    },
+    "evidence_quotes": {
+      "result": "passed",
+      "method": "Each of nine evidence_quote strings occurs exactly once in its own newline-joined canonical text."
+    },
+    "speaker_and_turn_consistency": {
+      "result": "passed",
+      "method": "Canonical text equals newline-joined turn texts and all turn speakers resolve to declared IDs."
+    },
+    "source_scope": {
+      "result": "checked",
+      "detail": "cedict-20261103 supports lexical target only. All situations, support glosses and questions are new editorial material."
+    },
+    "range_and_audio": {
+      "result": "passed",
+      "han_counts": {
+        "a-000012-listening-010": 46,
+        "a-000012-listening-011": 47,
+        "a-000012-listening-012": 45
+      },
+      "rate_han_per_minute": 180,
+      "audio_status": "not_produced",
+      "duration_status": "No actual duration measured; derived estimate is coordinator work."
+    },
+    "annotation_overrides": {
+      "result": "passed",
+      "method": "Every field path resolves, occurrence exists, and pieces concatenate exactly to the field-scoped surface; target-bearing strings are split only in their specified contexts."
+    },
+    "local_help_coverage": {
+      "result": "passed_for_author_proposed_segmentation",
+      "method": "Read-only longest-match coverage against asset-local gloss surfaces plus the unglossed target covered all Han characters in canonical text, instructions, scenario, prompts, options and post-answer explanations. This is not canonical annotation or acceptance.",
+      "cache_policy": "No scaffold-glosses manifest was read or copied. All supplied glosses were authored for these contexts; none of their surfaces contains 人."
+    },
+    "status_integrity": {
+      "result": "passed",
+      "detail": "All assets remain authored / mechanical pending / model review pending / human review pending / draft."
+    },
+    "tools_not_run": [
+      "tools/annotate.py main",
+      "tools/validate.py CLI",
+      "audio generation",
+      "canonical report generation"
+    ]
+  },
+  "target_masking_analysis_path": "staging/AUTH-e000012-listening-010/author-checks.json#/target_masking_all_preanswer_material",
+  "unresolved_issues": [],
+  "approval_claims": "None. Author checks are not mechanical acceptance, independent model review, human approval, or publication approval. Audio has not been produced.",
+  "exact_next_step": "Coordinator copies semantic assets into its assembly location, adds derived metadata and contextual annotations, resolves the supplied field-scoped boundary proposals, runs canonical checks, then gives a fresh reviewer all pre-answer material without keys/evidence/explanations for independent solutions before revealing keys. Check final family overlap against all modalities.",
+  "owned_write_scope": "Only staging/AUTH-e000012-listening-010/; no canonical/source/registry edits."
+}

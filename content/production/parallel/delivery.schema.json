@@ -1,0 +1,611 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Distributed content delivery v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "assignment_id",
+    "author_identity",
+    "status",
+    "dependencies",
+    "files",
+    "lexical_deltas",
+    "assets",
+    "annotations",
+    "family_links",
+    "reviews",
+    "lineage",
+    "mechanical_checks",
+    "sense_inventory",
+    "progress",
+    "blocked",
+    "remaining",
+    "restart",
+    "ownership",
+    "frozen_author_assignments",
+    "quantities",
+    "canonical_coverage",
+    "family_readiness"
+  ],
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "assignment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "incomplete",
+        "complete"
+      ]
+    },
+    "dependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/path"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/hash"
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "kind"
+        ],
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "kind": {
+            "enum": [
+              "lexical",
+              "asset",
+              "annotation",
+              "family",
+              "review",
+              "lineage",
+              "mechanical",
+              "evidence"
+            ]
+          }
+        }
+      }
+    },
+    "lexical_deltas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lexicon",
+        "senses",
+        "patterns",
+        "pronunciations"
+      ],
+      "properties": {
+        "lexicon": {
+          "$ref": "#/$defs/nullablePath"
+        },
+        "senses": {
+          "$ref": "#/$defs/nullablePath"
+        },
+        "patterns": {
+          "$ref": "#/$defs/nullablePath"
+        },
+        "pronunciations": {
+          "$ref": "#/$defs/nullablePath"
+        }
+      }
+    },
+    "assets": {
+      "$ref": "#/$defs/nullablePath"
+    },
+    "annotations": {
+      "$ref": "#/$defs/paths"
+    },
+    "family_links": {
+      "$ref": "#/$defs/nullablePath"
+    },
+    "reviews": {
+      "$ref": "#/$defs/paths"
+    },
+    "lineage": {
+      "$ref": "#/$defs/paths"
+    },
+    "mechanical_checks": {
+      "$ref": "#/$defs/paths"
+    },
+    "sense_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry_id",
+          "supported_sense_ids",
+          "taught_sense_ids",
+          "deferred_senses",
+          "finalized",
+          "source_evidence",
+          "review_evidence"
+        ],
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supported_sense_ids": {
+            "$ref": "#/$defs/ids"
+          },
+          "taught_sense_ids": {
+            "$ref": "#/$defs/ids"
+          },
+          "deferred_senses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "description",
+                "reason",
+                "sense_id",
+                "rarity"
+              ],
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sense_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rarity": {
+                  "const": "rare"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "finalized": {
+            "type": "boolean"
+          },
+          "source_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/path"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/hash"
+                }
+              }
+            }
+          },
+          "review_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/path"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/hash"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "authored",
+        "mechanically_valid",
+        "model_reviewed",
+        "accepted_draft",
+        "initial_primary_ready",
+        "full_reserve_ready"
+      ],
+      "properties": {
+        "required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "authored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mechanically_valid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_reviewed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted_draft": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial_primary_ready": {
+          "type": "boolean"
+        },
+        "full_reserve_ready": {
+          "type": "boolean"
+        }
+      }
+    },
+    "blocked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "finding",
+          "next_action",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "finding": {
+            "type": "string",
+            "minLength": 1
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          }
+        }
+      }
+    },
+    "remaining": {
+      "$ref": "#/$defs/strings"
+    },
+    "restart": {
+      "$ref": "#/$defs/strings"
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "release_commit",
+        "run_id",
+        "claim_commit",
+        "token_sha256"
+      ],
+      "properties": {
+        "release_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "claim_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "token_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "claim_release_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "frozen_author_assignments": {
+      "$ref": "#/$defs/paths"
+    },
+    "quantities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry_id",
+          "sense_id",
+          "type",
+          "required",
+          "authored",
+          "mechanically_valid",
+          "model_reviewed",
+          "accepted_draft",
+          "remaining"
+        ],
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sense_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "reading",
+              "listening",
+              "speaking",
+              "writing",
+              "introduction"
+            ]
+          },
+          "required": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "authored": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mechanically_valid": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "model_reviewed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted_draft": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "canonical_coverage": {
+      "const": 0
+    },
+    "family_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initial_primary",
+        "full_reserve"
+      ],
+      "properties": {
+        "initial_primary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "structurally_ready",
+            "ready"
+          ],
+          "properties": {
+            "structurally_ready": {
+              "type": "boolean"
+            },
+            "ready": {
+              "const": false
+            }
+          }
+        },
+        "full_reserve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "structurally_ready",
+            "ready"
+          ],
+          "properties": {
+            "structurally_ready": {
+              "type": "boolean"
+            },
+            "ready": {
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "asset_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "revision",
+          "content_sha256",
+          "assignment_path",
+          "assignment_sha256",
+          "source_path",
+          "source_sha256"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "assignment_path": {
+            "$ref": "#/$defs/path"
+          },
+          "assignment_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "source_path": {
+            "$ref": "#/$defs/path"
+          },
+          "source_sha256": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    },
+    "lexical_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "review_path",
+          "assignment_path",
+          "assignment_sha256"
+        ],
+        "properties": {
+          "review_path": {
+            "$ref": "#/$defs/path"
+          },
+          "assignment_path": {
+            "$ref": "#/$defs/path"
+          },
+          "assignment_sha256": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(/|$))(?!.*\\\\).+$"
+    },
+    "nullablePath": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/path"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/path"
+      }
+    },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "strings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "1.1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "asset_provenance",
+          "lexical_provenance"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "1.0"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "asset_provenance"
+              ]
+            },
+            {
+              "required": [
+                "lexical_provenance"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

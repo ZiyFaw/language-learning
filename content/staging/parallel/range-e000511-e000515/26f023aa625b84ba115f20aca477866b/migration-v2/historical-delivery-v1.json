@@ -1,0 +1,608 @@
+{
+  "version": "1.0",
+  "assignment_id": "range-e000511-e000515",
+  "author_identity": "26f023aa-coordinator-checkpoint-only-no-lesson-author",
+  "status": "incomplete",
+  "dependencies": {
+    "content/manifests/repository.json": "47c10c30e39699e89fccd22aff8fe72647e5011253a4fc3458c4d251291f195a",
+    "content/manifests/current-asset-inventory.jsonl": "26541ed4d769d4bbf08788da432cbd7340c244b7259bca6176c8b672957e86ed",
+    "content/manifests/entry-inventory.jsonl": "55f121976fdb2f2667c7848bbc2f08e6679d609d031e6696ef45ab0609c5bd8d",
+    "content/manifests/family-links.json": "c1230b0a7c3d0eeb1846253452815c2113bba8fd488ffc96f1ea0a3f6e5a80fb",
+    "content/manifests/scaffold-glosses.json": "87d65cbaec715acf5daad5cd47860e1e056613f610ccd96206baa1a9feb2bcf2",
+    "content/manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "content/manifests/remaining-batches.json": "fcf877d80316d254322877fabb4d1c1c1609bc97651d2745d695366b65130c13",
+    "content/manifests/artifact-checksums.json": "3499c0dc24ab1c52c2e89749c70de3c9819783532f0429fd84b3a83af21c9f98",
+    "content/manifests/id-registry.json": "02718a2e29c9118dc2b7349066c6fab9a54d628f9af8835da0543dc8c1c76515",
+    "content/manifests/assignments.json": "e68d6916751e5a5aef0781788af5e0c0e3f91b690e50dacf0d266032b36646da",
+    "content/manifests/scope.json": "0c6d72a233e1fdbea6f3861027ca5d90fadc6b3ec5e7e44043833b5dcc8c01f2",
+    "content/manifests/toolchain.json": "a1b07dacb21ba26cf918fedcef94c7bde0cefd0130903a03442dfc1f675bd290",
+    "content/manifests/specifications.json": "3197f8b97d79f11814b7e151853163183ed0428a1020c4d0bbf85f9f05f6d589",
+    "content/manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "content/data/hsk-mappings.jsonl": "9b90e458a3950741a674a8e3911d5e38ff4c2604955958965c977013c92af22d",
+    "content/data/pronunciations.jsonl": "5f1f079a037bba74f879670974ac7387b811f26a42ea94fbc326fb464f08cdc7",
+    "content/data/lexicon.jsonl": "b82534e2c89c8a15cd2a09b320d4306d0f8aded5219068d09611010cd6354d07",
+    "content/data/support-lexicon.jsonl": "ec5c61a7dcaad0537588d724f24bd9a6891f04717faec5df1a91a6c658432936",
+    "content/data/senses.jsonl": "20d0108fd70700f09a5cf2e1ad0ad45e4ef53f4e6ae8e0bf75bc3d3c448506b7",
+    "content/data/patterns.jsonl": "b3c59fc04e0c6e67b6aeb994a67f66a6e07c1ed409c529372e535709bce74389",
+    "content/data/content-families.jsonl": "cb524c9a9be6acb274274c3b5318f83a75e935a19bdb733b75c10f1fbdfc27c1",
+    "content/data/frequency.jsonl": "fc23bc0d3f321ae347888396e7713dc219f74401eb1d06e8829271abe486211a",
+    "content/data/exclusions.jsonl": "e3bab1d1111f25ea5eb4e35e815c17a229322f3903301ae5a25faff89b011f4c",
+    "content/data/expansion-10000.jsonl": "edf0fd59b8e69365fe8c4aff0b00b1cdd1da242d817eed2d08e617c2c0f75372",
+    "content/schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "content/schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "content/specifications/implementation.md": "96c1a2b27f198fc1b3d3e513bb082fd0748582b4dbcb27ec1186f70215055863",
+    "content/specifications/product.md": "3294d67697c6a11dfff2fa6291d56915d5f091d2c3b89e2519151da363680b22",
+    "content/tools/materialize.py": "d607285fe34a36c915b6f474c8d7712471bb1156502ffa061f7ed1880cbd9b4b",
+    "content/tools/batch_check.py": "76632bfce6d8b51f5f5175dd5d9a8e7375919dd19e0179c91bf54337f27602e0",
+    "content/tools/pack_repository.py": "3a512c05f6326a0e2d45e33066adbb5d1046ad99e6d9d397e33df98315bdb37e",
+    "content/tools/checkpoint.py": "c2d34edd16f79a1609ecb3b960ca7fee7e09241b9aab40525d80baf11fc3ae63",
+    "content/tools/test_annotation.py": "641c906ef874468ea35a39a33c6e827a2e30ef4e53ef66595f24a8888bbdd882",
+    "content/tools/production_packets.py": "4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+    "content/tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "content/tools/test_scope_policy.py": "afd496a885caf7d9e91342d706ff1dc37580c49118e6ff566543d9e64020fed3",
+    "content/tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "content/tools/test_context_glosses.py": "2c038d866b9f5bf1456fa8beb48fcbb11941aac566bf00db9bf6a1bc43a511d5",
+    "content/tools/test_field_coverage.py": "f388ca005e4436b68593798cb34587bf2c0e8db9d57bfc7de7467d56a5f5e85e",
+    "content/tools/test_batch_check.py": "ac0942f3db13c717efca7ac112bfe76a8f832af286f88e1f8a5981e483156122",
+    "content/tools/test_production_queue.py": "b8cec719fa40d11f1d1f5f771305025841530877998b8d106dba4a49ebb8d308",
+    "content/tools/test_primary_sequences.py": "9da2312814c9b39077c6fdc9eb828cfe089d896f91b1e8d70a24516aae82affa",
+    "content/tools/test_integration.py": "a069c881bdbe012840a05adcb0f5e2db234157b6096dad7586ca3978812697b2",
+    "content/tools/refresh_shards.py": "52ca4835e00c0477d3f99298cefbb1007c86fe1b1110ddb88632c77629d90b87",
+    "content/tools/test_validation.py": "0cf88837273e55edc9636b84629590cce4c2d2fe3528609a02792899e7e4fee5",
+    "content/tools/integrate_drafts.py": "910adcad1a46a983d5325b3eb621807f2dddc4bb3c8131508ae72bf841839f8f",
+    "content/tools/test_production_packets.py": "6db5e1b3a6aff863131dacd478f9203645de7c14839d9260076292f6e1777cc2",
+    "content/tools/annotate.py": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+    "content/tools/prepare_annotation_batch.py": "79670d8fe314415a9314306c1ec6f0d2e815be7dc0d19f0637605caf60371bb3",
+    "content/tools/make_assignment.py": "b09cd9a30f7e94b6f8018156f20d8379a0d10643633b1ecdd62e39bd2282d0c3",
+    "content/tools/merge_lexical_batch.py": "81a1b01eb4c69ea36adc0a3d4005504e681c19cc517229400e85b67baab3e8b1",
+    "content/tools/link_families.py": "bf0e6c1cf5bcb08a4c31e402c221530171ca499eab8c8b5d417c7d9f8d4add27",
+    "content/tools/import_lexicon.py": "33aedded1f8315f1d4b1f2cf4bf5d066a410137c84f2b5649e815e62340b93b6",
+    "content/tools/revision_integrate.py": "ebc6090bd583be093463877e0f87e64e479619600171ba57edff4e674470dd22",
+    "content/tools/test_reporting.py": "f136fc6ffabef820ab67c85ac3a5fabc90d734862d27247648f3d5fdfb54e29d",
+    "content/tools/validate_sequences.py": "c47442d6a44f94cc448141a0792df5f0860807f2d7dd8b111a3a2918c52ed433",
+    "content/tools/test_revision_integrate.py": "00529c11a865391963ecd854faa4ffbbcb8ecbd1ebd07ad5025ce7568c713433",
+    "content/tools/test_family_reservations.py": "84f6f1cfa7b430d790c8f7c53a5f2b19744d18e865085a9ead9cbee39f81bd1f",
+    "content/tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "content/tools/build_support.py": "97fc12edcaf2f75c2746eb25dd39d3f447fd659c6191c1ccffa57685214c5ebe",
+    "content/tools/export.py": "729fc4d5dd86a14bc95c9ceae08bd317da0d08c96a4d197f159cdecd8e0ac31d",
+    "content/tools/test_context_regressions.py": "3b490e9126fbbd78b27fefd9b143a8e004386a1d8470e1e6f7fa6a0950542610",
+    "content/research/spec-review.md": "ef68397ec716c6243c4d66eea28c361f5aec7d29305fd4f31073b9acadce7a20",
+    "content/research/spec-requirements.json": "c5dac83abbf87760c0ac994f17422315fe70616628884502b4ba1e1e117edb49",
+    "content/research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "content/research/lexical/selection.md": "01f8a7588d473f73d181c0ef96e75e84646bdd259b394fafb4cf5b31d703066a",
+    "content/research/lexical/source-records.json": "ad76d45132ddf2cef2a1d7dc7bbd0f8b6c62b865aba71c3c2d095a1a9ae53f9e",
+    "content/research/lexical/retrieve.py": "70b8b7fc5a0c6f06496b6aaf12f41775fb2afa3b2e4833a53cf23c3c6bef0d10",
+    "content/research/lexical/snapshot-manifest.json": "9768a3b9f656d2271ffb4af047c00c9d73f05c59b44b9a6c2e68027565af962b",
+    "content/research/lexical/batch-0001-evidence.json": "f37b22ae19c7977c8e9258e9ee128ef09b003b23fa39acb298cf003167afc295",
+    "content/research/frequency/selection.md": "c0581fad5c5e7d5a468dea7905f38df4cef789bbd20cabe7c306dae6aa4da6d4",
+    "content/research/frequency/source-records.json": "e7081ab51454ee09d521230f1f9c67530f7ca95760620db11f5920c13445a6cf",
+    "content/research/frequency/retrieve.py": "fdf921b004ef02c07e28b4d012f2d729d76df5bdca2a56b3c8ce9250be4b8da2",
+    "content/research/frequency/build_records.py": "d4c91ed7ecc5c1551475bac535f32fdf517a4b5012ec8a427fc04786c73fa526",
+    "content/research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "content/research/frequency/evidence/wordfreq-release.json": "ced62aa69c6bbfa57be9e8a11056272bb73ff02f38b8b73b5ccfee57599da835",
+    "content/research/frequency/evidence/wordfreq-3.1.1-LICENSE.txt": "262b51ebd3e7e29d3e5b82cb1fceefcf0a0db5627f119d4ad85157adfb6e16fe",
+    "content/research/frequency/evidence/subtlex-inspection.json": "e7c1726e45f7036c25042899babf2eb6998cfcf25e7ffbeb748fb0ef509a7818",
+    "content/batches/reusable/validation.json": "7e3095c15a497fcba3e97a40addb85e31445a5a2ae38f38963f264c81ac62db4",
+    "content/batches/reusable/validate.py": "8581e0616dc2fbf14da9c2ca7ea8a62ae70ce4b50880fa662c46fdc86d95bc2e",
+    "content/batches/reusable/reusable.json": "2991c5d715f32985e0e2bb107945ddf7c5f5a881e296283ee03471ec86659169",
+    "content/batches/reusable/build.py": "556d5538cf8f778a2850ae1dba5df011ed11f65d064b0f78777196dc4eac9632",
+    "content/batches/reusable/repair-v2.json": "0b1cf7d19fc4f609572e6975f1bbc5d8beac2d4be7be4a742a4ed6c54976fc4a",
+    "content/batches/reusable/repair_v2.py": "d78fd67aad84743284b6e4bd9e4489d558d9be7115e4baefb72c12f9a7178638",
+    "content/batches/reusable/handoff.md": "49c81ae442867e691369f56d383c1cbef0f2755e8aab8e0ae086841860cee065",
+    "content/batches/reusable/revisions/reusable-v1.json": "408fb8942dad019e11958cc210ba2c354bb06aab23a14973874df3b2d23c421d",
+    "content/requirements.txt": "dfa31f788ca545e58d6c959241d16ee0e2879250cddb513e167b55e742e30355",
+    "content/materialization.json": "8e220db163843178bed023b5c9483c665e83f5d38f13537034bbe78f9b972dc7",
+    "content/binary-materialization.json": "4eba7ef6f6a9a3f4b7a55a5a09d73d350b3d1ab3b4792abe213bda10b1712b6d",
+    "content/README.md": "19bfe59cb29b0ec688f9eccbcbaec1bdc256ba443451018566537a34e2034a85",
+    "content/integration/README.md": "a03486a111cc4a48954d9c67135549a2d8e89671cee7e9387e64d8ca7cd076fc",
+    "content/production/id-reservations.json": "03f29e2b63863909206e997ee1b8033f3c9538e357cfe1980f8551304fef035f",
+    "content/production/README.md": "d8f0427cdeb0c8bf6bd14666e041341ed704c1ed60cecb9400d1cd98fdb719fe",
+    "content/production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "content/production/packet-tooling.md": "8fc28e8b53d3d6061954566ebacdbb19317d77a8bcc700d90d2d5e914826203f",
+    "content/production/family-reservation-tooling.md": "af0cb0066302e302b0b5843aa8f416bed5979b30898db4352b872f5b89746978",
+    "content/production/throughput-assessment.md": "fb4ea54bd233d910b0b5e7ae1e3d687352e955956d3628511f9b82884bfacb99",
+    "content/production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "content/production/restart-state.json": "f2fc1e10262271f2fcb80db6a97a15f6d484c72caa8226e90f2f278d88395718",
+    "content/production/ledger.jsonl": "469f1ef8ae66b607ce4d535a1f6f7f79df5a33e306096151ca6a953be67f0a3e",
+    "content/production/reviews/model-acceptance.jsonl": "e205bfef5501e365730bd68641980c9f8a06f14afe6bbdc8212043019347e7f9",
+    "content/batches/productive-0001/assets.jsonl": "f48628e139ec0fdd132cfc5bd898cf26a66ab73458ce1fa8dff14de8583904e8",
+    "content/batches/e000027-writing-001/assets.jsonl": "c93e31cb8a676605c3a28bbf9f87b6377d7bf9454d4cc576c4e145f7b84af359",
+    "content/batches/e000027-listening-001/assets.jsonl": "f53bc6c6230d9e0ba8b570fc2c4da9476cc8f14e68114be1ac3230fe300f5a64",
+    "content/batches/production-e000027/assets.jsonl": "71206928a4ff129d8f3f9e1deba8f19fc3563e7a582d2447b4b1ed70de0058e8",
+    "content/batches/listening-0001/assets.jsonl": "5fdb6e49aafe4e0e8100531be7066b1802a0c28a7af4d30dddc96dd7a225aff8",
+    "content/batches/e000027-reading-001/assets.jsonl": "ae9a472b6889dd5e7a5e3dd3a368035aeef1c1bc8da0c00a74312eed97fd42cc",
+    "content/batches/reading-0001/assets.jsonl": "9664f358934b45d66168a9ce4fd35a8ca997305da5e9f93e5cb5cd023a123c4c",
+    "content/batches/production-e000012/assets.jsonl": "77011d2341494b1043670eefa52e2db93efa895c1f5598d69dd458d1e37009a7",
+    "content/reviews/model.jsonl": "576887b77aad4bbfae687cc9e3f46183b532ec0469c73e32b2dc6ce12a472ee2",
+    "content/production/frozen/LEX-0005-v2.json": "b4df62453ea8916a82ad6a1e88f60c374d92f8809eacb83301136e1b92ad9f5d",
+    "content/production/frozen/LEX-0004-v1.json": "d8efa5c04a4bf83226093a29b07a64475eba3056b9e47eebf69edba9798e4489",
+    "content/production/frozen/LEX-0005-v1.json": "6a78b577e3af5f831474d6e871dc8b19b7a735bd93a930b7deb8cb6d32d9951a",
+    "content/production/frozen/LEX-0006-v1.json": "c5c45a83754cda153083aba80c21ae265c0a69a259f3a5839fd7deee7dc5b08f",
+    "content/production/frozen/LEX-0006-v2.json": "cb6d63c88c6b46c556b4042bb0328d77bda5d94dd3a131c5a7c7500cf40c2d51",
+    "content/production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "content/production/frozen/LEX-0006-v3.json": "9251fdfb72446f504efbfd8d1ef05263991150eaed41e16130fb4ee0fa7ad034",
+    "content/production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "content/production/frozen/LEX-0002-v1.json": "ed2a0ab6eb404b9270d863ae1aabe12c189329ded8415af8a7d1335566856662",
+    "content/production/frozen/LEX-0007-v1.json": "9d7ff25465fe65a2d14a5b30b747a43f70a5127634cb017ea6857a43b6b470dc",
+    "content/production/frozen/LEX-0003-v1.json": "0ce639f84b388c7dd1d6432ea31c171b4c1c71a11970d031bfecc2424cacf913",
+    "content/staging/REVIEW-WE-LISTENING-002/review.json": "5c7f0a687a5e58a80cf34fcb7f535c4354a2eb8738ace49176bd0e4f68fa1b0e",
+    "content/staging/REVIEW-WE-READING-002/review.json": "770ebefa04f32a890b578baa45dfd3d63bb19ba8a1da6a4317bc1f98bc65eb1b",
+    "content/staging/REVIEW-WE-WRITING-002/review.json": "8065c1b3146ab1589e81a186e899083b15e670a1ff4fb3e867fabab238df6d6b",
+    "content/production/parallel/FORMAT.md": "087b1b322a503785bfa4037a3d0fe801ed24af63e6d363c5a43affde40af93bd",
+    "content/production/parallel/claims.py": "7dd61d6c71cd737c1b4c428b53c15cea40462f2d428ab2c7c7a5bad7fdc2a7ab",
+    "content/production/parallel/test_delivery.py": "fe42ed821419766a755883da81c2535665f0bc948a1802911a07eed4aa929b25",
+    "content/production/parallel/validation.json": "d82e667c772e053143b75f14917b660637474dd415125aeacd8a730d47fabe0e",
+    "content/production/parallel/README.md": "fce9be300214562a4db9f9ef9a69f55750d5e9b7001a664df49f0cfc92b6082c",
+    "content/production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "content/production/parallel/integrate.py": "d877847f10fd55418163a037eae272c40c85e6588acb949b935810b058950f6c",
+    "content/production/parallel/test_integrate.py": "1e9b9bd8cc4b16e20b4e8e2818b0916041bdb45578b854259d2a76d36774f368",
+    "content/production/parallel/test_claims.py": "fc49bdaf7533d8b60d2816e90fe6bbcbe1b37bebdaee57a33485acd597f67d7c",
+    "content/production/parallel/test_release.py": "da112d9c9c29425d51b16e37cadfc2ff06d9dfd2dd538114a92a4ebc31e529ed",
+    "content/production/parallel/assignments.json": "c5735347b1ee0bbf52b2432cba629bf394e751c352a2673456e4eae18097596b",
+    "content/production/parallel/smoke.py": "200f36db545213d5d5eb097d5c2b917cb0b7934a9a6071955c5f97fb73fd0e85",
+    "content/production/parallel/delivery.schema.json": "0acb6b81b91b6e101d23a785803e56879b056587ba41d7b3d2d0f21f407a5222",
+    "content/production/parallel/verify_release.py": "40b20d415a9e9f495cb4cb5fb0ab215df49103cae2ba5514108b37b97eabe230",
+    "content/production/parallel/publish_candidate.py": "1c800c6db6ce4c06d4c7321126a8f9440d2f8e6fd6488030b03aa757b6743c76",
+    "content/production/parallel/delivery.py": "d210c57cbbdcf285902e2ef6ccb11a3cf308a2f93bb5a35419de28d51f757dbf",
+    "content/production/parallel/INTEGRATION.md": "e50735a3f78ea457ef6813eaacc95e9b716f0577a448544e9b660f00ace1121b",
+    "content/production/parallel/inspection.json": "2b11629181b85f05aa360e4f157f3bd2ff342b994925068da2ccab3fb09836bd",
+    "content/production/parallel/test_publish_candidate.py": "7ba60fc13132fa62889dc4c3bdbcb928f28e640c6e1c8b2c79d77e434e3a0eb5",
+    "content/production/parallel/inputs/range-e000516-e000520.json": "315959062a7c6a80b6b6291ba3e1d81bd91711663aa2a0e74c9afc84c56b2357",
+    "content/production/parallel/inputs/range-e000521-e000525.json": "70d2f57fd97ffd6fb505532de846ce2684a08e50507766ebdd83abb899d56ebe",
+    "content/production/parallel/inputs/wave-e000028-e000036.json": "c554fc8175899a01c70f3dc951149c1f11a084b2c95a535562d71ae0ff5ac13b",
+    "content/production/parallel/inputs/range-e000511-e000515.json": "be06f535692c120fdc94c9ec518c1b929cb04ec13703f6a9ae82a80f0b27b7f3",
+    "content/production/parallel/inputs/range-e000506-e000510.json": "5bafd33b00cdf0e031792ac54bf8005b47f2e6ebebbb300191f6c09047f39b9b",
+    "content/production/parallel/inputs/range-e000501-e000505.json": "44255d5abe3ca0e5b034e2b2d78c2239c3e08ae1a27a009287ec2e995d21fa1b",
+    "content/production/parallel/validation/protocol-tests.log": "b151d2abcc63e2194b9491194e91c254b6ff97edd6b7861f93a6eea736f7709b",
+    "content/production/parallel/validation/existing-tests.log": "3a5989f84452bab755977baa0823f795559339a934107156844f398f94bcaa55",
+    "content/production/parallel/frozen/range-e000516-e000520.json": "ad92688835e42919871d71b7e323bdd959e2ed9ce596d5a92b0851109a7acbba",
+    "content/production/parallel/frozen/range-e000521-e000525.json": "1ae34c025fce18c87075349401c00c2064b3558e7a757f7112ae439cea50ce4b",
+    "content/production/parallel/frozen/wave-e000028-e000036.json": "5028e2f22c38759df20a0394ac1c627e17a59ee8fa971fd6fab585e6ca1b328c",
+    "content/production/parallel/frozen/range-e000511-e000515.json": "92d29a1f2b4d4f8744f2ce18cad48fbecb9ec9fabb2f9c5e80cecf3924a33e77",
+    "content/production/parallel/frozen/range-e000506-e000510.json": "7fa3655211b5d93d6e7bb498cb42b6ba276aa8e571c47903cffc28c7193468ab",
+    "content/production/parallel/frozen/range-e000501-e000505.json": "446f18d305e0913dedd3c8a212c95cbe237b6c7b1bd3aa4ae7baa92d166e9873",
+    "content/production/parallel/release.json": "1c8524c806b3b226f0e334ad70a2feb9b6caf8bac37ae3ada372844f8d50d259"
+  },
+  "files": [
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/HANDOFF.md",
+      "sha256": "ca5418a03eb3e315d7eb0d0af4fc18a38f3fff6342daef48ac1537c40eb3c77e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/assignment.json",
+      "sha256": "e39509ac2ad7f07df2e0026001d5ae71a1550c20607c00cf5d679a50b9b0a6fd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/development-examples.json",
+      "sha256": "e329879c8c653ab87cce02cad1ed7d9411882507bb3f70c72ed80d055e4021fe",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/evidence-checks.json",
+      "sha256": "1db9d5ad61bb594986fe6536dab0885fe576b7f32cc95a1b5db55c22f7e7cdd7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/freeze-proposal.json",
+      "sha256": "de291324abd11d6feb5b27f45dc10e21191dca1a8ac28a803417b8f98913c4fd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/handoff.json",
+      "sha256": "99467de65ab2006a6afad1dd14cf9c7e1ab6f6b82dfa89e1a8fbe8b08f2d1f8a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/inputs.json",
+      "sha256": "926880bb4dc18a0d2000c7c638e3fdddc5d5445f6f918f08a09a4d6ae34e9f1b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl",
+      "sha256": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl",
+      "sha256": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl",
+      "sha256": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl",
+      "sha256": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/assignment.json",
+      "sha256": "f536cea2fc4602a6f2452358f9616a284bc4b9d0326c946a0834bc7952d5cc5f",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/development-examples.json",
+      "sha256": "e329879c8c653ab87cce02cad1ed7d9411882507bb3f70c72ed80d055e4021fe",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/evidence-checks.json",
+      "sha256": "bcbb79baa3a5d48a14e333f79d8ed216200b9d9cfa90bcafd56ea5e0d8d654a6",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/freeze-proposal.json",
+      "sha256": "d6fdfa670be4cd0e9037ccafee567b6664d68e329b5330ef7a67a108826534df",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/handoff.json",
+      "sha256": "aee89db1995b2b5445d89f506bec54465ce9e33a00d42b35a5b1ed31024b21e3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/inputs.json",
+      "sha256": "abd773ca55da65c4b99f7e8d21c51793a6a51fc5210b08f31606ffe52386e4c5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/lexicon.jsonl",
+      "sha256": "a1ea5d5eaf63d00686dc95722d26769c8ff302b9e356b0515b981d96c8085fed",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/patterns.jsonl",
+      "sha256": "868c26b351ea20d4449cac0a6f86267f8236a60159678368a8b534128cd30ac5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/pronunciations.jsonl",
+      "sha256": "297b6a492bdd5b3edfb29c4afd2efd0da08bd06dfd4c9b125b8afe3385935a93",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/senses.jsonl",
+      "sha256": "5e01bd74fed0e46c272c798984ff0dfddba35ebb4c0084d3333a1649afae8125",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/assignment.json",
+      "sha256": "725650804c27aa6a9d8ea364a2ecdaba9be8887eeca0ca44c6f803269984acd3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/handoff.json",
+      "sha256": "f326c8f1c48942052636b45f22a072b81121779036a921385ca922795083f415",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/inputs.json",
+      "sha256": "312e3f11926b0ff362140917cfff79228998aa07f65cba46a93e081510c27930",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/review.json",
+      "sha256": "c0fb5adc5c427a6d1b05142a35ec59a6cba5b899b4d6d93732eae737f5477a09",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-513-26f023aa/assignment.json",
+      "sha256": "97448ae785f9320eb35e4f449b367646ef7e798a7f31fa0bec511f4e3be6a9c4",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-513-26f023aa/handoff.json",
+      "sha256": "bdf7efa0480c6dfdbbc46e39df84279557ff6c122ce3798a52545c959ada9459",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-513-26f023aa/inputs.json",
+      "sha256": "fa97f5332b0e29bec2690792e345c9fb258e1833fd9176313585aaa5eb74a3dc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-513-26f023aa/review.json",
+      "sha256": "e4c294e3c9c0adc8105504d8af2009d6507ed948cda9ffeaf0a4761665f61b66",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/TOOL-DELIVERY-26f023aa/assignment.json",
+      "sha256": "98f9b59f399647bf5228628e4621e40aa67acb659ebb2de69aa356e9919ee0d7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/TOOL-DELIVERY-26f023aa/findings.md",
+      "sha256": "b1d7d454d354af7f8a1ab4b1cca3acb32ef294748489c02707b2d89a773bb304",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/TOOL-DELIVERY-26f023aa/handoff.json",
+      "sha256": "222bba7867629a8990cd7ae8df0927a52c127e1f497bcc4d64258af1aa20fae3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/TOOL-DELIVERY-26f023aa/inputs.json",
+      "sha256": "b7485adbb35bf33b13d2dff9d87b0f0e4d2eea2c9270e2b57279f396a5f67bb4",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/TOOL-DELIVERY-26f023aa/regression.py",
+      "sha256": "3f58772efd4df251783e36392fb0c435877226eec945848cf468b4addcc73559",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/checkpoint.json",
+      "sha256": "17311cca331ef3806884b3f128368fd0d70426c8de4f1eae076d098b973bb6a3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/family-readiness.json",
+      "sha256": "31127865ffa5c778c64d0ca08e918959ce52d5291be3bf3697d9e248985fdc68",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/id-usage.json",
+      "sha256": "2188d413181984027def21ef5f526457d23a2fe727e4b352e18f127e225ca3f1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/ledger.json",
+      "sha256": "ffd7850044d29284a18ca2df2e48e3bf1fde322a11b3d214449fba94fc794705",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/local-evidence-checks.json",
+      "sha256": "f2736bd074349327dddc0a5e829f48c7566e294f059a613e29d4d9818711c6a8",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/ownership-final.json",
+      "sha256": "fa5492b86b420259721c86a44d43289aa6d826adfcaf3ee4c93abb28addb5924",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/startup/application-pin-verification.json",
+      "sha256": "57c4738647923bf6f5e2c3aa672cc67989dc897d22e8993ca81fea1c10492f02",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/startup/existing-tests.log",
+      "sha256": "157c07392d0ea641555d4edcdac663ac2d8df85525ee70ea40851bb86b3528c7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/startup/inspection.json",
+      "sha256": "e94e178112164c263f85a2d5ce4a62ff146ac00b1da894ba66f30d5c57be9d83",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/startup/lexical-evidence-preflight.json",
+      "sha256": "e223cfcf0020f0e9a7d38f184ce66de0bcdf69df0e43b2162eb5b7cefe9c2f47",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/startup/ownership-working.json",
+      "sha256": "238ba96388825698242091bd94b9b27818e13434635eaf17791b80aec4858e3b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/startup/protocol-tests.log",
+      "sha256": "4eed038b636d14219b151d935939422533a844ad84e81a837a7a5fb89c30cd18",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/startup/required-files-read-index.json",
+      "sha256": "2ccc0b74f9b3560e3b10bfe1e8027571238f2411663c42639c5f60fc36698155",
+      "kind": "evidence"
+    }
+  ],
+  "lexical_deltas": {
+    "lexicon": null,
+    "senses": null,
+    "patterns": null,
+    "pronunciations": null
+  },
+  "assets": null,
+  "annotations": [],
+  "family_links": null,
+  "reviews": [],
+  "lineage": [],
+  "mechanical_checks": [],
+  "sense_inventory": [
+    {
+      "entry_id": "e000511",
+      "supported_sense_ids": [],
+      "taught_sense_ids": [],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/production/parallel/inputs/range-e000511-e000515.json",
+          "sha256": "be06f535692c120fdc94c9ec518c1b929cb04ec13703f6a9ae82a80f0b27b7f3"
+        },
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/checkpoint.json",
+          "sha256": "17311cca331ef3806884b3f128368fd0d70426c8de4f1eae076d098b973bb6a3"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/review.json",
+          "sha256": "c0fb5adc5c427a6d1b05142a35ec59a6cba5b899b4d6d93732eae737f5477a09"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000512",
+      "supported_sense_ids": [],
+      "taught_sense_ids": [],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/production/parallel/inputs/range-e000511-e000515.json",
+          "sha256": "be06f535692c120fdc94c9ec518c1b929cb04ec13703f6a9ae82a80f0b27b7f3"
+        },
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/checkpoint.json",
+          "sha256": "17311cca331ef3806884b3f128368fd0d70426c8de4f1eae076d098b973bb6a3"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/review.json",
+          "sha256": "c0fb5adc5c427a6d1b05142a35ec59a6cba5b899b4d6d93732eae737f5477a09"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000513",
+      "supported_sense_ids": [],
+      "taught_sense_ids": [],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/production/parallel/inputs/range-e000511-e000515.json",
+          "sha256": "be06f535692c120fdc94c9ec518c1b929cb04ec13703f6a9ae82a80f0b27b7f3"
+        },
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/checkpoint.json",
+          "sha256": "17311cca331ef3806884b3f128368fd0d70426c8de4f1eae076d098b973bb6a3"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-513-26f023aa/review.json",
+          "sha256": "e4c294e3c9c0adc8105504d8af2009d6507ed948cda9ffeaf0a4761665f61b66"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000514",
+      "supported_sense_ids": [],
+      "taught_sense_ids": [],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/production/parallel/inputs/range-e000511-e000515.json",
+          "sha256": "be06f535692c120fdc94c9ec518c1b929cb04ec13703f6a9ae82a80f0b27b7f3"
+        },
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/checkpoint.json",
+          "sha256": "17311cca331ef3806884b3f128368fd0d70426c8de4f1eae076d098b973bb6a3"
+        }
+      ],
+      "review_evidence": []
+    },
+    {
+      "entry_id": "e000515",
+      "supported_sense_ids": [],
+      "taught_sense_ids": [],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/production/parallel/inputs/range-e000511-e000515.json",
+          "sha256": "be06f535692c120fdc94c9ec518c1b929cb04ec13703f6a9ae82a80f0b27b7f3"
+        },
+        {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/checkpoint.json",
+          "sha256": "17311cca331ef3806884b3f128368fd0d70426c8de4f1eae076d098b973bb6a3"
+        }
+      ],
+      "review_evidence": []
+    }
+  ],
+  "progress": {
+    "required": 0,
+    "authored": 0,
+    "mechanically_valid": 0,
+    "model_reviewed": 0,
+    "accepted_draft": 0,
+    "initial_primary_ready": false,
+    "full_reserve_ready": false
+  },
+  "blocked": [
+    {
+      "id": "D-1",
+      "severity": "blocking",
+      "finding": "Pinned delivery allows only one author_identity across all frozen jobs, conflicting with truthful distinct bounded workers.",
+      "next_action": "Integration owner: version and review per-asset actual-author identity/independence amendment with migration and positive/negative tests; no local validator edits."
+    },
+    {
+      "id": "D-2",
+      "severity": "blocking",
+      "finding": "Prescribed review helper emits staging/<job_id> paths that cannot bind as new payload inside the only owned nested delivery prefix. Manual same-format assembly is structurally possible but no documented conforming substitute preserves the prescribed original helper packets.",
+      "next_action": "Integration owner: demonstrate a conforming workflow or issue a versioned packet output-prefix/ownership migration and test real prepare/reveal/review/import end to end."
+    },
+    {
+      "id": "e000511",
+      "severity": "major",
+      "finding": "Accept the common standalone book noun and its limited constructions for draft planning. All five proposed source senses have defensible bilingual definitions and all source glosses are accounted for. Retain the selected letter/document/write meanings, but their whole-word versus bound-element assessment boundary remains unresolved (R511512-BOUND-TARGET). Accept the specialist title deferral. This accepted book subset does not finalize the full entry.",
+      "next_action": "After central protocol resolution, preserve old lexical IDs, resolve review findings and freeze the whole selected common inventory before bounded authoring; complete all modality quotas."
+    },
+    {
+      "id": "e000512",
+      "severity": "major",
+      "finding": "Accept additive 亦 as a formal/literary written adverb in subject + 亦 + predicate with a clear additive context. The one pinned headword sense is accounted for. p001002 is valid companion idiom evidence but excluded from accepted target patterns pending R511512-IDIOM-TARGET. This narrow draft decision does not finalize every proposed pattern or publication readiness.",
+      "next_action": "After central protocol resolution, preserve old lexical IDs, resolve review findings and freeze the whole selected common inventory before bounded authoring; complete all modality quotas."
+    },
+    {
+      "id": "e000513",
+      "severity": "major",
+      "finding": "Accept the six selected source-backed semantic groups and all seven constrained patterns as a limited lexical draft subset. All English/Chinese definitions and reading-specific traditional mappings are acceptable within declared scope. Separation/category are morpheme recognition only. Literary/dialect/surname deferrals are accepted; bie4 usage remains blocked. The inventory is complete as a source disposition ledger, while whole-entry pedagogical finalization and production remain unresolved.",
+      "next_action": "After central protocol resolution, preserve old lexical IDs, resolve review findings and freeze the whole selected common inventory before bounded authoring; complete all modality quotas."
+    },
+    {
+      "id": "e000514",
+      "severity": "major",
+      "finding": "First cohort incomplete and shared delivery protocol blocked; second cohort not opened.",
+      "next_action": "After central protocol resolution, preserve old lexical IDs, resolve review findings and freeze the whole selected common inventory before bounded authoring; complete all modality quotas."
+    },
+    {
+      "id": "e000515",
+      "severity": "major",
+      "finding": "First cohort incomplete and shared delivery protocol blocked; second cohort not opened.",
+      "next_action": "After central protocol resolution, preserve old lexical IDs, resolve review findings and freeze the whole selected common inventory before bounded authoring; complete all modality quotas."
+    }
+  ],
+  "remaining": [
+    "At least 65 written assets remain: 15 each listening/reading/speaking/writing, 5 introductions. Exact total unresolved until all common senses and patterns are adjudicated.",
+    "All five entry inventories remain unfinalized; 16 proposed source senses are preserved as research evidence, not imported records.",
+    "Resolve D-1/D-2 centrally and lexical review findings; then freeze and author first cohort before second cohort."
+  ],
+  "restart": [
+    "Read HANDOFF.md, checkpoint.json, ledger.json, both exact lexical reviews, and TOOL-DELIVERY-26f023aa/findings.md in this run directory.",
+    "Run: /tmp/mandarin-511-venv/bin/python content/production/parallel/delivery.py content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/delivery --repo .",
+    "Run: /tmp/mandarin-511-venv/bin/python content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/TOOL-DELIVERY-26f023aa/regression.py",
+    "Integration owner must resolve D-1/D-2 in a reviewed versioned amendment or demonstrate a documented conforming workflow. Keep original release and historical hashes; do not silently switch this assignment.",
+    "Fetch and inspect current ownership. This run is released only when ownership-final.json confirms it. Start a new unique run/isolated checkout under the explicitly authorized amended protocol; preserve prior proposed IDs and exact evidence. Never reclaim by elapsed time or overwrite another owner.",
+    "Reconcile the reviewed first cohort and its assessment-boundary findings, then complete its initial written bank before opening e000514/e000515. New lesson assets require mechanical checks, fresh independent review and exact-revision acceptance."
+  ],
+  "ownership": {
+    "release_id": "mandarin-parallel-20261105-v1",
+    "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+    "run_id": "26f023aa625b84ba115f20aca477866b",
+    "claim_commit": "3871fb44ecae4e2af59cf33d32d52aa7b757560b",
+    "token_sha256": "61539b869cb9dda124d65809efa181d5cfe35e4728d6e81fa0f66a2aedb6ea6f"
+  },
+  "frozen_author_assignments": [],
+  "quantities": [],
+  "canonical_coverage": 0,
+  "family_readiness": {
+    "initial_primary": {
+      "structurally_ready": false,
+      "ready": false
+    },
+    "full_reserve": {
+      "structurally_ready": false,
+      "ready": false
+    }
+  }
+}

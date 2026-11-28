@@ -1,0 +1,322 @@
+{
+  "job_id": "REVIEW-LEX-0005",
+  "author_job": "LEX-0005",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "revision": 1,
+  "decision": "changes_required",
+  "review_kind": "independent_lexical_review",
+  "human_approval": null,
+  "procedural_independence": {
+    "author_conversation_read": false,
+    "author_handoff_read": false,
+    "held_out_material_read": false,
+    "additional_agents_used": false,
+    "canonical_files_edited": false,
+    "reviewed_complete_output_files": [
+      "staging/LEX-0005/lexicon.jsonl",
+      "staging/LEX-0005/senses.jsonl",
+      "staging/LEX-0005/patterns.jsonl",
+      "staging/LEX-0005/pronunciations.jsonl",
+      "staging/LEX-0005/freeze-proposal.json"
+    ],
+    "other_read_scope": [
+      "own job envelope and inputs",
+      "relevant contract",
+      "source manifest cedict metadata and hashes only",
+      "pinned dictionary reconstructed and filtered to exact simplified headword 在"
+    ],
+    "human_review_required_for_draft_freeze": false,
+    "scope_note": "No receptive blind solve is involved. This review is a model judgment of bounded draft lexical objectives, not publication or human approval."
+  },
+  "reviewed_outputs": [
+    {
+      "path": "staging/LEX-0005/lexicon.jsonl",
+      "sha256": "349e4c275942a84f1e0ab5857398117d55cd881bda6fd0e30fa928219384be62",
+      "matches_job_envelope": true,
+      "records": [
+        {
+          "id": "e000007",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "path": "staging/LEX-0005/senses.jsonl",
+      "sha256": "0067447fde9b71b51a8fb98c4900559b1eb2d8038ac450a79295b2247b8c556d",
+      "matches_job_envelope": true,
+      "records": [
+        {
+          "id": "s000046",
+          "revision": 1
+        },
+        {
+          "id": "s000047",
+          "revision": 1
+        },
+        {
+          "id": "s000048",
+          "revision": 1
+        },
+        {
+          "id": "s000049",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "path": "staging/LEX-0005/patterns.jsonl",
+      "sha256": "1abc69c4e1d00ec5f699c24fc93dad284df9adca85846dfcf236491b953ebc0c",
+      "matches_job_envelope": true,
+      "records": [
+        {
+          "id": "p000081",
+          "revision": 1
+        },
+        {
+          "id": "p000082",
+          "revision": 1
+        },
+        {
+          "id": "p000083",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "path": "staging/LEX-0005/pronunciations.jsonl",
+      "sha256": "652a06c178b519fd75233c5d672a364e6c9b4d962df9c9592369b7f383e8596f",
+      "matches_job_envelope": true,
+      "records": [
+        {
+          "id": "pr000025",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "path": "staging/LEX-0005/freeze-proposal.json",
+      "sha256": "6a799b569e2768d4e370e9fbb04c55b19b5cd28fc80883c81c0f7dbde31aa4d2",
+      "matches_job_envelope": true,
+      "records": []
+    }
+  ],
+  "input_verification": {
+    "all_envelope_input_hashes_match": true,
+    "hashes": {
+      "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "staging/LEX-0005/lexicon.jsonl": "349e4c275942a84f1e0ab5857398117d55cd881bda6fd0e30fa928219384be62",
+      "staging/LEX-0005/senses.jsonl": "0067447fde9b71b51a8fb98c4900559b1eb2d8038ac450a79295b2247b8c556d",
+      "staging/LEX-0005/patterns.jsonl": "1abc69c4e1d00ec5f699c24fc93dad284df9adca85846dfcf236491b953ebc0c",
+      "staging/LEX-0005/pronunciations.jsonl": "652a06c178b519fd75233c5d672a364e6c9b4d962df9c9592369b7f383e8596f",
+      "staging/LEX-0005/freeze-proposal.json": "6a799b569e2768d4e370e9fbb04c55b19b5cd28fc80883c81c0f7dbde31aa4d2",
+      "staging/REVIEW-LEX-0005/inputs.json": "90a3ea61071e56d0eaefd76c1782f78bc8b4edb53874e423c335c44eeed87923"
+    },
+    "all_output_json_parses": true,
+    "all_record_evidence_fields_match_exact_row": true
+  },
+  "source_verification": {
+    "source_id": "cedict-20261103",
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "verified_against_reconstructed_pinned_snapshot": true,
+    "exact_simplified_headword_row_count": 1,
+    "source_line": 24937,
+    "source_row": "在 在 [zai4] /to exist; to be alive/(of sb or sth) to be (located) at/(used before a verb to indicate an action in progress)/",
+    "row_sha256": "1c83a403896edd3465bebe29054e0151287c071200e18d502792775d3048a4b2",
+    "row_hash_basis": "UTF-8 bytes without newline"
+  },
+  "entry_decisions": [
+    {
+      "entry_id": "e000007",
+      "revision": 1,
+      "decision": "changes_required",
+      "supported_identity": "在 is an exact dictionary headword, traditional and simplified identical; one citation reading zai4. No homograph or variant established.",
+      "reason": "Location and progressive objectives are supported for bounded drafting. The locative sense must own both predicate and adjunct patterns rather than counting two syntactic roles as two taught senses.",
+      "finding_ids": [
+        "RL5-01"
+      ],
+      "full_inventory_frozen": false
+    }
+  ],
+  "sense_decisions": [
+    {
+      "sense_id": "s000046",
+      "revision": 1,
+      "decision": "changes_required",
+      "semantic_readiness": "supported_for_draft",
+      "pattern_ids": [
+        "p000081"
+      ],
+      "reason": "The located-at meaning and predicate illustration are sound. Broaden the sense definition beyond predicate-only wording to cover the shared location relation, and attach p000082.",
+      "required_repair": "Retain s000046 as the single taught location sense; include p000081 and p000082 and state that predicate versus adjunct is a construction distinction.",
+      "finding_ids": [
+        "RL5-01"
+      ]
+    },
+    {
+      "sense_id": "s000047",
+      "revision": 1,
+      "decision": "changes_required",
+      "semantic_readiness": "supported_as_construction_of_s000046",
+      "pattern_ids": [
+        "p000082"
+      ],
+      "reason": "Location of an action is an ordinary editorial constructional realization of the same supported location meaning. A separate preposition/coverb analysis does not establish a second semantic sense.",
+      "required_repair": "Move p000082 to s000046 and remove s000047 from the active taught sense count; retain its stable allocation/audit history as a superseded/non-counting record using coordinator-supported conventions. Do not recycle its ID.",
+      "finding_ids": [
+        "RL5-01"
+      ]
+    },
+    {
+      "sense_id": "s000048",
+      "revision": 1,
+      "decision": "frozen_for_draft",
+      "semantic_readiness": "supported_for_bounded_affirmative_dynamic_action_objective",
+      "pattern_ids": [
+        "p000083"
+      ],
+      "reason": "The dictionary explicitly establishes preverbal use marking an action in progress. Marker terminology and simple dynamic-action scope are reviewed editorial analysis; the draft correctly excludes unrestricted tense/aspect and verb-selection claims.",
+      "scope_limits": [
+        "simple affirmative dynamic action clauses",
+        "target progressive grammar explicitly explained in each module",
+        "no inference about negation, particles, duration, all verb classes or contextual pronunciation"
+      ]
+    },
+    {
+      "sense_id": "s000049",
+      "revision": 1,
+      "decision": "blocked",
+      "curriculum_disposition": "deferred_non_authorable",
+      "semantic_readiness": "source_gloss_accounted_for_but_teaching_distribution_unresolved",
+      "pattern_ids": [],
+      "reason": "Exist/alive is explicitly retrieved; retaining it as one deferred gloss family is justified. No ready teaching construction is proposed.",
+      "required_repair": "No repair needed to retain deferred status. A separately scoped contextual/editorial adjudication is needed only if this objective is selected for future teaching."
+    }
+  ],
+  "pattern_decisions": [
+    {
+      "pattern_id": "p000081",
+      "revision": 1,
+      "sense_id": "s000046",
+      "decision": "frozen_for_draft",
+      "reason": "[subject] + 在 + [location], illustrated by 我在家。, is a valid bounded affirmative realization of the supported locative meaning. The locative-verb label and example are editorial and are labeled accordingly.",
+      "integration_condition": "Retain this pattern unchanged in substance under the repaired single location sense."
+    },
+    {
+      "pattern_id": "p000082",
+      "revision": 1,
+      "sense_id": "s000047",
+      "decision": "changes_required",
+      "linguistic_readiness": "frozen_for_draft",
+      "reason": "[subject] + 在 + [location] + [action VP], illustrated by 我在家吃饭。, is sound. Its current sense_id creates a second taught sense for one locative meaning.",
+      "required_repair": "Reparent to s000046; revise evidence_scope links to the shared locative sense. No new dictionary POS tag, new lexical evidence, or new grammar ID is necessary to accept this bounded editorial template.",
+      "finding_ids": [
+        "RL5-01"
+      ]
+    },
+    {
+      "pattern_id": "p000083",
+      "revision": 1,
+      "sense_id": "s000048",
+      "decision": "frozen_for_draft",
+      "reason": "[subject] + 在 + [action VP], illustrated by 我在吃饭。, directly realizes the explicit ongoing-action gloss with appropriate bounded editorial restrictions. Absence of a registered progressive grammar ID is declared and does not block explicitly teaching the target.",
+      "scope_limits": [
+        "simple affirmative dynamic action only",
+        "explain progressive construction independently; g-svo is scaffolded rather than presumed mastered"
+      ]
+    }
+  ],
+  "pronunciation_decisions": [
+    {
+      "pronunciation_id": "pr000025",
+      "revision": 1,
+      "decision": "frozen_for_draft",
+      "reason": "zai4 is exact retrieved citation pinyin; zài is the correct standard diacritic conversion. Citation and contextual speech are correctly separated.",
+      "contextual_pronunciation_frozen": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "RL5-01",
+      "severity": "major",
+      "affected_ids": [
+        "e000007",
+        "s000046",
+        "s000047",
+        "p000082"
+      ],
+      "evidence": "staging/LEX-0005/senses.jsonl: s000046 and s000047 both have curriculum_status=taught_draft, separate POS/objective_kind values and separate pattern ownership; both cite the identical located-at gloss. lexicon.jsonl acknowledges that they are two location objectives sharing one meaning, while freeze-proposal.json lists both as sense_id objectives.",
+      "finding": "The prose correctly distinguishes one semantic cluster from two constructions, but the active taught sense inventory still persists the two constructions as separate taught senses. No separate semantic contrast beyond predicate versus adjunct function is identified.",
+      "next_action": "Keep one active location sense s000046 with patterns p000081 and p000082; broaden its sense wording. Preserve the allocated s000047 audit trail without counting it as another taught lexical sense. Update lexicon sense links, pronunciation sense links and freeze proposal/accounting consistently. Increment changed record revisions and rehash changed outputs before targeted review.",
+      "requires_new_external_evidence": false,
+      "human_approval_required": false
+    }
+  ],
+  "gloss_dispositions": [
+    {
+      "source_gloss": "to exist; to be alive",
+      "current_ids": [
+        "s000049"
+      ],
+      "disposition": "deferred, not authorable; keep semicolon family grouped"
+    },
+    {
+      "source_gloss": "(of sb or sth) to be (located) at",
+      "current_ids": [
+        "s000046",
+        "s000047"
+      ],
+      "disposition": "one meaning, two valid patterns; inventory repair required"
+    },
+    {
+      "source_gloss": "(used before a verb to indicate an action in progress)",
+      "current_ids": [
+        "s000048"
+      ],
+      "disposition": "bounded progressive objective frozen for draft"
+    }
+  ],
+  "other_adjudications": {
+    "source_vs_editorial": "Retrieved glosses and citation reading are faithfully separated from POS classifications, construction templates, illustrations, neutral-use proposals and qualitative teaching priority. Ordinary locative grammar can be editorially reviewed without retrieving a dictionary POS tag.",
+    "commonness": "Form-level frequency is preserved as aggregate form ranking; no measured sense frequency or HSK mapping is inferred. The source wordfreq values themselves were not independently re-derived in this bounded dictionary review.",
+    "identity_and_qualified_forms": "The dictionary headword supports a lexical entry for 在, not arbitrary compounds or strings containing its character. 在+place and 在+VP are constructions, not additional independent lexical headwords. No bound-only form or qualified variant is newly promoted.",
+    "scaffolding": "All three pattern illustrations declare support glosses and reject implicit learner mastery. 吃饭 is treated as an action VP with glossed components in an original illustration; this review does not establish corpus token boundaries or verify the external support-entry registry IDs, which are outside the permitted read scope.",
+    "grammar": "Location target g-location-zai and scaffolded g-svo are explicit. Progressive target is declared without fabricating an ID. Deferred grammar extensions do not block the supported minimal affirmative templates.",
+    "inventory": "One exact headword row and all three gloss fields are accounted for. This is a partial Mandarin curriculum inventory, not exhaustive senses or constructions.",
+    "human_and_publication": "human_review=pending and publication=draft are compatible with model-reviewed draft readiness. No human approval is asserted or required by this review."
+  },
+  "recommended_repairs": [
+    {
+      "finding_id": "RL5-01",
+      "priority": "before_location_inventory_freeze",
+      "files": [
+        "staging/LEX-0005/lexicon.jsonl",
+        "staging/LEX-0005/senses.jsonl",
+        "staging/LEX-0005/patterns.jsonl",
+        "staging/LEX-0005/pronunciations.jsonl",
+        "staging/LEX-0005/freeze-proposal.json"
+      ],
+      "instructions": "Consolidate location sense ownership, preserve stable IDs/audit history, update references and counts, and increment changed revisions. Preserve accepted pattern wording and pronunciation. Return changed hashes plus retained output hashes for targeted structural verification."
+    }
+  ],
+  "freeze_recommendation": {
+    "current_batch": "changes_required",
+    "can_freeze_now": [
+      "s000048",
+      "p000081",
+      "p000083",
+      "pr000025"
+    ],
+    "after_structural_repair": [
+      "s000046 with p000081 and p000082"
+    ],
+    "retain_deferred": [
+      "s000049"
+    ],
+    "do_not_count_as_distinct_taught_sense": [
+      "s000047"
+    ],
+    "note": "frozen_for_draft is this independent review decision for bounded content, not a canonical write or publication. Location sense inventory needs structural repair; the adjunct syntax itself is accepted."
+  }
+}

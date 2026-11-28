@@ -1,0 +1,195 @@
+{
+  "job_id": "REVIEW-WE-LISTENING-002",
+  "reviewer_identity": "/root/review_we_listening_002",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "f6e4442837e305ebec972b8be583e9fca0d1a0ab535a3d33ed606ac09d8ddadc",
+  "review_type": "independent_linguistic_review",
+  "independent": true,
+  "reviewed_at": "2026-11-04T16:11:27.908079Z",
+  "source_hashes": {
+    "staging/AUTH-e000027-listening-001/assets.jsonl": "13625b05ea9000f009ef86c13bae5c38e483b606f8cbcbfca8de71bd2cc58c95",
+    "staging/REVIEW-WE-LISTENING-002/inputs.json": "d47b01a6463a5f93196951204653f8f614d5ac4729882466c584895cd487aa08",
+    "staging/REVIEW-WE-LISTENING-002/phase-B-inputs.json": "8632437ab46b3a0a07226496df31b9d6a041a90559cd63c13fb7218d565f94d6",
+    "staging/REVIEW-WE-LISTENING-002/keys_B.json": "e74293a716865bab0333e6e1bd21a46b68a270d5357104733a814930b381da1a",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/production_queue.py": "77e33afb98b7b3f9dee8562ceac8cb2e70dea368276d03b5c966429d04c97ac5"
+  },
+  "phase_A_sha256": "7050e3ad054086d501999c5a87c8f4e3043be8596f28d1d1b6ff5dd2f1787edd",
+  "phase_A_comparison": {
+    "assets": 3,
+    "answers": 9,
+    "matched": 9,
+    "changed_answers": 0
+  },
+  "assets": [
+    {
+      "asset_id": "a-000027-listening-001",
+      "revision": 1,
+      "content_sha256": "651ff40186fa204162d51d4de6f0b125a92a989d95d01fb83baeb4f68c293ddf",
+      "decision": "accepted_draft",
+      "findings": [],
+      "checks": [
+        {
+          "check": "revision_and_content_hash",
+          "result": "passed",
+          "detail": "Source revision and canonical JSON SHA-256, excluding only top-level status/review_refs, match Phase A and Phase B pins."
+        },
+        {
+          "check": "blind_answers_against_revealed_keys",
+          "result": "passed",
+          "detail": "All three persisted Phase A answers agree with the revealed source/compact keys; Phase A file is unchanged."
+        },
+        {
+          "check": "chinese_and_bilingual_assessment",
+          "result": "passed",
+          "detail": "Reviewed every Chinese script, instruction, scenario, prompt, option and explanation together with its English counterpart; keys are uniquely supported in context. Non-target time/location distractors are ordinary alternatives; the target question contrasts a speaker-inclusive group with singular or different-group alternatives."
+        },
+        {
+          "check": "target_dependence_and_frozen_scope",
+          "result": "passed",
+          "detail": "q1 requires the speaker-inclusive plural or possessive target meaning; masking the target removes the group information. q2/q3 are accurately marked non-target-dependent. No exact membership or listener inclusion is inferred. Subject/object/explicit 的 use follows the respective frozen pattern."
+        },
+        {
+          "check": "annotation_projection_and_offsets",
+          "result": "passed",
+          "detail": "All 18 compact field orders match full source token surface/entry_id/gloss/status projections; token offsets, exact evidence spans, and newline-joined turns were checked."
+        },
+        {
+          "check": "grammar_and_local_support",
+          "result": "passed",
+          "detail": "Reviewed declared grammar prerequisites, asset-local grammar exceptions, local support glosses and contextual token bindings. Prerequisites/support must be taught or verified before serving; foundation membership is not learner mastery."
+        },
+        {
+          "check": "pronunciation_and_duration_scope",
+          "result": "passed",
+          "detail": "Neutral-tone men and context-sensitive wo3 notes agree with the frozen citation scope. Han counts and round(Han/3,2) estimates match; audio remains not_produced and no acoustic or measured-duration claim was tested."
+        }
+      ],
+      "observations": [
+        "Blind answers B/A/C. 不在 is correctly assembled as 不 + 在 in negated location; 另一个人 is correctly 另 + 一 + 个 + 人. Local 维修 = repair; maintenance is appropriate for the drill-repair scenario. Possessive/relative modifier 的 in the answer phrases has the explicit local modifier gloss."
+      ]
+    },
+    {
+      "asset_id": "a-000027-listening-002",
+      "revision": 1,
+      "content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+      "decision": "accepted_draft",
+      "findings": [],
+      "checks": [
+        {
+          "check": "revision_and_content_hash",
+          "result": "passed",
+          "detail": "Source revision and canonical JSON SHA-256, excluding only top-level status/review_refs, match Phase A and Phase B pins."
+        },
+        {
+          "check": "blind_answers_against_revealed_keys",
+          "result": "passed",
+          "detail": "All three persisted Phase A answers agree with the revealed source/compact keys; Phase A file is unchanged."
+        },
+        {
+          "check": "chinese_and_bilingual_assessment",
+          "result": "passed",
+          "detail": "Reviewed every Chinese script, instruction, scenario, prompt, option and explanation together with its English counterpart; keys are uniquely supported in context. Non-target time/location distractors are ordinary alternatives; the target question contrasts a speaker-inclusive group with singular or different-group alternatives."
+        },
+        {
+          "check": "target_dependence_and_frozen_scope",
+          "result": "passed",
+          "detail": "q1 requires the speaker-inclusive plural or possessive target meaning; masking the target removes the group information. q2/q3 are accurately marked non-target-dependent. No exact membership or listener inclusion is inferred. Subject/object/explicit 的 use follows the respective frozen pattern."
+        },
+        {
+          "check": "annotation_projection_and_offsets",
+          "result": "passed",
+          "detail": "All 18 compact field orders match full source token surface/entry_id/gloss/status projections; token offsets, exact evidence spans, and newline-joined turns were checked."
+        },
+        {
+          "check": "grammar_and_local_support",
+          "result": "passed",
+          "detail": "Reviewed declared grammar prerequisites, asset-local grammar exceptions, local support glosses and contextual token bindings. Prerequisites/support must be taught or verified before serving; foundation membership is not learner mastery."
+        },
+        {
+          "check": "pronunciation_and_duration_scope",
+          "result": "passed",
+          "detail": "Neutral-tone men and context-sensitive wo3 notes agree with the frozen citation scope. Han counts and round(Han/3,2) estimates match; audio remains not_produced and no acoustic or measured-duration claim was tested."
+        }
+      ],
+      "observations": [
+        "Blind answers C/B/A. 等 takes a person/group object here, and 我们 refers to the answering organizer and one or more others. 另一个人 is correctly 另 + 一 + 个 + 人. The local first-floor/ground-floor and recording/after-recording support fits the dialogue."
+      ]
+    },
+    {
+      "asset_id": "a-000027-listening-003",
+      "revision": 1,
+      "content_sha256": "18fe1ac2d5b27f5f4b88180f54b557a3cdce6128456e84b5e5c26b6fc752c07f",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "WE-LISTENING-002-F01",
+          "severity": "major",
+          "path": "/tokens/36",
+          "related_paths": [
+            "/text",
+            "/supporting_entry_ids",
+            "/required_known_vocabulary",
+            "/frequency_support_exceptions"
+          ],
+          "evidence": {
+            "token_id": "a-000027-listening-003-t37",
+            "surface": "先进",
+            "start": 53,
+            "end": 55,
+            "entry_id": "e001105",
+            "context": "孩子先进教室",
+            "compact_binding_path": "/records/2/bindings/29"
+          },
+          "explanation": "Here 先 is a sequencing adverb and 进 is the verb enter: the children enter the classroom first. The single lexical binding 先进/e001105 instead denotes advanced/progressive, so it supplies the wrong vocabulary unit and propagates a spurious required-known entry. The separately supplied local glosses 先 = first and 进 = enter do not correct this bound token.",
+          "repair": "Add a contextual annotation override at text occurrence 1 of 先进 with pieces [先,进]; bind each piece to the correct entry or local gloss, explicitly support the sequencing adverb construction, and regenerate tokens and all derived support/difficulty metadata. Remove the spurious 先进/e001105 prerequisite, recompute the content hash and revision as required, and submit the repaired revision for independent review."
+        }
+      ],
+      "checks": [
+        {
+          "check": "revision_and_content_hash",
+          "result": "passed",
+          "detail": "Source revision and canonical JSON SHA-256, excluding only top-level status/review_refs, match Phase A and Phase B pins."
+        },
+        {
+          "check": "blind_answers_against_revealed_keys",
+          "result": "passed",
+          "detail": "All three persisted Phase A answers agree with the revealed source/compact keys; Phase A file is unchanged."
+        },
+        {
+          "check": "chinese_and_bilingual_assessment",
+          "result": "passed",
+          "detail": "Reviewed every Chinese script, instruction, scenario, prompt, option and explanation together with its English counterpart; keys are uniquely supported in context. Non-target time/location distractors are ordinary alternatives; the target question contrasts a speaker-inclusive group with singular or different-group alternatives."
+        },
+        {
+          "check": "target_dependence_and_frozen_scope",
+          "result": "passed",
+          "detail": "q1 requires the speaker-inclusive plural or possessive target meaning; masking the target removes the group information. q2/q3 are accurately marked non-target-dependent. No exact membership or listener inclusion is inferred. Subject/object/explicit 的 use follows the respective frozen pattern."
+        },
+        {
+          "check": "annotation_projection_and_offsets",
+          "result": "passed",
+          "detail": "All 18 compact field orders match full source token surface/entry_id/gloss/status projections; token offsets, exact evidence spans, and newline-joined turns were checked."
+        },
+        {
+          "check": "grammar_and_local_support",
+          "result": "failed",
+          "detail": "十点开始 is correctly 十 + 点 + 开始, and the explicit 我们 + 的 ownership target is sound. However 孩子先进教室 is incorrectly bound as lexical 先进 rather than 先 + 进; see WE-LISTENING-002-F01."
+        },
+        {
+          "check": "pronunciation_and_duration_scope",
+          "result": "passed",
+          "detail": "Neutral-tone men and context-sensitive wo3 notes agree with the frozen citation scope. Han counts and round(Han/3,2) estimates match; audio remains not_produced and no acoustic or measured-duration claim was tested."
+        }
+      ],
+      "observations": [
+        "Blind answers B/C/A. The possessive answer describes group association/ownership without fixing every listener as an owner. The underlying announcement is natural Mandarin; the assessment keys do not change because of the token-binding defect."
+      ]
+    }
+  ],
+  "human_approved": false,
+  "publication_approved": false
+}

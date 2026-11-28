@@ -1,0 +1,176 @@
+{
+  "job_id": "AUTH-e000027-speaking-001",
+  "phase": "same-batch pre-review assembly correction 1",
+  "source_sha256": "644b53dd4780a8d2616c9dc698ba6d27372ffbb884c35c539c55d0debeb159cf",
+  "output_sha256": "9ac8a4e3e8ef71aca57c7ffb825b695bdbb52fb1fca46425cb531b32383e159a",
+  "changes": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "surface": "一句话",
+      "pieces": [
+        "一",
+        "句",
+        "话"
+      ],
+      "reason": "Literal one + sentence classifier + utterance in an instruction to say one sentence; not an idiomatic whole-expression reading.",
+      "local_support": {
+        "一": "one",
+        "句": "classifier for sentences",
+        "话": "utterance"
+      }
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "surface": "一句话",
+      "pieces": [
+        "一",
+        "句",
+        "话"
+      ],
+      "reason": "Literal one + sentence classifier + utterance in an instruction to say one sentence; not an idiomatic whole-expression reading.",
+      "local_support": {
+        "一": "one",
+        "句": "classifier for sentences",
+        "话": "utterance"
+      }
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "surface": "一句话",
+      "pieces": [
+        "一",
+        "句",
+        "话"
+      ],
+      "reason": "Literal one + sentence classifier + utterance in an instruction to say one sentence; not an idiomatic whole-expression reading.",
+      "local_support": {
+        "一": "one",
+        "句": "classifier for sentences",
+        "话": "utterance"
+      }
+    },
+    {
+      "asset_id": "a-000027-speaking-001",
+      "field_path": [
+        "payload",
+        "roles",
+        "assistant",
+        "zh"
+      ],
+      "surface": "另一位",
+      "pieces": [
+        "另",
+        "一",
+        "位"
+      ],
+      "reason": "Literal other + one + person classifier identifies the listening classmate; do not treat 另一 as an unresolved standalone selection.",
+      "local_support": {
+        "另": "other",
+        "一": "one",
+        "位": "polite classifier for a person"
+      }
+    },
+    {
+      "asset_id": "a-000027-speaking-001",
+      "field_path": [
+        "payload",
+        "roles",
+        "assistant",
+        "zh"
+      ],
+      "surface": "一个新安排",
+      "pieces": [
+        "一个",
+        "新",
+        "安排"
+      ],
+      "reason": "One new plan: 新 modifies 安排. Do not select the coincidental proper-name-like longest match 新安 across this boundary.",
+      "local_support": {
+        "一个": "one; classifier expression in instructions",
+        "新": "new",
+        "安排": "plan/arrangement"
+      }
+    },
+    {
+      "asset_id": "a-000027-speaking-001",
+      "field_path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "surface": "作主语",
+      "pieces": [
+        "作",
+        "主语"
+      ],
+      "reason": "Serve as the clause subject. Do not select 作主 meaning decide or take charge; 主语 is the grammatical noun subject.",
+      "local_support": {
+        "作": "serve as",
+        "主语": "subject of a clause"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "frozen_source_hash_and_backup",
+      "result": "passed",
+      "detail": "Working source and preserved backup matched the supplied SHA-256 before editing."
+    },
+    {
+      "check": "exact_allocated_records",
+      "result": "passed",
+      "detail": "Three allocated records only."
+    },
+    {
+      "check": "six_local_boundary_proposals",
+      "result": "passed",
+      "detail": "Three instruction fixes, two role-field fixes and one goal-field fix address all five finding entries."
+    },
+    {
+      "check": "all_other_fields_unchanged",
+      "result": "passed",
+      "detail": "Chinese and English prose, cards, models, scores/closing policy, glosses, lineage, status and cached derived fields remain byte-value equivalent. Only scoped override lists changed."
+    },
+    {
+      "check": "revision_one_and_pending_review",
+      "result": "passed",
+      "detail": "Pre-review assembly correction retains revision 1 and review pending."
+    },
+    {
+      "check": "all_scoped_overrides_resolve_without_overlap",
+      "result": "passed",
+      "detail": "Existing and new overrides resolve to exact fields/occurrences, concatenate correctly and do not overlap. No offsets are stored."
+    },
+    {
+      "check": "neutral_component_support_present",
+      "result": "passed",
+      "detail": "Every chosen component already has an appropriate asset-local contextual gloss; no false dictionary compound gloss was added."
+    },
+    {
+      "check": "protected_inputs_and_backup_unchanged",
+      "result": "passed",
+      "detail": "Original lexical packet, repair inputs, repair assignment and pre-repair backup retain their original hashes."
+    }
+  ],
+  "not_run": [
+    "annotate.py",
+    "validate.py",
+    "Independent model review",
+    "Human review"
+  ],
+  "annotation_warning": "Cached derived annotation arrays were retained unchanged solely for coordinator rebuild. They still describe pre-repair token choices until root reruns annotation; no success is claimed for unresolved-token removal.",
+  "unresolved_issues": [],
+  "next_step": "Root reannotates all Chinese fields using the six new local boundary decisions, reruns mechanical validation, and routes the first independent review."
+}

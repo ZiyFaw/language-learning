@@ -1,0 +1,149 @@
+{
+  "job_id": "REVIEW-LEX-0002",
+  "batch_id": "REVIEW-LEX-0002",
+  "role": "independent_lexical_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "staging/LEX-0002/lexicon.jsonl": "a1996bcd87643ba0c05b86688d96d38ace850c7deb66bd5785b6fbf38a5a43a4",
+    "staging/LEX-0002/senses.jsonl": "fda70fc58ba5f56e8ba54408196b73dfae7cb44e245ca552375cf110b2133996",
+    "staging/LEX-0002/patterns.jsonl": "cd81539a6c06400b7c38c957b0d54dc97caf450b21d0945e87880655f0a855b9",
+    "staging/LEX-0002/pronunciations.jsonl": "770cbdbcdd493bf3f711d7da7e140c425532197510155713d1efa11b377bbb3e",
+    "staging/LEX-0002/freeze-proposal.json": "d62bd760a11a8d1f744e81c0f6c3f2492e9eff54a265a39abe8a7e905146f0fb",
+    "staging/REVIEW-LEX-0002/inputs.json": "9edd482a662cc09eed07b5269d89acc6c4acd84ac8ef4119b3d994cb23a90448"
+  },
+  "entry_ids": [
+    "e000012",
+    "e000015",
+    "e000027"
+  ],
+  "sense_ids": [
+    "s000006",
+    "s000007",
+    "s000008",
+    "s000009",
+    "s000010",
+    "s000011",
+    "s000012",
+    "s000013",
+    "s000014",
+    "s000015"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010",
+    "p000011",
+    "p000012",
+    "p000013",
+    "p000014",
+    "p000015",
+    "p000016",
+    "p000017",
+    "p000018",
+    "p000019",
+    "p000020",
+    "p000021",
+    "p000022",
+    "p000023",
+    "p000024",
+    "p000025",
+    "p000026",
+    "p000027",
+    "p000028"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/REVIEW-LEX-0002/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000012",
+      "rows": [
+        {
+          "traditional": "人",
+          "simplified": "人",
+          "pinyin_numbered": "ren2",
+          "glosses": [
+            "person; people",
+            "CL:個|个[ge4],位[wei4],名[ming2]"
+          ],
+          "source_line": 5664,
+          "source_row": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+          "row_sha256": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000015",
+      "rows": [
+        {
+          "traditional": "他",
+          "simplified": "他",
+          "pinyin_numbered": "ta1",
+          "glosses": [
+            "(third-person singular) (since the early 20th century, usu. male) he; him; his",
+            "(bound form) other; another; some other (as in 他日[ta1 ri4] and 他人[ta1 ren2])"
+          ],
+          "source_line": 6190,
+          "source_row": "他 他 [ta1] /(third-person singular) (since the early 20th century, usu. male) he; him; his/(bound form) other; another; some other (as in 他日[ta1 ri4] and 他人[ta1 ren2])/",
+          "row_sha256": "d6572b2e9fde1df72b032786a20fa23fad7901b5dda4cbc27baf9d721a445259"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000027",
+      "rows": [
+        {
+          "traditional": "我們",
+          "simplified": "我们",
+          "pinyin_numbered": "wo3 men5",
+          "glosses": [
+            "we; us; ourselves"
+          ],
+          "source_line": 43946,
+          "source_row": "我們 我们 [wo3 men5] /we; us; ourselves/",
+          "row_sha256": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REVIEW-LEX-0002/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REVIEW-LEX-0002/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REVIEW-LEX-0002/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Independently review another worker's lexical batch LEX-0002. Read only its complete bounded output files listed in input packet, original exact source rows and relevant contract; no author conversation. Check identity, pronunciation, sense vs pattern boundaries, commonness vs source-listed, every row disposition, editorial assumptions, qualified forms, conservative eligibility and freeze readiness. Confirm corpus character versus lexical word/construction distinctions. Bound forms cannot automatically be taught as independent words. Do not require human approval to freeze supported draft objectives. Do not approve unsupported claims. Verify source evidence and exact output hashes; return review.json with per-entry/sense decision frozen_for_draft or changes_required/blocked, exact findings and repairs, hashes of reviewed outputs, procedural independence and no human approval. Write only owned staging and handoff.json. No canonical changes, no agents. This is lexical review, no receptive blind solve is involved.",
+  "worker_identity": "/root/review_lex_0002",
+  "state": "independent_review"
+}

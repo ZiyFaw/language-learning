@@ -1,0 +1,22 @@
+{
+  "job_id": "REVIEW-WE-READING-002",
+  "worker_identity": "/root/review_we_reading_002",
+  "phase": "A_complete_awaiting_coordinator_key_reveal",
+  "outputs": {
+    "answers_A.json": {
+      "sha256": "1e4e65a4dc785961c823481f183f8b0b7380a927b2d90f381cf43f23429f68dd",
+      "assets": 3,
+      "answers": 9
+    }
+  },
+  "checks": {
+    "blind_packet_sha256_matches_envelope": true,
+    "asset_ids_revisions_and_content_hashes_copied_from_packet": true,
+    "question_ids_and_option_ids_valid": true,
+    "answers_json_parses": true
+  },
+  "assessment_notes": "All nine answers are unique among the supplied choices. Each asset has one target-dependent question (q1); q2 and q3 assess other passage details. Exact membership beyond the writer and at least one other person is not assumed. Two minor wording/context concerns are recorded for reading-002; neither changes an answer.",
+  "phase_A_scope": "Read only the complete job envelope and blind input packet. No source assets, keys, sibling reviews, author/repair outputs, or held-out material opened. Full annotation and scaffold review requires Phase B assets.",
+  "approval_claim": null,
+  "next_step": "Stop; await coordinator key reveal and Phase B instructions."
+}

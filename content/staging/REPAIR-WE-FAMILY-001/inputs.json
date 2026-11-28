@@ -1,0 +1,616 @@
+{
+  "predecessor": {
+    "id": "a-000027-listening-002",
+    "revision": 1,
+    "dataset_version": "zh-Hans-en-3000-0.1.0",
+    "type": "listening",
+    "entry_id": "e000027",
+    "sense_id": "s000009",
+    "pattern_ids": [
+      "p000016"
+    ],
+    "content_family_id": "f-000027-listening-002",
+    "source_refs": [
+      "cedict-20261103"
+    ],
+    "text": "明天的社区节目几点录音？\n下午两点。记者在门口等我们，请先去一楼。\n好，我带照片。录音以后，照片放在哪里？\n放在桌上，节目明天晚上播出。",
+    "instructions": {
+      "zh": "请听对话，选择每题的正确答案。",
+      "en": "Listen and choose the correct answer for each question."
+    },
+    "payload": {
+      "scenario": {
+        "zh": "社区电台录音安排。",
+        "en": "Arranging a recording for a community radio program."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "记者等谁？",
+            "en": "Who is the reporter waiting for?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "只有记者",
+                "en": "Only the reporter"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "只有回答问题的人",
+                "en": "Only the person answering"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "回答问题的人和至少另一个人",
+                "en": "The person answering and at least one other person"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "“我们”是“等”的对象，包括回答问题的人和至少另一个人。",
+            "en": "The object pronoun refers to the organizer who answers and at least one other person. It does not identify every member."
+          },
+          "evidence_quote": "记者在门口等我们",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 18,
+            "end": 26
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "录音几点开始？",
+            "en": "What time does recording begin?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "上午十点",
+                "en": "Ten in the morning"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "下午两点",
+                "en": "Two in the afternoon"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "晚上九点",
+                "en": "Nine in the evening"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "回答是“下午两点”。",
+            "en": "The answer gives two in the afternoon."
+          },
+          "evidence_quote": "下午两点。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 13,
+            "end": 18
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "录音以后，照片放在哪里？",
+            "en": "Where should the photos go after recording?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "桌上",
+                "en": "On the table"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "一楼门口",
+                "en": "At the entrance on the first floor"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "蓝色箱子里",
+                "en": "In a blue box"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "最后回答说“放在桌上”。",
+            "en": "The final reply says to put them on the table."
+          },
+          "evidence_quote": "放在桌上",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 54,
+            "end": 58
+          }
+        }
+      ],
+      "speakers": [
+        {
+          "id": "participant",
+          "role": "A participant asking about tomorrow’s recording."
+        },
+        {
+          "id": "organizer",
+          "role": "A recording organizer answering; other group members are not named."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "participant",
+          "text": "明天的社区节目几点录音？"
+        },
+        {
+          "speaker": "organizer",
+          "text": "下午两点。记者在门口等我们，请先去一楼。"
+        },
+        {
+          "speaker": "participant",
+          "text": "好，我带照片。录音以后，照片放在哪里？"
+        },
+        {
+          "speaker": "organizer",
+          "text": "放在桌上，节目明天晚上播出。"
+        }
+      ],
+      "delivery_notes": [
+        "Use distinct natural conversational voices where there are two speakers.",
+        "Read at about 180 Han characters per minute; pause naturally between turns and sentences. Duration is an estimate only.",
+        "Do not add a translation, named group members, or a spoken paraphrase of the target before the questions."
+      ],
+      "pronunciation_notes": [
+        "Citation 我们 is wǒmen / wo3 men5; men is neutral tone. Contextual realization is not a measured acoustic claim.",
+        "Read connected speech naturally; do not mechanically prescribe a full dipping third tone in every context."
+      ],
+      "rate_han_per_minute": 180,
+      "audio_status": "not_produced",
+      "named_entities": [],
+      "grammar_exceptions": [
+        {
+          "construction": "event + 以后",
+          "explanation": "录音以后 means after recording.",
+          "scaffold_status": "explicit asset-local scaffold before practice"
+        },
+        {
+          "construction": "locative modifier before verb",
+          "explanation": "在门口等 means wait at the entrance; the person waited for follows 等.",
+          "scaffold_status": "explicit asset-local scaffold before practice"
+        }
+      ],
+      "authoring_provenance": {
+        "target_evidence": "Frozen CC-CEDICT lexical evidence supports the target core only; all scene content is original fictional development material.",
+        "target_masking_check": "Without the target pronoun, no separately stated sole pair or group synonym supplies the first-person plural answer.",
+        "listener_membership": "Do not infer addressee inclusion solely from 我们; no question requires identifying unnamed other members.",
+        "scaffolding": "All local glosses and grammar supports are editorial and require review; keys and explanations are post-answer material."
+      },
+      "author_support_glosses": [
+        {
+          "surface": "请",
+          "gloss": "please"
+        },
+        {
+          "surface": "听",
+          "gloss": "listen"
+        },
+        {
+          "surface": "对话",
+          "gloss": "conversation"
+        },
+        {
+          "surface": "选择",
+          "gloss": "choose"
+        },
+        {
+          "surface": "每",
+          "gloss": "each"
+        },
+        {
+          "surface": "题",
+          "gloss": "question"
+        },
+        {
+          "surface": "的",
+          "gloss": "links a possessor or modifier to a noun"
+        },
+        {
+          "surface": "正确",
+          "gloss": "correct"
+        },
+        {
+          "surface": "答案",
+          "gloss": "answer"
+        },
+        {
+          "surface": "我",
+          "gloss": "I; the current speaker"
+        },
+        {
+          "surface": "是",
+          "gloss": "be"
+        },
+        {
+          "surface": "和",
+          "gloss": "and"
+        },
+        {
+          "surface": "人",
+          "gloss": "person"
+        },
+        {
+          "surface": "至少",
+          "gloss": "at least"
+        },
+        {
+          "surface": "另",
+          "gloss": "another"
+        },
+        {
+          "surface": "一",
+          "gloss": "one"
+        },
+        {
+          "surface": "个",
+          "gloss": "counter for people or things"
+        },
+        {
+          "surface": "包括",
+          "gloss": "include"
+        },
+        {
+          "surface": "只",
+          "gloss": "only"
+        },
+        {
+          "surface": "谁",
+          "gloss": "who"
+        },
+        {
+          "surface": "哪",
+          "gloss": "which"
+        },
+        {
+          "surface": "哪里",
+          "gloss": "where"
+        },
+        {
+          "surface": "在",
+          "gloss": "at; located at"
+        },
+        {
+          "surface": "放",
+          "gloss": "put; be placed"
+        },
+        {
+          "surface": "里",
+          "gloss": "inside"
+        },
+        {
+          "surface": "上",
+          "gloss": "on"
+        },
+        {
+          "surface": "好",
+          "gloss": "okay"
+        },
+        {
+          "surface": "明天",
+          "gloss": "tomorrow"
+        },
+        {
+          "surface": "上午",
+          "gloss": "morning"
+        },
+        {
+          "surface": "下午",
+          "gloss": "afternoon"
+        },
+        {
+          "surface": "晚上",
+          "gloss": "evening"
+        },
+        {
+          "surface": "点",
+          "gloss": "o’clock"
+        },
+        {
+          "surface": "九",
+          "gloss": "nine"
+        },
+        {
+          "surface": "十",
+          "gloss": "ten"
+        },
+        {
+          "surface": "两",
+          "gloss": "two"
+        },
+        {
+          "surface": "先",
+          "gloss": "first"
+        },
+        {
+          "surface": "请先",
+          "gloss": "please first"
+        },
+        {
+          "surface": "门口",
+          "gloss": "entrance"
+        },
+        {
+          "surface": "去",
+          "gloss": "go"
+        },
+        {
+          "surface": "等",
+          "gloss": "wait for"
+        },
+        {
+          "surface": "说",
+          "gloss": "say; state"
+        },
+        {
+          "surface": "社区",
+          "gloss": "community; neighborhood"
+        },
+        {
+          "surface": "电台",
+          "gloss": "radio station"
+        },
+        {
+          "surface": "节目",
+          "gloss": "program; radio show"
+        },
+        {
+          "surface": "录音",
+          "gloss": "record audio"
+        },
+        {
+          "surface": "记者",
+          "gloss": "reporter"
+        },
+        {
+          "surface": "一楼",
+          "gloss": "first floor; ground floor in this setting"
+        },
+        {
+          "surface": "带",
+          "gloss": "bring along"
+        },
+        {
+          "surface": "照片",
+          "gloss": "photograph"
+        },
+        {
+          "surface": "以后",
+          "gloss": "after"
+        },
+        {
+          "surface": "桌",
+          "gloss": "table"
+        },
+        {
+          "surface": "播出",
+          "gloss": "broadcast; air a program"
+        },
+        {
+          "surface": "开始",
+          "gloss": "begin"
+        },
+        {
+          "surface": "回答",
+          "gloss": "answer; reply"
+        },
+        {
+          "surface": "问题",
+          "gloss": "question"
+        },
+        {
+          "surface": "对象",
+          "gloss": "object; recipient of an action"
+        },
+        {
+          "surface": "最后",
+          "gloss": "last; final"
+        },
+        {
+          "surface": "蓝色",
+          "gloss": "blue"
+        },
+        {
+          "surface": "箱子",
+          "gloss": "box"
+        }
+      ],
+      "estimated_seconds": 18.33
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-time-before-verb",
+      "g-possessive-de",
+      "g-location-zai",
+      "g-question-word"
+    ],
+    "status": {
+      "generation": "authored",
+      "mechanical": "passed",
+      "model_review": "passed",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    "lineage": {
+      "supersedes": null,
+      "generator": "gpt-6.1-sol",
+      "prompt_version": "production-envelope-0.2.0"
+    },
+    "annotation_overrides": [
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "我们",
+        "occurrence": 1,
+        "pieces": [
+          "我们"
+        ],
+        "reason": "Preserve the frozen plural pronoun as one lexical unit; explicit 的 is a separate possessive linker where present.",
+        "review_reference": "production/frozen/e000027-v1.json; author-policy-0.3.md"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "我们",
+        "occurrence": 1,
+        "pieces": [
+          "我们"
+        ],
+        "reason": "Preserve the frozen plural pronoun as one lexical unit; explicit 的 is a separate possessive linker where present.",
+        "review_reference": "production/frozen/e000027-v1.json; author-policy-0.3.md"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "options",
+          2,
+          "text",
+          "zh"
+        ],
+        "surface": "另一个人",
+        "occurrence": 1,
+        "pieces": [
+          "另",
+          "一",
+          "个",
+          "人"
+        ],
+        "reason": "Indefinite additional person: modifier plus numeral/classifier/noun",
+        "review_reference": "staging/AUTH-e000027-listening-001/contextual-boundaries.json; coordinator interpretation pending independent review"
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "另一个人",
+        "occurrence": 1,
+        "pieces": [
+          "另",
+          "一",
+          "个",
+          "人"
+        ],
+        "reason": "Indefinite additional person: modifier plus numeral/classifier/noun",
+        "review_reference": "staging/AUTH-e000027-listening-001/contextual-boundaries.json; coordinator interpretation pending independent review"
+      }
+    ],
+    "review_refs": [
+      "staging/REVIEW-WE-LISTENING-002/review.json"
+    ]
+  },
+  "predecessor_content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+  "predecessor_source": "batches/e000027-listening-001/assets.jsonl",
+  "new_content_family_id": "f-000027-listening-002-r2",
+  "frozen": "production/frozen/e000027-v1.json",
+  "family_finding": {
+    "id": "REVIEW-FAMILY-e000027-001-link-01",
+    "members": [
+      {
+        "asset_id": "a-000027-listening-002",
+        "revision": 1,
+        "content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+        "content_family_id": "f-000027-listening-002"
+      },
+      {
+        "asset_id": "a-000027-reading-002",
+        "revision": 2,
+        "content_sha256": "ac96e87a97b5dc45681de734f66f36554dbcf49ce38220327bfc83ae6ba9c1a4",
+        "content_family_id": "f-000027-reading-002"
+      }
+    ],
+    "relationship": "materially_similar_scenario",
+    "translation_claim": false,
+    "historical_derivation_claim": false,
+    "severity": "major",
+    "confidence": "high",
+    "proposed_action": "Treat f-000027-listening-002 and f-000027-reading-002 as one exposure family through a root-integrated equivalence edge; preserve individual accepted-draft reviews.",
+    "rationale": "The conjunction of community-event logistics, a journalist interacting with the speaker group, afternoon timing, an entrance role, and photographs handled after the event is a recognizable scenario scaffold across both modalities. Changing radio recording to seed exchange and moving the photographs changes details but does not establish a sufficiently fresh situation. This conclusion rests on the clustered scene details, not on 我们 as an object.",
+    "evidence": [
+      {
+        "asset_id": "a-000027-listening-002",
+        "field": "text / payload.scenario",
+        "quotes": [
+          "明天的社区节目几点录音？",
+          "下午两点。记者在门口等我们，请先去一楼。",
+          "好，我带照片。录音以后，照片放在哪里？",
+          "放在桌上，节目明天晚上播出。"
+        ],
+        "details": "Community radio recording; reporter waits for the speaker group at the entrance; afternoon recording; photos placed after recording."
+      },
+      {
+        "asset_id": "a-000027-reading-002",
+        "field": "text / payload.scenario",
+        "quotes": [
+          "今天社区举办种子交换活动。陈在门口登记。",
+          "记者下午采访我们。",
+          "活动结束后，照片贴在公告栏上，时间表和地图放在桌上。"
+        ],
+        "details": "Community seed exchange; entrance registration; reporter interviews the speaker group in the afternoon; photos displayed after the event."
+      }
+    ],
+    "specific_answer_exposure": {
+      "direct_cross_asset_answer_reveal_found": false,
+      "listening_answers": "q1 organizer plus at least one other person; q2 2 p.m.; q3 photos on the table.",
+      "reading_answers": "q1 Yu plus at least one other person; q2 Chen registers at the entrance; q3 photographs are posted on the noticeboard.",
+      "analysis": "The speaker-inclusive answer to q1 follows the taught pronoun in both assets and is not itself leakage. Reading supplies no 2 p.m. time and puts photographs on a noticeboard, not the listening table. Listening does not identify Chen or reveal the noticeboard answer. The link is warranted by material scenario similarity, not identical keys or a claim that one passage solves the other."
+    }
+  },
+  "distinct_reserved_domain": "Onboard boat safety instruction before departure: crew teaches group life-jacket use; choose natural details without introducing a group synonym that answers q1 independently.",
+  "avoid_other_current_domains": [
+    "drill repair phone call",
+    "printer maintenance note",
+    "museum pottery workshop",
+    "community seed exchange",
+    "hostel luggage/room switch",
+    "art-club scheduling",
+    "stageassistant/performers",
+    "sports kit ownership",
+    "garden watering",
+    "photographer group inclusion",
+    "library poster display",
+    "home cooking introduction"
+  ],
+  "policy": "production/author-policy-0.4.md",
+  "component": "production/components/receptive-directions-v1.json"
+}

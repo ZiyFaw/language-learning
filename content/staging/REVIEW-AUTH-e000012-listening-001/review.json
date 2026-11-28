@@ -1,0 +1,913 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-001",
+  "reviewer": "/root/review_auth_e000012_listening_001",
+  "phase": "B",
+  "review_scope": "Independent two-phase linguistic/assessment review of supplied exact assembled assets; no canonical edits.",
+  "phase_A_sha256_before_reveal": "da4117d6928ff5e569a195a18702c61209e7696257a80af27dcc475fdebbb9aa",
+  "phase_A_sha256_after_review": "da4117d6928ff5e569a195a18702c61209e7696257a80af27dcc475fdebbb9aa",
+  "phase_A_preserved": true,
+  "keys_revealed_at": "2026-11-04T13:11:39.268049+00:00",
+  "hash_method": "SHA256 of UTF-8 json.dumps(asset excluding only status and review_refs, ensure_ascii=False, sort_keys=True, separators=(comma,colon)); verified equal to all blind input_content_sha256 values.",
+  "summary": {
+    "assets_reviewed": 6,
+    "independent_answer_matches": 18,
+    "questions": 18,
+    "accepted_draft": 0,
+    "changes_required": 6,
+    "human_approved": false,
+    "publication_approved": false
+  },
+  "assets": [
+    {
+      "id": "a-000012-listening-001",
+      "revision": 1,
+      "content_sha256": "291b556c1166fe08dd4097034a187f218828bcc3f55e9e7ac4a0189899b6ca73",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "content_family_id": "f-000012-listening-001",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "rationale": "门外有两个人 explicitly locates two people outside; 不是风 rejects wind. Shoes are at the doorway to be moved, not the identified visitors.",
+          "evidence_quote": "门外有两个人",
+          "evidence_span": {
+            "start": 18,
+            "end": 24
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": true,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "q1 has an independent contextual shortcut; q2/q3 are general comprehension as authored."
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "rationale": "他们说来送桌子 states the visitors came to deliver a table.",
+          "evidence_quote": "他们说来送桌子",
+          "evidence_span": {
+            "start": 25,
+            "end": 32
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "rationale": "The resident asks the neighbor to move the shoes, and the neighbor agrees 我把鞋子放到旁边 before the door is opened.",
+          "evidence_quote": "请你把门口的鞋子拿开",
+          "evidence_span": {
+            "start": 41,
+            "end": 51
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        }
+      ],
+      "findings": [
+        {
+          "id": "L001-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "Even masking the target 人, 不是风 excludes B, 他们说来送桌子 and the q2 visitor prompt establish human visitors, and shoes belong to a separate shoe-removal action. A is recoverable by context/elimination without understanding 人."
+          },
+          "next_action": "Rewrite the target assessment with plausible human and nonhuman alternatives under a neutral shared predicate. Remove the visitors/delivery/pronoun paraphrases that independently reveal the human category before assessment; do not merely mark q1 false because the asset would then have no target-dependent question. Re-blind-solve the replacement."
+        },
+        {
+          "id": "L001-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 22,
+                "end": 24,
+                "surface": "个人",
+                "entry_id": "e000342"
+              },
+              {
+                "start": 36,
+                "end": 38,
+                "surface": "我去",
+                "gloss": "(slang) what the ...!; oh my god!; that's insane!"
+              },
+              {
+                "start": 43,
+                "end": 45,
+                "surface": "把门",
+                "gloss": "to stand as a goalkeeper; to keep guard on a gate"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[0].text.zh",
+                "start": 1,
+                "end": 3,
+                "surface": "个人"
+              },
+              {
+                "path": "payload.questions[0].explanation.zh",
+                "start": 4,
+                "end": 6,
+                "surface": "个人"
+              }
+            ],
+            "impact": "Canonical passage currently has zero e000012 target tokens, despite claiming both 人 patterns."
+          },
+          "next_action": "Use contextual overrides: 两+个+人 (个=e000039; 人=e000012); 我+去 in 我去开门; 把+门口+的+鞋子 in 把门口的鞋子拿开. Split the two payload 个人 occurrences into 个+人. Remove the slang/goalkeeper gloss exceptions, rebuild IDs/support lists and derived difficulty, and recheck UTF-16 offsets after any rewrite."
+        },
+        {
+          "id": "L001-ROLE",
+          "severity": "major",
+          "category": "audio_self_containment",
+          "evidence": {
+            "path": "payload.questions[2].prompt",
+            "text": "邻居要先做什么？ / What will the neighbor do first?",
+            "script_fact": "Neighbor identity appears only in payload.speakers role; no spoken turn establishes that relation."
+          },
+          "next_action": "Ask what the second speaker agrees to do, or explicitly establish the neighbor relation in the learner-visible setup and make its delivery part of the listening specification. Prefer a question whose referent is recoverable from the audio. Update explanation consistently."
+        },
+        {
+          "id": "L001-BI",
+          "severity": "minor",
+          "category": "bilingual_equivalence",
+          "evidence": {
+            "path": "payload.questions[1].options[0].text",
+            "zh": "拿鞋子",
+            "en": "Collect shoes"
+          },
+          "next_action": "Use Take the shoes or Get the shoes to match 拿鞋子; alternatively specify 收鞋子 if collection is intended. Scenario English A visitor at the door should become Visitors at the door to match the two visitors."
+        }
+      ],
+      "also_affected_by": [
+        "LB-KEY-PATTERN",
+        "LB-SUPPORT"
+      ],
+      "sense_and_construction": "Ordinary person/people meaning s000006 is semantically realized. Counted forms, where present, use numeral+个+人; no 位/名 substitutions are taught. Annotation defects do not change the intended script sense but currently misbind some realizations.",
+      "naturalness_and_register": "Conversational script generally natural; specific question/register/translation defects are listed above.",
+      "difficulty": "54/52/58/60/55/56 Han-character scripts are within the stated listening range; this asset has 54 Han characters. Scaffolding is required and must not assume the reference vocabulary known. Wrong contextual matches currently invalidate some derived support/difficulty fields.",
+      "family_assessment": "Distinct scenario within this six-asset listening packet. No cross-modal or held-out comparison was authorized or performed."
+    },
+    {
+      "id": "a-000012-listening-002",
+      "revision": 1,
+      "content_sha256": "6cc50e175363d099559df0413bb14d04abeb0a0dbcdfa238ae73af5ece661ede",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "content_family_id": "f-000012-listening-002",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "rationale": "有人，他去买水了，马上回来 means someone is using/reserving this seat while temporarily buying water; sore feet motivate the request and the bag is on the opposite seat.",
+          "evidence_quote": "有人，他去买水了",
+          "evidence_span": {
+            "start": 18,
+            "end": 26
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": true,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "q1 has an independent contextual shortcut; q2/q3 are general comprehension as authored."
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "rationale": "他去买水了 explicitly identifies buying water as the absent passenger’s errand.",
+          "evidence_quote": "他去买水了",
+          "evidence_span": {
+            "start": 21,
+            "end": 26
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "rationale": "包是我的。我拿走 states that the seated passenger will remove their own bag so the other passenger can sit.",
+          "evidence_quote": "我拿走，你坐吧",
+          "evidence_span": {
+            "start": 59,
+            "end": 66
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        }
+      ],
+      "findings": [
+        {
+          "id": "L002-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "他去买水了，马上回来 independently establishes the absent seat user; q2 explicitly calls this a person who stepped away. The occupied-seat answer can be inferred without parsing 人."
+          },
+          "next_action": "Redesign at least one question and its source proposition so human presence versus an otherwise plausible nonhuman/empty alternative is carried by 人, without the absent-human pronoun, return, seat-use or q2 paraphrase independently determining it. Keep the polite occupied-seat pragmatics clear and re-blind-solve."
+        },
+        {
+          "id": "L002-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 5,
+                "end": 7,
+                "surface": "有人",
+                "entry_id": "e000305"
+              },
+              {
+                "start": 18,
+                "end": 20,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[2].text.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[0].explanation.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[2].options[0].text.zh",
+                "start": 1,
+                "end": 3,
+                "surface": "在座",
+                "gloss": "to be present"
+              }
+            ],
+            "impact": "Passage has zero explicit e000012 tokens; 留在座位上 is incorrectly segmented 留+在座+位+上."
+          },
+          "next_action": "Bind the compositional existential phrases as 有+人 with e000010/e000012, in passage and payload. Segment 留+在+座位+上 and remove the unrelated 在座 gloss; 位 is part of 座位 here and must not be treated as a person classifier. Rebuild derived lists/difficulty. Do not split lexical 主人, which correctly means owner in q3 explanation."
+        },
+        {
+          "id": "L002-GRAM",
+          "severity": "major",
+          "category": "grammar_scaffold",
+          "evidence": {
+            "path": "payload.questions[2].options",
+            "examples": [
+              "被拿走",
+              "被送给对方"
+            ],
+            "declared_grammar": "Generic existence/aspect/modality/modification explanations do not identify or explain the 被 passive appearing in two options."
+          },
+          "next_action": "Either replace the passive options with parallel active descriptions or add an explicit contextual 被 passive scaffold for these options. Ensure result complement 坐错 and causative 让 in the explanation receive phrase-level support rather than an assumed foundation prerequisite."
+        }
+      ],
+      "also_affected_by": [
+        "LB-KEY-PATTERN",
+        "LB-SUPPORT"
+      ],
+      "sense_and_construction": "Ordinary person/people meaning s000006 is semantically realized. Counted forms, where present, use numeral+个+人; no 位/名 substitutions are taught. Annotation defects do not change the intended script sense but currently misbind some realizations.",
+      "naturalness_and_register": "Conversational script generally natural; specific question/register/translation defects are listed above.",
+      "difficulty": "54/52/58/60/55/56 Han-character scripts are within the stated listening range; this asset has 52 Han characters. Scaffolding is required and must not assume the reference vocabulary known. Wrong contextual matches currently invalidate some derived support/difficulty fields.",
+      "family_assessment": "Distinct scenario within this six-asset listening packet. No cross-modal or held-out comparison was authorized or performed."
+    },
+    {
+      "id": "a-000012-listening-003",
+      "revision": 1,
+      "content_sha256": "f9496aaca01e2b47c61988f0d0a24cc843ac15a93665befb88b123d286d29425",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "content_family_id": "f-000012-listening-003",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "rationale": "不是猫，是人在唱歌 explicitly corrects the cat hypothesis and identifies a person singing as the source.",
+          "evidence_quote": "是人在唱歌",
+          "evidence_span": {
+            "start": 26,
+            "end": 31
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": true,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "q1 has an independent contextual shortcut; q2/q3 are general comprehension as authored."
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "rationale": "我以为是小猫在叫 explicitly gives the first speaker’s original kitten hypothesis.",
+          "evidence_quote": "我以为是小猫在叫",
+          "evidence_span": {
+            "start": 8,
+            "end": 16
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "rationale": "不用，歌声很轻，我还想听一会儿 declines closing the window and expresses a wish to listen longer.",
+          "evidence_quote": "我还想听一会儿",
+          "evidence_span": {
+            "start": 65,
+            "end": 72
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        }
+      ],
+      "findings": [
+        {
+          "id": "L003-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "不是猫 eliminates A, 唱歌 and 歌声 exclude wind pragmatically, and Chinese 谁 cues an animate/person source. A learner can select B from singing and elimination while not knowing 人."
+          },
+          "next_action": "Rework the sound-source contrast so neutral sound information does not itself specify a human, preserve plausible distractors and align the bilingual prompt without the Chinese-only 谁 cue. Remove redundant category-revealing corrections/actions before the target question, then re-blind-solve."
+        },
+        {
+          "id": "L003-ROLE",
+          "severity": "major",
+          "category": "audio_self_containment",
+          "evidence": {
+            "path": "payload.questions[2].prompt",
+            "text": "窗边的人想怎么做？ / What does the speaker by the window want to do?",
+            "script_fact": "The second speaker is placed by the window only in role metadata. 窗户开着呢 does not establish their location."
+          },
+          "next_action": "Refer to the second speaker or to the speaker who checked the sound, or provide an explicit learner-visible setup establishing location. Keep the explanation tied to the same referent."
+        },
+        {
+          "id": "L003-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "field_spans": [
+              {
+                "path": "payload.questions[1].explanation.zh",
+                "start": 2,
+                "end": 4,
+                "surface": "个人",
+                "entry_id": "e000342"
+              },
+              {
+                "path": "payload.questions[2].prompt.zh",
+                "start": 0,
+                "end": 1,
+                "surface": "窗",
+                "gloss": "old variant of 窗[chuang1]"
+              },
+              {
+                "path": "payload.questions[1].options[2].text.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ]
+          },
+          "next_action": "Split 第一+个+人 in 第一个人; bind 有+人 in the distractor. Replace the self-referential old-variant gloss with contextual window or annotate 窗边 as beside the window. If the q3 prompt is replaced, annotate the replacement instead. Rebuild derived support metadata."
+        },
+        {
+          "id": "L003-BI",
+          "severity": "minor",
+          "category": "bilingual_equivalence",
+          "evidence": {
+            "path": "payload.questions[0].prompt",
+            "zh": "声音是谁发出的？",
+            "en": "Who or what is making the sound?"
+          },
+          "next_action": "Use a neutral Chinese prompt such as 声音来自哪里？ with genuinely equivalent English, or 来自什么？ / What is the sound coming from? so the human-vs-nonhuman scope matches. Revise options if needed to maintain natural phrasing."
+        }
+      ],
+      "also_affected_by": [
+        "LB-KEY-PATTERN",
+        "LB-SUPPORT"
+      ],
+      "sense_and_construction": "Ordinary person/people meaning s000006 is semantically realized. Counted forms, where present, use numeral+个+人; no 位/名 substitutions are taught. Annotation defects do not change the intended script sense but currently misbind some realizations.",
+      "naturalness_and_register": "Conversational script generally natural; specific question/register/translation defects are listed above.",
+      "difficulty": "54/52/58/60/55/56 Han-character scripts are within the stated listening range; this asset has 58 Han characters. Scaffolding is required and must not assume the reference vocabulary known. Wrong contextual matches currently invalidate some derived support/difficulty fields.",
+      "family_assessment": "Distinct scenario within this six-asset listening packet. No cross-modal or held-out comparison was authorized or performed."
+    },
+    {
+      "id": "a-000012-listening-004",
+      "revision": 1,
+      "content_sha256": "15beaeed36aec0fdc55bdaafaca86ca40fb0f80b1bdb3d77b5ef4ff9d4fa894c",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "content_family_id": "f-000012-listening-004",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "rationale": "有人能帮忙，不过他现在不在店里 establishes that a helper exists but is currently away from the shop.",
+          "evidence_quote": "有人能帮忙，不过他现在不在店里",
+          "evidence_span": {
+            "start": 22,
+            "end": 37
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": true,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "q1 has an independent contextual shortcut; q2/q3 are general comprehension as authored."
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "rationale": "我的车打不开 states the caller cannot open the car.",
+          "evidence_quote": "我的车打不开",
+          "evidence_span": {
+            "start": 3,
+            "end": 9
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "rationale": "半小时后再打吧 explicitly recommends calling again in half an hour.",
+          "evidence_quote": "半小时后再打吧",
+          "evidence_span": {
+            "start": 58,
+            "end": 65
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        }
+      ],
+      "findings": [
+        {
+          "id": "L004-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "The contrast A versus C is decided by 他现在不在店里, not by 人. The later 请他接电话 independently proves there is a human helper; No, only a machine is an implausible straw distractor."
+          },
+          "next_action": "Replace q1 and/or its script proposition with a genuine human-reference contrast, remove redundant 他/接电话 evidence that independently establishes the person answer, and use plausible alternatives rather than only-a-machine. Merely changing the flag leaves no qualifying target question. Re-blind-solve after repair."
+        },
+        {
+          "id": "L004-WORD",
+          "severity": "major",
+          "category": "question_scope",
+          "evidence": {
+            "path": "payload.questions[0].prompt",
+            "zh": "店里是否有能提供帮助的人？",
+            "en": "Does the shop have a person who can help?",
+            "conflict": "Chinese 店里有 has a physical in-the-shop reading, but answer A immediately says the helper is not in the shop. English shop-have is more naturally a staffing relation."
+          },
+          "next_action": "If retaining the staffing meaning, use 这家店有没有能帮忙的人？ and Does this shop have someone who can help?; keep the absent-now fact in an independently worded question. Coordinate this repair with the target-dependence redesign."
+        },
+        {
+          "id": "L004-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 14,
+                "end": 16,
+                "surface": "有人",
+                "entry_id": "e000305"
+              },
+              {
+                "start": 22,
+                "end": 24,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ],
+            "impact": "The assessed passage currently has zero e000012 target tokens."
+          },
+          "next_action": "Annotate compositional 有+人 separately as e000010 + e000012, maintaining the ordinary 人 noun sense. Rebuild support lists/difficulty and preserve unique evidence spans or regenerate after rewrite."
+        }
+      ],
+      "also_affected_by": [
+        "LB-KEY-PATTERN",
+        "LB-SUPPORT"
+      ],
+      "sense_and_construction": "Ordinary person/people meaning s000006 is semantically realized. Counted forms, where present, use numeral+个+人; no 位/名 substitutions are taught. Annotation defects do not change the intended script sense but currently misbind some realizations.",
+      "naturalness_and_register": "Conversational script generally natural; specific question/register/translation defects are listed above.",
+      "difficulty": "54/52/58/60/55/56 Han-character scripts are within the stated listening range; this asset has 60 Han characters. Scaffolding is required and must not assume the reference vocabulary known. Wrong contextual matches currently invalidate some derived support/difficulty fields.",
+      "family_assessment": "Distinct scenario within this six-asset listening packet. No cross-modal or held-out comparison was authorized or performed."
+    },
+    {
+      "id": "a-000012-listening-005",
+      "revision": 1,
+      "content_sha256": "2dab354d64facea060942261ce7cfbd0836809c9f23043e29ba8888079421aef",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "content_family_id": "f-000012-listening-005",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "rationale": "车里没有人 directly states there are no people inside the car now. 三个人已经下车 further distinguishes the arrivals outside from the empty vehicle.",
+          "evidence_quote": "车里没有人",
+          "evidence_span": {
+            "start": 18,
+            "end": 23
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": true,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "q1 has an independent contextual shortcut; q2/q3 are general comprehension as authored."
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "rationale": "三个人已经下车，在树下等 locates the arrivals waiting under a tree.",
+          "evidence_quote": "在树下等",
+          "evidence_span": {
+            "start": 32,
+            "end": 36
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "rationale": "我带他们去教室 states that the organizer will take them to the classroom.",
+          "evidence_quote": "我带他们去教室",
+          "evidence_span": {
+            "start": 40,
+            "end": 47
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        }
+      ],
+      "findings": [
+        {
+          "id": "L005-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "三个人已经下车，在树下等 and q2 saying the arrivals have got out independently support an empty car. q1 is mainly negation/location tracking; q1 A is explicitly contradicted by 下车 and C has no inside-car support."
+          },
+          "next_action": "Create a target question for which the human category is the necessary distinction, with plausible alternatives and no already-got-out paraphrase that yields the answer. If retaining a vehicle inventory, introduce a neutral context that could equally contain people or other entities and ask the category. Ensure both target sense and any counted 人 claim remain genuine, then re-blind-solve."
+        },
+        {
+          "id": "L005-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 1,
+                "end": 3,
+                "surface": "到了",
+                "gloss": "at last; finally; in the end"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "surface": "我去",
+                "gloss": "(slang) what the ...!; oh my god!; that's insane!"
+              },
+              {
+                "start": 15,
+                "end": 17,
+                "surface": "到了",
+                "gloss": "at last; finally; in the end"
+              },
+              {
+                "start": 25,
+                "end": 27,
+                "surface": "个人",
+                "entry_id": "e000342"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[0].text.zh",
+                "start": 1,
+                "end": 3,
+                "surface": "个人"
+              },
+              {
+                "path": "payload.questions[0].options[2].text.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[2].prompt.zh",
+                "start": 4,
+                "end": 6,
+                "surface": "带大",
+                "gloss": "to raise (a child or animal) to adulthood; to bring up"
+              },
+              {
+                "path": "payload.questions[2].prompt.zh",
+                "start": 6,
+                "end": 8,
+                "surface": "家去",
+                "gloss": "(dialect) to go home; to return home"
+              }
+            ]
+          },
+          "next_action": "Split 到+了 at both arrival occurrences (arrive + completed/change-state particle, not dào liǎo finally); 我+去; 三+个+人 in passage and option; 有+人 in q1 C. Segment 组织者+要+带+大家+去+哪里, never 带大+家去. Remove all wrong gloss exceptions and recalculate supporting metadata and difficulty."
+        }
+      ],
+      "also_affected_by": [
+        "LB-KEY-PATTERN",
+        "LB-SUPPORT"
+      ],
+      "sense_and_construction": "Ordinary person/people meaning s000006 is semantically realized. Counted forms, where present, use numeral+个+人; no 位/名 substitutions are taught. Annotation defects do not change the intended script sense but currently misbind some realizations.",
+      "naturalness_and_register": "Conversational script generally natural; specific question/register/translation defects are listed above.",
+      "difficulty": "54/52/58/60/55/56 Han-character scripts are within the stated listening range; this asset has 55 Han characters. Scaffolding is required and must not assume the reference vocabulary known. Wrong contextual matches currently invalidate some derived support/difficulty fields.",
+      "family_assessment": "Distinct scenario within this six-asset listening packet. No cross-modal or held-out comparison was authorized or performed."
+    },
+    {
+      "id": "a-000012-listening-006",
+      "revision": 1,
+      "content_sha256": "23ae691baefccc1c3d17e41cad2ce89c0910eb62c891b5bca7e213934522098b",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "content_family_id": "f-000012-listening-006",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "rationale": "楼上没人了，但厨房有人洗杯子。先别锁门 links the remaining person in the kitchen to keeping the door unlocked.",
+          "evidence_quote": "但厨房有人洗杯子",
+          "evidence_span": {
+            "start": 40,
+            "end": 48
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": true,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "q1 has an independent contextual shortcut; q2/q3 are general comprehension as authored."
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "rationale": "机器还在响 states that the machine is still making a sound.",
+          "evidence_quote": "机器还在响",
+          "evidence_span": {
+            "start": 6,
+            "end": 11
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "rationale": "我等厨房的人出来，再锁门 explicitly orders locking the door after the person comes out of the kitchen.",
+          "evidence_quote": "我等厨房的人出来，再锁门",
+          "evidence_span": {
+            "start": 58,
+            "end": 70
+          },
+          "quote_matches_exactly": true,
+          "quote_unique": true,
+          "authored_target_dependent": false,
+          "reviewed_target_dependent": false,
+          "target_dependence_note": "General comprehension; target presence in wording is insufficient to establish dependency."
+        }
+      ],
+      "findings": [
+        {
+          "id": "L006-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "厨房…洗杯子 and 我等厨房的…出来，再锁门 establish the kitchen worker without knowing 人. A contradicts 机器还在响 and gives no plausible reason not to lock a door; B adds unsupported sleeping upstairs."
+          },
+          "next_action": "Replace the target proposition and distractors so the reason genuinely distinguishes human presence from plausible nonhuman or empty alternatives using 人, with no washing/coming-out paraphrase independently identifying the person. Keep sequencing as a separate general-comprehension question and re-blind-solve."
+        },
+        {
+          "id": "L006-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 25,
+                "end": 27,
+                "surface": "我等",
+                "gloss": "we; us (archaic)"
+              },
+              {
+                "start": 58,
+                "end": 60,
+                "surface": "我等",
+                "gloss": "we; us (archaic)"
+              },
+              {
+                "start": 43,
+                "end": 45,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[1].text.zh",
+                "start": 2,
+                "end": 4,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[1].prompt.zh",
+                "start": 2,
+                "end": 4,
+                "surface": "时机",
+                "gloss": "opportunity; opportune moment"
+              }
+            ]
+          },
+          "next_action": "Segment 我+等会儿 at text[25:29] for I/in a moment, and 我+等 at text[58:60] for I/wait for. Remove archaic-we glosses. Split 有+人. Segment 交班+时+机器+是+什么+状态; 时机 is not a word in this sentence. Regenerate support lists, difficulty and offsets."
+        },
+        {
+          "id": "L006-ZH",
+          "severity": "minor",
+          "category": "naturalness",
+          "evidence": {
+            "path": "payload.questions[2].options[2].text.zh",
+            "text": "机器停止响后"
+          },
+          "next_action": "Prefer 机器不响了以后 for the noise-stops meaning, with After the machine stops making noise. For q3 option A use After the cups are taken upstairs to align the implicit delivery action in 杯子送到楼上后."
+        }
+      ],
+      "also_affected_by": [
+        "LB-KEY-PATTERN",
+        "LB-SUPPORT"
+      ],
+      "sense_and_construction": "Ordinary person/people meaning s000006 is semantically realized. Counted forms, where present, use numeral+个+人; no 位/名 substitutions are taught. Annotation defects do not change the intended script sense but currently misbind some realizations.",
+      "naturalness_and_register": "Conversational script generally natural; specific question/register/translation defects are listed above.",
+      "difficulty": "54/52/58/60/55/56 Han-character scripts are within the stated listening range; this asset has 56 Han characters. Scaffolding is required and must not assume the reference vocabulary known. Wrong contextual matches currently invalidate some derived support/difficulty fields.",
+      "family_assessment": "Distinct scenario within this six-asset listening packet. No cross-modal or held-out comparison was authorized or performed."
+    }
+  ],
+  "global_findings": [
+    {
+      "id": "LB-KEY-PATTERN",
+      "severity": "major",
+      "category": "answer_pattern",
+      "evidence": {
+        "keys_by_asset": {
+          "a-000012-listening-001": [
+            "A",
+            "C",
+            "B"
+          ],
+          "a-000012-listening-002": [
+            "C",
+            "A",
+            "B"
+          ],
+          "a-000012-listening-003": [
+            "B",
+            "A",
+            "C"
+          ],
+          "a-000012-listening-004": [
+            "A",
+            "B",
+            "C"
+          ],
+          "a-000012-listening-005": [
+            "B",
+            "C",
+            "A"
+          ],
+          "a-000012-listening-006": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "observation": "Every one of the six assets uses A, B and C exactly once. The batch therefore supplies a predictable within-asset one-of-each constraint despite varying the permutations."
+      },
+      "next_action": "After semantic repair, independently assign option positions without a mandatory within-asset A/B/C permutation. Permit repeated keys within some assets while keeping plausible parallel choices and avoiding a new fixed cycle. Recheck every key and evidence span."
+    },
+    {
+      "id": "LB-SUPPORT",
+      "severity": "minor",
+      "category": "contextual_scaffold",
+      "evidence": {
+        "examples": [
+          "Shared instruction 词语/句式/提示 keeps broad dictionary gloss candidates.",
+          "来访者 includes an irrelevant psychological-counseling client sense.",
+          "接班 includes irrelevant leadership-succession senses."
+        ],
+        "observation": "The assembled metadata labels these as candidates requiring context review, so it must not be represented as a fully selected learner scaffold."
+      },
+      "next_action": "Select concise contextual glosses for learner-facing exceptions, including visitor and take over the next shift. Keep unrevealed candidates explicitly unresolved until selected; do not bulk-change all automatic annotation statuses to reviewed merely because token offsets pass."
+    }
+  ],
+  "mechanical_observations": [
+    "All six exact hashes match the blind Phase A input_content_sha256 values.",
+    "All 18 revealed keys agree with independently persisted answers; all 18 evidence quotes are unique substrings and match their UTF-16 spans.",
+    "Canonical text equals newline-joined speaker turns in all six assets.",
+    "Displayed token surfaces agree with their UTF-16 spans and all non-whitespace characters of canonical text and supplied field_annotations are covered. Offset integrity does not establish contextual semantic correctness.",
+    "Each asset has 17 Chinese field annotations covering instructions, scenario, three prompts, nine options and three explanations.",
+    "Declared grammar exceptions generally cover existential/location/aspect/sequencing/modality. 001 separately declares 把, 001/005 numeral+个+人 and 004 打不开. 002 needs a specific passive scaffold or simpler options."
+  ],
+  "limitations": [
+    "No audio exists in the supplied assets; delivery, intelligibility, connected speech, actual duration and listening-specific difficulty remain unverified. This is a release limitation, not the reason for the changes_required decisions.",
+    "No human approval, learner validation, publication approval or independent source endorsement of generated scripts is claimed.",
+    "Review used the supplied blind inputs, frozen lexical packet, contract, author policy, Phase B assignment and supplied exact keys/annotations. No canonical batches, sibling author outputs or held-out material were opened.",
+    "Entry-ID sense inventories beyond the frozen target packet were not provided for contextual verification. Known-token matches and dictionary gloss candidates remain provisional except for the explicitly identified contextual findings; no blanket semantic acceptance of all automatic matches is asserted.",
+    "Cross-modal family leakage and serving-time scaffold availability require coordinator checks against their separate authorized materials. Within this packet the contexts are door visitors/table delivery, occupied seat, yard sound, telephone assistance, arrival pickup and staff lockup. 001 and 003 share a human-versus-nonhuman sound-correction assessment skeleton, but are not translations of the same story."
+  ],
+  "next_action": "Coordinator repairs semantic shortcuts, role references, exact contextual segmentation/glosses, indicated phrasing/scaffolds and predictable answer positioning; reassemble and validate; send changed exact revisions/hashes for fresh independent review. No asset is accepted by this review."
+}

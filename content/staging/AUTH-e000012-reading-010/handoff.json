@@ -1,0 +1,121 @@
+{
+  "job_id": "AUTH-e000012-reading-010",
+  "batch_id": "AUTH-e000012-reading-010",
+  "worker_identity": "/root/auth_e000012_reading_010",
+  "produced_asset_ids": [
+    "a-000012-reading-010",
+    "a-000012-reading-011",
+    "a-000012-reading-012"
+  ],
+  "produced_family_ids": [
+    "f-000012-reading-010",
+    "f-000012-reading-011",
+    "f-000012-reading-012"
+  ],
+  "produced_counts": {
+    "reading": 3,
+    "questions": 9
+  },
+  "scenario_families": [
+    {
+      "asset_id": "a-000012-reading-010",
+      "family_id": "f-000012-reading-010",
+      "communicative_task": "Check a neighbourhood rescue log before sending it to a group chat.",
+      "causal_structure": "A rescue is reported for an unnamed counted referent; equally numerous named individuals and caged ducks are candidates, while boat salvage remains incomplete.",
+      "target_test": "Options A and B keep the boat in the water and contrast two rescued ducks with the two named individuals; equal counts prevent numeral extraction."
+    },
+    {
+      "asset_id": "a-000012-reading-011",
+      "family_id": "f-000012-reading-011",
+      "communicative_task": "Understand a household note about changing an alarm sound.",
+      "causal_structure": "A new sound replaces the old water sound; a later practical instruction concerns alarm volume.",
+      "target_test": "The alarm stores named-individual, cat and water recordings. Options A and C retain the old water recording but differ about the current selection."
+    },
+    {
+      "asset_id": "a-000012-reading-012",
+      "family_id": "f-000012-reading-012",
+      "communicative_task": "Follow a customer message when preparing a birthday cake decoration.",
+      "causal_structure": "The requested depicted subject is specified independently of the background colour and collection time.",
+      "target_test": "Options B and C retain the yellow background but differ between the named subject and kitten."
+    }
+  ],
+  "actual_checks": [
+    {
+      "asset_id": "a-000012-reading-010",
+      "han_characters": 68,
+      "question_count": 3,
+      "keys": [
+        "B",
+        "C",
+        "A"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "contextual_gloss_count": 60,
+      "field_local_override_count": 18,
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    },
+    {
+      "asset_id": "a-000012-reading-011",
+      "han_characters": 61,
+      "question_count": 3,
+      "keys": [
+        "C",
+        "A",
+        "B"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "contextual_gloss_count": 64,
+      "field_local_override_count": 18,
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    },
+    {
+      "asset_id": "a-000012-reading-012",
+      "han_characters": 69,
+      "question_count": 3,
+      "keys": [
+        "C",
+        "B",
+        "A"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "contextual_gloss_count": 61,
+      "field_local_override_count": 18,
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    }
+  ],
+  "output_sha256": {
+    "assets.jsonl": "6e55d10cd4ccf44087e21f9ebe6207f0165d39b7bc54a3cf3ffe5c6fd472e7fe",
+    "author-checks.json": "924823996a74f423727e2e4cfa70fddcd9a4183a2cb60115290b1e668773b94f"
+  },
+  "annotation_notes": [
+    "Semantic output only; no derived token offsets, evidence spans, difficulty measurements or canonical support bindings were calculated.",
+    "Do not replace the supplied contextual meanings with the observed global-cache meanings. Contextual glosses are editorial, not dictionary facts.",
+    "Apply the field-local override proposals without converting them to global lexical splits. All overrides have passed the pure prepare_overrides structure check.",
+    "The complete English passage translations, keys, explanations and evidence quotations are post-answer only.",
+    "The family plan was written before full authoring and coordinated with root. Final tasks are rescue-log checking, a household alarm-setting message and a cake decoration order.",
+    "The author has not run annotate.py main or canonical validation and has not claimed independent approval."
+  ],
+  "unresolved_issues": [],
+  "review_status": {
+    "mechanical": "pending_coordinator_validation",
+    "model_review": "pending_fresh_blinded_reviewer",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "next_step": "Coordinator assembles support bindings, annotations and evidence spans, checks whole-entry family collisions, runs canonical mechanical validation and gives a fresh reviewer the complete key-free pre-answer projection. Reviewer blind-solves all nine questions and checks all-material masking before keys are revealed. No author acceptance is asserted."
+}

@@ -1,0 +1,1735 @@
+{
+  "method": "Repair recheck; reviewer already saw previous keys, not a new blinded solve",
+  "sources": [
+    "staging/REPAIR-e000012-reading-010/assets.jsonl"
+  ],
+  "records": [
+    {
+      "asset": {
+        "id": "a-000012-reading-010",
+        "revision": 2,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009",
+          "p000010"
+        ],
+        "content_family_id": "f-000012-reading-010",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "小秋检查今天的救援记录：起初，小周、小林和装着两只鸭子的笼子都在水里。救生队把两个人救上岸了，小船还在水里。雨衣都湿了，下午要拿去晒。她查完记录，再发到群里。",
+        "instructions": {
+          "zh": "读短文，选择最合适的答案。",
+          "en": "Read the passage and choose the best answers."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "检查救援记录",
+            "en": "Checking a rescue log"
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "记录明确写了什么救援结果？",
+                "en": "Which rescue outcome does the log explicitly report?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "两只鸭子已经上岸，小船还在水里。",
+                    "en": "The two ducks are ashore, and the boat is still in the water."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "小周和小林已经上岸，小船还在水里。",
+                    "en": "Xiaozhou and Xiaolin are ashore, and the boat is still in the water."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "小周和小林已经上岸，小船也上岸了。",
+                    "en": "Xiaozhou and Xiaolin are ashore, and the boat is ashore too."
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "“两个人”指小周和小林；救生队把两个人救上岸了，小船还在水里。",
+                "en": "两个人 refers to the two people, Xiaozhou and Xiaolin. The log explicitly says the rescue team brought them ashore and the boat is still in the water."
+              },
+              "evidence_quote": "救生队把两个人救上岸了，小船还在水里。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 35,
+                "end": 54
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "下午为什么要晒雨衣？",
+                "en": "Why will the raincoats be put out to dry in the afternoon?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "雨衣太小了。",
+                    "en": "The raincoats are too small."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "雨衣已经干了。",
+                    "en": "The raincoats are already dry."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "雨衣都湿了。",
+                    "en": "The raincoats are all wet."
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "记录说雨衣都湿了，所以要拿去晒。",
+                "en": "The log says the raincoats are wet, so they will be put out to dry."
+              },
+              "evidence_quote": "雨衣都湿了，下午要拿去晒。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 54,
+                "end": 67
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "小秋查完记录后做什么？",
+                "en": "What does Xiaoqiu do after checking the log?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "发到群里。",
+                    "en": "Send it to the group chat."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "放回笼子里。",
+                    "en": "Put it back in the cage."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "贴在船上。",
+                    "en": "Stick it on the boat."
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "她查完记录，再发到群里。",
+                "en": "After checking the log, she sends it to the group chat."
+              },
+              "evidence_quote": "她查完记录，再发到群里。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 67,
+                "end": 79
+              }
+            }
+          ],
+          "passage_translation_en": "Xiaoqiu checks today’s rescue log: At first, Xiaozhou, Xiaolin and a cage containing two ducks were all in the water. The rescue team brought two people ashore, while the small boat was still in the water. The raincoats were all wet and would be put out to dry in the afternoon. After checking the log, she sends it to the group chat.",
+          "passage_translation_visibility": "post_answer_only",
+          "author_support_glosses": [
+            {
+              "surface": "上",
+              "gloss": "on"
+            },
+            {
+              "surface": "上岸",
+              "gloss": "come ashore; be brought ashore"
+            },
+            {
+              "surface": "下午",
+              "gloss": "afternoon"
+            },
+            {
+              "surface": "两",
+              "gloss": "two"
+            },
+            {
+              "surface": "个",
+              "gloss": "general counting word following a number"
+            },
+            {
+              "surface": "为什么",
+              "gloss": "why"
+            },
+            {
+              "surface": "也",
+              "gloss": "also; too"
+            },
+            {
+              "surface": "了",
+              "gloss": "completed action or changed state particle"
+            },
+            {
+              "surface": "什么",
+              "gloss": "what"
+            },
+            {
+              "surface": "今天",
+              "gloss": "today"
+            },
+            {
+              "surface": "做",
+              "gloss": "do"
+            },
+            {
+              "surface": "再",
+              "gloss": "then; subsequently"
+            },
+            {
+              "surface": "写",
+              "gloss": "write"
+            },
+            {
+              "surface": "发到",
+              "gloss": "send to"
+            },
+            {
+              "surface": "只",
+              "gloss": "counting word used for ducks"
+            },
+            {
+              "surface": "合适",
+              "gloss": "suitable"
+            },
+            {
+              "surface": "后",
+              "gloss": "after"
+            },
+            {
+              "surface": "和",
+              "gloss": "and"
+            },
+            {
+              "surface": "在",
+              "gloss": "be located in or at"
+            },
+            {
+              "surface": "太",
+              "gloss": "too"
+            },
+            {
+              "surface": "她",
+              "gloss": "she"
+            },
+            {
+              "surface": "小",
+              "gloss": "small"
+            },
+            {
+              "surface": "小船",
+              "gloss": "small boat"
+            },
+            {
+              "surface": "已经",
+              "gloss": "already"
+            },
+            {
+              "surface": "干",
+              "gloss": "dry"
+            },
+            {
+              "surface": "所以",
+              "gloss": "so; therefore"
+            },
+            {
+              "surface": "把",
+              "gloss": "marks the affected object before its action"
+            },
+            {
+              "surface": "拿去",
+              "gloss": "take away to"
+            },
+            {
+              "surface": "指",
+              "gloss": "refer to"
+            },
+            {
+              "surface": "放回",
+              "gloss": "put back"
+            },
+            {
+              "surface": "救",
+              "gloss": "rescue"
+            },
+            {
+              "surface": "救援",
+              "gloss": "rescue work"
+            },
+            {
+              "surface": "救生队",
+              "gloss": "rescue team"
+            },
+            {
+              "surface": "明确",
+              "gloss": "explicitly; clearly"
+            },
+            {
+              "surface": "晒",
+              "gloss": "put in the sun to dry"
+            },
+            {
+              "surface": "最",
+              "gloss": "most; -est"
+            },
+            {
+              "surface": "查完",
+              "gloss": "finish checking"
+            },
+            {
+              "surface": "检查",
+              "gloss": "check"
+            },
+            {
+              "surface": "水",
+              "gloss": "water"
+            },
+            {
+              "surface": "湿",
+              "gloss": "wet"
+            },
+            {
+              "surface": "的",
+              "gloss": "modifier or possessive linking particle"
+            },
+            {
+              "surface": "短文",
+              "gloss": "short passage"
+            },
+            {
+              "surface": "笼子",
+              "gloss": "cage"
+            },
+            {
+              "surface": "答案",
+              "gloss": "answer"
+            },
+            {
+              "surface": "结果",
+              "gloss": "outcome; result"
+            },
+            {
+              "surface": "群",
+              "gloss": "group chat"
+            },
+            {
+              "surface": "船",
+              "gloss": "boat"
+            },
+            {
+              "surface": "装着",
+              "gloss": "containing; holding inside"
+            },
+            {
+              "surface": "要",
+              "gloss": "be intended to"
+            },
+            {
+              "surface": "记录",
+              "gloss": "log; record"
+            },
+            {
+              "surface": "说",
+              "gloss": "say; state"
+            },
+            {
+              "surface": "读",
+              "gloss": "read"
+            },
+            {
+              "surface": "贴",
+              "gloss": "stick; paste"
+            },
+            {
+              "surface": "起初",
+              "gloss": "at first"
+            },
+            {
+              "surface": "还",
+              "gloss": "still"
+            },
+            {
+              "surface": "选择",
+              "gloss": "choose"
+            },
+            {
+              "surface": "都",
+              "gloss": "all; both"
+            },
+            {
+              "surface": "里",
+              "gloss": "inside; in"
+            },
+            {
+              "surface": "雨衣",
+              "gloss": "raincoat"
+            },
+            {
+              "surface": "鸭子",
+              "gloss": "duck"
+            }
+          ],
+          "named_entities": [
+            {
+              "surface": "小秋",
+              "gloss": "Xiaoqiu, a fictional personal name"
+            },
+            {
+              "surface": "小周",
+              "gloss": "Xiaozhou, a fictional personal name"
+            },
+            {
+              "surface": "小林",
+              "gloss": "Xiaolin, a fictional personal name"
+            }
+          ],
+          "scaffolded_difficulty": "Beginner reading with explicit contextual word and construction help; no supporting vocabulary or grammar mastery is presumed.",
+          "grammar_scaffold_visibility": "Generic construction notes may be shown before answering; keys, explanations, evidence quotations and the complete English passage translation are post-answer only."
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-time-before-verb",
+          "g-possessive-de",
+          "g-question-word",
+          "g-aspect-le",
+          "g-location-zai"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "numeral + counting word + noun",
+            "explanation": "A number precedes a counting word and a noun. 两 means two. Counting words link the number to the noun; they do not replace the noun.",
+            "status": "explicit_scaffold_required_before_serving"
+          },
+          {
+            "construction": "verb + 着",
+            "explanation": "着 can describe a continuing state, including a container holding something.",
+            "status": "explicit_scaffold_required_before_serving"
+          },
+          {
+            "construction": "action + 上岸 + 了",
+            "explanation": "上岸 specifies reaching shore. After an action verb, it gives the shore destination achieved by that action; 了 marks completion. The construction does not identify which noun undergoes the action.",
+            "status": "explicit_scaffold_required_before_serving"
+          },
+          {
+            "construction": "verb + 完；再 + action",
+            "explanation": "完 marks finishing an action; 再 introduces the subsequent action.",
+            "status": "explicit_scaffold_required_before_serving"
+          },
+          {
+            "construction": "把 + affected object + action; verb + 到 + location",
+            "explanation": "The passage uses 把 to place the affected object before the action and its result. 到 after an action introduces its destination, as in 发到 + location. These generic constructions do not identify the object or destination for the learner.",
+            "status": "explicit_scaffold_required_before_serving"
+          },
+          {
+            "construction": "要 + action；拿去 + action",
+            "explanation": "要 indicates an intended action; 拿去 means take something away to do the following action.",
+            "status": "explicit_scaffold_required_before_serving"
+          }
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-reading-010@1",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "predecessor_path": "staging/AUTH-e000012-reading-010/assets.jsonl",
+          "predecessor_file_sha256": "703ee4c8ec3cfdafee5ac9ac1c3f8e5126a9b7ddac26987327d67c25ecd5ade2",
+          "predecessor_content_sha256": "997cd91bbe56db5d724888833baf524a677a8f94cbfd1256f8ead2d3e8a97af1",
+          "repair_job_id": "REPAIR-e000012-reading-010",
+          "repair_findings": [
+            "B010-01",
+            "B010-N2"
+          ]
+        },
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "小秋检查今天的救援记录：起初，小周、小林和装着两只鸭子的笼子都在水里。救生队把两个人救上岸了，小船还在水里。雨衣都湿了，下午要拿去晒。她查完记录，再发到群里。",
+            "occurrence": 1,
+            "pieces": [
+              "小秋",
+              "检查",
+              "今天",
+              "的",
+              "救援",
+              "记录",
+              "：",
+              "起初",
+              "，",
+              "小周",
+              "、",
+              "小林",
+              "和",
+              "装着",
+              "两",
+              "只",
+              "鸭子",
+              "的",
+              "笼子",
+              "都",
+              "在",
+              "水",
+              "里",
+              "。",
+              "救生队",
+              "把",
+              "两",
+              "个",
+              "人",
+              "救",
+              "上岸",
+              "了",
+              "，",
+              "小船",
+              "还",
+              "在",
+              "水",
+              "里",
+              "。",
+              "雨衣",
+              "都",
+              "湿",
+              "了",
+              "，",
+              "下午",
+              "要",
+              "拿去",
+              "晒",
+              "。",
+              "她",
+              "查完",
+              "记录",
+              "，",
+              "再",
+              "发到",
+              "群",
+              "里",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "instructions",
+              "zh"
+            ],
+            "surface": "读短文，选择最合适的答案。",
+            "occurrence": 1,
+            "pieces": [
+              "读",
+              "短文",
+              "，",
+              "选择",
+              "最",
+              "合适",
+              "的",
+              "答案",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "scenario",
+              "zh"
+            ],
+            "surface": "检查救援记录",
+            "occurrence": 1,
+            "pieces": [
+              "检查",
+              "救援",
+              "记录"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "prompt",
+              "zh"
+            ],
+            "surface": "记录明确写了什么救援结果？",
+            "occurrence": 1,
+            "pieces": [
+              "记录",
+              "明确",
+              "写",
+              "了",
+              "什么",
+              "救援",
+              "结果",
+              "？"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "options",
+              0,
+              "text",
+              "zh"
+            ],
+            "surface": "两只鸭子已经上岸，小船还在水里。",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "只",
+              "鸭子",
+              "已经",
+              "上岸",
+              "，",
+              "小船",
+              "还",
+              "在",
+              "水",
+              "里",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "options",
+              1,
+              "text",
+              "zh"
+            ],
+            "surface": "小周和小林已经上岸，小船还在水里。",
+            "occurrence": 1,
+            "pieces": [
+              "小周",
+              "和",
+              "小林",
+              "已经",
+              "上岸",
+              "，",
+              "小船",
+              "还",
+              "在",
+              "水",
+              "里",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "options",
+              2,
+              "text",
+              "zh"
+            ],
+            "surface": "小周和小林已经上岸，小船也上岸了。",
+            "occurrence": 1,
+            "pieces": [
+              "小周",
+              "和",
+              "小林",
+              "已经",
+              "上岸",
+              "，",
+              "小船",
+              "也",
+              "上岸",
+              "了",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "“两个人”指小周和小林；救生队把两个人救上岸了，小船还在水里。",
+            "occurrence": 1,
+            "pieces": [
+              "“",
+              "两",
+              "个",
+              "人",
+              "”",
+              "指",
+              "小周",
+              "和",
+              "小林",
+              "；",
+              "救生队",
+              "把",
+              "两",
+              "个",
+              "人",
+              "救",
+              "上岸",
+              "了",
+              "，",
+              "小船",
+              "还",
+              "在",
+              "水",
+              "里",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "prompt",
+              "zh"
+            ],
+            "surface": "下午为什么要晒雨衣？",
+            "occurrence": 1,
+            "pieces": [
+              "下午",
+              "为什么",
+              "要",
+              "晒",
+              "雨衣",
+              "？"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "options",
+              0,
+              "text",
+              "zh"
+            ],
+            "surface": "雨衣太小了。",
+            "occurrence": 1,
+            "pieces": [
+              "雨衣",
+              "太",
+              "小",
+              "了",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "options",
+              1,
+              "text",
+              "zh"
+            ],
+            "surface": "雨衣已经干了。",
+            "occurrence": 1,
+            "pieces": [
+              "雨衣",
+              "已经",
+              "干",
+              "了",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "options",
+              2,
+              "text",
+              "zh"
+            ],
+            "surface": "雨衣都湿了。",
+            "occurrence": 1,
+            "pieces": [
+              "雨衣",
+              "都",
+              "湿",
+              "了",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "explanation",
+              "zh"
+            ],
+            "surface": "记录说雨衣都湿了，所以要拿去晒。",
+            "occurrence": 1,
+            "pieces": [
+              "记录",
+              "说",
+              "雨衣",
+              "都",
+              "湿",
+              "了",
+              "，",
+              "所以",
+              "要",
+              "拿去",
+              "晒",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "prompt",
+              "zh"
+            ],
+            "surface": "小秋查完记录后做什么？",
+            "occurrence": 1,
+            "pieces": [
+              "小秋",
+              "查完",
+              "记录",
+              "后",
+              "做",
+              "什么",
+              "？"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "options",
+              0,
+              "text",
+              "zh"
+            ],
+            "surface": "发到群里。",
+            "occurrence": 1,
+            "pieces": [
+              "发到",
+              "群",
+              "里",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "options",
+              1,
+              "text",
+              "zh"
+            ],
+            "surface": "放回笼子里。",
+            "occurrence": 1,
+            "pieces": [
+              "放回",
+              "笼子",
+              "里",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "options",
+              2,
+              "text",
+              "zh"
+            ],
+            "surface": "贴在船上。",
+            "occurrence": 1,
+            "pieces": [
+              "贴",
+              "在",
+              "船",
+              "上",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "explanation",
+              "zh"
+            ],
+            "surface": "她查完记录，再发到群里。",
+            "occurrence": 1,
+            "pieces": [
+              "她",
+              "查完",
+              "记录",
+              "，",
+              "再",
+              "发到",
+              "群",
+              "里",
+              "。"
+            ],
+            "reason": "Field-local contextual segmentation; preserve literal counted noun 两 + 个 + 人 and separate generic grammar from lexical compounds. This proposal applies only to this exact field.",
+            "review_reference": "REPAIR-e000012-reading-010 boundary proposal; independent review pending"
+          }
+        ]
+      },
+      "content_sha256": "438eac3f29268a8584246b242fe48f150b9ec895238ef2ed7d4f4a25ec3ef281",
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "、",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "上",
+          "e000024",
+          null
+        ],
+        [
+          "上岸",
+          null,
+          "come ashore; be brought ashore"
+        ],
+        [
+          "下午",
+          "e001199",
+          null
+        ],
+        [
+          "两",
+          "e000226",
+          null
+        ],
+        [
+          "个",
+          "e000039",
+          null
+        ],
+        [
+          "为什么",
+          "e000179",
+          null
+        ],
+        [
+          "也",
+          "e000013",
+          null
+        ],
+        [
+          "了",
+          "e000008",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "什么",
+          "e000045",
+          null
+        ],
+        [
+          "今天",
+          "e000003",
+          null
+        ],
+        [
+          "做",
+          "e000080",
+          null
+        ],
+        [
+          "再",
+          "e000127",
+          null
+        ],
+        [
+          "写",
+          "e000285",
+          null
+        ],
+        [
+          "发到",
+          null,
+          "send to"
+        ],
+        [
+          "只",
+          "e000116",
+          null
+        ],
+        [
+          "合适",
+          "e002461",
+          null
+        ],
+        [
+          "后",
+          "e000041",
+          null
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "在",
+          "e000007",
+          null
+        ],
+        [
+          "太",
+          "e000256",
+          null
+        ],
+        [
+          "她",
+          "e000059",
+          null
+        ],
+        [
+          "小",
+          "e000130",
+          null
+        ],
+        [
+          "小周",
+          null,
+          "Xiaozhou, a fictional personal name"
+        ],
+        [
+          "小林",
+          null,
+          "Xiaolin, a fictional personal name"
+        ],
+        [
+          "小秋",
+          null,
+          "Xiaoqiu, a fictional personal name"
+        ],
+        [
+          "小船",
+          null,
+          "small boat"
+        ],
+        [
+          "已经",
+          "e000088",
+          null
+        ],
+        [
+          "干",
+          "e000350",
+          null
+        ],
+        [
+          "所以",
+          "e000169",
+          null
+        ],
+        [
+          "把",
+          "e000066",
+          null
+        ],
+        [
+          "拿去",
+          null,
+          "take away to"
+        ],
+        [
+          "指",
+          "e000575",
+          null
+        ],
+        [
+          "放回",
+          null,
+          "put back"
+        ],
+        [
+          "救",
+          "e001373",
+          null
+        ],
+        [
+          "救援",
+          null,
+          "rescue work"
+        ],
+        [
+          "救生队",
+          null,
+          "rescue team"
+        ],
+        [
+          "明确",
+          "e001244",
+          null
+        ],
+        [
+          "晒",
+          "e004005",
+          null
+        ],
+        [
+          "最",
+          "e000096",
+          null
+        ],
+        [
+          "查完",
+          null,
+          "finish checking"
+        ],
+        [
+          "检查",
+          "e000998",
+          null
+        ],
+        [
+          "水",
+          "e000614",
+          null
+        ],
+        [
+          "湿",
+          "e005503",
+          null
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "短文",
+          null,
+          "short passage"
+        ],
+        [
+          "笼子",
+          null,
+          "cage"
+        ],
+        [
+          "答案",
+          "e001866",
+          null
+        ],
+        [
+          "结果",
+          "e000230",
+          null
+        ],
+        [
+          "群",
+          "e001046",
+          null
+        ],
+        [
+          "船",
+          "e001990",
+          null
+        ],
+        [
+          "装着",
+          null,
+          "containing; holding inside"
+        ],
+        [
+          "要",
+          "e000030",
+          null
+        ],
+        [
+          "记录",
+          "e000603",
+          null
+        ],
+        [
+          "说",
+          "e000025",
+          null
+        ],
+        [
+          "读",
+          "e001132",
+          null
+        ],
+        [
+          "贴",
+          "e001497",
+          null
+        ],
+        [
+          "起初",
+          null,
+          "at first"
+        ],
+        [
+          "还",
+          "e000037",
+          null
+        ],
+        [
+          "选择",
+          "e000327",
+          null
+        ],
+        [
+          "都",
+          "e000022",
+          null
+        ],
+        [
+          "里",
+          "e000079",
+          null
+        ],
+        [
+          "雨衣",
+          null,
+          "raincoat"
+        ],
+        [
+          "鸭子",
+          null,
+          "duck"
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "：",
+          null,
+          null
+        ],
+        [
+          "；",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          [
+            "小秋",
+            "检查",
+            "今天",
+            "的",
+            "救援",
+            "记录",
+            "：",
+            "起初",
+            "，",
+            "小周",
+            "、",
+            "小林",
+            "和",
+            "装着",
+            "两",
+            "只",
+            "鸭子",
+            "的",
+            "笼子",
+            "都",
+            "在",
+            "水",
+            "里",
+            "。",
+            "救生队",
+            "把",
+            "两",
+            "个",
+            "人",
+            "救",
+            "上岸",
+            "了",
+            "，",
+            "小船",
+            "还",
+            "在",
+            "水",
+            "里",
+            "。",
+            "雨衣",
+            "都",
+            "湿",
+            "了",
+            "，",
+            "下午",
+            "要",
+            "拿去",
+            "晒",
+            "。",
+            "她",
+            "查完",
+            "记录",
+            "，",
+            "再",
+            "发到",
+            "群",
+            "里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "读",
+            "短文",
+            "，",
+            "选择",
+            "最",
+            "合适",
+            "的",
+            "答案",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "检查",
+            "救援",
+            "记录"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          [
+            "记录",
+            "明确",
+            "写",
+            "了",
+            "什么",
+            "救援",
+            "结果",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "两",
+            "只",
+            "鸭子",
+            "已经",
+            "上岸",
+            "，",
+            "小船",
+            "还",
+            "在",
+            "水",
+            "里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "小周",
+            "和",
+            "小林",
+            "已经",
+            "上岸",
+            "，",
+            "小船",
+            "还",
+            "在",
+            "水",
+            "里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "小周",
+            "和",
+            "小林",
+            "已经",
+            "上岸",
+            "，",
+            "小船",
+            "也",
+            "上岸",
+            "了",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          [
+            "“",
+            "两",
+            "个",
+            "人",
+            "”",
+            "指",
+            "小周",
+            "和",
+            "小林",
+            "；",
+            "救生队",
+            "把",
+            "两",
+            "个",
+            "人",
+            "救",
+            "上岸",
+            "了",
+            "，",
+            "小船",
+            "还",
+            "在",
+            "水",
+            "里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          [
+            "下午",
+            "为什么",
+            "要",
+            "晒",
+            "雨衣",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "雨衣",
+            "太",
+            "小",
+            "了",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "雨衣",
+            "已经",
+            "干",
+            "了",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "雨衣",
+            "都",
+            "湿",
+            "了",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          [
+            "记录",
+            "说",
+            "雨衣",
+            "都",
+            "湿",
+            "了",
+            "，",
+            "所以",
+            "要",
+            "拿去",
+            "晒",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          [
+            "小秋",
+            "查完",
+            "记录",
+            "后",
+            "做",
+            "什么",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "发到",
+            "群",
+            "里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "放回",
+            "笼子",
+            "里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "贴",
+            "在",
+            "船",
+            "上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          [
+            "她",
+            "查完",
+            "记录",
+            "，",
+            "再",
+            "发到",
+            "群",
+            "里",
+            "。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

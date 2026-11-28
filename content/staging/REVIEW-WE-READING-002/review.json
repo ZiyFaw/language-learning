@@ -1,0 +1,188 @@
+{
+  "job_id": "REVIEW-WE-READING-002",
+  "reviewer_identity": "/root/review_we_reading_002",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "2e0f45d673f77a18234e8143d061781a227a8e51871b769b35d505a758f094e1",
+  "review_type": "independent_linguistic_review",
+  "reviewed_at": "2026-11-04T16:13:34Z",
+  "source_hashes": {
+    "production/jobs/REVIEW-WE-READING-002.json": "8e0780d133d8ea495b6f38cf4a7bd18a107bd6a57529438d3ee8a605b336343b",
+    "staging/REVIEW-WE-READING-002/phase-B-assignment.json": "2e0f45d673f77a18234e8143d061781a227a8e51871b769b35d505a758f094e1",
+    "staging/REVIEW-WE-READING-002/phase-B-inputs.json": "f105221bee77fd6945cf43e095de90483c6e4f7e3e9e45fe71e29c74b2643989",
+    "staging/REVIEW-WE-READING-002/inputs.json": "9191ba6d233827134be0b1fcf98d1102bb804da775b769f5f3fb9f8daf0a4026",
+    "staging/REVIEW-WE-READING-002/keys_B.json": "8b026d16c96a7be29a95d801d2c300c19697eb4482ddb14a577e29c253377ac4",
+    "staging/REPAIR-e000027-reading-001/assets.jsonl": "687d0aab9b96b5a2725554e115f994860d2daf042adb51ba5f54ec136f42e92b",
+    "staging/REPAIR-e000027-reading-001/preflight-v1.json": "6983793d3955ca653b9ec39a390aee256cac34c834743b4ea28f4983b6149998",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "staging/REVIEW-AUTH-e000027-reading-001/review.json": "eb10ec680800316c8e231b8e4c7b6204b9cad5f3905b71fff98061a05bd4ff62",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2"
+  },
+  "phase_A_sha256": "1e4e65a4dc785961c823481f183f8b0b7380a927b2d90f381cf43f23429f68dd",
+  "content_hash_convention": "SHA-256 of UTF-8 JSON with ensure_ascii=false, sort_keys=true and separators=(comma,colon), excluding only top-level status and review_refs.",
+  "summary": "All nine independent answers match. The three q1 repairs genuinely assess first-person plural reference and remove the original named-pair shortcut. Reading-001 and reading-002 accepted as exact drafts; reading-003 requires one minor explicit local vocabulary-support repair. Two optional reading-002 advisory notes remain; neither changes an answer.",
+  "assets": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "revision": 2,
+      "content_sha256": "f98d1c9a39b2a5baf05a05edbafeb5ac57a6f851bcd202785363c8bd83a8c8ec",
+      "decision": "accepted_draft",
+      "findings": [],
+      "checks": {
+        "sense_and_frozen_pattern": "Pass: ordinary first-person plural reference, with speaker included and at least one additional person; no institutional/reflexive extension or automatic listener inclusion/exclusion.",
+        "instructions_questions_options_explanations": "Inspected all Chinese and English passage-adjacent fields, all nine option texts, all three explanations, and evidence for this asset. Keys match the independent blind answers and each question has one uniquely supported choice.",
+        "target_dependence": "q1 passes: the writer is identified, but no exact pair is separately assigned the tested action or possession. Removing the target expression removes the only linguistic evidence deciding writer-plus-others versus singular or writer-excluding reference. Options do not test exact group size or listener membership. q2/q3 correctly declare target_dependent=false.",
+        "distractors": "q1 contrasts singular, writer-excluding plural and writer-including plural meanings. Other questions use passage-relevant alternative locations, objects or properties. Plausibility and uniqueness are adequate for a scaffolded reading; exact keys are not inferred from world knowledge alone.",
+        "local_annotation": "Every unique binding and every field segmentation stream inspected. Target 我们 remains atomic at e000027. Contextual names are labels, not lexical common-noun senses. Punctuation, field reconstruction and offsets verified against the full source.",
+        "module_independence": "The writer identity and tested evidence are local to this asset. No sibling lesson, exact named pair, assumed listener membership, English passage translation or pre-answer target-pronoun gloss is needed.",
+        "provenance_and_approval": "Original fictional teaching material; the cited dictionary row supports the lexical core only. No source endorsement, human approval or publication approval inferred.",
+        "family_scope": "Local office/community/lodging families are distinct scenarios, although q1 shares a common meaning-contrast template. Cross-modal family and leakage review remains with the coordinator; sibling assets were not inspected.",
+        "naturalness_bilingual": "Pass: coherent office note; printer checking, loud noise, use of the small machine and blue-box collection details are natural and bilingual questions/explanations agree.",
+        "vocabulary_and_grammar": "Pass: all realized non-target lexical surfaces have asset-local contextual/name glosses; declared grammar supports identification, quantities, exclusion, overt-noun 的, times, locations, requests, machine classifiers and purpose/action sequence. No headless 的 nominalization remains.",
+        "prior_repair_regressions": "Original q1 named-duty-pair shortcut and explanation nominalization are removed. No regression found in those repairs.",
+        "preflight_name_collision": {
+          "decision": "false_positive_substring_overlap",
+          "evidence": "payload.scenario.zh[13:15] is 安排, one token at e001161, supported locally as arrangements. The separate recipient 安 occurs at text[0:1].",
+          "explanation": "The character overlap does not make 安排 a reference to the recipient. Keep the lexical token and contextual gloss; no semantic or segmentation edit is warranted."
+        },
+        "mechanical_evidence": {
+          "asset_id": "a-000027-reading-001",
+          "revision": 2,
+          "content_sha256": "f98d1c9a39b2a5baf05a05edbafeb5ac57a6f851bcd202785363c8bd83a8c8ec",
+          "annotation_records": 18,
+          "tokens": 152,
+          "questions": 3,
+          "key_matches": 3,
+          "unique_exact_evidence_quotes_and_spans": 3
+        },
+        "phase_A_answers": [
+          "B",
+          "A",
+          "C"
+        ],
+        "blind_answers_match_keys": true
+      }
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "revision": 2,
+      "content_sha256": "ac96e87a97b5dc45681de734f66f36554dbcf49ce38220327bfc83ae6ba9c1a4",
+      "decision": "accepted_draft",
+      "findings": [
+        {
+          "id": "WE-R002-A01",
+          "severity": "minor",
+          "path": "payload.questions[1].prompt.en; payload.questions[1].explanation.en",
+          "explanation": "Nonblocking advisory carried forward from the blind solve: 陈在门口登记 and 陈今天在哪里登记 leave the registration role/object unspecified, whereas handles registration normally suggests Chen staffs registration. Both readings locate him at the entrance, so the key and assessed location are unaffected. The current wording implements the earlier reviewer’s suggested repair and does not add a specific participant object.",
+          "proposed_repair": "Optional polish: use Where does Chen register today? / Chen registers at the entrance., or explicitly establish Chen as registration staff if that role matters.",
+          "required_for_draft_acceptance": false
+        },
+        {
+          "id": "WE-R002-A02",
+          "severity": "minor",
+          "path": "text",
+          "explanation": "Nonblocking advisory carried forward from the blind solve: today’s event is described alongside a request to bring a seed bag tomorrow, without specifying a second day or next-day collection. A continuing event or later collection is plausible; no assessed answer depends on this detail.",
+          "proposed_repair": "Optional polish: establish that seed collection continues tomorrow, or align the bag instruction with the intended event day and regenerate affected annotation/evidence.",
+          "required_for_draft_acceptance": false
+        }
+      ],
+      "checks": {
+        "sense_and_frozen_pattern": "Pass: ordinary first-person plural reference, with speaker included and at least one additional person; no institutional/reflexive extension or automatic listener inclusion/exclusion.",
+        "instructions_questions_options_explanations": "Inspected all Chinese and English passage-adjacent fields, all nine option texts, all three explanations, and evidence for this asset. Keys match the independent blind answers and each question has one uniquely supported choice.",
+        "target_dependence": "q1 passes: the writer is identified, but no exact pair is separately assigned the tested action or possession. Removing the target expression removes the only linguistic evidence deciding writer-plus-others versus singular or writer-excluding reference. Options do not test exact group size or listener membership. q2/q3 correctly declare target_dependent=false.",
+        "distractors": "q1 contrasts singular, writer-excluding plural and writer-including plural meanings. Other questions use passage-relevant alternative locations, objects or properties. Plausibility and uniqueness are adequate for a scaffolded reading; exact keys are not inferred from world knowledge alone.",
+        "local_annotation": "Every unique binding and every field segmentation stream inspected. Target 我们 remains atomic at e000027. Contextual names are labels, not lexical common-noun senses. Punctuation, field reconstruction and offsets verified against the full source.",
+        "module_independence": "The writer identity and tested evidence are local to this asset. No sibling lesson, exact named pair, assumed listener membership, English passage translation or pre-answer target-pronoun gloss is needed.",
+        "provenance_and_approval": "Original fictional teaching material; the cited dictionary row supports the lexical core only. No source endorsement, human approval or publication approval inferred.",
+        "family_scope": "Local office/community/lodging families are distinct scenarios, although q1 shares a common meaning-contrast template. Cross-modal family and leakage review remains with the coordinator; sibling assets were not inspected.",
+        "naturalness_bilingual": "Pass with two nonblocking advisory notes: the seed exchange, entrance, interview and noticeboard details support the answers. The supplied English registration wording follows the previous review repair; it remains somewhat more role-specific than the objectless Mandarin.",
+        "vocabulary_and_grammar": "Pass: all lexical forms have local support; 一个 in the bag phrase is supported by separate 一/个 glosses and the full purpose/quantity explanation. 贴在公告栏上, 活动结束后 and 来装种子 are explicitly scaffolded. 空 is empty for the bag, and 装 is put into/pack.",
+        "prior_repair_regressions": "Named seed-sorting pair removed; 对...说 construction removed; photograph posting uses 贴在公告栏上; schedule/map replace weak seed/bag noticeboard distractors. The revised q2 English/local 登记 gloss implements the prior proposed repair.",
+        "mechanical_evidence": {
+          "asset_id": "a-000027-reading-002",
+          "revision": 2,
+          "content_sha256": "ac96e87a97b5dc45681de734f66f36554dbcf49ce38220327bfc83ae6ba9c1a4",
+          "annotation_records": 18,
+          "tokens": 153,
+          "questions": 3,
+          "key_matches": 3,
+          "unique_exact_evidence_quotes_and_spans": 3
+        },
+        "phase_A_answers": [
+          "C",
+          "B",
+          "A"
+        ],
+        "blind_answers_match_keys": true
+      }
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "revision": 2,
+      "content_sha256": "d334840bca13d765f5d5088cab862a30a7072c6a5425d8177097a645c4b647b9",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "WE-R003-M01",
+          "severity": "minor",
+          "path": "text[61:62]; payload.author_support_glosses; grammar_exceptions",
+          "explanation": "The passage says 晚上再看新房间. Its token 看 is correctly bound to e000068, but no contextual 看 gloss is supplied in author_support_glosses or glossed_exceptions, and the grammar scaffold explains 先...再... without explaining 看. Every other realized lexical surface is locally glossed or explicitly explained. The required-known-vocabulary list and foundation membership do not establish actual mastery; under the assigned explicit-local-support rule this leaves an avoidable gap for independent module use. The blind answers and keys remain correct.",
+          "proposed_repair": "Add an asset-local 看 gloss such as look at; inspect (the replacement room), or expand the action-sequence scaffold to translate/explain the complete phrase 晚上再看新房间. Keep e000068 and the Mandarin meaning; create a new revision and regenerate the content hash for review.",
+          "required_for_draft_acceptance": true
+        }
+      ],
+      "checks": {
+        "sense_and_frozen_pattern": "Pass: ordinary first-person plural reference, with speaker included and at least one additional person; no institutional/reflexive extension or automatic listener inclusion/exclusion.",
+        "instructions_questions_options_explanations": "Inspected all Chinese and English passage-adjacent fields, all nine option texts, all three explanations, and evidence for this asset. Keys match the independent blind answers and each question has one uniquely supported choice.",
+        "target_dependence": "q1 passes: the writer is identified, but no exact pair is separately assigned the tested action or possession. Removing the target expression removes the only linguistic evidence deciding writer-plus-others versus singular or writer-excluding reference. Options do not test exact group size or listener membership. q2/q3 correctly declare target_dependent=false.",
+        "distractors": "q1 contrasts singular, writer-excluding plural and writer-including plural meanings. Other questions use passage-relevant alternative locations, objects or properties. Plausibility and uniqueness are adequate for a scaffolded reading; exact keys are not inferred from world knowledge alone.",
+        "local_annotation": "Every unique binding and every field segmentation stream inspected. Target 我们 remains atomic at e000027. Contextual names are labels, not lexical common-noun senses. Punctuation, field reconstruction and offsets verified against the full source.",
+        "module_independence": "The writer identity and tested evidence are local to this asset. No sibling lesson, exact named pair, assumed listener membership, English passage translation or pre-answer target-pronoun gloss is needed.",
+        "provenance_and_approval": "Original fictional teaching material; the cited dictionary row supports the lexical core only. No source endorsement, human approval or publication approval inferred.",
+        "family_scope": "Local office/community/lodging families are distinct scenarios, although q1 shares a common meaning-contrast template. Cross-modal family and leakage review remains with the coordinator; sibling assets were not inspected.",
+        "naturalness_bilingual": "Pass: lodging, reception luggage, table map and leaking-room arrangement are natural. 给客人换房间 explicitly makes the guests beneficiaries. All bilingual questions/options/explanations preserve the tested facts.",
+        "vocabulary_and_grammar": "One minor required local lexical-support repair recorded below. 属于 is explicitly explained as ownership by the grammar scaffold; explicit 的, 给 beneficiary, 先...再..., 所以 and floor numbering are covered. The foundation entry for 看 is not evidence that an independent learner already knows its contextual meaning.",
+        "prior_repair_regressions": "Privileged speaker/addressee floor-pair shortcut removed. 没有 distractors removed, avoiding the former undeclared negative-existence grammar. The owner now explicitly arranges the room change 给客人, with matching English and scaffold.",
+        "mechanical_evidence": {
+          "asset_id": "a-000027-reading-003",
+          "revision": 2,
+          "content_sha256": "d334840bca13d765f5d5088cab862a30a7072c6a5425d8177097a645c4b647b9",
+          "annotation_records": 18,
+          "tokens": 170,
+          "questions": 3,
+          "key_matches": 3,
+          "unique_exact_evidence_quotes_and_spans": 3
+        },
+        "phase_A_answers": [
+          "B",
+          "C",
+          "A"
+        ],
+        "blind_answers_match_keys": true
+      }
+    }
+  ],
+  "checks": {
+    "pinned_read_sources_match": true,
+    "blind_inputs_match_reveal": true,
+    "keys_equal_pinned_full_source": true,
+    "content_hash_excludes_only_status_and_review_refs": true,
+    "compact_binding_streams_match_full_source": true,
+    "all_token_spans_and_field_reconstruction_valid": true,
+    "all_question_keys_match_blind_answers": true,
+    "phase_A_unchanged": true,
+    "annotation_records": 54,
+    "tokens_with_verified_offsets": 475,
+    "unique_exact_evidence_quotes_and_correct_spans": 9,
+    "canonical_assets_modified": false,
+    "mechanical_validator_rerun": false,
+    "preflight_report_inspected": true
+  },
+  "limitations": [
+    "No learner renderer or diagnostic history inspected; this review adjudicates the supplied asset data and declared support.",
+    "Cross-modal/global family gate remains with the coordinator.",
+    "No audio, qualified human editorial approval or publication authorization is asserted."
+  ],
+  "human_approved": false,
+  "publication_approved": false
+}

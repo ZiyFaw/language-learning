@@ -1,0 +1,155 @@
+{
+  "job_id": "LEX-0002",
+  "batch_id": "LEX-0002",
+  "role": "lexical_research",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "staging/LEX-0002/inputs.json": "aa34e91b8ed27432ac4e63f55382599e286493b1813089e47f9d9fbf3a56283d"
+  },
+  "entry_ids": [
+    "e000012",
+    "e000015",
+    "e000027"
+  ],
+  "sense_ids": [
+    "s000006",
+    "s000007",
+    "s000008",
+    "s000009",
+    "s000010",
+    "s000011",
+    "s000012",
+    "s000013",
+    "s000014",
+    "s000015"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010",
+    "p000011",
+    "p000012",
+    "p000013",
+    "p000014",
+    "p000015",
+    "p000016",
+    "p000017",
+    "p000018",
+    "p000019",
+    "p000020",
+    "p000021",
+    "p000022",
+    "p000023",
+    "p000024",
+    "p000025",
+    "p000026",
+    "p000027",
+    "p000028"
+  ],
+  "pronunciation_ids": [
+    "pr000005",
+    "pr000006",
+    "pr000007",
+    "pr000008",
+    "pr000009",
+    "pr000010"
+  ],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "lexical_entries": 3,
+    "sense_inventory": "all justified common senses; no fixed count"
+  },
+  "lexical_packet": "staging/LEX-0002/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000012",
+      "rows": [
+        {
+          "traditional": "人",
+          "simplified": "人",
+          "pinyin_numbered": "ren2",
+          "glosses": [
+            "person; people",
+            "CL:個|个[ge4],位[wei4],名[ming2]"
+          ],
+          "source_line": 5664,
+          "source_row": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+          "row_sha256": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000015",
+      "rows": [
+        {
+          "traditional": "他",
+          "simplified": "他",
+          "pinyin_numbered": "ta1",
+          "glosses": [
+            "(third-person singular) (since the early 20th century, usu. male) he; him; his",
+            "(bound form) other; another; some other (as in 他日[ta1 ri4] and 他人[ta1 ren2])"
+          ],
+          "source_line": 6190,
+          "source_row": "他 他 [ta1] /(third-person singular) (since the early 20th century, usu. male) he; him; his/(bound form) other; another; some other (as in 他日[ta1 ri4] and 他人[ta1 ren2])/",
+          "row_sha256": "d6572b2e9fde1df72b032786a20fa23fad7901b5dda4cbc27baf9d721a445259"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000027",
+      "rows": [
+        {
+          "traditional": "我們",
+          "simplified": "我们",
+          "pinyin_numbered": "wo3 men5",
+          "glosses": [
+            "we; us; ourselves"
+          ],
+          "source_line": 43946,
+          "source_row": "我們 我们 [wo3 men5] /we; us; ourselves/",
+          "row_sha256": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [
+    "batches/lexical-0001/senses.jsonl (structure only; model-reviewed development, no human approval)"
+  ],
+  "owned_paths": [
+    "staging/LEX-0002/"
+  ],
+  "validation_commands": [
+    "python tools/test_validation.py",
+    "python -m json.tool staging/LEX-0002/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/LEX-0002/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Research 人, 他, 我们 from exact pinned evidence. Choose common senses and important patterns; do not force one sense. Preserve dictionary rows and homographs; explicit deferrals and editorial assumptions. Write lexicon.jsonl, senses.jsonl, patterns.jsonl, pronunciations.jsonl, freeze-proposal.json and handoff.json in owned staging only. Match existing lexical record structure. IDs are reserved pools, unused IDs remain unused. Do not freeze canonically or author assets. Verify evidence against pinned gzip. Source-backed intended objectives may be proposed for draft authoring with editorial assumptions pending. These entries are from LEX-NEXT-001; complex earlier entries proceed in a separate lane, ranking unchanged."
+}

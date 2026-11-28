@@ -1,0 +1,88 @@
+{
+  "job_id": "P521-c8132a-LEX-521-522",
+  "status": "pass",
+  "method": "SHA-256 of raw pinned file bytes; gzip decode UTF-8; splitlines; 1-based exact source line equality; SHA-256 of UTF-8 row bytes excluding newline. No Unicode normalization.",
+  "input_hash_checks": [
+    {
+      "path": "manifests/sources.json",
+      "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matches": true
+    },
+    {
+      "path": "schemas/contract.md",
+      "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matches": true
+    },
+    {
+      "path": "tools/validate.py",
+      "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "matches": true
+    },
+    {
+      "path": "research/normalization.md",
+      "expected_sha256": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+      "actual_sha256": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+      "matches": true
+    },
+    {
+      "path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+      "expected_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "actual_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "matches": true
+    },
+    {
+      "path": "production/parallel/reservations.json",
+      "expected_sha256": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+      "actual_sha256": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+      "matches": true
+    },
+    {
+      "path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/inputs.json",
+      "expected_sha256": "fd6c2ec5c6f99f29d5162c81ab546e2a83313d375e8d3835fc6cfbf1d55e1a53",
+      "actual_sha256": "fd6c2ec5c6f99f29d5162c81ab546e2a83313d375e8d3835fc6cfbf1d55e1a53",
+      "matches": true
+    }
+  ],
+  "source_row_checks": [
+    {
+      "entry_id": "e000521",
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 7723,
+      "line_text": "來自 来自 [lai2 zi4] /to come from (a place)/From: (in email header)/",
+      "line_sha256_utf8_without_newline": "f7026b96c38c104c3f90723d626995c878c70d3ca188bd754ec0c38960b17608",
+      "exact_source_line_matches": true,
+      "source_row_sha256_matches": true,
+      "source_glosses": [
+        "to come from (a place)",
+        "From: (in email header)"
+      ]
+    },
+    {
+      "entry_id": "e000522",
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 86199,
+      "line_text": "經過 经过 [jing1 guo4] /to pass/to go through/process/course/CL:個|个[ge4]/",
+      "line_sha256_utf8_without_newline": "327f356a9ea243f4d6386f2f938b3b3eb616b854365e4d63881062b5db80c184",
+      "exact_source_line_matches": true,
+      "source_row_sha256_matches": true,
+      "source_glosses": [
+        "to pass",
+        "to go through",
+        "process",
+        "course",
+        "CL:個|个[ge4]"
+      ]
+    }
+  ],
+  "retrieved_lexical_sources": [
+    "cedict-20261103"
+  ],
+  "supplemental_retrieval": "none",
+  "source_manifest_version": "sources-0.1.0",
+  "limitations": "Hash verification establishes identity of pinned evidence, not correctness of editorial interpretation."
+}

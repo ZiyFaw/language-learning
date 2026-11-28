@@ -1,0 +1,85 @@
+{
+  "job_id": "COORD-RECEPTIVE-REPAIR2-001",
+  "batch_id": "COORD-RECEPTIVE-REPAIR2-001",
+  "role": "coordinator_exact_repair",
+  "model": "parent-runtime-not-exposed",
+  "reasoning_effort": "requested-high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/annotate.py": "e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "staging/REPAIR-e000012-reading-001/assets.jsonl": "1ceb394d2ebd205325ed01a4f719e893810f45b4743b2f14af7b152888396a96",
+    "staging/REPAIR-e000012-reading-004/assets.jsonl": "15f6daa6a3abad292ceb109c95c40a319773a65af854db1bef912ad04da46c0d",
+    "staging/REPAIR-e000012-listening-001/assets.jsonl": "99606bfff9f7f5318f304da5a2be246899533e46c0c276e77fe30386566bd485",
+    "staging/REPAIR-e000012-listening-004/assets.jsonl": "5d5c50e19514595f222cf40f0e5f61950d93d4f22b4d50597b58ef051045c634",
+    "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json": "2d1ede4b1bcb251a5b7e0c60ba3b317f8d28d3042958237aa6449a1d3a275a95",
+    "staging/REVIEW-AUTH-e000012-listening-001/recheck-1.json": "361db150f606f31bef37ef9264280ee240184d5e0e6e6175f9e0f441e05515ae",
+    "staging/COORD-RECEPTIVE-REPAIR2-001/inputs.json": "0ad8d62c1af6bcc1f1efe3f4a2ac9575b465af47619649a6296e3b8432536a96"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-reading-001",
+    "a-000012-reading-002",
+    "a-000012-reading-003",
+    "a-000012-reading-004",
+    "a-000012-reading-006",
+    "a-000012-listening-002",
+    "a-000012-listening-004",
+    "a-000012-listening-005",
+    "a-000012-listening-006"
+  ],
+  "required_outputs": {
+    "reading": 5,
+    "listening": 4,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/COORD-RECEPTIVE-REPAIR2-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/COORD-RECEPTIVE-REPAIR2-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/COORD-RECEPTIVE-REPAIR2-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/COORD-RECEPTIVE-REPAIR2-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Implement exact independent reviewer round1 annotation/wording repairs only; preserve immutable prior files, increment revision2 to3, reannotate, mechanically validate, and return exact revisions for independent final round2 recheck. Semantic reading005 is separately owned. No acceptance by coordinator.",
+  "worker_identity": "/root",
+  "reserved_id_fields": []
+}

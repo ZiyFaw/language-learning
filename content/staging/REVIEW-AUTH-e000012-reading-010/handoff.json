@@ -1,0 +1,70 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-010",
+  "reviewer_identity": "/root/review_auth_e000012_reading_010",
+  "review_type": "independent_linguistic_model_review",
+  "reviewed_at": "2026-11-04T14:36:44.291541+00:00",
+  "state": "repair_recheck_complete",
+  "phase_A_preserved": true,
+  "phase_A_sha256": "ceacc5cf39cb6283bcb64435d34efbbdc176b6e629099b9eb2f770d9600440c0",
+  "review_path": "staging/REVIEW-AUTH-e000012-reading-010/review.json",
+  "review_sha256": "4b7b0e1c06f0fa9e38c452c289ed17a130662991f4034eb6b181bf49a3138fab",
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-010",
+      "revision": 1,
+      "content_sha256": "997cd91bbe56db5d724888833baf524a677a8f94cbfd1256f8ead2d3e8a97af1",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-011",
+      "revision": 1,
+      "content_sha256": "79010a7b5cf37c6ea329330475ed958a505bf775df16b008f1ee00f7a95504f0",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000012-reading-012",
+      "revision": 1,
+      "content_sha256": "05c7c88b95db326420f5dfdb517b268ff45893f5452694c8deb5088b982f56b0",
+      "decision": "accepted_draft"
+    }
+  ],
+  "unresolved_issues": [],
+  "advisory_notes": [
+    {
+      "id": "B010-N1",
+      "severity": "minor",
+      "evidence": "q3 distractors 放回笼子里 / 贴在船上",
+      "disposition": "Optional improvement; the cage/boat actions are weakly plausible for a log but do not create a second text-supported answer or invalidate this supporting-detail question."
+    },
+    {
+      "id": "B010-N2",
+      "severity": "minor",
+      "evidence": "grammar_exceptions[4] says 把, used in an option, although no current option contains 把.",
+      "disposition": "Remove this stale occurrence claim when repairing the required shore defect; if the suggested passage repair introduces 把, describe it as passage grammar."
+    },
+    {
+      "id": "B012-N1",
+      "severity": "minor",
+      "evidence": "q2 C 桌子下面 / Under the table compared with correct B 店里 / In the shop",
+      "disposition": "Optional distractor improvement. Under a table can be physically inside a shop, but the passage never supplies that specific sublocation, while it explicitly requests the shop. Under the best-answer instruction, only B is text-supported; no equally supported alternative exists."
+    }
+  ],
+  "next_action": "Use reading-010 revision 2 and its recheck-1 exact hash-bound acceptance. Original assets array records the prior Phase B snapshot; reading-011/012 decisions are unchanged. Preserve post-answer visibility and serve declared scaffolds. No human or publication approval is asserted.",
+  "canonical_writes": false,
+  "human_approval_claim": false,
+  "publication_claim": false,
+  "repair_rechecks": [
+    {
+      "path": "staging/REVIEW-AUTH-e000012-reading-010/recheck-1.json",
+      "sha256": "22fc008e61ea9175e39226d5aecb1f21522e4356d7a3bdddd9b2790173ce753b",
+      "asset_id": "a-000012-reading-010",
+      "revision": 2,
+      "content_sha256": "438eac3f29268a8584246b242fe48f150b9ec895238ef2ed7d4f4a25ec3ef281",
+      "decision": "accepted_draft"
+    }
+  ],
+  "resolved_issue_ids": [
+    "B010-01",
+    "B010-N2"
+  ]
+}

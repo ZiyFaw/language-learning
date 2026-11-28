@@ -1,0 +1,168 @@
+{
+  "job_id": "LEX-0004",
+  "batch_id": "LEX-0003",
+  "status": "completed_bounded_research_pending_independent_review",
+  "owned_output_directory": "staging/LEX-0004",
+  "quantities": {
+    "entries": 1,
+    "sense_records": 4,
+    "draft_ready_senses": 1,
+    "deferred_senses": 3,
+    "patterns": 8,
+    "draft_ready_patterns": 4,
+    "blocked_patterns": 4,
+    "pronunciations": 1,
+    "primary_source_rows": 2,
+    "supplemental_source_rows": 11,
+    "assets": 0,
+    "audio": 0,
+    "unused_sense_ids": 11,
+    "unused_pattern_ids": 12,
+    "unused_pronunciation_ids": 6
+  },
+  "outputs": [
+    {
+      "path": "staging/LEX-0004/lexicon.jsonl",
+      "sha256": "c25ad1b55abe4e8c1b04c0ae9403cfb89e2d8baf7ab83d0ee21eab68f6e5069f",
+      "bytes": 8305
+    },
+    {
+      "path": "staging/LEX-0004/senses.jsonl",
+      "sha256": "5e92cc4d06c396578b1f458d5afe727ab20ae4b4bdc721fccc42cd31b3c6f12c",
+      "bytes": 13673
+    },
+    {
+      "path": "staging/LEX-0004/patterns.jsonl",
+      "sha256": "7ff1740a7d6efbc3b51c1b89f11add8b2843f53c8b4068a1f5bde7b9944b8a2d",
+      "bytes": 16557
+    },
+    {
+      "path": "staging/LEX-0004/pronunciations.jsonl",
+      "sha256": "24a1984367940fb0c54522ba5365850c66cb2028261ddb0e0fcd5456d4b1ff08",
+      "bytes": 2261
+    },
+    {
+      "path": "staging/LEX-0004/freeze-proposal.json",
+      "sha256": "7f963c8ee7aef36aed26ec80ec50c030bee5d17f83edd3769da6523bd086dc00",
+      "bytes": 14362
+    },
+    {
+      "path": "staging/LEX-0004/evidence-checks.json",
+      "sha256": "4b214f7725a364885569ca3b850554f8c2c7b848028aab7fda9d5821d64b9917",
+      "bytes": 3615
+    }
+  ],
+  "checks": [
+    {
+      "command": "inline Python verification (results and exact checked values in staging/LEX-0004/evidence-checks.json)",
+      "result": "passed; 9 check groups",
+      "scope": "All six pinned input hashes; gzip and decompressed hashes; all exact target rows; every nested evidence row/hash; JSONL parse counts and unique reserved IDs; exact preservation of assigned candidates/frequency/rank; closed bidirectional links; nonready deferred/readiness partition; development shape, scaffold grammar and pending review states."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python tools/test_validation.py",
+      "result": "passed; 26 tests",
+      "scope": "Repository validator regression suite; does not certify staged Mandarin content."
+    },
+    {
+      "command": "python -m json.tool staging/LEX-0003/handoff.json > /dev/null",
+      "result": "passed",
+      "scope": "Envelope-specified existing LEX-0003 handoff syntax only; read-only, not LEX-0004 validation."
+    },
+    {
+      "command": "python -m json.tool staging/LEX-0004/handoff.json > /dev/null",
+      "result": "passed",
+      "scope": "This job handoff JSON syntax."
+    }
+  ],
+  "inventory_decisions": {
+    "proposed_core": "s000031 copular identity/classification, with p000061–p000064 only proposed for explicitly scaffolded draft authoring.",
+    "blocked_core_pattern": "p000065 copular A-not-A has source function support from 是不是 but requires productive grammar resolution.",
+    "retained_deferred": "s000032 correctness, s000033 respectful command acknowledgment and s000034 emphatic assertion retain exact source functions, each with an exact authoring blocker.",
+    "grouping": "Identity/classification remain one sense; correct/right/true remain one sense. Questions, negation, spelling variants and whole compounds do not generate extra senses. No fixed sense count or exhaustive inventory is claimed.",
+    "commonness": "Contemporary core selection is editorial; aggregate written-form wordfreq rank 2 does not measure any sense frequency.",
+    "orthography": "Both exact simplified-headword rows preserved. 昰 retained as a source-supported variant and same reading, with contemporary eligibility and sense-specific mapping unresolved."
+  },
+  "blockers": [
+    {
+      "id": "LEX-0004-I01",
+      "severity": "major",
+      "affected_ids": [
+        "e000006",
+        "s000031",
+        "p000061",
+        "p000062",
+        "p000063",
+        "p000064"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 1: to be (followed by substantives only). No exhaustive grammar or sense frequency is supplied.",
+      "next_action": "Independently review identity/classification grouping and the four bounded copular patterns; explicitly teach or scaffold all realized vocabulary and grammar before drafting assets. Keep any adjective, existential, locative or focus expansion outside this bounded scope."
+    },
+    {
+      "id": "LEX-0004-I02",
+      "severity": "blocking",
+      "affected_ids": [
+        "p000065"
+      ],
+      "evidence": "cedict-20261103:53458 是不是 [shi4 bu5 shi4] /is or is not (used to form yes-no questions)/; manifests/foundation.json has no A-not-A grammar definition.",
+      "next_action": "Resolve productive copular A-not-A grammar, placement, context and restrictions with an inspected grammar source/editor; explicitly support it before authoring. Do not generalize this row to all verbs, tag questions or embedded interrogatives."
+    },
+    {
+      "id": "LEX-0004-I03",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000032",
+        "p000066"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 2 says correct; right; true; :53471 是非 and :33429 实事求是 are whole-phrase evidence only.",
+      "next_action": "Establish contemporary independent versus bound distribution and register of correctness 是 with contextual evidence; decide whether a productive beginner objective or only a retained lexical function is justified. Do not infer free usage from compounds."
+    },
+    {
+      "id": "LEX-0004-I04",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000033",
+        "p000067"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 3 explicitly labels respectful acknowledgement of a command. It does not specify social setting or intonation.",
+      "next_action": "Inspect contemporary command-response examples and obtain pragmatic/register review before authoring; distinguish compliance acknowledgment from truth confirmation and routine polite yes."
+    },
+    {
+      "id": "LEX-0004-I05",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000034",
+        "p000068"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 4 supplies only (adverb for emphatic assertion); :53468 是的 is a separate headword with yes and a 似的 variant cross-reference.",
+      "next_action": "Obtain an inspected construction-level reference and contextual editorial judgment for emphatic 是, its position, stress, predicate types and contrast with copular 是. Separately adjudicate 是…的 focus, concessive 是…但是 and elliptical confirmation before adding assessable patterns."
+    },
+    {
+      "id": "LEX-0004-I06",
+      "severity": "major",
+      "affected_ids": [
+        "e000006",
+        "pr000018"
+      ],
+      "evidence": "cedict-20261103:53480 昰 是 [shi4] /variant of 是[shi4]/; no contemporary register, region or normal productive spelling is stated.",
+      "next_action": "Keep 昰 as a source-backed variant with unresolved contemporary eligibility; exclude it from learner production until orthographic/register review. Do not label it a standard traditional counterpart."
+    },
+    {
+      "id": "LEX-0004-I07",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000018"
+      ],
+      "evidence": "cedict-20261103:53457/:53480 provide citation shi4 only; :53458 has bu5 in shi4 bu5 shi4 and :2598 has bu4 shi4 as dictionary citation.",
+      "next_action": "Review contextual stress, connected speech and contextual 不 tone change separately when audio is authorized; do not assign a new lexical reading to 是 or treat compound citation as phonetic measurements."
+    }
+  ],
+  "input_preservation": "Complete envelope and inputs read without edits; all six pinned input hashes matched. Only the seven envelope-named outputs under staging/LEX-0004 were written. No canonical/source/schema/asset edits, external writes, paid APIs, git actions or additional agents.",
+  "review_status": {
+    "independent_model_review": "pending_fresh_review",
+    "human_review": "pending",
+    "publication": "blocked",
+    "approval_claimed": false
+  },
+  "exact_next_action": "Fresh reviewer: verify source fidelity and the single core sense/four proposed patterns; review all stated blockers and commonness/POS judgments. Keep the three nonready senses deferred and the four blocked patterns unavailable for authoring until resolved. Coordinator alone may merge accepted staging records.",
+  "handoff_hash_policy": "Output hashes cover exact listed bytes. handoff.json is excluded from its own list to avoid self-reference; its final SHA-256 is returned in the worker handoff message."
+}

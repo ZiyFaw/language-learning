@@ -1,0 +1,139 @@
+{
+  "job_id": "V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394",
+  "authored_at_utc": "2026-11-05T07:29:04.166382+00:00",
+  "assignment_sha256": "fb64aee5d6e8a160c2bf009a291fdb85e83259524df960f92554acd234090d57",
+  "immutable_release": {
+    "path": "/workspace/mandarin-release-v2-506",
+    "head": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+    "verified": true
+  },
+  "input_pins": {
+    "all_assignment_input_hashes_verified": true,
+    "count": 10
+  },
+  "model_observability": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_reasoning_effort": null,
+    "limitation": "Runtime identity is not exposed to this worker; assignment labels do not establish actual execution identity. This does not block authoring."
+  },
+  "produced_ids": [
+    "a-000507-speaking-004",
+    "a-000507-speaking-005",
+    "a-000507-speaking-006",
+    "a-000507-introduction-002"
+  ],
+  "outputs": [
+    {
+      "path": "assets.jsonl",
+      "sha256": "422de3032c769c58fc8942d603b290ab80429f50264dc59e1410654f7501700e",
+      "records": 4
+    }
+  ],
+  "scenario_families": [
+    {
+      "asset_id": "a-000507-speaking-004",
+      "family_id": "f-000507-speaking-004",
+      "scenario_en": "Two partners work out the basis of a reliable agreement about shared rehearsal space.",
+      "relatedness": "Original provisional planned family; coordinator must compare completed cross-modal content. No translation/adaptation of another asset was authored."
+    },
+    {
+      "asset_id": "a-000507-speaking-005",
+      "family_id": "f-000507-speaking-005",
+      "scenario_en": "A repair desk discusses the underlying causes of repeated complaints.",
+      "relatedness": "Original provisional planned family; coordinator must compare completed cross-modal content. No translation/adaptation of another asset was authored."
+    },
+    {
+      "asset_id": "a-000507-speaking-006",
+      "family_id": "f-000507-speaking-006",
+      "scenario_en": "A volunteer organization discusses its shift-allocation system.",
+      "relatedness": "Original provisional planned family; coordinator must compare completed cross-modal content. No translation/adaptation of another asset was authored."
+    },
+    {
+      "asset_id": "a-000507-introduction-002",
+      "family_id": "f-000507-introduction-002",
+      "scenario_en": "Neutral noun example: trust is the foundation of friendship; no assessed practice incident.",
+      "relatedness": "Original provisional planned family; coordinator must compare completed cross-modal content. No translation/adaptation of another asset was authored."
+    }
+  ],
+  "local_author_checks": {
+    "scope": "Local structural author checks only; not independent content review, coordinator annotation, full assembled schema validation or the global/legacy validator.",
+    "results": [
+      {
+        "id": "a-000507-speaking-004",
+        "result": "passed",
+        "chinese_learner_fields_covered": 18,
+        "local_glosses": 84
+      },
+      {
+        "id": "a-000507-speaking-005",
+        "result": "passed",
+        "chinese_learner_fields_covered": 18,
+        "local_glosses": 72
+      },
+      {
+        "id": "a-000507-speaking-006",
+        "result": "passed",
+        "chinese_learner_fields_covered": 18,
+        "local_glosses": 74
+      },
+      {
+        "id": "a-000507-introduction-002",
+        "result": "passed",
+        "chinese_learner_fields_covered": 4,
+        "local_glosses": 20
+      }
+    ],
+    "checks": [
+      "JSONL parses; exact four reserved IDs and family IDs; three speaking plus one introduction",
+      "Pinned metadata, sense/source/pronunciation references, revision, pending status and lineage",
+      "Equivalent bilingual field presence, including role objects; three distinct card and model strings per brief",
+      "Hidden model strings and mistakes/corrections contain Chinese only; each model contains a card-specific reason",
+      "Scoped p000805 models contain only subject + 要 + 从根本上 + 解决问题 or 改变制度; p000802 noun frames realized",
+      "No full hidden model appears in an independent card; application-owned success/termination and assisted correction policy supplied",
+      "Every Chinese learner-field character is covered by a local contextual support surface or the target; this lexical string-coverage check is not semantic segmentation acceptance",
+      "Introduction example.zh equals canonical text exactly; authored pinyin and translation supplied",
+      "Explicit support covers clause-modified role nouns, embedded explanation clauses, potential 看不到, recipient/information telling, numeral/classifier boundaries and shift-specific 上. Field-specific notes are scoped only to the asset that realizes them."
+    ],
+    "annotation_or_global_validator_run": false
+  },
+  "semantic_notes": [
+    "S004 varies the basis itself: clear time arrangement, timely communication, mutual agreement; models also carry the exact card fact.",
+    "S005 holds the scoped solve-at-root frame but changes the required cause across missing fault field, inaccessible repair history and absent part-delay notification; a generic target sentence alone is a task mismatch.",
+    "S006 holds the scoped system-change frame but changes the required cause across recurring late-shift allocation, missing availability collection and coordinator-only permission; a generic target sentence alone is a task mismatch.",
+    "All non-target content is locally scaffolded, including function words; no rank/foundation/other-module mastery is inferred.",
+    "Meaning, usage and fictional scene claims remain original editorial material requiring independent review, not dictionary attestations."
+  ],
+  "unresolved_issues": [
+    {
+      "id": "507-SI-OBS-01",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000507-speaking-004",
+        "a-000507-speaking-005",
+        "a-000507-speaking-006",
+        "a-000507-introduction-002"
+      ],
+      "evidence": "Runtime model/effort identity not exposed; lineage.model and actual_model are null.",
+      "next_action": "Coordinator may attach trustworthy runtime metadata if available; never substitute the requested assignment label as observed identity."
+    },
+    {
+      "id": "507-SI-PHON-01",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000507-speaking-004",
+        "a-000507-speaking-005",
+        "a-000507-speaking-006",
+        "a-000507-introduction-002"
+      ],
+      "evidence": "Pinned pr000207 gives citation reading only; contextual pronunciation remains unresolved.",
+      "next_action": "Retain unresolved contextual status and route authored pinyin/phrasing to independent review; do not claim measured audio."
+    }
+  ],
+  "unresolved_semantic_findings": [],
+  "next_step": "Coordinator hash-checks assets.jsonl, preserves raw originals, assembles deterministic metadata and field annotations for every actual Chinese learner field (including hidden strings), checks stated field-specific segmentation, validates assembled records, and sends a fresh reviewer a key-free projection before revealing hidden models. No acceptance is claimed.",
+  "review_status": "not_self_reviewed; independent review pending",
+  "publication": "draft"
+}

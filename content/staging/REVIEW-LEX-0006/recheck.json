@@ -1,0 +1,362 @@
+{
+  "job_id": "REVIEW-LEX-0006",
+  "recheck_id": "RECHECK-REVIEW-LEX6-M01",
+  "reviewer_identity": "/root/review_lex_0006",
+  "review_kind": "independent_model_exact_repair_recheck",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "status": "passed",
+  "scope": "Only REVIEW-LEX6-M01 metadata repair and its revision/lineage updates; all original lexical output files and the original review are immutable.",
+  "assignment": {
+    "path": "staging/REVIEW-LEX-0006/recheck-assignment.json",
+    "sha256": "99dea6f518242973e92cf8cc45bf8a542594d0a44270c5deb9170acd8400fae8"
+  },
+  "prior_review": {
+    "path": "staging/REVIEW-LEX-0006/review.json",
+    "sha256": "3a4772efc01e0f163b4130180ea1c80d34516196769249ffc6b20f49f2d884a2",
+    "not_modified": true
+  },
+  "repair_input_binding": {
+    "original_path": "staging/LEX-0006/pronunciations.jsonl",
+    "original_sha256": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98",
+    "repaired_path": "staging/REPAIR-LEX-0006/pronunciations.jsonl",
+    "repaired_sha256": "6b1015df9b46067734dc7b452d52a9ec61158b49b79dbdd743bda1dee00efeca",
+    "repair_checks_path": "staging/REPAIR-LEX-0006/repair-checks.json",
+    "repair_checks_sha256": "08b646ef31e9cd868ab30c2893a4b928425167bbe489424b8d2023ca99d888c7",
+    "repair_claims_independently_verified": true
+  },
+  "reviewed_effective_output_hashes": {
+    "staging/LEX-0006/lexicon.jsonl": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45",
+    "staging/LEX-0006/senses.jsonl": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6",
+    "staging/LEX-0006/patterns.jsonl": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444",
+    "staging/LEX-0006/freeze-proposal.json": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf",
+    "staging/REPAIR-LEX-0006/pronunciations.jsonl": "6b1015df9b46067734dc7b452d52a9ec61158b49b79dbdd743bda1dee00efeca"
+  },
+  "input_hash_verification": {
+    "checks": [
+      {
+        "path": "manifests/sources.json",
+        "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+        "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+        "match": true
+      },
+      {
+        "path": "schemas/contract.md",
+        "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "match": true
+      },
+      {
+        "path": "tools/validate.py",
+        "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/inputs.json",
+        "expected_sha256": "477f6c62a075b590a7e86dd50c9d565dc28915d3ab36b36d078942aca5bc6bdb",
+        "actual_sha256": "477f6c62a075b590a7e86dd50c9d565dc28915d3ab36b36d078942aca5bc6bdb",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/lexicon.jsonl",
+        "expected_sha256": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45",
+        "actual_sha256": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/senses.jsonl",
+        "expected_sha256": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6",
+        "actual_sha256": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/patterns.jsonl",
+        "expected_sha256": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444",
+        "actual_sha256": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/pronunciations.jsonl",
+        "expected_sha256": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98",
+        "actual_sha256": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98",
+        "match": true
+      },
+      {
+        "path": "staging/LEX-0006/freeze-proposal.json",
+        "expected_sha256": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf",
+        "actual_sha256": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf",
+        "match": true
+      },
+      {
+        "path": "staging/REVIEW-LEX-0006/inputs.json",
+        "expected_sha256": "6e5f29f3f5801ce07b7c934fdb6a9b1012e677e0bafd8c83c8affa89db783c44",
+        "actual_sha256": "6e5f29f3f5801ce07b7c934fdb6a9b1012e677e0bafd8c83c8affa89db783c44",
+        "match": true
+      },
+      {
+        "path": "staging/REVIEW-LEX-0006/recheck-inputs.json",
+        "expected_sha256": "3e9d14597236b3a5807520cfa06310313752a8f4a7bf7038b57b298fc2ac1db5",
+        "actual_sha256": "3e9d14597236b3a5807520cfa06310313752a8f4a7bf7038b57b298fc2ac1db5",
+        "match": true
+      },
+      {
+        "path": "staging/REPAIR-LEX-0006/pronunciations.jsonl",
+        "expected_sha256": "6b1015df9b46067734dc7b452d52a9ec61158b49b79dbdd743bda1dee00efeca",
+        "actual_sha256": "6b1015df9b46067734dc7b452d52a9ec61158b49b79dbdd743bda1dee00efeca",
+        "match": true
+      },
+      {
+        "path": "staging/REVIEW-LEX-0006/review.json",
+        "expected_sha256": "3a4772efc01e0f163b4130180ea1c80d34516196769249ffc6b20f49f2d884a2",
+        "actual_sha256": "3a4772efc01e0f163b4130180ea1c80d34516196769249ffc6b20f49f2d884a2",
+        "match": true
+      }
+    ],
+    "all_13_match": true
+  },
+  "original_reviewed_outputs_preserved": [
+    {
+      "path": "staging/LEX-0006/lexicon.jsonl",
+      "sha256": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45",
+      "unchanged": true
+    },
+    {
+      "path": "staging/LEX-0006/senses.jsonl",
+      "sha256": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6",
+      "unchanged": true
+    },
+    {
+      "path": "staging/LEX-0006/patterns.jsonl",
+      "sha256": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444",
+      "unchanged": true
+    },
+    {
+      "path": "staging/LEX-0006/pronunciations.jsonl",
+      "sha256": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98",
+      "unchanged": true
+    },
+    {
+      "path": "staging/LEX-0006/freeze-proposal.json",
+      "sha256": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf",
+      "unchanged": true
+    }
+  ],
+  "record_hash_method": "SHA-256 of UTF-8 json.dumps(record, sort_keys=True, ensure_ascii=False, separators=(comma, colon)), without final newline. Raw-line identity is additionally checked where stated.",
+  "record_checks": [
+    {
+      "id": "pr000033",
+      "before_canonical_record_sha256": "7ccb94c0e7af15bd974a7a949dea870c59a9a1f3af6e380b731eb2a469181dc3",
+      "after_canonical_record_sha256": "687fc98fd7b20e0f64dece9d0d33290ad4809d14b925b7d70fe71d6dc8fdcb8e",
+      "raw_jsonl_record_including_newline_unchanged": false,
+      "exact_expected_content_match": true,
+      "differences": [
+        {
+          "path": "/contextual_pronunciation/notes",
+          "before": [
+            "Citation pinyin is dictionary evidence, not a recording or measured contextual realization.",
+            "No general sandhi, stress, reduction, regional or speech-timing rule is established.",
+            "The source quotes wang4 bu5 liao3 for 忘不了; its cross-reference readings must not be mistaken for a full contextual pronunciation model."
+          ],
+          "after": [
+            "Citation pinyin is dictionary evidence, not a recording or measured contextual realization.",
+            "No general sandhi, stress, reduction, regional or speech-timing rule is established."
+          ]
+        },
+        {
+          "path": "/contextual_pronunciation/status",
+          "before": "unresolved_except_exact_quoted_source_example",
+          "after": "unresolved"
+        },
+        {
+          "path": "/lineage/generator",
+          "before": "ChatGPT",
+          "after": "deterministic coordinator"
+        },
+        {
+          "path": "/lineage/job_id",
+          "before": "LEX-0006",
+          "after": "REPAIR-LEX-0006"
+        },
+        {
+          "path": "/lineage/predecessor_content_sha256",
+          "before": null,
+          "after": "7ccb94c0e7af15bd974a7a949dea870c59a9a1f3af6e380b731eb2a469181dc3"
+        },
+        {
+          "path": "/lineage/prompt_version",
+          "before": "production-envelope-0.2.0",
+          "after": "exact-review-repair-1"
+        },
+        {
+          "path": "/lineage/review_reference",
+          "before": null,
+          "after": "staging/REVIEW-LEX-0006/review.json#REVIEW-LEX6-M01"
+        },
+        {
+          "path": "/lineage/supersedes",
+          "before": null,
+          "after": "pr000033@1"
+        },
+        {
+          "path": "/revision",
+          "before": 1,
+          "after": 2
+        }
+      ]
+    },
+    {
+      "id": "pr000034",
+      "before_canonical_record_sha256": "c5e9c925faee08f769dd013c29239b48d21ce0f47b37b0f9387cfa92f38f9172",
+      "after_canonical_record_sha256": "c5e9c925faee08f769dd013c29239b48d21ce0f47b37b0f9387cfa92f38f9172",
+      "raw_jsonl_record_including_newline_unchanged": true,
+      "exact_expected_content_match": true,
+      "differences": []
+    },
+    {
+      "id": "pr000035",
+      "before_canonical_record_sha256": "99124db818eb2e76c90f71878b0cec42914b4647b2e2222b1a0e179fa60340e1",
+      "after_canonical_record_sha256": "24a389e1c199f33f0dcbbd0a9269fe7207b7a2308c8c767fa62e7e4d1fe21ce7",
+      "raw_jsonl_record_including_newline_unchanged": false,
+      "exact_expected_content_match": true,
+      "differences": [
+        {
+          "path": "/contextual_pronunciation/notes",
+          "before": [
+            "Citation pinyin is dictionary evidence, not a recording or measured contextual realization.",
+            "No general sandhi, stress, reduction, regional or speech-timing rule is established.",
+            "The source quotes wang4 bu5 liao3 for 忘不了; its cross-reference readings must not be mistaken for a full contextual pronunciation model."
+          ],
+          "after": [
+            "Citation pinyin is dictionary evidence, not a recording or measured contextual realization.",
+            "No general sandhi, stress, reduction, regional or speech-timing rule is established."
+          ]
+        },
+        {
+          "path": "/contextual_pronunciation/status",
+          "before": "unresolved_except_exact_quoted_source_example",
+          "after": "unresolved"
+        },
+        {
+          "path": "/lineage/generator",
+          "before": "ChatGPT",
+          "after": "deterministic coordinator"
+        },
+        {
+          "path": "/lineage/job_id",
+          "before": "LEX-0006",
+          "after": "REPAIR-LEX-0006"
+        },
+        {
+          "path": "/lineage/predecessor_content_sha256",
+          "before": null,
+          "after": "99124db818eb2e76c90f71878b0cec42914b4647b2e2222b1a0e179fa60340e1"
+        },
+        {
+          "path": "/lineage/prompt_version",
+          "before": "production-envelope-0.2.0",
+          "after": "exact-review-repair-1"
+        },
+        {
+          "path": "/lineage/review_reference",
+          "before": null,
+          "after": "staging/REVIEW-LEX-0006/review.json#REVIEW-LEX6-M01"
+        },
+        {
+          "path": "/lineage/supersedes",
+          "before": null,
+          "after": "pr000035@1"
+        },
+        {
+          "path": "/revision",
+          "before": 1,
+          "after": 2
+        }
+      ]
+    }
+  ],
+  "scope_checks": {
+    "exact_three_ids_and_original_order_preserved": true,
+    "only_pr000033_and_pr000035_changed": true,
+    "only_contextual_status_note_revision_and_lineage_changed": true,
+    "pr000034_full_record_and_raw_line_unchanged": true,
+    "first_two_contextual_caveats_preserved_exactly": true,
+    "irrelevant_third_note_removed_only_from_pr000033_and_pr000035": true,
+    "pr000034_exact_quoted_source_example_exception_preserved": true,
+    "revision_incremented_1_to_2_only_on_changed_records": true,
+    "supersedes_and_predecessor_canonical_hashes_match_original_records": true,
+    "citation_readings_source_refs_source_evidence_sense_links_and_form_scopes_unchanged": true,
+    "all_curriculum_authoring_human_review_and_audio_statuses_unchanged": true,
+    "original_four_other_lexical_files_and_review_hashes_unchanged": true,
+    "no_new_semantic_or_grammar_claims": true
+  },
+  "defect_decisions": [
+    {
+      "id": "REVIEW-LEX6-M01",
+      "decision": "resolved",
+      "affected_ids": [
+        "pr000033",
+        "pr000035"
+      ],
+      "assessment": "Both unrelated-reading contextual statuses now read unresolved. Only their irrelevant liǎo-example notes were removed; general caveats remain, and pr000034 retains its exact-source-example exception unchanged."
+    }
+  ],
+  "per_record_decisions": [
+    {
+      "id": "pr000033",
+      "revision": 2,
+      "decision": "frozen_for_draft",
+      "assessment": "Minor scope defect resolved. Citation le5/le and existing particle sense/form links remain supported within the original scoped decision; general contextual pronunciation remains unresolved."
+    },
+    {
+      "id": "pr000034",
+      "revision": 1,
+      "decision": "frozen_for_draft",
+      "assessment": "Exactly unchanged, including raw JSONL line. Retains citation liǎo and exact source example scope; deferred linked senses remain deferred."
+    },
+    {
+      "id": "pr000035",
+      "revision": 2,
+      "decision": "blocked",
+      "repair_decision": "accepted_metadata_repair",
+      "assessment": "Minor metadata defect resolved; curriculum_status remains excluded and authoring_status remains excluded_from_current_teaching_scope. Orthography and cross-reference meaning still require pinned evidence before teaching."
+    }
+  ],
+  "inherited_objective_decisions": {
+    "frozen_for_draft_sense_ids": [
+      "s000061",
+      "s000062",
+      "s000065"
+    ],
+    "frozen_for_draft_pattern_ids": [
+      "p000113",
+      "p000114",
+      "p000115"
+    ],
+    "blocked_sense_ids": [
+      "s000063",
+      "s000064",
+      "s000066",
+      "s000067"
+    ],
+    "blocked_pattern_ids": [
+      "p000116"
+    ],
+    "excluded_pronunciation_ids": [
+      "pr000035"
+    ],
+    "hsk_mappings": "All three exact authority mappings remain unresolved with null levels; this repair changes no HSK claims.",
+    "unchanged_boundary": "s000065/p000115 remains restricted to the exact source-attested 忘不了 example; no positive or productive potential paradigm approved."
+  },
+  "remaining_repair_defects": [],
+  "model_review": "complete_independent_recheck",
+  "human_review": "pending",
+  "human_approval_claimed": false,
+  "finalization_claimed": false,
+  "canonical_freeze_executed": false,
+  "canonical_files_modified": false,
+  "original_review_modified": false,
+  "original_handoff_modified": false,
+  "additional_agents_used": false,
+  "decision_semantics": "frozen_for_draft is an independent model recommendation for the specified exact output bindings, not human approval, publication approval or an executed coordinator freeze.",
+  "next_gate": "Coordinator may bind a scoped draft decision to the four unchanged original lexical files plus repaired pronunciations hash 6b1015df9b46067734dc7b452d52a9ec61158b49b79dbdd743bda1dee00efeca; preserve all original boundaries, deferrals, exclusions and human-review requirements."
+}

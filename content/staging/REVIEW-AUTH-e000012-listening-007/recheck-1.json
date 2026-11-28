@@ -1,0 +1,431 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-007",
+  "reviewer_identity": "/root/review_auth_e000012_listening_007",
+  "review_type": "independent_linguistic_model_review",
+  "reviewed_at": "2026-11-04T14:32:51.023484+00:00",
+  "review_method": "nonblinded_repair_recheck",
+  "repair_round": 1,
+  "decision": "accepted_draft",
+  "input_hashes": {
+    "staging/REVIEW-AUTH-e000012-listening-007/recheck-1-inputs.json": "c08cf3af4eaccc36ab3ef897c9a03a54abe9bfd9fa4fcc72c5bf602ecc26b908",
+    "staging/REPAIR-e000012-listening-007/assets.jsonl": "6eb2b0d6f37cd9c7b810991e5e42bed26fb5b09c37da88da0655c13409d27fe3"
+  },
+  "assignment_sha256": "ef2ccf4593eec56ab87e1f462a03bcb761f91092605512ec3acc187c1c123fc3",
+  "hash_method": "tools/validate.py:content_hash(asset), excluding status and review_refs, sorted compact UTF-8 JSON",
+  "preserved_prior_reports": {
+    "answers_A.json": "e63ab17559e0899fec55b1a789c537b62bbec49577a2100eeb8dd9c1c8e826ad",
+    "review.json": "2828a7222836d0ede80f9b71a5593a0494a1ef238ee1ed5ee2e84eafd9ef9fca",
+    "handoff.json": "6b8e7a71c31841d28f5e3836e8541f29e06951724105430535e7975f1caa2d12"
+  },
+  "scope": "Exact three revision-2 hashes supplied in recheck-1-inputs.json and their full source records. Original nine findings, all bilingual fields, contextual annotation bindings, revised transcript joins and evidence, target dependence, scaffolds, pronunciation notes and local families were rechecked. This is not a new blind solve.",
+  "assets": [
+    {
+      "asset_id": "a-000012-listening-007",
+      "revision": 2,
+      "content_sha256": "15d4c52ce48ede4cce2a96289501f03ae9d14c2e7e76147af50026c596ffd85a",
+      "decision": "accepted_draft",
+      "supersedes": "a-000012-listening-007@1",
+      "original_issue_resolutions": [
+        {
+          "issue_id": "L007-GLOSS-OPEN",
+          "status": "resolved",
+          "evidence": "Both text 开着 tokens now select be switched on; remain on (running/lit), matching both the running fan/machine and lit lamp."
+        },
+        {
+          "issue_id": "L007-PROGRESSIVE",
+          "status": "resolved",
+          "evidence": "在 has the local progressive gloss, a generic 在 + action grammar exception, and zai4 / 转 zhuan4 / 着 zhe5 delivery selections."
+        },
+        {
+          "issue_id": "L007-Q3-A-ZH",
+          "status": "resolved",
+          "evidence": "q3 option A is now 灯灭了。 with English The light has gone out. 灭 is locally scaffolded as go out of a light, mie4."
+        }
+      ],
+      "original_findings_all_resolved": true,
+      "blocking_findings": [],
+      "nonblocking_advisories": [
+        {
+          "id": "RC1-007-EN-CAPITALIZATION",
+          "severity": "minor",
+          "blocking": false,
+          "category": "typography",
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "en"
+          ],
+          "evidence": "Why does The first speaker want the fan switched off first?",
+          "suggested_copyedit": "Why does the first speaker want the fan switched off first?",
+          "reason": "An uppercase article occurs mid-sentence after automatic speaker-label replacement. Meaning, speaker identity, answer uniqueness and assessment are unaffected; this is a nonblocking draft copyedit."
+        }
+      ],
+      "question_checks": [
+        {
+          "id": "q1",
+          "independently_rechecked_answer": "B",
+          "key_agrees": true,
+          "evidence_quote": "纸板是人推的。",
+          "evidence_span": {
+            "start": 19,
+            "end": 26
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "independently_rechecked_answer": "C",
+          "key_agrees": true,
+          "evidence_quote": "风吹着桌布，",
+          "evidence_span": {
+            "start": 26,
+            "end": 32
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "independently_rechecked_answer": "C",
+          "key_agrees": true,
+          "evidence_quote": "那先关风扇吧，我听不清声音。",
+          "evidence_span": {
+            "start": 43,
+            "end": 57
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": false
+        }
+      ],
+      "target_correctness": {
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009"
+        ],
+        "sense_and_construction_pass": true,
+        "reason": "人 is the free human agent of 推 in 是…的, p000009. The ordinary manual-operation paraphrase is suitable. Scene details do not independently state who moved the panel; recognizing the human-agent meaning still provides the direct answer.",
+        "p000010_claimed": false,
+        "companion_boundary": "q2/q3 remain independent detail checks, correctly marked target_dependent=false; they do not establish target mastery."
+      },
+      "language_and_speaker_review": {
+        "all_paired_instructions_scenario_questions_options_explanations_reviewed": true,
+        "new_text": "Canonical script unchanged. Corrected option 灯灭了 and first-speaker prompt/explanation are locally glossed/annotated.",
+        "language": "All remaining paired Chinese/English meaning, options, explanations and script references are clear; rotating rehearsal light remains a possible scene detail rather than an occupation inference.",
+        "first_speaker_mapping_valid": true,
+        "speaker_label_ui_assumed": false,
+        "unspoken_occupation_or_action_required": false
+      },
+      "annotation_recheck": {
+        "all_fields_read": true,
+        "canonical_text_plus_chinese_fields": 18,
+        "token_count": 147,
+        "compact_tokenizations_match_full_records": true,
+        "utf16_offsets_and_nonspace_coverage_pass": true,
+        "all_local_gloss_bindings_contextually_appropriate": true,
+        "free_target_noun_bound_to_e000012": true,
+        "wrong_compound_bindings_absent": true,
+        "dictionary_candidate_lists_not_treated_as_selected_senses": true,
+        "context_selection_details": "Reviewed all local support/gloss forms, entry IDs and field token sequences. Broad lexical candidates remain candidates. Local contextual glosses correctly supply ongoing action, grammatical markers, classifiers, relative locators and the scene nouns; post-answer explanation selections were also rechecked. Relevant polyphonic entries use contextual readings rather than first dictionary candidate."
+      },
+      "pronunciation_review": {
+        "textual_context_pass": true,
+        "details": "ren2; progressive zai4, zhe5 and revolving zhuan4 are contextually appropriate; mie4 fits the light going out.",
+        "audio_verified": false
+      },
+      "scaffolds_and_difficulty": {
+        "mode": "scaffolded",
+        "generic_grammar_exception_coverage_pass": true,
+        "additional_vocabulary_explicitly_glossed_or_bound": true,
+        "learner_mastery_presumed": false,
+        "target_translation_or_completed_answer_in_generic_preanswer_help": false,
+        "serving_boundary": "Teach/gloss or verify support words and constructions before serving. Do not display full answers/explanations as pre-answer help. Reference-profile familiarity remains an estimate, not actual learner knowledge.",
+        "han_characters": 53,
+        "estimated_seconds": 17.67,
+        "rate_han_per_minute": 180,
+        "estimate_recomputed_pass": true,
+        "pauses": "Excluded from estimate; no measured audio."
+      },
+      "family_review": {
+        "content_family_id": "f-000012-listening-007",
+        "local_distinct_context_pass": true,
+        "cross_corpus_leakage_claimed": false
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-008",
+      "revision": 2,
+      "content_sha256": "a1c6e8fc8c83c1191d1c0940ddd7dab4e20550d54ce4be2d311a173228bd99b9",
+      "decision": "accepted_draft",
+      "supersedes": "a-000012-listening-008@1",
+      "original_issue_resolutions": [
+        {
+          "issue_id": "L008-BA-MEN",
+          "status": "resolved",
+          "evidence": "Text, q3 option A, and q3 explanation all segment 把 + 门边; lexical bindings select affected-object marker ba3 and beside the door men2 bian1. No goalkeeper compound remains."
+        },
+        {
+          "issue_id": "L008-Q3-SPEAKER",
+          "status": "resolved",
+          "evidence": "Chinese q3 prompt/explanation now identify 第一个说话者, and parallel English identifies the first speaker. The first supplied turn is A, whose later turn states 我拿胶带来，把门边那个封好. No listener UI label is required."
+        },
+        {
+          "issue_id": "L008-LAI-EXPLANATION",
+          "status": "resolved",
+          "evidence": "q1 explanation was simplified to 先搬的是人旁边的箱子。 The basis-of-choice 来 occurrence was removed; remaining 来 tokens are directional in bring tape here and match the local glossary."
+        }
+      ],
+      "original_findings_all_resolved": true,
+      "blocking_findings": [],
+      "nonblocking_advisories": [
+        {
+          "id": "RC1-008-EN-CAPITALIZATION",
+          "severity": "minor",
+          "blocking": false,
+          "category": "typography",
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "en"
+          ],
+          "evidence": "What does The first speaker plan to do next?",
+          "suggested_copyedit": "What does the first speaker plan to do next?",
+          "reason": "An uppercase article occurs mid-sentence after automatic speaker-label replacement. Meaning, speaker identity, answer uniqueness and assessment are unaffected; this is a nonblocking draft copyedit."
+        }
+      ],
+      "question_checks": [
+        {
+          "id": "q1",
+          "independently_rechecked_answer": "A",
+          "key_agrees": true,
+          "evidence_quote": "先搬人旁边的箱子，",
+          "evidence_span": {
+            "start": 24,
+            "end": 33
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "independently_rechecked_answer": "B",
+          "key_agrees": true,
+          "evidence_quote": "搬到车后面。",
+          "evidence_span": {
+            "start": 33,
+            "end": 39
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "independently_rechecked_answer": "A",
+          "key_agrees": true,
+          "evidence_quote": "那我拿胶带来，把门边那个封好。",
+          "evidence_span": {
+            "start": 49,
+            "end": 64
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": false
+        }
+      ],
+      "target_correctness": {
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009"
+        ],
+        "sense_and_construction_pass": true,
+        "reason": "人 is the free human anchor of 旁边, p000009. New opening explicitly mentions 小狗 and 推车, so distractors now have real scene anchors. The selected box remains the one next to a person; no individual, occupation or invisible action is inferred.",
+        "p000010_claimed": false,
+        "companion_boundary": "q2/q3 remain independent detail checks, correctly marked target_dependent=false; they do not establish target mastery."
+      },
+      "language_and_speaker_review": {
+        "all_paired_instructions_scenario_questions_options_explanations_reviewed": true,
+        "new_text": "院子里有小狗和推车 supplies both alternative anchors. 有 + noun, 这些 + noun and 都一样 are explicitly scaffolded. First-speaker reference is verified against actual A/B turn order.",
+        "language": "在场者 is formal relative to the script, but explicitly glossed and semantically accurate. The initial script gives shared-scene deictic reference without asserting the identity of the person beside the box.",
+        "first_speaker_mapping_valid": true,
+        "speaker_label_ui_assumed": false,
+        "unspoken_occupation_or_action_required": false
+      },
+      "annotation_recheck": {
+        "all_fields_read": true,
+        "canonical_text_plus_chinese_fields": 18,
+        "token_count": 165,
+        "compact_tokenizations_match_full_records": true,
+        "utf16_offsets_and_nonspace_coverage_pass": true,
+        "all_local_gloss_bindings_contextually_appropriate": true,
+        "free_target_noun_bound_to_e000012": true,
+        "wrong_compound_bindings_absent": true,
+        "dictionary_candidate_lists_not_treated_as_selected_senses": true,
+        "context_selection_details": "Reviewed all local support/gloss forms, entry IDs and field token sequences. Broad lexical candidates remain candidates. Local contextual glosses correctly supply ongoing action, grammatical markers, classifiers, relative locators and the scene nouns; post-answer explanation selections were also rechecked. Relevant polyphonic entries use contextual readings rather than first dictionary candidate."
+      },
+      "pronunciation_review": {
+        "textual_context_pass": true,
+        "details": "ren2; disposal ba3, location men2 bian1 and directional lai2 are appropriate. 有 selects existential you3 and its local there is/are gloss.",
+        "audio_verified": false
+      },
+      "scaffolds_and_difficulty": {
+        "mode": "scaffolded",
+        "generic_grammar_exception_coverage_pass": true,
+        "additional_vocabulary_explicitly_glossed_or_bound": true,
+        "learner_mastery_presumed": false,
+        "target_translation_or_completed_answer_in_generic_preanswer_help": false,
+        "serving_boundary": "Teach/gloss or verify support words and constructions before serving. Do not display full answers/explanations as pre-answer help. Reference-profile familiarity remains an estimate, not actual learner knowledge.",
+        "han_characters": 64,
+        "estimated_seconds": 21.33,
+        "rate_han_per_minute": 180,
+        "estimate_recomputed_pass": true,
+        "pauses": "Excluded from estimate; no measured audio."
+      },
+      "family_review": {
+        "content_family_id": "f-000012-listening-008",
+        "local_distinct_context_pass": true,
+        "cross_corpus_leakage_claimed": false
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-009",
+      "revision": 2,
+      "content_sha256": "cde73b0ed3bfd49c93a979f851d6fa6677b76029a53f118cd5acda9fcf7e0f19",
+      "decision": "accepted_draft",
+      "supersedes": "a-000012-listening-009@1",
+      "original_issue_resolutions": [
+        {
+          "issue_id": "L009-BU-FEN",
+          "status": "resolved",
+          "evidence": "q1 explanation segments 不 [17,18) + 分给 [18,20); 分给 selects give a portion to, fen1 gei3. No unrelated 不分 compound gloss remains."
+        },
+        {
+          "issue_id": "L009-BOX-SIMILARITY",
+          "status": "resolved",
+          "evidence": "盒子大小都一样 narrows similarity to size; 大小 is locally glossed size/dimensions and bound to e001930, whose size candidate and da4 xiao3 fit this context."
+        },
+        {
+          "issue_id": "L009-LAST-REFERENT",
+          "status": "resolved",
+          "evidence": "The final instruction explicitly says 蓝盒晚上再打开, removing the omitted referent and unspoken storage action. Red box remains 明天再开."
+        }
+      ],
+      "original_findings_all_resolved": true,
+      "blocking_findings": [],
+      "nonblocking_advisories": [],
+      "question_checks": [
+        {
+          "id": "q1",
+          "independently_rechecked_answer": "B",
+          "key_agrees": true,
+          "evidence_quote": "蓝盒里的饼干只给人吃。",
+          "evidence_span": {
+            "start": 10,
+            "end": 21
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "independently_rechecked_answer": "A",
+          "key_agrees": true,
+          "evidence_quote": "红盒明天再开，",
+          "evidence_span": {
+            "start": 21,
+            "end": 28
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "independently_rechecked_answer": "C",
+          "key_agrees": true,
+          "evidence_quote": "蓝盒上贴张黄纸吧。",
+          "evidence_span": {
+            "start": 50,
+            "end": 59
+          },
+          "exact_evidence_valid": true,
+          "unique_best_answer": true,
+          "target_dependent": false
+        }
+      ],
+      "target_correctness": {
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009"
+        ],
+        "sense_and_construction_pass": true,
+        "reason": "人 is the generic-human recipient/eater in 只给人吃, p000009. The restriction excludes dog-only and mixed recipients; 只 alone cannot distinguish human-only from dog-only. B is the sole permitted serving plan.",
+        "p000010_claimed": false,
+        "companion_boundary": "q2/q3 remain independent detail checks, correctly marked target_dependent=false; they do not establish target mastery."
+      },
+      "language_and_speaker_review": {
+        "all_paired_instructions_scenario_questions_options_explanations_reviewed": true,
+        "new_text": "Same-size boxes may still have blue/red colors; blue is opened this evening and red tomorrow, with explicit subjects and distinct timings. The new 大小 construction is scaffolded.",
+        "language": "大家 conventionally denotes the people present; q1 asks for a permitted plan rather than requiring that all humans receive biscuits. No actual dog presence is asserted or needed by these hypothetical options.",
+        "first_speaker_mapping_valid": true,
+        "speaker_label_ui_assumed": false,
+        "unspoken_occupation_or_action_required": false
+      },
+      "annotation_recheck": {
+        "all_fields_read": true,
+        "canonical_text_plus_chinese_fields": 18,
+        "token_count": 149,
+        "compact_tokenizations_match_full_records": true,
+        "utf16_offsets_and_nonspace_coverage_pass": true,
+        "all_local_gloss_bindings_contextually_appropriate": true,
+        "free_target_noun_bound_to_e000012": true,
+        "wrong_compound_bindings_absent": true,
+        "dictionary_candidate_lists_not_treated_as_selected_senses": true,
+        "context_selection_details": "Reviewed all local support/gloss forms, entry IDs and field token sequences. Broad lexical candidates remain candidates. Local contextual glosses correctly supply ongoing action, grammatical markers, classifiers, relative locators and the scene nouns; post-answer explanation selections were also rechecked. Relevant polyphonic entries use contextual readings rather than first dictionary candidate."
+      },
+      "pronunciation_review": {
+        "textual_context_pass": true,
+        "details": "ren2; zhi3 for only, fen1 in distribute, gei3 in 分给, and da4 xiao3 for size are correct; yi2 yang4 is appropriately noted as connected speech rather than a changed citation form.",
+        "audio_verified": false
+      },
+      "scaffolds_and_difficulty": {
+        "mode": "scaffolded",
+        "generic_grammar_exception_coverage_pass": true,
+        "additional_vocabulary_explicitly_glossed_or_bound": true,
+        "learner_mastery_presumed": false,
+        "target_translation_or_completed_answer_in_generic_preanswer_help": false,
+        "serving_boundary": "Teach/gloss or verify support words and constructions before serving. Do not display full answers/explanations as pre-answer help. Reference-profile familiarity remains an estimate, not actual learner knowledge.",
+        "han_characters": 56,
+        "estimated_seconds": 18.67,
+        "rate_han_per_minute": 180,
+        "estimate_recomputed_pass": true,
+        "pauses": "Excluded from estimate; no measured audio."
+      },
+      "family_review": {
+        "content_family_id": "f-000012-listening-009",
+        "local_distinct_context_pass": true,
+        "cross_corpus_leakage_claimed": false
+      }
+    }
+  ],
+  "totals": {
+    "assets_accepted_draft": 3,
+    "original_findings_resolved": 9,
+    "tokens_rechecked": 461,
+    "semantic_or_assessment_blockers": 0,
+    "nonblocking_typography_advisories": 2
+  },
+  "acceptance_boundary": "Independent model draft acceptance applies only to the three exact content hashes recorded. Human review, measured audio, rights and publication are not approved or claimed. No canonical writes performed.",
+  "human_approved": false,
+  "audio_verified": false,
+  "publication_approved": false
+}

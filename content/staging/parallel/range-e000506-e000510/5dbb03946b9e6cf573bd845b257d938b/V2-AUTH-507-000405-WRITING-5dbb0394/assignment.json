@@ -1,0 +1,137 @@
+{
+  "job_id": "V2-AUTH-507-000405-WRITING-5dbb0394",
+  "batch_id": "V2-AUTH-507-000405-WRITING-5dbb0394",
+  "role": "productive_author",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/inputs.json": "dd9435ecdce19c9f81ab2cb415667aedd6deafac3275d317d71d86844bb3b8ca"
+  },
+  "entry_ids": [
+    "e000507"
+  ],
+  "sense_ids": [
+    "s000405"
+  ],
+  "pronunciation_ids": [
+    "pr000207"
+  ],
+  "pattern_ids": [
+    "p000801"
+  ],
+  "allocated_asset_ids": [
+    "a-000507-writing-001",
+    "a-000507-writing-002",
+    "a-000507-writing-003"
+  ],
+  "required_outputs": {
+    "assets.jsonl": 3,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 57583,
+      "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+      "line_sha256_utf8_without_newline": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and data/lexicon.jsonl are scaffolded references only; use contextual support, not presumed learner mastery.",
+  "grammar_prerequisites": [
+    "g-svo",
+    "g-shi",
+    "g-time-before-verb",
+    "g-negation-bu",
+    "g-negation-mei",
+    "g-reason-yinwei",
+    "g-location-zai",
+    "g-possessive-de"
+  ],
+  "scaffold_rules": "Supply concise asset-local contextual glosses for unranked vocabulary. Include 短文 = short passage when used. Treat segmentation as context-specific; flag forced splits e.g. 我 + 去, 不 + 知道 and verb/number/classifier boundaries. Do not blanket-replace substrings. Canonical turns/evidence are mirrors and get no duplicate overrides. Every realized non-target word must be scaffolded or knowledge-checked; rank/foundation never proves mastery.",
+  "development_examples": [
+    {
+      "type": "writing",
+      "text": "我想在家看书，因为我有一本新书。",
+      "instructions": {
+        "en": "Choose one activity for yourself after class. Use 我 and explain why you want to do it.",
+        "zh": "下课后你想做什么？请用“我”说明一个选择和原因。"
+      },
+      "payload": {
+        "task": {
+          "en": "Choose one activity for yourself after class. Use 我 and explain why you want to do it.",
+          "zh": "下课后你想做什么？请用“我”说明一个选择和原因。"
+        },
+        "target_construction": "我 + predicate",
+        "expectations": {
+          "en": "Write one to three short sentences stating your activity choice and a clear reason.",
+          "zh": "请写一到三个短句，说明你选择做什么，并给出清楚的理由。"
+        },
+        "content_guidance": {
+          "0": "The response is uninterpretable, off task, or gives no required reason.",
+          "1": "The response addresses part of the task, but the explanation, comparison or reason is thin or unclear.",
+          "2": "The response addresses the specified task and gives a coherent relevant reason, explanation or comparison."
+        },
+        "usage_guidance": {
+          "0": "The target is absent or has the wrong intended meaning.",
+          "1": "The intended target meaning is recoverable, but its construction or register is awkward and needs correction.",
+          "2": "The intended target sense and construction are natural for the learner level and this scenario."
+        },
+        "reference_response": "我想在家看书，因为我有一本新书。",
+        "reference_explanation": "The speaker states their own choice and a relevant reason.",
+        "acceptable_variation": [
+          "A different activity or personal reason is welcome.",
+          "One clear choice plus a short reason is enough."
+        ],
+        "common_failures": [
+          "A statement about another person only does not meet the self-reference target.",
+          "Listing an activity without a reason leaves the content requirement unmet."
+        ],
+        "reference_visibility": "post_submission_only",
+        "assessment_notes": "These dimensions are separate. Unrelated errors may receive feedback without an invented third score. Application computes scores and retains the first submission; revisions are separate. Reference wording is not required."
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-reason-yinwei"
+      ]
+    }
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/"
+  ],
+  "validation_commands": [
+    "Parse JSONL, exact allocated IDs/counts, bilingual field coverage, target use and task constraints. No annotation or global validators."
+  ],
+  "explicit_exclusions": [
+    "No other IDs or entries as assessed targets",
+    "No agents, Git writes, tokens, audio, publication, self-review or shared-file edits",
+    "Do not copy exemplar plots, distractors or keys",
+    "Do not edit assignment.json, inputs.json or any historical file"
+  ],
+  "handoff_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local issue ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "concrete action"
+  },
+  "task": "Author only the exact allocated assets in inputs.json for e000507 根本 / s000405. Read the one frozen objective and shared family plan, preserving all scoped pattern restrictions: ADJECTIVE fundamental/basic. Use only p000801 scoped compact 根本问题, explicit 根本的 + noun and 最根本的 + noun. Avoid interpreting basic as easy; no noun-basis or emphatic adverb assessments. Keep the pinned asset schema verbatim, actual IDs/families, revision1, dataset/source/target/pattern/grammar/status/lineage fields. Only reference actually realized pattern IDs. Standard Mandarin, Simplified Chinese; English explanations and equivalent bilingual learner instructions and facts. Every module is independent; rank and foundation membership never prove learner knowledge. Supply contextual asset-local author_support_glosses for every unranked actual Chinese field and explicit grammar_exceptions for constructions outside foundation. Flag field/occurrence-specific segmentation and pronunciation concerns. Do not invent facts, HSK levels, review, measured audio or approval. Write raw semantic assets.jsonl and hash-bound handoff; coordinator supplies repetitive metadata, tokens, field annotations, offsets and duration. Do not alter any frozen input, historical output, source/schema/tool, Git, claim or secret; no agents, publication/audio or self-approval. Situations in shared plan are distinct provisional family intents; do not clone plot/key structures from exemplars. Write THREE writing tasks requiring an explicit reason/explanation/comparison/justification. Each has equivalent bilingual task and expectations, target_construction, separate content_guidance and usage_guidance maps with string keys 0/1/2. Missing required reason must give content0; a stated thin/unclear reason may give1; content2 requires relevant clear reason plus task facts. Target-use 0 absent/wrong meaning,1 recognizable but awkward/incomplete,2 appropriate. No third grammar score dimension. Hidden reference_response equals canonical text, with reference_explanation, acceptable_variation and common_failures, reference_visibility post_submission_only. Keep Chinese models in actual discoverable zh fields or canonical/reference text; all Chinese must be supported. Reference does not require one fixed wording.",
+  "state": "frozen"
+}

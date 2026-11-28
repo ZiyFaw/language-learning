@@ -1,0 +1,64 @@
+{
+  "job_id": "TOOL-FAMILIES-002",
+  "batch_id": "TOOL-FAMILIES-002",
+  "role": "family_reservation_tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/validate_sequences.py": "0823ac04ae8a7f45cea96c5ff788381d312cb4abc8121710ddb867d3bde22559",
+    "tools/checkpoint.py": "e9301917823ba48375397d6899a3c7fce3f50ae8a0ec9d4d5ebe9898cd23ca54",
+    "tools/test_reporting.py": "177dd40703651cd9927e84b748453b2178b1568c49906212ed727a3a4d837b8c",
+    "manifests/family-links.json": "aafb8b8756ac733a32fd973a384622c7c438712720c89c0e8088e386a833d02f",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "staging/TOOL-FAMILIES-002/inputs.json": "757ef41682c52442bb79145a761c2a9b03a92dd25334ff1c1145fa075a889c36"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "validate_sequences.py": 1,
+    "test_family_reservations.py": 1,
+    "checkpoint.py": 1,
+    "README.md": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/TOOL-FAMILIES-002/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "Not lexicalwork; only explicitfamilyedge evidence, noLLMinventedrelations",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Structural availability only; no model/human approval manufacturing",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-FAMILIES-002/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-FAMILIES-002/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-FAMILIES-002/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Propose family-aware structural reservations WITHOUT mutating anyasset IDs/revisions/status/content. Current validate_sequences.py onlylooksattheassetfamilyID; family-links.json contains explicit conservativeexposure equivalence edges. Implement pure resolver (union fullexistingfamilies viaedgeassetIDs, alias/equivalenceIDs preserved) and all15check usingresolvedfamilies. Missingedgeasset references mustnot silentlydisappear; explicitfinding/error vs fullglobalbatchlimitations documented. Excludeintrofamilies throughresolvedlinks; add optional prior_exposed_family_ids input toreservationcheck for providedhistory, resolvingaliases. Noactual learnerhistory exists; default empty structuralfirstcycle, notruntimeenforcementclaim. Need3primary+2replacement families per enabled receptive,1appropriateS/W family; overlappingmodalityfamilies cannotdoublebook. Quarantined/withdrawnassetsnevereligible. Keep allnondeferredsensechecks evenzeroassets. Preserveexistingcallcompatibility check(senses,assets) for tests but CLI/checkpointmust loadactualmanifest. Propose minimal checkpoint.py callupdate from pinnedcurrentfile; do not changeunrelatedcounts/acceptance. Meaningfultests alias propagation acrossallfamilymembers, transitiveedges, introduction+priorhistory exclusions, 15subsets, no mutation/approvals, unresolved refs, insufficientdistinctfamily. Ownstagingonly; nocanonicaledit/newsemanticrelations/agents. Rootreviews/installs aftertesting.",
+  "worker_identity": "/root/tool_families_002",
+  "reserved_id_fields": [],
+  "state": "authoring"
+}

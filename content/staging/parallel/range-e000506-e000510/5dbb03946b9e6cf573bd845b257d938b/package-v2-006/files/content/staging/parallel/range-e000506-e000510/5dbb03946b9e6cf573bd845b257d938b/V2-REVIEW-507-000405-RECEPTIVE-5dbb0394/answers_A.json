@@ -1,0 +1,182 @@
+{
+  "job_id": "V2-REVIEW-507-000405-RECEPTIVE-5dbb0394",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394",
+  "blind_input_sha256": "8e6ad9448d0e0c55ea18c69341fc918fe56b870368dc9364539db40b5a5029bb",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_note": "The runtime does not expose an independently verifiable model identifier; no requested-model identity is asserted as actual.",
+  "phase": "A",
+  "saved_at_utc": "2026-11-05T06:41:01.707146+00:00",
+  "blinding_statement": "Completed from the frozen learner-facing inputs after verifying assignment.json and inputs.json SHA256 values. Read only envelope field names and nonsemantic identity/scope/output/model/hash/exclusion fields plus the complete blind inputs. No source documents, author files, answer keys, prior reviews, family/freeze files, or helper code were opened before saving these answers. All learner semantic fields were considered, including the complete text, instructions, scenarios, bilingual question prompts and options, and listening speaker roles and turns. No final acceptance decision or key comparison has been made.",
+  "assets": [
+    {
+      "asset_id": "a-000507-listening-001",
+      "input_revision": 1,
+      "input_content_sha256": "0ccdba9978d0b110bf8ce7d35a8d4e132b4ba9ab204cb0a8c74ac9b80d862c12",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The caretaker calls the crack in the pipe 根本问题, presenting it as the underlying/main problem rather than discussing repair cost or when the crack arose. B is the only supported interpretation in either language. Target dependence is weak: recurrent water on the floor plus a cracked pipe makes the source-of-leak relation inferable even with 根本 masked; A and C introduce entirely unmentioned dimensions. The scene already supplies the causal connection."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "下午两点来 explicitly gives two in the afternoon, matching C in English and Chinese. A changes the time of day and B changes the hour. This is a direct factual question independent of 根本."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "The caretaker says 我在一楼等你, so the caretaker waits for the resident on the first floor. 请在楼门口等他 is a separate instruction for the resident to meet the repair worker, not the caretaker's stated location. The speaker labels and turns support this reading. This answer is independent of 根本."
+        }
+      ],
+      "ambiguities": [
+        "No competing option is equally defensible. For q1, B's specific causal paraphrase is narrower than the general expression 根本问题, but the pipe-leak context makes it a defensible best answer.",
+        "In q2 option A, Chinese 上午两点 is an unnatural way to refer to 2 a.m.; 凌晨两点 would be more idiomatic. Its English 'Two in the morning' is intelligible, and the awkwardness does not create answer ambiguity.",
+        "The listening text and turns agree. The bilingual prompts/options, scenario, speaker roles, and directions do not reveal a different answer. The q1 alternatives permit elimination without establishing the precise target meaning."
+      ]
+    },
+    {
+      "asset_id": "a-000507-listening-002",
+      "input_revision": 1,
+      "input_content_sha256": "e5c7163876fc9c4e39a3f74f8218a96c8cfa60ace1a5805fb4b2d436bd3f29b5",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "换气配合是最根本的问题 evaluates breathing coordination as the most fundamental issue. A describes its foundational importance to singing; B and C instead claim maximum practice duration or cost, neither of which is stated. Both language versions support A. The exact foundational evaluation comes from 根本, but a learner can plausibly select A without knowing it: breathing coordination is a natural choir prerequisite, is singled out after a contrast with clothing color, and the duration/cost alternatives have no contextual support. 最 also signals a superlative evaluation."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "下次去音乐教室 directly locates the next rehearsal in the music classroom. 礼堂 occurs only in the question about whether the previous venue will continue; the reply changes the venue. 操场 is not given. This is independent of 根本."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "请带上乐谱 explicitly asks the singers to bring sheet music. Neither cups nor costumes are requested. Clothing color is a discussion topic, not an instruction to bring costumes. This is independent of 根本."
+        }
+      ],
+      "ambiguities": [
+        "No equally defensible alternative answer was found. Q1 A's 'foundations of the choir’s singing' adds an interpretive domain, but the choir scenario and rehearsal context support it.",
+        "The named contrast between 衣服颜色 and 换气配合 provides a common-sense route to q1 A; it is a pair of rehearsal issues, not two separately defined meanings that must be discriminated. No duration or cost evidence makes B/C competitive.",
+        "The continuous text and speaker turns match; all bilingual prompts/options, instructions, scenario, and speaker roles were considered."
+      ]
+    },
+    {
+      "asset_id": "a-000507-listening-003",
+      "input_revision": 1,
+      "input_content_sha256": "033b5dca7d7edfc3303c7ad1a23d8ff843999222dff24265a79908d8d855af43",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "根本的改变 characterizes the lunch-arrangement change as fundamental, so C's effect on the foundations of meal provision is the best paraphrase in both languages. The colon explains a switch from uniform meal provision to individual advance orders. Neither low cost nor fast completion is asserted. Target dependence is weak: the explicit before/after operating-model change supports C with 根本 masked, while A/B introduce unsupported cost and speed claims."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "前一天晚上八点截止 explicitly states the order deadline as 8 p.m. on the previous day, matching A. B changes day/time of day and C changes time. This fact does not require 根本."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "下周一先试一次 explicitly gives next Monday as the first trial day. Neither next Friday nor next Thursday is stated. This answer does not depend on 根本."
+        }
+      ],
+      "ambiguities": [
+        "No equally defensible alternative answer was found. The change begins next month while the trial is next Monday; a trial preceding general adoption is coherent and does not alter q3's explicit answer.",
+        "Q1's bilingual 'foundations' wording is abstract and somewhat literal, but C is the only option describing the nature/depth of the stated operating-model change. The explicit before/after pair enables a target-independent route.",
+        "The school-canteen scenario is consistent with the student/manager roles, and the full text matches the turns; all learner-facing bilingual fields were considered."
+      ]
+    },
+    {
+      "asset_id": "a-000507-reading-001",
+      "input_revision": 1,
+      "input_content_sha256": "f7a851e6b464a8216b1aaa789bf7e79896e0afe80c2cf12a030d850858ece6d8",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "开放时间是根本问题 presents the opening hours as a fundamental issue for the library, matching C in Chinese and English. It does not say adjustment is expensive or the problem arose early. Target dependence is weak: the library opens only while villagers are working, which independently establishes an underlying access barrier; A/B have no support even if 根本 is unknown."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "会议在周六上午举行 explicitly places the meeting on Saturday morning, matching B. The library's weekday daytime opening schedule is a separate fact. This answer is independent of 根本."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "借书证的样本放在门边桌上 explicitly places the samples on the table by the door. B changes the location to a window and C changes the surface to the floor. This is independent of 根本."
+        }
+      ],
+      "ambiguities": [
+        "No equally defensible alternative answer was found. Q1 C infers the domain 'service' from the library context rather than repeating it from the director's quoted evaluation, but it is a reasonable paraphrase.",
+        "The explicit clash between library opening hours and villagers' work hours supplies the underlying-problem interpretation independently of 根本. The only distractors concern absent cost or chronology information.",
+        "The meeting-notes scenario, instructions, and both languages of each prompt/option are mutually consistent."
+      ]
+    },
+    {
+      "asset_id": "a-000507-reading-002",
+      "input_revision": 1,
+      "input_content_sha256": "671bff1e67214aa4ea4edc4036df840a2242dfc060d5a769c2ae505d4ad4b97e",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "负责人提出根本的改变 calls the proposed change fundamental. Establishing an independent power-supply system changes the underlying power arrangement, matching B in both languages. Speed and cheapness are not claimed. Target dependence is weak: even with 根本 hidden, the proposed independent supply following repeated outages supports an underlying-system change, and the other options are unsupported speed/cost assertions."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "技术员带图纸来 directly states that the technician will bring technical drawings. The machines occur as equipment stopped by outages, and a list of names is never requested. This answer is independent of 根本."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "不用写姓名 explicitly says people do not need to write names when leaving comments. A and B both impose a naming requirement absent from the text. C preserves the permissive 'not required' meaning in both languages; it does not claim names are prohibited. This answer is independent of 根本."
+        }
+      ],
+      "ambiguities": [
+        "No equally defensible alternative answer was found. The English phrase 'reaches the underlying level' is less idiomatic than 'fundamentally changes the power arrangements,' but its intended interpretation and Chinese counterpart are clear.",
+        "The repeated outages and independent-power-system proposal provide a causal/systemic route to q1 B without target knowledge; unsupported speed/cost distractors further reduce dependence on 根本.",
+        "The workshop-log scenario, bilingual instructions, and all bilingual question/option fields are consistent with the passage."
+      ]
+    },
+    {
+      "asset_id": "a-000507-reading-003",
+      "input_revision": 1,
+      "input_content_sha256": "bcfb913b2e175dae873242b6505ebcedc2ae9955f18452057d4ab595a6e09ef7",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "学习习惯有根本的改变 characterizes the change as fundamental, so C's change to the foundations of the study method is the best paraphrase in both languages. The movement from copying answers to locating and explaining errors exemplifies that characterization. The passage supplies neither a claim of very rapid change nor a claim of long duration. Target dependence is weak: the explicit before/after learning-method pair supports C even if 根本 is masked; A/B concern unsupported timing dimensions."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "错题写在左页 directly locates incorrectly answered problems on the left-hand page. The right-hand page is reserved for teacher suggestions, and the cover is not mentioned. This answer is independent of 根本."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "星期五我把本子交给老师 explicitly gives Friday as the hand-in day. Thursday and Monday are not stated. This answer is independent of 根本."
+        }
+      ],
+      "ambiguities": [
+        "No equally defensible alternative answer was found. '这个月' sets when the reported change occurred but does not establish either very fast occurrence or long duration, so neither A nor B is a supported rival for q1.",
+        "The copying-versus-error-analysis contrast makes the depth of method change recoverable without knowing 根本. The q1 option corresponding to foundational change is again the only option about depth rather than unsupported timing.",
+        "The diary scenario, bilingual instructions, and all bilingual question/option fields were considered and are consistent with the passage."
+      ]
+    }
+  ],
+  "batch_observations": [
+    "All 18 questions have a single defensible best answer among the supplied options; no alternative is equally supported.",
+    "The six q1 items each offer one option describing an underlying/foundational quality and two options concerning absent cost, speed, duration, or chronology. This creates an elimination route across the batch. Scene facts also redundantly support the foundational/causal reading in all six items, with listening-002 additionally using the common-sense contrast between clothing color and breathing coordination. These observations concern target dependence, not final acceptance.",
+    "The twelve q2/q3 items assess explicitly stated logistical facts and can all be answered independently of the meaning of 根本.",
+    "The repeated q1 semantic-option pattern across assets could teach a batch-level answer strategy. No separate named lexical pair is presented as the assessed discrimination; the named conceptual contrasts in individual scenes are documented above."
+  ]
+}

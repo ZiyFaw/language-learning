@@ -1,0 +1,194 @@
+{
+  "job_id": "REVIEW-PROD-SPEAKING-001",
+  "reviewer_identity": "/root/review_prod_speaking_001",
+  "reviewer_kind": "model",
+  "review_type": "independent_linguistic_review",
+  "reviewed_at": "2026-11-04T13:43:09.313283+00:00",
+  "author_contact": false,
+  "input_verification": {
+    "all_verified": true,
+    "input_hashes": [
+      {
+        "path": "production/frozen/e000012-v1.json",
+        "expected_sha256": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+        "actual_sha256": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+        "matched": true
+      },
+      {
+        "path": "schemas/contract.md",
+        "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "matched": true
+      },
+      {
+        "path": "tools/validate.py",
+        "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "matched": true
+      },
+      {
+        "path": "staging/REPAIR-e000012-speaking-001/assets.jsonl",
+        "expected_sha256": "88b5c75cae5d09bd8cf06b36d6d33c8fa67f8579c84d35fc332168f39f920ccb",
+        "actual_sha256": "88b5c75cae5d09bd8cf06b36d6d33c8fa67f8579c84d35fc332168f39f920ccb",
+        "matched": true
+      },
+      {
+        "path": "staging/REVIEW-PROD-SPEAKING-001/inputs.json",
+        "expected_sha256": "6ff8fdf504659c4db923164086f8c85473343bfabb394d09a3dccc3e448e40fc",
+        "actual_sha256": "6ff8fdf504659c4db923164086f8c85473343bfabb394d09a3dccc3e448e40fc",
+        "matched": true
+      }
+    ],
+    "content_hash_function": "tools/validate.py:content_hash",
+    "packet_semantics_and_annotations_match_full_source": true
+  },
+  "scope": {
+    "asset_count": 3,
+    "revisions": [
+      2,
+      2,
+      2
+    ],
+    "source": "staging/REPAIR-e000012-speaking-001/assets.jsonl",
+    "blind_receptive_solve": "not_applicable",
+    "field_annotations_reviewed": 42,
+    "tokens_reviewed": 379,
+    "canonical_writes": false,
+    "held_out_material_read": false
+  },
+  "checks": [
+    "Reviewed the complete production envelope and packet semantic fields, status, lineage, overrides, unique lexical bindings and token sequences; exact full-source records were inspected without author discussion.",
+    "All five envelope input hashes match the current bytes. tools.validate.content_hash matches all three packet content_sha256 values; all retained semantic fields match the source.",
+    "All 42 Chinese field annotations (379 tokens), including all common_mistakes mistake/correction fields, have exact source text, complete token coverage and correct UTF-16 slices. Packet tokenizations and unique bindings match the full source. Empty text and empty main tokens are intentional for speaking briefs.",
+    "Human-reference 人 and literal numeral + 个 + 人 are the intended targets. Counted 人 is split appropriately. 001 alone/by-oneself 一个人 remains a separate contextual chunk and is explicitly denied literal-count evidence.",
+    "Three initial opportunities are separate situations, with English facts and no full Mandarin answer displayed before the corresponding attempt. Count prompts supply a question frame but do not disclose the requested numeral/count answer. Hidden acceptable patterns and correction examples remain assisted models.",
+    "Closing policies give the application sole ownership of success counters and termination, explicitly exclude corrections/prompted completions/repetitions, and require fresh situations after assistance. No assistant-owned success total or automatic mastery claim is present.",
+    "Window reports, practical-help recipient counts and activity-group planning are distinct communicative families. Each is bounded to short clauses/fragments and ordinary counts; no medical decision, budget, reason or scheduling calculation is required.",
+    "001 correctly distinguishes grammatical 两人 from failure to demonstrate the requested classifier pattern; its alone example is a task mismatch. 002 water-only answers and 003 activity-only/elliptical answers are treated as missing target evidence, not universally ungrammatical. Counted 人们 examples are deliberately incorrect and never independent learner evidence.",
+    "Explicit numeral-classifier and relevant production frames are declared; independent scaffolding and word-bank-before-practice rules are sound. Remaining definite annotation and model defects are enumerated separately below."
+  ],
+  "asset_reviews": [
+    {
+      "asset_id": "a-000012-speaking-001",
+      "revision": 2,
+      "content_sha256": "23f1860d42c24ea538d0b98e615cb8c047940118485fcd4a63e6cc8f79facfa4",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "issue_ids": [
+        "SPK-R2-01",
+        "SPK-R2-02",
+        "SPK-R2-03",
+        "SPK-R2-05",
+        "SPK-R2-07"
+      ],
+      "target_and_product_policy": "Person/people target, distinct elicitation opportunities, fresh-after-assistance rule and application-owned counting/termination pass; listed annotation/language repairs are required before draft acceptance."
+    },
+    {
+      "asset_id": "a-000012-speaking-002",
+      "revision": 2,
+      "content_sha256": "ae74cafe1588503334b31ec83e002ac22574a19976d363589b483ababe714073",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "issue_ids": [
+        "SPK-R2-01",
+        "SPK-R2-02",
+        "SPK-R2-04",
+        "SPK-R2-05",
+        "SPK-R2-07"
+      ],
+      "target_and_product_policy": "Person/people target, distinct elicitation opportunities, fresh-after-assistance rule and application-owned counting/termination pass; listed annotation/language repairs are required before draft acceptance."
+    },
+    {
+      "asset_id": "a-000012-speaking-003",
+      "revision": 2,
+      "content_sha256": "732a6ce10d7890be40ef1be92dc39c1ba4f93d70a4e3d7d9cbc4da52714a54e0",
+      "decision": "changes_required",
+      "highest_severity": "major",
+      "issue_ids": [
+        "SPK-R2-01",
+        "SPK-R2-02",
+        "SPK-R2-05",
+        "SPK-R2-06"
+      ],
+      "target_and_product_policy": "Person/people target, distinct elicitation opportunities, fresh-after-assistance rule and application-owned counting/termination pass; listed annotation/language repairs are required before draft acceptance."
+    }
+  ],
+  "issues": [
+    {
+      "id": "SPK-R2-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-001",
+        "a-000012-speaking-002",
+        "a-000012-speaking-003"
+      ],
+      "evidence": "All three assets: field_annotations[0] (instructions.zh), token *-field0-t6, UTF-16 [5,7), 一说, is glossed \"an expression of opinion; according to some\" inside 说一说. This is the V一V short-action construction, not the dictionary noun/phrase 一说.",
+      "next_action": "Either override 说一说 as 说 / 一 / 说 with an explicit V一V scaffold, or simplify the instruction to 用“人”回答 and gloss/scaffold 回答. Remove the irrelevant 一说 dictionary gloss and regenerate offsets, field exceptions and derived support metadata; review the new content hash."
+    },
+    {
+      "id": "SPK-R2-02",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-speaking-001",
+        "a-000012-speaking-002",
+        "a-000012-speaking-003"
+      ],
+      "evidence": "instructions.zh ends 可以看词语帮助。 The phrase 词语帮助 is an awkward literal rendering of vocabulary help; the English instructions also promise sentence help, which the Chinese omits.",
+      "next_action": "Use natural Chinese instructions such as 可以查看词语的意思和句型提示。 Supply contextual glosses for any added words. Preserve the English requirement that meanings/sentence support are available and models need not be memorized; reannotate after the edit."
+    },
+    {
+      "id": "SPK-R2-03",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-001"
+      ],
+      "evidence": "a-000012-speaking-001 field_annotations[4], payload.opportunities[0].zh, token a-000012-speaking-001-field4-t6, UTF-16 [8,11), 有一些 is glossed \"somewhat; rather; some\" in 也有一些身影。 Here 有 is existential and 一些 quantifies figures.",
+      "next_action": "Add a contextual boundary override splitting 有一些 into 有 / 一些; bind 有 to the existential entry and gloss 一些 as some/a few in this noun phrase. Remove the adverb candidate from this occurrence and regenerate all dependent annotations/support metadata."
+    },
+    {
+      "id": "SPK-R2-04",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-002"
+      ],
+      "evidence": "a-000012-speaking-002 payload.common_mistakes[0].mistake=三水。; field_annotations[7], token a-000012-speaking-002-field7-t1, UTF-16 [0,2), is annotated as the proper name 三水 with gloss \"see 三水區|三水区[San1 shui3 Qu1]\". The authored note explicitly intends a malformed numeral + water attempt, not Sanshui.",
+      "next_action": "Override this exact occurrence as 三 / 水, binding the ordinary numeral and water entries. Retain the malformed learner string and its task-specific correction; remove the Sanshui gloss and regenerate exceptions/support metadata. No named entity should be inferred here."
+    },
+    {
+      "id": "SPK-R2-05",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-speaking-001",
+        "a-000012-speaking-002",
+        "a-000012-speaking-003"
+      ],
+      "evidence": "Sequential 再说 is bound to e002824 in a-000012-speaking-001 field_annotations[13] [12,14), a-000012-speaking-002 field_annotations[13] [6,8), and a-000012-speaking-003 field_annotations[2] [7,9). The inspected e002824 record offers say again/postpone/moreover/besides, whereas these 先…再说… sequences mean first say X, then say Y. 003 field_annotations[13] [0,2) is also compositional re-prompting, not the discourse connective besides.",
+      "next_action": "Use exact contextual overrides 再 / 说 for these occurrences with 再 glossed then/next or again as appropriate. If retaining a whole chunk, supply an explicit contextual gloss rather than silently relying on the unresolved dictionary candidate. Recompute derived supporting-entry metadata."
+    },
+    {
+      "id": "SPK-R2-06",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-speaking-003"
+      ],
+      "evidence": "a-000012-speaking-003 payload.acceptable_patterns[0] supplies 人参加。 / 人参加这个活动。 as answers to 谁参加这个活动？; this bare generic subject is a strained way to identify the human participants. acceptable_patterns[1:3] and common_mistakes[0:2] use 四个人参加画画。 / 三个人参加唱歌。, where bare activity verbs after 参加 produce awkward beginner models.",
+      "next_action": "Give the first opportunity a natural human-reference utterance with explicit support, for example 参加的是人。 in the supplied human-versus-pet contrast, with the verb phrase + 的 nominalization and 是 predicate scaffold declared, or redesign that first card to naturally elicit a short 有人 report. Keep that model hidden before the first attempt. For counts, retain the existing natural 画画这组有四个人。 / 唱歌这组有三个人。; replace the painting corrections with 画画这组有四个人。 and remove awkward 参加画画/参加唱歌 variants. Alternatively use 来画画/来唱歌 only after the already declared 来 + verb support is taught. Update bilingual instructions and annotations for any redesign."
+    },
+    {
+      "id": "SPK-R2-07",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-speaking-001",
+        "a-000012-speaking-002"
+      ],
+      "evidence": "001 reserve card requires three people but author_support_glosses contains 两 and 四, not 三; 002 reserve card requires four people but its bank contains 三 and 两, not 四. The reserve cards are English-only and thus do not generate a supporting entry for those numerals.",
+      "next_action": "Add 三 = three to 001 and 四 = four to 002, or explicitly require the relevant numeral meaning to be supplied before each reserve elicitation. Continue permitting contextual counted fragments so a new place word is not an extra production requirement."
+    }
+  ],
+  "external_pending": {
+    "human_editorial_review": "pending; no human approval asserted",
+    "source_rights": "not adjudicated by this linguistic review",
+    "audio": "not produced or verified; no speech-recognition/pronunciation assessment claim",
+    "publication": "draft; no publication approval asserted"
+  }
+}

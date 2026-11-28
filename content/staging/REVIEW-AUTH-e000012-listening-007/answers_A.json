@@ -1,0 +1,204 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-007",
+  "phase": "A_blind_independent_solve",
+  "input_path": "staging/REVIEW-AUTH-e000012-listening-007/inputs.json",
+  "input_sha256": "6c81a8b397917a8486e79b8d0bb910bb95a4f2b977c6001f2877ef2c04e82a4b",
+  "materials_read": [
+    "production/jobs/REVIEW-AUTH-e000012-listening-007.json",
+    "staging/REVIEW-AUTH-e000012-listening-007/inputs.json"
+  ],
+  "scope_note": "Three scripts and nine questions supplied. Envelope task text says six receptive assets, but allocated IDs and actual blind input contain three; reviewed the three supplied assets only. No author records, keys, explanations, evidence annotations, canonical assets, or held-out material read.",
+  "assets": [
+    {
+      "asset_id": "a-000012-listening-007",
+      "blind_input_content_sha256": "667e0347d6798e94d3b2a93062d85fb27051a5f574cec782c17705b4876b976f",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "confidence": "high",
+          "reasoning": "The script explicitly says 纸板是人推的: a person pushed the panel, corresponding to manually pushed. The wind acts on the tablecloth; the machine is merely running.",
+          "ambiguities": [],
+          "target_dependence": "The intended agent contrast engages 人 versus fan/machine. Manual is a reasonable contextual paraphrase of a person pushing. However, fan and machine are separately associated with other scene elements, so scene-based elimination may assist without precise target knowledge. This is a shortcut risk, not proof that 人 is dispensable."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "confidence": "high",
+          "reasoning": "风吹着桌布 explicitly assigns the wind to the tablecloth.",
+          "ambiguities": [],
+          "target_dependence": "Companion detail question; does not require understanding 人."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "confidence": "high",
+          "reasoning": "Speaker A gives the reason 我听不清声音 immediately after asking to switch off the fan.",
+          "ambiguities": [],
+          "target_dependence": "Companion detail question; does not require understanding 人."
+        }
+      ],
+      "concerns": [
+        {
+          "category": "bilingual_equivalence",
+          "severity": "minor",
+          "affected_questions": [
+            "q3"
+          ],
+          "evidence": "Option A: English The light has gone out. / Chinese 灯不开了。",
+          "finding": "The Chinese is awkward and may mean the light will no longer be switched on or will not turn on. 灯灭了 would match has gone out. This concerns a distractor and does not change the answer."
+        },
+        {
+          "category": "naturalness",
+          "severity": "minor",
+          "affected_questions": [],
+          "evidence": "机器旁边的灯也在转。 / 好，灯还开着。",
+          "finding": "A rotating light is possible during a rehearsal, but the relevance of the closing light status is weak. It supplies unrelated detail rather than a natural response to the sound complaint."
+        },
+        {
+          "category": "distractor_plausibility",
+          "severity": "minor",
+          "affected_questions": [
+            "q3"
+          ],
+          "evidence": "Options mention a gone-out light and a torn panel; the script says 灯还开着 and never mentions tearing.",
+          "finding": "The two distractors are readily rejected; the explicit hearing complaint makes this a straightforward detail item."
+        }
+      ],
+      "role_assumptions": "Answers need no occupation or unseen action. Person pushing does not identify either speaker as the pusher."
+    },
+    {
+      "asset_id": "a-000012-listening-008",
+      "blind_input_content_sha256": "bd1a2e3a3091369a3747afee55b1724984c63361406827c2f9b6fc4cb2f812bd",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "confidence": "high",
+          "reasoning": "先搬人旁边的箱子 selects the box next to a person. A describes that location; the dog and handcart are not named.",
+          "ambiguities": [
+            "The dialogue does not establish which person is meant or that only one person is visible; this is acceptable deictic speech if the scene is shared, but should not support an inference about a particular speaker."
+          ],
+          "target_dependence": "Recognizing 人 maps the locator to A. Nevertheless B and C introduce referents not mentioned in the script, making lexical absence/elimination a plausible shortcut. A uses the more formal 在场者 rather than a direct common phrase."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "confidence": "high",
+          "reasoning": "搬到车后面 gives the destination behind the vehicle.",
+          "ambiguities": [],
+          "target_dependence": "Can be answered from 车后面 without resolving 人 or the first locator."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "confidence": "high",
+          "reasoning": "Speaker A explicitly says 那我拿胶带来，把门边那个封好.",
+          "ambiguities": [
+            "English specifies Speaker A; Chinese merely says 说话者. The intended turn is clear from the explicit first-person plan, but naming 说话者A would align the two prompts."
+          ],
+          "target_dependence": "Can be answered from A's stated tape-and-seal plan without understanding 人."
+        }
+      ],
+      "concerns": [
+        {
+          "category": "naturalness_and_register",
+          "severity": "minor",
+          "affected_questions": [
+            "q1"
+          ],
+          "evidence": "Script 人旁边 / Chinese option 在场者旁边 / English someone who is there",
+          "finding": "在场者 is a formal and less elementary paraphrase of the ordinary 人. English someone who is there is accurate but wordy. The answer remains clear; the paraphrase adds vocabulary burden outside the target."
+        },
+        {
+          "category": "distractor_plausibility",
+          "severity": "minor",
+          "affected_questions": [
+            "q1"
+          ],
+          "evidence": "Neither 小狗 nor 推车 occurs in the script.",
+          "finding": "Both incorrect locators are unsupported additions, allowing elimination through recognition of those words instead of positive comprehension of 人."
+        },
+        {
+          "category": "bilingual_equivalence",
+          "severity": "minor",
+          "affected_questions": [
+            "q3"
+          ],
+          "evidence": "English What does Speaker A plan to do next? / Chinese 说话者接下来打算做什么？",
+          "finding": "Chinese lacks the explicit speaker ID. Only A states a first-person plan, so no answer tie results."
+        }
+      ],
+      "role_assumptions": "No mover, worker, driver, or owner role can be inferred. The person beside the selected box need not be either named speaker."
+    },
+    {
+      "asset_id": "a-000012-listening-009",
+      "blind_input_content_sha256": "0672e6f92568214ecc64b09bb893ba09d9beec29233f072bbacb4e3111c0063d",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "confidence": "high",
+          "reasoning": "只给人吃 restricts the blue-box biscuits to humans. Giving them only to the people there meets this restriction; either plan including a dog violates it.",
+          "ambiguities": [
+            "大家/everyone there conventionally denotes the people present. It does not assert that every human must receive biscuits; the question asks for an allowed plan, so the stronger distribution described in B is compatible."
+          ],
+          "target_dependence": "This is the strongest target-dependent question here: 只 excludes mixed recipients but leaves human-only versus dog-only unresolved unless 人 is understood. Generic beliefs about biscuits being human food may still encourage a guess, but the text supplies the decisive restriction."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "confidence": "high",
+          "reasoning": "红盒明天再开 explicitly schedules opening the red box tomorrow.",
+          "ambiguities": [
+            "The closing 今天先别打开，等晚上再拿出来 omits its object. Blue box is the immediately established topic, and 拿出来 does not itself mean open; it does not override the explicit red-box timing."
+          ],
+          "target_dependence": "Timing detail independent of 人."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "confidence": "high",
+          "reasoning": "蓝盒上贴张黄纸吧 explicitly specifies yellow paper on the blue box.",
+          "ambiguities": [],
+          "target_dependence": "Labeling detail independent of 人."
+        }
+      ],
+      "concerns": [
+        {
+          "category": "naturalness",
+          "severity": "minor",
+          "affected_questions": [],
+          "evidence": "The boxes are called 蓝盒 and 红盒, followed by 盒子都一样，我怕拿错。",
+          "finding": "Saying the boxes are identical after distinguishing them by color is mildly inconsistent. Same shape/design can be inferred, but the script does not state that narrower sense. Clarifying that they look similar would improve coherence."
+        },
+        {
+          "category": "referent_clarity",
+          "severity": "minor",
+          "affected_questions": [
+            "q2"
+          ],
+          "evidence": "蓝盒上贴张黄纸吧。今天先别打开，等晚上再拿出来。",
+          "finding": "The last instruction has an omitted object and weakly motivates taking the blue box out despite no explicit instruction to put it away. Blue-box topic continuity is a reasonable reading; the explicit red-box tomorrow answer remains unique."
+        },
+        {
+          "category": "distractor_plausibility",
+          "severity": "minor",
+          "affected_questions": [
+            "q3"
+          ],
+          "evidence": "Correct 黄纸 is explicitly stated; distractors are 胶带 and 红纸.",
+          "finding": "Red paper is a plausible color-confusion distractor; adhesive tape is a plausible attachment-material confusion. Both test surface detail rather than the lexical target."
+        }
+      ],
+      "role_assumptions": "No animal is asserted to be physically present by the script. The serving plans are hypothetical options; the answer does not require a speaker to own a dog or hold a special occupation."
+    }
+  ],
+  "overall": {
+    "answer_count": 9,
+    "answer_uniqueness": "All nine have a single best answer under ordinary conversational readings.",
+    "audio_status": "Text-only blind solve. No audio or acoustic verification performed.",
+    "target_dependence_summary": "Each q1 engages the human/person sense of 人, with q1 in 008 most susceptible to elimination from unsupported distractor referents. All six q2/q3 items are general script-comprehension checks and must not independently establish mastery of 人.",
+    "approval_status": "Phase A answers only; no approval or source/annotation review claimed."
+  }
+}

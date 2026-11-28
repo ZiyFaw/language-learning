@@ -1,0 +1,441 @@
+{
+  "frozen_objective": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000385.json",
+  "family_plan": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000385.json",
+  "allocated_assets": [
+    {
+      "asset_id": "a-000506-listening-001",
+      "family_id": "f-000506-listening-001",
+      "type": "listening",
+      "situation": "A theatre operator controls a stage curtain from the rear booth; a timing issue changes who gives the cue. Use transitive p000761."
+    },
+    {
+      "asset_id": "a-000506-listening-002",
+      "family_id": "f-000506-listening-002",
+      "type": "listening",
+      "situation": "After losing a board game, a player controls their anger before speaking to a friend. Use restraint p000762; no named real people."
+    },
+    {
+      "asset_id": "a-000506-listening-003",
+      "family_id": "f-000506-listening-003",
+      "type": "listening",
+      "situation": "A walking-tour group must keep each bag within a concrete weight limit; explain why one object stays behind. Use p000763 with explicit 把/range scaffolding."
+    },
+    {
+      "asset_id": "a-000506-reading-001",
+      "family_id": "f-000506-reading-001",
+      "type": "reading",
+      "situation": "A sewing learner controls machine speed to protect thin fabric, with a concrete adjustment and consequence. Use p000761."
+    },
+    {
+      "asset_id": "a-000506-reading-002",
+      "family_id": "f-000506-reading-002",
+      "type": "reading",
+      "situation": "A portrait sitter controls laughter while a photographer needs a serious expression; a specific distraction explains the difficulty. Use p000762."
+    },
+    {
+      "asset_id": "a-000506-reading-003",
+      "family_id": "f-000506-reading-003",
+      "type": "reading",
+      "situation": "A garden volunteer keeps each plant’s water within a stated quantity limit after an earlier overwatering problem. Use p000763."
+    }
+  ],
+  "directions": [
+    {
+      "id": "directions-reading-001",
+      "revision": 1,
+      "value": {
+        "zh": "读短文，选择最合适的答案。",
+        "en": "Read the passage and choose the best answers."
+      },
+      "component_sha256": "db0c5665c992fcd2bf96ba95d203dc24b64f7073c933872a5b38b4a42257da58",
+      "reuse_boundary": "Reuse verbatim only for this modality and three-question format. Context fit still reviewed with each asset. This component does not approve passages/questions or imply learner mastery."
+    },
+    {
+      "id": "directions-listening-001",
+      "revision": 1,
+      "value": {
+        "zh": "听录音，回答三个问题。",
+        "en": "Listen to the recording and answer the three questions."
+      },
+      "component_sha256": "29cd2ed12bd0db8055931d504481a021cee00bd17da0d80e910f7dea761117ea",
+      "reuse_boundary": "Reuse verbatim only for this modality and three-question format. Context fit still reviewed with each asset. This component does not approve passages/questions or imply learner mastery."
+    }
+  ],
+  "development_examples": [
+    {
+      "type": "listening",
+      "text": "您好，电钻声音很大，今天可以修吗？\n今天师傅不在店里。明天上午送来吧。\n好，我们明天九点送电钻过去。店门口能停车吗？\n可以，车停在右边。",
+      "instructions": {
+        "zh": "请听对话，选择每题的正确答案。",
+        "en": "Listen and choose the correct answer for each question."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "电钻维修电话。",
+          "en": "A phone call about repairing an electric drill."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "谁明天送电钻？",
+              "en": "Who will bring the drill tomorrow?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "只有打电话的人",
+                  "en": "Only the caller"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "打电话的人和至少另一个人",
+                  "en": "The caller and at least one other person"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "只有接电话的人",
+                  "en": "Only the receptionist"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "“我们”包括打电话的人和至少另一个人。",
+              "en": "The subject pronoun includes the caller who says it and at least one other person."
+            },
+            "evidence_quote": "我们明天九点送电钻过去。",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 38,
+              "end": 50
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "几点送电钻？",
+              "en": "At what time will the drill be brought?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "上午九点",
+                  "en": "Nine in the morning"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "下午两点",
+                  "en": "Two in the afternoon"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "上午十点",
+                  "en": "Ten in the morning"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "打电话的人说“明天九点”，前面说的是明天上午。",
+              "en": "The caller says nine tomorrow, after the receptionist specifies tomorrow morning."
+            },
+            "evidence_quote": "我们明天九点送电钻过去。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 38,
+              "end": 50
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "车停在哪里？",
+              "en": "Where can the car be parked?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "店门口左边",
+                  "en": "On the left of the shop entrance"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "店里",
+                  "en": "Inside the shop"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "右边",
+                  "en": "On the right"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "接电话的人说“车停在右边”。",
+              "en": "The receptionist says to park on the right."
+            },
+            "evidence_quote": "车停在右边。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "caller",
+            "role": "Caller asking about a drill repair; no named co-owner or sole pair is specified."
+          },
+          {
+            "id": "repair_desk",
+            "role": "Repair-shop receptionist answering the call."
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "caller",
+            "text": "您好，电钻声音很大，今天可以修吗？"
+          },
+          {
+            "speaker": "repair_desk",
+            "text": "今天师傅不在店里。明天上午送来吧。"
+          },
+          {
+            "speaker": "caller",
+            "text": "好，我们明天九点送电钻过去。店门口能停车吗？"
+          },
+          {
+            "speaker": "repair_desk",
+            "text": "可以，车停在右边。"
+          }
+        ],
+        "delivery_notes": [
+          "Use distinct natural conversational voices where there are two speakers.",
+          "Read at about 180 Han characters per minute; pause naturally between turns and sentences. Duration is an estimate only.",
+          "Do not add a translation, named group members, or a spoken paraphrase of the target before the questions."
+        ],
+        "pronunciation_notes": [
+          "Citation 我们 is wǒmen / wo3 men5; men is neutral tone. Contextual realization is not a measured acoustic claim.",
+          "Read connected speech naturally; do not mechanically prescribe a full dipping third tone in every context."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "grammar_exceptions": [
+          {
+            "construction": "degree + adjective predicate",
+            "explanation": "声音很大 describes the noise as loud; no copula is inserted.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "can/permission questions with 可以 or 能 and 吗",
+            "explanation": "The modal precedes the verb; 吗 makes a yes/no question.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "motion complements 来 and 过去",
+            "explanation": "送来 is bring here; 送过去 is bring over there.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "suggestion-final 吧",
+            "explanation": "Softens the suggestion to bring the drill tomorrow.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          }
+        ],
+        "authoring_provenance": {
+          "target_evidence": "Frozen CC-CEDICT lexical evidence supports the target core only; all scene content is original fictional development material.",
+          "target_masking_check": "Without the target pronoun, no separately stated sole pair or group synonym supplies the first-person plural answer.",
+          "listener_membership": "Do not infer addressee inclusion solely from 我们; no question requires identifying unnamed other members.",
+          "scaffolding": "All local glosses and grammar supports are editorial and require review; keys and explanations are post-answer material."
+        },
+        "estimated_seconds": 18.33
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-time-before-verb",
+        "g-negation-bu",
+        "g-location-zai",
+        "g-question-ma",
+        "g-question-word"
+      ]
+    },
+    {
+      "type": "reading",
+      "text": "安，我是梅。今天办公室里很忙。我们上午检查打印机。机器声音很大，请先用旁边的小机器。样纸放在蓝色盒子里，下午请来拿。",
+      "instructions": {
+        "zh": "阅读短文，选择每题的正确答案。",
+        "en": "Read the passage and choose the correct answer for each question."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "办公室便条：设备检查和样纸安排。",
+          "en": "An office note about checking equipment and collecting sample sheets."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "谁上午检查打印机？",
+              "en": "Who checks the printer in the morning?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "梅一个人",
+                  "en": "Mei alone"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "梅和至少一个其他人",
+                  "en": "Mei and at least one other person"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "不包括梅的一组人",
+                  "en": "A group that excludes Mei"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "梅写便条。“我们”包括梅和至少一个其他人。",
+              "en": "Mei writes the note. The subject pronoun includes Mei and at least one other person."
+            },
+            "evidence_quote": "我们上午检查打印机。",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 15,
+              "end": 25
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "便条建议先用哪台机器？",
+              "en": "Which machine does the note suggest using first?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "旁边的小机器",
+                  "en": "The small machine beside it"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "声音很大的机器",
+                  "en": "The very noisy machine"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "旁边的大机器",
+                  "en": "The large machine beside it"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "便条说“请先用旁边的小机器”。",
+              "en": "The note says to use the small machine beside it first."
+            },
+            "evidence_quote": "请先用旁边的小机器。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 32,
+              "end": 42
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "样纸在哪里？",
+              "en": "Where are the sample sheets?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "打印机旁边",
+                  "en": "Beside the printer"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "小机器旁边",
+                  "en": "Beside the small machine"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "蓝色盒子里",
+                  "en": "In the blue box"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "样纸放在蓝色盒子里。",
+              "en": "The sample sheets are in the blue box."
+            },
+            "evidence_quote": "样纸放在蓝色盒子里",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 42,
+              "end": 51
+            }
+          }
+        ],
+        "authoring_provenance": {
+          "target_evidence": "CC-CEDICT line 43946 supports the frozen first-person plural lexical core only.",
+          "teaching_content": "Original fictional passage, scenario, questions and explanations; not source quotations or approved gold.",
+          "assessed_target_support": "No English passage translation or target-pronoun gloss is displayed before answering. Explanations, keys, evidence and author metadata are post-answer/internal. q1 distinguishes the writer plus at least one other person, the writer alone, and a group excluding the writer; no exact group size or listener membership is assessed.",
+          "scaffolded_difficulty": "Short scaffolded reading; all non-target vocabulary and grammar require local support, with no learner mastery presumed."
+        },
+        "family_description": "Office equipment note: printer noise leads to use of a small machine; sample sheets wait in a blue box."
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ]
+    }
+  ],
+  "semantic_authoring_contract": "# Content interchange contract 0.1.0 (draft; no application contract yet)\nDataset zh-Hans-en-3000-0.1.0. Coordinator owns schemas, source registry, stable ID allocation and merged reports. UTF-16 half-open offsets against immutable text. No Unicode normalization after annotation. IDs do not change when spelling/rank changes; registry keys are initial allocation aids only.\n\nEvery authored JSONL asset: id, revision (1), dataset_version, type (reading/listening/speaking/writing/introduction), entry_id, sense_id, pattern_ids (nonempty), content_family_id, source_refs (lexical evidence only), text (canonical Chinese assessed passage, reference response, or example), instructions {en,zh}, payload (type-specific below), grammar_prerequisites (IDs), status {generation:authored, mechanical:pending, model_review:pending, human_review:pending, publication:draft}, lineage {supersedes:null, generator:ChatGPT, prompt_version:brief-0.1.0}. No source endorses generated text. Tokens/difficulty/support metadata added reproducibly by coordinator before validation, then manually review ambiguity.\n\nReading/listening payload: scenario {en,zh}, questions exactly 3, each {id,prompt:{en,zh},options:[{id:A|B|C,text:{en,zh}}],answer:A|B|C,explanation:{en,zh},evidence_quote:exact substring of text,target_dependent:boolean}. At least one target-dependent. Evidence spans added by coordinator; reject ambiguous repeated quote. Listening additionally speakers [{id,role}], delivery_notes, turns [{speaker,text}], pronunciation_notes, rate_han_per_minute:180; text is newline-joined turn text (without labels); estimated_seconds derived; audio_status:not_produced. Aim 45–90 Han characters = 15–30 seconds, pause estimate separate. Reading use 50–110 Han characters for scaffolded beginner.\n\nSpeaking payload: scenario {en,zh}, roles, goal {en,zh}, opening {en,zh}, opportunities (>=3 bilingual elicitation prompts, distinct uses), acceptable_patterns [strings], common_mistakes [{mistake,correction}], avoidance_redirection {en,zh}, closing_strategy (application owns counters and termination; never count correction repetitions), difficulty_constraints. Text may be empty (no static assessed passage); support annotations include elicitation Chinese in separate annotations at integration.\n\nWriting payload: task {en,zh}, target_construction, expectations {en,zh}, content_guidance (0/1/2), usage_guidance (0/1/2), reference_response (same as text), reference_explanation, acceptable_variation [strings], common_failures [strings], reference_visibility:post_submission_only.\n\nIntroduction payload: explanation_en, meaning_zh, example {zh,pinyin,en} (zh same as text), usage_notes [strings], pronunciation_notes. Independent module operation: no asset depends on completing another module.\n\nAsset IDs: a-<entry numeric ID>-<type>-001 etc; family f-<same>. New contexts distinct, translations/adaptations share family. No held-out evaluation answers in authoring prompts; this corpus is authoring/development only.\n\nFoundation grammar: g-svo, g-time-before-verb, g-negation-bu, g-negation-mei, g-shi, g-you, g-possessive-de, g-question-ma, g-question-word, g-reason-yinwei, g-modal-hui, g-aspect-le, g-location-zai, g-comparison-bi. Foundation is scaffolded, not presumed known. Every non-target token must resolve to entry ID or be declared glossed exception; ambiguous segmentation stays a review issue, never fabricated certainty. All frequency coverage estimates refer to a documented scaffolded reference profile, not all learners.\n",
+  "source_evidence": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 48042,
+      "line_text": "控制 控制 [kong4 zhi4] /to control/",
+      "line_sha256_utf8_without_newline": "8df0098548675da22cdb80de4dd3982f29d6ba193b84f97de45e4bf17e98223b"
+    }
+  ],
+  "support_rules": "Supply concise asset-local contextual glosses for unranked vocabulary. Include 短文 = short passage when used. Treat segmentation as context-specific; flag forced splits e.g. 我 + 去, 不 + 知道 and verb/number/classifier boundaries. Do not blanket-replace substrings. Canonical turns/evidence are mirrors and get no duplicate overrides. Every realized non-target word must be scaffolded or knowledge-checked; rank/foundation never proves mastery."
+}

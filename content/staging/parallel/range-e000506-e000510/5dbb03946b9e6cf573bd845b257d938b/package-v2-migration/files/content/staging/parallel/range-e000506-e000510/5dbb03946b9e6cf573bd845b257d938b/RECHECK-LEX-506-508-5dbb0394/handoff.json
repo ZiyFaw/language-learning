@@ -1,0 +1,85 @@
+{
+  "job_id": "RECHECK-LEX-506-508-5dbb0394",
+  "batch_id": "RECHECK-LEX-506-508-5dbb0394",
+  "role": "lexical_review",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "review_mode": "focused_nonblind_repair_recheck",
+  "status": "focused_recheck_complete_three_grammar_findings_resolved_whole_entry_block_retained",
+  "assignment_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-506-508-5dbb0394/assignment.json",
+  "assignment_sha256": "5742c41dc07506f72cec20174735b834a0f17ded5b3da9a408f9ea4a7bb52d55",
+  "review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-506-508-5dbb0394/review.json",
+  "review_sha256": "8845c449031b6ee238b7d2562f5c4034f5a8069c3a5055d0e92d746b17403ed5",
+  "outputs": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-506-508-5dbb0394/review.json": "8845c449031b6ee238b7d2562f5c4034f5a8069c3a5055d0e92d746b17403ed5"
+  },
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/lexicon.jsonl": "ef5b15e8e1047e8e336f389e30c9c4dacffce2c92918b79d904b76f3ca95b74b",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/senses.jsonl": "a96d16b2ce9fdf41f2d7d0d28eb759b052b32ba71de1e2254dab2242b5055df6",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/pronunciations.jsonl": "c778c96fc127dea34f3fc5e2925a90969fd74afbc505e6715cfbc3bd5e3b9d6a",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/evidence.json": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/freeze-proposal.json": "c0a95d9e49192be8f88d8acc29eba6b9d161ad748c6d108f01053347b2a57095",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-506-508-5dbb0394/patterns.jsonl": "14464bd5eba83456af4c26e291b477bb82d5521e7dff2352b445e16bb5503f22"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "ready_sense_ids": [
+    "s000385",
+    "s000425"
+  ],
+  "ready_pattern_ids": [
+    "p000761",
+    "p000762",
+    "p000763",
+    "p000841",
+    "p000842"
+  ],
+  "entry_decisions": [
+    {
+      "entry_id": "e000506",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000385"
+      ],
+      "whole_entry_inventory_finalized": true,
+      "explanation": "Original editorial acceptance of the broad control sense and its related direction, regulation and restraint subuses is retained. All three associated patterns are now lexically ready when their explicit scaffolds and scope limits are followed. This recommendation does not create a freeze record or override the delivery-identity authoring block."
+    },
+    {
+      "entry_id": "e000508",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000425"
+      ],
+      "whole_entry_inventory_finalized": false,
+      "explanation": "Only the supported adult-human man/men objective with source citation nan2 ren2 is retained. Both associated patterns are lexically ready with their explicit scaffolds. Husband and neutral-tone extension remain unsupported; the whole-entry inventory remains unresolved. No lesson-authoring authorization, human approval or contextual-pronunciation decision follows."
+    }
+  ],
+  "resolved_findings": [
+    "p000762 grammar exception",
+    "p000763 grammar exception",
+    "p000841 grammar exception"
+  ],
+  "original_records_modified": false,
+  "repair_records_modified": false,
+  "freeze_records_modified": false,
+  "human_approval_claimed": false,
+  "lesson_authoring_authorized": false,
+  "unresolved_issues": [
+    {
+      "id": "RECHECK-LEX-506-508-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000508"
+      ],
+      "evidence": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-506-508-5dbb0394/review.json finding_decisions and unchanged source evidence",
+      "next_action": "Preserve 男人 whole-entry inventory blocker; teach no unsupported husband/neutral-tone extension."
+    },
+    {
+      "id": "RECHECK-LEX-506-508-I02",
+      "severity": "blocking",
+      "affected_ids": [],
+      "evidence": "Parent handoff states that the pinned delivery-identity contract blocks lesson authoring; not repaired by lexical review.",
+      "next_action": "Lead must resolve the separate delivery-identity blocker before lesson authoring."
+    }
+  ],
+  "next_action": "Lead may record these exact revised lexical pattern decisions with reviewed hashes while preserving the original records and 男人 whole-entry blocker. Resolve the separate delivery-identity contract before lesson authoring. No further lexical grammar repair is required for these exact scoped patterns."
+}

@@ -1,0 +1,138 @@
+{
+  "job_id": "REPAIR-e000012-reading-007",
+  "worker_identity": "/root/repair_e000012_reading_007",
+  "produced_asset_ids": [
+    "a-000012-reading-007",
+    "a-000012-reading-008",
+    "a-000012-reading-009"
+  ],
+  "produced_family_ids": [
+    "f-000012-reading-007",
+    "f-000012-reading-008",
+    "f-000012-reading-009"
+  ],
+  "produced_counts": {
+    "reading": 3,
+    "questions": 9
+  },
+  "revision": 2,
+  "input_paths": {
+    "source": "staging/AUTH-e000012-reading-007/assets.jsonl",
+    "review_report": "staging/REVIEW-AUTH-e000012-reading-007/review.json",
+    "inputs": "staging/REPAIR-e000012-reading-007/inputs.json"
+  },
+  "source_files_preserved": true,
+  "scenario_families": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "family_id": "f-000012-reading-007",
+      "situation": "Original ferry-entrance route diagram and wind-shaken paper diagram; only a catch-all route added to remove the target-masking shortcut."
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "family_id": "f-000012-reading-008",
+      "situation": "Original street-drawing scale correction with three depicted people taller than a bus."
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "family_id": "f-000012-reading-009",
+      "situation": "Original landscape-photography goal and west-path human-presence sign."
+    }
+  ],
+  "findings_addressed": [
+    "B-R007-01",
+    "B-R007-02",
+    "B-R007-03",
+    "B-R007-04",
+    "B-R008-01",
+    "B-R009-01",
+    "B-R009-02",
+    "B-R009-03",
+    "B-R009-04"
+  ],
+  "actual_checks": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "revision": 2,
+      "han_characters": 81,
+      "questions": 3,
+      "keys": [
+        "B",
+        "C",
+        "A"
+      ],
+      "unique_exact_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "field_scoped_overrides_valid": true,
+      "source_ids_family_ids_and_pattern_ids_preserved": true,
+      "derived_annotations_absent": true,
+      "local_structural_checks": "passed",
+      "semantic_content_sha256": "960a38bda78b9750a7499221fdd85d013b6df25e4b70c6319d02379343e3566a"
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "revision": 2,
+      "han_characters": 74,
+      "questions": 3,
+      "keys": [
+        "C",
+        "A",
+        "A"
+      ],
+      "unique_exact_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "field_scoped_overrides_valid": true,
+      "source_ids_family_ids_and_pattern_ids_preserved": true,
+      "derived_annotations_absent": true,
+      "local_structural_checks": "passed",
+      "semantic_content_sha256": "8b168166695051aa677c8c15637f9b17469c7e9264417bc6aa56ab71b766f0ed"
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "revision": 2,
+      "han_characters": 68,
+      "questions": 3,
+      "keys": [
+        "A",
+        "C",
+        "B"
+      ],
+      "unique_exact_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "field_scoped_overrides_valid": true,
+      "source_ids_family_ids_and_pattern_ids_preserved": true,
+      "derived_annotations_absent": true,
+      "local_structural_checks": "passed",
+      "semantic_content_sha256": "83eca58acfce807568abc15ff6586c225a3ba228e44d975e424a1332b652435f"
+    }
+  ],
+  "output_sha256": {
+    "assets.jsonl": "f14660cfef677cc9a37b92dc1e5f6d28682e26e14f38646f8f988c0f1664ffa6",
+    "repair-checks.json": "4748baeeb8d236820550457c3338d25cc412c6c38b1ae211b3a1d369cb964f4b"
+  },
+  "annotation_notes": [
+    "Semantic output omits tokens, field annotations, support bindings, difficulty measurements and evidence spans. Apply the supplied exact field-scoped segmentation overrides before longest matching.",
+    "Use only asset-local author-selected English meanings for unranked compounds; these are editorial glosses without dictionary-source evidence. Extra local meanings 放在, 哪种 and 中的 replace unsupported dependence on cached help.",
+    "Do not serve override reasons/references. Serve contextual word help at the field where it occurs; explanation-only word help remains post-answer.",
+    "All keys, explanations, evidence and full passage translations require post-answer visibility. Generic grammar help is available before practice.",
+    "The reading007 catch-all category must retain its nonexclusive meaning: anything outside categories named separately. When 人 is opaque, Xiaolin may follow moon or sun; source category meaning is needed to choose.",
+    "Before requesting recheck, inspect all generated unknown compounds and field-scoped contextual interpretations, especially 一/张, 大 for wind, progressive 在, 山景 and short-route 短."
+  ],
+  "unresolved_issues": [],
+  "review_status": {
+    "mechanical": "pending_coordinator_assembly_and_validation",
+    "model_review": "pending_exact_revision_2_recheck",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "next_step": "Coordinator assembles all three revision-2 records, reannotates with no global gloss cache, checks all unknown local forms and every Chinese field, computes actual assembled content hashes, runs mechanical checks, then asks the existing independent reviewer to recheck the actual revision/hash. No approval is asserted."
+}

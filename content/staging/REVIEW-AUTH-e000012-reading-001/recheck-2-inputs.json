@@ -1,0 +1,7043 @@
+{
+  "method": "Repair recheck; reviewer already saw previous keys, not a new blinded solve",
+  "sources": [
+    "staging/COORD-RECEPTIVE-REPAIR2-001/reading/assets.jsonl"
+  ],
+  "records": [
+    {
+      "asset": {
+        "id": "a-000012-reading-001",
+        "revision": 3,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009"
+        ],
+        "content_family_id": "f-000012-reading-001",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "instructions": {
+          "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+          "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-reading-001@2",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "repair_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+        },
+        "payload": {
+          "named_entities": [],
+          "difficulty_declared": "scaffolded beginner; no vocabulary or grammar mastery presumed",
+          "support_policy": "Contextual glosses are editorial learner support, not dictionary claims. Provide them for passage, instructions, questions, options and explanations. Grammar exceptions are learner-facing scaffolds; question explanations are post-answer feedback. Reannotation and independent contextual review remain pending.",
+          "scenario": {
+            "zh": "查看教室的使用标记。",
+            "en": "Checking a classroom occupancy sign."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "刚到时，牌子表示哪种情况？",
+                "en": "When I first arrive, what does the sign indicate?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "教室正在使用中。",
+                    "en": "The classroom is occupied."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "教室里只有物品。",
+                    "en": "The classroom contains only objects."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "教室里什么也没有。",
+                    "en": "The classroom is completely empty."
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "“有人”表示里面有使用教室的人。",
+                "en": "有人 indicates that someone is using the classroom, rather than that only objects are present."
+              },
+              "evidence_quote": "门上挂着“有人”的牌子。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 8,
+                "end": 20
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "窗边有什么？",
+                "en": "What is by the window?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "桌子、椅子和外套。",
+                    "en": "A desk, a chair, and a coat."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "书和外套。",
+                    "en": "A book and a coat."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "书、桌子和椅子。",
+                    "en": "A book, a desk, and a chair."
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "窗边有桌子、椅子和外套。",
+                "en": "The passage lists a desk, a chair, and a coat by the window."
+              },
+              "evidence_quote": "窗边有桌子、椅子和外套",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 20,
+                "end": 31
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "牌子换成“空闲”后，我去哪里？",
+                "en": "Where do I go after the sign changes to “available”?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "窗外。",
+                    "en": "Outside the window."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "门外。",
+                    "en": "Outside the door."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "教室里。",
+                    "en": "Inside the classroom."
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "我去教室里，把书放在桌上。",
+                "en": "I enter the classroom and put the book on the desk."
+              },
+              "evidence_quote": "后来牌子换成“空闲”，我才打开门，把书放在桌上。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 48,
+                "end": 72
+              }
+            }
+          ],
+          "target_dependence_rationale": {
+            "q1": "Only the occupancy label 有人 distinguishes human use from objects alone or total emptiness at arrival. The furniture/coat list does not establish human occupancy, and the later 空闲 state says nothing uniquely about the initial label. If 人 is masked in 有□, the sign could refer to an unspecified object, so A and B remain plausible. The answer does not follow from a human-selecting action verb.",
+            "q2": "Not target-dependent: an inventory lookup.",
+            "q3": "Not target-dependent: the later entry action supplies the answer."
+          },
+          "author_support_glosses": [
+            {
+              "surface": "阅读",
+              "gloss": "read"
+            },
+            {
+              "surface": "短文",
+              "gloss": "short passage"
+            },
+            {
+              "surface": "选择",
+              "gloss": "choose"
+            },
+            {
+              "surface": "答案",
+              "gloss": "answer"
+            },
+            {
+              "surface": "可",
+              "gloss": "may"
+            },
+            {
+              "surface": "查看",
+              "gloss": "consult; check"
+            },
+            {
+              "surface": "词语",
+              "gloss": "vocabulary"
+            },
+            {
+              "surface": "和",
+              "gloss": "and"
+            },
+            {
+              "surface": "语法",
+              "gloss": "grammar"
+            },
+            {
+              "surface": "提示",
+              "gloss": "help"
+            },
+            {
+              "surface": "我",
+              "gloss": "I; me"
+            },
+            {
+              "surface": "的",
+              "gloss": "modifier/linking particle"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is; there are"
+            },
+            {
+              "surface": "没",
+              "gloss": "not"
+            },
+            {
+              "surface": "没有",
+              "gloss": "there is no; there are no"
+            },
+            {
+              "surface": "只有",
+              "gloss": "only; there is only"
+            },
+            {
+              "surface": "里",
+              "gloss": "inside"
+            },
+            {
+              "surface": "上",
+              "gloss": "on"
+            },
+            {
+              "surface": "在",
+              "gloss": "at; in"
+            },
+            {
+              "surface": "门",
+              "gloss": "door"
+            },
+            {
+              "surface": "教室",
+              "gloss": "classroom"
+            },
+            {
+              "surface": "门外",
+              "gloss": "outside the door"
+            },
+            {
+              "surface": "门上",
+              "gloss": "on the door"
+            },
+            {
+              "surface": "窗边",
+              "gloss": "by the window"
+            },
+            {
+              "surface": "桌子",
+              "gloss": "desk"
+            },
+            {
+              "surface": "椅子",
+              "gloss": "chair"
+            },
+            {
+              "surface": "外套",
+              "gloss": "coat"
+            },
+            {
+              "surface": "书",
+              "gloss": "book"
+            },
+            {
+              "surface": "桌上",
+              "gloss": "on the desk"
+            },
+            {
+              "surface": "物品",
+              "gloss": "objects"
+            },
+            {
+              "surface": "个",
+              "gloss": "general classifier used before a counted noun"
+            },
+            {
+              "surface": "都",
+              "gloss": "all; both"
+            },
+            {
+              "surface": "是",
+              "gloss": "is; are"
+            },
+            {
+              "surface": "把",
+              "gloss": "marks the object being handled"
+            },
+            {
+              "surface": "到",
+              "gloss": "to (a destination); arrive"
+            },
+            {
+              "surface": "先",
+              "gloss": "first"
+            },
+            {
+              "surface": "着",
+              "gloss": "continuing-state particle"
+            },
+            {
+              "surface": "后",
+              "gloss": "after"
+            },
+            {
+              "surface": "谁",
+              "gloss": "who"
+            },
+            {
+              "surface": "什么",
+              "gloss": "what"
+            },
+            {
+              "surface": "哪",
+              "gloss": "which"
+            },
+            {
+              "surface": "哪里",
+              "gloss": "where"
+            },
+            {
+              "surface": "哪个",
+              "gloss": "which one"
+            },
+            {
+              "surface": "哪种",
+              "gloss": "which kind"
+            },
+            {
+              "surface": "几",
+              "gloss": "how many"
+            },
+            {
+              "surface": "拍",
+              "gloss": "photograph"
+            },
+            {
+              "surface": "拍照",
+              "gloss": "take photographs"
+            },
+            {
+              "surface": "想",
+              "gloss": "want; would like"
+            },
+            {
+              "surface": "借",
+              "gloss": "borrow"
+            },
+            {
+              "surface": "去",
+              "gloss": "go"
+            },
+            {
+              "surface": "等",
+              "gloss": "wait"
+            },
+            {
+              "surface": "里面",
+              "gloss": "inside"
+            },
+            {
+              "surface": "情况",
+              "gloss": "situation"
+            },
+            {
+              "surface": "放",
+              "gloss": "place"
+            },
+            {
+              "surface": "刚",
+              "gloss": "just"
+            },
+            {
+              "surface": "刚到时",
+              "gloss": "when first arriving"
+            },
+            {
+              "surface": "时",
+              "gloss": "when; at the time"
+            },
+            {
+              "surface": "牌子",
+              "gloss": "sign"
+            },
+            {
+              "surface": "挂",
+              "gloss": "hang"
+            },
+            {
+              "surface": "使用",
+              "gloss": "use"
+            },
+            {
+              "surface": "正在",
+              "gloss": "in progress"
+            },
+            {
+              "surface": "中",
+              "gloss": "in progress (after a use/activity phrase)"
+            },
+            {
+              "surface": "正在使用中",
+              "gloss": "currently occupied (of a room)"
+            },
+            {
+              "surface": "表示",
+              "gloss": "indicate"
+            },
+            {
+              "surface": "只有物品",
+              "gloss": "only objects are present"
+            },
+            {
+              "surface": "看",
+              "gloss": "see"
+            },
+            {
+              "surface": "不",
+              "gloss": "not"
+            },
+            {
+              "surface": "清",
+              "gloss": "clearly (after 看)"
+            },
+            {
+              "surface": "看不清",
+              "gloss": "cannot see clearly"
+            },
+            {
+              "surface": "先在",
+              "gloss": "first, at (subject locative sequence)"
+            },
+            {
+              "surface": "后来",
+              "gloss": "later"
+            },
+            {
+              "surface": "换成",
+              "gloss": "change to; replace with"
+            },
+            {
+              "surface": "空闲",
+              "gloss": "available; unoccupied"
+            },
+            {
+              "surface": "才",
+              "gloss": "only then"
+            },
+            {
+              "surface": "打开",
+              "gloss": "open"
+            },
+            {
+              "surface": "放在",
+              "gloss": "place at; place on"
+            },
+            {
+              "surface": "刚到",
+              "gloss": "first arrive"
+            },
+            {
+              "surface": "换",
+              "gloss": "change"
+            },
+            {
+              "surface": "成",
+              "gloss": "into (result after a change)"
+            },
+            {
+              "surface": "也",
+              "gloss": "also; even"
+            },
+            {
+              "surface": "什么也没有",
+              "gloss": "nothing is present"
+            },
+            {
+              "surface": "使用教室",
+              "gloss": "use the classroom"
+            },
+            {
+              "surface": "标记",
+              "gloss": "sign; marking"
+            },
+            {
+              "surface": "用",
+              "gloss": "use"
+            },
+            {
+              "surface": "词",
+              "gloss": "word"
+            }
+          ]
+        },
+        "grammar_exceptions": [
+          {
+            "construction": "subject + verb + object",
+            "explanation": "A basic clause places the subject before the verb and its object after the verb. Location phrases can appear before the action; a contextual subject can be omitted in a connected clause.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "阅读 / 选择 / 可查看",
+            "explanation": "Instructions use bare verbs as directions; 可 + verb means the learner may do that action. All vocabulary and grammar help remains available.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "的 / location + 里、边、前、外、上",
+            "explanation": "的 links a modifier to a noun. A place followed by a location word locates something inside, beside, in front of, outside, or on it.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "question words in place",
+            "explanation": "什么 asks what; 谁 asks who; 哪里 asks where; 哪种 and 哪个 ask which kind or which item; 几 + classifier + noun asks how many. These words stay in the position of the missing information.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "有 / 没有 / 只有 / 都 / 和",
+            "explanation": "有 introduces something present; 没有 negates its presence; 只有 limits a statement to what follows. 都 means all/both and 和 joins items. These general forms do not identify the referents of a passage.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "noun phrases as answers / 是",
+            "explanation": "Answer choices may be short noun phrases rather than full sentences; 是 links a subject to its identification.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "想 + verb / 借教室拍照 / 在 + location + verb",
+            "explanation": "想 expresses an intention. 借教室拍照 means borrow the room to take photographs, with the second action giving the purpose. 在 + place before a verb locates that action.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "挂着 / 看不清 / 换成 / 才 / 把…放在…",
+            "explanation": "着 describes a continuing state. 看不清 means cannot see clearly. 换成 introduces the replacement. 才 indicates an action happens only after the preceding event. 把 introduces the object placed, and 放在 gives its location.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "正在…中 / 什么也没有 / 后 / 刚到时",
+            "explanation": "正在…中 describes something in progress; 什么也没有 means nothing is present. 后 means after; 刚到时 means when first arriving. These forms occur in prompts and options as well as the passage.",
+            "scaffold_status": "explicitly_scaffolded"
+          }
+        ],
+        "text": "我想借教室拍照。门上挂着“有人”的牌子。窗边有桌子、椅子和外套，看不清里面的情况。我先在门外等。后来牌子换成“空闲”，我才打开门，把书放在桌上。",
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "有人",
+            "occurrence": 1,
+            "pieces": [
+              "有",
+              "人"
+            ],
+            "reason": "The classroom sign is existential 有 plus free human noun 人, not a lexicalized supporting word.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "有人",
+            "occurrence": 1,
+            "pieces": [
+              "有",
+              "人"
+            ],
+            "reason": "Feedback interprets the same existential sign compositionally.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "有使用教室的人",
+            "occurrence": 1,
+            "pieces": [
+              "有",
+              "使用",
+              "教室",
+              "的",
+              "人"
+            ],
+            "reason": "Existential clause with a modified free human noun; preserve target boundary.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "explanation",
+              "zh"
+            ],
+            "surface": "我去",
+            "occurrence": 1,
+            "pieces": [
+              "我",
+              "去"
+            ],
+            "reason": "Ordinary subject plus motion verb; not the slang exclamation.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "看不清",
+            "occurrence": 1,
+            "pieces": [
+              "看",
+              "不",
+              "清"
+            ],
+            "reason": "Verb plus negative potential/result construction; contextual inability to see clearly.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "prompt",
+              "zh"
+            ],
+            "surface": "我去",
+            "occurrence": 1,
+            "pieces": [
+              "我",
+              "去"
+            ],
+            "reason": "Subject I plus ordinary motion verb go, not the slang interjection.",
+            "review_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+          }
+        ]
+      },
+      "content_sha256": "2d79dcecda1353a36eb7eaebebb8a027a9c298e5062aaf2a6c28c8d7f223349e",
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "、",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "不",
+          "e000011",
+          null
+        ],
+        [
+          "书",
+          "e000511",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "什么",
+          "e000045",
+          null
+        ],
+        [
+          "什么也没有",
+          null,
+          "nothing is present"
+        ],
+        [
+          "使用",
+          "e000136",
+          null
+        ],
+        [
+          "借",
+          "e002456",
+          null
+        ],
+        [
+          "先在",
+          null,
+          "first, at (subject locative sequence)"
+        ],
+        [
+          "刚到时",
+          null,
+          "when first arriving"
+        ],
+        [
+          "去",
+          "e000067",
+          null
+        ],
+        [
+          "只有物品",
+          null,
+          "only objects are present"
+        ],
+        [
+          "可",
+          "e000106",
+          null
+        ],
+        [
+          "后",
+          "e000041",
+          null
+        ],
+        [
+          "后来",
+          "e000608",
+          null
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "哪种",
+          null,
+          "which kind"
+        ],
+        [
+          "哪里",
+          "e000381",
+          null
+        ],
+        [
+          "外套",
+          "e009277",
+          null
+        ],
+        [
+          "情况",
+          "e000149",
+          null
+        ],
+        [
+          "我",
+          "e000001",
+          null
+        ],
+        [
+          "我想",
+          null,
+          "I would like to"
+        ],
+        [
+          "才",
+          "e000137",
+          null
+        ],
+        [
+          "打开",
+          "e001242",
+          null
+        ],
+        [
+          "把",
+          "e000066",
+          null
+        ],
+        [
+          "拍照",
+          "e004694",
+          null
+        ],
+        [
+          "挂着",
+          null,
+          "hanging / wearing suspended"
+        ],
+        [
+          "换成",
+          null,
+          "change to; replace with"
+        ],
+        [
+          "提示",
+          null,
+          "help"
+        ],
+        [
+          "放在",
+          null,
+          "place at; place on"
+        ],
+        [
+          "教室",
+          "e004696",
+          null
+        ],
+        [
+          "有",
+          "e000010",
+          null
+        ],
+        [
+          "查看",
+          "e002852",
+          null
+        ],
+        [
+          "标记",
+          null,
+          "sign; marking"
+        ],
+        [
+          "桌上",
+          null,
+          "on the desk"
+        ],
+        [
+          "桌子",
+          "e006665",
+          null
+        ],
+        [
+          "椅子",
+          "e006766",
+          null
+        ],
+        [
+          "正在使用中",
+          null,
+          "currently occupied (of a room)"
+        ],
+        [
+          "清",
+          "e001605",
+          null
+        ],
+        [
+          "牌子",
+          null,
+          "sign"
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "看",
+          "e000068",
+          null
+        ],
+        [
+          "短文",
+          null,
+          "short passage"
+        ],
+        [
+          "空闲",
+          null,
+          "available; unoccupied"
+        ],
+        [
+          "窗外",
+          null,
+          "outside the window"
+        ],
+        [
+          "窗边",
+          null,
+          "by the window"
+        ],
+        [
+          "等",
+          "e000042",
+          null
+        ],
+        [
+          "答案",
+          "e001866",
+          null
+        ],
+        [
+          "表示",
+          "e000280",
+          null
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "语法",
+          null,
+          "grammar"
+        ],
+        [
+          "选择",
+          "e000327",
+          null
+        ],
+        [
+          "里",
+          "e000079",
+          null
+        ],
+        [
+          "里面",
+          "e000716",
+          null
+        ],
+        [
+          "门",
+          "e000768",
+          null
+        ],
+        [
+          "门上",
+          null,
+          "on the door"
+        ],
+        [
+          "门外",
+          "e007401",
+          null
+        ],
+        [
+          "阅读",
+          "e000798",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          [
+            "我想",
+            "借",
+            "教室",
+            "拍照",
+            "。",
+            "门上",
+            "挂着",
+            "“",
+            "有",
+            "人",
+            "”",
+            "的",
+            "牌子",
+            "。",
+            "窗边",
+            "有",
+            "桌子",
+            "、",
+            "椅子",
+            "和",
+            "外套",
+            "，",
+            "看",
+            "不",
+            "清",
+            "里面",
+            "的",
+            "情况",
+            "。",
+            "我",
+            "先在",
+            "门外",
+            "等",
+            "。",
+            "后来",
+            "牌子",
+            "换成",
+            "“",
+            "空闲",
+            "”",
+            "，",
+            "我",
+            "才",
+            "打开",
+            "门",
+            "，",
+            "把",
+            "书",
+            "放在",
+            "桌上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "阅读",
+            "短文",
+            "，",
+            "选择",
+            "答案",
+            "。",
+            "可",
+            "查看",
+            "词语",
+            "和",
+            "语法",
+            "提示",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "查看",
+            "教室",
+            "的",
+            "使用",
+            "标记",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          [
+            "刚到时",
+            "，",
+            "牌子",
+            "表示",
+            "哪种",
+            "情况",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "教室",
+            "正在使用中",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "教室",
+            "里",
+            "只有物品",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "教室",
+            "里",
+            "什么也没有",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          [
+            "“",
+            "有",
+            "人",
+            "”",
+            "表示",
+            "里面",
+            "有",
+            "使用",
+            "教室",
+            "的",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          [
+            "窗边",
+            "有",
+            "什么",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "桌子",
+            "、",
+            "椅子",
+            "和",
+            "外套",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "书",
+            "和",
+            "外套",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "书",
+            "、",
+            "桌子",
+            "和",
+            "椅子",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          [
+            "窗边",
+            "有",
+            "桌子",
+            "、",
+            "椅子",
+            "和",
+            "外套",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          [
+            "牌子",
+            "换成",
+            "“",
+            "空闲",
+            "”",
+            "后",
+            "，",
+            "我",
+            "去",
+            "哪里",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "窗外",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "门外",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "教室",
+            "里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          [
+            "我",
+            "去",
+            "教室",
+            "里",
+            "，",
+            "把",
+            "书",
+            "放在",
+            "桌上",
+            "。"
+          ]
+        ]
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000012-reading-002",
+        "revision": 3,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009"
+        ],
+        "content_family_id": "f-000012-reading-002",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "instructions": {
+          "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+          "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-reading-002@2",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "repair_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+        },
+        "payload": {
+          "named_entities": [],
+          "difficulty_declared": "scaffolded beginner; no vocabulary or grammar mastery presumed",
+          "support_policy": "Contextual glosses are editorial learner support, not dictionary claims. Provide them for passage, instructions, questions, options and explanations. Grammar exceptions are learner-facing scaffolds; question explanations are post-answer feedback. Reannotation and independent contextual review remain pending.",
+          "scenario": {
+            "zh": "为商店整理门前的照片。",
+            "en": "Sorting entrance photos for a shop."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "第一张照片应该存在哪个文件夹？",
+                "en": "Which folder should contain the first photo?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "货物。",
+                    "en": "Goods."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "访客。",
+                    "en": "Visitors."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "车辆。",
+                    "en": "Vehicles."
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "先拍的是人，所以第一张照片存到“访客”。",
+                "en": "The first subject is the people, so the first photo belongs in “Visitors”."
+              },
+              "evidence_quote": "先拍人，再拍箱子，最后拍车。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 25,
+                "end": 39
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "最后拍什么？",
+                "en": "What is photographed last?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "箱子。",
+                    "en": "The boxes."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "店主。",
+                    "en": "The shopkeeper."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "车。",
+                    "en": "The vehicle."
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "最后拍车。",
+                "en": "The vehicle is photographed last."
+              },
+              "evidence_quote": "最后拍车。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 34,
+                "end": 39
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "拍完以后，箱子放在哪里？",
+                "en": "Where are the boxes after the photography is finished?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "门前。",
+                    "en": "In front of the entrance."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "店里。",
+                    "en": "Inside the shop."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "车里。",
+                    "en": "Inside the vehicle."
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "箱子搬进店里。",
+                "en": "The boxes are moved into the shop."
+              },
+              "evidence_quote": "箱子搬进店里",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 71,
+                "end": 77
+              }
+            }
+          ],
+          "target_dependence_rationale": {
+            "q1": "The action 拍 applies equally to people, boxes and the vehicle, and every offered category can have a photo folder. Understanding free noun 人 identifies the first subject as human and therefore maps it to the contextual folder label 访客. Neither action plausibility nor the narrative order of the scene inventory identifies the first photographic subject. Masking 人 in the first subject leaves the kind of subject unknown; later subjects could repeat, so a no-repeat/elimination rule is not licensed.",
+            "q2": "Not target-dependent: sequence lookup.",
+            "q3": "Not target-dependent: destination lookup."
+          },
+          "author_support_glosses": [
+            {
+              "surface": "阅读",
+              "gloss": "read"
+            },
+            {
+              "surface": "短文",
+              "gloss": "short passage"
+            },
+            {
+              "surface": "选择",
+              "gloss": "choose"
+            },
+            {
+              "surface": "答案",
+              "gloss": "answer"
+            },
+            {
+              "surface": "可",
+              "gloss": "may"
+            },
+            {
+              "surface": "查看",
+              "gloss": "consult; check"
+            },
+            {
+              "surface": "词语",
+              "gloss": "vocabulary"
+            },
+            {
+              "surface": "和",
+              "gloss": "and"
+            },
+            {
+              "surface": "语法",
+              "gloss": "grammar"
+            },
+            {
+              "surface": "提示",
+              "gloss": "help"
+            },
+            {
+              "surface": "我",
+              "gloss": "I; me"
+            },
+            {
+              "surface": "的",
+              "gloss": "modifier/linking particle"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is; there are"
+            },
+            {
+              "surface": "没",
+              "gloss": "not"
+            },
+            {
+              "surface": "没有",
+              "gloss": "there is no; there are no"
+            },
+            {
+              "surface": "只有",
+              "gloss": "only; there is only"
+            },
+            {
+              "surface": "里",
+              "gloss": "inside"
+            },
+            {
+              "surface": "上",
+              "gloss": "on"
+            },
+            {
+              "surface": "在",
+              "gloss": "at; in"
+            },
+            {
+              "surface": "门",
+              "gloss": "door"
+            },
+            {
+              "surface": "门前",
+              "gloss": "in front of the entrance"
+            },
+            {
+              "surface": "个",
+              "gloss": "general classifier used before a counted noun"
+            },
+            {
+              "surface": "张",
+              "gloss": "classifier for flat items"
+            },
+            {
+              "surface": "一",
+              "gloss": "one"
+            },
+            {
+              "surface": "三",
+              "gloss": "three"
+            },
+            {
+              "surface": "都",
+              "gloss": "all; both"
+            },
+            {
+              "surface": "是",
+              "gloss": "is; are"
+            },
+            {
+              "surface": "再",
+              "gloss": "next"
+            },
+            {
+              "surface": "把",
+              "gloss": "marks the object being handled"
+            },
+            {
+              "surface": "到",
+              "gloss": "to (a destination)"
+            },
+            {
+              "surface": "了",
+              "gloss": "completed event or new-state particle"
+            },
+            {
+              "surface": "先",
+              "gloss": "first"
+            },
+            {
+              "surface": "着",
+              "gloss": "continuing-state particle"
+            },
+            {
+              "surface": "后",
+              "gloss": "after"
+            },
+            {
+              "surface": "谁",
+              "gloss": "who"
+            },
+            {
+              "surface": "什么",
+              "gloss": "what"
+            },
+            {
+              "surface": "哪",
+              "gloss": "which"
+            },
+            {
+              "surface": "哪里",
+              "gloss": "where"
+            },
+            {
+              "surface": "哪个",
+              "gloss": "which one"
+            },
+            {
+              "surface": "哪种",
+              "gloss": "which kind"
+            },
+            {
+              "surface": "几",
+              "gloss": "how many"
+            },
+            {
+              "surface": "照片",
+              "gloss": "photograph"
+            },
+            {
+              "surface": "拍",
+              "gloss": "photograph"
+            },
+            {
+              "surface": "拍完",
+              "gloss": "finish photographing"
+            },
+            {
+              "surface": "最后",
+              "gloss": "last"
+            },
+            {
+              "surface": "访客",
+              "gloss": "Visitors (photo-folder category)"
+            },
+            {
+              "surface": "货物",
+              "gloss": "Goods (photo-folder category)"
+            },
+            {
+              "surface": "车辆",
+              "gloss": "Vehicles (photo-folder category)"
+            },
+            {
+              "surface": "文件夹",
+              "gloss": "folder"
+            },
+            {
+              "surface": "分存",
+              "gloss": "save separately"
+            },
+            {
+              "surface": "箱子",
+              "gloss": "box"
+            },
+            {
+              "surface": "旁边",
+              "gloss": "beside"
+            },
+            {
+              "surface": "停",
+              "gloss": "park; stop"
+            },
+            {
+              "surface": "送货",
+              "gloss": "deliver goods"
+            },
+            {
+              "surface": "车",
+              "gloss": "vehicle"
+            },
+            {
+              "surface": "店主",
+              "gloss": "shopkeeper"
+            },
+            {
+              "surface": "说",
+              "gloss": "say"
+            },
+            {
+              "surface": "完",
+              "gloss": "finish (after a verb)"
+            },
+            {
+              "surface": "以后",
+              "gloss": "after"
+            },
+            {
+              "surface": "开走",
+              "gloss": "drive away"
+            },
+            {
+              "surface": "走",
+              "gloss": "away (direction after a movement verb)"
+            },
+            {
+              "surface": "搬进",
+              "gloss": "move into"
+            },
+            {
+              "surface": "搬",
+              "gloss": "move an object"
+            },
+            {
+              "surface": "进",
+              "gloss": "inward (after a movement verb)"
+            },
+            {
+              "surface": "店里",
+              "gloss": "inside the shop"
+            },
+            {
+              "surface": "路",
+              "gloss": "passage"
+            },
+            {
+              "surface": "宽",
+              "gloss": "wide"
+            },
+            {
+              "surface": "第一",
+              "gloss": "first"
+            },
+            {
+              "surface": "应该",
+              "gloss": "should"
+            },
+            {
+              "surface": "存",
+              "gloss": "save (a file)"
+            },
+            {
+              "surface": "所以",
+              "gloss": "so; therefore"
+            },
+            {
+              "surface": "拍完以后",
+              "gloss": "after finishing the photography"
+            },
+            {
+              "surface": "放",
+              "gloss": "place"
+            },
+            {
+              "surface": "看",
+              "gloss": "see"
+            },
+            {
+              "surface": "放在",
+              "gloss": "place at; place on"
+            },
+            {
+              "surface": "整理",
+              "gloss": "sort; organize"
+            },
+            {
+              "surface": "词",
+              "gloss": "word"
+            }
+          ]
+        },
+        "grammar_exceptions": [
+          {
+            "construction": "subject + verb + object",
+            "explanation": "A basic clause places the subject before the verb and its object after the verb. Location phrases can appear before the action; a contextual subject can be omitted in a connected clause.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "阅读 / 选择 / 可查看",
+            "explanation": "Instructions use bare verbs as directions; 可 + verb means the learner may do that action. All vocabulary and grammar help remains available.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "的 / location + 里、边、前、外、上",
+            "explanation": "的 links a modifier to a noun. A place followed by a location word locates something inside, beside, in front of, outside, or on it.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "question words in place",
+            "explanation": "什么 asks what; 谁 asks who; 哪里 asks where; 哪种 and 哪个 ask which kind or which item; 几 + classifier + noun asks how many. These words stay in the position of the missing information.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "有 / 没有 / 只有 / 都 / 和",
+            "explanation": "有 introduces something present; 没有 negates its presence; 只有 limits a statement to what follows. 都 means all/both and 和 joins items. These general forms do not identify the referents of a passage.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "noun phrases as answers / 是",
+            "explanation": "Answer choices may be short noun phrases rather than full sentences; 是 links a subject to its identification.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "verb + 着 / 先…再…最后… / 第一张",
+            "explanation": "着 describes an object remaining in position. 先, 再 and 最后 order actions as first, next and last. 第 + numeral gives an ordinal; 张 counts flat items such as photographs.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "把…分存到… / 三 + 个 + 文件夹",
+            "explanation": "把 introduces the photos being handled; 分存到 means save separately into the following destinations. 三 means three; 个 is a general classifier, used here with 文件夹, not an independently mastered lexical unit.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "拍完以后 / 开走了 / 搬进 / 宽了",
+            "explanation": "完 marks finishing an action; 以后 introduces the time after it. 走 after 开 marks movement away; 进 after 搬 marks movement inward. 了 marks a completed event or a new state.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "应该 + verb / 先拍的是… / 所以",
+            "explanation": "应该 expresses what should be done. 先拍的是 identifies what is photographed first. 所以 introduces the consequence in the post-answer explanation.",
+            "scaffold_status": "explicitly_scaffolded"
+          }
+        ],
+        "text": "门前有访客，旁边放着箱子，停着送货的车。店主说：“先拍人，再拍箱子，最后拍车。”我把照片分存到访客、货物和车辆三个文件夹。拍完以后，车开走了，箱子搬进店里，门前的路宽了。",
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "拍人",
+            "occurrence": 1,
+            "pieces": [
+              "拍",
+              "人"
+            ],
+            "reason": "Photograph plus free human noun; the verb can also select goods or vehicles, so it does not supply the target meaning.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "三个文件夹",
+            "occurrence": 1,
+            "pieces": [
+              "三",
+              "个",
+              "文件夹"
+            ],
+            "reason": "Numeral plus generic classifier plus folder noun; not the lexical word 三个 or any person sense.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "开走了",
+            "occurrence": 1,
+            "pieces": [
+              "开",
+              "走",
+              "了"
+            ],
+            "reason": "Drive away plus aspect 了; no whole-phrase dictionary sense attachment.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "宽了",
+            "occurrence": 1,
+            "pieces": [
+              "宽",
+              "了"
+            ],
+            "reason": "Adjective plus new-state 了.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "的是人",
+            "occurrence": 1,
+            "pieces": [
+              "的",
+              "是",
+              "人"
+            ],
+            "reason": "Modifier particle plus free human noun in feedback, not a fused support item.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "到访客",
+            "occurrence": 1,
+            "pieces": [
+              "到",
+              "访客"
+            ],
+            "reason": "Destination marker to followed by visitors folder, not the verb pay a visit.",
+            "review_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "prompt",
+              "zh"
+            ],
+            "surface": "存在",
+            "occurrence": 1,
+            "pieces": [
+              "存",
+              "在"
+            ],
+            "reason": "Save/store plus locative marker, not existential exist.",
+            "review_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+          }
+        ]
+      },
+      "content_sha256": "8a7c964d335338b5340ac87843b51bf9a803ea256510ae7a088ede5f150e02fd",
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "、",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "三",
+          "e000105",
+          null
+        ],
+        [
+          "个",
+          "e000039",
+          null
+        ],
+        [
+          "为",
+          "e000014",
+          null
+        ],
+        [
+          "了",
+          "e000008",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "什么",
+          "e000045",
+          null
+        ],
+        [
+          "停",
+          "e002280",
+          null
+        ],
+        [
+          "先",
+          "e000488",
+          null
+        ],
+        [
+          "再",
+          "e000127",
+          null
+        ],
+        [
+          "分存",
+          null,
+          "save separately"
+        ],
+        [
+          "到",
+          "e000029",
+          null
+        ],
+        [
+          "可",
+          "e000106",
+          null
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "哪个",
+          "e001400",
+          null
+        ],
+        [
+          "哪里",
+          "e000381",
+          null
+        ],
+        [
+          "商店",
+          "e002782",
+          null
+        ],
+        [
+          "在",
+          "e000007",
+          null
+        ],
+        [
+          "存",
+          null,
+          "save (a file)"
+        ],
+        [
+          "宽",
+          "e002423",
+          null
+        ],
+        [
+          "应该",
+          "e000143",
+          null
+        ],
+        [
+          "店主",
+          null,
+          "shopkeeper"
+        ],
+        [
+          "店里",
+          null,
+          "inside the shop"
+        ],
+        [
+          "开",
+          "e000267",
+          null
+        ],
+        [
+          "张",
+          "e000807",
+          null
+        ],
+        [
+          "我",
+          "e000001",
+          null
+        ],
+        [
+          "所以",
+          "e000169",
+          null
+        ],
+        [
+          "把",
+          "e000066",
+          null
+        ],
+        [
+          "拍",
+          "e000758",
+          null
+        ],
+        [
+          "拍完以后",
+          null,
+          "after finishing the photography"
+        ],
+        [
+          "提示",
+          null,
+          "help"
+        ],
+        [
+          "搬进",
+          null,
+          "move into"
+        ],
+        [
+          "放在",
+          null,
+          "place at; place on"
+        ],
+        [
+          "放着",
+          null,
+          "placed / standing"
+        ],
+        [
+          "整理",
+          "e002482",
+          null
+        ],
+        [
+          "文件夹",
+          null,
+          "folder"
+        ],
+        [
+          "旁边",
+          "e002346",
+          null
+        ],
+        [
+          "是",
+          "e000006",
+          null
+        ],
+        [
+          "最后",
+          "e000259",
+          null
+        ],
+        [
+          "有",
+          "e000010",
+          null
+        ],
+        [
+          "查看",
+          "e002852",
+          null
+        ],
+        [
+          "照片",
+          "e000393",
+          null
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "着",
+          "e000060",
+          null
+        ],
+        [
+          "短文",
+          null,
+          "short passage"
+        ],
+        [
+          "第一",
+          "e000497",
+          null
+        ],
+        [
+          "答案",
+          "e001866",
+          null
+        ],
+        [
+          "箱子",
+          null,
+          "box"
+        ],
+        [
+          "访客",
+          null,
+          "Visitors (photo-folder category)"
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "语法",
+          null,
+          "grammar"
+        ],
+        [
+          "说",
+          "e000025",
+          null
+        ],
+        [
+          "货物",
+          null,
+          "Goods (photo-folder category)"
+        ],
+        [
+          "走",
+          "e000241",
+          null
+        ],
+        [
+          "路",
+          "e000458",
+          null
+        ],
+        [
+          "车",
+          "e000659",
+          null
+        ],
+        [
+          "车辆",
+          "e002141",
+          null
+        ],
+        [
+          "车里",
+          null,
+          "inside the vehicle"
+        ],
+        [
+          "送货",
+          null,
+          "deliver goods"
+        ],
+        [
+          "选择",
+          "e000327",
+          null
+        ],
+        [
+          "门前",
+          null,
+          "in front of the entrance"
+        ],
+        [
+          "阅读",
+          "e000798",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "：",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          [
+            "门前",
+            "有",
+            "访客",
+            "，",
+            "旁边",
+            "放着",
+            "箱子",
+            "，",
+            "停",
+            "着",
+            "送货",
+            "的",
+            "车",
+            "。",
+            "店主",
+            "说",
+            "：",
+            "“",
+            "先",
+            "拍",
+            "人",
+            "，",
+            "再",
+            "拍",
+            "箱子",
+            "，",
+            "最后",
+            "拍",
+            "车",
+            "。",
+            "”",
+            "我",
+            "把",
+            "照片",
+            "分存",
+            "到",
+            "访客",
+            "、",
+            "货物",
+            "和",
+            "车辆",
+            "三",
+            "个",
+            "文件夹",
+            "。",
+            "拍完以后",
+            "，",
+            "车",
+            "开",
+            "走",
+            "了",
+            "，",
+            "箱子",
+            "搬进",
+            "店里",
+            "，",
+            "门前",
+            "的",
+            "路",
+            "宽",
+            "了",
+            "。"
+          ]
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "阅读",
+            "短文",
+            "，",
+            "选择",
+            "答案",
+            "。",
+            "可",
+            "查看",
+            "词语",
+            "和",
+            "语法",
+            "提示",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "为",
+            "商店",
+            "整理",
+            "门前",
+            "的",
+            "照片",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          [
+            "第一",
+            "张",
+            "照片",
+            "应该",
+            "存",
+            "在",
+            "哪个",
+            "文件夹",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "货物",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "访客",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "车辆",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          [
+            "先",
+            "拍",
+            "的",
+            "是",
+            "人",
+            "，",
+            "所以",
+            "第一",
+            "张",
+            "照片",
+            "存",
+            "到",
+            "“",
+            "访客",
+            "”",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          [
+            "最后",
+            "拍",
+            "什么",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "箱子",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "店主",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "车",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          [
+            "最后",
+            "拍",
+            "车",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          [
+            "拍完以后",
+            "，",
+            "箱子",
+            "放在",
+            "哪里",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "门前",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "店里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "车里",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          [
+            "箱子",
+            "搬进",
+            "店里",
+            "。"
+          ]
+        ]
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000012-reading-003",
+        "revision": 3,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009",
+          "p000010"
+        ],
+        "content_family_id": "f-000012-reading-003",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "instructions": {
+          "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+          "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-reading-003@2",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "repair_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+        },
+        "payload": {
+          "named_entities": [],
+          "difficulty_declared": "scaffolded beginner; no vocabulary or grammar mastery presumed",
+          "support_policy": "Contextual glosses are editorial learner support, not dictionary claims. Provide them for passage, instructions, questions, options and explanations. Grammar exceptions are learner-facing scaffolds; question explanations are post-answer feedback. Reannotation and independent contextual review remain pending.",
+          "scenario": {
+            "zh": "按来宾准备纪念卡并寄送合影。",
+            "en": "Preparing a card for each guest and sending a group photo."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "我需要准备几张纪念卡？",
+                "en": "How many souvenir cards do I need to prepare?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "两张。",
+                    "en": "Two."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "三张。",
+                    "en": "Three."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "六张。",
+                    "en": "Six."
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "记录中的“六个人”是六个来宾；每个来宾一张，需要六张。",
+                "en": "六个人 gives six individual guests. One card for each guest requires six cards."
+              },
+              "evidence_quote": "合影记录写着“六个人，三组，两个家庭”。我准备给每个来宾一张纪念卡",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 33
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "我想把照片送给谁？",
+                "en": "Who do I want to give the photo to?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "带信封的姐姐。",
+                    "en": "My older sister, who will take the envelope."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "抱着猫的来宾。",
+                    "en": "The guest holding the cat."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "借给我书的来宾。",
+                    "en": "A guest who lent me a book."
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "我想把照片送给抱着猫的人。",
+                "en": "I want to give the photo to the person holding the cat."
+              },
+              "evidence_quote": "再把照片送给抱着猫的人",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 34,
+                "end": 45
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "为什么送照片？",
+                "en": "Why give the photo?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "谢谢他把书借给我。",
+                    "en": "To thank him for lending me a book."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "谢谢他帮我照顾猫。",
+                    "en": "To thank him for helping me care for the cat."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "谢谢他帮我修车。",
+                    "en": "To thank him for helping me repair a vehicle."
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "送照片是为了谢谢他帮我照顾猫。",
+                "en": "The photo thanks him for helping me care for the cat."
+              },
+              "evidence_quote": "谢谢他帮我照顾猫。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 46,
+                "end": 55
+              }
+            }
+          ],
+          "target_dependence_rationale": {
+            "q1": "The record presents three plausible quantities at different units: six individuals, three groups, two families. The card rule uses 来宾 rather than repeating 人, so mapping the individual-human unit 人 to the guest rule is necessary; copying the numeral attached to a repeated noun cannot solve it. No separate list of six humans is supplied, and grammar help does not identify which number answers the question. With 人 masked, 六个□ does not determine a guest count; the groups and families cannot fix their member totals.",
+            "q2": "Not target-dependent: the cat-holding modifier identifies the recipient.",
+            "q3": "Not target-dependent: a reason lookup."
+          },
+          "author_support_glosses": [
+            {
+              "surface": "阅读",
+              "gloss": "read"
+            },
+            {
+              "surface": "短文",
+              "gloss": "short passage"
+            },
+            {
+              "surface": "选择",
+              "gloss": "choose"
+            },
+            {
+              "surface": "答案",
+              "gloss": "answer"
+            },
+            {
+              "surface": "可",
+              "gloss": "may"
+            },
+            {
+              "surface": "查看",
+              "gloss": "consult; check"
+            },
+            {
+              "surface": "词语",
+              "gloss": "vocabulary"
+            },
+            {
+              "surface": "和",
+              "gloss": "and"
+            },
+            {
+              "surface": "语法",
+              "gloss": "grammar"
+            },
+            {
+              "surface": "提示",
+              "gloss": "help"
+            },
+            {
+              "surface": "我",
+              "gloss": "I; me"
+            },
+            {
+              "surface": "的",
+              "gloss": "modifier/linking particle"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is; there are"
+            },
+            {
+              "surface": "没",
+              "gloss": "not"
+            },
+            {
+              "surface": "没有",
+              "gloss": "there is no; there are no"
+            },
+            {
+              "surface": "只有",
+              "gloss": "only; there is only"
+            },
+            {
+              "surface": "里",
+              "gloss": "inside"
+            },
+            {
+              "surface": "上",
+              "gloss": "on"
+            },
+            {
+              "surface": "书",
+              "gloss": "book"
+            },
+            {
+              "surface": "个",
+              "gloss": "general classifier used before a counted noun"
+            },
+            {
+              "surface": "张",
+              "gloss": "classifier for flat items"
+            },
+            {
+              "surface": "一",
+              "gloss": "one"
+            },
+            {
+              "surface": "两",
+              "gloss": "two"
+            },
+            {
+              "surface": "三",
+              "gloss": "three"
+            },
+            {
+              "surface": "六",
+              "gloss": "six"
+            },
+            {
+              "surface": "都",
+              "gloss": "all; both"
+            },
+            {
+              "surface": "是",
+              "gloss": "is; are"
+            },
+            {
+              "surface": "再",
+              "gloss": "next"
+            },
+            {
+              "surface": "把",
+              "gloss": "marks the object being handled"
+            },
+            {
+              "surface": "了",
+              "gloss": "completed event or new-state particle"
+            },
+            {
+              "surface": "着",
+              "gloss": "continuing-state particle"
+            },
+            {
+              "surface": "谁",
+              "gloss": "who"
+            },
+            {
+              "surface": "什么",
+              "gloss": "what"
+            },
+            {
+              "surface": "哪",
+              "gloss": "which"
+            },
+            {
+              "surface": "哪里",
+              "gloss": "where"
+            },
+            {
+              "surface": "哪个",
+              "gloss": "which one"
+            },
+            {
+              "surface": "哪种",
+              "gloss": "which kind"
+            },
+            {
+              "surface": "几",
+              "gloss": "how many"
+            },
+            {
+              "surface": "为什么",
+              "gloss": "why"
+            },
+            {
+              "surface": "需要",
+              "gloss": "need"
+            },
+            {
+              "surface": "准备",
+              "gloss": "prepare"
+            },
+            {
+              "surface": "他",
+              "gloss": "he; him"
+            },
+            {
+              "surface": "给",
+              "gloss": "to; give"
+            },
+            {
+              "surface": "送给",
+              "gloss": "give to"
+            },
+            {
+              "surface": "谢谢",
+              "gloss": "thank"
+            },
+            {
+              "surface": "帮",
+              "gloss": "help"
+            },
+            {
+              "surface": "照顾",
+              "gloss": "care for"
+            },
+            {
+              "surface": "猫",
+              "gloss": "cat"
+            },
+            {
+              "surface": "照片",
+              "gloss": "photograph"
+            },
+            {
+              "surface": "想",
+              "gloss": "want; would like"
+            },
+            {
+              "surface": "借",
+              "gloss": "borrow"
+            },
+            {
+              "surface": "借给",
+              "gloss": "lend to"
+            },
+            {
+              "surface": "请",
+              "gloss": "ask; request"
+            },
+            {
+              "surface": "去",
+              "gloss": "go"
+            },
+            {
+              "surface": "明天",
+              "gloss": "tomorrow"
+            },
+            {
+              "surface": "车",
+              "gloss": "vehicle"
+            },
+            {
+              "surface": "进",
+              "gloss": "inward (after a movement verb)"
+            },
+            {
+              "surface": "中",
+              "gloss": "in progress (after a use/activity phrase)"
+            },
+            {
+              "surface": "看",
+              "gloss": "see"
+            },
+            {
+              "surface": "合影",
+              "gloss": "group photograph"
+            },
+            {
+              "surface": "记录",
+              "gloss": "record"
+            },
+            {
+              "surface": "写",
+              "gloss": "write"
+            },
+            {
+              "surface": "组",
+              "gloss": "group (counting unit)"
+            },
+            {
+              "surface": "家庭",
+              "gloss": "family"
+            },
+            {
+              "surface": "每",
+              "gloss": "each"
+            },
+            {
+              "surface": "来宾",
+              "gloss": "guest"
+            },
+            {
+              "surface": "纪念卡",
+              "gloss": "souvenir card"
+            },
+            {
+              "surface": "纪念",
+              "gloss": "commemorative"
+            },
+            {
+              "surface": "卡",
+              "gloss": "card"
+            },
+            {
+              "surface": "抱",
+              "gloss": "hold in the arms"
+            },
+            {
+              "surface": "装进",
+              "gloss": "put into"
+            },
+            {
+              "surface": "装",
+              "gloss": "put; pack"
+            },
+            {
+              "surface": "信封",
+              "gloss": "envelope"
+            },
+            {
+              "surface": "姐姐",
+              "gloss": "older sister"
+            },
+            {
+              "surface": "带去",
+              "gloss": "take away to the destination"
+            },
+            {
+              "surface": "带",
+              "gloss": "take; carry"
+            },
+            {
+              "surface": "中的",
+              "gloss": "in; within (modifier)"
+            },
+            {
+              "surface": "每个",
+              "gloss": "each (with general classifier)"
+            },
+            {
+              "surface": "为了",
+              "gloss": "for the purpose of"
+            },
+            {
+              "surface": "修",
+              "gloss": "repair"
+            },
+            {
+              "surface": "借给我",
+              "gloss": "lend to me"
+            },
+            {
+              "surface": "带信封",
+              "gloss": "take the envelope"
+            },
+            {
+              "surface": "给每个",
+              "gloss": "to each (recipient phrase)"
+            },
+            {
+              "surface": "按",
+              "gloss": "according to; per"
+            },
+            {
+              "surface": "并",
+              "gloss": "and (joining actions)"
+            },
+            {
+              "surface": "寄送",
+              "gloss": "send by post"
+            },
+            {
+              "surface": "按来宾",
+              "gloss": "per guest"
+            },
+            {
+              "surface": "词",
+              "gloss": "word"
+            }
+          ]
+        },
+        "grammar_exceptions": [
+          {
+            "construction": "subject + verb + object",
+            "explanation": "A basic clause places the subject before the verb and its object after the verb. Location phrases can appear before the action; a contextual subject can be omitted in a connected clause.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "阅读 / 选择 / 可查看",
+            "explanation": "Instructions use bare verbs as directions; 可 + verb means the learner may do that action. All vocabulary and grammar help remains available.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "的 / location + 里、边、前、外、上",
+            "explanation": "的 links a modifier to a noun. A place followed by a location word locates something inside, beside, in front of, outside, or on it.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "question words in place",
+            "explanation": "什么 asks what; 谁 asks who; 哪里 asks where; 哪种 and 哪个 ask which kind or which item; 几 + classifier + noun asks how many. These words stay in the position of the missing information.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "有 / 没有 / 只有 / 都 / 和",
+            "explanation": "有 introduces something present; 没有 negates its presence; 只有 limits a statement to what follows. 都 means all/both and 和 joins items. These general forms do not identify the referents of a passage.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "noun phrases as answers / 是",
+            "explanation": "Answer choices may be short noun phrases rather than full sentences; 是 links a subject to its identification.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "numeral + 个 + 人 / 六、三、两 / numeral + 组 / 个 + 家庭",
+            "explanation": "六, 三 and 两 mean six, three and two. A numeral precedes a classifier or counting unit, then the counted noun. In numeral + 个 + 人, keep the numeral, classifier and free noun separate. 组 counts groups; 个 also occurs with 家庭. These are grammatical forms; the learner must interpret each noun to determine the relevant unit.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "每个…一张… / 给 / 再把…送给… / 张 / 想 + verb",
+            "explanation": "每个…一张… distributes one flat item to each member. 给 introduces a recipient. 再 marks the next action; 把 marks the photo being given; 送给 gives its recipient. 张 is a classifier for flat objects. 想 + verb expresses an intention.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "写着 / 抱着 / modifier + 的 + noun / 帮我 + verb",
+            "explanation": "着 presents a continuing written state or held posture; a verb phrase before 的 modifies the following noun. 帮我 + verb means help me perform that action.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "装进 / 请…带去 / 明天 / 需要 / 为了 / 为什么",
+            "explanation": "进 marks inward movement; 请 + person + action requests that action; 带去 means take away to the destination. 明天 means tomorrow. 需要 expresses a need; 为什么 asks why; 为了 introduces a purpose.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "把书借给我 / 借给我书的来宾 / 修",
+            "explanation": "把书借给我 states the direction of lending explicitly: the book goes to me. 借给我书的来宾 is the guest who lent me a book. 修 means repair, including in a distractor; its presence does not assert that it happened.",
+            "scaffold_status": "explicitly_scaffolded"
+          }
+        ],
+        "text": "合影记录写着“六个人，三组，两个家庭”。我准备给每个来宾一张纪念卡，再把照片送给抱着猫的人，谢谢他帮我照顾猫。照片和卡都装进信封，我请姐姐明天带去。",
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "抱着猫的人",
+            "occurrence": 1,
+            "pieces": [
+              "抱",
+              "着",
+              "猫",
+              "的",
+              "人"
+            ],
+            "reason": "Maintained-posture modifier plus free human noun; preserve target and grammar boundaries.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "explanation",
+              "zh"
+            ],
+            "surface": "抱着猫的人",
+            "occurrence": 1,
+            "pieces": [
+              "抱",
+              "着",
+              "猫",
+              "的",
+              "人"
+            ],
+            "reason": "Feedback repeats the same contextual human noun modifier.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "六个人",
+            "occurrence": 1,
+            "pieces": [
+              "六",
+              "个",
+              "人"
+            ],
+            "reason": "Literal counted human noun phrase in the group-photo record; not 个人 individual/private.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "两个家庭",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "个",
+              "家庭"
+            ],
+            "reason": "Literal numeral plus generic classifier plus family noun; distinct counting unit from individuals.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "每个来宾",
+            "occurrence": 1,
+            "pieces": [
+              "每",
+              "个",
+              "来宾"
+            ],
+            "reason": "Distributive determiner plus classifier plus guest noun; not a lexicalized whole.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "六个人",
+            "occurrence": 1,
+            "pieces": [
+              "六",
+              "个",
+              "人"
+            ],
+            "reason": "Feedback quotes the counted-person phrase; no personal/private lexical sense.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "六个来宾",
+            "occurrence": 1,
+            "pieces": [
+              "六",
+              "个",
+              "来宾"
+            ],
+            "reason": "Numeral plus generic classifier plus guest noun in feedback.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "每个来宾",
+            "occurrence": 1,
+            "pieces": [
+              "每",
+              "个",
+              "来宾"
+            ],
+            "reason": "Distributive guest rule in feedback.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "options",
+              0,
+              "text",
+              "zh"
+            ],
+            "surface": "把书借给我",
+            "occurrence": 1,
+            "pieces": [
+              "把",
+              "书",
+              "借给",
+              "我"
+            ],
+            "reason": "Explicit object handling and lending direction, not ambiguous bare 借书.",
+            "review_reference": "staging/REPAIR-e000012-reading-001/repair-checks.json"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "options",
+              0,
+              "text",
+              "zh"
+            ],
+            "surface": "的姐姐",
+            "occurrence": 1,
+            "pieces": [
+              "的",
+              "姐姐"
+            ],
+            "reason": "Modifier linker plus older sister; not the colloquial female taxi driver noun.",
+            "review_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+          }
+        ]
+      },
+      "content_sha256": "35bbfc24a5d7c76e059707cf11b5b7272a125199ad07b84afa7c80974f201254",
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "一",
+          "e000051",
+          null
+        ],
+        [
+          "三",
+          "e000105",
+          null
+        ],
+        [
+          "两",
+          "e000226",
+          null
+        ],
+        [
+          "个",
+          "e000039",
+          null
+        ],
+        [
+          "中的",
+          null,
+          "in; within (modifier)"
+        ],
+        [
+          "为了",
+          "e000164",
+          null
+        ],
+        [
+          "为什么",
+          "e000179",
+          null
+        ],
+        [
+          "书",
+          "e000511",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "他",
+          "e000015",
+          null
+        ],
+        [
+          "信封",
+          null,
+          "envelope"
+        ],
+        [
+          "修车",
+          null,
+          "to repair a bike (car etc)"
+        ],
+        [
+          "借给",
+          null,
+          "lend to"
+        ],
+        [
+          "借给我",
+          null,
+          "lend to me"
+        ],
+        [
+          "六",
+          "e001340",
+          null
+        ],
+        [
+          "再",
+          "e000127",
+          null
+        ],
+        [
+          "写",
+          "e000285",
+          null
+        ],
+        [
+          "准备",
+          "e000370",
+          null
+        ],
+        [
+          "几",
+          "e001011",
+          null
+        ],
+        [
+          "卡",
+          "e001236",
+          null
+        ],
+        [
+          "可",
+          "e000106",
+          null
+        ],
+        [
+          "合影",
+          null,
+          "group photograph"
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "姐姐",
+          "e001682",
+          null
+        ],
+        [
+          "家庭",
+          "e000493",
+          null
+        ],
+        [
+          "寄送",
+          null,
+          "send by post"
+        ],
+        [
+          "带信封",
+          null,
+          "take the envelope"
+        ],
+        [
+          "带去",
+          null,
+          "take away to the destination"
+        ],
+        [
+          "帮我",
+          null,
+          "help me"
+        ],
+        [
+          "并",
+          "e000049",
+          null
+        ],
+        [
+          "张",
+          "e000807",
+          null
+        ],
+        [
+          "我",
+          "e000001",
+          null
+        ],
+        [
+          "我想",
+          null,
+          "I would like to"
+        ],
+        [
+          "把",
+          "e000066",
+          null
+        ],
+        [
+          "抱",
+          "e002123",
+          null
+        ],
+        [
+          "抱着",
+          null,
+          "holding in the arms"
+        ],
+        [
+          "按来宾",
+          null,
+          "per guest"
+        ],
+        [
+          "提示",
+          null,
+          "help"
+        ],
+        [
+          "明天",
+          "e000004",
+          null
+        ],
+        [
+          "是",
+          "e000006",
+          null
+        ],
+        [
+          "来宾",
+          null,
+          "guest"
+        ],
+        [
+          "查看",
+          "e002852",
+          null
+        ],
+        [
+          "每",
+          "e000391",
+          null
+        ],
+        [
+          "照片",
+          "e000393",
+          null
+        ],
+        [
+          "照顾",
+          "e001759",
+          null
+        ],
+        [
+          "猫",
+          "e002178",
+          null
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "着",
+          "e000060",
+          null
+        ],
+        [
+          "短文",
+          null,
+          "short passage"
+        ],
+        [
+          "答案",
+          "e001866",
+          null
+        ],
+        [
+          "纪念卡",
+          null,
+          "souvenir card"
+        ],
+        [
+          "组",
+          "e001076",
+          null
+        ],
+        [
+          "给",
+          "e000065",
+          null
+        ],
+        [
+          "装进",
+          null,
+          "put into"
+        ],
+        [
+          "记录",
+          "e000603",
+          null
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "语法",
+          null,
+          "grammar"
+        ],
+        [
+          "请",
+          "e000175",
+          null
+        ],
+        [
+          "谁",
+          "e000146",
+          null
+        ],
+        [
+          "谢谢",
+          "e000870",
+          null
+        ],
+        [
+          "送",
+          "e000555",
+          null
+        ],
+        [
+          "送给",
+          "e003249",
+          null
+        ],
+        [
+          "选择",
+          "e000327",
+          null
+        ],
+        [
+          "都",
+          "e000022",
+          null
+        ],
+        [
+          "阅读",
+          "e000798",
+          null
+        ],
+        [
+          "需要",
+          "e000123",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "；",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          [
+            "合影",
+            "记录",
+            "写",
+            "着",
+            "“",
+            "六",
+            "个",
+            "人",
+            "，",
+            "三",
+            "组",
+            "，",
+            "两",
+            "个",
+            "家庭",
+            "”",
+            "。",
+            "我",
+            "准备",
+            "给",
+            "每",
+            "个",
+            "来宾",
+            "一",
+            "张",
+            "纪念卡",
+            "，",
+            "再",
+            "把",
+            "照片",
+            "送给",
+            "抱",
+            "着",
+            "猫",
+            "的",
+            "人",
+            "，",
+            "谢谢",
+            "他",
+            "帮我",
+            "照顾",
+            "猫",
+            "。",
+            "照片",
+            "和",
+            "卡",
+            "都",
+            "装进",
+            "信封",
+            "，",
+            "我",
+            "请",
+            "姐姐",
+            "明天",
+            "带去",
+            "。"
+          ]
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "阅读",
+            "短文",
+            "，",
+            "选择",
+            "答案",
+            "。",
+            "可",
+            "查看",
+            "词语",
+            "和",
+            "语法",
+            "提示",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "按来宾",
+            "准备",
+            "纪念卡",
+            "并",
+            "寄送",
+            "合影",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          [
+            "我",
+            "需要",
+            "准备",
+            "几",
+            "张",
+            "纪念卡",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "两",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "三",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "六",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          [
+            "记录",
+            "中的",
+            "“",
+            "六",
+            "个",
+            "人",
+            "”",
+            "是",
+            "六",
+            "个",
+            "来宾",
+            "；",
+            "每",
+            "个",
+            "来宾",
+            "一",
+            "张",
+            "，",
+            "需要",
+            "六",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          [
+            "我想",
+            "把",
+            "照片",
+            "送给",
+            "谁",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "带信封",
+            "的",
+            "姐姐",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "抱着",
+            "猫",
+            "的",
+            "来宾",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "借给我",
+            "书",
+            "的",
+            "来宾",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          [
+            "我想",
+            "把",
+            "照片",
+            "送给",
+            "抱",
+            "着",
+            "猫",
+            "的",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          [
+            "为什么",
+            "送",
+            "照片",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "谢谢",
+            "他",
+            "把",
+            "书",
+            "借给",
+            "我",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "谢谢",
+            "他",
+            "帮我",
+            "照顾",
+            "猫",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "谢谢",
+            "他",
+            "帮我",
+            "修车",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          [
+            "送",
+            "照片",
+            "是",
+            "为了",
+            "谢谢",
+            "他",
+            "帮我",
+            "照顾",
+            "猫",
+            "。"
+          ]
+        ]
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000012-reading-004",
+        "revision": 3,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009",
+          "p000010"
+        ],
+        "content_family_id": "f-000012-reading-004",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "我和小林在图书馆共用一张桌子。服务台有三张地图，纸条写着“每人一张”。我按纸条拿地图，再问出口。门边有一个人，指着右边的门。离开前，我把地图放回台上。",
+        "instructions": {
+          "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+          "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "在图书馆按纸条拿地图，再问出口。",
+            "en": "Taking maps according to a library notice, then asking about the exit."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "按纸条，我们要拿几张地图？",
+                "en": "According to the notice, how many maps should I take for us?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "一张。",
+                    "en": "One."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "两张。",
+                    "en": "Two."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "三张。",
+                    "en": "Three."
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "我和小林共用桌子，但纸条按人分地图，所以要拿两张。",
+                "en": "The narrator and Xiaolin share a table, but the notice allocates maps by person, so they need two."
+              },
+              "evidence_quote": "我和小林在图书馆共用一张桌子。服务台有三张地图，纸条写着“每人一张”。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 35
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "出口在哪边？",
+                "en": "On which side is the exit?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "左边。",
+                    "en": "On the left."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "右边。",
+                    "en": "On the right."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "服务台后面。",
+                    "en": "Behind the service desk."
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "门边的人指着右边的门。",
+                "en": "The person by the door points to the door on the right."
+              },
+              "evidence_quote": "门边有一个人，指着右边的门。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 48,
+                "end": 62
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "离开前，我把地图放在哪里？",
+                "en": "Where do I put the maps before leaving?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "桌子下面。",
+                    "en": "Under the table."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "门边。",
+                    "en": "By the door."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "服务台上。",
+                    "en": "On the service desk."
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "我把地图放回台上，这里的台指服务台。",
+                "en": "The narrator returns the maps to the desk; 台 here refers to the service desk."
+              },
+              "evidence_quote": "离开前，我把地图放回台上。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 62,
+                "end": 75
+              }
+            }
+          ],
+          "author_support_glosses": [
+            {
+              "surface": "阅读",
+              "gloss": "read"
+            },
+            {
+              "surface": "短文",
+              "gloss": "short passage"
+            },
+            {
+              "surface": "选择",
+              "gloss": "choose"
+            },
+            {
+              "surface": "答案",
+              "gloss": "answer"
+            },
+            {
+              "surface": "可",
+              "gloss": "may; it is possible to"
+            },
+            {
+              "surface": "查看",
+              "gloss": "consult"
+            },
+            {
+              "surface": "词语",
+              "gloss": "vocabulary"
+            },
+            {
+              "surface": "和",
+              "gloss": "and"
+            },
+            {
+              "surface": "语法",
+              "gloss": "grammar"
+            },
+            {
+              "surface": "提示",
+              "gloss": "help; tip"
+            },
+            {
+              "surface": "我",
+              "gloss": "I"
+            },
+            {
+              "surface": "在",
+              "gloss": "at; in"
+            },
+            {
+              "surface": "的",
+              "gloss": "links a description to the following noun"
+            },
+            {
+              "surface": "上",
+              "gloss": "on"
+            },
+            {
+              "surface": "旁边",
+              "gloss": "beside"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is; there are"
+            },
+            {
+              "surface": "一",
+              "gloss": "one"
+            },
+            {
+              "surface": "两",
+              "gloss": "two"
+            },
+            {
+              "surface": "三",
+              "gloss": "three"
+            },
+            {
+              "surface": "四",
+              "gloss": "four"
+            },
+            {
+              "surface": "六",
+              "gloss": "six"
+            },
+            {
+              "surface": "个",
+              "gloss": "general classifier following a number"
+            },
+            {
+              "surface": "我们",
+              "gloss": "we"
+            },
+            {
+              "surface": "把",
+              "gloss": "marks the object being handled"
+            },
+            {
+              "surface": "再",
+              "gloss": "then"
+            },
+            {
+              "surface": "前",
+              "gloss": "before"
+            },
+            {
+              "surface": "哪里",
+              "gloss": "where"
+            },
+            {
+              "surface": "什么",
+              "gloss": "what"
+            },
+            {
+              "surface": "几",
+              "gloss": "how many"
+            },
+            {
+              "surface": "按",
+              "gloss": "according to"
+            },
+            {
+              "surface": "先",
+              "gloss": "first"
+            },
+            {
+              "surface": "后",
+              "gloss": "after"
+            },
+            {
+              "surface": "说",
+              "gloss": "say"
+            },
+            {
+              "surface": "拿",
+              "gloss": "take"
+            },
+            {
+              "surface": "是",
+              "gloss": "is; are"
+            },
+            {
+              "surface": "都",
+              "gloss": "both; all"
+            },
+            {
+              "surface": "就",
+              "gloss": "then; as a result"
+            },
+            {
+              "surface": "下",
+              "gloss": "below"
+            },
+            {
+              "surface": "这",
+              "gloss": "this"
+            },
+            {
+              "surface": "每",
+              "gloss": "each"
+            },
+            {
+              "surface": "张",
+              "gloss": "classifier for maps, paper, and tables here"
+            },
+            {
+              "surface": "坐",
+              "gloss": "sit"
+            },
+            {
+              "surface": "共用",
+              "gloss": "share the use of"
+            },
+            {
+              "surface": "同",
+              "gloss": "same"
+            },
+            {
+              "surface": "只",
+              "gloss": "only"
+            },
+            {
+              "surface": "到",
+              "gloss": "arrive"
+            },
+            {
+              "surface": "没",
+              "gloss": "not; have not"
+            },
+            {
+              "surface": "还",
+              "gloss": "still; yet"
+            },
+            {
+              "surface": "一共",
+              "gloss": "in total"
+            },
+            {
+              "surface": "要",
+              "gloss": "need to"
+            },
+            {
+              "surface": "做",
+              "gloss": "do"
+            },
+            {
+              "surface": "哪",
+              "gloss": "which"
+            },
+            {
+              "surface": "也",
+              "gloss": "also"
+            },
+            {
+              "surface": "给",
+              "gloss": "for"
+            },
+            {
+              "surface": "准备",
+              "gloss": "prepare"
+            },
+            {
+              "surface": "下面",
+              "gloss": "below"
+            },
+            {
+              "surface": "时",
+              "gloss": "when"
+            },
+            {
+              "surface": "等",
+              "gloss": "wait"
+            },
+            {
+              "surface": "不",
+              "gloss": "not"
+            },
+            {
+              "surface": "图书馆",
+              "gloss": "library"
+            },
+            {
+              "surface": "桌子",
+              "gloss": "table"
+            },
+            {
+              "surface": "服务台",
+              "gloss": "service desk"
+            },
+            {
+              "surface": "地图",
+              "gloss": "map"
+            },
+            {
+              "surface": "纸条",
+              "gloss": "note; notice"
+            },
+            {
+              "surface": "写",
+              "gloss": "write"
+            },
+            {
+              "surface": "着",
+              "gloss": "marks a continuing state or action"
+            },
+            {
+              "surface": "问",
+              "gloss": "ask"
+            },
+            {
+              "surface": "出口",
+              "gloss": "exit"
+            },
+            {
+              "surface": "门边",
+              "gloss": "by the door"
+            },
+            {
+              "surface": "指",
+              "gloss": "point to"
+            },
+            {
+              "surface": "右边",
+              "gloss": "right-hand side"
+            },
+            {
+              "surface": "左边",
+              "gloss": "left-hand side"
+            },
+            {
+              "surface": "门",
+              "gloss": "door"
+            },
+            {
+              "surface": "离开",
+              "gloss": "leave"
+            },
+            {
+              "surface": "放回",
+              "gloss": "put back"
+            },
+            {
+              "surface": "台",
+              "gloss": "service desk in this passage"
+            },
+            {
+              "surface": "但",
+              "gloss": "but"
+            },
+            {
+              "surface": "分",
+              "gloss": "distribute"
+            },
+            {
+              "surface": "所以",
+              "gloss": "so"
+            },
+            {
+              "surface": "这里",
+              "gloss": "here"
+            },
+            {
+              "surface": "后面",
+              "gloss": "behind"
+            },
+            {
+              "surface": "边",
+              "gloss": "side"
+            },
+            {
+              "surface": "哪边",
+              "gloss": "which side"
+            },
+            {
+              "surface": "什么时候",
+              "gloss": "when"
+            },
+            {
+              "surface": "地",
+              "gloss": "links a manner to an action"
+            },
+            {
+              "surface": "放",
+              "gloss": "put"
+            }
+          ],
+          "named_entities": [
+            {
+              "surface": "小林",
+              "gloss": "Xiaolin; a fictional person"
+            }
+          ],
+          "difficulty_declared": "scaffolded beginner; contextual vocabulary and grammar support covers passage, instructions, scenario, questions, alternatives and explanations; no mastery presumed",
+          "target_dependence_rationale": {
+            "q1": "The notice supplies the only allocation unit: 每 + 人. There are two named visitors, one shared table, and three maps in stock. The intended human unit yields two; the plausible table and stock interpretations yield one and three. Non-target glosses explain 每 and numbers without translating the assessed 人. Removing 人 leaves the unit unresolved; no standing/badge cue decides it."
+          },
+          "support_policy": "All author_support_glosses are editorial contextual learner scaffolds, not dictionary quotations or source-backed usage claims. Source_refs supports only the frozen target meaning. Select these concise contextual meanings after assembly; do not retain unrelated dictionary senses or attach their rows as support. 人 remains the assessed target, with no answer-revealing whole-phrase translation. Foundation membership does not imply mastery."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "numeral + 个 + 人; 每 + noun + 一张",
+            "explanation": "一 means one; 个 is the counting classifier in 一个人. Every numeral + 个 + noun phrase counts referents. 每 means each, and 一张 is one map in the notice; identify the allocation noun yourself. A noun after a quantity can be omitted when the map referent is clear.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "共用一张桌子 / 在… / 的 / …上、下面、旁边",
+            "explanation": "共用 means share; 在 introduces location; 的 attaches a description; 上, 下面 and 旁边 indicate on, below and beside. 台 refers back to 服务台 here.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "写着 / 指着 / 把…放回",
+            "explanation": "着 presents an ongoing state/action. 把 identifies the maps being moved; 放回 means put them back.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "按… / 给… / 再… / 离开前",
+            "explanation": "按 introduces the rule followed; 给 introduces the recipients; 再 means then; an event plus 前 means before it.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "几张 / 哪边 / 哪里 / 什么",
+            "explanation": "几 asks how many before a classifier; 哪边 asks which side; 哪里 asks where; 什么 asks what. The question word stays in the position occupied by the missing information.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "但…所以… / 这里的…指…",
+            "explanation": "但 marks contrast and 所以 marks its result. 这里的…指… explains what a word refers to in this context.",
+            "scaffold_status": "explicitly_scaffolded"
+          }
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-reading-004@2",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "repair_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+        },
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "一个人",
+            "occurrence": 1,
+            "pieces": [
+              "一",
+              "个",
+              "人"
+            ],
+            "reason": "Literal counted noun phrase in this field, not the lexicalized alone expression; one is the numeral and 个 the classifier.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "每人",
+            "occurrence": 1,
+            "pieces": [
+              "每",
+              "人"
+            ],
+            "reason": "Distributive 每 modifies the free noun 人; this is the assessed allocation unit, not an unanalyzed phrase gloss.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "台上",
+            "occurrence": 1,
+            "pieces": [
+              "台",
+              "上"
+            ],
+            "reason": "Compositional service-desk location: 台 refers back to 服务台; this is not the dictionary on-stage sense.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "写着",
+            "occurrence": 1,
+            "pieces": [
+              "写",
+              "着"
+            ],
+            "reason": "写 plus state marker 着 describes writing remaining on a note/form.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "指着",
+            "occurrence": 1,
+            "pieces": [
+              "指",
+              "着"
+            ],
+            "reason": "指 plus 着 marks ongoing pointing.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "一张",
+            "occurrence": 1,
+            "pieces": [
+              "一",
+              "张"
+            ],
+            "reason": "Numeral plus classifier for a table/map here.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "一张",
+            "occurrence": 2,
+            "pieces": [
+              "一",
+              "张"
+            ],
+            "reason": "Numeral plus classifier for a table/map here.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "三张",
+            "occurrence": 1,
+            "pieces": [
+              "三",
+              "张"
+            ],
+            "reason": "Numeral plus map classifier.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "prompt",
+              "zh"
+            ],
+            "surface": "几张",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "张"
+            ],
+            "reason": "Interrogative quantity plus map classifier.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "按人",
+            "occurrence": 1,
+            "pieces": [
+              "按",
+              "人"
+            ],
+            "reason": "按 introduces the distribution unit; 人 is a free noun, not part of a compound.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "两张",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "张"
+            ],
+            "reason": "Numeral plus map classifier.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "options",
+              0,
+              "text",
+              "zh"
+            ],
+            "surface": "一张",
+            "occurrence": 1,
+            "pieces": [
+              "一",
+              "张"
+            ],
+            "reason": "Numeral plus classifier for a table/map here.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "options",
+              1,
+              "text",
+              "zh"
+            ],
+            "surface": "两张",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "张"
+            ],
+            "reason": "Numeral plus map classifier.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "options",
+              2,
+              "text",
+              "zh"
+            ],
+            "surface": "三张",
+            "occurrence": 1,
+            "pieces": [
+              "三",
+              "张"
+            ],
+            "reason": "Numeral plus map classifier.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              1,
+              "explanation",
+              "zh"
+            ],
+            "surface": "指着",
+            "occurrence": 1,
+            "pieces": [
+              "指",
+              "着"
+            ],
+            "reason": "指 plus 着 marks ongoing pointing.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "explanation",
+              "zh"
+            ],
+            "surface": "台上",
+            "occurrence": 1,
+            "pieces": [
+              "台",
+              "上"
+            ],
+            "reason": "Compositional service-desk location: 台 refers back to 服务台; this is not the dictionary on-stage sense.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              2,
+              "options",
+              2,
+              "text",
+              "zh"
+            ],
+            "surface": "台上",
+            "occurrence": 1,
+            "pieces": [
+              "台",
+              "上"
+            ],
+            "reason": "Compositional service-desk location: 台 refers back to 服务台; this is not the dictionary on-stage sense.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-004"
+          },
+          {
+            "field_path": [
+              "instructions",
+              "zh"
+            ],
+            "surface": "可查看",
+            "occurrence": 1,
+            "pieces": [
+              "可",
+              "查看"
+            ],
+            "reason": "Modal 可 plus consult 查看; prevent an unrelated dictionary boundary from crossing the verb.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; COMMON-gloss-selection"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "explanation",
+              "zh"
+            ],
+            "surface": "分地图",
+            "occurrence": 1,
+            "pieces": [
+              "分",
+              "地图"
+            ],
+            "reason": "Distribute maps, not distribute land plus picture.",
+            "review_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+          }
+        ]
+      },
+      "content_sha256": "84e7f299b6f5aa15aadf11cc54f32bd14a639cf939bd02910507dd27d5ae7ee4",
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "一",
+          "e000051",
+          null
+        ],
+        [
+          "三",
+          "e000105",
+          null
+        ],
+        [
+          "上",
+          "e000024",
+          null
+        ],
+        [
+          "下面",
+          "e001578",
+          null
+        ],
+        [
+          "两",
+          "e000226",
+          null
+        ],
+        [
+          "个",
+          "e000039",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "但",
+          "e000043",
+          null
+        ],
+        [
+          "共用",
+          null,
+          "share the use of"
+        ],
+        [
+          "再",
+          "e000127",
+          null
+        ],
+        [
+          "写",
+          "e000285",
+          null
+        ],
+        [
+          "几",
+          "e001011",
+          null
+        ],
+        [
+          "出口",
+          "e001342",
+          null
+        ],
+        [
+          "分",
+          "e000294",
+          null
+        ],
+        [
+          "前",
+          "e000119",
+          null
+        ],
+        [
+          "可",
+          "e000106",
+          null
+        ],
+        [
+          "台",
+          "e000491",
+          null
+        ],
+        [
+          "右边",
+          "e006835",
+          null
+        ],
+        [
+          "后面",
+          "e001650",
+          null
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "哪边",
+          null,
+          "which side"
+        ],
+        [
+          "哪里",
+          "e000381",
+          null
+        ],
+        [
+          "图书馆",
+          "e002465",
+          null
+        ],
+        [
+          "在",
+          "e000007",
+          null
+        ],
+        [
+          "地图",
+          "e001747",
+          null
+        ],
+        [
+          "小林",
+          null,
+          "Xiaolin; a fictional person"
+        ],
+        [
+          "左边",
+          "e006740",
+          null
+        ],
+        [
+          "张",
+          "e000807",
+          null
+        ],
+        [
+          "我",
+          "e000001",
+          null
+        ],
+        [
+          "我们",
+          "e000027",
+          null
+        ],
+        [
+          "所以",
+          "e000169",
+          null
+        ],
+        [
+          "把",
+          "e000066",
+          null
+        ],
+        [
+          "拿",
+          "e000470",
+          null
+        ],
+        [
+          "指",
+          "e000575",
+          null
+        ],
+        [
+          "按",
+          "e000705",
+          null
+        ],
+        [
+          "提示",
+          null,
+          "help; tip"
+        ],
+        [
+          "放回",
+          null,
+          "put back"
+        ],
+        [
+          "放在",
+          null,
+          "place at; place on"
+        ],
+        [
+          "有",
+          "e000010",
+          null
+        ],
+        [
+          "服务",
+          "e000229",
+          null
+        ],
+        [
+          "服务台",
+          null,
+          "service desk"
+        ],
+        [
+          "查看",
+          "e002852",
+          null
+        ],
+        [
+          "桌子",
+          "e006665",
+          null
+        ],
+        [
+          "每",
+          "e000391",
+          null
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "着",
+          "e000060",
+          null
+        ],
+        [
+          "短文",
+          null,
+          "short passage"
+        ],
+        [
+          "离开",
+          "e000554",
+          null
+        ],
+        [
+          "答案",
+          "e001866",
+          null
+        ],
+        [
+          "纸条",
+          null,
+          "note; notice"
+        ],
+        [
+          "要",
+          "e000030",
+          null
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "语法",
+          null,
+          "grammar"
+        ],
+        [
+          "这里",
+          "e000232",
+          null
+        ],
+        [
+          "选择",
+          "e000327",
+          null
+        ],
+        [
+          "门",
+          "e000768",
+          null
+        ],
+        [
+          "门边",
+          null,
+          "by the door"
+        ],
+        [
+          "问",
+          "e000273",
+          null
+        ],
+        [
+          "阅读",
+          "e000798",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          [
+            "我",
+            "和",
+            "小林",
+            "在",
+            "图书馆",
+            "共用",
+            "一",
+            "张",
+            "桌子",
+            "。",
+            "服务台",
+            "有",
+            "三",
+            "张",
+            "地图",
+            "，",
+            "纸条",
+            "写",
+            "着",
+            "“",
+            "每",
+            "人",
+            "一",
+            "张",
+            "”",
+            "。",
+            "我",
+            "按",
+            "纸条",
+            "拿",
+            "地图",
+            "，",
+            "再",
+            "问",
+            "出口",
+            "。",
+            "门边",
+            "有",
+            "一",
+            "个",
+            "人",
+            "，",
+            "指",
+            "着",
+            "右边",
+            "的",
+            "门",
+            "。",
+            "离开",
+            "前",
+            "，",
+            "我",
+            "把",
+            "地图",
+            "放回",
+            "台",
+            "上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "阅读",
+            "短文",
+            "，",
+            "选择",
+            "答案",
+            "。",
+            "可",
+            "查看",
+            "词语",
+            "和",
+            "语法",
+            "提示",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "在",
+            "图书馆",
+            "按",
+            "纸条",
+            "拿",
+            "地图",
+            "，",
+            "再",
+            "问",
+            "出口",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          [
+            "按",
+            "纸条",
+            "，",
+            "我们",
+            "要",
+            "拿",
+            "几",
+            "张",
+            "地图",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "一",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "两",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "三",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          [
+            "我",
+            "和",
+            "小林",
+            "共用",
+            "桌子",
+            "，",
+            "但",
+            "纸条",
+            "按",
+            "人",
+            "分",
+            "地图",
+            "，",
+            "所以",
+            "要",
+            "拿",
+            "两",
+            "张",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          [
+            "出口",
+            "在",
+            "哪边",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "左边",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "右边",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "服务台",
+            "后面",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          [
+            "门边",
+            "的",
+            "人",
+            "指",
+            "着",
+            "右边",
+            "的",
+            "门",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          [
+            "离开",
+            "前",
+            "，",
+            "我",
+            "把",
+            "地图",
+            "放在",
+            "哪里",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "桌子",
+            "下面",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "门边",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "服务",
+            "台",
+            "上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          [
+            "我",
+            "把",
+            "地图",
+            "放回",
+            "台",
+            "上",
+            "，",
+            "这里",
+            "的",
+            "台",
+            "指",
+            "服务台",
+            "。"
+          ]
+        ]
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000012-reading-006",
+        "revision": 3,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009"
+        ],
+        "content_family_id": "f-000012-reading-006",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "动物医院等候区里，小林在窗边的椅子上，小猫在门边的垫子上，都闭着眼睛休息。手机在窗边，电视在门边。我先关掉休息的人旁边的声音，再拿起杂志。叫号声响起时，我合上杂志。",
+        "instructions": {
+          "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+          "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "在动物医院等候区安静地看杂志。",
+            "en": "Reading a magazine quietly in a veterinary hospital waiting area."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "我先关掉什么的声音？",
+                "en": "What do I mute first?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "电视。",
+                    "en": "The television."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "手机和电视。",
+                    "en": "The phone and the television."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "手机。",
+                    "en": "The phone."
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "小林在窗边休息，手机也在窗边；小猫在门边。所以我先关掉手机的声音。",
+                "en": "Xiaolin rests by the window, where the phone is; the kitten is by the door. So the narrator mutes the phone first."
+              },
+              "evidence_quote": "动物医院等候区里，小林在窗边的椅子上，小猫在门边的垫子上，都闭着眼睛休息。手机在窗边，电视在门边。我先关掉休息的人旁边的声音，再拿起杂志。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 69
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "小猫在哪里休息？",
+                "en": "Where is the kitten resting?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "门边的垫子上。",
+                    "en": "On the mat by the door."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "窗边的椅子上。",
+                    "en": "On the chair by the window."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "门边的椅子上。",
+                    "en": "On the chair by the door."
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "小猫在门边的垫子上。",
+                "en": "The kitten is on the mat by the door."
+              },
+              "evidence_quote": "小猫在门边的垫子上，都闭着眼睛休息。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 19,
+                "end": 37
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "我什么时候合上杂志？",
+                "en": "When do I close the magazine?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "关掉手机的声音时。",
+                    "en": "When I mute the phone."
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "拿起杂志时。",
+                    "en": "When I pick up the magazine."
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "叫号声响起时。",
+                    "en": "When the number announcement sounds."
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "叫号声响起时，我合上杂志。",
+                "en": "The narrator closes the magazine when the number announcement sounds."
+              },
+              "evidence_quote": "叫号声响起时，我合上杂志。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 69,
+                "end": 82
+              }
+            }
+          ],
+          "author_support_glosses": [
+            {
+              "surface": "阅读",
+              "gloss": "read"
+            },
+            {
+              "surface": "短文",
+              "gloss": "short passage"
+            },
+            {
+              "surface": "选择",
+              "gloss": "choose"
+            },
+            {
+              "surface": "答案",
+              "gloss": "answer"
+            },
+            {
+              "surface": "可",
+              "gloss": "may; it is possible to"
+            },
+            {
+              "surface": "查看",
+              "gloss": "consult"
+            },
+            {
+              "surface": "词语",
+              "gloss": "vocabulary"
+            },
+            {
+              "surface": "和",
+              "gloss": "and"
+            },
+            {
+              "surface": "语法",
+              "gloss": "grammar"
+            },
+            {
+              "surface": "提示",
+              "gloss": "help; tip"
+            },
+            {
+              "surface": "我",
+              "gloss": "I"
+            },
+            {
+              "surface": "在",
+              "gloss": "at; in"
+            },
+            {
+              "surface": "的",
+              "gloss": "links a description to the following noun"
+            },
+            {
+              "surface": "上",
+              "gloss": "on"
+            },
+            {
+              "surface": "旁边",
+              "gloss": "beside"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is; there are"
+            },
+            {
+              "surface": "一",
+              "gloss": "one"
+            },
+            {
+              "surface": "两",
+              "gloss": "two"
+            },
+            {
+              "surface": "三",
+              "gloss": "three"
+            },
+            {
+              "surface": "四",
+              "gloss": "four"
+            },
+            {
+              "surface": "六",
+              "gloss": "six"
+            },
+            {
+              "surface": "个",
+              "gloss": "general classifier following a number"
+            },
+            {
+              "surface": "我们",
+              "gloss": "we"
+            },
+            {
+              "surface": "把",
+              "gloss": "marks the object being handled"
+            },
+            {
+              "surface": "再",
+              "gloss": "then"
+            },
+            {
+              "surface": "前",
+              "gloss": "before"
+            },
+            {
+              "surface": "哪里",
+              "gloss": "where"
+            },
+            {
+              "surface": "什么",
+              "gloss": "what"
+            },
+            {
+              "surface": "几",
+              "gloss": "how many"
+            },
+            {
+              "surface": "按",
+              "gloss": "according to"
+            },
+            {
+              "surface": "先",
+              "gloss": "first"
+            },
+            {
+              "surface": "后",
+              "gloss": "after"
+            },
+            {
+              "surface": "说",
+              "gloss": "say"
+            },
+            {
+              "surface": "拿",
+              "gloss": "take"
+            },
+            {
+              "surface": "是",
+              "gloss": "is; are"
+            },
+            {
+              "surface": "都",
+              "gloss": "both; all"
+            },
+            {
+              "surface": "就",
+              "gloss": "then; as a result"
+            },
+            {
+              "surface": "下",
+              "gloss": "below"
+            },
+            {
+              "surface": "这",
+              "gloss": "this"
+            },
+            {
+              "surface": "每",
+              "gloss": "each"
+            },
+            {
+              "surface": "张",
+              "gloss": "classifier for maps, paper, and tables here"
+            },
+            {
+              "surface": "坐",
+              "gloss": "sit"
+            },
+            {
+              "surface": "共用",
+              "gloss": "share the use of"
+            },
+            {
+              "surface": "同",
+              "gloss": "same"
+            },
+            {
+              "surface": "只",
+              "gloss": "only"
+            },
+            {
+              "surface": "到",
+              "gloss": "arrive"
+            },
+            {
+              "surface": "没",
+              "gloss": "not; have not"
+            },
+            {
+              "surface": "还",
+              "gloss": "still; yet"
+            },
+            {
+              "surface": "一共",
+              "gloss": "in total"
+            },
+            {
+              "surface": "要",
+              "gloss": "need to"
+            },
+            {
+              "surface": "做",
+              "gloss": "do"
+            },
+            {
+              "surface": "哪",
+              "gloss": "which"
+            },
+            {
+              "surface": "也",
+              "gloss": "also"
+            },
+            {
+              "surface": "给",
+              "gloss": "for"
+            },
+            {
+              "surface": "准备",
+              "gloss": "prepare"
+            },
+            {
+              "surface": "下面",
+              "gloss": "below"
+            },
+            {
+              "surface": "时",
+              "gloss": "when"
+            },
+            {
+              "surface": "等",
+              "gloss": "wait"
+            },
+            {
+              "surface": "不",
+              "gloss": "not"
+            },
+            {
+              "surface": "医院",
+              "gloss": "hospital"
+            },
+            {
+              "surface": "等候区",
+              "gloss": "waiting area"
+            },
+            {
+              "surface": "里",
+              "gloss": "inside"
+            },
+            {
+              "surface": "小猫",
+              "gloss": "kitten"
+            },
+            {
+              "surface": "窗边",
+              "gloss": "by the window"
+            },
+            {
+              "surface": "门边",
+              "gloss": "by the door"
+            },
+            {
+              "surface": "椅子",
+              "gloss": "chair"
+            },
+            {
+              "surface": "垫子",
+              "gloss": "mat"
+            },
+            {
+              "surface": "闭",
+              "gloss": "close (eyes)"
+            },
+            {
+              "surface": "着",
+              "gloss": "marks an ongoing state"
+            },
+            {
+              "surface": "眼睛",
+              "gloss": "eyes"
+            },
+            {
+              "surface": "休息",
+              "gloss": "rest"
+            },
+            {
+              "surface": "手机",
+              "gloss": "mobile phone"
+            },
+            {
+              "surface": "电视",
+              "gloss": "television"
+            },
+            {
+              "surface": "关掉",
+              "gloss": "switch off; mute the sound here"
+            },
+            {
+              "surface": "声音",
+              "gloss": "sound"
+            },
+            {
+              "surface": "拿起",
+              "gloss": "pick up"
+            },
+            {
+              "surface": "杂志",
+              "gloss": "magazine"
+            },
+            {
+              "surface": "叫号声",
+              "gloss": "sound of a number announcement"
+            },
+            {
+              "surface": "响起",
+              "gloss": "sound; ring out"
+            },
+            {
+              "surface": "合上",
+              "gloss": "close (a magazine)"
+            },
+            {
+              "surface": "所以",
+              "gloss": "so"
+            },
+            {
+              "surface": "时候",
+              "gloss": "time; moment"
+            },
+            {
+              "surface": "安静",
+              "gloss": "quiet"
+            },
+            {
+              "surface": "地",
+              "gloss": "links a manner to an action"
+            },
+            {
+              "surface": "看",
+              "gloss": "read in the scenario"
+            },
+            {
+              "surface": "哪边",
+              "gloss": "which side"
+            },
+            {
+              "surface": "什么时候",
+              "gloss": "when"
+            },
+            {
+              "surface": "这里",
+              "gloss": "here"
+            },
+            {
+              "surface": "动物医院",
+              "gloss": "veterinary hospital"
+            },
+            {
+              "surface": "动物",
+              "gloss": "animal"
+            }
+          ],
+          "named_entities": [
+            {
+              "surface": "小林",
+              "gloss": "Xiaolin; a fictional person"
+            }
+          ],
+          "difficulty_declared": "scaffolded beginner; contextual vocabulary and grammar support covers passage, instructions, scenario, questions, alternatives and explanations; no mastery presumed",
+          "target_dependence_rationale": {
+            "q1": "Both Xiaolin and a kitten are explicitly resting with closed eyes, and both nearby devices can make noise. Only 人 selects the human among those resting; this identifies the window and thus the phone. No waking verb eliminates the kitten, no answer says human rather than object, and the phone is not named in the muting clause. Masking 人 leaves phone versus television unresolved. The other questions are general location/time comprehension."
+          },
+          "support_policy": "All author_support_glosses are editorial contextual learner scaffolds, not dictionary quotations or source-backed usage claims. Source_refs supports only the frozen target meaning. Select these concise contextual meanings after assembly; do not retain unrelated dictionary senses or attach their rows as support. 人 remains the assessed target, with no answer-revealing whole-phrase translation. Foundation membership does not imply mastery."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "在…里 / 在…上 / …边 / 的",
+            "explanation": "在 introduces location; 里 means inside, 上 means on, and 边 means by the side of. 的 attaches the location or action description to the following noun.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "都闭着眼睛休息 / 休息的…旁边的声音",
+            "explanation": "都 applies to both named referents. 着 marks closed eyes as an ongoing state while resting. A verb phrase + 的 modifies its following noun; noun + 旁边 + 的 + 声音 means the sound beside that referent. Decide the target noun yourself.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "先…再… / 关掉…的声音 / 拿起 / 合上",
+            "explanation": "先…再… orders actions; 关掉…的声音 means mute the sound of a device here. 掉 marks switching off, 起 marks picking up, and 上 in 合上 forms the verb close.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "…时 / 什么时候 / 哪里 / 什么",
+            "explanation": "An event plus 时 means when that event happens. 什么时候 asks when; 哪里 asks where; 什么 asks what. Question words occupy the missing information position.",
+            "scaffold_status": "explicitly_scaffolded"
+          },
+          {
+            "construction": "所以 / 也 / 地",
+            "explanation": "所以 introduces the resulting conclusion; 也 means also. 地 links a manner description to an action in the scenario.",
+            "scaffold_status": "explicitly_scaffolded"
+          }
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-reading-006@2",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "repair_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+        },
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "闭着",
+            "occurrence": 1,
+            "pieces": [
+              "闭",
+              "着"
+            ],
+            "reason": "闭 describes closed eyes and 着 marks an ongoing state.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-006"
+          },
+          {
+            "field_path": [
+              "text"
+            ],
+            "surface": "人旁边",
+            "occurrence": 1,
+            "pieces": [
+              "人",
+              "旁边"
+            ],
+            "reason": "The free human noun is followed by the place word beside; preserve the assessed human referent.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; staging/REVIEW-AUTH-e000012-reading-001/review.json#a-000012-reading-006"
+          },
+          {
+            "field_path": [
+              "instructions",
+              "zh"
+            ],
+            "surface": "可查看",
+            "occurrence": 1,
+            "pieces": [
+              "可",
+              "查看"
+            ],
+            "reason": "Modal 可 plus consult 查看; prevent an unrelated dictionary boundary from crossing the verb.",
+            "review_reference": "staging/REPAIR-e000012-reading-004/repair-checks.json#contextual-decisions; COMMON-gloss-selection"
+          },
+          {
+            "field_path": [
+              "payload",
+              "questions",
+              0,
+              "prompt",
+              "zh"
+            ],
+            "surface": "什么的",
+            "occurrence": 1,
+            "pieces": [
+              "什么",
+              "的"
+            ],
+            "reason": "Interrogative what followed by modifier linker, not and so on.",
+            "review_reference": "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json"
+          }
+        ]
+      },
+      "content_sha256": "61b3428e91e413d89989a56a507be20fe7f751f9d27f6d294899089c52aae8cd",
+      "lexical_bindings": [
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "上",
+          "e000024",
+          null
+        ],
+        [
+          "也",
+          "e000013",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "什么",
+          "e000045",
+          null
+        ],
+        [
+          "什么时候",
+          null,
+          "when"
+        ],
+        [
+          "休息",
+          "e002148",
+          null
+        ],
+        [
+          "先",
+          "e000488",
+          null
+        ],
+        [
+          "关掉",
+          null,
+          "switch off; mute the sound here"
+        ],
+        [
+          "再",
+          "e000127",
+          null
+        ],
+        [
+          "动物医院",
+          null,
+          "veterinary hospital"
+        ],
+        [
+          "叫号声",
+          null,
+          "sound of a number announcement"
+        ],
+        [
+          "可",
+          "e000106",
+          null
+        ],
+        [
+          "合上",
+          null,
+          "close (a magazine)"
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "响起",
+          null,
+          "sound; ring out"
+        ],
+        [
+          "哪里",
+          "e000381",
+          null
+        ],
+        [
+          "在",
+          "e000007",
+          null
+        ],
+        [
+          "地",
+          "e000082",
+          null
+        ],
+        [
+          "垫子",
+          null,
+          "mat"
+        ],
+        [
+          "声音",
+          "e000700",
+          null
+        ],
+        [
+          "安静",
+          "e003982",
+          null
+        ],
+        [
+          "小林",
+          null,
+          "Xiaolin; a fictional person"
+        ],
+        [
+          "小猫",
+          null,
+          "kitten"
+        ],
+        [
+          "我",
+          "e000001",
+          null
+        ],
+        [
+          "所以",
+          "e000169",
+          null
+        ],
+        [
+          "手机",
+          "e000468",
+          null
+        ],
+        [
+          "拿起",
+          null,
+          "pick up"
+        ],
+        [
+          "提示",
+          null,
+          "help; tip"
+        ],
+        [
+          "旁边",
+          "e002346",
+          null
+        ],
+        [
+          "时",
+          "e000064",
+          null
+        ],
+        [
+          "杂志",
+          "e001277",
+          null
+        ],
+        [
+          "查看",
+          "e002852",
+          null
+        ],
+        [
+          "椅子",
+          "e006766",
+          null
+        ],
+        [
+          "电视",
+          "e000689",
+          null
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "看",
+          "e000068",
+          null
+        ],
+        [
+          "眼睛",
+          "e001414",
+          null
+        ],
+        [
+          "着",
+          "e000060",
+          null
+        ],
+        [
+          "短文",
+          null,
+          "short passage"
+        ],
+        [
+          "窗边",
+          null,
+          "by the window"
+        ],
+        [
+          "等候区",
+          null,
+          "waiting area"
+        ],
+        [
+          "答案",
+          "e001866",
+          null
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "语法",
+          null,
+          "grammar"
+        ],
+        [
+          "选择",
+          "e000327",
+          null
+        ],
+        [
+          "都",
+          "e000022",
+          null
+        ],
+        [
+          "里",
+          "e000079",
+          null
+        ],
+        [
+          "门边",
+          null,
+          "by the door"
+        ],
+        [
+          "闭",
+          null,
+          "close (eyes)"
+        ],
+        [
+          "阅读",
+          "e000798",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "；",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          [
+            "动物医院",
+            "等候区",
+            "里",
+            "，",
+            "小林",
+            "在",
+            "窗边",
+            "的",
+            "椅子",
+            "上",
+            "，",
+            "小猫",
+            "在",
+            "门边",
+            "的",
+            "垫子",
+            "上",
+            "，",
+            "都",
+            "闭",
+            "着",
+            "眼睛",
+            "休息",
+            "。",
+            "手机",
+            "在",
+            "窗边",
+            "，",
+            "电视",
+            "在",
+            "门边",
+            "。",
+            "我",
+            "先",
+            "关掉",
+            "休息",
+            "的",
+            "人",
+            "旁边",
+            "的",
+            "声音",
+            "，",
+            "再",
+            "拿起",
+            "杂志",
+            "。",
+            "叫号声",
+            "响起",
+            "时",
+            "，",
+            "我",
+            "合上",
+            "杂志",
+            "。"
+          ]
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "阅读",
+            "短文",
+            "，",
+            "选择",
+            "答案",
+            "。",
+            "可",
+            "查看",
+            "词语",
+            "和",
+            "语法",
+            "提示",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "在",
+            "动物医院",
+            "等候区",
+            "安静",
+            "地",
+            "看",
+            "杂志",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          [
+            "我",
+            "先",
+            "关掉",
+            "什么",
+            "的",
+            "声音",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "电视",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "手机",
+            "和",
+            "电视",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "手机",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          [
+            "小林",
+            "在",
+            "窗边",
+            "休息",
+            "，",
+            "手机",
+            "也",
+            "在",
+            "窗边",
+            "；",
+            "小猫",
+            "在",
+            "门边",
+            "。",
+            "所以",
+            "我",
+            "先",
+            "关掉",
+            "手机",
+            "的",
+            "声音",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          [
+            "小猫",
+            "在",
+            "哪里",
+            "休息",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "门边",
+            "的",
+            "垫子",
+            "上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "窗边",
+            "的",
+            "椅子",
+            "上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "门边",
+            "的",
+            "椅子",
+            "上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          [
+            "小猫",
+            "在",
+            "门边",
+            "的",
+            "垫子",
+            "上",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          [
+            "我",
+            "什么时候",
+            "合上",
+            "杂志",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          [
+            "关掉",
+            "手机",
+            "的",
+            "声音",
+            "时",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          [
+            "拿起",
+            "杂志",
+            "时",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          [
+            "叫号声",
+            "响起",
+            "时",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          [
+            "叫号声",
+            "响起",
+            "时",
+            "，",
+            "我",
+            "合上",
+            "杂志",
+            "。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

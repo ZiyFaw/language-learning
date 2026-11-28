@@ -1,0 +1,95 @@
+{
+  "job_id": "REVIEW-WE-READING-002",
+  "worker_identity": "/root/review_we_reading_002",
+  "blind_input_sha256": "9191ba6d233827134be0b1fcf98d1102bb804da775b769f5f3fb9f8daf0a4026",
+  "assets": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "input_revision": 2,
+      "input_content_sha256": "f98d1c9a39b2a5baf05a05edbafeb5ac57a6f851bcd202785363c8bd83a8c8ec",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "Mei identifies herself as the note writer (我是梅), then says 我们上午检查打印机. 我们 includes the speaker and at least one other person, so Mei and another person check the printer. This question depends on understanding the target pronoun; the note does not establish whether An is included."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "请先用旁边的小机器 explicitly asks the recipient to use the small machine beside it first. This is passage comprehension independent of the meaning of 我们."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "样纸放在蓝色盒子里 explicitly locates the sample sheets in the blue box. This is passage comprehension independent of the meaning of 我们."
+        }
+      ],
+      "concerns": []
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "input_revision": 2,
+      "input_content_sha256": "ac96e87a97b5dc45681de734f66f36554dbcf49ce38220327bfc83ae6ba9c1a4",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "Yu identifies himself as the note writer (我是宇), then says 记者下午采访我们. The object 我们 includes Yu and at least one other person. This question depends on the target pronoun; neither Lin nor Chen is necessarily included."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "陈在门口登记 gives the entrance as the registration location. B is uniquely supported regardless of whether Chen is registering himself or handling registration. This location question does not depend on 我们."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "活动结束后，照片贴在公告栏上 states that photographs are posted on the noticeboard after the event; the schedule and map are on the table. This question does not depend on 我们."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-002-q2-role",
+          "severity": "minor",
+          "affected_ids": [
+            "a-000027-reading-002:q2"
+          ],
+          "evidence": "Passage: 陈在门口登记. English question: Where does Chen handle registration today?",
+          "next_action": "In Phase B check the intended bilingual reading: the Mandarin can mean Chen registers at the entrance, while the English question specifically makes Chen a registration worker. Use a role-neutral English question or clarify Chen’s role if needed. The answer B remains unique."
+        },
+        {
+          "id": "A-002-timing",
+          "severity": "minor",
+          "affected_ids": [
+            "a-000027-reading-002"
+          ],
+          "evidence": "今天社区举办种子交换活动 ... 请明天带一个空袋子来装种子。",
+          "next_action": "In Phase B check whether the event continues tomorrow or seed collection occurs tomorrow. Consider making that timing explicit for independent use. This does not change any answer."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "input_revision": 2,
+      "input_content_sha256": "d334840bca13d765f5d5088cab862a30a7072c6a5425d8177097a645c4b647b9",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "Qiao identifies himself as the note writer (我是乔), then says 我们的行李在前台. The possessive 我们的 associates the luggage with a group including Qiao and at least one other person. This question depends on the target expression; Fang’s membership is not established."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "二楼的房间漏水 immediately precedes 老板准备给客人换房间 and supplies the reason: the second-floor room leaks. This causal comprehension question does not depend on 我们的."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "导游的地图在桌上 explicitly places the guide’s map on the table. This question does not depend on 我们的."
+        }
+      ],
+      "concerns": []
+    }
+  ]
+}

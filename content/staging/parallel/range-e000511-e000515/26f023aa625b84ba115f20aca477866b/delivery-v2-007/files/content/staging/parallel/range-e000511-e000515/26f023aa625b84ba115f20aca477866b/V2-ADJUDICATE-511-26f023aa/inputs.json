@@ -1,0 +1,860 @@
+{
+  "question": "Adjudicate disagreement: Does current original contract permit drafting 书 letter/document/write meanings in attested whole words with actual target-dependence review, or require a central morpheme contract before any authoring?",
+  "old_review_findings": [
+    {
+      "id": "R511512-BOUND-TARGET",
+      "severity": "major",
+      "affected_ids": [
+        "e000511",
+        "s000486",
+        "s000487",
+        "s000488",
+        "p000964",
+        "p000965",
+        "p000966"
+      ],
+      "affected_fields": [
+        "senses.jsonl:curriculum_status,readiness,pattern_ids",
+        "patterns.jsonl:construction,constraints",
+        "freeze-proposal.json:sense_inventory[e000511].ready_sense_ids,ready_pattern_ids,coverage_check"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000964 construction=\"书信 / 情书\"; constraints=\"Teach as attested lexical words.\"",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000965 construction=\"申请书 / 通知书 / 证书 / 协议书\"",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000966 construction=\"书写 + written content\"; constraints=\"Teach 书写 as an established verb meaning write.\"",
+        "schemas/contract.md:4,6,8,10; schemas/asset.schema.json:entry_id,sense_id,pattern_ids and tokens[].entry_id"
+      ],
+      "explanation": "The letter/document/write glosses and these Chinese/English morphological explanations are valid. However, the only proposed constructive routes teach distinct whole lexical words. Using or understanding 情书, 通知书 or 书写 does not by itself isolate knowledge of 书 as a bound element, and cannot automatically count as productive mastery of the single-entry target. Declaring morphology as unresolved grammar does not establish an assessment boundary. This is an unresolved objective/coverage issue, not a rejection or rarity claim about the source meanings. No lesson assets exist to demonstrate a target-dependent distinction.",
+      "proposed_repair": "Retain all three source-supported meanings and their common-compound editorial selection. Before freezing their assessed objectives, specify whether each objective assesses the meaning contribution of the bound element or assesses an independently identified whole word; supply allowed known/support material, token/entry boundaries, target-dependent evidence and enabled modalities. Coordinate any required companion-entry mapping or contract/coverage decision centrally. Keep these senses outside the frozen assessed subset until that plan receives independent review; do not suppress them to reduce work.",
+      "blocks": [
+        "whole-entry assessment freeze for e000511",
+        "automatic per-modality coverage credit for s000486/s000487/s000488"
+      ]
+    },
+    {
+      "id": "R511512-IDIOM-TARGET",
+      "severity": "major",
+      "affected_ids": [
+        "e000512",
+        "s000505",
+        "p001002"
+      ],
+      "affected_fields": [
+        "patterns.jsonl:p001002.construction,constraints",
+        "freeze-proposal.json:sense_inventory[e000512].ready_pattern_ids"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p001002 construction=\"反之亦然\"; constraints=\"Teach the whole phrase as vice versa with explicit support.\"",
+        "research/lexical/snapshots/cedict-20261103.txt.gz:18293 反之亦然 反之亦然 [fan3 zhi1 yi4 ran2] /vice versa/",
+        "research/lexical/snapshots/cedict-20261103.txt.gz:5541 亦 亦 [yi4] /also/"
+      ],
+      "explanation": "The phrase, pronunciation and English gloss are correct; the proposed restriction against productive generalization is sound. The whole-phrase meaning vice versa nevertheless introduces a separate lexical/idiomatic target. Phrase recognition with its meaning supplied does not independently demonstrate the additive meaning of 亦. It can be companion instruction, but is not accepted as an independently assessable target pattern for e000512 on this proposal.",
+      "proposed_repair": "Mark p001002 as companion/fixed-expression illustration excluded from target coverage, or propose and review an explicit bound-element objective and companion-word mapping. Continue draft planning for s000505 through p001001; this optional pattern does not block that accepted subset.",
+      "blocks": [
+        "coverage credit for p001002"
+      ],
+      "does_not_block": [
+        "s000505 via p001001"
+      ]
+    },
+    {
+      "id": "R511512-READING-BOUNDARY",
+      "severity": "minor",
+      "affected_ids": [
+        "s000485",
+        "p000963"
+      ],
+      "affected_fields": [
+        "patterns.jsonl:p000963.constraints,support_glosses"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000963 construction=\"看书 / 读书\"; constraints exclude importing study/attend-school as senses of 书",
+        "research/lexical/snapshots/cedict-20261103.txt.gz:78366,102540"
+      ],
+      "explanation": "看书 and literal 读书 are usable verb-object contexts for the book noun. The proposed warning about their study-related readings is correct. Whole-expression study/attend-school recognition alone would not assess the book sense; a full-expression support gloss must not answer the target question.",
+      "proposed_repair": "Retain p000963 for the literal book reading and enforce its existing restriction in each future family plan: support the non-target verb, isolate the book object in the assessment, and exclude idiomatic study/attend-school readings from s000485 coverage. No lexical-file repair is required for the limited draft acceptance.",
+      "blocks": []
+    },
+    {
+      "id": "R511512-SCAFFOLD",
+      "severity": "minor",
+      "affected_ids": [
+        "p000962",
+        "p001001"
+      ],
+      "affected_fields": [
+        "patterns.jsonl:unresolved_grammar,grammar_prerequisites,scaffold_status"
+      ],
+      "evidence": [
+        "manifests/foundation.json:grammar; rules",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000962.unresolved_grammar",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p001001.unresolved_grammar"
+      ],
+      "explanation": "Classifier distribution and additive-adverb placement are sound editorial proposals. Their explicit unresolved prerequisite declarations are honest and do not prevent lexical draft acceptance. A foundation ID or form is not learner mastery; the declarations must be resolved through explicit instruction/support before assessed practice.",
+      "proposed_repair": "Carry the declared numeral-classifier-noun and additive-scope prerequisites into the objective/family plan, with support that does not reveal assessed meaning. Retain 本 as the ordinary default and distinguish 册 volumes/booklets from 部 works in context.",
+      "blocks": []
+    },
+    {
+      "id": "R511512-PENDING-LIMITS",
+      "severity": "minor",
+      "affected_ids": [
+        "e000511",
+        "e000512",
+        "pr000247",
+        "pr000248",
+        "pr000257"
+      ],
+      "affected_fields": [
+        "lexicon.jsonl:proficiency_mapping,human_review",
+        "pronunciations.jsonl:contextual_pronunciation,audio_status,human_review"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl#pr000247,pr000248,pr000257",
+        "manifests/sources.json:cedict-20261103 limitations and three unmapped proficiency records"
+      ],
+      "explanation": "Citation shu1/Shu1 and yi4, diacritics and sense links are correct. Title capitalization distinguishes the source row, not a different sound. Contextual speech, audio, HSK/GF0025 mappings and human approval remain pending as accurately declared; these pending matters alone do not block the accepted lexical draft subset.",
+      "proposed_repair": "Preserve the three separate unresolved proficiency fields and pending human review. Obtain utterance-specific pronunciation review when spoken assets are later authorized; do not infer connected speech, source endorsement or publication approval from this lexical review.",
+      "blocks": []
+    }
+  ],
+  "new_review_findings": [
+    {
+      "id": "V2LEX511512-COMPOUND-ASSESSMENT",
+      "severity": "minor",
+      "status": "nonblocking_asset_authoring_constraint",
+      "affected_ids": [
+        "s000486",
+        "s000487",
+        "s000488",
+        "p000964",
+        "p000965",
+        "p000966"
+      ],
+      "fields": [
+        "patterns.jsonl:construction,constraints,support_glosses",
+        "future_assets:target_dependent,author_support_glosses,productive_elicitation"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000964: construction=\"书信 / 情书\"; constraints=\"Teach as attested lexical words.\"",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000965: construction=\"申请书 / 通知书 / 证书 / 协议书\"; arbitrary word formation expressly excluded",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p000966: construction=\"书写 + written content\"; bare conversational verb expressly excluded",
+        "schemas/contract.md:6,8,10; manifests/foundation.json:rules; current release content/production/author-policy-0.4.md:7,9"
+      ],
+      "explanation": "The meanings and existing constructions are valid and sufficient to freeze the common lexical objectives. The contract requires the selected meaning to matter in actual assets; it does not require every target form to be a free word or demand an independent morpheme-only test. Conversely, mere occurrence, copied production, full-compound answer glossing, or unrelated syntax questions cannot automatically establish target-dependent assessment. Approval concerns 书 in the named established-word contexts, not unrestricted novel compounds or broad morpheme mastery.",
+      "proposed_repair": "No semantic author repair is required. Carry the existing lexical boundaries into the frozen objective and family plan; support non-target components/grammar, distinguish teaching from assessed support, and independently review target-dependent questions or elicitation in actual assets. Do not copy whole-word English answers into assessed support or count incidental compound occurrences.",
+      "blocks": []
+    },
+    {
+      "id": "V2LEX511512-IDIOM-DISPOSITION",
+      "severity": "minor",
+      "status": "resolved_by_explicit_scope_exclusion",
+      "affected_ids": [
+        "p001002"
+      ],
+      "fields": [
+        "freeze-proposal.json:ready_pattern_ids",
+        "patterns.jsonl:p001002"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl#p001002: construction=\"反之亦然\"; constraints=\"Teach the whole phrase as vice versa with explicit support.\"",
+        "CC-CEDICT cedict-20261103 line 18293: 反之亦然 反之亦然 [fan3 zhi1 yi4 ran2] /vice versa/",
+        "CC-CEDICT cedict-20261103 line 5541: 亦 亦 [yi4] /also/"
+      ],
+      "explanation": "Correct companion idiom evidence is not automatic assessment of additive 亦. This report explicitly excludes p001002 from ready target patterns while retaining it as companion evidence; the single independent headword sense has a valid constructive route through p001001. Thus the 亦 lexical inventory can be finalized without creating a vice-versa sense or an extra quota.",
+      "proposed_repair": "Coordinator freezes s000505 with p001001 only and records p001002 as optional companion illustration, with zero independent target coverage. Any later target-assessment use of this idiom needs its own explicit target-dependency review. Historical files stay unchanged.",
+      "blocks": []
+    },
+    {
+      "id": "V2LEX511512-SCAFFOLD",
+      "severity": "minor",
+      "status": "nonblocking_asset_authoring_constraint",
+      "affected_ids": [
+        "p000962",
+        "p000964",
+        "p000965",
+        "p000966",
+        "p001001",
+        "p001002"
+      ],
+      "fields": [
+        "patterns.jsonl:grammar_prerequisites,unresolved_grammar,scaffold_status"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl: declared unresolved_grammar for classifier syntax, bound meaning, formal register and additive scope",
+        "manifests/foundation.json:rules",
+        "current release content/production/author-policy-0.4.md:7"
+      ],
+      "explanation": "Explicit unresolved-grammar declarations are honest scaffolding obligations. A new canonical grammar ID is not a prerequisite for this draft lexical decision; the current policy allows declarative grammar exceptions and explicit support. Foundation membership establishes no learner mastery.",
+      "proposed_repair": "Carry these declarations into asset-local grammar exceptions and instruction; scaffold before practice without revealing assessed meaning. Use existing grammar IDs only when they apply.",
+      "blocks": []
+    },
+    {
+      "id": "V2LEX511512-CITATION-LIMITS",
+      "severity": "minor",
+      "status": "nonblocking_retained_limits",
+      "affected_ids": [
+        "pr000247",
+        "pr000248",
+        "pr000257",
+        "e000511",
+        "e000512"
+      ],
+      "fields": [
+        "pronunciations.jsonl:contextual_pronunciation,audio_status",
+        "lexicon.jsonl:proficiency_mapping,human_review"
+      ],
+      "evidence": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl#pr000247,pr000248,pr000257",
+        "manifests/sources.json:cedict-20261103 limitations and edition-specific unresolved proficiency records"
+      ],
+      "explanation": "Citation shu1/shū, Shu1/Shū and yi4/yì and their sense links are correct. Capitalization distinguishes the source title record, not a separate phonetic tone. The source does not establish connected speech. Human review, contextual speech/audio and three separate HSK/GF0025 mappings remain pending; none creates a missing lexical sense or prevents draft lexical inventory finalization.",
+      "proposed_repair": "Retain these pending limits. Before later audio, obtain utterance-specific pronunciation review. Do not infer proficiency or publication approval.",
+      "blocks": []
+    }
+  ],
+  "target_senses": [
+    {
+      "id": "s000486",
+      "entry_id": "e000511",
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "revision": 1,
+      "definition_en": "A letter or written message, especially as the element 书 in established words such as 书信 and 情书.",
+      "learner_explanation_en": "A letter or written message, especially as the element 书 in established words such as 书信 and 情书.",
+      "meaning_zh": "书信；在书信、情书等词中表示信件。",
+      "part_of_speech": "noun / bound nominal element",
+      "curriculum_status": "taught_draft",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54510,
+          "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+          "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54514,
+          "line_text": "書信 书信 [shu1 xin4] /letter/epistle/",
+          "line_sha256_utf8_without_newline": "27b8a995ca0369a1521ee328b2db42298901f03e0da72987239943fddb87c6b7"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 42339,
+          "line_text": "情書 情书 [qing2 shu1] /love letter/",
+          "line_sha256_utf8_without_newline": "b37f3b89039c6ea2cf06d2115d2a2dea671a750f256eeebde37fccf57b29f534"
+        }
+      ],
+      "explicit_source_gloss": "letter",
+      "claims": [
+        {
+          "value": "letter",
+          "claim_type": "retrieved_fact",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "source_supported"
+        },
+        {
+          "value": "A letter or written message, especially as the element 书 in established words such as 书信 and 情书.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Curriculum paraphrase and semantic boundaries are editorial; supporting compound rows do not measure frequency."
+        },
+        {
+          "value": "noun / bound nominal element",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "The headword row does not explicitly tag POS."
+        },
+        {
+          "value": "Selected as a common contemporary bound meaning in established letter words; the free-standing literary use is not selected as ordinary conversation.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Commonness is an editorial selection, not a dictionary or corpus-frequency label."
+        },
+        {
+          "value": "Teach in attested compounds. Bare 书 meaning a letter is literary or context-dependent, an editorial restriction.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Register and bound/free distribution are editorial judgments, not labels supplied by the headword row."
+        }
+      ],
+      "pattern_ids": [
+        "p000964"
+      ],
+      "commonness": {
+        "claim_type": "editorial_interpretation",
+        "rationale": "Selected as a common contemporary bound meaning in established letter words; the free-standing literary use is not selected as ordinary conversation.",
+        "editorial_status": "editorial_requires_review"
+      },
+      "usage_register": {
+        "claim_type": "editorial_interpretation",
+        "analysis": "Teach in attested compounds. Bare 书 meaning a letter is literary or context-dependent, an editorial restriction.",
+        "editorial_status": "editorial_requires_review"
+      },
+      "readiness": {
+        "status": "ready",
+        "meaning": "Source-grounded proposal ready for independent editorial review; not approved for publication.",
+        "limits": [
+          "Teach bound recognition and established-word use, not free substitution for 信 in ordinary letter-writing contexts."
+        ]
+      },
+      "editorial_confidence": {
+        "label": "provisional",
+        "calibrated_probability": null,
+        "reason": "Exact lexical glosses verified; usage, commonness, grouping, and constructive limits require an independent review."
+      },
+      "status": "draft",
+      "human_review": "pending",
+      "model_review": "pending",
+      "unresolved_claims": [
+        "Independent review of editorial definition, register, commonness, and pattern boundaries is pending."
+      ]
+    },
+    {
+      "id": "s000487",
+      "entry_id": "e000511",
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "revision": 1,
+      "definition_en": "A document or formal written text, as the element 书 in established document names such as 申请书, 通知书, and 证书.",
+      "learner_explanation_en": "A document or formal written text, as the element 书 in established document names such as 申请书, 通知书, and 证书.",
+      "meaning_zh": "文书；在申请书、通知书、证书等词中表示文件。",
+      "part_of_speech": "noun / bound nominal element",
+      "curriculum_status": "taught_draft",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54510,
+          "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+          "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 75026,
+          "line_text": "申請書 申请书 [shen1 qing3 shu1] /application/application form/petition (to higher authorities)/",
+          "line_sha256_utf8_without_newline": "ed2dfd3b88849e5c99df88e5e352ed8eea05a013e588a3ea0c4dc94f0df9d892"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 107979,
+          "line_text": "通知書 通知书 [tong1 zhi1 shu1] /written notice/",
+          "line_sha256_utf8_without_newline": "50ed3567c98bfa76bd2b8ae3e793e75e13eb1658ae8dba6a5e6ea96a7bf15a42"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 102286,
+          "line_text": "證書 证书 [zheng4 shu1] /credentials/certificate/",
+          "line_sha256_utf8_without_newline": "bf38ba380be97bbffd61f1099a5bcc89093daae09ad3c0ea58bd4673d1f4ef2d"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 17055,
+          "line_text": "協議書 协议书 [xie2 yi4 shu1] /contract/protocol/",
+          "line_sha256_utf8_without_newline": "7fe1f0eddc9cc416b632720be6dec6c054903b491c9e5ad0788303224733e37a"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 51480,
+          "line_text": "文書 文书 [wen2 shu1] /document/official correspondence/secretary/secretariat/",
+          "line_sha256_utf8_without_newline": "5b24e79477e8fab958b4f33070150fbad67b4f56033091142a870341a40a30d0"
+        }
+      ],
+      "explicit_source_gloss": "document",
+      "claims": [
+        {
+          "value": "document",
+          "claim_type": "retrieved_fact",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "source_supported"
+        },
+        {
+          "value": "A document or formal written text, as the element 书 in established document names such as 申请书, 通知书, and 证书.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Curriculum paraphrase and semantic boundaries are editorial; supporting compound rows do not measure frequency."
+        },
+        {
+          "value": "noun / bound nominal element",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "The headword row does not explicitly tag POS."
+        },
+        {
+          "value": "Selected as a common contemporary bound meaning in document names; this must be taught separately from books and personal letters.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Commonness is an editorial selection, not a dictionary or corpus-frequency label."
+        },
+        {
+          "value": "Usually taught in established formal or administrative document words. A bare 书 is not proposed as the general conversational word for any document.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Register and bound/free distribution are editorial judgments, not labels supplied by the headword row."
+        }
+      ],
+      "pattern_ids": [
+        "p000965"
+      ],
+      "commonness": {
+        "claim_type": "editorial_interpretation",
+        "rationale": "Selected as a common contemporary bound meaning in document names; this must be taught separately from books and personal letters.",
+        "editorial_status": "editorial_requires_review"
+      },
+      "usage_register": {
+        "claim_type": "editorial_interpretation",
+        "analysis": "Usually taught in established formal or administrative document words. A bare 书 is not proposed as the general conversational word for any document.",
+        "editorial_status": "editorial_requires_review"
+      },
+      "readiness": {
+        "status": "ready",
+        "meaning": "Source-grounded proposal ready for independent editorial review; not approved for publication.",
+        "limits": [
+          "Do not derive arbitrary document names by adding 书. Some words such as 说明书 denote a manual and can overlap the book/document boundary."
+        ]
+      },
+      "editorial_confidence": {
+        "label": "provisional",
+        "calibrated_probability": null,
+        "reason": "Exact lexical glosses verified; usage, commonness, grouping, and constructive limits require an independent review."
+      },
+      "status": "draft",
+      "human_review": "pending",
+      "model_review": "pending",
+      "unresolved_claims": [
+        "Independent review of editorial definition, register, commonness, and pattern boundaries is pending."
+      ]
+    },
+    {
+      "id": "s000488",
+      "entry_id": "e000511",
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "revision": 1,
+      "definition_en": "To write, especially the bound writing element in established words such as 书写.",
+      "learner_explanation_en": "To write, especially the bound writing element in established words such as 书写.",
+      "meaning_zh": "写；在书写等词中表示写的动作。",
+      "part_of_speech": "verb / bound verbal element",
+      "curriculum_status": "taught_draft",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54510,
+          "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+          "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54528,
+          "line_text": "書寫 书写 [shu1 xie3] /to write/",
+          "line_sha256_utf8_without_newline": "3dd2abb49f4b8ec23bb7d749abe1ea99c5d68378d4aa34df3633d300b7d38931"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54549,
+          "line_text": "書法 书法 [shu1 fa3] /calligraphy/handwriting/penmanship/",
+          "line_sha256_utf8_without_newline": "07f526e8ca579bba586c5b9373c791aaa4509a9b1fbbc37147495d5035371336"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54586,
+          "line_text": "書面 书面 [shu1 mian4] /in writing; written/",
+          "line_sha256_utf8_without_newline": "aebebf6772e3693068f845a2f338dfe8e4f1ea62997cf178d187a473604af164"
+        }
+      ],
+      "explicit_source_gloss": "to write",
+      "claims": [
+        {
+          "value": "to write",
+          "claim_type": "retrieved_fact",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "source_supported"
+        },
+        {
+          "value": "To write, especially the bound writing element in established words such as 书写.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Curriculum paraphrase and semantic boundaries are editorial; supporting compound rows do not measure frequency."
+        },
+        {
+          "value": "verb / bound verbal element",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "The headword row does not explicitly tag POS."
+        },
+        {
+          "value": "Selected as a common contemporary bound writing meaning, supported by 书写; rarity of the bare verb must not erase the common compound use.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Commonness is an editorial selection, not a dictionary or corpus-frequency label."
+        },
+        {
+          "value": "书写 is a formal writing verb. Bare 书 used directly as a verb is literary and is deferred from ordinary constructive use. 书法 and 书面 are related lexical words, not freely substitutable verb forms.",
+          "claim_type": "editorial_interpretation",
+          "evidence": {
+            "source_id": "cedict-20261103",
+            "line_number_1_based": 54510,
+            "field": "gloss"
+          },
+          "editorial_status": "editorial_requires_review",
+          "notes": "Register and bound/free distribution are editorial judgments, not labels supplied by the headword row."
+        }
+      ],
+      "pattern_ids": [
+        "p000966"
+      ],
+      "commonness": {
+        "claim_type": "editorial_interpretation",
+        "rationale": "Selected as a common contemporary bound writing meaning, supported by 书写; rarity of the bare verb must not erase the common compound use.",
+        "editorial_status": "editorial_requires_review"
+      },
+      "usage_register": {
+        "claim_type": "editorial_interpretation",
+        "analysis": "书写 is a formal writing verb. Bare 书 used directly as a verb is literary and is deferred from ordinary constructive use. 书法 and 书面 are related lexical words, not freely substitutable verb forms.",
+        "editorial_status": "editorial_requires_review"
+      },
+      "readiness": {
+        "status": "ready",
+        "meaning": "Source-grounded proposal ready for independent editorial review; not approved for publication.",
+        "limits": [
+          "Do not teach bare 书 as the ordinary productive equivalent of 写. Do not treat 书法 or 书面 as verbs."
+        ]
+      },
+      "editorial_confidence": {
+        "label": "provisional",
+        "calibrated_probability": null,
+        "reason": "Exact lexical glosses verified; usage, commonness, grouping, and constructive limits require an independent review."
+      },
+      "status": "draft",
+      "human_review": "pending",
+      "model_review": "pending",
+      "unresolved_claims": [
+        "Independent review of editorial definition, register, commonness, and pattern boundaries is pending."
+      ]
+    }
+  ],
+  "target_patterns": [
+    {
+      "id": "p000964",
+      "sense_id": "s000486",
+      "entry_id": "e000511",
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "revision": 1,
+      "label_en": "Letter in established words",
+      "construction": "书信 / 情书",
+      "constraints": [
+        "Teach as attested lexical words.",
+        "The letter meaning of 书 is not a productive instruction to replace 信 with 书.",
+        "Bare literary 书 meaning letter is retained but deferred from active ordinary use."
+      ],
+      "grammar_prerequisites": [],
+      "unresolved_grammar": [
+        "Bound morphemes versus independent words require explicit instruction; no assigned grammar prerequisite ID."
+      ],
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54510,
+          "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+          "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54514,
+          "line_text": "書信 书信 [shu1 xin4] /letter/epistle/",
+          "line_sha256_utf8_without_newline": "27b8a995ca0369a1521ee328b2db42298901f03e0da72987239943fddb87c6b7"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 42339,
+          "line_text": "情書 情书 [qing2 shu1] /love letter/",
+          "line_sha256_utf8_without_newline": "b37f3b89039c6ea2cf06d2115d2a2dea671a750f256eeebde37fccf57b29f534"
+        }
+      ],
+      "claim_type": "editorial_interpretation",
+      "evidence_scope": "Headword and attested compound glosses support the intended meaning; construction, register, productivity, and restrictions are editorial proposals.",
+      "editorial_status": "editorial_requires_review",
+      "collocations": [
+        "书信",
+        "情书"
+      ],
+      "regional_notes": [],
+      "support_glosses": [
+        {
+          "zh": "书信",
+          "en": "letter; epistle"
+        },
+        {
+          "zh": "情书",
+          "en": "love letter"
+        }
+      ],
+      "scaffold_status": "Explicitly explain these words and grammar; foundation membership never establishes learner mastery.",
+      "status": "draft",
+      "human_review": "pending",
+      "model_review": "pending"
+    },
+    {
+      "id": "p000965",
+      "sense_id": "s000487",
+      "entry_id": "e000511",
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "revision": 1,
+      "label_en": "Document names with 书",
+      "construction": "申请书 / 通知书 / 证书 / 协议书",
+      "constraints": [
+        "Teach these established words rather than an unrestricted X+书 word-formation rule.",
+        "Match the document type to the established word.",
+        "The document meaning may overlap books or letters in some lexical items; do not force every 书 compound into one category."
+      ],
+      "grammar_prerequisites": [],
+      "unresolved_grammar": [
+        "Document naming and bound nominal elements require explicit lexical support; no assigned grammar ID."
+      ],
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54510,
+          "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+          "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 75026,
+          "line_text": "申請書 申请书 [shen1 qing3 shu1] /application/application form/petition (to higher authorities)/",
+          "line_sha256_utf8_without_newline": "ed2dfd3b88849e5c99df88e5e352ed8eea05a013e588a3ea0c4dc94f0df9d892"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 107979,
+          "line_text": "通知書 通知书 [tong1 zhi1 shu1] /written notice/",
+          "line_sha256_utf8_without_newline": "50ed3567c98bfa76bd2b8ae3e793e75e13eb1658ae8dba6a5e6ea96a7bf15a42"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 102286,
+          "line_text": "證書 证书 [zheng4 shu1] /credentials/certificate/",
+          "line_sha256_utf8_without_newline": "bf38ba380be97bbffd61f1099a5bcc89093daae09ad3c0ea58bd4673d1f4ef2d"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 17055,
+          "line_text": "協議書 协议书 [xie2 yi4 shu1] /contract/protocol/",
+          "line_sha256_utf8_without_newline": "7fe1f0eddc9cc416b632720be6dec6c054903b491c9e5ad0788303224733e37a"
+        }
+      ],
+      "claim_type": "editorial_interpretation",
+      "evidence_scope": "Headword and attested compound glosses support the intended meaning; construction, register, productivity, and restrictions are editorial proposals.",
+      "editorial_status": "editorial_requires_review",
+      "collocations": [
+        "申请书",
+        "通知书",
+        "证书",
+        "协议书"
+      ],
+      "regional_notes": [],
+      "support_glosses": [
+        {
+          "zh": "申请书",
+          "en": "application; application form; petition"
+        },
+        {
+          "zh": "通知书",
+          "en": "written notice"
+        },
+        {
+          "zh": "证书",
+          "en": "credentials; certificate"
+        },
+        {
+          "zh": "协议书",
+          "en": "contract; protocol"
+        }
+      ],
+      "scaffold_status": "Explicitly explain these words and grammar; foundation membership never establishes learner mastery.",
+      "status": "draft",
+      "human_review": "pending",
+      "model_review": "pending"
+    },
+    {
+      "id": "p000966",
+      "sense_id": "s000488",
+      "entry_id": "e000511",
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "revision": 1,
+      "label_en": "Writing in the established verb 书写",
+      "construction": "书写 + written content",
+      "constraints": [
+        "Teach 书写 as an established verb meaning write.",
+        "Formal register and the object construction are editorial judgments.",
+        "Do not license bare 书 + arbitrary object for ordinary contemporary speech.",
+        "书法 (calligraphy) and 书面 (written/in writing) illustrate related bound meanings but have different syntax."
+      ],
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "unresolved_grammar": [
+        "Bound verbal elements and formal lexical register require explicit instruction."
+      ],
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54510,
+          "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+          "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54528,
+          "line_text": "書寫 书写 [shu1 xie3] /to write/",
+          "line_sha256_utf8_without_newline": "3dd2abb49f4b8ec23bb7d749abe1ea99c5d68378d4aa34df3633d300b7d38931"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54549,
+          "line_text": "書法 书法 [shu1 fa3] /calligraphy/handwriting/penmanship/",
+          "line_sha256_utf8_without_newline": "07f526e8ca579bba586c5b9373c791aaa4509a9b1fbbc37147495d5035371336"
+        },
+        {
+          "source_id": "cedict-20261103",
+          "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+          "line_number_1_based": 54586,
+          "line_text": "書面 书面 [shu1 mian4] /in writing; written/",
+          "line_sha256_utf8_without_newline": "aebebf6772e3693068f845a2f338dfe8e4f1ea62997cf178d187a473604af164"
+        }
+      ],
+      "claim_type": "editorial_interpretation",
+      "evidence_scope": "Headword and attested compound glosses support the intended meaning; construction, register, productivity, and restrictions are editorial proposals.",
+      "editorial_status": "editorial_requires_review",
+      "collocations": [
+        "书写",
+        "书法",
+        "书面"
+      ],
+      "regional_notes": [],
+      "support_glosses": [
+        {
+          "zh": "书写",
+          "en": "to write"
+        },
+        {
+          "zh": "书法",
+          "en": "calligraphy; handwriting; penmanship"
+        },
+        {
+          "zh": "书面",
+          "en": "written; in writing"
+        }
+      ],
+      "scaffold_status": "Explicitly explain these words and grammar; foundation membership never establishes learner mastery.",
+      "status": "draft",
+      "human_review": "pending",
+      "model_review": "pending"
+    }
+  ],
+  "scope": "Editorial dispute only; no lesson assets exist for these three senses. s000485 receptive authoring is independently approved and out of this adjudication."
+}

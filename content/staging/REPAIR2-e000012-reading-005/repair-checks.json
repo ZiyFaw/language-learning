@@ -1,0 +1,198 @@
+{
+  "job_id": "REPAIR2-e000012-reading-005",
+  "asset_id": "a-000012-reading-005",
+  "revision": 3,
+  "check_type": "author_checks_not_independent_review",
+  "source_sha256_before_and_after": "15f6daa6a3abad292ceb109c95c40a319773a65af854db1bef912ad04da46c0d",
+  "source_preserved": true,
+  "input_hashes_verified": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "production/author-policy.md": "7034ff21940e87066159837b18d75cdbb43b7d5d5e3f1489e763b314bc171e9a",
+    "staging/REPAIR-e000012-reading-004/assets.jsonl": "15f6daa6a3abad292ceb109c95c40a319773a65af854db1bef912ad04da46c0d",
+    "staging/REVIEW-AUTH-e000012-reading-001/recheck-1.json": "2d1ede4b1bcb251a5b7e0c60ba3b317f8d28d3042958237aa6449a1d3a275a95",
+    "staging/REPAIR2-e000012-reading-005/inputs.json": "cb84b6b00aa6bc0b141588b5453c89fb86cbf5cd9503ebe0d5e75391adad45e8"
+  },
+  "checks": {
+    "allocated_id_quantity": "passed",
+    "revision_and_lineage": "passed",
+    "family_and_target_preserved": "passed",
+    "three_bilingual_questions_options_explanations": "passed",
+    "answer_option_alignment": "passed",
+    "unique_exact_quotes": "passed",
+    "han_character_range": {
+      "count": 67,
+      "range": [
+        50,
+        110
+      ],
+      "result": "passed"
+    },
+    "scoped_overrides_match_current_fields": "passed",
+    "derived_annotations_removed": "passed",
+    "numeric_lower_bound": {
+      "arrivals": 2,
+      "offered_totals": [
+        6,
+        3,
+        4
+      ],
+      "all_above_arrivals": true
+    },
+    "sibling_english_target_translation_absent": "passed"
+  },
+  "question_checks": [
+    {
+      "id": "q1",
+      "key": "A",
+      "unique_exact_evidence": true,
+      "target_dependent": true
+    },
+    {
+      "id": "q2",
+      "key": "C",
+      "unique_exact_evidence": true,
+      "target_dependent": false
+    },
+    {
+      "id": "q3",
+      "key": "A",
+      "unique_exact_evidence": true,
+      "target_dependent": false
+    }
+  ],
+  "target_masking": {
+    "scope": "All pre-answer passage, instructions, scenario, three prompts and nine bilingual options; contextual glosses and grammar declarations also inspected. Keys, evidence quotes, rationales and explanations are author metadata or post-answer feedback, not learner-visible pre-answer help.",
+    "masked_pre_answer_projection": {
+      "text": "读书会的报名表上写着“组：三；[TARGET]：六”。门口有两个[TARGET]等候，其他的还没到。管理员要给每个参加者准备一把椅子。我们先读短文，再交流想法。散会前，大家把椅子放回原处。",
+      "instructions": {
+        "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+        "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+      },
+      "scenario": {
+        "zh": "按读书会的报名表准备座位。",
+        "en": "Preparing seats from a reading club registration form."
+      },
+      "questions": [
+        {
+          "prompt": {
+            "zh": "按报名表，管理员一共要准备几把椅子？",
+            "en": "According to the registration form, how many chairs does the organizer need to prepare in total?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "六把。",
+                "en": "Six."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "三把。",
+                "en": "Three."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "四把。",
+                "en": "Four."
+              }
+            }
+          ]
+        },
+        {
+          "prompt": {
+            "zh": "读短文后，大家做什么？",
+            "en": "What does everyone do after reading the short passage?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "把椅子放回原处。",
+                "en": "Return the chairs to their original places."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "在门口等候。",
+                "en": "Wait by the entrance."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "交流想法。",
+                "en": "Exchange ideas."
+              }
+            }
+          ]
+        },
+        {
+          "prompt": {
+            "zh": "等候的地点是哪里？",
+            "en": "Where does the waiting take place?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "门口。",
+                "en": "By the entrance."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "桌子旁边。",
+                "en": "Beside a table."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "窗边。",
+                "en": "By the window."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "result": "No uniquely forced key after masking 人. The form retains three groups and an unlabeled six; two arrivals plus others not arrived only requires a total above two. Three, four and six all survive that bound. Interpreting the target label 人 resolves the registered human count to six. q3 contains no target phrase or English lexical translation.",
+    "support_inspection": "No 人 gloss or whole-phrase 人 translation is supplied. 个 is a general classifier; 两 is two. Group, participant and seating context makes the story usable but provides no explicit equivalence between the masked label and a category. Contextual inference is possible, as in ordinary comprehension; the formerly deterministic numeric shortcut and sibling translation are removed.",
+    "feedback_visibility_requirement": "Explanations and author rationale must remain hidden until answer submission."
+  },
+  "contextual-decisions": {
+    "text_两个人": "两 + 个 + 人: literal counted human noun; realizes p000010 without an alone/by-oneself reading.",
+    "text_人：六": "人 is a free-noun form label naming the count category; q1 assesses p000009.",
+    "q3_prompt": "等候的地点 is a nominalized location description; it does not repeat or translate 人. Old q3 counted-noun overrides removed.",
+    "unchanged_scoped_overrides": "Retained explicit contextual segmentation for 写着, 其他的, 还没到, 每个, 一把, 几把, numeric chair options and 可查看, with current local provenance."
+  },
+  "changes": {
+    "passage": "Only 四个人 -> 两个人.",
+    "q1": "Evidence updated to two arrivals; key and options unchanged.",
+    "q2": "Unchanged except removal of derived evidence_span.",
+    "q3": "General waiting-location prompt and feedback; exact quote updated. Key/options unchanged.",
+    "support": "Added 地点 contextual gloss, updated counted-phrase grammar and target rationale, added q3 modifier/location scaffold, removed stale q3 counted-phrase overrides, updated text count override and all override references.",
+    "annotations": "Removed token, field, vocabulary, gloss-exception and difficulty derivations plus evidence spans; coordinator must regenerate."
+  },
+  "not_run": [
+    "annotate.py",
+    "CLI validate.py",
+    "full assembled-asset schema validation; derived annotation fields deliberately absent"
+  ],
+  "output_sha256": {
+    "assets.jsonl": "c3a8fbf8ac442856d1241ff238a2d70b1a04479b90060d565fc6097524740708"
+  },
+  "unresolved_issues": [],
+  "next_action": "Coordinator annotates and validates the single revision3 record, then obtains fresh independent semantic review. Any new semantic failure after this final repair must escalate or quarantine, not trigger another routine repair."
+}

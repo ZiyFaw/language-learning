@@ -1,0 +1,248 @@
+{
+  "job_id": "V2-REPAIR-s000486-SPEAK-R2-26f023aa",
+  "worker_identity": "v2-auth-s000486-speak-26f023aa-gpt-6.1-sol",
+  "author_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "e0f62e50faf1cc1b50adffda7a67a9014b51867e7d51cd13ac5ef33a27691344",
+  "source_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assembled/assets.jsonl",
+  "source_sha256": "c7ef6109333ea3711189fd8c48461a3c259167ac91fcfd84bf542b92b6e2ba90",
+  "review_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/review-delivery.json",
+  "review_sha256": "861920e923d7224d426abf31036a08f14b2ca6791b1db59e4c044272172dd1a2",
+  "input_pin_checks": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000486.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000486.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/inputs.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/development-examples.json": true,
+    "schemas/contract.md": true,
+    "schemas/asset.schema.json": true,
+    "production/author-policy-0.4.md": true,
+    "manifests/foundation.json": true,
+    "manifests/sources.json": true,
+    "tools/validate.py": true,
+    "production/components/receptive-directions-v1.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/family-designs-remaining-v2.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assembled/assets.jsonl": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/review-delivery.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-SPEAK-R2-26f023aa/inputs.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assignment.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-SPEAK-R2-26f023aa/repair-directions.json": true
+  },
+  "predecessors": [
+    {
+      "asset_id": "a-000511-speaking-004",
+      "revision": 1,
+      "new_revision": 2,
+      "content_sha256": "d90dad99c70208a461c2c6dadaf4b19546ae25e8cba1e01caf4f656fa19468cf",
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assembled/assets.jsonl"
+    },
+    {
+      "asset_id": "a-000511-speaking-005",
+      "revision": 1,
+      "new_revision": 2,
+      "content_sha256": "8008db46ff61e8becf5a3bcc1b86a252ff46117a933775f6f8ccb134ccf54fc1",
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assembled/assets.jsonl"
+    },
+    {
+      "asset_id": "a-000511-speaking-006",
+      "revision": 1,
+      "new_revision": 2,
+      "content_sha256": "8f0b1ed8b218261a80ca35121901d4389f10d4de7d0f32a0d8aef7ab8283eef5",
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assembled/assets.jsonl"
+    }
+  ],
+  "produced_ids": [
+    "a-000511-speaking-004",
+    "a-000511-speaking-005",
+    "a-000511-speaking-006"
+  ],
+  "new_revisions": {
+    "a-000511-speaking-004": 2,
+    "a-000511-speaking-005": 2,
+    "a-000511-speaking-006": 2
+  },
+  "exact_change_map": [
+    {
+      "finding_id": "S004-01",
+      "asset_id": "a-000511-speaking-004",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.author_support_glosses"
+      ],
+      "change": "Card 3 explicitly identifies mother and her own older sister exchanging written letters; added contextual 她/写信 support. English scenario unchanged because it already states the correct facts."
+    },
+    {
+      "finding_id": "S004-02",
+      "asset_id": "a-000511-speaking-004",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.acceptable_patterns[0]",
+        "payload.model_examples[0].zh"
+      ],
+      "change": "Added exact occurrence 在外地 → 在+外地 in all three fields; existing local 外地 support retained."
+    },
+    {
+      "finding_id": "S004-03",
+      "asset_id": "a-000511-speaking-004",
+      "fields": [
+        "payload.scenario.zh"
+      ],
+      "change": "Added exact 不想 → 不+想 proposal for negation of wanting."
+    },
+    {
+      "finding_id": "S005-01",
+      "asset_id": "a-000511-speaking-005",
+      "fields": [
+        "payload.scenario.zh"
+      ],
+      "change": "Added exact scenario 的话 → 的+话; instructions occurrence proposal retained separately."
+    },
+    {
+      "finding_id": "S005-02",
+      "asset_id": "a-000511-speaking-005",
+      "fields": [
+        "payload.acceptable_patterns[1]",
+        "payload.model_examples[1]"
+      ],
+      "change": "Both Chinese model copies and matching English model explicitly give cousin has not agreed as the reason; post-attempt visibility unchanged."
+    },
+    {
+      "finding_id": "S005-03",
+      "asset_id": "a-000511-speaking-005",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.scenario.en",
+        "payload.author_support_glosses"
+      ],
+      "change": "Both languages now state affectionate content written during the former relationship; the hidden 情书 model no longer assumes affection from sender identity alone."
+    },
+    {
+      "finding_id": "S006-01",
+      "asset_id": "a-000511-speaking-006",
+      "fields": [
+        "payload.scenario.zh"
+      ],
+      "change": "Added exact scenario 的话 → 的+话; retained separate valid instructions proposal."
+    },
+    {
+      "finding_id": "CONTEXTUAL-READING-S006",
+      "asset_id": "a-000511-speaking-006",
+      "fields": [
+        "payload.scenario.zh",
+        "payload.acceptable_patterns[2]",
+        "payload.model_examples[2].zh",
+        "payload.author_support_glosses"
+      ],
+      "change": "Narrowly replaced all three actual Chinese 重读 occurrences with 再读; removed old whole-word support, added 读 and explicit contextual 再 support, plus exact 再+读 proposals. English reread remains equivalent. No citation, dictionary-source or speech claim added."
+    }
+  ],
+  "preserved_field_annotation_counts": {
+    "a-000511-speaking-004": 18,
+    "a-000511-speaking-005": 18,
+    "a-000511-speaking-006": 18
+  },
+  "removed_stale_field_annotations": {
+    "a-000511-speaking-004": [
+      [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      [
+        "payload",
+        "acceptable_patterns",
+        0
+      ],
+      [
+        "payload",
+        "model_examples",
+        0,
+        "zh"
+      ]
+    ],
+    "a-000511-speaking-005": [
+      [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      [
+        "payload",
+        "acceptable_patterns",
+        1
+      ],
+      [
+        "payload",
+        "model_examples",
+        1,
+        "zh"
+      ]
+    ],
+    "a-000511-speaking-006": [
+      [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      [
+        "payload",
+        "acceptable_patterns",
+        2
+      ],
+      [
+        "payload",
+        "model_examples",
+        2,
+        "zh"
+      ]
+    ]
+  },
+  "removed_stale_derived_aggregates": [
+    "supporting_entry_ids",
+    "required_known_vocabulary",
+    "frequency_support_exceptions"
+  ],
+  "checks": [
+    {
+      "name": "assignment and 19 exact input pins",
+      "result": "passed; all SHA256 values match assignment including assembled reviewed revision-1 source, review and repair directions"
+    },
+    {
+      "name": "predecessor content hashes",
+      "result": "passed all three canonical JSON SHA256 values excluding only status/review_refs; new revision 2, supersedes id@1, exact predecessor paths/content hashes, repair job and original author lineage retained"
+    },
+    {
+      "name": "review findings and bounded semantic edits",
+      "result": "all five major and two minor findings have explicit authored repairs; independent acceptance remains pending; contextual 重读 note addressed with 再读 replacement"
+    },
+    {
+      "name": "local schema and exact occurrence proposals",
+      "result": "passed semantic/partial assembly schema excluding stale supporting_entry_ids required field; every override path and occurrence exists and pieces join to surface; no shared annotator/global validator run"
+    },
+    {
+      "name": "annotation preservation",
+      "result": "all unchanged field_annotations retained byte-equivalent as JSON values, previous valid overrides preserved; only changed/incorrect occurrence-field annotations and stale vocabulary aggregates omitted for coordinator reassembly"
+    },
+    {
+      "name": "productive rules and bilingual content",
+      "result": "three opportunities per brief, model visibility, app-owned counts/termination and unassisted contextual-use rubric unchanged; Chinese hidden models match bilingual model copies; scene repairs supply facts rather than complete target utterances"
+    },
+    {
+      "name": "scope and status",
+      "result": "only new owned assets.jsonl/handoff.json written; historical source files unchanged; all mechanical/model/human statuses pending, publication draft; no audio/self-approval/allocation/spawning"
+    }
+  ],
+  "output_sha256": {
+    "assets.jsonl": "4cb3c9af015a77f168547d05a0218cab47372146628a37c272ff0c14c8ff609d"
+  },
+  "support_assessment_caveats": [
+    "Whole-word English instructional support for 书信/情书 remains legitimate instruction only; success requires an independently composed appropriate contextual utterance, decision and reason. Copied words/responses, immediate corrections/repetitions, incidental occurrences and exposed-card reuse earn no independent credit.",
+    "No false split, whole-word mapping to e000511 or invented lexical ID is proposed. Existing whole-word preservation overrides remain unchanged. G2/G5/G6 acceptance remains subject to coordinator assembly, mechanical validation and independent review of exact repaired revisions.",
+    "S006 now uses 再+读 in all actual Chinese reread occurrences; no dictionary stress reading, pinyin validation, connected-speech or audio approval is claimed.",
+    "No model is exposed before an initial attempt; application retains counts and termination. No new visibility/application contract is added."
+  ],
+  "unresolved_issues": [],
+  "next_action": "Coordinator reassembles only under existing rules, regenerates stale field annotations and vocabulary aggregates, mechanically validates exact revision-2 outputs and sends all three assembled repaired assets with exact hashes to the actual independent reviewer. Do not award coverage or self-approval from this repair.",
+  "repaired_at_utc": "2026-11-05T06:41:27.618652+00:00"
+}

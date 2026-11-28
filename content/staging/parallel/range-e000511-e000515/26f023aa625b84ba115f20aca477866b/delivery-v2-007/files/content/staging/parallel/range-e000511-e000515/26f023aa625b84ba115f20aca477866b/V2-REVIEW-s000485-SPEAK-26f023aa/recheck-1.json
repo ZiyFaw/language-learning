@@ -1,0 +1,812 @@
+{
+  "job_id": "V2-REVIEW-s000485-SPEAK-26f023aa",
+  "reviewer_identity": "v2-review-s000485-speak-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-assignment.json",
+  "assignment_sha256": "cd83de1c530a78f6e9c76f7eebb65f153f90e810017e661917f58aa3b2b538af",
+  "review_method": "nonblinded_annotation_repair_recheck",
+  "original_review": {
+    "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json",
+    "sha256": "6573bd9e0f91b0b6075b1612965f3bcfd5902da8edb67343dd7ba87578fab2aa"
+  },
+  "reviewed_at": "2026-11-05T06:04:14.012249+00:00",
+  "review_type": "independent_linguistic_model_review",
+  "repair_round": 1,
+  "target_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "target_release_head_verified": true,
+  "review_scope": "Focused nonblind annotation-only recheck of the eight F1/F2 occurrences in successor revision 2, retaining the prior full linguistic review of unchanged task content, exact scaffolds, grammar, target sense and scenario-family distinctions. This is not fresh blind review or human review.",
+  "procedural_independence": {
+    "reviewer_worker": "v2-review-s000485-speak-26f023aa-sol-high",
+    "reviewer_ancestry": "Existing independent reviewer worker resumed for this nonblind recheck; no additional worker spawned.",
+    "repair_worker": "26f023aa-coordinator-deterministic",
+    "repair_method": "deterministic-python-3.12.14-no-model",
+    "repair_model_inference": false,
+    "original_author": "v2-auth-s000485-speak-26f023aa-gpt-6.1-sol",
+    "author_conversation_seen": false,
+    "author_contact": false,
+    "subagents_used": false,
+    "reviewer_distinct_from_author_and_repair_operator": true
+  },
+  "actual_inputs": [
+    {
+      "path": "content/data/lexicon.jsonl",
+      "sha256": "b82534e2c89c8a15cd2a09b320d4306d0f8aded5219068d09611010cd6354d07"
+    },
+    {
+      "path": "content/data/support-lexicon.jsonl",
+      "sha256": "ec5c61a7dcaad0537588d724f24bd9a6891f04717faec5df1a91a6c658432936"
+    },
+    {
+      "path": "content/manifests/foundation.json",
+      "sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2"
+    },
+    {
+      "path": "content/manifests/sources.json",
+      "sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d"
+    },
+    {
+      "path": "content/production/author-policy-0.4.md",
+      "sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e"
+    },
+    {
+      "path": "content/production/components/receptive-directions-v1.json",
+      "sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4"
+    },
+    {
+      "path": "content/research/lexical/snapshots/cedict-20261103.txt.gz",
+      "sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f"
+    },
+    {
+      "path": "content/schemas/asset.schema.json",
+      "sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368"
+    },
+    {
+      "path": "content/schemas/contract.md",
+      "sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "sha256": "ab26dcaba293e4e33bedd0fb607f5a5a2cf8d05d239b9c5b301619eaab6590c3"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assignment.json",
+      "sha256": "482fc9a787904ed337ee93d327ea1d27b39c7b08cc79a95f9f23ff59c7d100a9"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/development-examples.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/inputs.json",
+      "sha256": "a2d840a4c39957b903ff2e9ad0814e4681b1e26dab3aed2bb3d88652da8446d8"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembly-1.json",
+      "sha256": "37170ddb3f8d3c483d9f2e1487116f8717c0c59733d80020674c8de63528c06c"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assets.jsonl",
+      "sha256": "dee8f30b715e43de981c29f4d34c2195cb8d18b29416834a9794b5793afa668e"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assignment.json",
+      "sha256": "246c6e17a426c1273a64f7dc1722493374110a44dae4ceabb2a11470c70f40a2"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/handoff.json",
+      "sha256": "e94a4272f9b8c28453281887f8721496e3bd35cc50ae785ab46e0360732591b5"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/inputs.json",
+      "sha256": "630d80554ca8507affcf66d15fefd71ab638ee66c8831e1a429c5bb91f4ce190"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/mechanical-1.json",
+      "sha256": "ea11b8151abe7c6df6a4d5903436d98b3808d2e5c962f0d9f9ec26d122e5af35"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/mechanical-full-1.json",
+      "sha256": "9fcc5ba6036ddff4f4c4aaaa2280ec4d6b96dbfa0016adfe6f1c95a71e5bc436"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/repair.py",
+      "sha256": "8e282200905a60bc88ec0830dd6c675b17bf282a2dda7bb27ca4fad14dd2cda3"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json",
+      "sha256": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/assignment.json",
+      "sha256": "4704681831c15164fca2726c9c794bde94bae0f889e32a29ac75638fc7a633b7"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/handoff.json",
+      "sha256": "323464754313beb054a59509b4659831b52b5d8ab3a64f147f5d48e30f073878"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/inputs.json",
+      "sha256": "41cf2233c95bf953aaa5fec9d15e519b19a30847a1e179560b1723e3c06e073d"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-assignment.json",
+      "sha256": "cd83de1c530a78f6e9c76f7eebb65f153f90e810017e661917f58aa3b2b538af"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-inputs.json",
+      "sha256": "48354d6af9e300b1c082ce2f3ffd6bc9fc181f2d6ddb8345533f88e8a238fece"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-report-header.json",
+      "sha256": "c7ab899c620f959c1ca768a15b3b43849cd415728a5da8a6cdd888f9f3a25d0e"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json",
+      "sha256": "6573bd9e0f91b0b6075b1612965f3bcfd5902da8edb67343dd7ba87578fab2aa"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json",
+      "sha256": "fe879730877dae9150aa9e5bc91ec5e67c2e42607acd4f701ea47c92dc8244c5"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000485.json",
+      "sha256": "6e52db2f641fba88255242fa7ee207f8d80ffe6d3496d14942d279b91bf2386b"
+    },
+    {
+      "path": "content/tools/production_queue.py",
+      "sha256": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7"
+    },
+    {
+      "path": "content/tools/validate.py",
+      "sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f"
+    }
+  ],
+  "input_pin_checks": [
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json",
+      "sha256": "fe879730877dae9150aa9e5bc91ec5e67c2e42607acd4f701ea47c92dc8244c5",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000485.json",
+      "sha256": "6e52db2f641fba88255242fa7ee207f8d80ffe6d3496d14942d279b91bf2386b",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json",
+      "sha256": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/inputs.json",
+      "sha256": "a2d840a4c39957b903ff2e9ad0814e4681b1e26dab3aed2bb3d88652da8446d8",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/development-examples.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/schemas/contract.md",
+      "sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/schemas/asset.schema.json",
+      "sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/production/author-policy-0.4.md",
+      "sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/manifests/foundation.json",
+      "sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/manifests/sources.json",
+      "sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/tools/validate.py",
+      "sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/production/components/receptive-directions-v1.json",
+      "sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assignment.json",
+      "sha256": "482fc9a787904ed337ee93d327ea1d27b39c7b08cc79a95f9f23ff59c7d100a9",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "sha256": "ab26dcaba293e4e33bedd0fb607f5a5a2cf8d05d239b9c5b301619eaab6590c3",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/tools/production_queue.py",
+      "sha256": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/inputs.json",
+      "sha256": "41cf2233c95bf953aaa5fec9d15e519b19a30847a1e179560b1723e3c06e073d",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/assignment.json",
+      "sha256": "4704681831c15164fca2726c9c794bde94bae0f889e32a29ac75638fc7a633b7",
+      "matches": true
+    },
+    {
+      "envelope": "recheck",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-inputs.json",
+      "sha256": "48354d6af9e300b1c082ce2f3ffd6bc9fc181f2d6ddb8345533f88e8a238fece",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json",
+      "sha256": "fe879730877dae9150aa9e5bc91ec5e67c2e42607acd4f701ea47c92dc8244c5",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000485.json",
+      "sha256": "6e52db2f641fba88255242fa7ee207f8d80ffe6d3496d14942d279b91bf2386b",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json",
+      "sha256": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/inputs.json",
+      "sha256": "a2d840a4c39957b903ff2e9ad0814e4681b1e26dab3aed2bb3d88652da8446d8",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/development-examples.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/schemas/contract.md",
+      "sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/schemas/asset.schema.json",
+      "sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/production/author-policy-0.4.md",
+      "sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/manifests/foundation.json",
+      "sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/manifests/sources.json",
+      "sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/tools/validate.py",
+      "sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/production/components/receptive-directions-v1.json",
+      "sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "sha256": "ab26dcaba293e4e33bedd0fb607f5a5a2cf8d05d239b9c5b301619eaab6590c3",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json",
+      "sha256": "6573bd9e0f91b0b6075b1612965f3bcfd5902da8edb67343dd7ba87578fab2aa",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/inputs.json",
+      "sha256": "630d80554ca8507affcf66d15fefd71ab638ee66c8831e1a429c5bb91f4ce190",
+      "matches": true
+    },
+    {
+      "envelope": "deterministic_repair",
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/repair.py",
+      "sha256": "8e282200905a60bc88ec0830dd6c675b17bf282a2dda7bb27ca4fad14dd2cda3",
+      "matches": true
+    }
+  ],
+  "pin_summary": {
+    "recheck_envelope": 19,
+    "repair_envelope": 16,
+    "all_match": true,
+    "recheck_assignment_matches_parent_pin": true,
+    "previous_review_matches_header": true,
+    "prior_and_current_content_hashes_match_packet_and_lineage": true
+  },
+  "provenance": {
+    "repair_assignment": {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assignment.json",
+      "sha256": "246c6e17a426c1273a64f7dc1722493374110a44dae4ceabb2a11470c70f40a2"
+    },
+    "repair_script": {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/repair.py",
+      "sha256": "8e282200905a60bc88ec0830dd6c675b17bf282a2dda7bb27ca4fad14dd2cda3"
+    },
+    "raw_repair_output": {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assets.jsonl",
+      "sha256": "dee8f30b715e43de981c29f4d34c2195cb8d18b29416834a9794b5793afa668e"
+    },
+    "assembled_repair_output": {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5"
+    },
+    "assembly_evidence": {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembly-1.json",
+      "sha256": "37170ddb3f8d3c483d9f2e1487116f8717c0c59733d80020674c8de63528c06c"
+    },
+    "mechanical_evidence": {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/mechanical-1.json",
+      "sha256": "ea11b8151abe7c6df6a4d5903436d98b3808d2e5c962f0d9f9ec26d122e5af35"
+    },
+    "mechanical_full_log": {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/mechanical-full-1.json",
+      "sha256": "9fcc5ba6036ddff4f4c4aaaa2280ec4d6b96dbfa0016adfe6f1c95a71e5bc436"
+    },
+    "method_verified": "Raw repair differs from predecessor only in eight appended local overrides, revision, and lineage. Regenerated assembly differs from raw output only in field annotations and support/known-vocabulary/frequency metadata. All exact predecessor hashes and producing repair job IDs match. No new authoring or source/script execution was performed by reviewer."
+  },
+  "repair_checks": [
+    {
+      "asset_id": "a-000511-speaking-001",
+      "finding_id": "S485-SPEAK-F1",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "utf16_start": 19,
+      "utf16_end": 21,
+      "former_surface": "的话",
+      "resolved_tokens": [
+        {
+          "surface": "的",
+          "entry_id": "e000005",
+          "contextual_support_gloss": "possessive or modifier marker"
+        },
+        {
+          "surface": "话",
+          "entry_id": "e000250",
+          "contextual_support_gloss": "words; what someone says"
+        }
+      ],
+      "decision": "resolved"
+    },
+    {
+      "asset_id": "a-000511-speaking-001",
+      "finding_id": "S485-SPEAK-F2",
+      "field_path": [
+        "payload",
+        "opportunities",
+        0,
+        "zh"
+      ],
+      "utf16_start": 19,
+      "utf16_end": 21,
+      "former_surface": "再说",
+      "resolved_tokens": [
+        {
+          "surface": "再",
+          "entry_id": "e000127",
+          "contextual_support_gloss": "then"
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "contextual_support_gloss": "say"
+        }
+      ],
+      "decision": "resolved"
+    },
+    {
+      "asset_id": "a-000511-speaking-001",
+      "finding_id": "S485-SPEAK-F2",
+      "field_path": [
+        "payload",
+        "opportunities",
+        1,
+        "zh"
+      ],
+      "utf16_start": 21,
+      "utf16_end": 23,
+      "former_surface": "再说",
+      "resolved_tokens": [
+        {
+          "surface": "再",
+          "entry_id": "e000127",
+          "contextual_support_gloss": "then"
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "contextual_support_gloss": "say"
+        }
+      ],
+      "decision": "resolved"
+    },
+    {
+      "asset_id": "a-000511-speaking-002",
+      "finding_id": "S485-SPEAK-F1",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "utf16_start": 19,
+      "utf16_end": 21,
+      "former_surface": "的话",
+      "resolved_tokens": [
+        {
+          "surface": "的",
+          "entry_id": "e000005",
+          "contextual_support_gloss": "possessive or modifier marker"
+        },
+        {
+          "surface": "话",
+          "entry_id": "e000250",
+          "contextual_support_gloss": "words; what someone says"
+        }
+      ],
+      "decision": "resolved"
+    },
+    {
+      "asset_id": "a-000511-speaking-002",
+      "finding_id": "S485-SPEAK-F2",
+      "field_path": [
+        "payload",
+        "opportunities",
+        0,
+        "zh"
+      ],
+      "utf16_start": 20,
+      "utf16_end": 23,
+      "former_surface": "再说明",
+      "resolved_tokens": [
+        {
+          "surface": "再",
+          "entry_id": "e000127",
+          "contextual_support_gloss": "then"
+        },
+        {
+          "surface": "说明",
+          "entry_id": "e000592",
+          "contextual_support_gloss": "explain"
+        }
+      ],
+      "decision": "resolved"
+    },
+    {
+      "asset_id": "a-000511-speaking-002",
+      "finding_id": "S485-SPEAK-F2",
+      "field_path": [
+        "payload",
+        "avoidance_redirection",
+        "zh"
+      ],
+      "utf16_start": 27,
+      "utf16_end": 29,
+      "former_surface": "再说",
+      "resolved_tokens": [
+        {
+          "surface": "再",
+          "entry_id": "e000127",
+          "contextual_support_gloss": "then"
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "contextual_support_gloss": "say"
+        }
+      ],
+      "decision": "resolved"
+    },
+    {
+      "asset_id": "a-000511-speaking-003",
+      "finding_id": "S485-SPEAK-F1",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "utf16_start": 19,
+      "utf16_end": 21,
+      "former_surface": "的话",
+      "resolved_tokens": [
+        {
+          "surface": "的",
+          "entry_id": "e000005",
+          "contextual_support_gloss": "possessive or modifier marker"
+        },
+        {
+          "surface": "话",
+          "entry_id": "e000250",
+          "contextual_support_gloss": "words; what someone says"
+        }
+      ],
+      "decision": "resolved"
+    },
+    {
+      "asset_id": "a-000511-speaking-003",
+      "finding_id": "S485-SPEAK-F1",
+      "field_path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "utf16_start": 36,
+      "utf16_end": 38,
+      "former_surface": "的话",
+      "resolved_tokens": [
+        {
+          "surface": "的",
+          "entry_id": "e000005",
+          "contextual_support_gloss": "possessive or modifier marker"
+        },
+        {
+          "surface": "话",
+          "entry_id": "e000250",
+          "contextual_support_gloss": "words; what someone says"
+        }
+      ],
+      "decision": "resolved"
+    }
+  ],
+  "regression_checks": {
+    "exact_expected_changed_fields": 8,
+    "unexpected_changed_fields": 0,
+    "unchanged_fields_byte_equivalent_as_string_values": true,
+    "all_payloads_including_author_support_glosses_unchanged": true,
+    "instructions_and_grammar_unchanged": true,
+    "other_60_field_annotations_unchanged": true,
+    "all_68_field_texts_and_utf16_token_offsets_verified": true,
+    "obsolete_conditional_dehua_repeated_say_and_stray_ming_dependencies_removed": true,
+    "lexical_resolution": "的 e000005 (modifier de5) + 话 e000250 (words hua4); 再 e000127 (then zai4) + 说 e000025 (say shuo1); 再 + 说明 e000592 (explain shuo1 ming2). Pinned dictionary rows and existing asset-local glosses support these contextual readings.",
+    "support_metadata": "Recomputed field and asset supporting-entry unions, required-known-vocabulary lists and rank-based frequency exceptions agree with all current tokens. Correct 话 is newly added, conditional 的话 and lexical 再说 are removed where obsolete, and stray 明 is removed from brief 002. Existing scaffolds already cover the resolved pieces.",
+    "full_task_meaning_retained": "All prior substantive pass findings stand: same bilingual facts; proactive openings; three fresh distinct opportunities per brief; ordinary readable-book meaning; acceptable patterns and natural corrections; hidden pre-attempt models; application-owned counters/termination; assisted-only correction/repetition; explicit vocabulary and grammar support. No changed wording introduces an answer or increases task load.",
+    "families_retained": {
+      "comparison_basis": "Actual speaking scenario facts and causal decisions compared with every first-sense scenario description in the pinned family plan; IDs were not used as evidence of independence.",
+      "within_speaking": "Three materially distinct families: negotiate locations under weight/safety/access constraints; diagnose damage and request/sequence repairs; recommend materials and break activities for three reader profiles.",
+      "cross_modal_near_neighbors": [
+        {
+          "planned_family": "Community shelf sorts donated books by topic for new readers (reading-002)",
+          "comparison": "Shared book/shelf vocabulary overlaps; reading-002 concerns sorting donated material, 001 concerns physical placement negotiated with a roommate, and 003 concerns selecting types/counts and activities for individual ability/time/interest needs. No story adaptation is evidenced by the pinned descriptions."
+        },
+        {
+          "planned_family": "Recommend a birthday book using recipient interests; choose a book for a practical skill (writing-002/003)",
+          "comparison": "Recommendation/matching is shared at a broad level. 003 adds class-corner planning, reader ability, break-time constraints, quantities and an activity; birthday giving and practical skill study have different purposes/causal decisions."
+        },
+        {
+          "planned_family": "Rain-protected borrowed return, book/notebook pickup, outage reading, train travel, large-print selection, moving/donation, introduction exposure",
+          "comparison": "The speaking briefs do not repeat these causal plots, facts, questions or model responses."
+        }
+      ],
+      "decision": "No additional family edge or overlap repair is required on the evidence available.",
+      "limit": "This is comparison against the pinned planned descriptions, not a certification of unseen sibling assets, all 15 live modality subsets, or corpus-wide exposure exclusion/reserve readiness."
+    },
+    "mechanical_evidence": "Three exact revision-2 passing records and full log with exit code 0, no issues, no contextual findings. Mechanical records were independently bound to the actual source hashes; no linguistic decision was inferred from them."
+  },
+  "prior_findings_disposition": [
+    {
+      "id": "S485-SPEAK-F1",
+      "status": "resolved",
+      "affected_ids": [
+        "a-000511-speaking-001",
+        "a-000511-speaking-002",
+        "a-000511-speaking-003"
+      ],
+      "basis": "All independently prescribed occurrences verified against current annotations; semantic text and contextual scaffolds unchanged."
+    },
+    {
+      "id": "S485-SPEAK-F2",
+      "status": "resolved",
+      "affected_ids": [
+        "a-000511-speaking-001",
+        "a-000511-speaking-002"
+      ],
+      "basis": "All independently prescribed occurrences verified against current annotations; semantic text and contextual scaffolds unchanged."
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "a-000511-speaking-001",
+      "revision": 2,
+      "input_content_sha256": "32b54f1a4d06330b7ff63f9bab2bb1a5233e184af2daa0c32ae10c45f1ab0de1",
+      "content_sha256": "32b54f1a4d06330b7ff63f9bab2bb1a5233e184af2daa0c32ae10c45f1ab0de1",
+      "source_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "source_sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5",
+      "predecessor_revision": 1,
+      "predecessor_content_sha256": "14d2b65e39bfafb67e2a5ec3bf289f7075de43284fd15cfbd4381f503c62aa61",
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "lineage_verified": true,
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_prior_finding_ids": [
+        "S485-SPEAK-F1",
+        "S485-SPEAK-F2"
+      ],
+      "mechanical_record": {
+        "asset_id": "a-000511-speaking-001",
+        "revision": 2,
+        "content_sha256": "32b54f1a4d06330b7ff63f9bab2bb1a5233e184af2daa0c32ae10c45f1ab0de1",
+        "passed": true,
+        "issues": []
+      },
+      "annotation_changes": 3,
+      "support_metadata_changes": {
+        "removed_entry_ids": [
+          "e000553",
+          "e002824"
+        ],
+        "added_entry_ids": [
+          "e000250"
+        ],
+        "required_known_vocabulary_recomputed_and_matches": true,
+        "frequency_support_exceptions_recomputed_and_matches": true
+      },
+      "chinese_field_count": 22,
+      "field_token_count": 504,
+      "semantic_payload_and_scaffolds_unchanged": true
+    },
+    {
+      "asset_id": "a-000511-speaking-002",
+      "revision": 2,
+      "input_content_sha256": "43e7536d6895dd3362626b8fb85c411d36dfa207a6bb913ebaac4922f92d9f6a",
+      "content_sha256": "43e7536d6895dd3362626b8fb85c411d36dfa207a6bb913ebaac4922f92d9f6a",
+      "source_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "source_sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5",
+      "predecessor_revision": 1,
+      "predecessor_content_sha256": "bb3caf25d913502b08fe7e31f6b88adbd4940a74d2bada3316429a8b5f00c9ce",
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "lineage_verified": true,
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_prior_finding_ids": [
+        "S485-SPEAK-F1",
+        "S485-SPEAK-F2"
+      ],
+      "mechanical_record": {
+        "asset_id": "a-000511-speaking-002",
+        "revision": 2,
+        "content_sha256": "43e7536d6895dd3362626b8fb85c411d36dfa207a6bb913ebaac4922f92d9f6a",
+        "passed": true,
+        "issues": []
+      },
+      "annotation_changes": 3,
+      "support_metadata_changes": {
+        "removed_entry_ids": [
+          "e000553",
+          "e001312",
+          "e002824"
+        ],
+        "added_entry_ids": [
+          "e000250"
+        ],
+        "required_known_vocabulary_recomputed_and_matches": true,
+        "frequency_support_exceptions_recomputed_and_matches": true
+      },
+      "chinese_field_count": 22,
+      "field_token_count": 487,
+      "semantic_payload_and_scaffolds_unchanged": true
+    },
+    {
+      "asset_id": "a-000511-speaking-003",
+      "revision": 2,
+      "input_content_sha256": "b4584aec352e42228ab0c542f0c75765abdbffc64d07772388998f842a68e5d4",
+      "content_sha256": "b4584aec352e42228ab0c542f0c75765abdbffc64d07772388998f842a68e5d4",
+      "source_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "source_sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5",
+      "predecessor_revision": 1,
+      "predecessor_content_sha256": "ce8f0889804a769838a020510b5305a57350cbab7c49b3b3d6c4fa972f6b8a34",
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "lineage_verified": true,
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_prior_finding_ids": [
+        "S485-SPEAK-F1"
+      ],
+      "mechanical_record": {
+        "asset_id": "a-000511-speaking-003",
+        "revision": 2,
+        "content_sha256": "b4584aec352e42228ab0c542f0c75765abdbffc64d07772388998f842a68e5d4",
+        "passed": true,
+        "issues": []
+      },
+      "annotation_changes": 2,
+      "support_metadata_changes": {
+        "removed_entry_ids": [
+          "e000553"
+        ],
+        "added_entry_ids": [
+          "e000250"
+        ],
+        "required_known_vocabulary_recomputed_and_matches": true,
+        "frequency_support_exceptions_recomputed_and_matches": true
+      },
+      "chinese_field_count": 24,
+      "field_token_count": 583,
+      "semantic_payload_and_scaffolds_unchanged": true
+    }
+  ],
+  "findings": [],
+  "overall_decision": "accepted_draft",
+  "counts": {
+    "reviewed": 3,
+    "accepted_draft": 3,
+    "changes_required": 0
+  },
+  "approval": {
+    "draft_model_review_only": true,
+    "human_approval": false,
+    "publication_approval": false,
+    "audio_approval": false
+  },
+  "next_action": "Coordinator may use these three exact revision-2 accepted-draft decisions with their passing mechanical records, original review ancestry and repair provenance in integration. Preserve revision 1, its rejected report, and all recheck evidence; perform remaining corpus-wide gates separately."
+}

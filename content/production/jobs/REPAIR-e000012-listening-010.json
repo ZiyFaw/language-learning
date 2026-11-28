@@ -1,0 +1,89 @@
+{
+  "job_id": "REPAIR-e000012-listening-010",
+  "batch_id": "AUTH-e000012-listening-010",
+  "role": "receptive_semantic_repair",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/annotate.py": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "production/author-policy-0.3.md": "4069a1e2dbac549f5b2ff415218e21bfb78cfdac07b54359fda9740b2c9a879d",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "staging/AUTH-e000012-listening-010/assets.jsonl": "b09420990ffaedbea77a8d7ece1d532b9981ce080c4cbcb72962fecfbf0c017c",
+    "staging/REVIEW-AUTH-e000012-listening-010/review.json": "ec739e0e6cd739ae65cf3064fe5b1eeff99be41765ef5cf7e5d606cb64f78129",
+    "staging/REPAIR-e000012-listening-010/inputs.json": "8ce83cdc129e645933f756255972c9c4751fde972921bf6254a3a135505c8d02"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-listening-010",
+    "a-000012-listening-011",
+    "a-000012-listening-012"
+  ],
+  "required_outputs": {
+    "assets.jsonl": 3,
+    "repair-checks.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/REPAIR-e000012-listening-010/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 5664,
+      "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+      "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json plus asset-local reviewed scaffolds; historical scaffold-glosses cache is not authority; learner knowledge never presumed",
+  "grammar_prerequisites": [
+    "g-svo"
+  ],
+  "scaffold_rules": "All supporting vocabulary and grammar explicit; no assumed learner knowledge; no target translation or answer paraphrase in pre-answer help. Grammar notes are editorial serving requirements, not automatically displayed full-answer explanations. Do not turn authored help into proof of mastery. Source supports lexical target only.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REPAIR-e000012-listening-010/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/AUTH-e000012-listening-007/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REPAIR-e000012-listening-010/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Repair exactly 3 receptive assets from another author, first repair round. Apply each precise independent review finding, keep the stable IDs/families, increment revision 1 to 2 and preserve predecessor references/hashes in lineage. Original input files are immutable; write assets.jsonl,repair-checks.json,handoff.json only under own staging. Full original annotated source is available for targeted lookup, compact semantic records and findings in inputs. Follow author-policy-0.3.md. Recompute semantic keys, explanations, quotations and support/grammar declarations; root will recompute derived spans/annotations. Do not copy stale derived arrays. No human/model approval claims. All modules independent, one assessed sense, no audio. Include every Chinese field and scoped segmentation/gloss proposals. L010: broad human depiction is not necessarily portrait. Preserve target dependence without placing literal 人 in the sole matching answer. L011: contextual 那=then/in that case, distinct distractors and neutral grammatical support. L012: design a plausible neutral measurement context that does not disclose person category from floor-scale/60kg stereotypes; simplify nominalizing questions if useful while keeping 人 essential. Exact reviewer findings govern; examples are suggestions, not mandated final prose. A static support gloss must not disclose a target answer. Estimated script duration remains Han count /3, about15–30 seconds, no measured audio.",
+  "worker_identity": "/root/repair_e000012_listening_010",
+  "reserved_id_fields": [],
+  "state": "repair"
+}

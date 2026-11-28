@@ -1,0 +1,78 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-007",
+  "batch_id": "REVIEW-AUTH-e000012-reading-007",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "staging/REVIEW-AUTH-e000012-reading-007/recheck-1-inputs.json": "934e2321ee29b6a5aba61919ce9bd3866a61bdf4a3005398245453f86207c4de",
+    "staging/REPAIR-e000012-reading-007/assets.jsonl": "c7294affa1a7ac551d67b9a19273afc9f86e5bab58ecbab33e840c98bb8ebed9"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-reading-007",
+    "a-000012-reading-008",
+    "a-000012-reading-009"
+  ],
+  "required_outputs": {
+    "phase_A_answers": 3,
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/REVIEW-AUTH-e000012-reading-007/recheck-1-inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 5664,
+      "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+      "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "All supporting vocabulary and grammar explicit; no assumed learner knowledge; no target translation or answer paraphrase in pre-answer help. Grammar notes are editorial serving requirements, not automatically displayed full-answer explanations. Do not turn authored help into proof of mastery. Source supports lexical target only.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REVIEW-AUTH-e000012-reading-007/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REVIEW-AUTH-e000012-reading-007/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REVIEW-AUTH-e000012-reading-007/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Recheck repaired exact assets for all original findings and new regressions, source/target semantics, bilingual questions, actual target dependence, scaffold/grammar, contextual tokenization and families. New records have revision2 and preserved predecessors. Full semantic fields and compact tokenization/bindings in recheck-1-inputs; full sources for targeted lookups. Verify exact contract hashes. Write recheck-1.json with per-asset ID, revision, content_sha256, decision accepted_draft or changes_required, exact blocking findings, actual checks and no human approval. Preserve original phase A and B reports. This is a nonblinded repair recheck. Do not approve by matching keys alone.",
+  "worker_identity": "/root/review_auth_e000012_reading_007",
+  "state": "independent_review",
+  "review_method": "nonblinded_repair_recheck",
+  "repair_round": 1
+}

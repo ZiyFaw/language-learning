@@ -1,0 +1,1293 @@
+{
+  "version": "1.0",
+  "assignment_id": "range-e000521-e000525",
+  "author_identity": "c8132a11593eb531ad2b8c7fd1f6f661/lead-checkpoint-coordinator",
+  "status": "incomplete",
+  "dependencies": {
+    "content/production/parallel/release.json": "1c8524c806b3b226f0e334ad70a2feb9b6caf8bac37ae3ada372844f8d50d259",
+    "content/production/parallel/assignments.json": "c5735347b1ee0bbf52b2432cba629bf394e751c352a2673456e4eae18097596b",
+    "content/production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "content/production/parallel/delivery.py": "d210c57cbbdcf285902e2ef6ccb11a3cf308a2f93bb5a35419de28d51f757dbf",
+    "content/production/parallel/delivery.schema.json": "0acb6b81b91b6e101d23a785803e56879b056587ba41d7b3d2d0f21f407a5222",
+    "content/production/parallel/frozen/range-e000521-e000525.json": "1ae34c025fce18c87075349401c00c2064b3558e7a757f7112ae439cea50ce4b",
+    "content/tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "content/schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "content/tools/validate_sequences.py": "c47442d6a44f94cc448141a0792df5f0860807f2d7dd8b111a3a2918c52ed433",
+    "content/manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "content/schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "content/research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "content/research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "content/production/parallel/README.md": "fce9be300214562a4db9f9ef9a69f55750d5e9b7001a664df49f0cfc92b6082c",
+    "content/production/parallel/FORMAT.md": "087b1b322a503785bfa4037a3d0fe801ed24af63e6d363c5a43affde40af93bd",
+    "content/production/parallel/INTEGRATION.md": "e50735a3f78ea457ef6813eaacc95e9b716f0577a448544e9b660f00ace1121b",
+    "content/tools/production_packets.py": "4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+    "content/tools/batch_check.py": "76632bfce6d8b51f5f5175dd5d9a8e7375919dd19e0179c91bf54337f27602e0",
+    "content/tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7"
+  },
+  "files": [
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/README.md",
+      "sha256": "44c281748c69291f000ac75ceb4db2426ed40d1eaad59c426336b5d7654b3cdf",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/assemble_checkpoint.py",
+      "sha256": "14e24bd52b43f9f64b2b65bf07e6397ead3cbe2a223963ae9983e39ab4e61228",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/checkpoint.json",
+      "sha256": "66146770b7ef9c8abd89dcfdc2815fe2c208904f96f111ed6a320cd91f63f691",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/lexicon.jsonl",
+      "sha256": "a86f8d1bc8e8febd37a3184c79bab153ab1a98f344a839f50db4ad6e2dd2ebe6",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/patterns.jsonl",
+      "sha256": "beb415fd470b6486bd6f101b48d2a55a14356f721b33497a31e4736b2718d00c",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/pronunciations.jsonl",
+      "sha256": "97902235313bc0574d3ee6ca490b0a695e2571c80f86c2faf5e26c0435551bea",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/senses.jsonl",
+      "sha256": "b9c20daf1b8090fdc8a71d9ba775c64fdb639e69549eded4222e1c518b3945b6",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/checkpoint-input-audit.json",
+      "sha256": "06b359c07b5c3d18f1819704316d7394bf0db5a03285dd4abf1bcfaa09c7d258",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/context-files.json",
+      "sha256": "624c691d37a97051d5deb48cf375404aac7e91a8c58d5fce2f46c16ab6914a23",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/current-state.json",
+      "sha256": "66c0316542c963209568dcab9114c0d9e0b5d1759090fe99cf465dcbbce65969",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/families-full-reserve.json",
+      "sha256": "335aa6bf14396efdbe586f0c311c891fe86a40dfe20eca2628b3c819a18c06c5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/families-initial-primary.json",
+      "sha256": "9e79fd54d27a0aaac46846213e6fda38b54ee757dbf0c75648b7b6eb55e79a00",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/mandarin-521-claim.json",
+      "sha256": "61dee1a56cd40e3450cd71d0b5129ce732f0997b183fdcf8188a21abb48ead9c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/mandarin-521-existing-tests.log",
+      "sha256": "3874d83b868139a24fd34af19c04872a71d653fe35e78f6645e969a158448179",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/mandarin-521-protocol-tests.log",
+      "sha256": "cba9eef6a609d1c2f9db8b0805694af1eadff7c356e294279171c91c23762ed2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/recent-activity.json",
+      "sha256": "79dba136bb8c3995af5baa3d2d6e4e7b65155f7bccc1cb7d1475962fa282d9de",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/source-gap-scan.json",
+      "sha256": "9b343ad39f643e7cd16d9c5c7a8d75dcaf870467ee4b264e2f84289726a40127",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/spec-comparison.json",
+      "sha256": "9285b4bc97466f2f060e277150503a85ad154480d8721d8aaf244071871936fc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/startup.json",
+      "sha256": "c1b44ad056715402e0daeaff5682a605d2538ddfbba936d72a521c670a43eba4",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/evidence/tooling-regression-lead.log",
+      "sha256": "6d8aa25de969901658c9dd698358a04d5741ad4dfbd4a777c1d2485021151d98",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/frozen/e000522.json",
+      "sha256": "9f6602ecd3097b01ff5eead5f70673edde2b964478403e137b26537e59c38f9e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/frozen/e000524.json",
+      "sha256": "b843b938c3555bc28e546d3d4dd7304cdeb6d3cc9099c54e1e517f1b865a3758",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/frozen/e000525.json",
+      "sha256": "cf958a8a43292f49a4c59c6b9dc7679cc3c624cf4c6e413ab1988863d5f7f4be",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/id-uses.json",
+      "sha256": "63b9e5ba3b6224e52f3866b9b17ffeba642d4fb63cf3406d2e6c0efb94d71116",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/ledger-at-delivery.json",
+      "sha256": "bd616bb001a1289be62df089a344e02b9a62714b4b84b9414e2b2a9d2b333195",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/assignment.json",
+      "sha256": "dab31f23f6bfd94d3fdab77abe1666acea2966a518ca1bd5797e674b35e7e6ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/evidence-checks.json",
+      "sha256": "f2a411b1effd79b0d4aef6d4a6e93a03ba6c9b245d6fa63d3eda6edd5665b19b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/freeze-proposal.json",
+      "sha256": "4dcdde847601e0899683b07c9d66ce57a25d6b909d327951ed7c58feafe3fc58",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/handoff.json",
+      "sha256": "18dccbdda0402a83654878dad9bc5a9c9ea2cbb2f5e016f04e5c7cdfd36197a3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/inputs.json",
+      "sha256": "fd6c2ec5c6f99f29d5162c81ab546e2a83313d375e8d3835fc6cfbf1d55e1a53",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/lexicon.jsonl",
+      "sha256": "15a6da2bec8ff4f03df6329e0d13f3db1178430f40fd39cfa52f3e2cf88b18c9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/patterns.jsonl",
+      "sha256": "a3a48d3cb51459f46ebdc2412e54de445b2be348659af03b61a957e525cee669",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/pronunciations.jsonl",
+      "sha256": "ff3078c0dd984b404a4f21e4d8f88a94120c03c82d73b183562e5c3a553265d5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/senses.jsonl",
+      "sha256": "4128b22462f75142bf28641a51938fc18c60dacfa788633be55ad99881d48ae6",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/assignment.json",
+      "sha256": "6211d8c3c680cdc96a8f0bffa91d08d7212bd9701a67b819a0bbeb5ac3817b73",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/evidence-checks.json",
+      "sha256": "5bda07134b4712ab55a00f24e83991d2293370c6bb854f3f4ec4be33d831e0bf",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/freeze-proposal.json",
+      "sha256": "6ce37e2f98296427237e34b754735acc5901f8e523d9919ea84c37d1f7f6b20c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/handoff.json",
+      "sha256": "3e9b9c9a0852f9de8b8d954bb09ca6cb520ed303ff98f6ae665ca089897ddd50",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/inputs.json",
+      "sha256": "3d75fdb6a17416ac53cf4b96cfdf986a2b15bcbb092ac056e6cadf81d7d81de1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/lexicon.jsonl",
+      "sha256": "758ff769fd66360e18b29165a7a9553afe107908cb930ae7fb58356aa1c3e8b2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/patterns.jsonl",
+      "sha256": "6e836a83065dee870ea13a684a7fa8460af3a8cf7601ae7482bc6dba35b1e92e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/pronunciations.jsonl",
+      "sha256": "ecece49e55d624317eadbc8aab15d9d6bb7cdef583c04f413889d534e4af3f74",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/revision-history.json",
+      "sha256": "d925044aad77b62fca1b3a5ababc377882644da081cfb836374cb0ec91ceaf12",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/senses.jsonl",
+      "sha256": "195345c29e48b352136112a32e5e8933430e3c42b874dd671a19ae5339ec4593",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/assignment.json",
+      "sha256": "b6bc48b3c65afaf527d42b7c5a1521bbbcd045d72d6a49537a24dd5df8471a31",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/evidence-checks.json",
+      "sha256": "63c97763bc8388ebae6fa320bde628ccde5c5938af1214d535737c71c55412c7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/freeze-proposal.json",
+      "sha256": "7be5d3f7e29c5fcbcce90043f517025baf42c6627112ba3616f80abf397af567",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/handoff.json",
+      "sha256": "83635b5c313c50d872f7f2d8ea6b8149f791bee30e8daddf4f893a13f28e7130",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/inputs.json",
+      "sha256": "5856e06f11d9ad05d124afdb0b16d831f8807a7454304cd81051f9b6ee0d14bc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/lexicon.jsonl",
+      "sha256": "9c0f386197051be4f8e5a8ad0a58c3dd826c6e3e6475e4354e28d382cc508f05",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/patterns.jsonl",
+      "sha256": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/pronunciations.jsonl",
+      "sha256": "920e2323cb2f4eda891758e2e60dcdeaa0ceff1dc0087322c0dec23e25c6d042",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/senses.jsonl",
+      "sha256": "668e5985e8349cbdf7904e5bf2119f67d9da4ed460713b2d0cc1c3165cbba1c4",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/assignment.json",
+      "sha256": "62def45188b9c08635fb5a32834ad59ee67525e6f8cf4feecb1cb58b9d6d73e9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/evidence-checks.json",
+      "sha256": "36323362827da5a1f617caf4970dcd393e30e03669d4a2a26fc944fdb56f7f71",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/freeze-proposal.json",
+      "sha256": "529d54a48cecb48089486141774761c6cebc7c6fd57ca2e12d83f5d32987333b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/handoff.json",
+      "sha256": "d1f702896893cef28a3744efa888adbbe3103873e6471024d8b90a5db6f99f18",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/inputs.json",
+      "sha256": "9fbbc4b1be8d7262d5cf1bb1458db1c80f300799f9d3dd1c3cd8500caf81d0f4",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/lexicon.jsonl",
+      "sha256": "803563a5edc62dc23aea6bf073b5a03864746b4483a6ed938c0dea13af63370d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/patterns.jsonl",
+      "sha256": "e0b661cfcfd3b65ce917095f8727249eb5eb51efeefdc79a65bdb8385d799563",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/pronunciations.jsonl",
+      "sha256": "4c7eac8976fee7f54f2a38f821e8e9e2de0775c32754e503ee3173df6f3dcd55",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/revision-history.json",
+      "sha256": "e8160f565aa98bcce829e14264ec97d081230b4e9936f8d0ed325c8c035cdfc6",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/senses.jsonl",
+      "sha256": "05f72ae43962cb49250220b5e0bfad5030aea438e0628f240c83b5be5f401143",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/assignment.json",
+      "sha256": "cbba7b15c507cf9517612bc90c78de482a035a9208a6efe306102395f061b0fd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/evidence-checks.json",
+      "sha256": "dff10f67a9b4d04ba056658f13ba35e3809e630c2845d5de4eb861424b66a5b9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/freeze-proposal.json",
+      "sha256": "f8489921733dcf596441855b1d811ffdf796ec732882a6110d9a8cf2cedf6c05",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/handoff.json",
+      "sha256": "2a0904f49efa2426438e45b1cd9a21b43bcc9ed2acda71c89c7dab224c9b8c75",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/inputs.json",
+      "sha256": "f6187d9c276688b5ab27b8d3c2c4b7c47bff9f73207636516746b30b26a3fcf3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/lexicon.jsonl",
+      "sha256": "5394966b26100f3f979135a522ada06971b795754891e20b4afc33bd11655c44",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/patterns.jsonl",
+      "sha256": "3371606a6ac3190a937b3b6a3051fd55b733ee6248f865340e45c7f59cec220f",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/pronunciations.jsonl",
+      "sha256": "a2ac2a429fb02324a5825165cb728aee164df19c8d648ae07b7510e4bb9f786c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/senses.jsonl",
+      "sha256": "4367f404bb116aee1695e4ca8eb99a703c4644c9f9a39720ea22aca1dbfa5d7d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/assignment.json",
+      "sha256": "eae9bc9c9056fa2f7838cb045aa1f1b96a08fc654be2c1d4ededdc887c0a9835",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/evidence-checks.json",
+      "sha256": "2d73bbd5fa487c485aa284124abf3571183efa403a262560b6e2263aa3914661",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/freeze-proposal.json",
+      "sha256": "cb5674b07b5c814bde7d058ea2026c63847d92667506dc949f321fa7d737f957",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/handoff.json",
+      "sha256": "258c56b388d184f1ac297510b824ac56b6078a4c9bea4fac288ac1c91c370e04",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/inputs.json",
+      "sha256": "e5e91556fafcdadb10fbbd2d112f26f8897637e0923e900118c2481052231a3e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/lexicon.jsonl",
+      "sha256": "a0eb6f4e3bf0bf90046b846eca283b7bf59ae93c66ab59b0151817cf7c83991b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/patterns.jsonl",
+      "sha256": "53254ad47953e779c80f02cc9a94bd218d928dbb4358037c637e4187d36e4cbd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/pronunciations.jsonl",
+      "sha256": "a2ac2a429fb02324a5825165cb728aee164df19c8d648ae07b7510e4bb9f786c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/revision-history.json",
+      "sha256": "66f84ee4ffea7b7a8e9453adf87b9590d357d55ebdcf155ffe7310a4248f8419",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/senses.jsonl",
+      "sha256": "6886a8a7f7197238ef06f8ba1b9b2bc6ba47418f422ae5285b199baf895e72a5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/metrics.json",
+      "sha256": "b1c1b2ea5175ef8e7ed04d1ca8e0998946f490f54493d0a51aea9ce232564045",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/assignment.json",
+      "sha256": "10ceae5e0b4c9e19c921528fcba34447016482a3f3f4292a4bc5313ef589a549",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/handoff.json",
+      "sha256": "eaaa47035067c5a19e40898ba8aa9982d87abc7d4d7793ac886a5cbdb2a014c5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/inputs.json",
+      "sha256": "a84ba54692f23c817cf5a52fc08bf29167643579de33a2a04d421190518430c0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/review.json",
+      "sha256": "a70c9bb5b332111a1cf7dfb23648fd6886a9fb83817616677395c462078e07fc",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/v2/assignment.json",
+      "sha256": "0036a2643785b66b853006b0e27ee0ca7efc0a4623e7bd87b6aee5ff931af8f1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/v2/handoff.json",
+      "sha256": "6688a56516a0fdd662ef5fdb5cf2d3c5a5f754a3f0592e251cf1fed7ad857e60",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/v2/inputs.json",
+      "sha256": "9ed40de5ac7f94b49e4434acbfb626eb2add32de3a202f35feba09dbd27393dc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/v2/review.json",
+      "sha256": "0fe24103fcde6a240dce13b0e9a330884904654084a46b55325d2a2dd6d3fc4b",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/assignment.json",
+      "sha256": "6d321df33b5fad736d677c8ea186c1942f52047770d5b7c07d59a2592b112f01",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/handoff.json",
+      "sha256": "87068b9dee704aa219868aa85b9cba54613769fee1fb62484688dd202c69ec82",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/inputs.json",
+      "sha256": "a1ad34ad6e68a37c64f355f8996d937ea1923605684e3ab93261226d6c33405b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/review.json",
+      "sha256": "97a6eb06c749d82a432366b56fd344c9b4317db24c460c2c8c27c1456027c360",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/v2/assignment.json",
+      "sha256": "6978d4ab789f3b2e1cfdc936810b0a9146312270ad258370fa0fe45c037b04c8",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/v2/handoff.json",
+      "sha256": "ef33a1e162ffde013da752f83449a7de4afb34eebe2ef07a8a2315b138960e27",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/v2/inputs.json",
+      "sha256": "ea4857dd35757da672b807f798829bcf81eb41d44b9468cd230c8d2c5c50169f",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/v2/review.json",
+      "sha256": "5389c27be28dc73d366d201f99ed9238a1d574b9273b4775ae8a5c0fbdb40c6d",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/assignment.json",
+      "sha256": "5874b3e8372c669ced8000791a5c394f8c51af774049222065dd77a99595c2eb",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/handoff.json",
+      "sha256": "367e1f4361f260e457ce42bb67c84220a5165859df56e1688b865b7f618f3903",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/inputs.json",
+      "sha256": "34d7a1eccb1cee25564fa99e4975a329174031987066453c1e69852364561229",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/review.json",
+      "sha256": "b90855cbad68a4bebc0bbf710a3270396a8609552b018c91e70290b44d5abbee",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/v2/assignment.json",
+      "sha256": "2e12e8adf58e275dc219c809ddd6767c366022ed87223df46ec90ecdd56197bf",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/v2/handoff.json",
+      "sha256": "bbcab860bb29501c00daca9af923821e7f07219a04e7345f3cf7b3ab148a3d1e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/v2/inputs.json",
+      "sha256": "691acd8a5ffbf81bfdf47d47e34f70bde29c0256c393bcbc5f1d364b2c036df4",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/v2/review.json",
+      "sha256": "fd34e19850c2f70eabf3a24673efa9f11229aafac8caf04854fbaaec713a477b",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/assignment.json",
+      "sha256": "418da5516fa58c86817682a60469b060c30b32d70c57a577e2b7907e3443e3a8",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/findings.json",
+      "sha256": "3683efa8d6e4d60d20a2e18a0c48199392151d8203522b84faf9d6b6f2d84fde",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/handoff.json",
+      "sha256": "55b7436b77d2351b16d6422b8d102f99ac5bfccf6e44770e6e1b14a4208dc6d0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/inputs.json",
+      "sha256": "b9aa4d532b2ccb9c930e31e0f86bcb6dac89af2f30d123c782f187b6754be5a0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/regression.py",
+      "sha256": "15871c34d1d140659ee3d8d85413e0696d2aef6430ca9617639c99432972eae7",
+      "kind": "evidence"
+    }
+  ],
+  "lexical_deltas": {
+    "lexicon": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/lexicon.jsonl",
+    "senses": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/senses.jsonl",
+    "patterns": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/patterns.jsonl",
+    "pronunciations": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/current/pronunciations.jsonl"
+  },
+  "assets": null,
+  "annotations": [],
+  "family_links": null,
+  "reviews": [],
+  "lineage": [],
+  "mechanical_checks": [],
+  "sense_inventory": [
+    {
+      "entry_id": "e000521",
+      "supported_sense_ids": [
+        "s000685",
+        "s000686"
+      ],
+      "taught_sense_ids": [
+        "s000685",
+        "s000686"
+      ],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/evidence-checks.json",
+          "sha256": "5bda07134b4712ab55a00f24e83991d2293370c6bb854f3f4ec4be33d831e0bf"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/v2/review.json",
+          "sha256": "0fe24103fcde6a240dce13b0e9a330884904654084a46b55325d2a2dd6d3fc4b"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000522",
+      "supported_sense_ids": [
+        "s000705",
+        "s000706",
+        "s000707"
+      ],
+      "taught_sense_ids": [
+        "s000705",
+        "s000706",
+        "s000707"
+      ],
+      "deferred_senses": [],
+      "finalized": true,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2/evidence-checks.json",
+          "sha256": "5bda07134b4712ab55a00f24e83991d2293370c6bb854f3f4ec4be33d831e0bf"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-521-522/v2/review.json",
+          "sha256": "0fe24103fcde6a240dce13b0e9a330884904654084a46b55325d2a2dd6d3fc4b"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000523",
+      "supported_sense_ids": [
+        "s000725"
+      ],
+      "taught_sense_ids": [
+        "s000725"
+      ],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/v2/evidence-checks.json",
+          "sha256": "36323362827da5a1f617caf4970dcd393e30e03669d4a2a26fc944fdb56f7f71"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/v2/review.json",
+          "sha256": "5389c27be28dc73d366d201f99ed9238a1d574b9273b4775ae8a5c0fbdb40c6d"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000524",
+      "supported_sense_ids": [
+        "s000745"
+      ],
+      "taught_sense_ids": [
+        "s000745"
+      ],
+      "deferred_senses": [],
+      "finalized": true,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/evidence-checks.json",
+          "sha256": "2d73bbd5fa487c485aa284124abf3571183efa403a262560b6e2263aa3914661"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/v2/review.json",
+          "sha256": "fd34e19850c2f70eabf3a24673efa9f11229aafac8caf04854fbaaec713a477b"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000525",
+      "supported_sense_ids": [
+        "s000765",
+        "s000766"
+      ],
+      "taught_sense_ids": [
+        "s000765",
+        "s000766"
+      ],
+      "deferred_senses": [],
+      "finalized": true,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/v2/evidence-checks.json",
+          "sha256": "2d73bbd5fa487c485aa284124abf3571183efa403a262560b6e2263aa3914661"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/v2/review.json",
+          "sha256": "fd34e19850c2f70eabf3a24673efa9f11229aafac8caf04854fbaaec713a477b"
+        }
+      ]
+    }
+  ],
+  "progress": {
+    "required": 117,
+    "authored": 0,
+    "mechanically_valid": 0,
+    "model_reviewed": 0,
+    "accepted_draft": 0,
+    "initial_primary_ready": false,
+    "full_reserve_ready": false
+  },
+  "blocked": [
+    {
+      "id": "TOOL-1",
+      "finding": "New direct staging/<job>/ packets, answers, reveals and reports cannot be packaged at their original paths unless their exact bytes already exist as pinned dependencies in the immutable release checkout. Nested packet jobs and nested batch_check --output are rejected. Adding the file to a disposable repo allows the check but alters the immutable checkout and is not an authorized workaround. batch_check stdout can be captured as a new nested log, but does not solve packet path compatibility or preserve an existing direct report path; its report is not itself the required FORMAT.md:15 mechanical envelope.",
+      "next_action": "Coordinator issue a versioned centrally tested release amendment: support validated nested owned job roots in packet and batch tools, maintaining generated references, exclusive-write/path safety and historical compatibility; alternatively define an authenticated original-path/byte/hash mapping protocol and integration support. Re-pin and rerun gates.",
+      "severity": "blocking"
+    },
+    {
+      "id": "TOOL-2",
+      "finding": "A single assignment package containing frozen author assignments of two genuinely distinct workers is rejected for either choice of the one manifest author_identity. Sequential distinct workers remain distinct; one-author-at-a-time concurrency does not imply identity equality. Separate packages have not been shown to satisfy the exact complete assignment contract. Relabeling identity would falsify provenance.",
+      "next_action": "Coordinator version schema, validator, integration and documentation together to bind each asset unambiguously to its frozen author assignment and actual worker identity, enforce reviewer independence against the relevant actual author(s), disallow ambiguous allocations, and preserve freeze/hash checks and historical compatibility. Test sequential distinct authors, self-review, ambiguity and tampering; preserve concurrency policy.",
+      "severity": "blocking"
+    },
+    {
+      "id": "e000521",
+      "severity": "blocking",
+      "finding": "Whole-entry origin/source coverage remains unresolved: pinned evidence directly supports place-origin and the email label, but not the important non-geographical origin extension. s000687 records a candidate question, not a proven independent meaning.",
+      "next_action": "Integration owner pins authorized minimal non-geographical source evidence through a versioned source-manifest amendment; adjudicate broadening s000685 and retiring the candidate if appropriate; obtain exact-output independent review before full inventory freeze."
+    },
+    {
+      "id": "e000523",
+      "severity": "blocking",
+      "finding": "Whole-entry inventory remains unresolved for political-status meaning and important individual/classifier and modifier constructions. Partial public-group sense s000725 is reviewed; common evidence gaps are not rare deferrals.",
+      "next_action": "Integration owner pins appropriate lexical/official political-status and usage evidence, establishes boundaries, adjudicates p001444–p001447 and any additional sense using this entry pool, then obtains exact-output independent review."
+    }
+  ],
+  "remaining": [
+    "e000521 来自: 26 identified initial written assets remain; all asset stages zero.",
+    "e000522 经过: 39 identified initial written assets remain; all asset stages zero.",
+    "e000523 群众: 13 identified initial written assets remain; all asset stages zero.",
+    "e000524 选举: 13 identified initial written assets remain; all asset stages zero.",
+    "e000525 以下: 26 identified initial written assets remain; all asset stages zero.",
+    "Resolve full common inventory and important-construction evidence gaps for 来自 and 群众; then reassess quantities.",
+    "Central delivery protocol amendment and explicit historical-input reconciliation are indispensable before routed lesson production can resume."
+  ],
+  "restart": [
+    "cd /workspace/mandarin-e000521-e000525 && /tmp/mandarin-521-venv/bin/python content/production/parallel/delivery.py content/staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/package --repo /tmp/mandarin-521-frozen-clean",
+    "cd /workspace/mandarin-e000521-e000525/content && /tmp/mandarin-521-venv/bin/python staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/tooling-review/regression.py",
+    "cd /workspace/mandarin-e000521-e000525 && /tmp/mandarin-521-venv/bin/python content/production/parallel/claims.py --repo . snapshot",
+    "Resolve TOOL-1/TOOL-2 centrally with reviewed versioned schema/tooling/integration amendment, retain immutable historical release/input pins, and record explicit compatibility before any resumed authoring. Do not silently repin this wave.",
+    "After checking remote ownership and preserved handoff, obtain documented ownership for a new run or coordinator recovery as applicable; never resume a released lease automatically. Resolve e000521/e000523 source gaps through the central process; continue bounded 3/3/3/3/1 production with actual reviews and family plans."
+  ],
+  "ownership": {
+    "release_id": "mandarin-parallel-20261105-v1",
+    "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+    "run_id": "c8132a11593eb531ad2b8c7fd1f6f661",
+    "claim_commit": "ee145afcd1eefac9364f22d0c45d6a58d0b45ba3",
+    "token_sha256": "0f3552812ff9004450397b7a92c69622b1f76ef4c828bd0a16352971054ed526"
+  },
+  "frozen_author_assignments": [],
+  "quantities": [
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000685",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000685",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000685",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000685",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000685",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000686",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000686",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000686",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000686",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000521",
+      "sense_id": "s000686",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000705",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000705",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000705",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000705",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000705",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000706",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000706",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000706",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000706",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000706",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000707",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000707",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000707",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000707",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000522",
+      "sense_id": "s000707",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000523",
+      "sense_id": "s000725",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000523",
+      "sense_id": "s000725",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000523",
+      "sense_id": "s000725",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000523",
+      "sense_id": "s000725",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000523",
+      "sense_id": "s000725",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000524",
+      "sense_id": "s000745",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000524",
+      "sense_id": "s000745",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000524",
+      "sense_id": "s000745",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000524",
+      "sense_id": "s000745",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000524",
+      "sense_id": "s000745",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000765",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000765",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000765",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000765",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000765",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000766",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000766",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000766",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000766",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000525",
+      "sense_id": "s000766",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    }
+  ],
+  "canonical_coverage": 0,
+  "family_readiness": {
+    "initial_primary": {
+      "structurally_ready": false,
+      "ready": false
+    },
+    "full_reserve": {
+      "structurally_ready": false,
+      "ready": false
+    }
+  }
+}

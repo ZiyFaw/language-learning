@@ -1,0 +1,515 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-010",
+  "reviewer_identity": "/root/review_auth_e000012_reading_010",
+  "review_type": "independent_linguistic_model_review",
+  "reviewed_at": "2026-11-04T14:36:44.291541+00:00",
+  "phase_A_sha256": "ceacc5cf39cb6283bcb64435d34efbbdc176b6e629099b9eb2f770d9600440c0",
+  "blind_input_sha256": "e0c3070c50c059126bda314ecd26abb9f1d850340e9f8ada3fde6436205d33ce",
+  "keys_B_sha256": "82225a6de07d0ff36834a487cfd019980af8e12e5d78e000a41118b6509f35ef",
+  "hash_method": "tools/validate.py:content_hash; excludes only status and review_refs",
+  "review_scope": "The three allocated exact revisions, their complete pre-answer scaffolds, grammar, keys, evidence, translations, annotations, local glosses and frozen e000012 lexical packet. No external families, held-out material or human approvals inspected.",
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-010",
+      "revision": 1,
+      "content_sha256": "997cd91bbe56db5d724888833baf524a677a8f94cbfd1256f8ead2d3e8a97af1",
+      "reviewer_identity": "/root/review_auth_e000012_reading_010",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:36:44.291541+00:00",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "B010-01",
+          "severity": "major",
+          "affected_ids": [
+            "a-000012-reading-010:q1"
+          ],
+          "category": "unsupported_correct_option",
+          "evidence": "text[35:53] 救生队救上来了两个人，小船还在水里。; payload.questions[0].prompt explicitly/明确; correct B 已经上岸 / are ashore; grammar_exceptions[2] and local 上来 gloss specify upward/out toward observer only.",
+          "reasoning": "B is the unique best option and matched the blind solve, but rescue upward out of water does not entail arrival ashore. Rescue onto another vessel/platform remains compatible. The English passage translation wisely says brought to safety, so it supplies no missing shore evidence either. The question requests an explicitly stated outcome and its credited option overclaims the text.",
+          "next_action": "Make shore explicit, e.g. replace the rescue clause with 救生队把两个人救上岸了，小船还在水里。 Update the English translation, add the generic 把 scaffold for the actual passage, replace the 上来 grammar note with 上岸, and regenerate all offsets, keys/evidence, annotation records and the exact content hash. Alternatively rewrite all q1 outcomes to report rescue out of the water without asserting shore, supplying any new non-target grammar."
+        }
+      ],
+      "advisory_notes": [
+        {
+          "id": "B010-N1",
+          "severity": "minor",
+          "evidence": "q3 distractors 放回笼子里 / 贴在船上",
+          "disposition": "Optional improvement; the cage/boat actions are weakly plausible for a log but do not create a second text-supported answer or invalidate this supporting-detail question."
+        },
+        {
+          "id": "B010-N2",
+          "severity": "minor",
+          "evidence": "grammar_exceptions[4] says 把, used in an option, although no current option contains 把.",
+          "disposition": "Remove this stale occurrence claim when repairing the required shore defect; if the suggested passage repair introduces 把, describe it as passage grammar."
+        }
+      ],
+      "blind_key_comparison": {
+        "blind_answers": "BCA",
+        "revealed_answers": "BCA",
+        "all_match": true
+      },
+      "naturalness_register_review": "The rescue-log register, named participants, raincoat-drying plan and group-chat conclusion are coherent. 救上来了两个人 is natural, but means something less specific than ashore.",
+      "bilingual_equivalence_review": "Prompts/options correspond across languages. The passage translation brought two people to safety matches the broad rescue outcome. The bilingual q1 shore overclaim is shared by both languages, rather than a translation-only error.",
+      "target_sense_and_pattern_review": "Literal counted human noun 两 / 个 / 人 realizes p000010 and p000009. No lexicalized compound is being mistaken for free 人.",
+      "target_dependence_review": {
+        "q1": {
+          "semantic_dependence": true,
+          "counterfactual": "With 人 and its semantic contribution unavailable, the explicit boat fact eliminates C but leaves A versus B; the generic 个 gloss does not identify people. Named-person glosses map the names to humans but do not say which category was rescued. Rescue priorities may make B plausible by world knowledge, but the actual log fact still requires the noun."
+        },
+        "q2": {
+          "semantic_dependence": false,
+          "assessment": "Correctly marked supporting detail."
+        },
+        "q3": {
+          "semantic_dependence": false,
+          "assessment": "Correctly marked supporting detail."
+        },
+        "preanswer_support": "All author_support_glosses, fictional-name metadata, token/field glosses and grammar notes checked. No pre-answer 人 translation or answer paraphrase found. Keys, evidence, explanations and full translations are declared post-answer-only and must remain so."
+      },
+      "grammar_and_difficulty_review": "Numeral/classifier syntax, container-state 着, directional result, 完/resequencing and intended/take-away actions have explicit generic notes. Foundation IDs are serving requirements, not presumed mastery. The only required semantic repair is the shore outcome; stale 把 occurrence metadata should be cleaned with it.",
+      "evidence_review": [
+        {
+          "question_id": "q1",
+          "quote": "救生队救上来了两个人，小船还在水里。",
+          "span": {
+            "start": 35,
+            "end": 53
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "insufficient_for_ashore_claim"
+        },
+        {
+          "question_id": "q2",
+          "quote": "雨衣都湿了，下午要拿去晒。",
+          "span": {
+            "start": 53,
+            "end": 66
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        },
+        {
+          "question_id": "q3",
+          "quote": "她查完记录，再发到群里。",
+          "span": {
+            "start": 66,
+            "end": 78
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        }
+      ],
+      "annotation_review": {
+        "offset_convention": "UTF-16-half-open",
+        "all_token_offsets_and_complete_field_coverage_checked": true,
+        "all_evidence_offsets_checked": true,
+        "override_piece_concatenation_checked": true,
+        "contextual_boundaries_reviewed": true,
+        "target_tokens": [
+          {
+            "surface": "人",
+            "start": 44,
+            "end": 45,
+            "entry_id": "e000012"
+          }
+        ],
+        "local_gloss_adjudication": "All unique local gloss surfaces, including exception glosses across instructions/scenario/prompts/options/explanations, are contextually acceptable. Dictionary candidates are not treated as adjudicated senses; the displayed local gloss is the reviewed choice. Pending author exception statuses are retained in the immutable reviewed content.",
+        "local_glosses_reviewed": {
+          "上": "on",
+          "上岸": "come ashore; be brought ashore",
+          "上来": "up out toward the observer",
+          "下午": "afternoon",
+          "两": "two",
+          "个": "general counting word following a number",
+          "为什么": "why",
+          "也": "also; too",
+          "了": "completed action or changed state particle",
+          "什么": "what",
+          "今天": "today",
+          "做": "do",
+          "再": "then; subsequently",
+          "写": "write",
+          "发到": "send to",
+          "只": "counting word used for ducks",
+          "合适": "suitable",
+          "后": "after",
+          "和": "and",
+          "在": "be located in or at",
+          "太": "too",
+          "她": "she",
+          "小": "small",
+          "小船": "small boat",
+          "已经": "already",
+          "干": "dry",
+          "所以": "so; therefore",
+          "拿去": "take away to",
+          "指": "refer to",
+          "放回": "put back",
+          "救": "rescue",
+          "救援": "rescue work",
+          "救生队": "rescue team",
+          "明确": "explicitly; clearly",
+          "晒": "put in the sun to dry",
+          "最": "most; -est",
+          "查完": "finish checking",
+          "检查": "check",
+          "水": "water",
+          "湿": "wet",
+          "的": "modifier or possessive linking particle",
+          "短文": "short passage",
+          "笼子": "cage",
+          "答案": "answer",
+          "结果": "outcome; result",
+          "群": "group chat",
+          "船": "boat",
+          "装着": "containing; holding inside",
+          "要": "be intended to",
+          "记录": "log; record",
+          "说": "say; state",
+          "读": "read",
+          "贴": "stick; paste",
+          "起初": "at first",
+          "还": "still",
+          "选择": "choose",
+          "都": "all; both",
+          "里": "inside; in",
+          "雨衣": "raincoat",
+          "鸭子": "duck",
+          "小秋": "Xiaoqiu, a fictional personal name",
+          "小周": "Xiaozhou, a fictional personal name",
+          "小林": "Xiaolin, a fictional personal name"
+        },
+        "non_target_surfaces_missing_local_gloss": [],
+        "mechanical_pass_not_semantic_evidence": true
+      },
+      "family_review": {
+        "content_family_id": "f-000012-reading-010",
+        "scope": "Only the three assigned assets inspected; no global family-uniqueness claim.",
+        "finding": "The rescue log, alarm sound selection and cake-decoration request are distinct situations, not translations or paraphrases of one story. They share a valid person-versus-animal assessment contrast; keep adaptations of each story within its own declared family."
+      },
+      "release_boundary": "Independent model draft review only; no human approval, publication approval, learner mastery or audio validation asserted."
+    },
+    {
+      "asset_id": "a-000012-reading-011",
+      "revision": 1,
+      "content_sha256": "79010a7b5cf37c6ea329330475ed958a505bf775df16b008f1ee00f7a95504f0",
+      "reviewer_identity": "/root/review_auth_e000012_reading_010",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:36:44.291541+00:00",
+      "decision": "accepted_draft",
+      "findings": [],
+      "advisory_notes": [],
+      "blind_key_comparison": {
+        "blind_answers": "CAB",
+        "revealed_answers": "CAB",
+        "all_match": true
+      },
+      "naturalness_register_review": "A stored-recording alarm is plausible and the message register is natural. 人的声音 is understandable as a human voice; 小叶的录音 is naturally a recording of Xiaoye in this list of sound sources. 隔壁还在睡觉 is ordinary metonymy for the occupant next door.",
+      "bilingual_equivalence_review": "Question answers and explanations correspond. Water recording is a harmless broad rendering of 流水的录音. The post-answer translation a person’s sound is grammatical but human voice would be more idiomatic; this is optional copy polishing and changes no assertion or answer.",
+      "target_sense_and_pattern_review": "人 / 的 / 声音 is an ordinary human noun modifying 声音 through 的, within p000009. It is not a lexicalized compound.",
+      "target_dependence_review": {
+        "q1": {
+          "semantic_dependence": true,
+          "counterfactual": "The previous-water fact rules out B but leaves A and C. The name gloss identifies Xiaoye as a fictional person, while cat and water glosses identify alternatives; none says which current recording was selected. 人 is necessary to connect current selection to Xiaoye. 声音 is glossed sound, not human voice, so that supporting gloss does not leak the target contrast."
+        },
+        "q2": {
+          "semantic_dependence": false,
+          "assessment": "Correctly marked supporting detail."
+        },
+        "q3": {
+          "semantic_dependence": false,
+          "assessment": "Correctly marked supporting detail."
+        },
+        "preanswer_support": "All author_support_glosses, fictional-name metadata, token/field glosses and grammar notes checked. No pre-answer 人 translation or answer paraphrase found. Keys, evidence, explanations and full translations are declared post-answer-only and must remain so."
+      },
+      "grammar_and_difficulty_review": "Generic 着, nominalized 用的 + 是, negative imperative 别, result complements 高/掉, after-action 后, prospective 会 and progressive 在 are explicitly explained. 把 in q3 has a local structural gloss presenting the affected object; 没有 has the phrase gloss not have/lack. No silent learner mastery is needed if the declared support is actually served.",
+      "evidence_review": [
+        {
+          "question_id": "q1",
+          "quote": "我这次选了人的声音，以前用的是流水声。",
+          "span": {
+            "start": 19,
+            "end": 38
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        },
+        {
+          "question_id": "q2",
+          "quote": "明早六点会响。",
+          "span": {
+            "start": 38,
+            "end": 45
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        },
+        {
+          "question_id": "q3",
+          "quote": "音量别调高，那时隔壁还在睡觉。",
+          "span": {
+            "start": 45,
+            "end": 60
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        }
+      ],
+      "annotation_review": {
+        "offset_convention": "UTF-16-half-open",
+        "all_token_offsets_and_complete_field_coverage_checked": true,
+        "all_evidence_offsets_checked": true,
+        "override_piece_concatenation_checked": true,
+        "contextual_boundaries_reviewed": true,
+        "target_tokens": [
+          {
+            "surface": "人",
+            "start": 24,
+            "end": 25,
+            "entry_id": "e000012"
+          }
+        ],
+        "local_gloss_adjudication": "All unique local gloss surfaces, including exception glosses across instructions/scenario/prompts/options/explanations, are contextually acceptable. Dictionary candidates are not treated as adjudicated senses; the displayed local gloss is the reviewed choice. Pending author exception statuses are retained in the immutable reviewed content.",
+        "local_glosses_reviewed": {
+          "一起": "together",
+          "七": "seven",
+          "中": "among; in",
+          "为什么": "why",
+          "了": "completed action or changed state particle",
+          "什么": "what",
+          "以前": "previously",
+          "会": "will; planned future occurrence here",
+          "你": "you",
+          "八": "eight",
+          "六": "six",
+          "关掉": "switch off",
+          "几": "how many; which number",
+          "分别": "respectively",
+          "别": "do not",
+          "合适": "suitable",
+          "后": "after",
+          "和": "and",
+          "响": "sound; ring",
+          "在": "marks an ongoing activity; in a place",
+          "声音": "sound",
+          "太": "too",
+          "存着": "contain saved material",
+          "它": "it",
+          "录音": "recording",
+          "怕": "be concerned that",
+          "我": "I; me",
+          "打扰": "disturb",
+          "把": "presents an affected object before its action",
+          "放": "put; leave in a place",
+          "明早": "tomorrow morning",
+          "是": "be; identify as",
+          "最": "most; -est",
+          "没有": "not have; lack",
+          "流水": "flowing water",
+          "流水声": "sound of flowing water",
+          "点": "o’clock",
+          "猫": "cat",
+          "现在": "now",
+          "用": "use",
+          "用的": "the material used (nominalized by 的)",
+          "电": "power; electricity",
+          "留言": "written message left for someone",
+          "的": "modifier or possessive linking particle",
+          "睡觉": "sleep",
+          "短": "short",
+          "短文": "short passage",
+          "答案": "answer",
+          "记得": "remember",
+          "说": "say; state",
+          "读": "read",
+          "调高": "turn up; raise a setting",
+          "起床": "get up",
+          "还": "still",
+          "这些": "these",
+          "这次": "this time",
+          "选": "select",
+          "选择": "choose",
+          "那时": "at that time",
+          "里": "inside; in",
+          "钟声": "bell sound",
+          "闹钟": "alarm clock",
+          "隔壁": "next door",
+          "音量": "volume",
+          "小米": "Xiaomi, a fictional personal name",
+          "小叶": "Xiaoye, a fictional personal name"
+        },
+        "non_target_surfaces_missing_local_gloss": [],
+        "mechanical_pass_not_semantic_evidence": true
+      },
+      "family_review": {
+        "content_family_id": "f-000012-reading-011",
+        "scope": "Only the three assigned assets inspected; no global family-uniqueness claim.",
+        "finding": "The rescue log, alarm sound selection and cake-decoration request are distinct situations, not translations or paraphrases of one story. They share a valid person-versus-animal assessment contrast; keep adaptations of each story within its own declared family."
+      },
+      "release_boundary": "Independent model draft review only; no human approval, publication approval, learner mastery or audio validation asserted."
+    },
+    {
+      "asset_id": "a-000012-reading-012",
+      "revision": 1,
+      "content_sha256": "05c7c88b95db326420f5dfdb517b268ff45893f5452694c8deb5088b982f56b0",
+      "reviewer_identity": "/root/review_auth_e000012_reading_010",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:36:44.291541+00:00",
+      "decision": "accepted_draft",
+      "findings": [],
+      "advisory_notes": [
+        {
+          "id": "B012-N1",
+          "severity": "minor",
+          "evidence": "q2 C 桌子下面 / Under the table compared with correct B 店里 / In the shop",
+          "disposition": "Optional distractor improvement. Under a table can be physically inside a shop, but the passage never supplies that specific sublocation, while it explicitly requests the shop. Under the best-answer instruction, only B is text-supported; no equally supported alternative exists."
+        }
+      ],
+      "blind_key_comparison": {
+        "blind_answers": "CBA",
+        "revealed_answers": "CBA",
+        "all_match": true
+      },
+      "naturalness_register_review": "The cake-order message is coherent and polite. 一张是小冬 / 一张是小猫 is natural shorthand for photo subjects. Only draw people is a normal constraint distinguishing the supplied photographs.",
+      "bilingual_equivalence_review": "The person/photo-subject and colour decisions match in both languages. Around the edge is a contextually reasonable slightly narrower rendering of 边上. Kitten is acceptable for 小猫. No meaning mismatch changes a credited answer.",
+      "target_sense_and_pattern_review": "Bare object 人 in 只 / 画 / 人 realizes p000009. 只 is the limiting adverb only here, distinct from the duck classifier occurrence in reading-010; the asset-local glossary correctly selects only.",
+      "target_dependence_review": {
+        "q1": {
+          "semantic_dependence": true,
+          "counterfactual": "Yellow eliminates A but leaves B and C. The name and kitten glosses identify candidate categories without revealing the requested category. 只 is glossed only and 画 as draw/depict; neither supplies human reference. The Chinese 谁 prompt is naturally usable for animal characters as well, and its local gloss includes which subject; it is not an independent statement selecting Xiaodong. The target noun is needed to connect the request to the human subject."
+        },
+        "q2": {
+          "semantic_dependence": false,
+          "assessment": "Correctly marked supporting detail."
+        },
+        "q3": {
+          "semantic_dependence": false,
+          "assessment": "Correctly marked supporting detail."
+        },
+        "preanswer_support": "All author_support_glosses, fictional-name metadata, token/field glosses and grammar notes checked. No pre-answer 人 translation or answer paraphrase found. Keys, evidence, explanations and full translations are declared post-answer-only and must remain so."
+      },
+      "grammar_and_difficulty_review": "Recipient 给 phrase, photo counting 张, restrictive 只, polite and negative requests, 来/先, verb + 到 and before-action 之前 are explicitly supported. Foundation grammar remains a scaffold requirement. No missing non-target semantic instruction was identified.",
+      "evidence_review": [
+        {
+          "question_id": "q1",
+          "quote": "蛋糕上只画人，底色用黄色，别用蓝色。",
+          "span": {
+            "start": 28,
+            "end": 46
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        },
+        {
+          "question_id": "q2",
+          "quote": "盒子请先放在店里，不要送到家里。",
+          "span": {
+            "start": 64,
+            "end": 80
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        },
+        {
+          "question_id": "q3",
+          "quote": "边上写“生日快乐”。",
+          "span": {
+            "start": 46,
+            "end": 56
+          },
+          "exact_utf16_substring": true,
+          "semantic_sufficiency": "sufficient_in_passage_context"
+        }
+      ],
+      "annotation_review": {
+        "offset_convention": "UTF-16-half-open",
+        "all_token_offsets_and_complete_field_coverage_checked": true,
+        "all_evidence_offsets_checked": true,
+        "override_piece_concatenation_checked": true,
+        "contextual_boundaries_reviewed": true,
+        "target_tokens": [
+          {
+            "surface": "人",
+            "start": 33,
+            "end": 34,
+            "entry_id": "e000012"
+          }
+        ],
+        "local_gloss_adjudication": "All unique local gloss surfaces, including exception glosses across instructions/scenario/prompts/options/explanations, are contextually acceptable. Dictionary candidates are not treated as adjudicated senses; the displayed local gloss is the reviewed choice. Pending author exception statuses are retained in the immutable reviewed content.",
+        "local_glosses_reviewed": {
+          "一": "one",
+          "上": "on",
+          "下午": "afternoon",
+          "下面": "under; below",
+          "不要": "do not",
+          "两": "two",
+          "之前": "before",
+          "什么": "what",
+          "先": "first; for now",
+          "写": "write",
+          "别": "do not",
+          "只": "only",
+          "只有": "only; there is only",
+          "合适": "suitable",
+          "哪里": "where",
+          "在": "in; at",
+          "家": "home",
+          "小猫": "kitten",
+          "底色": "background colour",
+          "店": "shop",
+          "张": "counting word for flat items such as photos",
+          "我": "I; me",
+          "把": "presents an affected object before its action",
+          "拿": "take; collect",
+          "指定": "specify",
+          "放": "put; leave in a place",
+          "明天": "tomorrow",
+          "明天见": "See you tomorrow",
+          "是": "be; identify as",
+          "最": "most; -est",
+          "有": "there is; have",
+          "来": "come",
+          "桌": "table",
+          "桌子": "table",
+          "欢迎回来": "Welcome back",
+          "照片": "photo",
+          "生日快乐": "Happy birthday",
+          "用": "use",
+          "画": "draw; depict",
+          "留言": "written message left for someone",
+          "的": "modifier or possessive linking particle",
+          "盒子": "box",
+          "短文": "short passage",
+          "符合": "agree with; match",
+          "答案": "answer",
+          "给": "for; to",
+          "蓝色": "blue",
+          "蛋糕": "cake",
+          "蛋糕店": "cake shop",
+          "装饰": "decoration",
+          "要": "need to; be requested to",
+          "说": "say; state",
+          "请": "please",
+          "读": "read",
+          "谁": "who; which subject",
+          "谢谢": "thank you",
+          "边上": "around the edge",
+          "送到": "deliver to",
+          "选择": "choose",
+          "里": "inside; in",
+          "黄色": "yellow",
+          "小冬": "Xiaodong, a fictional personal name"
+        },
+        "non_target_surfaces_missing_local_gloss": [],
+        "mechanical_pass_not_semantic_evidence": true
+      },
+      "family_review": {
+        "content_family_id": "f-000012-reading-012",
+        "scope": "Only the three assigned assets inspected; no global family-uniqueness claim.",
+        "finding": "The rescue log, alarm sound selection and cake-decoration request are distinct situations, not translations or paraphrases of one story. They share a valid person-versus-animal assessment contrast; keep adaptations of each story within its own declared family."
+      },
+      "release_boundary": "Independent model draft review only; no human approval, publication approval, learner mastery or audio validation asserted."
+    }
+  ]
+}

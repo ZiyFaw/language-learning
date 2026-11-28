@@ -1,0 +1,271 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-001",
+  "phase": "A",
+  "reviewer": "/root/review_auth_e000012_listening_001",
+  "blind_solve": true,
+  "keys_seen": false,
+  "review_acceptance": null,
+  "scope": "Independent answers from scripts, bilingual questions/options and speaker roles only; frozen lexical packet and contract consulted. No author outputs or answer keys read.",
+  "assets": [
+    {
+      "asset_id": "a-000012-listening-001",
+      "input_revision": 1,
+      "input_content_sha256": "291b556c1166fe08dd4097034a187f218828bcc3f55e9e7ac4a0189899b6ca73",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "rationale": "门外有两个人 explicitly locates two people outside; 不是风 rejects wind. Shoes are at the doorway to be moved, not the identified visitors.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "rationale": "他们说来送桌子 states the visitors came to deliver a table.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "rationale": "The resident asks the neighbor to move the shoes, and the neighbor agrees 我把鞋子放到旁边 before the door is opened.",
+          "confidence": "high"
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          "q3 names the neighbor, which is supplied by the speaker role metadata, not by the spoken dialogue. The response remains recoverable from the turn sequence, but an audio-only presentation should make the role available or ask what the second speaker will do.",
+          "q3 “first” is a reasonable inferred sequence from the shoe-removal request and response, rather than an explicit 先 in the script."
+        ],
+        "naturalness": [
+          "The dialogue is natural. q1 门外是什么 is understandable but 门外有什么 or 门外是谁 would sound more conversational; 是谁 would also give a stronger human cue."
+        ],
+        "bilingual_equivalence": [
+          "q2 Collect shoes is slightly more specific than 拿鞋子 (take/get shoes), but both are incorrect here and the intended action contrast is clear."
+        ],
+        "target_dependence": [
+          "q1 directly asks for the numeral+个+人 phrase 两个人 and is the strongest target-bearing question. However 他们 plus delivery context independently reveals human visitors; a learner may select “Two people” while knowing 两个 and not 人 because the only counted-human option matches the context. This is a dependency concern to check against the later authored claim. q2 and q3 assess surrounding events rather than 人."
+        ],
+        "difficulty": [
+          "Explicit support is needed for 把 disposal, result/directional complements 拿开/放到, 门外/门口/旁边, 慢慢, 两 and 个, and delivery vocabulary; support completeness cannot be assessed from the key-free packet."
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-002",
+      "input_revision": 1,
+      "input_content_sha256": "6cc50e175363d099559df0413bb14d04abeb0a0dbcdfa238ae73af5ece661ede",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "rationale": "有人，他去买水了，马上回来 means someone is using/reserving this seat while temporarily buying water; sore feet motivate the request and the bag is on the opposite seat.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "rationale": "他去买水了 explicitly identifies buying water as the absent passenger’s errand.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "rationale": "包是我的。我拿走 states that the seated passenger will remove their own bag so the other passenger can sit.",
+          "confidence": "high"
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          "The phrase 有人坐 conventionally means a seat is occupied/reserved although its occupant is temporarily absent. The script makes this reading clear through 他去买水了，马上回来."
+        ],
+        "naturalness": [
+          "The dialogue is natural in a public-seating situation. q3 对面的包会怎么样 is broad but the answer is explicit."
+        ],
+        "bilingual_equivalence": [
+          "q1 English “A person is using it” describes continuing occupancy, while 有人坐 literally leaves tense/aspect unstated; in this seat-reservation context they agree. Option A “Someone has sore feet” expands the elliptical 脚疼 without changing the distractor’s relevant meaning."
+        ],
+        "target_dependence": [
+          "q1 depends on interpreting 有人坐 as a person occupying/reserving the seat, but the following 他…马上回来 also supplies a human occupant, weakening strict necessity of recognizing 人. q2 and q3 are general comprehension questions."
+        ],
+        "difficulty": [
+          "Support is needed for seat-occupancy pragmatics, 疼, 对面, 怕坐错, temporary absence, 马上回来 and the passive 被 in question options."
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-003",
+      "input_revision": 1,
+      "input_content_sha256": "f9496aaca01e2b47c61988f0d0a24cc843ac15a93665befb88b123d286d29425",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "rationale": "不是猫，是人在唱歌 explicitly corrects the cat hypothesis and identifies a person singing as the source.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "rationale": "我以为是小猫在叫 explicitly gives the first speaker’s original kitten hypothesis.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "rationale": "不用，歌声很轻，我还想听一会儿 declines closing the window and expresses a wish to listen longer.",
+          "confidence": "high"
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          "q3 “speaker by the window” relies on speaker metadata; the spoken text mentions an open window but does not explicitly locate the second speaker beside it. Identifying the speaker by their statement or turn would make an audio-only question self-contained."
+        ],
+        "naturalness": [
+          "The script and corrections sound natural. A yard sound and an open window have a plausible connection."
+        ],
+        "bilingual_equivalence": [
+          "q1 English explicitly permits who or what while Chinese 谁 presupposes an animate/person answer more strongly and can cue 人 over 风; the options and the cat alternative still make the intended contrast intelligible. 小猫 can mean a small cat or kitten; “kitten” is a conventional but slightly narrower gloss."
+        ],
+        "target_dependence": [
+          "q1 directly tests 人 against 猫 and 风 in a correction, the strongest free-noun target item in this packet. Nevertheless 是…在唱歌 plus the denial of cat supplies an independent human inference and Chinese 谁 cues a human agent. q2 and q3 do not require recognizing 人."
+        ],
+        "difficulty": [
+          "Support is needed for 以为, 不是…是…, 在+verb, 开着, 原来这样, 没听清 and 再/还…一会儿."
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-004",
+      "input_revision": 1,
+      "input_content_sha256": "15beaeed36aec0fdc55bdaafaca86ca40fb0f80b1bdb3d77b5ef4ff9d4fa894c",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "rationale": "有人能帮忙，不过他现在不在店里 establishes that a helper exists but is currently away from the shop.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "rationale": "我的车打不开 states the caller cannot open the car.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "rationale": "半小时后再打吧 explicitly recommends calling again in half an hour.",
+          "confidence": "high"
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          "q1 Chinese 店里是否有能提供帮助的人 can be heard as asking whether a helper is physically in the shop right now, whereas the intended answer concerns the shop having access to a helper who is absent. Option A and the dialogue disambiguate, but 店里有没有人能帮忙，即使他现在不在店里 or 这家店有没有能帮忙的人 would reduce the location/existence tension."
+        ],
+        "naturalness": [
+          "我的车打不开 is natural shorthand for the car/door not opening. 店里是否有能提供帮助的人 is more formal than the conversational script."
+        ],
+        "bilingual_equivalence": [
+          "English “Does the shop have a person who can help?” more readily expresses staffing/availability; Chinese 店里是否有… has a stronger physical-location reading. No other clear answer is supported."
+        ],
+        "target_dependence": [
+          "q1 explicitly assesses 有人能帮忙 and the contrast between helper existence and present location. Yet 他现在不在店里 and 请他接电话 already establish a human helper without recognizing 人, and option B is implausible in this exchange. q2 and q3 assess unrelated problem/time information."
+        ],
+        "difficulty": [
+          "Support is needed for potential complement 打不开, modal 能, 不过, 过一会儿, 半小时后, 再 and 请他接电话."
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-005",
+      "input_revision": 1,
+      "input_content_sha256": "2dab354d64facea060942261ce7cfbd0836809c9f23043e29ba8888079421aef",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "rationale": "车里没有人 directly states there are no people inside the car now. 三个人已经下车 further distinguishes the arrivals outside from the empty vehicle.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "rationale": "三个人已经下车，在树下等 locates the arrivals waiting under a tree.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "rationale": "我带他们去教室 states that the organizer will take them to the classroom.",
+          "confidence": "high"
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          "No unresolved answer ambiguity: current absence in the car, waiting location and planned classroom destination are explicitly separated."
+        ],
+        "naturalness": [
+          "The exchange is plausible. The initial standalone report 车里没有人 is slightly conspicuous in a pickup exchange but the following sentence explains why it matters. Waiting under a tree during rain is possible and does not alter the answers."
+        ],
+        "bilingual_equivalence": [
+          "The options and prompts align in the intended context. 车 alone is broader than English car (vehicle), but no vehicle-type discrimination is tested."
+        ],
+        "target_dependence": [
+          "q1 directly tests negative human presence 没有人; distinguishing it from 三个人还在里面 requires tracking negation and current location. The next sentence 三个人已经下车 independently supports the empty-car inference for the mentioned arrivals, so some answer recovery remains possible without 人. q2 and q3 do not depend on the lexical target; the count 三个人 is present but no question asks the number."
+        ],
+        "difficulty": [
+          "Support is needed for 三+个 counting, 没有, 已经…下车, 在树下等, 带…去, location/deictic 这里/外面 and directional 送过去."
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-listening-006",
+      "input_revision": 1,
+      "input_content_sha256": "23ae691baefccc1c3d17e41cad2ce89c0910eb62c891b5bca7e213934522098b",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "rationale": "楼上没人了，但厨房有人洗杯子。先别锁门 links the remaining person in the kitchen to keeping the door unlocked.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "rationale": "机器还在响 states that the machine is still making a sound.",
+          "confidence": "high"
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "rationale": "我等厨房的人出来，再锁门 explicitly orders locking the door after the person comes out of the kitchen.",
+          "confidence": "high"
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          "No unresolved answer ambiguity: the upstairs is empty, a person remains in the kitchen and locking waits for that person to come out. q3 来/出来 is pragmatically leaving the kitchen toward the shared exit area."
+        ],
+        "naturalness": [
+          "The staff exchange is natural. “机器还在响，别关” implies leaving the machine running; no explanation of the machine’s purpose is necessary for the questions. Option q3 C 机器停止响后 is understandable but 机器不响了以后/机器停止运转后 would sound more idiomatic depending on the intended meaning."
+        ],
+        "bilingual_equivalence": [
+          "q1 Chinese “还不能锁门” means cannot yet lock, while English “remain unlocked” describes the resulting state; they agree here. q3 English person singular is contextually reasonable, though unnumbered 厨房的人 could refer to one or more people. No answer depends on exact number."
+        ],
+        "target_dependence": [
+          "q1 contrasts 没人 upstairs with 有人 in the kitchen and requires identifying the remaining human presence in the relevant location. However 洗杯子 and q3 厨房的人出来 supply redundant human-agent cues. q3 includes target 人 in a referential phrase, but its main demand is the temporal condition 出来，再锁门; target-bearing wording alone should not be treated as proof of target dependence. q2 assesses the machine."
+        ],
+        "difficulty": [
+          "Support is needed for 别 imperatives, 没人/有人 contrast, 还有, 洗杯子, temporal 等…出来，再… and closing-time workplace vocabulary."
+        ]
+      }
+    }
+  ],
+  "global_concerns": [
+    "All 18 questions have a single best answer in context. This is an independent solve, not acceptance of the assets or authored metadata.",
+    "Each script includes a target-bearing q1 and two surrounding-comprehension questions. Redundant human-reference cues can weaken strict lexical necessity even for q1; later target_dependent annotations require individual assessment.",
+    "No script uses 位 or 名 to count people. 两个人 and 三个人 conform to the allowed numeral+个+人 construction.",
+    "Scaffold availability, grammar declarations, evidence annotations, distractor rationales, families and authored target_dependent flags are unavailable in phase A and remain unreviewed.",
+    "Role-only labels in listening questions should be available to learners or replaced with references recoverable from the audio itself."
+  ]
+}

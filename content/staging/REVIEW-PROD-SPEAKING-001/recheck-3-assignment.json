@@ -1,0 +1,78 @@
+{
+  "job_id": "REVIEW-PROD-SPEAKING-001",
+  "batch_id": "REVIEW-PROD-SPEAKING-001",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "staging/REVIEW-PROD-SPEAKING-001/recheck-3-inputs.json": "8a83a03a1da2dcc69e64ad08cf84a87e58f59ee07a1ca767b46ad1c4e1367279",
+    "staging/COORD-SPEAKING-REPAIR2-001/assets.jsonl": "a5d239344020e370ba22c307296c24187c6ee2228033338fbfdf302ed09d195b",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-speaking-001",
+    "a-000012-speaking-002"
+  ],
+  "required_outputs": {
+    "review.json": 1,
+    "handoff": 1,
+    "assets_reviewed": 3
+  },
+  "lexical_packet": "staging/REVIEW-PROD-SPEAKING-001/recheck-3-inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 5664,
+      "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+      "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REVIEW-PROD-SPEAKING-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REVIEW-PROD-SPEAKING-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REVIEW-PROD-SPEAKING-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Final second repair recheck for speaking001/002 revision4. Only exact two contextual boundary repairs, plus necessary 中英 gloss and metadata, with unchanged prose. Verify exact source/content hashes, changed Chinese field bindings and dependent metadata; no regression. Save recheck-3.json with assets array, actual reviewer identity/type/date, perasset revision/hash/decision. Keep003 acceptedrev3 and all previous files untouched. Any remaining defect escalates/quarantines. No human approval or canonical edits.",
+  "worker_identity": "/root/review_prod_speaking_001",
+  "state": "independent_review",
+  "review_method": "nonblinded_repair_recheck",
+  "repair_round": 2
+}

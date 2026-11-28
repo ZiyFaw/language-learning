@@ -1,0 +1,12 @@
+{
+  "job_id": "TOOL-DELIVERY-26f023aa",
+  "worker_identity": "26f023aa-delivery-audit-terra-high",
+  "state": "complete",
+  "findings": "findings.md",
+  "regression_case": "regression.py",
+  "validation": "Four synthetic regression cases passed with /tmp/mandarin-511-venv/bin/python; original pinned delivery and packet tools were used.",
+  "unresolved_issues": [
+    {"id":"D-1","severity":"blocking","affected_ids":["e000511","e000512","e000513","e000514","e000515"],"evidence":"production/parallel/delivery.py:153-158,175,291,395; regression.py::test_distinct_workers_rejected","next_action":"Coordinator to issue reviewed versioned amendment representing actual per-job authors and checking reviewer independence against relevant authors."},
+    {"id":"D-2","severity":"blocking","affected_ids":["e000511","e000512","e000513","e000514","e000515"],"evidence":"tools/production_packets.py:119-126,189-196,223-259; production/parallel/delivery.py:89,108-110,149-150; regression.py path cases","next_action":"Coordinator to amend packet output path and delivery/integration ownership rules with explicit preservation and safe migration for original legacy evidence."}
+  ]
+}

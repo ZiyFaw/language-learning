@@ -1,0 +1,3098 @@
+{
+  "assets": [
+    {
+      "id": "a-000511-listening-005",
+      "revision": 3,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000511",
+      "sense_id": "s000486",
+      "pattern_ids": [
+        "p000964"
+      ],
+      "content_family_id": "f-000511-listening-005",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "奶奶，下周的家庭展览，我可以用你的情书吗？\n可以，但不要放我的名字。\n我会用白纸盖住名字。展览结束后，东西放哪里？\n放回床边的木盒子里，别放在客厅。",
+      "instructions": {
+        "zh": "听录音，回答三个问题。",
+        "en": "Listen to the recording and answer the three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "商量家庭展览。",
+          "en": "Discussing a family exhibition."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "奶奶同意使用的是什么？",
+              "en": "What does the grandmother agree may be used?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "表达爱意的照片",
+                  "en": "A photograph expressing romantic affection"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "表达爱意的录音",
+                  "en": "An audio recording expressing romantic affection"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "用文字表达爱意的消息",
+                  "en": "A written message expressing romantic affection"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "奶奶同意使用她的情书，也就是用文字表达爱意的消息。",
+              "en": "Her consent concerns a romantic written message, rather than an image or audio recording."
+            },
+            "evidence_quote": "我可以用你的情书吗？\n可以，但不要放我的名字。",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 11,
+              "end": 34
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "什么要盖住？",
+              "en": "What must be covered?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "日期",
+                  "en": "The date"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "名字",
+                  "en": "The name"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "照片",
+                  "en": "The photograph"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "孙女会用白纸盖住名字。",
+              "en": "The granddaughter will cover the name with white paper."
+            },
+            "evidence_quote": "我会用白纸盖住名字。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 35,
+              "end": 45
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "最后放回哪里？",
+              "en": "Where should the item finally be put back?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "客厅的桌上",
+                  "en": "On the living-room table"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "床边的木盒子里",
+                  "en": "In the wooden box beside the bed"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "门口的蓝箱子里",
+                  "en": "In the blue box by the door"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "奶奶要求放回床边的木盒子里。",
+              "en": "The grandmother asks for it to be returned to the wooden box beside the bed."
+            },
+            "evidence_quote": "放回床边的木盒子里，别放在客厅。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 58,
+              "end": 74
+            }
+          }
+        ],
+        "named_entities": [],
+        "grammar_exceptions": [
+          {
+            "construction": "可以……吗",
+            "explanation": "Asks permission; 可以 in the reply grants it.",
+            "scaffold_status": "Explicit asset-local English scaffold; no prior grammar mastery assumed."
+          },
+          {
+            "construction": "但 + clause",
+            "explanation": "Introduces a restriction on the permission.",
+            "scaffold_status": "Explicit asset-local English scaffold; no prior grammar mastery assumed."
+          },
+          {
+            "construction": "不要 / 别 + verb",
+            "explanation": "Negative commands: do not display the name; do not put the item in the living room.",
+            "scaffold_status": "Explicit asset-local English scaffold; no prior grammar mastery assumed."
+          },
+          {
+            "construction": "用 + material + verb",
+            "explanation": "用 introduces the material used to perform an action.",
+            "scaffold_status": "Explicit asset-local English scaffold; no prior grammar mastery assumed."
+          },
+          {
+            "construction": "verb + 住 / 回",
+            "explanation": "盖住 means cover so it stays covered; 放回 means put back.",
+            "scaffold_status": "Explicit asset-local English scaffold; no prior grammar mastery assumed."
+          },
+          {
+            "construction": "event + 后",
+            "explanation": "Places the following action after the event.",
+            "scaffold_status": "Explicit asset-local English scaffold; no prior grammar mastery assumed."
+          },
+          {
+            "construction": "会 + verb",
+            "explanation": "Expresses the speaker’s intended future action here.",
+            "scaffold_status": "Explicit asset-local English scaffold; no prior grammar mastery assumed."
+          },
+          {
+            "construction": "也就是 + explanatory restatement",
+            "explanation": "也就是 introduces a restatement meaning 'that is' or 'in other words'. Here 也, 就 and 是 work together as an explanatory phrase. That phrase meaning is not an independent translation of each component; 就 reinforces the identification rather than marking time.",
+            "scaffold_status": "Explicit asset-local English scaffold for this Chinese explanation; no prior grammar mastery assumed."
+          }
+        ],
+        "difficulty_notes": [
+          "Scaffolded beginner development material; no foundation vocabulary or grammar mastery is presumed.",
+          "Use the explicit contextual non-target support, including 情 as romantic feeling/affection. The assessed established word and its target constituent receive no direct answer translation in the assessment support list. HSK mapping remains unresolved."
+        ],
+        "target_word_support": {
+          "assessed_lexical_forms": [
+            "情书"
+          ],
+          "boundary_instruction_en": "Treat 情书 as one established lexical word. Its parts are bound elements here, not two independent words. Do not replace an everyday word with bare 书 or invent new compounds from this example.",
+          "component_support_en": "In this established word, 情 is a bound element for romantic feeling or affection; this support identifies the emotional domain, without specifying the kind of object or message.",
+          "annotation_constraint": "The lexical word remains intact in every text. Explicit field-and-occurrence overrides annotate its actual constituent spans; only the 书 span may bind canonical e000511. No whole-compound ID, arbitrary splitting for a target check, or independent-word interpretation is licensed."
+        },
+        "authoring_provenance": {
+          "target_evidence": "Pinned CC-CEDICT rows support the selected bound letter meaning and the established forms only. All scenes and questions are original fictional development material.",
+          "target_dependence_argument": "Withhold only the selected letter contribution while retaining 情 affection support, permission, display, white paper covering a name, box/bed storage and every other question. The physical clues can favor photograph or written message over audio; either a photograph or written message can bear a name that is covered. They do not isolate q1. No q1 option contains 书.",
+          "support_dependency": "This revision supplies bounded, truthful occurrence-specific morphemic overrides and contextual 情 support under the pinned adjudication. Whole-word lexical identity is preserved; only its actual constituents are span-annotated. Whole-word ID resolution is no longer claimed as a prerequisite. Coordinator assembly must verify exact annotation coverage and retained support; token binding alone does not show the support was delivered to a learner. No application hiding or timing policy is assumed.",
+          "annotation_adjudication": {
+            "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json",
+            "sha256": "10ecf7caf0fd9ad337eec8309117b643b212aca4e5be4a9d60d9d3b83c8a78fd",
+            "scope": "These six source-supported, intact established-word occurrences and their actual Chinese explanation fields only; no schema/tool or general productivity change."
+          },
+          "dependence_check_status": "Author counterfactual cue audit only; independent blind-first review pending. No acceptance or isolated-morpheme mastery is claimed."
+        },
+        "speakers": [
+          {
+            "id": "granddaughter",
+            "role": "Granddaughter asking permission for a family exhibition."
+          },
+          {
+            "id": "grandmother",
+            "role": "Grandmother deciding how an item may be displayed."
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "granddaughter",
+            "text": "奶奶，下周的家庭展览，我可以用你的情书吗？"
+          },
+          {
+            "speaker": "grandmother",
+            "text": "可以，但不要放我的名字。"
+          },
+          {
+            "speaker": "granddaughter",
+            "text": "我会用白纸盖住名字。展览结束后，东西放哪里？"
+          },
+          {
+            "speaker": "grandmother",
+            "text": "放回床边的木盒子里，别放在客厅。"
+          }
+        ],
+        "delivery_notes": [
+          "Use two distinct natural voices matching the speaker roles.",
+          "Read about 180 Han characters per minute with natural pauses; estimated duration is derived during assembly and is not measured audio."
+        ],
+        "pronunciation_notes": [
+          "The lexical source gives 情书 as qing2 shu1 (qíngshū), with first-tone 书; it supports this word reading, not measured connected-speech realization.",
+          "Connected-speech pronunciation and delivery remain pending independent review; no audio has been produced.",
+          "In the actual turns, 不要 normally uses bú before yào. These are editorial delivery notes pending review."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "author_support_glosses": [
+          {
+            "surface": "听",
+            "gloss": "listen"
+          },
+          {
+            "surface": "录音",
+            "gloss": "audio recording"
+          },
+          {
+            "surface": "回答",
+            "gloss": "answer"
+          },
+          {
+            "surface": "三个",
+            "gloss": "three; numeral plus general classifier"
+          },
+          {
+            "surface": "问题",
+            "gloss": "question"
+          },
+          {
+            "surface": "最",
+            "gloss": "most"
+          },
+          {
+            "surface": "的",
+            "gloss": "links a modifier or possessor to a noun"
+          },
+          {
+            "surface": "我",
+            "gloss": "I; me"
+          },
+          {
+            "surface": "你",
+            "gloss": "you"
+          },
+          {
+            "surface": "她",
+            "gloss": "she; her"
+          },
+          {
+            "surface": "是",
+            "gloss": "be; identify as"
+          },
+          {
+            "surface": "在",
+            "gloss": "at; in"
+          },
+          {
+            "surface": "不",
+            "gloss": "not"
+          },
+          {
+            "surface": "吗",
+            "gloss": "yes/no question particle"
+          },
+          {
+            "surface": "什么",
+            "gloss": "what"
+          },
+          {
+            "surface": "哪里",
+            "gloss": "where"
+          },
+          {
+            "surface": "哪",
+            "gloss": "which"
+          },
+          {
+            "surface": "也",
+            "gloss": "also"
+          },
+          {
+            "surface": "要",
+            "gloss": "want; need; be going to"
+          },
+          {
+            "surface": "可以",
+            "gloss": "may; be permitted to"
+          },
+          {
+            "surface": "会",
+            "gloss": "will; intend to here"
+          },
+          {
+            "surface": "用",
+            "gloss": "use"
+          },
+          {
+            "surface": "放",
+            "gloss": "put; display"
+          },
+          {
+            "surface": "东西",
+            "gloss": "item; thing"
+          },
+          {
+            "surface": "名字",
+            "gloss": "name"
+          },
+          {
+            "surface": "下周",
+            "gloss": "next week"
+          },
+          {
+            "surface": "后",
+            "gloss": "after"
+          },
+          {
+            "surface": "就",
+            "gloss": "part of explanatory 也就是 here; reinforces the identification expressed by 是, without a temporal then/already meaning; see the phrase scaffold"
+          },
+          {
+            "surface": "别",
+            "gloss": "do not"
+          },
+          {
+            "surface": "不要",
+            "gloss": "do not"
+          },
+          {
+            "surface": "最后",
+            "gloss": "finally"
+          },
+          {
+            "surface": "表达",
+            "gloss": "express"
+          },
+          {
+            "surface": "爱意",
+            "gloss": "romantic affection"
+          },
+          {
+            "surface": "消息",
+            "gloss": "message"
+          },
+          {
+            "surface": "照片",
+            "gloss": "photograph"
+          },
+          {
+            "surface": "要求",
+            "gloss": "request; requirement"
+          },
+          {
+            "surface": "同意",
+            "gloss": "agree; give consent"
+          },
+          {
+            "surface": "使用",
+            "gloss": "use"
+          },
+          {
+            "surface": "上",
+            "gloss": "on; above"
+          },
+          {
+            "surface": "里",
+            "gloss": "inside"
+          },
+          {
+            "surface": "边",
+            "gloss": "beside"
+          },
+          {
+            "surface": "蓝",
+            "gloss": "blue"
+          },
+          {
+            "surface": "箱子",
+            "gloss": "box"
+          },
+          {
+            "surface": "桌上",
+            "gloss": "on the table"
+          },
+          {
+            "surface": "桌",
+            "gloss": "table"
+          },
+          {
+            "surface": "门口",
+            "gloss": "entrance"
+          },
+          {
+            "surface": "奶奶",
+            "gloss": "grandmother"
+          },
+          {
+            "surface": "家庭",
+            "gloss": "family"
+          },
+          {
+            "surface": "展览",
+            "gloss": "exhibition"
+          },
+          {
+            "surface": "但",
+            "gloss": "but"
+          },
+          {
+            "surface": "白纸",
+            "gloss": "white paper"
+          },
+          {
+            "surface": "白",
+            "gloss": "white"
+          },
+          {
+            "surface": "纸",
+            "gloss": "paper"
+          },
+          {
+            "surface": "盖住",
+            "gloss": "cover completely"
+          },
+          {
+            "surface": "结束",
+            "gloss": "end"
+          },
+          {
+            "surface": "放回",
+            "gloss": "put back"
+          },
+          {
+            "surface": "床边",
+            "gloss": "beside the bed"
+          },
+          {
+            "surface": "床",
+            "gloss": "bed"
+          },
+          {
+            "surface": "木",
+            "gloss": "wooden"
+          },
+          {
+            "surface": "盒子",
+            "gloss": "small box"
+          },
+          {
+            "surface": "客厅",
+            "gloss": "living room"
+          },
+          {
+            "surface": "商量",
+            "gloss": "discuss; consult"
+          },
+          {
+            "surface": "孙女",
+            "gloss": "granddaughter"
+          },
+          {
+            "surface": "日期",
+            "gloss": "date"
+          },
+          {
+            "surface": "盖",
+            "gloss": "cover"
+          },
+          {
+            "surface": "住",
+            "gloss": "result complement indicating a secure or lasting result"
+          },
+          {
+            "surface": "情",
+            "gloss": "romantic feeling or affection; a bound element within the established word here"
+          },
+          {
+            "surface": "文字",
+            "gloss": "written text; writing"
+          }
+        ],
+        "foundation_grammar_support": [
+          {
+            "grammar_id": "g-svo",
+            "explanation": "A basic clause places its subject before the verb and its object after the verb. Some replies omit information already established.",
+            "scaffold_status": "Explicit English support for this asset; no mastery assumed."
+          },
+          {
+            "grammar_id": "g-time-before-verb",
+            "explanation": "Place a time expression before the action it dates.",
+            "scaffold_status": "Explicit English support for this asset; no mastery assumed."
+          },
+          {
+            "grammar_id": "g-negation-bu",
+            "explanation": "不 negates the following action or state; 不用 says an action is unnecessary.",
+            "scaffold_status": "Explicit English support for this asset; no mastery assumed."
+          },
+          {
+            "grammar_id": "g-possessive-de",
+            "explanation": "的 links the preceding possessor or modifier to the following noun.",
+            "scaffold_status": "Explicit English support for this asset; no mastery assumed."
+          },
+          {
+            "grammar_id": "g-question-ma",
+            "explanation": "吗 at the end turns a statement into a yes/no question.",
+            "scaffold_status": "Explicit English support for this asset; no mastery assumed."
+          },
+          {
+            "grammar_id": "g-question-word",
+            "explanation": "Keep a question word in the position of the requested information.",
+            "scaffold_status": "Explicit English support for this asset; no mastery assumed."
+          },
+          {
+            "grammar_id": "g-location-zai",
+            "explanation": "在 before a place introduces where something is or where an action occurs.",
+            "scaffold_status": "Explicit English support for this asset; no mastery assumed."
+          }
+        ],
+        "segmentation_notes": [
+          "Editorial annotation analysis: 情书 remains one attested lexical word while its 情 and 书 constituents receive separate span annotations. The selected objective is s000486/p000964 in this established word only; other meanings of 书 and unrestricted compound formation are not credited.",
+          "情 resolves to existing e001935 and receives the explicit asset-local contextual scaffold romantic feeling/affection. A null canonical-token gloss does not replace that scaffold. No new lexical, sense, pronunciation, or schema ID is introduced.",
+          "The overrides are limited to canonical text and actual Chinese question/explanation fields. Evidence quotations and listening turns mirror canonical text and have no duplicate overrides. These editorial notes add no application visibility or gloss-timing policy."
+        ],
+        "estimated_seconds": 20.33
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-time-before-verb",
+        "g-negation-bu",
+        "g-possessive-de",
+        "g-question-ma",
+        "g-question-word",
+        "g-location-zai"
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "pending",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": "a-000511-listening-005@2",
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0",
+        "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/assembled/assets.jsonl",
+        "predecessor_content_sha256": "7e576f86c329e966b3b24792bdfbb0bad942e40ca89ca99263e9afc2591dd36f",
+        "repair_job_id": "V2-REPAIR-s000486-L005-R3-26f023aa"
+      },
+      "annotation_overrides": [
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "surface": "也就是",
+          "occurrence": 1,
+          "pieces": [
+            "也",
+            "就",
+            "是"
+          ],
+          "reason": "Here explanatory 也+就+是 links the established word to its paraphrase; the actual meaning is supported in the author metadata, not an unrelated longest match.",
+          "review_reference": "26f023aa lead provisional initial context decision; independent review pending"
+        },
+        {
+          "field_path": [
+            "text"
+          ],
+          "surface": "情书",
+          "occurrence": 1,
+          "pieces": [
+            "情",
+            "书"
+          ],
+          "reason": "Morphemic span analysis within intact established 情书, not two independent syntactic words: contextual 情 is affection and the actual 书 constituent carries selected s000486 in p000964. The source supports this established word; no arbitrary X+书 productivity or whole-compound 书 ID is inferred.",
+          "review_reference": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json SHA256 10ecf7caf0fd9ad337eec8309117b643b212aca4e5be4a9d60d9d3b83c8a78fd"
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "surface": "情书",
+          "occurrence": 1,
+          "pieces": [
+            "情",
+            "书"
+          ],
+          "reason": "Morphemic span analysis within intact established 情书, not two independent syntactic words: contextual 情 is affection and the actual 书 constituent carries selected s000486 in p000964. The source supports this established word; no arbitrary X+书 productivity or whole-compound 书 ID is inferred.",
+          "review_reference": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json SHA256 10ecf7caf0fd9ad337eec8309117b643b212aca4e5be4a9d60d9d3b83c8a78fd"
+        }
+      ],
+      "tokens": [
+        {
+          "id": "a-000511-listening-005-t1",
+          "surface": "奶奶",
+          "start": 0,
+          "end": 2,
+          "entry_id": null,
+          "gloss": "grandmother",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t2",
+          "surface": "，",
+          "start": 2,
+          "end": 3,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t3",
+          "surface": "下周",
+          "start": 3,
+          "end": 5,
+          "entry_id": "e008832",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t4",
+          "surface": "的",
+          "start": 5,
+          "end": 6,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t5",
+          "surface": "家庭",
+          "start": 6,
+          "end": 8,
+          "entry_id": "e000493",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t6",
+          "surface": "展览",
+          "start": 8,
+          "end": 10,
+          "entry_id": null,
+          "gloss": "exhibition",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t7",
+          "surface": "，",
+          "start": 10,
+          "end": 11,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t8",
+          "surface": "我",
+          "start": 11,
+          "end": 12,
+          "entry_id": "e000001",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t9",
+          "surface": "可以",
+          "start": 12,
+          "end": 14,
+          "entry_id": "e000040",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t10",
+          "surface": "用",
+          "start": 14,
+          "end": 15,
+          "entry_id": "e000086",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t11",
+          "surface": "你",
+          "start": 15,
+          "end": 16,
+          "entry_id": "e000002",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t12",
+          "surface": "的",
+          "start": 16,
+          "end": 17,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t13",
+          "surface": "情",
+          "start": 17,
+          "end": 18,
+          "entry_id": "e001935",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t14",
+          "surface": "书",
+          "start": 18,
+          "end": 19,
+          "entry_id": "e000511",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t15",
+          "surface": "吗",
+          "start": 19,
+          "end": 20,
+          "entry_id": "e000026",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t16",
+          "surface": "？",
+          "start": 20,
+          "end": 21,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t17",
+          "surface": "可以",
+          "start": 22,
+          "end": 24,
+          "entry_id": "e000040",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t18",
+          "surface": "，",
+          "start": 24,
+          "end": 25,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t19",
+          "surface": "但",
+          "start": 25,
+          "end": 26,
+          "entry_id": "e000043",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t20",
+          "surface": "不要",
+          "start": 26,
+          "end": 28,
+          "entry_id": "e000212",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t21",
+          "surface": "放",
+          "start": 28,
+          "end": 29,
+          "entry_id": "e000759",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t22",
+          "surface": "我",
+          "start": 29,
+          "end": 30,
+          "entry_id": "e000001",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t23",
+          "surface": "的",
+          "start": 30,
+          "end": 31,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t24",
+          "surface": "名字",
+          "start": 31,
+          "end": 33,
+          "entry_id": "e000738",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t25",
+          "surface": "。",
+          "start": 33,
+          "end": 34,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t26",
+          "surface": "我",
+          "start": 35,
+          "end": 36,
+          "entry_id": "e000001",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t27",
+          "surface": "会",
+          "start": 36,
+          "end": 37,
+          "entry_id": "e000028",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t28",
+          "surface": "用",
+          "start": 37,
+          "end": 38,
+          "entry_id": "e000086",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t29",
+          "surface": "白纸",
+          "start": 38,
+          "end": 40,
+          "entry_id": null,
+          "gloss": "white paper",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t30",
+          "surface": "盖住",
+          "start": 40,
+          "end": 42,
+          "entry_id": null,
+          "gloss": "cover completely",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t31",
+          "surface": "名字",
+          "start": 42,
+          "end": 44,
+          "entry_id": "e000738",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t32",
+          "surface": "。",
+          "start": 44,
+          "end": 45,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t33",
+          "surface": "展览",
+          "start": 45,
+          "end": 47,
+          "entry_id": null,
+          "gloss": "exhibition",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t34",
+          "surface": "结束",
+          "start": 47,
+          "end": 49,
+          "entry_id": "e000509",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t35",
+          "surface": "后",
+          "start": 49,
+          "end": 50,
+          "entry_id": "e000041",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t36",
+          "surface": "，",
+          "start": 50,
+          "end": 51,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t37",
+          "surface": "东西",
+          "start": 51,
+          "end": 53,
+          "entry_id": "e000263",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t38",
+          "surface": "放",
+          "start": 53,
+          "end": 54,
+          "entry_id": "e000759",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t39",
+          "surface": "哪里",
+          "start": 54,
+          "end": 56,
+          "entry_id": "e000381",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t40",
+          "surface": "？",
+          "start": 56,
+          "end": 57,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t41",
+          "surface": "放回",
+          "start": 58,
+          "end": 60,
+          "entry_id": null,
+          "gloss": "put back",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t42",
+          "surface": "床边",
+          "start": 60,
+          "end": 62,
+          "entry_id": null,
+          "gloss": "beside the bed",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t43",
+          "surface": "的",
+          "start": 62,
+          "end": 63,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t44",
+          "surface": "木",
+          "start": 63,
+          "end": 64,
+          "entry_id": null,
+          "gloss": "wooden",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t45",
+          "surface": "盒子",
+          "start": 64,
+          "end": 66,
+          "entry_id": "e006676",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t46",
+          "surface": "里",
+          "start": 66,
+          "end": 67,
+          "entry_id": "e000079",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t47",
+          "surface": "，",
+          "start": 67,
+          "end": 68,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t48",
+          "surface": "别",
+          "start": 68,
+          "end": 69,
+          "entry_id": "e000513",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t49",
+          "surface": "放",
+          "start": 69,
+          "end": 70,
+          "entry_id": "e000759",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t50",
+          "surface": "在",
+          "start": 70,
+          "end": 71,
+          "entry_id": "e000007",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t51",
+          "surface": "客厅",
+          "start": 71,
+          "end": 73,
+          "entry_id": null,
+          "gloss": "living room",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-listening-005-t52",
+          "surface": "。",
+          "start": 73,
+          "end": 74,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        }
+      ],
+      "glossed_exceptions": [
+        {
+          "surface": "奶奶",
+          "gloss": "grandmother",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 30015,
+              "source_row": "奶奶 奶奶 [nai3 nai5] /(informal) grandma (paternal grandmother)/(respectful) mistress of the house/CL:位[wei4]/(coll.) boobies/breasts/",
+              "row_sha256": "0047bcdfae98da11d2904fb93d09324b4c7150e8852315dfad2ee37feffdc19b",
+              "traditional": "奶奶",
+              "simplified": "奶奶",
+              "pinyin_numbered": "nai3 nai5",
+              "glosses": [
+                "(informal) grandma (paternal grandmother)",
+                "(respectful) mistress of the house",
+                "CL:位[wei4]",
+                "(coll.) boobies",
+                "breasts"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "展览",
+          "gloss": "exhibition",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 35520,
+              "source_row": "展覽 展览 [zhan3 lan3] /to put on display/to exhibit/exhibition/show/CL:個|个[ge4],次[ci4]/",
+              "row_sha256": "2547bb09fdaef0ba1fe654854c35b3c07eb57988c2758a9b959d9949e35ffb22",
+              "traditional": "展覽",
+              "simplified": "展览",
+              "pinyin_numbered": "zhan3 lan3",
+              "glosses": [
+                "to put on display",
+                "to exhibit",
+                "exhibition",
+                "show",
+                "CL:個|个[ge4],次[ci4]"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "白纸",
+          "gloss": "white paper",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        },
+        {
+          "surface": "盖住",
+          "gloss": "cover completely",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        },
+        {
+          "surface": "展览",
+          "gloss": "exhibition",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 35520,
+              "source_row": "展覽 展览 [zhan3 lan3] /to put on display/to exhibit/exhibition/show/CL:個|个[ge4],次[ci4]/",
+              "row_sha256": "2547bb09fdaef0ba1fe654854c35b3c07eb57988c2758a9b959d9949e35ffb22",
+              "traditional": "展覽",
+              "simplified": "展览",
+              "pinyin_numbered": "zhan3 lan3",
+              "glosses": [
+                "to put on display",
+                "to exhibit",
+                "exhibition",
+                "show",
+                "CL:個|个[ge4],次[ci4]"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "放回",
+          "gloss": "put back",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        },
+        {
+          "surface": "床边",
+          "gloss": "beside the bed",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 38313,
+              "source_row": "床邊 床边 [chuang2 bian1] /bedside/",
+              "row_sha256": "2d1052390ff8dde975de436d2eb291d500d882d47bb37a30d3c0f4de641265c0",
+              "traditional": "床邊",
+              "simplified": "床边",
+              "pinyin_numbered": "chuang2 bian1",
+              "glosses": [
+                "bedside"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "木",
+          "gloss": "wooden",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 55552,
+              "source_row": "木 木 [Mu4] /surname Mu/",
+              "row_sha256": "826f785c4e94a3b5d94e80cda98ea5e48f20e56bb3c5755b73f6410349ed0044",
+              "traditional": "木",
+              "simplified": "木",
+              "pinyin_numbered": "Mu4",
+              "glosses": [
+                "surname Mu"
+              ]
+            },
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 55553,
+              "source_row": "木 木 [mu4] /(bound form) tree/(bound form) wood/unresponsive; numb; wooden/",
+              "row_sha256": "d5927b21ff709445cc6d686d215ca5dcbdeaed427af64e9f369d9d0657747695",
+              "traditional": "木",
+              "simplified": "木",
+              "pinyin_numbered": "mu4",
+              "glosses": [
+                "(bound form) tree",
+                "(bound form) wood",
+                "unresponsive; numb; wooden"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "客厅",
+          "gloss": "living room",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 32649,
+              "source_row": "客廳 客厅 [ke4 ting1] /living room; sitting room/CL:間|间[jian1]/",
+              "row_sha256": "2a2963a25dfea280270063d2bcf1e4c4609b8be53b71172260a638f7150450b6",
+              "traditional": "客廳",
+              "simplified": "客厅",
+              "pinyin_numbered": "ke4 ting1",
+              "glosses": [
+                "living room; sitting room",
+                "CL:間|间[jian1]"
+              ]
+            }
+          ]
+        }
+      ],
+      "field_annotations": [
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "text": "听录音，回答三个问题。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field0-t1",
+              "surface": "听",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000218",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field0-t2",
+              "surface": "录音",
+              "start": 1,
+              "end": 3,
+              "entry_id": "e004293",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field0-t3",
+              "surface": "，",
+              "start": 3,
+              "end": 4,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field0-t4",
+              "surface": "回答",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e001142",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field0-t5",
+              "surface": "三个",
+              "start": 6,
+              "end": 8,
+              "entry_id": null,
+              "gloss": "three; numeral plus general classifier",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field0-t6",
+              "surface": "问题",
+              "start": 8,
+              "end": 10,
+              "entry_id": "e000063",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field0-t7",
+              "surface": "。",
+              "start": 10,
+              "end": 11,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000063",
+            "e000218",
+            "e001142",
+            "e004293"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "三个",
+              "gloss": "three; numeral plus general classifier",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "text": "商量家庭展览。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field1-t1",
+              "surface": "商量",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e006420",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field1-t2",
+              "surface": "家庭",
+              "start": 2,
+              "end": 4,
+              "entry_id": "e000493",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field1-t3",
+              "surface": "展览",
+              "start": 4,
+              "end": 6,
+              "entry_id": null,
+              "gloss": "exhibition",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field1-t4",
+              "surface": "。",
+              "start": 6,
+              "end": 7,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000493",
+            "e006420"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "展览",
+              "gloss": "exhibition",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 35520,
+                  "source_row": "展覽 展览 [zhan3 lan3] /to put on display/to exhibit/exhibition/show/CL:個|个[ge4],次[ci4]/",
+                  "row_sha256": "2547bb09fdaef0ba1fe654854c35b3c07eb57988c2758a9b959d9949e35ffb22",
+                  "traditional": "展覽",
+                  "simplified": "展览",
+                  "pinyin_numbered": "zhan3 lan3",
+                  "glosses": [
+                    "to put on display",
+                    "to exhibit",
+                    "exhibition",
+                    "show",
+                    "CL:個|个[ge4],次[ci4]"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          "text": "奶奶同意使用的是什么？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field2-t1",
+              "surface": "奶奶",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "grandmother",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field2-t2",
+              "surface": "同意",
+              "start": 2,
+              "end": 4,
+              "entry_id": "e000882",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field2-t3",
+              "surface": "使用",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e000136",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field2-t4",
+              "surface": "的",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field2-t5",
+              "surface": "是",
+              "start": 7,
+              "end": 8,
+              "entry_id": "e000006",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field2-t6",
+              "surface": "什么",
+              "start": 8,
+              "end": 10,
+              "entry_id": "e000045",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field2-t7",
+              "surface": "？",
+              "start": 10,
+              "end": 11,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000006",
+            "e000045",
+            "e000136",
+            "e000882"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "奶奶",
+              "gloss": "grandmother",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 30015,
+                  "source_row": "奶奶 奶奶 [nai3 nai5] /(informal) grandma (paternal grandmother)/(respectful) mistress of the house/CL:位[wei4]/(coll.) boobies/breasts/",
+                  "row_sha256": "0047bcdfae98da11d2904fb93d09324b4c7150e8852315dfad2ee37feffdc19b",
+                  "traditional": "奶奶",
+                  "simplified": "奶奶",
+                  "pinyin_numbered": "nai3 nai5",
+                  "glosses": [
+                    "(informal) grandma (paternal grandmother)",
+                    "(respectful) mistress of the house",
+                    "CL:位[wei4]",
+                    "(coll.) boobies",
+                    "breasts"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "表达爱意的照片",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field3-t1",
+              "surface": "表达",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e001362",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field3-t2",
+              "surface": "爱意",
+              "start": 2,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "romantic affection",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field3-t3",
+              "surface": "的",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field3-t4",
+              "surface": "照片",
+              "start": 5,
+              "end": 7,
+              "entry_id": "e000393",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000393",
+            "e001362"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "爱意",
+              "gloss": "romantic affection",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 42840,
+                  "source_row": "愛意 爱意 [ai4 yi4] /love/",
+                  "row_sha256": "fcb548eed890154638617d1cf51b7713a444b2ad813b21ffc9402c1c2e34161b",
+                  "traditional": "愛意",
+                  "simplified": "爱意",
+                  "pinyin_numbered": "ai4 yi4",
+                  "glosses": [
+                    "love"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "表达爱意的录音",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field4-t1",
+              "surface": "表达",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e001362",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field4-t2",
+              "surface": "爱意",
+              "start": 2,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "romantic affection",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field4-t3",
+              "surface": "的",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field4-t4",
+              "surface": "录音",
+              "start": 5,
+              "end": 7,
+              "entry_id": "e004293",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e001362",
+            "e004293"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "爱意",
+              "gloss": "romantic affection",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 42840,
+                  "source_row": "愛意 爱意 [ai4 yi4] /love/",
+                  "row_sha256": "fcb548eed890154638617d1cf51b7713a444b2ad813b21ffc9402c1c2e34161b",
+                  "traditional": "愛意",
+                  "simplified": "爱意",
+                  "pinyin_numbered": "ai4 yi4",
+                  "glosses": [
+                    "love"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "用文字表达爱意的消息",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field5-t1",
+              "surface": "用",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000086",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field5-t2",
+              "surface": "文字",
+              "start": 1,
+              "end": 3,
+              "entry_id": "e001410",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field5-t3",
+              "surface": "表达",
+              "start": 3,
+              "end": 5,
+              "entry_id": "e001362",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field5-t4",
+              "surface": "爱意",
+              "start": 5,
+              "end": 7,
+              "entry_id": null,
+              "gloss": "romantic affection",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field5-t5",
+              "surface": "的",
+              "start": 7,
+              "end": 8,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field5-t6",
+              "surface": "消息",
+              "start": 8,
+              "end": 10,
+              "entry_id": "e000687",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000086",
+            "e000687",
+            "e001362",
+            "e001410"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "爱意",
+              "gloss": "romantic affection",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 42840,
+                  "source_row": "愛意 爱意 [ai4 yi4] /love/",
+                  "row_sha256": "fcb548eed890154638617d1cf51b7713a444b2ad813b21ffc9402c1c2e34161b",
+                  "traditional": "愛意",
+                  "simplified": "爱意",
+                  "pinyin_numbered": "ai4 yi4",
+                  "glosses": [
+                    "love"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "text": "奶奶同意使用她的情书，也就是用文字表达爱意的消息。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field6-t1",
+              "surface": "奶奶",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "grandmother",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t2",
+              "surface": "同意",
+              "start": 2,
+              "end": 4,
+              "entry_id": "e000882",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t3",
+              "surface": "使用",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e000136",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t4",
+              "surface": "她",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000059",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t5",
+              "surface": "的",
+              "start": 7,
+              "end": 8,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t6",
+              "surface": "情",
+              "start": 8,
+              "end": 9,
+              "entry_id": "e001935",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t7",
+              "surface": "书",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e000511",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t8",
+              "surface": "，",
+              "start": 10,
+              "end": 11,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t9",
+              "surface": "也",
+              "start": 11,
+              "end": 12,
+              "entry_id": "e000013",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t10",
+              "surface": "就",
+              "start": 12,
+              "end": 13,
+              "entry_id": "e000021",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t11",
+              "surface": "是",
+              "start": 13,
+              "end": 14,
+              "entry_id": "e000006",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t12",
+              "surface": "用",
+              "start": 14,
+              "end": 15,
+              "entry_id": "e000086",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t13",
+              "surface": "文字",
+              "start": 15,
+              "end": 17,
+              "entry_id": "e001410",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t14",
+              "surface": "表达",
+              "start": 17,
+              "end": 19,
+              "entry_id": "e001362",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t15",
+              "surface": "爱意",
+              "start": 19,
+              "end": 21,
+              "entry_id": null,
+              "gloss": "romantic affection",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t16",
+              "surface": "的",
+              "start": 21,
+              "end": 22,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t17",
+              "surface": "消息",
+              "start": 22,
+              "end": 24,
+              "entry_id": "e000687",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field6-t18",
+              "surface": "。",
+              "start": 24,
+              "end": 25,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000006",
+            "e000013",
+            "e000021",
+            "e000059",
+            "e000086",
+            "e000136",
+            "e000687",
+            "e000882",
+            "e001362",
+            "e001410",
+            "e001935"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "奶奶",
+              "gloss": "grandmother",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 30015,
+                  "source_row": "奶奶 奶奶 [nai3 nai5] /(informal) grandma (paternal grandmother)/(respectful) mistress of the house/CL:位[wei4]/(coll.) boobies/breasts/",
+                  "row_sha256": "0047bcdfae98da11d2904fb93d09324b4c7150e8852315dfad2ee37feffdc19b",
+                  "traditional": "奶奶",
+                  "simplified": "奶奶",
+                  "pinyin_numbered": "nai3 nai5",
+                  "glosses": [
+                    "(informal) grandma (paternal grandmother)",
+                    "(respectful) mistress of the house",
+                    "CL:位[wei4]",
+                    "(coll.) boobies",
+                    "breasts"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "爱意",
+              "gloss": "romantic affection",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 42840,
+                  "source_row": "愛意 爱意 [ai4 yi4] /love/",
+                  "row_sha256": "fcb548eed890154638617d1cf51b7713a444b2ad813b21ffc9402c1c2e34161b",
+                  "traditional": "愛意",
+                  "simplified": "爱意",
+                  "pinyin_numbered": "ai4 yi4",
+                  "glosses": [
+                    "love"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          "text": "什么要盖住？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field7-t1",
+              "surface": "什么",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000045",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field7-t2",
+              "surface": "要",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000030",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field7-t3",
+              "surface": "盖住",
+              "start": 3,
+              "end": 5,
+              "entry_id": null,
+              "gloss": "cover completely",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field7-t4",
+              "surface": "？",
+              "start": 5,
+              "end": 6,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000030",
+            "e000045"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "盖住",
+              "gloss": "cover completely",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "日期",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field8-t1",
+              "surface": "日期",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e002297",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e002297"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "名字",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field9-t1",
+              "surface": "名字",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000738",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000738"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "照片",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field10-t1",
+              "surface": "照片",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000393",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000393"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          "text": "孙女会用白纸盖住名字。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field11-t1",
+              "surface": "孙女",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "granddaughter",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field11-t2",
+              "surface": "会",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000028",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field11-t3",
+              "surface": "用",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000086",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field11-t4",
+              "surface": "白纸",
+              "start": 4,
+              "end": 6,
+              "entry_id": null,
+              "gloss": "white paper",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field11-t5",
+              "surface": "盖住",
+              "start": 6,
+              "end": 8,
+              "entry_id": null,
+              "gloss": "cover completely",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field11-t6",
+              "surface": "名字",
+              "start": 8,
+              "end": 10,
+              "entry_id": "e000738",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field11-t7",
+              "surface": "。",
+              "start": 10,
+              "end": 11,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000028",
+            "e000086",
+            "e000738"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "孙女",
+              "gloss": "granddaughter",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 31687,
+                  "source_row": "孫女 孙女 [sun1 nu:3] /son's daughter/granddaughter/",
+                  "row_sha256": "897687f5bd873e7f3b126fd49709bc47dff19a04d23cf48d11230b7a19f284c7",
+                  "traditional": "孫女",
+                  "simplified": "孙女",
+                  "pinyin_numbered": "sun1 nu:3",
+                  "glosses": [
+                    "son's daughter",
+                    "granddaughter"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "白纸",
+              "gloss": "white paper",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            },
+            {
+              "surface": "盖住",
+              "gloss": "cover completely",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          "text": "最后放回哪里？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field12-t1",
+              "surface": "最后",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000259",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field12-t2",
+              "surface": "放回",
+              "start": 2,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "put back",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field12-t3",
+              "surface": "哪里",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e000381",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field12-t4",
+              "surface": "？",
+              "start": 6,
+              "end": 7,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000259",
+            "e000381"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "放回",
+              "gloss": "put back",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "客厅的桌上",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field13-t1",
+              "surface": "客厅",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "living room",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field13-t2",
+              "surface": "的",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field13-t3",
+              "surface": "桌上",
+              "start": 3,
+              "end": 5,
+              "entry_id": null,
+              "gloss": "on the table",
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "客厅",
+              "gloss": "living room",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 32649,
+                  "source_row": "客廳 客厅 [ke4 ting1] /living room; sitting room/CL:間|间[jian1]/",
+                  "row_sha256": "2a2963a25dfea280270063d2bcf1e4c4609b8be53b71172260a638f7150450b6",
+                  "traditional": "客廳",
+                  "simplified": "客厅",
+                  "pinyin_numbered": "ke4 ting1",
+                  "glosses": [
+                    "living room; sitting room",
+                    "CL:間|间[jian1]"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "桌上",
+              "gloss": "on the table",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "床边的木盒子里",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field14-t1",
+              "surface": "床边",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "beside the bed",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field14-t2",
+              "surface": "的",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field14-t3",
+              "surface": "木",
+              "start": 3,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "wooden",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field14-t4",
+              "surface": "盒子",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e006676",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field14-t5",
+              "surface": "里",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000079",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000079",
+            "e006676"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "床边",
+              "gloss": "beside the bed",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 38313,
+                  "source_row": "床邊 床边 [chuang2 bian1] /bedside/",
+                  "row_sha256": "2d1052390ff8dde975de436d2eb291d500d882d47bb37a30d3c0f4de641265c0",
+                  "traditional": "床邊",
+                  "simplified": "床边",
+                  "pinyin_numbered": "chuang2 bian1",
+                  "glosses": [
+                    "bedside"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "木",
+              "gloss": "wooden",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 55552,
+                  "source_row": "木 木 [Mu4] /surname Mu/",
+                  "row_sha256": "826f785c4e94a3b5d94e80cda98ea5e48f20e56bb3c5755b73f6410349ed0044",
+                  "traditional": "木",
+                  "simplified": "木",
+                  "pinyin_numbered": "Mu4",
+                  "glosses": [
+                    "surname Mu"
+                  ]
+                },
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 55553,
+                  "source_row": "木 木 [mu4] /(bound form) tree/(bound form) wood/unresponsive; numb; wooden/",
+                  "row_sha256": "d5927b21ff709445cc6d686d215ca5dcbdeaed427af64e9f369d9d0657747695",
+                  "traditional": "木",
+                  "simplified": "木",
+                  "pinyin_numbered": "mu4",
+                  "glosses": [
+                    "(bound form) tree",
+                    "(bound form) wood",
+                    "unresponsive; numb; wooden"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "门口的蓝箱子里",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field15-t1",
+              "surface": "门口",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e003190",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field15-t2",
+              "surface": "的",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field15-t3",
+              "surface": "蓝",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e002756",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field15-t4",
+              "surface": "箱子",
+              "start": 4,
+              "end": 6,
+              "entry_id": null,
+              "gloss": "box",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field15-t5",
+              "surface": "里",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000079",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000079",
+            "e002756",
+            "e003190"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "箱子",
+              "gloss": "box",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 83548,
+                  "source_row": "箱子 箱子 [xiang1 zi5] /suitcase/chest/box/case/trunk/CL:隻|只[zhi1],個|个[ge4]/",
+                  "row_sha256": "022e2d985953c89de0d096902bf4b02332f898148efd93e1d3a9477807c23830",
+                  "traditional": "箱子",
+                  "simplified": "箱子",
+                  "pinyin_numbered": "xiang1 zi5",
+                  "glosses": [
+                    "suitcase",
+                    "chest",
+                    "box",
+                    "case",
+                    "trunk",
+                    "CL:隻|只[zhi1],個|个[ge4]"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          "text": "奶奶要求放回床边的木盒子里。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-listening-005-field16-t1",
+              "surface": "奶奶",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "grandmother",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t2",
+              "surface": "要求",
+              "start": 2,
+              "end": 4,
+              "entry_id": "e000205",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t3",
+              "surface": "放回",
+              "start": 4,
+              "end": 6,
+              "entry_id": null,
+              "gloss": "put back",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t4",
+              "surface": "床边",
+              "start": 6,
+              "end": 8,
+              "entry_id": null,
+              "gloss": "beside the bed",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t5",
+              "surface": "的",
+              "start": 8,
+              "end": 9,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t6",
+              "surface": "木",
+              "start": 9,
+              "end": 10,
+              "entry_id": null,
+              "gloss": "wooden",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t7",
+              "surface": "盒子",
+              "start": 10,
+              "end": 12,
+              "entry_id": "e006676",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t8",
+              "surface": "里",
+              "start": 12,
+              "end": 13,
+              "entry_id": "e000079",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-listening-005-field16-t9",
+              "surface": "。",
+              "start": 13,
+              "end": 14,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000079",
+            "e000205",
+            "e006676"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "奶奶",
+              "gloss": "grandmother",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 30015,
+                  "source_row": "奶奶 奶奶 [nai3 nai5] /(informal) grandma (paternal grandmother)/(respectful) mistress of the house/CL:位[wei4]/(coll.) boobies/breasts/",
+                  "row_sha256": "0047bcdfae98da11d2904fb93d09324b4c7150e8852315dfad2ee37feffdc19b",
+                  "traditional": "奶奶",
+                  "simplified": "奶奶",
+                  "pinyin_numbered": "nai3 nai5",
+                  "glosses": [
+                    "(informal) grandma (paternal grandmother)",
+                    "(respectful) mistress of the house",
+                    "CL:位[wei4]",
+                    "(coll.) boobies",
+                    "breasts"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "放回",
+              "gloss": "put back",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            },
+            {
+              "surface": "床边",
+              "gloss": "beside the bed",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 38313,
+                  "source_row": "床邊 床边 [chuang2 bian1] /bedside/",
+                  "row_sha256": "2d1052390ff8dde975de436d2eb291d500d882d47bb37a30d3c0f4de641265c0",
+                  "traditional": "床邊",
+                  "simplified": "床边",
+                  "pinyin_numbered": "chuang2 bian1",
+                  "glosses": [
+                    "bedside"
+                  ]
+                }
+              ]
+            },
+            {
+              "surface": "木",
+              "gloss": "wooden",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 55552,
+                  "source_row": "木 木 [Mu4] /surname Mu/",
+                  "row_sha256": "826f785c4e94a3b5d94e80cda98ea5e48f20e56bb3c5755b73f6410349ed0044",
+                  "traditional": "木",
+                  "simplified": "木",
+                  "pinyin_numbered": "Mu4",
+                  "glosses": [
+                    "surname Mu"
+                  ]
+                },
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 55553,
+                  "source_row": "木 木 [mu4] /(bound form) tree/(bound form) wood/unresponsive; numb; wooden/",
+                  "row_sha256": "d5927b21ff709445cc6d686d215ca5dcbdeaed427af64e9f369d9d0657747695",
+                  "traditional": "木",
+                  "simplified": "木",
+                  "pinyin_numbered": "mu4",
+                  "glosses": [
+                    "(bound form) tree",
+                    "(bound form) wood",
+                    "unresponsive; numb; wooden"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supporting_entry_ids": [
+        "e000001",
+        "e000002",
+        "e000005",
+        "e000006",
+        "e000007",
+        "e000013",
+        "e000021",
+        "e000026",
+        "e000028",
+        "e000030",
+        "e000040",
+        "e000041",
+        "e000043",
+        "e000045",
+        "e000059",
+        "e000063",
+        "e000079",
+        "e000086",
+        "e000136",
+        "e000205",
+        "e000212",
+        "e000218",
+        "e000259",
+        "e000263",
+        "e000381",
+        "e000393",
+        "e000493",
+        "e000509",
+        "e000513",
+        "e000687",
+        "e000738",
+        "e000759",
+        "e000882",
+        "e001142",
+        "e001362",
+        "e001410",
+        "e001935",
+        "e002297",
+        "e002756",
+        "e003190",
+        "e004293",
+        "e006420",
+        "e006676",
+        "e008832"
+      ],
+      "required_known_vocabulary": [
+        "e000001",
+        "e000002",
+        "e000005",
+        "e000006",
+        "e000007",
+        "e000013",
+        "e000021",
+        "e000026",
+        "e000028",
+        "e000030",
+        "e000040",
+        "e000041",
+        "e000043",
+        "e000045",
+        "e000059",
+        "e000063",
+        "e000079",
+        "e000086",
+        "e000136",
+        "e000205",
+        "e000212",
+        "e000218",
+        "e000259",
+        "e000263",
+        "e000381",
+        "e000393",
+        "e000493",
+        "e000509",
+        "e000513",
+        "e000687",
+        "e000738",
+        "e000759",
+        "e000882",
+        "e001142",
+        "e001362",
+        "e001410",
+        "e001935",
+        "e002297",
+        "e002756",
+        "e003190",
+        "e004293",
+        "e006420",
+        "e006676",
+        "e008832"
+      ],
+      "frequency_support_exceptions": [
+        {
+          "entry_id": "e000513",
+          "teaching_order_rank": 512,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000687",
+          "teaching_order_rank": 686,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000738",
+          "teaching_order_rank": 737,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000759",
+          "teaching_order_rank": 758,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000882",
+          "teaching_order_rank": 881,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001142",
+          "teaching_order_rank": 1142,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001362",
+          "teaching_order_rank": 1362,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001410",
+          "teaching_order_rank": 1410,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001935",
+          "teaching_order_rank": 1935,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e002297",
+          "teaching_order_rank": 2297,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e002756",
+          "teaching_order_rank": 2756,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e003190",
+          "teaching_order_rank": 3190,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e004293",
+          "teaching_order_rank": 4293,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e006420",
+          "teaching_order_rank": 6420,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e006676",
+          "teaching_order_rank": 6676,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e008832",
+          "teaching_order_rank": 8832,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        }
+      ],
+      "difficulty": {
+        "reference_profile_id": "foundation-scaffolded-v1",
+        "mode": "scaffolded",
+        "han_characters": 61,
+        "estimated_seconds": 20.33,
+        "reference_non_target_familiar_ratio": 0.2927,
+        "assumptions": [
+          "180 Han/minute; pauses and actual audio unverified",
+          "Dictionary longest-match is provisional; ambiguous senses/names require editorial review",
+          "Familiarity ratio assumes foundation entries known for reference profile only, not actual learners",
+          "Chinese prompts/questions have independent field annotations; gloss candidates must be selected and taught before serving"
+        ],
+        "annotation_status": "automatic_requires_context_review"
+      }
+    }
+  ]
+}

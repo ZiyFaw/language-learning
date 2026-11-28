@@ -1,0 +1,821 @@
+{
+  "job_id": "V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa",
+  "worker_identity": "26f023aa-v2-bound-annotation-adjudicator-astra-high",
+  "review_kind": "independent_bounded_editorial_representation_and_assessment_adjudication",
+  "completed_at": "2026-11-05T06:30:16.370758+00:00",
+  "model_route_provenance": {
+    "assigned_route": "gpt-6-astra/high",
+    "actual_backend_telemetry_independently_verified": false,
+    "claim_limit": "Assignment identity recorded; no unexposed backend telemetry claimed."
+  },
+  "assignment_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/assignment.json",
+  "assignment_sha256": "f9a65b888a01886e2b067973b51222edda13bf7e1ccb320761f0a0276cbdf364",
+  "input_root": "/workspace/mandarin-e000511-e000515-v2-work/content",
+  "input_hashes": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000486.json": "afa957f7ada1dd6305507e2b5d580842b67aafe8aa8b7e51bcd67b820e891eed",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000486.json": "8eae728adb83b7ba6a5fc3ef2274af2506c0ceb44aca4fef33d71a09f02d8e36",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/inputs.json": "71f4bd5617ee36da5474667cb65819597e9ce810997866f2704708a13f8d5c9c",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/development-examples.json": "395c43c22d59ad3a9b7271bea7cd0e1409f46ca3a03e52f7e21f4d7d6b8f3e3b",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/family-designs-remaining-v2.json": "fb15feffd787b7b4a645fc4adda63d31ba866f511c9002ef77d759b198c82b71",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/inputs.json": "e0aef589947e67cc99a08e8488a419a5bd14a7911bf2cc6fd794c884d8ef247c",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/assignment.json": "221a8ebe1bff49c5b41a554fb140b3e396e6be0542cc342d1c06a975e71960dd",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/inputs.json": "279d0900676b3e28482b528366f224f29a3e475f5447c4e739c68fac969c39c0",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/reproduce.py": "e2db422bc10cb9d5607feb93a09765d78a0d3246b31f032a26a41d01a0c31830",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/regression-results.json": "5b8a479b7bd52772aed076c9257b36a95d7c244f70ab15e57f69d29b71501963",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assembled/assets.jsonl": "f4b3833117083d80f9fe3837c613b7ed3167abc621fa4b2262e6689f1f38442c",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/mechanical-full-2.json": "06e3ccb4fad942f21ea3a1baa5ef99520c3c822704ee78d8b8f02e67e1f2fbbf",
+    "tools/annotate.py": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+    "tools/batch_check.py": "76632bfce6d8b51f5f5175dd5d9a8e7375919dd19e0179c91bf54337f27602e0",
+    "production/parallel/FORMAT.md": "3cae930b751f5bd14cffc481b449bf0cb6592186d018d2e66db4ff4bf2c5f1dc",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/unchanged/mechanical-full.json": "8938ee7018ae27c87f53b84b3a25510581669ba39b0289f8980b30bf48a22bb1",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/unchanged/assets.jsonl": "374a7b4d616bd177d199bb32fd574a3f94b18596e60742b6d8630a9dd79205d5",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/answer_gloss/mechanical-full.json": "cc72577eba46bb7f3e5046aed9539e7f2e6932fdecd736418149c95fb47bbbd4",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/answer_gloss/assets.jsonl": "a83f3a6abf8e426af5e7514280bec0337813774b7f7d393386266185e4bd51ea",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/morphemic_proposal/mechanical-full.json": "62a379bb33c8668cdbe7d5df73fe31a681dc7fcf39f311a35fba319d5f6a8011",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/morphemic_proposal/assets.jsonl": "93cdc3cd0f2e8841ca0705e272926400f093f5b70bad1cc1a3cf07d29399859e",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/false_whole_word_id/mechanical-full.json": "629899db09bee138b304e13fc24df9a867cd8c62772a112210a9af601f01ff02",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/false_whole_word_id/assets.jsonl": "dea172283917746ec05ff733487fd66b31334ad88053354834c8029ac9eeff67"
+  },
+  "verified_input_count": 32,
+  "additional_inspected_input_hashes": {
+    "/workspace/mandarin-release-v2-511/content/data/lexicon.jsonl": "b82534e2c89c8a15cd2a09b320d4306d0f8aded5219068d09611010cd6354d07",
+    "/workspace/mandarin-release-v2-511/content/data/support-lexicon.jsonl": "ec5c61a7dcaad0537588d724f24bd9a6891f04717faec5df1a91a6c658432936",
+    "/workspace/mandarin-release-v2-511/content/research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f"
+  },
+  "release": {
+    "root": "/workspace/mandarin-release-v2-511",
+    "head": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+    "head_verified": true,
+    "contract_schema_policy_annotator_validator_batch_check_bytes_match_working_inputs": true
+  },
+  "scope": {
+    "entry_id": "e000511",
+    "sense_id": "s000486",
+    "pattern_id": "p000964",
+    "pronunciation_id": "pr000247",
+    "actual_asset_ids": [
+      "a-000511-listening-004",
+      "a-000511-listening-005",
+      "a-000511-listening-006",
+      "a-000511-reading-004",
+      "a-000511-reading-005",
+      "a-000511-reading-006"
+    ],
+    "diagnostic_asset_id": "a-000511-listening-004",
+    "assets_accepted": 0,
+    "blind_receptive_review_performed": false,
+    "keys_seen": true,
+    "held_out_material_used": false,
+    "human_approval": false,
+    "publication_approval": false,
+    "audio_approval": false,
+    "production_edits": false,
+    "canonical_edits": false,
+    "schema_or_tool_edits": false,
+    "new_ids_allocated": false
+  },
+  "decision": "truthful_declared_morphemic_annotation_permitted_for_these_established_words_under_existing_contract; actual_assets_require_repair_and_fresh_review",
+  "decision_rationale": "A token is an exact annotated span under the current contract, with truthful lexical identity or support. No text in the examined contract mandates independent syntactic-word units. The frozen target itself is a bound nominal element in attested lexical words. Keeping 情书 intact while annotating source-supported 情 and 书 constituents, explicitly declared as morphemic, meets that representation boundary. Exact-form binding, one assessed sense, full non-target support and semantic dependence remain separate obligations. The diagnostic success corroborates mechanical expressibility only. This is neither a universal splitting rule nor permission to use a false parse solely to pass validation.",
+  "contract_basis": [
+    {
+      "path": "schemas/contract.md",
+      "location": "opening offsets; Foundation grammar/token paragraph",
+      "requirement": "UTF-16 half-open offsets against immutable text; every non-target token resolves or has a declared glossed exception; ambiguous segmentation remains reviewable."
+    },
+    {
+      "path": "schemas/asset.schema.json",
+      "location": "/properties/tokens/items",
+      "requirement": "id, surface, start, end, entry_id; no word-only or syntactic independence constraint."
+    },
+    {
+      "path": "tools/annotate.py",
+      "location": "prepare_overrides lines 9-32 and analyze lines 91-113",
+      "requirement": "Exact six-key field/occurrence overrides; pieces concatenate to surface; nonoverlapping explicit spans; IDs selected only from canonical forms. Describes draft segmentation, not linguistic approval."
+    },
+    {
+      "path": "tools/validate.py",
+      "location": "lines 147-185, field/coverage checks",
+      "requirement": "Exact token spans/form matching and support, selected asset sense/pattern links, target presence and a target_dependent flag. No inference of semantic validity from these checks."
+    },
+    {
+      "path": "production/author-policy-0.4.md",
+      "location": "primary sense/support; reading/listening; New-batch amendments; contextual lexical decisions",
+      "requirement": "One primary assessed sense, actual pattern realization, no shortcuts, explicit non-target support, field-scoped decisions; evidence_quote/listening turns do not receive duplicate overrides."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json",
+      "location": "G2-ANNOTATION through G6-ACCEPTANCE and s000486 decision",
+      "requirement": "Truthful actual occurrence identity, no false split or whole-compound 书 ID, no answer-bearing support; asset acceptance remains a separate gate. Earlier adjudication explicitly did not establish representation impossibility."
+    }
+  ],
+  "verified_lexical_evidence": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_path": "/workspace/mandarin-release-v2-511/content/research/lexical/snapshots/cedict-20261103.txt.gz",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54510,
+      "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+      "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_path": "/workspace/mandarin-release-v2-511/content/research/lexical/snapshots/cedict-20261103.txt.gz",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54514,
+      "line_text": "書信 书信 [shu1 xin4] /letter/epistle/",
+      "line_sha256_utf8_without_newline": "27b8a995ca0369a1521ee328b2db42298901f03e0da72987239943fddb87c6b7"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_path": "/workspace/mandarin-release-v2-511/content/research/lexical/snapshots/cedict-20261103.txt.gz",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 42339,
+      "line_text": "情書 情书 [qing2 shu1] /love letter/",
+      "line_sha256_utf8_without_newline": "b37f3b89039c6ea2cf06d2115d2a2dea671a750f256eeebde37fccf57b29f534"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_path": "/workspace/mandarin-release-v2-511/content/research/lexical/snapshots/cedict-20261103.txt.gz",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 42288,
+      "line_text": "情 情 [qing2] /(bound form) feelings; emotion; sentiment; passion/(bound form) situation; condition/",
+      "line_sha256_utf8_without_newline": "a90485df0422ff1fb20aef7aa2032dba8f98ccbe2ef03c95465920cba67d61e9"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_path": "/workspace/mandarin-release-v2-511/content/research/lexical/snapshots/cedict-20261103.txt.gz",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 8292,
+      "line_text": "信 信 [xin4] /letter/mail/CL:封[feng1]/to trust/to believe/to profess faith in/truthful/confidence/trust/at will/at random/",
+      "line_sha256_utf8_without_newline": "b96f0df5c0cfc6ae80e39bd8d9817d2369be4929fbb4de863dea7c3ac8bd26f4"
+    }
+  ],
+  "findings": [
+    {
+      "id": "BA-01-EXISTING-CONTRACT",
+      "severity": "minor",
+      "affected_ids": [
+        "s000486",
+        "p000964",
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "status": "representation_question_resolved_with_bounds",
+      "evidence": "schemas/contract.md token/support paragraph; schemas/asset.schema.json#/properties/tokens; tools/annotate.py:9-32,91-113; frozen/v2-s000486.json s000486/p000964; verified CC-CEDICT lines 54510,42339,42288,54514,8292.",
+      "finding": "The unchanged contract does not define token as an independent syntactic word or require dictionary longest-match boundaries. Its span/identity/support constraints, explicit occurrence overrides, and frozen bound-element objective together permit truthful declared morphemic analysis within intact established 情书. 情 is itself source-labelled a bound form; 书 has the selected letter meaning. Analysis of constituent spans does not change the lexical word or teach arbitrary word formation. 书信 also admits a truthful constituent analysis in representation, but its assessment has a separate support/dependence defect. This is a bounded editorial interpretation grounded in the existing requirements, not permission inferred solely from schema permissiveness or a mechanical pass.",
+      "next_action": "Use existing field/occurrence overrides with explicit morphemic reasons and provenance, preserving intact lexical words and their restricted pattern; repair/reassemble and freshly review each affected asset."
+    },
+    {
+      "id": "BA-02-UNCHANGED-SOURCE",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "status": "current_assets_remain_unaccepted",
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/mechanical-full-2.json; each canonical target occurrence and q1 explanation Chinese occurrence.",
+      "finding": "The actual six drafts have 18 validator errors, all unresolved whole 情书/书信 token/exception or field-gloss errors, and 24 context findings for those same words. Both whole forms are absent from canonical/support lexicons. Source candidates are not selected contextual glosses. No current production bytes were repaired by the diagnostic.",
+      "next_action": "Create bounded new repair output with truthful annotation/support; retain historical source and failure reports. Do not count any of these six as mechanically or independently accepted."
+    },
+    {
+      "id": "BA-03-NO-ANSWER-GLOSS-OR-FALSE-ID",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-listening-004"
+      ],
+      "status": "diagnostic_alternatives_rejected_as_assessment_repair",
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/answer_gloss/assets.jsonl payload.author_support_glosses; staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/false_whole_word_id/assets.jsonl tokens a-000511-listening-004-t20.",
+      "finding": "Adding love letter resolves mechanics but supplies the written-message category that selects q1 B. Assigning whole 情书 to e000511 is an identity error: its surface is not 书 and correctly fails token_form_mismatch. Neither is an acceptable resolution.",
+      "next_action": "Do not promote either fixture or move an answer-bearing gloss to an invented hidden stage. Preserve explicit non-target support and prove target dependence in the actual assessment projection."
+    },
+    {
+      "id": "BA-04-METADATA-AND-SUPPORT",
+      "severity": "major",
+      "affected_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "status": "bounded_repair_required",
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/morphemic_proposal/assets.jsonl annotation_overrides; payload.segmentation_notes; payload.target_word_support.annotation_constraint; payload.authoring_provenance.support_dependency; target-adjacent tokens.",
+      "finding": "The diagnostic correctly declares morphemic boundaries and exact spans, yet retains author text saying whole-word resolution remains a coordinator dependency. It is a diagnostic, not a coherent final production revision. 情 resolves to existing e001935 with token gloss null; its appended asset-local contextual support remains necessary and is not consumed as token gloss for a canonical ID by annotate.py. A mechanical pass therefore proves neither selected contextual sense nor delivered support.",
+      "next_action": "Repair stale dependency statements in a new asset revision; explicitly preserve one established word while distinguishing constituent analysis. Keep asset-local 情 support as romantic feeling/affection, review all occurrences, include e001935 as support, and verify the actual learner support projection rather than assuming ID resolution teaches the meaning. Do not add a new lexical or sense ID."
+    },
+    {
+      "id": "BA-05-SHUXIN-ASSESSMENT",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-reading-005"
+      ],
+      "status": "specific_assessment_repair_required",
+      "evidence": "text 学校文学社周三讨论旧书信...; payload.questions[0] A 个人之间的文字往来 / Written exchanges between individuals; payload.target_word_support.component_support_en; existing overrides for 旧书信.",
+      "finding": "With truthful 书+信 analysis, contextual 信 support means letter/mail and identifies correspondence; it supplies q1 A without needing the letter contribution of 书. Omitting support because e000895 resolves is not allowed, and selecting trust/believe to avoid the leak would be contextually false. Existing claims that no separate 信 translation supplies the answer cannot survive that repair.",
+      "next_action": "Repair this asset’s premise/established-word choice and/or assessment so at least one actual question depends on s000486 with all required support present. A controlled 情书 task is one possible bounded redesign, but must retain a distinct family and be newly reviewed. Merely swapping annotations, hiding 信 support, or counting weekday/page facts is insufficient. If no truthful task is found, report this exact assessment dependency; it does not establish a global representation blocker."
+    },
+    {
+      "id": "BA-06-READING006-SHORTCUT",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-reading-006"
+      ],
+      "status": "specific_assessment_repair_required",
+      "evidence": "payload.target_word_support.component_support_en 情 relates to romantic affection; text 卖家寄来的是复印件 and 不接受换成另一份复印件; q1 A formal application material, B romantic audio recording, C romantic written message; author_support_glosses 复印件=photocopy.",
+      "finding": "The required 情 support eliminates the formal-application option, and the photocopy/original premise makes the audio option implausible, leaving the written-message answer without requiring the selected 书 meaning. Whole-word masking alone obscures this combined non-target shortcut.",
+      "next_action": "Repair q1 alternatives and/or the item/premise so non-target affection plus photocopy clues cannot isolate the answer; preserve family distinctness. Do not remove required photocopy or 情 support. Re-run fresh target-dependence review on the repaired complete projection."
+    }
+  ],
+  "diagnostic_checks": [
+    {
+      "case": "unchanged",
+      "fixture_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/unchanged/assets.jsonl",
+      "fixture_sha256": "374a7b4d616bd177d199bb32fd574a3f94b18596e60742b6d8630a9dd79205d5",
+      "stored_report_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/unchanged/mechanical-full.json",
+      "stored_report_sha256": "8938ee7018ae27c87f53b84b3a25510581669ba39b0289f8980b30bf48a22bb1",
+      "independently_rechecked_with_unchanged_release_batch_check": true,
+      "validator_and_context_results_equal_stored": true,
+      "mechanical_passed": false,
+      "error_codes": [
+        "unresolved_annotation",
+        "unresolved_annotation",
+        "field_annotation"
+      ],
+      "field_issues": [],
+      "context_findings_count": 4,
+      "semantic_acceptance": false
+    },
+    {
+      "case": "answer_gloss",
+      "fixture_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/answer_gloss/assets.jsonl",
+      "fixture_sha256": "a83f3a6abf8e426af5e7514280bec0337813774b7f7d393386266185e4bd51ea",
+      "stored_report_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/answer_gloss/mechanical-full.json",
+      "stored_report_sha256": "cc72577eba46bb7f3e5046aed9539e7f2e6932fdecd736418149c95fb47bbbd4",
+      "independently_rechecked_with_unchanged_release_batch_check": true,
+      "validator_and_context_results_equal_stored": true,
+      "mechanical_passed": true,
+      "error_codes": [],
+      "field_issues": [],
+      "context_findings_count": 0,
+      "semantic_acceptance": false
+    },
+    {
+      "case": "morphemic_proposal",
+      "fixture_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/morphemic_proposal/assets.jsonl",
+      "fixture_sha256": "93cdc3cd0f2e8841ca0705e272926400f093f5b70bad1cc1a3cf07d29399859e",
+      "stored_report_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/morphemic_proposal/mechanical-full.json",
+      "stored_report_sha256": "62a379bb33c8668cdbe7d5df73fe31a681dc7fcf39f311a35fba319d5f6a8011",
+      "independently_rechecked_with_unchanged_release_batch_check": true,
+      "validator_and_context_results_equal_stored": true,
+      "mechanical_passed": true,
+      "error_codes": [],
+      "field_issues": [],
+      "context_findings_count": 0,
+      "semantic_acceptance": false
+    },
+    {
+      "case": "false_whole_word_id",
+      "fixture_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/false_whole_word_id/assets.jsonl",
+      "fixture_sha256": "dea172283917746ec05ff733487fd66b31334ad88053354834c8029ac9eeff67",
+      "stored_report_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/false_whole_word_id/mechanical-full.json",
+      "stored_report_sha256": "629899db09bee138b304e13fc24df9a867cd8c62772a112210a9af601f01ff02",
+      "independently_rechecked_with_unchanged_release_batch_check": true,
+      "validator_and_context_results_equal_stored": true,
+      "mechanical_passed": false,
+      "error_codes": [
+        "token_form_mismatch",
+        "unresolved_annotation",
+        "field_annotation"
+      ],
+      "field_issues": [],
+      "context_findings_count": 3,
+      "semantic_acceptance": false
+    }
+  ],
+  "diagnostic_input_hashes": {
+    "/tmp/mandarin-v2-overlay-511/content/manifests/scope.json": "0c6d72a233e1fdbea6f3861027ca5d90fadc6b3ec5e7e44043833b5dcc8c01f2",
+    "/tmp/mandarin-v2-overlay-511/content/schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "/tmp/mandarin-v2-overlay-511/content/data/lexicon.jsonl": "5c43a9b0b51b1913e2dd7d72f89c5b13eb32cbdacb69d54c9b95ba4d5304f724",
+    "/tmp/mandarin-v2-overlay-511/content/data/support-lexicon.jsonl": "ec5c61a7dcaad0537588d724f24bd9a6891f04717faec5df1a91a6c658432936",
+    "/tmp/mandarin-v2-overlay-511/content/data/senses.jsonl": "80dc6b36e23eb4fa15f92d7eb1dc6901fc4ca4c6c43d22c625c2bb4453c7b695",
+    "/tmp/mandarin-v2-overlay-511/content/data/patterns.jsonl": "fba08e9d0d7a2996f0640b1357ab7bea8fff045d7f58f5e39fc7c34b5c7145d2",
+    "/tmp/mandarin-v2-overlay-511/content/manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "/tmp/mandarin-v2-overlay-511/content/manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "/tmp/mandarin-v2-overlay-511/content/data/hsk-mappings.jsonl": "9b90e458a3950741a674a8e3911d5e38ff4c2604955958965c977013c92af22d",
+    "/tmp/mandarin-v2-overlay-511/content/reviews/human.jsonl": null,
+    "/tmp/mandarin-v2-overlay-511/content/batches/reusable/reusable.json": "2991c5d715f32985e0e2bb107945ddf7c5f5a881e296283ee03471ec86659169"
+  },
+  "diagnostic_recheck_note": "Imported the unchanged release batch_check with bytecode writes disabled; used its isolated temporary report root and existing diagnostic assets. All stored diagnostic input hashes matched, including intentionally absent reviews/human.jsonl represented by null. An initial preflight attempted to read that absent optional file and failed before checks ran; the corrected digest-aware preflight and all four checks then passed their expected outcomes. No fixture or production file was rewritten.",
+  "semantic_comparison": {
+    "unchanged_fixture_equals_original_L004_semantic_fields": true,
+    "answer_gloss_only_semantic_change": "append 情书=love letter to payload.author_support_glosses",
+    "morphemic_only_semantic_changes": [
+      "append 情 contextual support",
+      "add payload.segmentation_notes",
+      "add two occurrence-scoped annotation_overrides"
+    ],
+    "false_whole_word_id_semantic_fields_unchanged": true,
+    "candidate_full_payload_and_original_semantic_fields_inspected": true,
+    "candidate_target_tokens": [
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "情",
+        "span_utf16": [
+          26,
+          27
+        ],
+        "entry_id": "e001935",
+        "gloss": null
+      },
+      {
+        "field_path": [
+          "text"
+        ],
+        "surface": "书",
+        "span_utf16": [
+          27,
+          28
+        ],
+        "entry_id": "e000511",
+        "gloss": null
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "情",
+        "span_utf16": [
+          6,
+          7
+        ],
+        "entry_id": "e001935",
+        "gloss": null
+      },
+      {
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "书",
+        "span_utf16": [
+          7,
+          8
+        ],
+        "entry_id": "e000511",
+        "gloss": null
+      }
+    ]
+  },
+  "existing_contract_resolution": {
+    "scope": "Only actual source-supported constituent readings within intact 情书 and 书信 in these s000486 assets. No independent words, bare-书 usage, arbitrary X+书 productivity, new canonical compound ID, token-level sense registry or application mapping is inferred.",
+    "whole_word_preservation": "Keep original Chinese lexical word intact in text, mirrors, quotations and linguistic explanation. Declare whole established word and morphological constituents using existing payload.target_word_support, payload.segmentation_notes and override reason/review_reference metadata. Explain bound versus independent-word status without inserting a learner-visible answer translation.",
+    "override_shape": {
+      "field_path": [
+        "text"
+      ],
+      "surface": "情书",
+      "occurrence": 1,
+      "pieces": [
+        "情",
+        "书"
+      ],
+      "reason": "Morphemic analysis inside the intact established word 情书; not two independent syntactic words; contextual 情 is affection and 书 carries the selected s000486 letter contribution. Source evidence and bounded adjudication support this occurrence.",
+      "review_reference": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json; bind its SHA-256 in the repair envelope"
+    },
+    "override_shape_note": "Use exactly these existing six keys. Rerun discovery after semantic repair and select exact current occurrences; do not add span/ID keys to overrides. Evidence spans and token UTF-16 spans are derived by assembly. Preserve other valid overrides.",
+    "identity": "书 constituent only -> e000511, never whole 情书/书信. 情 -> existing e001935 with contextual affection support. 信 -> existing e000895 with contextual letter/mail support if retained; that truthful support invalidates the present R005 q1. Token entry binding alone is not a sense selection or proof of support delivery.",
+    "sense_and_pronunciation": "Asset remains s000486/p000964. Editorial metadata explains the 书 constituent’s letter meaning in this established word; no book/document/write credit is inferred from other 书-bearing material such as option 书面. qing2 shu1 and shu1 xin4 are source-supported word readings, with 书 linked to pr000247 at the frozen-objective level. Do not invent per-token pronunciation IDs or claim connected-speech approval. The source confirms citation readings only; actual utterance sandhi/prosody remain for review and audio remains not_produced.",
+    "support": "Keep concise asset-local 情=romantic feeling/affection, including its bound status, and all other non-target support. Do not translate 情书 as love letter in assessment support, nor give a direct letter gloss for the assessed 书 occurrence. Annotation token gloss may remain null for canonical 情, so confirm the retained explicit support and actual learner projection; dictionary candidates and rank never replace it. Option 书面 support must not be falsely rebound to e000511, and its shared 书 plus English written cue must be checked for a character-matching shortcut.",
+    "metadata_repair": "Revise stale payload.target_word_support.annotation_constraint and payload.authoring_provenance.support_dependency to state that the lexical word remains intact while permitted morphemic annotation is used. Retain the ban on false splitting solely for checks. Remove diagnostic-only provisional claims only in a new repair output, replacing them with accurate provenance; do not change old fixtures.",
+    "R005_overlapping_override": "Current text and q1 explanation each have an override surface 旧书信 pieces [旧,书信]. If retaining and analyzing 书信, replace the relevant override with [旧,书,信] and a reason distinguishing external adjective 旧 from the internal constituents; do not add overlapping nested 书信 overrides. This repairs representation only and cannot fix q1 leakage.",
+    "original_occurrence_inventory": [
+      {
+        "asset_id": "a-000511-listening-004",
+        "field_path": [
+          "text"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          26,
+          28
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            26,
+            27
+          ],
+          [
+            27,
+            28
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-listening-004",
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          6,
+          8
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-listening-005",
+        "field_path": [
+          "text"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          17,
+          19
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            17,
+            18
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-listening-005",
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          8,
+          10
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-listening-006",
+        "field_path": [
+          "text"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          11,
+          13
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-listening-006",
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          4,
+          6
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-reading-004",
+        "field_path": [
+          "text"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          18,
+          20
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            18,
+            19
+          ],
+          [
+            19,
+            20
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-reading-004",
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          4,
+          6
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-reading-005",
+        "field_path": [
+          "text"
+        ],
+        "surface": "书信",
+        "occurrence": 1,
+        "word_span_utf16": [
+          10,
+          12
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "pieces": [
+          "书",
+          "信"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-reading-005",
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "书信",
+        "occurrence": 1,
+        "word_span_utf16": [
+          5,
+          7
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "pieces": [
+          "书",
+          "信"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-reading-006",
+        "field_path": [
+          "text"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          9,
+          11
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      },
+      {
+        "asset_id": "a-000511-reading-006",
+        "field_path": [
+          "payload",
+          "questions",
+          0,
+          "explanation",
+          "zh"
+        ],
+        "surface": "情书",
+        "occurrence": 1,
+        "word_span_utf16": [
+          5,
+          7
+        ],
+        "proposed_constituent_spans_utf16": [
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "pieces": [
+          "情",
+          "书"
+        ],
+        "permission": "bounded_representation_only; no asset acceptance"
+      }
+    ],
+    "occurrence_boundary": "The original six files each contain one assessed-word occurrence in canonical text and one in payload.questions[0].explanation.zh. Do not duplicate overrides for evidence_quote or listening turns. Do not apply a global 书 split to 书面, metalinguistic provenance, or any other word. Recompute this inventory and all offsets after any wording repair.",
+    "instruction_boundary": "Explain the bound-versus-word distinction and required non-target support for independent module operation. Lexical teaching glosses remain valid teaching information; they cannot be silently exposed as assessment hints or hidden by an invented app timing mechanism. Any instruction/assessment separation must be explicit and supported by the actual workflow, with exposure recorded and no independent credit for answer-assisted work."
+  },
+  "asset_specific_disposition": [
+    {
+      "asset_id": "a-000511-listening-004",
+      "next_action": "Proceed to a new truthful annotation/metadata repair, then full fresh review. In this q1 all options share romantic affection, while audio/written/photo are distinct; 情 support alone does not choose a medium. This supports plausibility, not acceptance. Review 书面 option/gloss character overlap and all available cues."
+    },
+    {
+      "asset_id": "a-000511-listening-005",
+      "next_action": "Repair annotation/metadata; fresh review must examine 白纸盖住名字 and display/storage cues. Covering a name favors physical display and may weaken audio, but does not itself distinguish a photograph from a written message. Do not count the author masking assertion as a completed dependence test."
+    },
+    {
+      "asset_id": "a-000511-listening-006",
+      "next_action": "Repair annotation/metadata; fresh review must examine the phone outage and postal delivery cues and plausibility of audio/photo distractors with the same support. No acceptance inferred from mechanical repair."
+    },
+    {
+      "asset_id": "a-000511-reading-004",
+      "next_action": "Repair annotation/metadata; fresh review must inspect postal return/opening cues and distractor plausibility. Mailing/sealed covering alone need not uniquely establish letter; actual complete projection determines validity."
+    },
+    {
+      "asset_id": "a-000511-reading-005",
+      "next_action": "Specific premise/word/assessment repair required under BA-05 before claiming target dependence; do not merely segment 书信."
+    },
+    {
+      "asset_id": "a-000511-reading-006",
+      "next_action": "Specific question/premise repair required under BA-06; do not carry forward the generic whole-word-masking target-dependence assertion."
+    }
+  ],
+  "fresh_review_requirements": [
+    "Create fresh hash-bound repair outputs and coordinator assembly using unchanged tools. Inspect canonical text and every discovered Chinese learner field, exact form bindings, contextual lexical support, one primary sense, pronunciation notes, unique evidence and pattern realization. Mechanical validity is necessary but not semantic acceptance.",
+    "A fresh reviewer first receives the exact key-free assessment projection and legitimate assessment support; exclude author target_dependence arguments, keys, explanations, and answer-bearing source/provenance material from that blind stage. Record blind answers before key reveal. This adjudicator has seen keys and provides no blind-review credit.",
+    "After reveal, independently inspect all original semantic fields, bilingual prompts/options, support, scaffolding, scenario, other questions, teaching/exposure metadata and explanation. Confirm what is actually available before an answer. Do not assert unsupported application hiding or count concealed support as provided.",
+    "For each purported target question, explicitly test whether the answer is recoverable with only non-target information. Preserve 情 and its support when withholding the assessed letter contribution in the reasoning probe; whole-word masking alone also removes 情 and is insufficient. This is an editorial counterfactual, not a malformed learner stimulus or a demand for an isolated-morpheme proficiency test.",
+    "For R005, test 信=letter/mail with all other cues; for R006, test affection support plus photocopy/original clues. Reject the present q1 target credit on those paths. For every asset inspect elimination, world-knowledge premises, shared-character/phonological option matching (书 versus 书面), bilingual support and redundant hints. Distinguish likelihood cues from a uniquely supported answer and require plausible distractors.",
+    "Accept only the restricted in-word s000486 objective if at least one question genuinely needs it. The other two questions may be ordinary comprehension; unrelated syntax, timing, location or copy/original facts do not substitute. No assertion of isolated bound-element mastery, unrestricted compound productivity or independent productive skill follows.",
+    "Record exact revision/hash provenance and independent results; re-review repairs rather than inheriting diagnostic status. Keep model, human, publication and audio states distinct, and preserve required family/exposure checks, modality counts and receptive reserves."
+  ],
+  "central_dependency": {
+    "new_morpheme_schema_or_word_id_required_for_this_annotation_path": false,
+    "shared_changes_requested_now": [],
+    "reduced_sense_scope": false,
+    "finding": "No central representational impossibility has been demonstrated for these exact established-word constituent analyses. R005/R006 have concrete local assessment repair needs. If the actual consumer cannot preserve the explicit lexical-word/constituent distinction or cannot provide legitimate support without an answer leak, report that exact consumer/projection limitation centrally; this report invents no application contract.",
+    "conditional_regression_proposal": "If such a concrete consumer limitation is demonstrated, centrally specify how word identity, constituent spans/entry links, selected target sense and assessment-versus-feedback support visibility are represented. Preserve the four pinned diagnostics as controls; add tests for intact concatenation, exact form binding, full UTF-16 coverage, occurrence/field scoping, rejection of overlap/stale overrides, and preservation of current bare-word behavior. Mechanical tests must not attempt to certify semantic target dependence; retain fresh editorial leak cases for 信 and photocopy. No such shared implementation is changed or prerequisite asserted here."
+  },
+  "scope_limits": "Only six actual receptive drafts and the L004 diagnostic were examined for this representation issue. s000485 and unrelated objectives are not blocked by this finding. Speaking/writing/introduction have their own concrete gates and are not automatically blocked or accepted. All selected common senses, existing quotas, reserves, and prior pending statuses remain in force. No public/human/audio approval or lesson coverage is granted.",
+  "next_actions": [
+    "Coordinator issue bounded repair for the six existing IDs with this exact adjudication hash; retain original bytes and all prior reports.",
+    "Resolve per-occurrence morphemic annotation and accurate support/provenance with unchanged tools; make semantic repairs to R005 and R006.",
+    "Reassemble and mechanically validate exact repair output; then send a fresh hash-bound key-free projection and support to a different reviewer for the required blind-first workflow.",
+    "After key reveal, check target dependence and all modality/family gates against full semantic originals; count no affected asset until its own acceptance criteria pass."
+  ],
+  "all_assignment_input_pins_match": true
+}

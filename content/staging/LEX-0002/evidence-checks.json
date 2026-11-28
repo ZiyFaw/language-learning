@@ -1,0 +1,90 @@
+{
+  "job_id": "LEX-0002",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "assignment_input_hashes",
+      "status": "passed",
+      "detail": {
+        "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+        "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+        "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+        "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+        "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "staging/LEX-0002/inputs.json": "aa34e91b8ed27432ac4e63f55382599e286493b1813089e47f9d9fbf3a56283d"
+      }
+    },
+    {
+      "name": "pinned_artifact_hashes",
+      "status": "passed",
+      "detail": {
+        "path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+        "compressed_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1"
+      }
+    },
+    {
+      "name": "source_rows_and_homograph_scan",
+      "status": "passed",
+      "detail": [
+        {
+          "entry_id": "e000012",
+          "line_1_based": 5664,
+          "line_sha256": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17",
+          "all_exact_simplified_headword_rows": 1
+        },
+        {
+          "entry_id": "e000015",
+          "line_1_based": 6190,
+          "line_sha256": "d6572b2e9fde1df72b032786a20fa23fad7901b5dda4cbc27baf9d721a445259",
+          "all_exact_simplified_headword_rows": 1
+        },
+        {
+          "entry_id": "e000027",
+          "line_1_based": 43946,
+          "line_sha256": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c",
+          "all_exact_simplified_headword_rows": 1
+        }
+      ]
+    },
+    {
+      "name": "jsonl_parse_counts_and_unique_ids",
+      "status": "passed",
+      "detail": {
+        "lexicon": 3,
+        "senses": 4,
+        "patterns": 9,
+        "pronunciations": 3
+      }
+    },
+    {
+      "name": "reserved_id_pools",
+      "status": "passed",
+      "detail": "All IDs are in the assignment reservation; unused IDs are not allocated by this job."
+    },
+    {
+      "name": "references_frequency_and_candidate_preservation",
+      "status": "passed",
+      "detail": "Entry/sense/pattern/pronunciation links are closed and bidirectional; exact input frequencies, ordering, candidates and source_refs are preserved."
+    },
+    {
+      "name": "record_structure_and_nested_evidence",
+      "status": "passed",
+      "detail": "Every LEX-0001 development key is retained and types match except assignment-filled frequency/rank replacing development nulls; nested source lines/hashes match the artifact. Structure comparison does not confer approval."
+    },
+    {
+      "name": "freeze_proposal_consistency",
+      "status": "passed",
+      "detail": "Proposal lists match records; unused reserved IDs remain unused; no canonical freeze or approval asserted."
+    },
+    {
+      "name": "scaffold_declarations",
+      "status": "passed",
+      "detail": "Declared grammar IDs exist. Numeral/classifier and bound-morpheme constructions explicitly remain unresolved; no learner mastery presumed."
+    }
+  ],
+  "limitations": [
+    "Checks establish structure, hashes and referential consistency, not Mandarin naturalness, sense boundaries, source rights clearance or human/model approval.",
+    "Repository regression suite is separately reported in handoff.json; it is not a dedicated lexical schema validator."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "job_id": "REPAIR-e000012-reading-001",
+  "worker": "/root/repair_e000012_reading_001",
+  "produced_ids": [
+    "a-000012-reading-001",
+    "a-000012-reading-002",
+    "a-000012-reading-003"
+  ],
+  "revision": 2,
+  "supersedes": [
+    "a-000012-reading-001@1",
+    "a-000012-reading-002@1",
+    "a-000012-reading-003@1"
+  ],
+  "files": {
+    "assets.jsonl": "c324eee6ea237ad5c8b61411c56db30115728c3b6abdb6609d8b8a41cbc796cb",
+    "repair-checks.json": "80c655c9116f96aff1e2b45ba8a046913648165ba3dde013b88eb116d34efa89",
+    "build_repair.py": "3133f24f8ff522f653bbf8e44d4a413705f49c7fa0465eeef38317c471e36c56",
+    "check_repair.py": "edb75389f53fa24940f5cdcbd6b2d877d1ec7474f677475fa0276ad33d8b64c1"
+  },
+  "scenarios": [
+    {
+      "asset_id": "a-000012-reading-001",
+      "content_family_id": "f-000012-reading-001",
+      "scenario": "Checking a classroom occupancy sign."
+    },
+    {
+      "asset_id": "a-000012-reading-002",
+      "content_family_id": "f-000012-reading-002",
+      "scenario": "Sorting entrance photos for a shop."
+    },
+    {
+      "asset_id": "a-000012-reading-003",
+      "content_family_id": "f-000012-reading-003",
+      "scenario": "Preparing a card for each guest and sending a group photo."
+    }
+  ],
+  "checks": "python staging/REPAIR-e000012-reading-001/check_repair.py: passed; JSON, IDs/revisions/lineage, bilingual question shape, exact unique quotations, Han lengths, answer variation, override path/shape/occurrence/concatenation/nonoverlap checked locally.",
+  "unresolved_issues": [],
+  "annotation_review": "pending; not claimed passed",
+  "next_step": "Root preserves immutable revision1, assembles revision2, reannotates using staged override-aware annotation implementation, computes exact evidence spans and supporting metadata, strips inherited dictionary source evidence from editorial support, then validates and obtains fresh key-free independent review before key reveal. Ensure contextual 访客 folder categorization and occupancy-label/count-unit masking analyses survive independent review.",
+  "authorization_scope": "Only this repair staging written. No agents, canonical tools, external writes or git used."
+}

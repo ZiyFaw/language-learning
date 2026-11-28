@@ -1,0 +1,41 @@
+{
+  "job_id": "REPAIR2-e000012-reading-005",
+  "worker_identity": "/root/repair2_e000012_reading_005",
+  "produced_ids": [
+    "a-000012-reading-005"
+  ],
+  "revision": 3,
+  "supersedes": "a-000012-reading-005@2",
+  "source": "staging/REPAIR-e000012-reading-004/assets.jsonl",
+  "source_sha256": "15f6daa6a3abad292ceb109c95c40a319773a65af854db1bef912ad04da46c0d",
+  "source_preserved": true,
+  "scenario_family": {
+    "id": "f-000012-reading-005",
+    "description": "Reading-club registration form and seating preparation, followed by reading, discussion and returning chairs; same family retained."
+  },
+  "summary": "Two arrivals replace four so all candidate totals remain numerically possible; q3 now asks a general location question without translating 人. Three bilingual questions and their original answer positions remain.",
+  "checks_run": [
+    "Full frozen job/inputs and relevant author policy/contract/schema read",
+    "All frozen input SHA-256s verified",
+    "Allocated ID/revision/family/target and required semantic fields checked",
+    "Three bilingual prompts, options and explanations; keys aligned",
+    "All three evidence quotes exact and unique",
+    "Han length and target-pattern realizations checked",
+    "All scoped override surfaces/pieces checked against their current fields",
+    "All pre-answer material and scaffold text inspected under target masking",
+    "Source hash rechecked after writing",
+    "JSON parse checks for all generated JSON/JSONL files"
+  ],
+  "results": "Local author checks passed; mechanical/model/human status remains pending. See repair-checks.json for exact results and target-masking projection.",
+  "output_sha256": {
+    "assets.jsonl": "c3a8fbf8ac442856d1241ff238a2d70b1a04479b90060d565fc6097524740708",
+    "repair-checks.json": "ec0a7c8dcd0b7dd4b9c5a74450daec723ea02b3922f65fe1e7d08abf228dda9a"
+  },
+  "unresolved_issues": [],
+  "next_action": "Coordinator annotates and validates the single revision3 record, then obtains fresh independent semantic review. Any new semantic failure after this final repair must escalate or quarantine, not trigger another routine repair.",
+  "limitations": [
+    "Author checks do not constitute independent review or acceptance.",
+    "Coordinator must regenerate annotations/evidence spans and perform assembled validation.",
+    "English feedback and author metadata must be hidden before learner submission."
+  ]
+}

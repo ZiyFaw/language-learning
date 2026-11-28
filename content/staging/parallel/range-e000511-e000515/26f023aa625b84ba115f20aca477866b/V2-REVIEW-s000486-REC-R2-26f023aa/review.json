@@ -1,0 +1,954 @@
+{
+  "job_id": "V2-REVIEW-s000486-REC-R2-26f023aa",
+  "reviewer_identity": "v2-review-s000486-rec-r2-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/assignment.json",
+  "assignment_sha256": "c5baf14207b15cd965a156a41bca9d82483e350134ce0197723930934c6c0e2e",
+  "phase_A_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/answers_A.json",
+  "phase_A_sha256": "894932a3702e45f1a0a482caf0cb4067aae1219ee67763f9fe8478071d065312",
+  "phase_A_unchanged": true,
+  "keys_B_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/keys_B.json",
+  "keys_B_sha256": "9b77ba1aba041988685db92b1a58ba66cc302007e304dabb1746ea59b8c3da65",
+  "phase_B_assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-assignment.json",
+  "phase_B_assignment_sha256": "d684e8e28a85d9968bef019e1b642309955aa8f95935654db7375655d9e68889",
+  "phase_B_input_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-inputs.json",
+  "phase_B_input_sha256": "188009d1ecab6b28b3bfa31c6178a106adf9eb61dc0c626bcf4a706f4ec3b5a1",
+  "worker_identity": "v2-review-s000486-rec-r2-26f023aa-sol-high",
+  "review_type": "independent_model_review",
+  "reviewed_at": "2026-11-05T06:51:53.240607+00:00",
+  "independent": true,
+  "decision": "changes_required",
+  "summary": "Five exact revision-2 assets accepted as model-reviewed drafts; L005 requires a narrow contextual scaffold repair in its Chinese explanation. All 18 blind answers match. All six q1s pass the restricted in-word target-dependence check, including the repaired R005 and R006 semantics. No human, audio, publication or corpus-readiness approval is granted.",
+  "model_route_note": "Report-header route metadata is reproduced verbatim as supplied. Independent backend telemetry was not exposed and is not attested here.",
+  "independence": {
+    "reviewer_is_original_author": false,
+    "reviewer_is_repair_author": false,
+    "reviewer_is_lead_coordinator": false,
+    "author_or_repair_conversation_seen_before_phase_A": false,
+    "author_arguments_or_keys_seen_before_phase_A_commitment": false,
+    "additional_agents_used": false,
+    "author_contact_for_answers_or_decisions": false,
+    "procedure": "Fresh reviewer independently solved the exact blind packet with the explicitly allowed support, persisted answers_A.json and notified the coordinator of its hash, then stopped. Phase B began only after reveal authorization. Coordinator messages supplied scope, formatting correction and reveal instructions; findings and decisions were determined independently. No source asset was edited."
+  },
+  "scope": {
+    "entry_id": "e000511",
+    "sense_id": "s000486",
+    "pattern_id": "p000964",
+    "pronunciation_id": "pr000247",
+    "assets": 6,
+    "questions": 18,
+    "human_approval": false,
+    "audio_produced_or_auditioned": false,
+    "audio_approval": false,
+    "publication_approval": false,
+    "held_out_material_used": false,
+    "canonical_or_shared_changes": false,
+    "coverage_claim": "Only independent model draft review of these exact hashes. Coordinator mechanical, family/exposure, modality-bank/reserve and later human/publication gates remain separate; no canonical coverage count is assigned by this report."
+  },
+  "support_input_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-s486-rec-r2.json",
+  "support_input_sha256": "e3c4abfc77a628eb5b38893c0d3f1cd4b4bb9ff080641941d1373412fca769bd",
+  "blind_input_sha256": "b18581af60a153047319e7c58eb41253b11960c41170ab946b2903f8705de0b5",
+  "input_verification": {
+    "all_26_phase_B_pins_match": true,
+    "phase_B_assignment_sha256": "d684e8e28a85d9968bef019e1b642309955aa8f95935654db7375655d9e68889",
+    "additional_support_hash_matches": true,
+    "phase_A_unchanged": true,
+    "verified_input_hashes": {
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000486.json": "afa957f7ada1dd6305507e2b5d580842b67aafe8aa8b7e51bcd67b820e891eed",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000486.json": "8eae728adb83b7ba6a5fc3ef2274af2506c0ceb44aca4fef33d71a09f02d8e36",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/inputs.json": "71f4bd5617ee36da5474667cb65819597e9ce810997866f2704708a13f8d5c9c",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/development-examples.json": "395c43c22d59ad3a9b7271bea7cd0e1409f46ca3a03e52f7e21f4d7d6b8f3e3b",
+      "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/family-designs-remaining-v2.json": "fb15feffd787b7b4a645fc4adda63d31ba866f511c9002ef77d759b198c82b71",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assembled/assets.jsonl": "f4b3833117083d80f9fe3837c613b7ed3167abc621fa4b2262e6689f1f38442c",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json": "10ecf7caf0fd9ad337eec8309117b643b212aca4e5be4a9d60d9d3b83c8a78fd",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/inputs.json": "7ff04adf85e0f9889138aefa5fe52fce8bce85754383e2087e9a809665426cf8",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assignment.json": "a26a1496192dc86e34609b89fd208365e4e76df6c31b345220893d13119a0ef5",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/assignment.json": "2205b920eb993c15f4e3e4b4f520e3d00183856991c47e5da8586d2df0a852ff",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/assembled/assets.jsonl": "585f12b59fc5dff7ada910943fb0f8f078daaa289b823258d7d725d0fbb4dac0",
+      "tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/inputs.json": "b18581af60a153047319e7c58eb41253b11960c41170ab946b2903f8705de0b5",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/assignment.json": "c5baf14207b15cd965a156a41bca9d82483e350134ce0197723930934c6c0e2e",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/answers_A.json": "894932a3702e45f1a0a482caf0cb4067aae1219ee67763f9fe8478071d065312",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/keys_B.json": "9b77ba1aba041988685db92b1a58ba66cc302007e304dabb1746ea59b8c3da65",
+      "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-inputs.json": "188009d1ecab6b28b3bfa31c6178a106adf9eb61dc0c626bcf4a706f4ec3b5a1"
+    },
+    "report_header_sha256": "2fe96d73b14a4ac5e1507ecf8773b7c6ffe1535862524c0d93fd3ad2db2173de",
+    "audit_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-audit.json",
+    "audit_sha256": "56965fcfb6710a2dc49cfd0fc3fedf114391f58ee2aa4a0a6026969222b0c72f"
+  },
+  "actual_reviewed_inputs": [
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/assignment.json",
+      "sha256": "c5baf14207b15cd965a156a41bca9d82483e350134ce0197723930934c6c0e2e",
+      "review_use": "Full Phase A scope and permitted-input instructions."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/inputs.json",
+      "sha256": "b18581af60a153047319e7c58eb41253b11960c41170ab946b2903f8705de0b5",
+      "review_use": "Complete key-free assessment text and all 18 questions, solved independently before reveal."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/answers_A.json",
+      "sha256": "894932a3702e45f1a0a482caf0cb4067aae1219ee67763f9fe8478071d065312",
+      "review_use": "Immutable answer commitment, all rationales and concerns; compared with keys after reveal."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-assignment.json",
+      "sha256": "d684e8e28a85d9968bef019e1b642309955aa8f95935654db7375655d9e68889",
+      "review_use": "Full reveal assignment, scope, pins and product policy."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/keys_B.json",
+      "sha256": "9b77ba1aba041988685db92b1a58ba66cc302007e304dabb1746ea59b8c3da65",
+      "review_use": "All six exact source objects, keys, evidence, payload scaffolds and annotations; source-equality checked."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-inputs.json",
+      "sha256": "188009d1ecab6b28b3bfa31c6178a106adf9eb61dc0c626bcf4a706f4ec3b5a1",
+      "review_use": "All six compact records, binding tables, fields, source references and content hashes."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/report-header.json",
+      "sha256": "2fe96d73b14a4ac5e1507ecf8773b7c6ffe1535862524c0d93fd3ad2db2173de",
+      "review_use": "Metadata reproduced verbatim."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000486.json",
+      "sha256": "afa957f7ada1dd6305507e2b5d580842b67aafe8aa8b7e51bcd67b820e891eed",
+      "review_use": "Full selected lexical/sense/pattern/pronunciation records and original source evidence; restricted in-word objective boundary."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000486.json",
+      "sha256": "8eae728adb83b7ba6a5fc3ef2274af2506c0ceb44aca4fef33d71a09f02d8e36",
+      "review_use": "Full objective allocations, scenario plans and family/exposure requirements."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/inputs.json",
+      "sha256": "7ff04adf85e0f9889138aefa5fe52fce8bce85754383e2087e9a809665426cf8",
+      "review_use": "Full repair-source predecessor manifest and repair scope."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/assembled/assets.jsonl",
+      "sha256": "585f12b59fc5dff7ada910943fb0f8f078daaa289b823258d7d725d0fbb4dac0",
+      "review_use": "Exhaustive six-asset semantic, scaffold and annotation review; actual current source."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json",
+      "sha256": "10ecf7caf0fd9ad337eec8309117b643b212aca4e5be4a9d60d9d3b83c8a78fd",
+      "review_use": "Targeted scope, contract resolution, exact occurrence permissions, dispositions and fresh-review requirements; representation permission not accepted as asset approval."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json",
+      "sha256": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c",
+      "review_use": "Targeted s000486 objective restriction and mandatory G1-G6 asset gates; no inherited asset acceptance."
+    },
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-s486-rec-r2.json",
+      "sha256": "e3c4abfc77a628eb5b38893c0d3f1cd4b4bb9ff080641941d1373412fca769bd",
+      "review_use": "Complete actual key-free assessment support, independently inspected before reveal and compared with full source afterwards."
+    },
+    {
+      "path": "schemas/contract.md",
+      "sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "review_use": "Full content contract and receptive/token requirements."
+    },
+    {
+      "path": "production/author-policy-0.4.md",
+      "sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "review_use": "Full bounded author policy, scaffold/dependence/length/family requirements."
+    },
+    {
+      "path": "manifests/foundation.json",
+      "sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "review_use": "Full reference-profile limitations and explicit-support rules."
+    },
+    {
+      "path": "tools/production_queue.py",
+      "sha256": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+      "review_use": "Targeted content_hash implementation and blind/acceptance function references; used only to reproduce exact content hashes."
+    }
+  ],
+  "review_method": {
+    "full_source_inspection": "Reviewed revision-2 assembled source, not just the blind/compact projection: all Chinese and English assessed text, instructions, scenarios, question prompts/options/explanations, speaker roles/turns, every author support gloss, grammar exception and foundation scaffold, named entities, pronunciation/delivery notes, target-word boundary support, overrides and editorial constraints. Inspected every annotation field and binding in compact form against the full source; repeated token offsets, coverage, gloss consistency and occurrence realization were independently audited without running the canonical validator. Dictionary candidate arrays were treated as provenance, never as selected learner meanings.",
+    "hash_scope": "All pinned files were byte-hashed. Files used only for pin verification are separately listed; hashing them is not claimed as semantic review of their complete contents.",
+    "assessment_input_scope": "Actual Phase A input was the blind packet plus the exact key-free support file. Its support was checked against the full asset-local support. There is no whole 情书, bare 书 or 信=letter translation in that assessment support. Editorial source definitions, author arguments, keys and explanations were not included in the blind packet. This finding uses that concrete projection and makes no claim about an unimplemented application hiding or timing mechanism.",
+    "counterfactual": "For each q1 withheld only the selected letter/written-message contribution of 书 while retaining 情=romantic affection, intact lexical-word boundary instruction, every other passage fact, grammar/lexical support, bilingual question/option, and q2/q3 cues. This is an editorial reasoning probe, not a malformed learner stimulus or a test claiming isolated morpheme mastery.",
+    "annotation_judgment": "The bounded adjudication permits representation only. Independently checked that the full Chinese word remains intact, only its actual 书 span binds e000511, 情 binds existing e001935 with contextual support, no whole-word false ID is used, and every occurrence/override fits its field. Semantic acceptance was separately decided."
+  },
+  "blind_comparison": {
+    "matches": 18,
+    "total": 18,
+    "mismatches": [],
+    "assets": [
+      {
+        "asset_id": "a-000511-listening-004",
+        "revision": 2,
+        "input_content_sha256": "fa3b5c26f17d7829f627d820793a044630362973d0b09d6ef55147afc27076ca",
+        "questions": [
+          {
+            "question_id": "q1",
+            "blind_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "我拿情书。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": true
+          },
+          {
+            "question_id": "q2",
+            "blind_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "道具都在蓝箱子里。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          },
+          {
+            "question_id": "q3",
+            "blind_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "六点一起进去。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          }
+        ]
+      },
+      {
+        "asset_id": "a-000511-listening-005",
+        "revision": 2,
+        "input_content_sha256": "7e576f86c329e966b3b24792bdfbb0bad942e40ca89ca99263e9afc2591dd36f",
+        "questions": [
+          {
+            "question_id": "q1",
+            "blind_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "我可以用你的情书吗？\n可以，但不要放我的名字。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": true
+          },
+          {
+            "question_id": "q2",
+            "blind_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "我会用白纸盖住名字。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          },
+          {
+            "question_id": "q3",
+            "blind_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "放回床边的木盒子里，别放在客厅。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          }
+        ]
+      },
+      {
+        "asset_id": "a-000511-listening-006",
+        "revision": 2,
+        "input_content_sha256": "632f68f0c7c9a92178923d45e2272502321104c1825d7641d2fb5b68a48b9987",
+        "questions": [
+          {
+            "question_id": "q1",
+            "blind_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "我想寄情书给你。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": true
+          },
+          {
+            "question_id": "q2",
+            "blind_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "可是我周四就出门了，",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          },
+          {
+            "question_id": "q3",
+            "blind_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "我让姐姐先收好。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          }
+        ]
+      },
+      {
+        "asset_id": "a-000511-reading-004",
+        "revision": 2,
+        "input_content_sha256": "411908e36800271c48e4682c478f3fcb655e4c6e944e129d5658317b8e7d8aa3",
+        "questions": [
+          {
+            "question_id": "q1",
+            "blind_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "是寄错地址的情书。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": true
+          },
+          {
+            "question_id": "q2",
+            "blind_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "工作人员没有拆开，而是联系寄件人。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          },
+          {
+            "question_id": "q3",
+            "blind_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "明天上午来取，",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          }
+        ]
+      },
+      {
+        "asset_id": "a-000511-reading-005",
+        "revision": 2,
+        "input_content_sha256": "b7bf0fb08c33fcb0c7aca431c39e6e5fb42463656b16b7a1b569ac3a8f64ddb6",
+        "questions": [
+          {
+            "question_id": "q1",
+            "blind_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "evidence_quote": "学校文学社周三讨论旧情书，",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": true
+          },
+          {
+            "question_id": "q2",
+            "blind_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "老师请她先读第三页，",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          },
+          {
+            "question_id": "q3",
+            "blind_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "她答应午饭后到办公室取，",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          }
+        ]
+      },
+      {
+        "asset_id": "a-000511-reading-006",
+        "revision": 2,
+        "input_content_sha256": "67e3d701b08c496df31db31a3944d2658bad8fceab06795b675858d54c9ab094",
+        "questions": [
+          {
+            "question_id": "q1",
+            "blind_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "evidence_quote": "小陈在网上买了一份情书，",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": true
+          },
+          {
+            "question_id": "q2",
+            "blind_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "他说自己要的是原件，不接受换成另一份复印件。",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          },
+          {
+            "question_id": "q3",
+            "blind_answer": "B",
+            "revealed_answer": "B",
+            "match": true,
+            "evidence_quote": "卖家答应周二寄出原件，",
+            "unique_exact_quote_and_span": true,
+            "target_dependent_flag": false
+          }
+        ]
+      }
+    ]
+  },
+  "common_checks": {
+    "source_identity": "The six keys_B asset objects equal the full pinned repaired source objects. Independent content hashing excluding status/review_refs matches every blind, compact and saved-answer hash.",
+    "annotations": "All 108 canonical/Chinese learner fields have exact nonoverlapping UTF-16 spans with complete non-whitespace coverage. All 12 情书 occurrences have contiguous 情/e001935 and 书/e000511 spans; no target-bearing option uses 书 or 书面. Evidence quotations and listening turns correctly mirror canonical text without duplicate overrides.",
+    "support": "Every non-target Han token in the actual Chinese annotation fields has an asset-local contextual vocabulary or named-entity support entry. All delivered blind support entries match full-source support exactly. This mechanical presence check does not settle contextual sense quality; the L005 contextual exception below is the remaining issue.",
+    "questions": "Each asset has three aligned bilingual A/B/C questions and a unique best supported answer. All 18 evidence quotations are exact, unique substrings with exact spans. q2/q3 test ordinary comprehension and are correctly marked target_dependent=false; their success does not earn target mastery.",
+    "lexical_scope": "All assessed instances realize s000486/p000964 through attested 情书, with shū/pr000247. No bare 书 replacement for 信, new compound formation, book/document/write sense credit, isolated morpheme mastery or independent productive skill is inferred.",
+    "bilingual_quality": "Chinese and English instructions, scenarios, prompts and options preserve task facts and answer alignment. English explanations are sometimes concise paraphrases rather than literal translations, but add no conflicting answer. Readings and conversations are coherent in the stated fictional settings.",
+    "support_leakage": "Romantic-affection information is shared semantically by all q1 alternatives. Written-text/message vocabulary explains the option wording rather than translating the target occurrence. No q1 correct option matches the target character 书; no 信 companion with letter/mail support remains. In R005 only the incorrect fiction option contains 情 inside 爱情, which cannot identify the correct answer by character matching.",
+    "pronunciation": "Source-supported qing2 shu1/qíngshū and first-tone 书 are correct for all target instances. L004 delivery notes correctly give bú before yòng/pèng and yìqǐ; L005 correctly gives bú yào. L006 has no conflicting connected-speech assertion. In reading R005 还给 is huán gěi (return to), not hái; in R006 退还 is tuìhuán. Actual prosody, voice realization, pacing and audio remain unverified/not_produced.",
+    "lengths": "Listening has 57/61/54 Han characters, yielding 19.00/20.33/18.00 seconds at the declared 180 Han/minute before pauses. Reading has 67/71/72 Han characters. All satisfy the bounded author-policy ranges; estimates are not measured audio.",
+    "answer_distribution": "The six q1 keys B,C,A,C,A,C vary without a forced cycle; across all 18 questions A/B/C occur 6/5/7 times. No pattern was needed to solve the items.",
+    "families": "The six existing family IDs correspond to materially distinct purposes and causal structures: theatrical prop collection, private-family display consent/storage, couple delivery/travel coordination, postal misaddressed-item recovery, school club participation/material preparation, and online collectible authenticity/refund. Postal activity shared by L006/R004/R006 does not make them translations or the same plot. This bounded comparison does not establish cross-bank exposure independence or the required two additional receptive reserve families."
+  },
+  "assets": [
+    {
+      "asset_id": "a-000511-listening-004",
+      "revision": 2,
+      "input_content_sha256": "fa3b5c26f17d7829f627d820793a044630362973d0b09d6ef55147afc27076ca",
+      "decision": "accepted_draft",
+      "findings": [],
+      "independent_blind_key_matches": 3,
+      "target_question_id": "q1",
+      "target_dependence": {
+        "retained_support": "情=romantic feeling/affection, intact established-word boundary instruction, all non-target contextual glosses/grammar, complete bilingual prompts/options, full scenario/passages and q2/q3.",
+        "withheld": "Only the assessed letter/written-message contribution of 书 in the intact established word.",
+        "whole_word_masking_used_as_sole_test": false,
+        "restricted_in_word_target_dependence": "passes",
+        "q2_q3_supply_target_answer": false,
+        "target_character_matching_shortcut": false,
+        "reasoning": "With only affection plus stage/blue-box/table-keys/six-o’clock facts, a romantic photograph and a romantic written message are both ordinary carriable stage props. A recording could also be a prop, but the conclusion does not depend on treating it as equally likely. Neither q2 location nor q3 time supplies medium. The letter contribution is needed to choose B."
+      },
+      "distractor_and_other_question_review": "A recording and a photograph share affection but differ from a written message in medium. The table/keys and red box are locally motivated location distractors. Five/seven do not collide with the stated six.",
+      "naturalness_and_bilingual_review": "The actor identifies one affirmative prop and explicitly checks whether keys are also needed; the crew excludes keys. Calling the selected item the main prop is supported in this bounded conversation. No material ambiguity.",
+      "annotation_review": "Canonical 情书 [26,28), q1 Chinese explanation [6,8); both split as actual constituent spans only. No other target occurrences or overlapping overrides.",
+      "actual_target_occurrences": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            26,
+            28
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 26,
+              "end": 27,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 27,
+              "end": 28,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            6,
+            8
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 7,
+              "end": 8,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        }
+      ],
+      "field_audit_count": 18,
+      "han_characters": 57,
+      "family_review": "f-000511-listening-004: before-rehearsal prop collection and entrance coordination.",
+      "limits": "Restricted in-word model-draft review only; no audio/human/publication or general-morpheme-mastery approval."
+    },
+    {
+      "asset_id": "a-000511-listening-005",
+      "revision": 2,
+      "input_content_sha256": "7e576f86c329e966b3b24792bdfbb0bad942e40ca89ca99263e9afc2591dd36f",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "S486-R2-L005-EXPLANATORY-JIU",
+          "severity": "minor",
+          "field": "payload.author_support_glosses[27].gloss; payload.questions[0].explanation.zh; payload.grammar_exceptions",
+          "explanation": "The Chinese explanation says 奶奶同意使用她的情书，也就是用文字表达爱意的消息。 The declared override splits 也就是 into 也/就/是, but the only selected local gloss for 就 is then; already, as explained locally. In this occurrence 也就是 is the explanatory phrase that is / in other words; then/already does not supply that contextual use. No payload.grammar_exceptions item explains the phrase. The annotation reason describes its explanatory function, but it is editorial provenance rather than a declared learner scaffold, so delivery of that reason cannot be assumed. The pre-answer packet does not contain this phrase, so this is a narrow full-field scaffold defect, not a failed blind answer or target-dependence/leakage finding.",
+          "proposed_repair": "Add an explicit asset-local English grammar scaffold for explanatory 也就是 meaning that is / in other words, and make the 就 support contextual to that phrase; alternatively revise the Chinese explanation to a fully supported paraphrase. Keep 情书 intact and preserve the valid assessment question, key and non-target support. Reassemble to bind the new content hash and independently check the exact changed scaffold/annotation fields before accepting the repaired revision."
+        }
+      ],
+      "independent_blind_key_matches": 3,
+      "target_question_id": "q1",
+      "target_dependence": {
+        "retained_support": "情=romantic feeling/affection, intact established-word boundary instruction, all non-target contextual glosses/grammar, complete bilingual prompts/options, full scenario/passages and q2/q3.",
+        "withheld": "Only the assessed letter/written-message contribution of 书 in the intact established word.",
+        "whole_word_masking_used_as_sole_test": false,
+        "restricted_in_word_target_dependence": "passes",
+        "q2_q3_supply_target_answer": false,
+        "target_character_matching_shortcut": false,
+        "reasoning": "Retaining the exhibition, white paper, name-covering, wooden box and location answers can disfavor audio, but a named romantic photograph displayed with its identifying name covered fits these facts alongside a written message. q2’s photograph distractor does not assert that the displayed item is a photograph. Affection and physical display therefore do not force C; the letter contribution distinguishes it."
+      },
+      "distractor_and_other_question_review": "A photograph is a strong retained alternative. An audio recording would normally need a display label or physical carrier, making it weaker in this scene; that likelihood difference does not eliminate the photograph/written-message distinction. Date versus name is resolved directly, as is the final storage place.",
+      "naturalness_and_bilingual_review": "Permission, privacy constraint and final storage instructions form a coherent exchange. Her 情书 may be correspondence kept by the grandmother, without a claim that she herself authored it. Bilingual questions/keys are aligned.",
+      "annotation_review": "Canonical 情书 [17,19), q1 Chinese explanation [8,10); actual 书 only binds e000511. The q1 explanation’s 也就是 override has correct explanatory clause boundaries, but its learner support lacks the corresponding contextual phrase meaning; see finding.",
+      "actual_target_occurrences": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            17,
+            19
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 17,
+              "end": 18,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 18,
+              "end": 19,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            8,
+            10
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 8,
+              "end": 9,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        }
+      ],
+      "field_audit_count": 18,
+      "han_characters": 61,
+      "family_review": "f-000511-listening-005: consent and privacy for a family exhibition; distinct from the theatrical collection task.",
+      "limits": "Restricted in-word model-draft review only; no audio/human/publication or general-morpheme-mastery approval."
+    },
+    {
+      "asset_id": "a-000511-listening-006",
+      "revision": 2,
+      "input_content_sha256": "632f68f0c7c9a92178923d45e2272502321104c1825d7641d2fb5b68a48b9987",
+      "decision": "accepted_draft",
+      "findings": [],
+      "independent_blind_key_matches": 3,
+      "target_question_id": "q1",
+      "target_dependence": {
+        "retained_support": "情=romantic feeling/affection, intact established-word boundary instruction, all non-target contextual glosses/grammar, complete bilingual prompts/options, full scenario/passages and q2/q3.",
+        "withheld": "Only the assessed letter/written-message contribution of 书 in the intact established word.",
+        "whole_word_masking_used_as_sole_test": false,
+        "restricted_in_word_target_dependence": "passes",
+        "q2_q3_supply_target_answer": false,
+        "target_character_matching_shortcut": false,
+        "reasoning": "Keeping the broken phone, sending by post, Thursday departure, Friday return and sister’s receipt leaves both a romantic photograph and a written message as sensible mailed items. Phone failure weakens a digital recording interpretation but does not determine writing over a photograph. The final send-today agreement and q2/q3 facts settle logistics only. The letter contribution selects A."
+      },
+      "distractor_and_other_question_review": "Photograph remains a viable medium alternative without the target; a recording could be physically mailed but is less usual. Friday distracts by being the partner’s return day, whereas Thursday is the sender’s departure. Sister is explicitly the first receiver.",
+      "naturalness_and_bilingual_review": "The initial delay request is revised because of the sender’s travel; sister’s initial receipt is compatible with the intended addressee ultimately receiving the item. 对方 in q1 is the addressee, and q3 expressly distinguishes the intermediary.",
+      "annotation_review": "坏了 is correctly state 坏 plus changed-state 了, not an unrelated longest match. Canonical 情书 [11,13), q1 Chinese explanation [4,6), correct constituent IDs and support.",
+      "actual_target_occurrences": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            11,
+            13
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 11,
+              "end": 12,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 12,
+              "end": 13,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            4,
+            6
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        }
+      ],
+      "field_audit_count": 18,
+      "han_characters": 54,
+      "family_review": "f-000511-listening-006: changing a couple’s delivery plan because of overlapping travel.",
+      "limits": "Restricted in-word model-draft review only; no audio/human/publication or general-morpheme-mastery approval."
+    },
+    {
+      "asset_id": "a-000511-reading-004",
+      "revision": 2,
+      "input_content_sha256": "411908e36800271c48e4682c478f3fcb655e4c6e944e129d5658317b8e7d8aa3",
+      "decision": "accepted_draft",
+      "findings": [],
+      "independent_blind_key_matches": 3,
+      "target_question_id": "q1",
+      "target_dependence": {
+        "retained_support": "情=romantic feeling/affection, intact established-word boundary instruction, all non-target contextual glosses/grammar, complete bilingual prompts/options, full scenario/passages and q2/q3.",
+        "withheld": "Only the assessed letter/written-message contribution of 书 in the intact established word.",
+        "whole_word_masking_used_as_sole_test": false,
+        "restricted_in_word_target_dependence": "passes",
+        "q2_q3_supply_target_answer": false,
+        "target_character_matching_shortcut": false,
+        "reasoning": "Retaining postal return, wrong address, unopened covering, contact with sender, counter storage and tomorrow-morning collection does not determine a letter. A romantic photograph can be mailed in a covering and returned unopened; a physical recording can also be enclosed. The support for 件 explicitly counts an item without identifying its medium. q2/q3 identify staff action/time only. The letter contribution selects C."
+      },
+      "distractor_and_other_question_review": "Photo and physically enclosed audio are coherent item alternatives in a postal scene. The q2 opening distractor is explicitly negated and throwing away is unsupported. Morning/afternoon/evening alternatives are clearly distinguished.",
+      "naturalness_and_bilingual_review": "The returned item and staff request are coherent. Staff not opening it does not contradict the narrator identifying its type. The English explanation correctly avoids claiming that staff read the private contents.",
+      "annotation_review": "Canonical 情书 [18,20), q1 explanation [4,6). The q3 explanation’s 说明天上午 correctly resolves 说/明天/上午, not 说明 or 天上.",
+      "actual_target_occurrences": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            18,
+            20
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 18,
+              "end": 19,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 19,
+              "end": 20,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            4,
+            6
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        }
+      ],
+      "field_audit_count": 18,
+      "han_characters": 67,
+      "family_review": "f-000511-reading-004: postal staff recover a misaddressed item for its sender, distinct from successful delivery planning.",
+      "limits": "Restricted in-word model-draft review only; no audio/human/publication or general-morpheme-mastery approval."
+    },
+    {
+      "asset_id": "a-000511-reading-005",
+      "revision": 2,
+      "input_content_sha256": "b7bf0fb08c33fcb0c7aca431c39e6e5fb42463656b16b7a1b569ac3a8f64ddb6",
+      "decision": "accepted_draft",
+      "findings": [],
+      "independent_blind_key_matches": 3,
+      "target_question_id": "q1",
+      "target_dependence": {
+        "retained_support": "情=romantic feeling/affection, intact established-word boundary instruction, all non-target contextual glosses/grammar, complete bilingual prompts/options, full scenario/passages and q2/q3.",
+        "withheld": "Only the assessed letter/written-message contribution of 书 in the intact established word.",
+        "whole_word_masking_used_as_sole_test": false,
+        "restricted_in_word_target_dependence": "passes",
+        "q2_q3_supply_target_answer": false,
+        "target_character_matching_shortcut": false,
+        "reasoning": "Retaining 情 affection, old material, literary-club context, Wednesday versus Friday, Xiaoyu’s Wednesday-only availability, borrowing, reading, page three and returning the material establishes a romantic textual object, not its genre. Personal written messages, fictional romance and romantic poems can all be old, discussed in a literary club, paginated and borrowed. Reading/page cues therefore fit every q1 option rather than selecting A. No 信=letter support remains. Recognizing the letter contribution within 情书 is needed to identify personal correspondence rather than fiction/poetry."
+      },
+      "distractor_and_other_question_review": "Romantic fiction and poems are plausible reading materials in the club. The correct option names the lexical type; a love letter could happen to be poetic, but no evidence specifies verse, so the poetry distractor is not independently entailed. Neither q2 nor q3 encodes the genre. 爱情 in the incorrect fiction option shares 情 but does not match 书 or reveal A.",
+      "naturalness_and_bilingual_review": "The available-day bridge links Wednesday’s material to what she borrows. 请她先读第三页，不用读完 can assign initial partial reading, while 读完后再还 permits returning after later completion; these need not be contradictory. The grammar scaffold’s before-the-discussion paraphrase is an interpretation of the task context rather than an assessed new fact. No q1–q3 ambiguity depends on it.",
+      "annotation_review": "External adjective 旧 is correctly separated from intact 情书: canonical word [10,12), q1 explanation [5,7). The wider 旧情书 overrides realize 旧/情/书 without nested overlap. 还/给/老师 correctly means return to teacher; 去/取 in q3 is motion plus collect.",
+      "actual_target_occurrences": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            10,
+            12
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 10,
+              "end": 11,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 11,
+              "end": 12,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            5,
+            7
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        }
+      ],
+      "field_audit_count": 18,
+      "han_characters": 71,
+      "family_review": "f-000511-reading-005: literary-club attendance and borrowing the relevant discussion material; not the private display or online authenticity scene.",
+      "limits": "Restricted in-word model-draft review only; no audio/human/publication or general-morpheme-mastery approval."
+    },
+    {
+      "asset_id": "a-000511-reading-006",
+      "revision": 2,
+      "input_content_sha256": "67e3d701b08c496df31db31a3944d2658bad8fceab06795b675858d54c9ab094",
+      "decision": "accepted_draft",
+      "findings": [],
+      "independent_blind_key_matches": 3,
+      "target_question_id": "q1",
+      "target_dependence": {
+        "retained_support": "情=romantic feeling/affection, intact established-word boundary instruction, all non-target contextual glosses/grammar, complete bilingual prompts/options, full scenario/passages and q2/q3.",
+        "withheld": "Only the assessed letter/written-message contribution of 书 in the intact established word.",
+        "whole_word_masking_used_as_sole_test": false,
+        "restricted_in_word_target_dependence": "passes",
+        "q2_q3_supply_target_answer": false,
+        "target_character_matching_shortcut": false,
+        "reasoning": "Retaining affection, buying online, collecting, a photocopy instead of the original, photographing the received item, refusing another copy, dispatch day and shipping refund still permits a romantic drawing, a romantic photograph or a romantic written message. All can be collected, mailed and copied; a photocopy is not exclusively textual. The explicit 一份 scaffold counts an item/copy and does not establish medium. 拍照 is the buyer’s action for contacting the seller. q2’s another-photograph option is an alternative answer, not an assertion about the purchase. These clues jointly do not force C; the letter contribution identifies the item."
+      },
+      "distractor_and_other_question_review": "A drawing/portrait and a photograph are stronger physical-image alternatives than the former audio alternative in a photocopy plot. Their originals can be distinguished from copies. Another photocopy is explicitly refused, and another photograph is not the requested remedy. Tuesday is the only promised dispatch day.",
+      "naturalness_and_bilingual_review": "Buying old private correspondence as a collectible is plausible. 一份 is acceptable for a document/artifact considered as an item/copy; it is less letter-specific than 封 and is explicitly scaffolded. 原件 concerns the purchased artifact’s original, so no ownership/authorship contradiction is implied.",
+      "annotation_review": "Canonical 情书 [9,11), q1 explanation [5,7). Original/copy, 寄来/寄出, 换成 and 退还运费 are correctly contextualized. The target word stays intact, with only its actual 书 bound to e000511.",
+      "actual_target_occurrences": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            9,
+            11
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 10,
+              "end": 11,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        },
+        {
+          "field_path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "word": "情书",
+          "word_span_utf16": [
+            5,
+            7
+          ],
+          "constituents": [
+            {
+              "surface": "情",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e001935",
+              "gloss": null
+            },
+            {
+              "surface": "书",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000511",
+              "gloss": null
+            }
+          ]
+        }
+      ],
+      "field_audit_count": 18,
+      "han_characters": 72,
+      "family_review": "f-000511-reading-006: online collectible authenticity and seller remedy, not a translation/adaptation of the display or postal-return task.",
+      "limits": "Restricted in-word model-draft review only; no audio/human/publication or general-morpheme-mastery approval."
+    }
+  ],
+  "accepted_asset_ids": [
+    "a-000511-listening-004",
+    "a-000511-listening-006",
+    "a-000511-reading-004",
+    "a-000511-reading-005",
+    "a-000511-reading-006"
+  ],
+  "changes_required_asset_ids": [
+    "a-000511-listening-005"
+  ],
+  "pin_verification_only_inputs": [
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/inputs.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/development-examples.json",
+    "schemas/asset.schema.json",
+    "manifests/sources.json",
+    "tools/validate.py",
+    "production/components/receptive-directions-v1.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/family-designs-remaining-v2.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assembled/assets.jsonl",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assignment.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/assignment.json"
+  ],
+  "unresolved_issues": [
+    {
+      "id": "S486-R2-L005-EXPLANATORY-JIU",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000511-listening-005"
+      ],
+      "evidence": "payload.author_support_glosses[27].gloss; payload.questions[0].explanation.zh; payload.grammar_exceptions",
+      "next_action": "Add an explicit asset-local English grammar scaffold for explanatory 也就是 meaning that is / in other words, and make the 就 support contextual to that phrase; alternatively revise the Chinese explanation to a fully supported paraphrase. Keep 情书 intact and preserve the valid assessment question, key and non-target support. Reassemble to bind the new content hash and independently check the exact changed scaffold/annotation fields before accepting the repaired revision."
+    }
+  ]
+}

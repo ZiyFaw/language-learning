@@ -1,0 +1,247 @@
+{
+  "phase": "blind_solve",
+  "assets": [
+    {
+      "asset_id": "a-000501-listening-002",
+      "input_revision": 4,
+      "input_content_sha256": "73b22e0e8f01d1954735b6ca9cd3cb9a29dd8da1e7288c0d2629646d408b1c4d",
+      "type": "listening",
+      "text": "你好，请看一下我的导游考核结果。\n按这里的考核结果，你目前不具有导游资格。请先填表，下周来听招聘说明。\n好，我下周一上午来，还是在这个窗口吗？\n对，就在这里。",
+      "instructions": {
+        "en": "Listen to the recording and answer the three questions.",
+        "zh": "听录音，回答三个问题。"
+      },
+      "scenario": {
+        "en": "An inquiry at a guide recruitment desk.",
+        "zh": "导游招聘窗口咨询。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "What does the desk worker say about his guide qualification?",
+            "zh": "工作人员怎样说明他的导游资格？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "He currently does not want to obtain guide qualification",
+                "zh": "他目前不想取得导游资格"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "He currently does not need guide qualification",
+                "zh": "他目前不需要导游资格"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "He currently lacks guide qualification",
+                "zh": "他目前没有导游资格"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "What does the worker ask him to do first?",
+            "zh": "工作人员请他先做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Fill in a form",
+                "zh": "填表"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Bring a certificate",
+                "zh": "带证书"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Take a photograph",
+                "zh": "拍照片"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "On which day does he plan to come in the morning?",
+            "zh": "他计划哪天上午来？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "This Monday",
+                "zh": "这周一"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Next Monday",
+                "zh": "下周一"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Next Wednesday",
+                "zh": "下周三"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "candidate",
+          "role": "Applicant for guide work"
+        },
+        {
+          "id": "desk",
+          "role": "Worker at the recruitment service window"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "candidate",
+          "text": "你好，请看一下我的导游考核结果。"
+        },
+        {
+          "speaker": "desk",
+          "text": "按这里的考核结果，你目前不具有导游资格。请先填表，下周来听招聘说明。"
+        },
+        {
+          "speaker": "candidate",
+          "text": "好，我下周一上午来，还是在这个窗口吗？"
+        },
+        {
+          "speaker": "desk",
+          "text": "对，就在这里。"
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000501-reading-001",
+      "input_revision": 5,
+      "input_content_sha256": "89b159e6bd50d3acbfbe106612cfb7135021013dee390fc6f17062a3aa885e8c",
+      "type": "reading",
+      "text": "会员通知：本俱乐部规定，双方签字的入会文件具有法律效力。墙上的彩色样本只供展示。请把签好的文件交到二楼办公室，周五下午领取会员卡。",
+      "instructions": {
+        "en": "Read the passage and choose the best answers.",
+        "zh": "读短文，选择最合适的答案。"
+      },
+      "scenario": {
+        "en": "A fictional club membership notice. Its legal rules apply only within this story.",
+        "zh": "虚构俱乐部的入会通知。法律规则只在本故事中适用。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "What does the notice say about a membership document signed by both parties?",
+            "zh": "通知怎样说明双方签字的入会文件？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "This document has no legal effect",
+                "zh": "这种文件没有法律效力"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "This document’s legal effect is still uncertain",
+                "zh": "这种文件的法律效力还不确定"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "This document has legal effect",
+                "zh": "这种文件有法律效力"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "Where should the document be handed in?",
+            "zh": "文件要交到哪里？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The second-floor office",
+                "zh": "二楼办公室"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The first-floor office",
+                "zh": "一楼办公室"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "A box on the wall",
+                "zh": "墙上的盒子"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "When should the membership card be collected?",
+            "zh": "什么时候领取会员卡？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Monday morning",
+                "zh": "周一上午"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Friday afternoon",
+                "zh": "周五下午"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Friday morning",
+                "zh": "周五上午"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

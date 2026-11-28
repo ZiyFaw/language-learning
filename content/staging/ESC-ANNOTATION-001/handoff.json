@@ -1,0 +1,69 @@
+{
+  "job_id": "ESC-ANNOTATION-001",
+  "status": "adjudicated_not_implemented_not_asset_approved",
+  "files": [
+    {
+      "path": "staging/ESC-ANNOTATION-001/adjudication.json",
+      "sha256": "8a5f575e6f98de6d5075bb9245edfdd34a579a73785a8e46b48262488e9e3bea"
+    }
+  ],
+  "summary": "Confirmed cross-invocation editorial cache leakage and first-row CEDICT truncation. Recommend bypassing legacy cache without editing it, retaining all pinned source candidates, and requiring local editorial selection before contextual gloss resolution. Preserve all reviewed asset bytes; repair unaccepted 007–009 separately.",
+  "validation": [
+    {
+      "check": "Envelope input hashes",
+      "result": "All five declared inputs match their SHA-256 values."
+    },
+    {
+      "check": "Pinned source digest and bounded exact lookup",
+      "result": "Compressed digest matches manifest and annotator pin. Only the five named simplified headwords were returned to context; two 景 rows found."
+    },
+    {
+      "check": "Actual current annotator executed in /tmp fixtures via patched ROOT",
+      "result": "Confirmed clean same-invocation A does not change B; next invocation inherits 一张=one card and phrase segmentation; CEDICT fallback selects only surname row 53880. No canonical writes."
+    },
+    {
+      "check": "Static schema/validator compatibility review",
+      "result": "Exception objects allow added candidate properties. Existing validator rejects UNRESOLVED text and field glosses; no schema weakening is needed."
+    },
+    {
+      "check": "Output JSON parsing, adjudication output digest and final declared-input digest recheck",
+      "result": "Passed; immutable envelope inputs remain unchanged."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "ESC-LOCAL-SEMANTICS",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000012"
+      ],
+      "evidence": "inputs.json new_review_findings; current stage assets not independently approved here",
+      "next_action": "Separate author/reviewer jobs must select correct local glosses and segmentation for each 007–009 asset and all learner-facing fields before acceptance."
+    },
+    {
+      "id": "ESC-HISTORICAL-SCOPE",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "Global cache mechanism is confirmed; this review only reproduces bounded examples and uses packet observations",
+      "next_action": "Coordinator may commission a read-only impact inventory; use explicit revisions and rechecks for any reviewed asset requiring repair, preserving old hashes."
+    },
+    {
+      "id": "ESC-ASSET-SCOPE",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "author_support_glosses is keyed only by surface across an entire asset",
+      "next_action": "For current repairs ensure one local gloss is appropriate at every occurrence; otherwise revise text or separately design field/occurrence-specific semantic selection. Do not silently choose among conflicting same-asset meanings."
+    },
+    {
+      "id": "ESC-SOURCE-AND-RIGHTS",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "manifests/sources.json existing restrictions and citation-reading limitations",
+      "next_action": "Leave all existing unresolved source/rights/pronunciation claims unresolved; future publication review remains outside this adjudication."
+    }
+  ],
+  "next_owner": "Coordinator: issue bounded Terra tooling implementation/tests job; independent asset repair/review jobs retain semantic ownership.",
+  "canonical_changes": false,
+  "source_version_and_rights_changes": false,
+  "asset_approvals": []
+}

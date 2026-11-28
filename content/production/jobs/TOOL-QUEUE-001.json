@@ -1,0 +1,58 @@
+{
+  "job_id": "TOOL-QUEUE-001",
+  "batch_id": "TOOL-QUEUE-001",
+  "role": "tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "staging/TOOL-QUEUE-001/inputs.json": "468ef675563c9d5dfd23e097593231882427f435e14faa97417a88303ae33b25"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "tooling_files": 4
+  },
+  "lexical_packet": "staging/TOOL-QUEUE-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-QUEUE-001/"
+  ],
+  "validation_commands": [
+    "python tools/test_validation.py",
+    "python -m json.tool staging/TOOL-QUEUE-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-QUEUE-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Implement bounded durable production queue and packet helpers compatible with production/jobs/*.json and production/ledger.jsonl. Own staging only; deliver proposed production_queue.py, test_production_queue.py, README.md and handoff.json. Deterministic CLI supports validate complete envelopes, atomic lease claim/release/recovery with expiry, state transitions and immutable event log, verify input/output hashes, separate mechanical/model/human statuses, reject stale input integration and overlapping path/ID ownership. Only root invokes canonical transitions. Add two-phase blinded projection helper for 3-6 receptive assets stripping keys, explanations, evidence and target_dependent; include input revision/content hash from tools/validate.py. No automatic approval or semantic status promotion. Include substantive tests: overlap, stale input, lease collision, expired lease, blind key leakage, no mechanical->review acceptance bypass. Read existing tools/validate.py content_hash contract, current schemas and production ledger. Do not change canonical files yourself. Avoid scope overengineering; stdlib only."
+}

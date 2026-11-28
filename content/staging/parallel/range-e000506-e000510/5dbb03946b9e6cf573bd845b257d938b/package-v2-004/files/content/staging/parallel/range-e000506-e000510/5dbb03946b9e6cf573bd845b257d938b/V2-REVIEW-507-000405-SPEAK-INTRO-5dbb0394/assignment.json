@@ -1,0 +1,209 @@
+{
+  "job_id": "V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394",
+  "batch_id": "V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/inputs.json": "5328ff4f4c7e0851325235664aeda13c8cf6e9120220b9510102e3fe2034f5f2",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assignment.json": "04b6eab4380af3449f321cc009920fc8c4ac57ded68b4369c33557b923e8c086",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl": "5828f34c9194e1cf1fa8f9e4e8977b568f3f20fa25a1130b3ac924d2a740eb55",
+    "tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/inputs.json": "521f7c2f33b88aa465f5b0643637200c96a6db0ba4a7af8a95fd7286afbaea11"
+  },
+  "entry_ids": [
+    "e000507"
+  ],
+  "sense_ids": [
+    "s000405"
+  ],
+  "pronunciation_ids": [
+    "pr000207"
+  ],
+  "pattern_ids": [
+    "p000801"
+  ],
+  "allocated_asset_ids": [
+    "a-000507-speaking-001",
+    "a-000507-speaking-002",
+    "a-000507-speaking-003",
+    "a-000507-introduction-001"
+  ],
+  "required_outputs": {
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 57583,
+      "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+      "line_sha256_utf8_without_newline": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and data/lexicon.jsonl are scaffolded references only; use contextual support, not presumed learner mastery.",
+  "grammar_prerequisites": [
+    "g-svo",
+    "g-shi",
+    "g-time-before-verb",
+    "g-negation-bu",
+    "g-negation-mei",
+    "g-reason-yinwei",
+    "g-location-zai",
+    "g-possessive-de"
+  ],
+  "scaffold_rules": "Supply concise asset-local contextual glosses for unranked vocabulary. Include 短文 = short passage when used. Treat segmentation as context-specific; flag forced splits e.g. 我 + 去, 不 + 知道 and verb/number/classifier boundaries. Do not blanket-replace substrings. Canonical turns/evidence are mirrors and get no duplicate overrides. Every realized non-target word must be scaffolded or knowledge-checked; rank/foundation never proves mastery.",
+  "development_examples": [
+    {
+      "type": "speaking",
+      "text": "",
+      "instructions": {
+        "en": "Choose tasks you can do and explain one preference.",
+        "zh": "选你能做的事，说明一个选择。"
+      },
+      "payload": {
+        "scenario": {
+          "en": "Helping at a shared meal",
+          "zh": "一起准备吃饭"
+        },
+        "roles": [
+          {
+            "id": "tutor",
+            "role": "friend organizing a meal"
+          },
+          {
+            "id": "learner",
+            "role": "friend choosing tasks"
+          }
+        ],
+        "goal": {
+          "en": "Choose tasks you can do and explain one preference.",
+          "zh": "选你能做的事，说明一个选择。"
+        },
+        "opening": {
+          "en": "We need water, bowls, and a clean table. Tell me what you can do.",
+          "zh": "我们需要水、碗和干净的桌子。说说你能做什么。"
+        },
+        "opportunities": [
+          {
+            "en": "Choose one task you can do first.",
+            "zh": "先选一件你能做的事。"
+          },
+          {
+            "en": "The bowls are ready now. Tell me what you would like to do next.",
+            "zh": "碗准备好了。说说接下来你想做什么。"
+          },
+          {
+            "en": "We also need someone to buy water. Explain whether you can help.",
+            "zh": "还需要一个人买水。说说你能不能帮忙。"
+          }
+        ],
+        "acceptable_patterns": [
+          "我 + 能 / 想 + action"
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Using 他 to describe your own choice",
+            "correction": "Use 我 when the choice belongs to you as speaker."
+          }
+        ],
+        "avoidance_redirection": {
+          "en": "Return to this situation and refer explicitly to yourself with the target expression. Give a fresh idea in your own words.",
+          "zh": "回到这个情况，请用目标词说一个新的想法，用自己的话表达。"
+        },
+        "closing_strategy": "After the application confirms three independent successful uses, offer a brief positive close. The application owns opportunity counts, assessable limits, pauses and termination. Do not count correction repetition, repeated identical utterances or multiple target mentions in one turn as new successes. If the application pauses or ends earlier, preserve its state and close supportively.",
+        "difficulty_constraints": {
+          "mode": "scaffolded",
+          "support_policy": "Check each tutor turn against approved actual learner knowledge; gloss listed exceptions before asking. Keep corrective examples out of subsequent independent prompts.",
+          "register": "friendly peer interaction",
+          "approved_support_forms": [
+            "碗",
+            "干净",
+            "桌子",
+            "准备好",
+            "帮忙"
+          ],
+          "grammar_exceptions": []
+        }
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-negation-bu",
+        "g-reason-yinwei"
+      ]
+    },
+    {
+      "type": "introduction",
+      "text": "这是我的书，我想带回家。",
+      "instructions": {
+        "en": "Read the meaning and example. This introduction is practice support, not a test.",
+        "zh": "请看意思和例句。这个介绍是学习帮助，不是测试。"
+      },
+      "payload": {
+        "explanation_en": "Use 我 to refer to yourself as the speaker. It can mean I or me. For possession, this lesson uses 我的 plus a noun.",
+        "meaning_zh": "说话的人自己。",
+        "example": {
+          "zh": "这是我的书，我想带回家。",
+          "pinyin": "Zhè shì wǒ de shū, wǒ xiǎng dài huí jiā.",
+          "en": "This is my book; I want to take it home."
+        },
+        "usage_notes": [
+          "The person referred to by 我 changes when the speaker changes.",
+          "The same 我 form works as subject and object. Use 我的 for the possessive pattern taught here; do not omit 的 as a general rule."
+        ],
+        "pronunciation_notes": [
+          "Citation pinyin for 我 is available in the linked pronunciation record. Example pinyin is authored display guidance and requires review; connected speech and tone realization remain unverified without audio."
+        ]
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-shi",
+        "g-possessive-de"
+      ]
+    }
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No other IDs or entries as assessed targets",
+    "No agents, Git writes, tokens, audio, publication, self-review or shared-file edits",
+    "Do not copy exemplar plots, distractors or keys",
+    "Do not edit assignment.json, inputs.json or any historical file"
+  ],
+  "handoff_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local issue ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "concrete action"
+  },
+  "task": "Independently review exact revisions and semantic fields, Chinese prompts and models, contextual annotations, target dependence, scaffolding and family diversity. Record findings and decisions in review.json and handoff.json; do not fabricate approval. Product policy supplied for this review: Independent full linguistic/assessment review of exact revisions. All Mandarin instructions, prompts, models, corrections, rubrics, English/Chinese equivalents, pinyin and contextual bindings/scaffolds require review. Confirm intended frozen sense and realized patterns, self-contained scaffolded modules, no mastery assumed, fresh scenario opportunities, hidden complete model before attempts, application-owned success counts/termination and assisted corrections. Writing missing required reason gives content0, thin reason may give1; target use is separate 0–2, no third grammar score. Introduction is exposure not mastery; example/text equality and pinyin. Inspect actual family plots and possible cross-modal leakage; target word/construction or generic topic alone does not imply equivalence. Distinct from actual author and annotation contributor 5dbb03946b9e6cf573bd845b257d938b/lead. Mechanical validity does not establish any linguistic decision. Pass only exact hashes; human approval and publication remain false. This is independent review; do not claim human approval.",
+  "state": "independent_review",
+  "reserved_id_fields": [],
+  "source_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl": "5828f34c9194e1cf1fa8f9e4e8977b568f3f20fa25a1130b3ac924d2a740eb55"
+  },
+  "product_policy": "Independent full linguistic/assessment review of exact revisions. All Mandarin instructions, prompts, models, corrections, rubrics, English/Chinese equivalents, pinyin and contextual bindings/scaffolds require review. Confirm intended frozen sense and realized patterns, self-contained scaffolded modules, no mastery assumed, fresh scenario opportunities, hidden complete model before attempts, application-owned success counts/termination and assisted corrections. Writing missing required reason gives content0, thin reason may give1; target use is separate 0–2, no third grammar score. Introduction is exposure not mastery; example/text equality and pinyin. Inspect actual family plots and possible cross-modal leakage; target word/construction or generic topic alone does not imply equivalence. Distinct from actual author and annotation contributor 5dbb03946b9e6cf573bd845b257d938b/lead. Mechanical validity does not establish any linguistic decision. Pass only exact hashes; human approval and publication remain false."
+}

@@ -1,0 +1,81 @@
+{
+  "job_id": "REVIEW-WE-WRITING-002",
+  "worker_identity": "/root/review_we_writing_002",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "f4e7ecb13921e392ed1e4efadd92f99a34e7f6138c4993234d858b3409a35ed0",
+  "completed_at": "2026-11-04T16:11:03Z",
+  "status": "independent_review_complete",
+  "produced_ids": [
+    "a-000027-writing-001",
+    "a-000027-writing-002",
+    "a-000027-writing-003"
+  ],
+  "review_report": "staging/REVIEW-WE-WRITING-002/review.json",
+  "source_hashes": {
+    "staging/AUTH-e000027-writing-001/assets.jsonl": "24f1bef6a64ca2965e7b3be07edfc66f75d35aca4af4e3e66b912867de140c1f"
+  },
+  "decisions": [
+    {
+      "asset_id": "a-000027-writing-001",
+      "revision": 1,
+      "content_sha256": "b3843667f6e95bbd7383eab641d6dbe7f3742e23aeec5572587fb46cfa999fdf",
+      "decision": "accepted_draft",
+      "finding_count": 0
+    },
+    {
+      "asset_id": "a-000027-writing-002",
+      "revision": 1,
+      "content_sha256": "5cbfc93a605c84dbacc181fa5d71de79b12d7a83ca0ae6160ebb33386f4b14bd",
+      "decision": "accepted_draft",
+      "finding_count": 0
+    },
+    {
+      "asset_id": "a-000027-writing-003",
+      "revision": 1,
+      "content_sha256": "cb158008a89850408abbec2f43ea9ce58f1f48d352c8797858c915c27a8e691c",
+      "decision": "accepted_draft",
+      "finding_count": 0
+    }
+  ],
+  "checks_performed": [
+    "Read full job envelope, compact semantic/annotation packet and frozen lexical packet.",
+    "Reviewed every learner Chinese field, hidden reference, English rubric/variation/failure, group referent, target pattern, local binding and support declaration.",
+    "Verified all 12 pinned input file hashes and all three contract content hashes; reconstructed all 18 annotated fields and checked UTF-16 token surfaces.",
+    "Manually applied each rubric to its full reference and a correct target-only response lacking a reason.",
+    "Compared all three within-packet contexts and causal structures; assessed local module independence."
+  ],
+  "family_review": {
+    "scope": "Only the three assets in this pinned writing packet; no global or cross-modal family acceptance asserted.",
+    "decision": "distinct_within_reviewed_packet",
+    "families": [
+      {
+        "asset_id": "a-000027-writing-001",
+        "family_id": "f-000027-writing-001",
+        "situation": "Shared garden; message to gardener; choose joint watering time",
+        "causal_structure": "Avoid heat or use shared evening availability"
+      },
+      {
+        "asset_id": "a-000027-writing-002",
+        "family_id": "f-000027-writing-002",
+        "situation": "Park photography; request to outside photographer; include speaker and friends",
+        "causal_structure": "Correct speaker absence from earlier pictures"
+      },
+      {
+        "asset_id": "a-000027-writing-003",
+        "family_id": "f-000027-writing-003",
+        "situation": "Library project poster; proposal to librarian; group ownership and display location",
+        "causal_structure": "Choose audience reach or another explicitly justified display purpose"
+      }
+    ],
+    "leakage_check": "No task reproduces another task’s hidden response, scene or causal decision. Shared reason scaffolding and pronoun focus do not disclose the other tasks’ answers. All references are marked hidden until submission.",
+    "remaining_gate": "Coordinator must check these fingerprints against the full family plan and all module subsets."
+  },
+  "output_sha256": {
+    "staging/REVIEW-WE-WRITING-002/review.json": "8065c1b3146ab1589e81a186e899083b15e670a1ff4fb3e867fabab238df6d6b"
+  },
+  "unresolved_issues": [],
+  "next_action": "Coordinator may attach these exact revision/hash-bound independent draft decisions, then complete the separate global family gate and qualified human editorial review before any publication. If any content changes, recompute hashes and obtain review for the changed content.",
+  "human_approved": false,
+  "publication_approved": false
+}

@@ -1,0 +1,221 @@
+{
+  "job_id": "REPAIR-LEX-507-5dbb0394",
+  "batch_id": "REPAIR-LEX-507-5dbb0394",
+  "role": "lexical_repair",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_status": "Exact actual runtime model is not exposed. Assignment configuration gpt-6.1-sol/high is not independent runtime verification.",
+  "role_boundary": "Original lexical author repairing own work only; independent acceptance, grammar approval, freeze and lesson authoring are not claimed.",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/inputs.json": "164571a208803c1a39bd1d9d780c3f7a71dcffda7dd691fdd861ee301ad1828c"
+  },
+  "assignment_sha256": "a1d8e05cfa2c0af36be36093b2a782eecbea86557b8135c50407a3b0a3ee2055",
+  "retrieved": {
+    "exact_headword_matches": [
+      {
+        "line_number_1_based": 57583,
+        "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+        "row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+      }
+    ],
+    "source_evidence": [
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 57583,
+        "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+        "line_sha256_utf8_without_newline": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+      }
+    ],
+    "all_substring_matches": [
+      {
+        "line_number_1_based": 57583,
+        "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+        "scope": "search context only; not evidence for a new sense"
+      },
+      {
+        "line_number_1_based": 57584,
+        "line_text": "根本法 根本法 [gen1 ben3 fa3] /fundamental law/body of basic laws/",
+        "scope": "search context only; not evidence for a new sense"
+      }
+    ],
+    "scan_scope": "Complete decompressed pinned snapshot; exact simplified headword and whole-row substring searches.",
+    "citation_numbered": "gen1 ben3"
+  },
+  "editorial": {
+    "sense_decision": {
+      "entry_id": "e000507",
+      "proposed_sense_ids": [
+        "s000405",
+        "s000406",
+        "s000407"
+      ],
+      "proposed_pronunciation_ids": [
+        "pr000207"
+      ],
+      "whole_entry_status": "three_function_inventory_proposed_pending_independent_review",
+      "all_source_glosses_accounted": true,
+      "common_sense_inventory_claim": "All three common-function candidates requested by the task are represented. Their commonness and grouping are editorial, not a corpus frequency result or independent approval.",
+      "subuses": [
+        {
+          "label": "fundamental/basic",
+          "disposition": "s000405_adjective",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "label": "root/basis/foundation",
+          "disposition": "s000406_noun",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "label": "negative and affirmative categorical emphasis",
+          "disposition": "s000407_shared_adverb_with_p000803_and_p000804",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "label": "从根本上",
+          "disposition": "p000805_construction_of_s000406",
+          "claim_type": "editorial_interpretation"
+        }
+      ],
+      "word_vs_construction": "Three POS senses proposed. Classifier metadata is not a sense. Negative/affirmative polarity and 从根本上 are construction distinctions, not forced new lexical meanings.",
+      "deferred_or_unresolved": [],
+      "unsupported_essential_meanings": [],
+      "additional_ids_required_now": {
+        "sense": 0,
+        "pronunciation": 0,
+        "pattern": 0
+      },
+      "inventory_limitation": "The permitted source is one dictionary row, not exhaustive contemporary corpus evidence. Independent review may revise boundaries; request additional IDs before any new sense is authored."
+    },
+    "negative_affirmative_grouping": "One categorical emphasis meaning; differing polarity and affirmative 就是 cooccurrence are represented by separate patterns. The source supplies glosses, not an explicit polarity theory.",
+    "register_commonness": "Editorial only. No source register labels or sense-frequency evidence. No formal/colloquial, regional, or comparative frequency claim is asserted.",
+    "noun_classifier": "Preserve CL:個|个[ge4] verbatim; construction metadata does not prove productive counting in all abstract contexts."
+  },
+  "gloss_dispositions": [
+    {
+      "gloss": "fundamental",
+      "disposition": "proposed_taught",
+      "sense_id": "s000405",
+      "rationale": "Core adjective gloss; POS is editorial.",
+      "entry_id": "e000507",
+      "source_line": 57583,
+      "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    },
+    {
+      "gloss": "basic",
+      "disposition": "grouped_with_same_sense",
+      "sense_id": "s000405",
+      "rationale": "Alternative adjective paraphrase; no independent meaning boundary established by a slash.",
+      "entry_id": "e000507",
+      "source_line": 57583,
+      "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    },
+    {
+      "gloss": "root",
+      "disposition": "proposed_taught",
+      "sense_id": "s000406",
+      "rationale": "Nominal underlying-root interpretation; foundation/basis are explicitly editorial paraphrases.",
+      "entry_id": "e000507",
+      "source_line": 57583,
+      "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    },
+    {
+      "gloss": "simply",
+      "disposition": "grouped_emphatic_adverb",
+      "sense_id": "s000407",
+      "pattern_id": "p000804",
+      "rationale": "Categorical affirmative emphasis proposed, excluding easily/by a simple method. Affirmative syntax is editorial, not dictionary example evidence.",
+      "entry_id": "e000507",
+      "source_line": 57583,
+      "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    },
+    {
+      "gloss": "absolutely (not)",
+      "disposition": "grouped_emphatic_adverb",
+      "sense_id": "s000407",
+      "pattern_id": "p000803",
+      "rationale": "Negative emphasis with an independently negative predicate; parentheses do not make 根本 itself negative.",
+      "entry_id": "e000507",
+      "source_line": 57583,
+      "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    },
+    {
+      "gloss": "(not) at all",
+      "disposition": "grouped_emphatic_adverb",
+      "sense_id": "s000407",
+      "pattern_id": "p000803",
+      "rationale": "Alternative English rendering of emphatic denial; not a separate slash-derived sense.",
+      "entry_id": "e000507",
+      "source_line": 57583,
+      "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    },
+    {
+      "gloss": "CL:個|个[ge4]",
+      "disposition": "construction_metadata",
+      "sense_id": "s000406",
+      "pattern_id": "p000802",
+      "rationale": "Exact classifier forms and citation reading preserved; nominal applicability is editorial. Not a sense or pronunciation of 根本, and not a blanket license for free counting.",
+      "entry_id": "e000507",
+      "source_line": 57583,
+      "source_row_sha256": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "LEX-507-I01",
+      "severity": "major",
+      "affected_ids": [
+        "p000801",
+        "p000802",
+        "p000803",
+        "p000804",
+        "p000805"
+      ],
+      "evidence": "cedict-20261103 line 57583 contains only headword, citation pinyin, seven gloss fields and classifier metadata; there are no retrieved construction examples or POS/register labels. Assignment grammar_prerequisites is empty.",
+      "next_action": "The original lexical author has supplied scoped grammar explanations, completed examples, translations and word support in revision-2 patterns. An independent reviewer must now recheck these exact hash-bound outputs. If defects remain, return precise findings to the original author for repair; the reviewer must not author the missing scaffolds. Do not author lessons while the inherited delivery identity blocker remains.",
+      "repair_status": "author_repair_submitted_pending_independent_recheck",
+      "repair_evidence": "Repair patterns.jsonl revision 2 supplies scoped English grammar and fully supported original examples for p000801–p000805; source facts and sense decisions are unchanged."
+    }
+  ],
+  "no_external_sources_used": true,
+  "revision": 2,
+  "revision_note": "The predecessor document had no explicit revision field; it is the initial author delivery. This is delivery revision 2.",
+  "predecessor": {
+    "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/evidence.json",
+    "sha256": "2cf9c0bc506dac39a5d85fbd291e65c7fa9880a250ffad281c289133e679aa0e"
+  },
+  "repair_round": 1,
+  "repair_finding_ids": [
+    "REVIEW-LEX-507-I06"
+  ],
+  "next_action": "The original lexical author has supplied scoped grammar explanations, completed examples, translations and word support in revision-2 patterns. An independent reviewer must now recheck these exact hash-bound outputs. If defects remain, return precise findings to the original author for repair; the reviewer must not author the missing scaffolds. Do not author lessons while the inherited delivery identity blocker remains.",
+  "repair_summary": {
+    "semantic_source_claims_added": false,
+    "source_facts_preserved": true,
+    "sense_decisions_preserved": true,
+    "review_findings_addressed": [
+      "REVIEW-LEX-507-I01",
+      "REVIEW-LEX-507-I02",
+      "REVIEW-LEX-507-I03",
+      "REVIEW-LEX-507-I04",
+      "REVIEW-LEX-507-I05",
+      "REVIEW-LEX-507-I06"
+    ],
+    "independent_acceptance": false,
+    "lesson_authoring_allowed": false
+  }
+}
