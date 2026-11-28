@@ -1,0 +1,83 @@
+{
+  "job_id": "V2-ADJUDICATE-511-26f023aa",
+  "worker_identity": "26f023aa-v2-adjudicator-astra-high",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "assignment_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/assignment.json",
+  "assignment_sha256": "212f6fe9fb9ed05051bcd6c04ada4a7c1da8ea551488fefa32f4ee7ec3b9d549",
+  "completed_at": "2026-11-05T05:20:29.369877+00:00",
+  "decision": "uphold_v2_lexical_draft_approval_with_mandatory_asset_specific_target_dependence_gates",
+  "produced_files": [
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/handoff.json"
+  ],
+  "output_hashes": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c"
+  },
+  "self_hash_note": "handoff.json is not self-hashed; its final exact SHA-256 is returned with the handoff.",
+  "input_hashes": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/inputs.json": "734f8a0728fababd8492dd4e028d2a20a1ef14628c5a3c44ccd03243cf663b20",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/review.json": "c0fb5adc5c427a6d1b05142a35ec59a6cba5b899b4d6d93732eae737f5477a09",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "production/parallel/FORMAT.md": "3cae930b751f5bd14cffc481b449bf0cb6592186d018d2e66db4ff4bf2c5f1dc",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/assignment.json": "212f6fe9fb9ed05051bcd6c04ada4a7c1da8ea551488fefa32f4ee7ec3b9d549",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f"
+  },
+  "checks": [
+    {
+      "check": "All eleven assignment input hashes",
+      "result": "passed"
+    },
+    {
+      "check": "Six target records equal complete originals",
+      "result": "passed"
+    },
+    {
+      "check": "Eleven targeted source rows, exact text and row hashes",
+      "result": "passed"
+    },
+    {
+      "check": "Pinned source artifact hash",
+      "result": "passed"
+    },
+    {
+      "check": "Corrected release HEAD and six contract dependency hashes",
+      "result": "passed"
+    },
+    {
+      "check": "adjudication.json JSON parse",
+      "result": "passed"
+    }
+  ],
+  "affected_sense_ids": [
+    "s000486",
+    "s000487",
+    "s000488"
+  ],
+  "affected_pattern_ids": [
+    "p000964",
+    "p000965",
+    "p000966"
+  ],
+  "assets_authored": 0,
+  "assets_accepted": 0,
+  "canonical_edits": false,
+  "historical_files_modified": false,
+  "unresolved_lexical_blockers": [],
+  "future_asset_gates": [
+    "G1-OBJECTIVE",
+    "G2-ANNOTATION",
+    "G3-RECEPTIVE",
+    "G4-SUPPORT",
+    "G5-PRODUCTIVE",
+    "G6-ACCEPTANCE"
+  ],
+  "next_action": "Coordinator may create a new immutable v2 lexical freeze for these three sense/pattern pairs, binding this adjudication, the v2 review, both historical review hashes and original lexical author provenance. Then create the required shared objective/family plan with gates G1-G6 and issue bounded draft assignments. Accept no asset or coverage until its own checks pass; s000485 work remains outside this decision."
+}

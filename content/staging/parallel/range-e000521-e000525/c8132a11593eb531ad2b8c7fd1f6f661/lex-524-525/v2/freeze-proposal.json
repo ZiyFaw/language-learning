@@ -1,0 +1,198 @@
+{
+  "job_id": "P521-c8132a-REPAIR-LEX-524-525-1",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "state": "repaired_lexical_proposal_pending_exact_file_recheck",
+  "scope_entry_ids": [
+    "e000524",
+    "e000525"
+  ],
+  "inventory_basis": "Pinned headword gloss dispositions plus explicit editorial coverage of the physical-reference and postposed document-reference applications identified in R525-LOCATIVE-COVERAGE. Mapping slash glosses alone is not treated as proof of semantic completeness.",
+  "source_gloss_dispositions": [
+    {
+      "entry_id": "e000524",
+      "source_line": 109383,
+      "source_gloss": "to elect",
+      "disposition": "selected",
+      "sense_id": "s000745",
+      "reason": "Verbal usage of election action/event sense.",
+      "pattern_ids": [
+        "p001481",
+        "p001482"
+      ]
+    },
+    {
+      "entry_id": "e000524",
+      "source_line": 109383,
+      "source_gloss": "election",
+      "disposition": "selected",
+      "sense_id": "s000745",
+      "reason": "Nominal event usage; retained with explicit patterns rather than split solely by POS.",
+      "pattern_ids": [
+        "p001483",
+        "p001484",
+        "p001485"
+      ]
+    },
+    {
+      "entry_id": "e000524",
+      "source_line": 109383,
+      "source_gloss": "CL:次[ci4],個|个[ge4]",
+      "disposition": "grammatical_usage_metadata",
+      "sense_id": "s000745",
+      "pattern_ids": [
+        "p001484"
+      ],
+      "reason": "Both retrieved classifier alternatives retained; no additional semantic sense or target pronunciation."
+    },
+    {
+      "entry_id": "e000525",
+      "source_line": 6443,
+      "source_gloss": "that level or lower",
+      "disposition": "selected",
+      "sense_id": "s000765",
+      "pattern_ids": [
+        "p001522",
+        "p001525"
+      ],
+      "reason": "Ordered level threshold plus the editorial physical reference-level application requested in the pinned review; physical diagnostic phrases are not source attestations. Inclusive source paraphrase remains scoped."
+    },
+    {
+      "entry_id": "e000525",
+      "source_line": 6443,
+      "source_gloss": "that amount or less",
+      "disposition": "selected",
+      "sense_id": "s000765",
+      "pattern_ids": [
+        "p001521"
+      ],
+      "reason": "Same threshold relation on an amount scale; source paraphrase includes the named amount."
+    },
+    {
+      "entry_id": "e000525",
+      "source_line": 6443,
+      "source_gloss": "the following",
+      "disposition": "selected",
+      "sense_id": "s000766",
+      "pattern_ids": [
+        "p001523",
+        "p001524",
+        "p001526"
+      ],
+      "reason": "Following discourse information, including explicitly modeled postposed document-anchor reference as an editorial application; distinct from numeric/rank thresholds and physical positions."
+    }
+  ],
+  "ready_sense_ids": [
+    "s000745",
+    "s000765",
+    "s000766"
+  ],
+  "ready_pattern_ids": [
+    "p001481",
+    "p001482",
+    "p001483",
+    "p001484",
+    "p001485",
+    "p001521",
+    "p001522",
+    "p001523",
+    "p001524",
+    "p001525",
+    "p001526"
+  ],
+  "readiness_qualification": "Ready IDs identify proposed lexical coverage for independent exact-file recheck. The original review accepted 选举 only against predecessor bytes; its lexical records are carried unchanged. No review has yet approved the repaired 以下 bytes. No lesson/publication approval is asserted.",
+  "excluded_or_deferred_source_senses": [],
+  "additional_scope_decisions": [
+    {
+      "source_line": 6444,
+      "form": "以下犯上",
+      "disposition": "separate_full_idiom_not_additional_bare_target_sense",
+      "reason": "Full-idiom gloss to disrespect one's superiors / to offend one's elders does not itself establish a standalone target 以下 sense; no rarity claim."
+    },
+    {
+      "source_lines": [
+        77949,
+        87159,
+        114035
+      ],
+      "disposition": "election_type_collocation_support",
+      "reason": "Direct, presidential and indirect elections specify the same election event rather than adding senses."
+    },
+    {
+      "source_lines": [
+        98810,
+        109384,
+        109388
+      ],
+      "disposition": "separate_compound_lexemes_not_bare_target_senses",
+      "reason": "Election rights, elector and suffrage compounds were inspected for lexical scope; not excluded for specialization or presumed rarity."
+    }
+  ],
+  "traditional_forms": {
+    "alternate_forms_validated": false,
+    "e000524": "選舉 retained only as a row-linked candidate at xuan3 ju3 for s000745, pending review.",
+    "e000525": "Pinned traditional and simplified spellings are identical; no alternate form is introduced."
+  },
+  "hsk_status": "all three frameworks unresolved",
+  "contextual_pronunciation_status": "unresolved",
+  "blockers": [
+    {
+      "id": "lex-525-repair-recheck",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000525",
+        "s000765",
+        "s000766",
+        "p001522",
+        "p001525",
+        "p001526"
+      ],
+      "evidence": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/review.json#R525-LOCATIVE-COVERAGE; repaired bytes have no independent approval yet.",
+      "next_action": "Lead assigns the actual reviewer a hash-bound recheck of complete v2 outputs; lead alone adjudicates and updates the ledger."
+    },
+    {
+      "id": "lex-525-boundary",
+      "severity": "major",
+      "affected_ids": [
+        "s000765",
+        "p001521",
+        "p001522"
+      ],
+      "evidence": "cedict-20261103 line 6443 says that level or lower / that amount or less but supplies no domain-specific boundary convention. Pinned independent review accepted the predecessor scoped wording; physical/document applications retain explicit context-dependent scope.",
+      "next_action": "Retain the scoped inclusive threshold paraphrase. Independently review new physical/document wording; define boundary scope for any later exact-endpoint use."
+    },
+    {
+      "id": "lex-524-525-contextual-pronunciation",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000377",
+        "pr000387"
+      ],
+      "evidence": "Pinned rows contain citation pinyin only; contextual_pronunciation.status=unresolved.",
+      "next_action": "Keep citation readings for lexical draft; resolve contextual pronunciation only with later qualified review/audio work when authorized."
+    },
+    {
+      "id": "lex-524-525-delivery",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000524",
+        "e000525"
+      ],
+      "evidence": "Assignment task and lead direction explicitly state central delivery compatibility defects independently block lesson content. This worker did not revalidate those central defects.",
+      "next_action": "Lead resolves central delivery compatibility separately before lesson authoring; no lesson assets in this packet."
+    }
+  ],
+  "next_action": "Independent exact-file recheck of v2 repair, followed by lead-only adjudication. No lesson content until central delivery compatibility is resolved.",
+  "grouping_repair": {
+    "s000765": "Amount/rank thresholds and physical reference-level positions share a relation to a specified reference level, with separate patterns and scoped endpoint guidance.",
+    "s000766": "Forward discourse reference and anchored continuing text share following-information meaning, with separate constructions. A paragraph ordinal is an address in document order rather than an upper quantity.",
+    "no_new_sense_required": "The distinctions are preserved at construction level; two 以下 senses remain a justified editorial proposal requiring recheck.",
+    "review_binding": {
+      "path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/review.json",
+      "sha256": "b90855cbad68a4bebc0bbf710a3270396a8609552b018c91e70290b44d5abbee",
+      "finding_id": "R525-LOCATIVE-COVERAGE",
+      "claim_type": "editorial_interpretation",
+      "status": "repair_proposed_pending_independent_recheck"
+    }
+  }
+}

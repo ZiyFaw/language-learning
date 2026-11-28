@@ -1,0 +1,614 @@
+{
+  "job_id": "range501v2-e5a16837-s000325-editorial-escalation",
+  "role": "editorial_adjudication_and_narrow_repair",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000325-editorial-escalation",
+  "agent_task": "/root/v2_adjudicate325",
+  "requested_model": "gpt-6-astra",
+  "requested_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_reasoning_effort": null,
+  "created_at": "2026-11-05T06:42:50.274507+00:00",
+  "execution_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "decision": "bounded_repairs_authored_pending_coordinator_checks_and_fresh_independent_review",
+  "assignment_sha256": "c43ccc6c39196cad2e3f9d60baa7ac77e8b31156809221d7a36dc010341a1b43",
+  "inputs_sha256": "4a27d76d66daef0765d061f4d554a89f178b940984f66408ee48a26abc4485c8",
+  "input_hash_checks": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/objectives/s000325.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/families/s000325.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/frozen/v2-lex501503-edition.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/development/speaking.json": true,
+    "schemas/contract.md": true,
+    "schemas/asset.schema.json": true,
+    "manifests/sources.json": true,
+    "manifests/foundation.json": true,
+    "tools/validate.py": true,
+    "production/author-policy-0.4.md": true,
+    "production/components/receptive-directions-v1.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking-glossrepair/assets-annotated.jsonl": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking-glossrepair/mechanical-preflight.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking-glossrepair/assignment.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking/assets.jsonl": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking/assignment.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/development/introduction.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking-context/assets-annotated.jsonl": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-editorial-escalation/speaking-predecessors.jsonl": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking-context-review/review.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking-context/assignment.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-introduction/assignment.json": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-introduction/assets-annotated.jsonl": true,
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-introduction/mechanical-preflight.json": true
+  },
+  "predecessors": [
+    {
+      "asset_id": "a-000503-speaking-001",
+      "current_revision": 3,
+      "next_revision": 4,
+      "predecessor_source": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-editorial-escalation/speaking-predecessors.jsonl",
+      "predecessor_source_sha256": "db9e362bae1c462ff568cd99edec0f9fb36dbb205a85b3806541bd6753385b04",
+      "predecessor_content_sha256": "fae5297d35252d6f6a59014f9a9e02474f2b1e8a07226c8815523bdbb8f8d845"
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "current_revision": 2,
+      "next_revision": 3,
+      "predecessor_source": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-editorial-escalation/speaking-predecessors.jsonl",
+      "predecessor_source_sha256": "db9e362bae1c462ff568cd99edec0f9fb36dbb205a85b3806541bd6753385b04",
+      "predecessor_content_sha256": "b5198a5932884f1748b54d5bb49075798daa8c22a328efb7ecc0eeecb4e00624"
+    },
+    {
+      "asset_id": "a-000503-introduction-001",
+      "current_revision": 1,
+      "next_revision": 2,
+      "predecessor_source": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-introduction/assets-annotated.jsonl",
+      "predecessor_source_sha256": "bb70700b88c32c933fd8a9270dd2481bd7d0e961069fde9a49f03f56c3a7716c",
+      "predecessor_content_sha256": "e3157ef2ee02b8d572f318f8cacc34e007539898a8dedff47afe93b099299f4f"
+    }
+  ],
+  "report_sources": {
+    "speaking_review": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking-context-review/review.json",
+    "speaking_review_sha256": "795ac22fecc03d8634f137696dc4e5a8b1f10a1ca58233d27406101120693932",
+    "introduction_mechanical": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-introduction/mechanical-preflight.json",
+    "introduction_mechanical_sha256": "a4e85c601b91cdd27ee35e44ac513be08b090dc734ae7af78ea6856518c9fe97"
+  },
+  "lexical_objective": "s000325 actualization of intended results; p000641 for community goals/introduction garden and p000642 for completed/pending personal results. No target-use changes. Source dictionary evidence supports lexical gloss only, not authored scenarios or these grammatical interpretations.",
+  "findings": [
+    {
+      "id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "asset_id": "a-000503-speaking-001",
+      "severity": "major",
+      "adjudication": "valid",
+      "decision": "Add seven exact occurrence overrides: five 再|说, one 再|说说 and one 再|说明. Preserve learner strings and existing contextual 再/说/说说/说明 scaffolds.",
+      "recurrence": "Earlier contextual repair added local support for 每人/每月/有帮助 but no sequence boundary overrides. Existing 再/说说/说明 glosses do not displace a longer recognized 再说 token. Metadata completeness therefore left a wrong entry binding, with real intra-word boundary errors for 说说 and 说明."
+    },
+    {
+      "id": "SP325-001-POSSESSIVE-HUA",
+      "asset_id": "a-000503-speaking-001",
+      "severity": "major",
+      "adjudication": "valid",
+      "decision": "Override only instructions.zh occurrence 1 of 你的话 as 你|的|话. Retain existing possessive 的 and words/wording 话 glosses and g-possessive-de support.",
+      "recurrence": "The previous local 话 gloss supplied the right meaning but no boundary forcing it to be selected; recognized 的话/e000553 remained. A coverage check cannot decide possession versus a conditional suffix from entry existence."
+    },
+    {
+      "id": "SP325-002-SEQUENCE-BOUNDARIES",
+      "asset_id": "a-000503-speaking-002",
+      "severity": "major",
+      "adjudication": "valid",
+      "decision": "Add six exact occurrence overrides: five 再|说 and one 再|说说. Preserve all five previous personal-plan and birthday-cake overrides unchanged.",
+      "recurrence": "Prior exact fixes for 三个个人计划 and 做生日蛋糕 resolved different collisions; none addressed sequencing. Locally supplied 再 and 说说 glosses alone did not alter selected 再说/e002824 boundaries."
+    },
+    {
+      "id": "SP325-002-BENEFACTIVE-LABEL",
+      "asset_id": "a-000503-speaking-002",
+      "severity": "minor",
+      "adjudication": "valid",
+      "field_path": [
+        "payload",
+        "difficulty_constraints",
+        "grammar_support_en",
+        4
+      ],
+      "before": "Everyday double-object meaning with 给: 给妈妈做… means make something for mother.",
+      "after": "Beneficiary phrase before the verb: 给 + beneficiary + 做 means make something for that person; 给妈妈做… means make something for mother.",
+      "decision": "Only this English grammar-support string changes. 给妈妈 precedes 做 and marks the beneficiary; 蛋糕 is the object of 做. Two postverbal objects are absent. Keep the incomplete example and all model-visibility controls. Existing grammar_exceptions already correctly call this a beneficiary construction.",
+      "recurrence": "The previous repair corrected lexical cake-making boundaries; the inaccurate grammar label was outside a mechanical token/gloss coverage check."
+    },
+    {
+      "id": "INTRO325-001-POLITE-REQUEST",
+      "asset_id": "a-000503-introduction-001",
+      "severity": "major",
+      "adjudication": "valid_unresolved_support_blocker",
+      "decision": "Override instructions.zh occurrence 1 of 请看 as 请|看. Existing 请 gloss explicitly marks a polite reading instruction; existing 看 gloss means read/look at the displayed text. No new learner wording or dictionary-gloss selection is needed.",
+      "recurrence": "This is the introduction’s first repair, not another failed introduction repair cycle. Draft longest-match candidate 请看 had no selected local whole-form gloss; the existing component glosses could not support the combined token. Mechanical preflight correctly reported unresolved field gloss and pending candidate selection."
+    }
+  ],
+  "exact_occurrence_decisions": [
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "请用实现讨论每张卡片的目标，再说一个理由。用你的话回答。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 14,
+      "utf16_end": 16,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 14,
+          "end": 16
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "text": "每张卡片，请用实现说明我们能达到什么目标，再说一个资源或行动。以我们开头。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 21,
+      "utf16_end": 23,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 21,
+          "end": 23
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "opening",
+        "zh"
+      ],
+      "text": "我们一起为社区做点事。我先说一个目标和资源。你说说我们能做到什么，再说一个理由。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 33,
+      "utf16_end": 35,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 33,
+          "end": 35
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "opportunities",
+        0,
+        "zh"
+      ],
+      "text": "卡片1：目标：帮助10位老人学用手机。资源：5位成员，每人能教2位老人。请用实现说说我们能达到什么目标，再说说成员能做什么。",
+      "surface": "再说说",
+      "occurrence": 1,
+      "utf16_start": 52,
+      "utf16_end": 55,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 52,
+          "end": 54
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "start": 54,
+          "end": 55
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说说. This occurrence does not mean say again, postpone discussion, or moreover. Preserve 说说 as the already scaffolded softened request."
+    },
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "opportunities",
+        1,
+        "zh"
+      ],
+      "text": "卡片2：目标：收集30本儿童书。资源：10户家庭，每户愿意送3本书。请用实现说说我们能达到什么目标，再说明数量为什么够。",
+      "surface": "再说明",
+      "occurrence": 1,
+      "utf16_start": 50,
+      "utf16_end": 53,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 50,
+          "end": 52
+        },
+        {
+          "surface": "明",
+          "entry_id": "e001312",
+          "start": 52,
+          "end": 53
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说明"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说明. This occurrence does not mean say again, postpone discussion, or moreover. Preserve 说明 as the single verb explain; 明 is not a separate word here."
+    },
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "opportunities",
+        2,
+        "zh"
+      ],
+      "text": "卡片3：目标：每月办1次免费音乐活动。资源：有活动室，有3位会唱歌的成员。请用实现说说我们能达到什么目标，再说一个有帮助的资源。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 53,
+      "utf16_end": 55,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 53,
+          "end": 55
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "avoidance_redirection",
+        "zh"
+      ],
+      "text": "你说明了行动。现在请用实现，以我们开头，说说这张卡片的目标，再说一个理由。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 30,
+      "utf16_end": 32,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 30,
+          "end": 32
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "finding_id": "SP325-002-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "请以愿望、目标或梦想开头，用实现说明情况，再说一个事实。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 21,
+      "utf16_end": 23,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 21,
+          "end": 23
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "finding_id": "SP325-002-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "text": "请用实现说明每个愿望、目标或梦想现在的情况。以愿望、目标或梦想开头，再说一个卡片里的事实。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 34,
+      "utf16_end": 36,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 34,
+          "end": 36
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "finding_id": "SP325-002-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "opportunities",
+        0,
+        "zh"
+      ],
+      "text": "卡片1：愿望：给妈妈做生日蛋糕。事实：昨天是妈妈的生日，你做了蛋糕。请以这个愿望开头，用实现说说现在的情况，再说一个事实。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 54,
+      "utf16_end": 56,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 54,
+          "end": 56
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "finding_id": "SP325-002-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "opportunities",
+        1,
+        "zh"
+      ],
+      "text": "卡片2：目标：独自去外地旅行。事实：你买了票，下个月出发。请以这个目标开头，用实现说说现在的情况，再说说还要做什么。",
+      "surface": "再说说",
+      "occurrence": 1,
+      "utf16_start": 49,
+      "utf16_end": 52,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 49,
+          "end": 51
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "start": 51,
+          "end": 52
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说说. This occurrence does not mean say again, postpone discussion, or moreover. Preserve 说说 as the already scaffolded softened request."
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "finding_id": "SP325-002-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "opportunities",
+        2,
+        "zh"
+      ],
+      "text": "卡片3：梦想：举办个人画展。事实：画展今天开门了，你的画都在里面。请以这个梦想开头，用实现说说现在的情况，再说一个事实。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 53,
+      "utf16_end": 55,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 53,
+          "end": 55
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "finding_id": "SP325-002-SEQUENCE-BOUNDARIES",
+      "field_path": [
+        "payload",
+        "avoidance_redirection",
+        "zh"
+      ],
+      "text": "你说了你做的事。现在请以这张卡片的愿望、目标或梦想开头，用实现说明情况，再说一个事实作为理由。",
+      "surface": "再说",
+      "occurrence": 1,
+      "utf16_start": 36,
+      "utf16_end": 38,
+      "before_tokens": [
+        {
+          "surface": "再说",
+          "entry_id": "e002824",
+          "start": 36,
+          "end": 38
+        }
+      ],
+      "selected_pieces": [
+        "再",
+        "说"
+      ],
+      "reason": "The prompt first asks for the target claim and then a supporting reason, fact or action. 再 is the sequencing adverb then/next; the following predicate is 说. This occurrence does not mean say again, postpone discussion, or moreover."
+    },
+    {
+      "asset_id": "a-000503-speaking-001",
+      "finding_id": "SP325-001-POSSESSIVE-HUA",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "请用实现讨论每张卡片的目标，再说一个理由。用你的话回答。",
+      "surface": "你的话",
+      "occurrence": 1,
+      "utf16_start": 22,
+      "utf16_end": 25,
+      "before_tokens": [
+        {
+          "surface": "你",
+          "entry_id": "e000002",
+          "start": 22,
+          "end": 23
+        },
+        {
+          "surface": "的话",
+          "entry_id": "e000553",
+          "start": 23,
+          "end": 25
+        }
+      ],
+      "selected_pieces": [
+        "你",
+        "的",
+        "话"
+      ],
+      "reason": "用你的话回答 asks for an answer in the learner’s own words. 你 is the possessor, 的 links it to the noun 话 (words/wording); there is no conditional proposition or conditional 的话 suffix."
+    },
+    {
+      "asset_id": "a-000503-introduction-001",
+      "finding_id": "INTRO325-001-POLITE-REQUEST",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "请看词义和例句。",
+      "surface": "请看",
+      "occurrence": 1,
+      "utf16_start": 0,
+      "utf16_end": 2,
+      "before_tokens": [
+        {
+          "surface": "请看",
+          "entry_id": null,
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "selected_pieces": [
+        "请",
+        "看"
+      ],
+      "reason": "请看词义和例句 is an ordinary polite instruction to read/look at the displayed meaning and example. 请 marks the polite request and 看 is its verb. The existing separate contextual glosses scaffold this construction; a retrieved dictionary 请看 candidate does not require treating it as an indivisible lexical unit here."
+    }
+  ],
+  "expected_post_annotation_bindings": {
+    "再": "e000127; then/next in the requested sequence",
+    "说": "e000025; say/tell",
+    "说说": "asset-local glossed softened request; no entry ID invented",
+    "说明": "e000592; explain/describe",
+    "你": "e000002; possessor",
+    "的": "e000005; possessive linker in 你的话",
+    "话": "e000250; words/wording",
+    "请": "e000175; polite request",
+    "看": "e000068; read/look at displayed text"
+  },
+  "shared_tool_assessment": {
+    "demonstrated_shared_tool_defect": false,
+    "evidence": "Read-only inspection of immutable tools/annotate.py shows longest-match candidates from lexicon/local glosses/dictionary; explicit occurrence overrides force boundaries. Draft token status explicitly requires contextual review. The observed selections are provisional behavior, not evidence that an applicable override was ignored or a promised contextual adjudication failed. Mechanical completeness is explicitly not linguistic approval.",
+    "proposal_only": "For review procedure, inspect selected lexical units in all actual learner fields after each repair, including multiword overlap. If automated diagnostics are later expanded, use context-sensitive review flags rather than blanket splitting 再说/的话/请看. Such optional coverage expansion is not a demonstrated defect fix.",
+    "regression_guidance": [
+      "Coordinator should confirm these exact 15 decisions after annotation: no e002824 spans across the 13 selected sequences; 说明 and 说说 remain intact.",
+      "Confirm instructions 你的话 binds 你|的|话, with no e000553 at that occurrence.",
+      "Confirm introduction instructions 请看 binds 请|看 and has no UNRESOLVED support.",
+      "Retain valid earlier 三个个人计划 and 做生日蛋糕 overrides and all other token decisions; genuine lexical 再说 or conditional 的话 elsewhere must not be globally split."
+    ],
+    "shared_tool_changes": []
+  },
+  "checks": {
+    "all_24_envelope_hashes_matched": true,
+    "all_predecessor_file_and_content_hashes_matched": true,
+    "exact_allocation_and_successor_revisions": true,
+    "exact_override_occurrences_and_nonoverlap": true,
+    "new_override_count": 15,
+    "new_overrides_per_asset": [
+      8,
+      6,
+      1
+    ],
+    "previous_five_speaking002_overrides_preserved": true,
+    "all_Chinese_learner_strings_preserved": true,
+    "all_other_payload_fields_preserved_except_one_named_English_label": true,
+    "all_author_support_glosses_preserved": true,
+    "all_target_family_pattern_IDs_and_grammar_fields_preserved": true,
+    "bilingual_structure_and_three_opportunities_per_speaking_asset": true,
+    "introduction_example_text_alignment": true,
+    "canonical_text_Han_counts": {
+      "a-000503-speaking-001": 0,
+      "a-000503-speaking-002": 0,
+      "a-000503-introduction-001": 15
+    },
+    "evidence_quotes": "Not applicable: these speaking/introduction assets have no receptive questions or evidence_quote fields; source_refs unchanged.",
+    "annotation_and_global_validator": "Not invoked; coordinator must regenerate tokens, field annotations, support inventories and derived measurements.",
+    "schema_scope": "Semantic author records intentionally omit coordinator-derived fields required in the assembled schema; no full assembled-schema pass claimed."
+  },
+  "scope_limits": [
+    "Author adjudication and repair, not independent review or acceptance of the new revisions.",
+    "No human approval, audio, publication, extra asset IDs or shared-file edits.",
+    "Speaking003 excluded and untouched."
+  ],
+  "unresolved_issues": []
+}

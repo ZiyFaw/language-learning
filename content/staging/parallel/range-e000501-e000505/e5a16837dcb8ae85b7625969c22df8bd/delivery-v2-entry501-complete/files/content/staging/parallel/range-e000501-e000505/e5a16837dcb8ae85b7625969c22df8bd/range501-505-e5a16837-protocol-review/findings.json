@@ -1,0 +1,46 @@
+{
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-protocol",
+  "model": null,
+  "model_note": "Actual model not exposed to this worker; assignment requests gpt-6.1-terra/high, which is not evidence of actual model.",
+  "findings": [
+    {
+      "id": "PATH-001",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000501",
+        "e000502",
+        "e000503",
+        "e000504",
+        "e000505"
+      ],
+      "status": "verified for newly generated legacy review evidence",
+      "evidence": [
+        "tools/production_packets.py:143-145 restricts job_id to a single simple name; :119-130 accepts only staging/<job>/<file>; :193-205 pins that original path; :218-225 requires that exact Phase A assignment path; :264-269 records those original pins in Phase B.",
+        "production/parallel/delivery.py:89-112 restricts new payloads to the owned run prefix unless byte-identical pinned dependencies in the frozen repository; :144-145 maps embedded content-root paths under content/; :401-426 binds reviewer assignment, blind packet, answers and reveal through those paths.",
+        "production/parallel/README.md:85 describes disposable aggregate validation and copying evidence at original relative paths; FORMAT.md:3,17 require original repository paths and exact review evidence; it does not document a path translation that solves this conflict.",
+        "regression.log shows actual prepare and reveal in a disposable overlay, rejection at the exact original new path, and a generic embedded-input binding failure for a nested owned copy. The latter is a proxy for the same embedded path resolution used by receptive review; no full accepted-review package was constructed."
+      ],
+      "next_action": "Integration owner to approve and implement a coherent versioned path solution before generating deliverable review evidence; see proposal.md. Do not relabel paths or pin new files as frozen dependencies."
+    },
+    {
+      "id": "IDENTITY-001",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000501",
+        "e000502",
+        "e000503",
+        "e000504",
+        "e000505"
+      ],
+      "status": "verified for a package with distinct author workers",
+      "evidence": [
+        "production/parallel/delivery.schema.json:39-42 defines one author_identity string; frozen_author_assignments is an array at :345-347.",
+        "production/parallel/delivery.py:153-158 requires every author envelope identity to equal that single string; :241-243 associates assets with allocated jobs; :173-175, :288-291, :395 checks independence against package-level identity.",
+        "regression.log verifies a valid baseline and that either honest choice of manifest identity rejects the other frozen assignment. The two-author fixture uses synthetic IDs and does not claim actual authoring or construct a full authored package."
+      ],
+      "next_action": "Integration owner to establish a supported multi-author lifecycle or approve a versioned per-asset author binding and reviewer independence design; do not relabel workers. See proposal.md."
+    }
+  ],
+  "workflow_conclusion": "Disposable overlays are documented for aggregate validation and can run unchanged packet helpers; exact original paths still conflict with the new-output owned-prefix rule. Immutable preexisting dependencies are an explicit exception, not a way to introduce new review files. No documented compliant workaround for these newly generated artifacts or a multi-author package was established.",
+  "checks": "All assignment input hashes verified; deterministic regression ran successfully under requested interpreter. No remote mutations or ledger changes."
+}

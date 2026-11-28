@@ -1,0 +1,84 @@
+{
+  "job_id": "V2-REVIEW-s000485-REC-R2-26f023aa",
+  "worker_identity": "v2-review-s000485-rec-r2-26f023aa-sol-high",
+  "blind_input_sha256": "0499da03566c8862686829f765c5f86bd68d9bf9f97e270d0c51c7270e852584",
+  "assets": [
+    {
+      "asset_id": "a-000511-listening-001",
+      "input_revision": 2,
+      "input_content_sha256": "304e8a0c45f2bd987ffa7f2748c4ec5450a8786493ceea15e1840f9b6f149194",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The visitor explicitly says 我今天借了书, meaning that they borrowed a book today. The umbrella belongs to the visitor and the worker offers the bag afterward."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "The visitor says it is raining outside and their umbrella is too small; the worker then asks them to wait and offers a bag to keep the borrowed book dry."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "The worker explicitly says 袋子不用还, so the bag does not need to be returned."
+        }
+      ],
+      "concerns": [
+        {
+          "severity": "minor",
+          "field": "text / turns[3].text",
+          "evidence": "下次从大门进来就可以。",
+          "explanation": "The main-door instruction appears without any earlier mention of an entrance problem or another route. It does not make any answer ambiguous, but the final sentence has no clear narrative motivation in the bag-and-rain exchange.",
+          "proposed_repair": "Remove the main-door sentence or establish why the visitor needs entrance advice."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000511-reading-002",
+      "input_revision": 2,
+      "input_content_sha256": "0e54cc6aa34778aef963502a929c4d109e33c87919ba45c05eff499262816fe5",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "The passage states 邻居送来的书都放在这里: the items the neighbors brought are books. Cooking and flower growing describe the books’ topics."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "The organizer explicitly puts 做饭的 on the left, with flower-growing books on the right. In this context 做饭的 refers to books about cooking."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "The passage says newcomers can use the signs to find what they need without leafing through the books one by one; the signs therefore help them find items."
+        }
+      ],
+      "concerns": []
+    },
+    {
+      "asset_id": "a-000511-reading-003",
+      "input_revision": 2,
+      "input_content_sha256": "42b09a160dff0e4a04925ca231e6b757e76f10fa1a41a69c790d8651615e372e",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "The opening sentence says Mom takes the narrator to buy 书 for Grandpa; they choose one of two books about flowers."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "The passage says Grandpa likes flowers but his eyesight is not very good, immediately explaining why Mom chooses the book with larger characters."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "The last sentence explicitly says 周日一起送到他家, so they will take the gift to Grandpa’s home on Sunday."
+        }
+      ],
+      "concerns": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "job_id": "V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394",
+  "reviewer_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394",
+  "actual_agent_name": "/root/v2_review_507_406_speak_intro_5dbb0394",
+  "reviewer_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+  "assignment_sha256": "046d91d1a711e09122f20f9d74ec45d8bc5157435ddef7fd5c5f557d87477cdb",
+  "inputs_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/inputs.json",
+  "inputs_sha256": "59e8376c594ab49d0bd10e0cb5b53c077e495b96f8c5ab5b099ac3cf3f0c7a0e",
+  "state": "independent_review_complete",
+  "decision": "accepted_draft",
+  "produced_ids": [
+    "a-000507-speaking-004",
+    "a-000507-speaking-005",
+    "a-000507-speaking-006",
+    "a-000507-introduction-002"
+  ],
+  "review_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/review.json",
+  "review_sha256": "74c2e1967bd24cdbd1afd0244b1f49094cc499db47fc73e4d28493da2958a213",
+  "output_hashes": {
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/review.json": "74c2e1967bd24cdbd1afd0244b1f49094cc499db47fc73e4d28493da2958a213"
+  },
+  "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+  "source_sha256": "8ed912ed4ff4a9b5838b981372c311fb5f1a3b21eb81ced29ed80b3cece5a102",
+  "asset_decisions": [
+    {
+      "asset_id": "a-000507-speaking-004",
+      "revision": 1,
+      "content_sha256": "3ec6ac35f49fcb51caebde7cbb9d8f42e2822c032e3a1d1071ec6ff9c273af03",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000507-speaking-005",
+      "revision": 1,
+      "content_sha256": "8ceed22edbdfa2646f6745541768fc513c30ff22cd9c2ec3c1e4e5f0bf3aefd2",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000507-speaking-006",
+      "revision": 1,
+      "content_sha256": "521c19a42d2622d6541ecc939a41d9c270db09a531e1e80b08cfce490ec31041",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000507-introduction-002",
+      "revision": 1,
+      "content_sha256": "96f4ef122586584d29e86bd803b82ab5a1edd9863c9bf28ef17f9502fd4426f1",
+      "decision": "accepted_draft"
+    }
+  ],
+  "checks": {
+    "scope_exactly_four_allocated_assets": true,
+    "frozen_and_nested_pins_verified": true,
+    "all_semantic_fields_and_chinese_annotations_reviewed": true,
+    "all_non_target_supports_checked": true,
+    "p000805_scoped_to_frozen_actions": true,
+    "bilingual_card_facts_and_freshness_checked": true,
+    "hidden_models_assisted_corrections_application_counts_checked": true,
+    "introduction_text_example_pinyin_exposure_checked": true,
+    "actual_crossmodal_family_plots_checked": true,
+    "blocking_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 1
+  },
+  "unresolved_issues": [
+    {
+      "id": "S005-MINOR-01",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000507-speaking-005"
+      ],
+      "evidence": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl; The final segmentation note requests 看 | 不 | 到 at the three named fields and 还 | 没 | 到 in opportunity 3. Actual annotations retain 看不到 as one explicitly glossed local potential expression and 还没 | 到 as the not-yet chunk. Both actual readings and English contextual supports are correct; no wrong dictionary sense or changed assessed meaning results.",
+      "next_action": "At a future editorial revision, align the note with the intentionally supported phrase chunks, or apply the requested occurrence-scoped splits consistently. This is optional consistency cleanup; any content change needs a new content hash and review."
+    }
+  ],
+  "next_action": "Lead may record acceptance of these four exact revisions and hashes. S005 has optional nonblocking note/annotation cleanup; any changed content requires a new hash and review. Continue only the authorized current noun round; no human approval, publication or reserve readiness is implied.",
+  "human_approved": false,
+  "publication": false
+}

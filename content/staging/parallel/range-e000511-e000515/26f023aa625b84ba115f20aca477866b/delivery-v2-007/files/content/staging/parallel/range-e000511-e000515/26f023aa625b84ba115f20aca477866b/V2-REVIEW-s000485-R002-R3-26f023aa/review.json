@@ -1,0 +1,216 @@
+{
+  "job_id": "V2-REVIEW-s000485-R002-R3-26f023aa",
+  "reviewer_identity": "v2-review-s000485-r002-r3-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/assignment.json",
+  "assignment_sha256": "5bc9eef438b3debbb51a61567b7059439c260976e230ef337266daece876f96d",
+  "phase_A_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/answers_A.json",
+  "phase_A_sha256": "fa3dcf2c8157a033935a06c712073f9b6cd54f50fd1b51e7f07ed5fae307ff15",
+  "phase_A_unchanged": true,
+  "keys_B_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/keys_B.json",
+  "keys_B_sha256": "775271f181caa8e4805ee8cd82ee0e7b05679cff7c71cd336a47f2d4efbc1e25",
+  "phase_B_assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-assignment.json",
+  "phase_B_assignment_sha256": "e52982cb624952042f1c9142c1c2d473a3cc205bba2986c744b1d46718b5a185",
+  "phase_B_input_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-inputs.json",
+  "phase_B_input_sha256": "23af3714ef9f7df6fe18cd3be5d38dc06569fbcbb47d260868121c851b8dc0bd",
+  "phase": "B",
+  "decision": "accepted_draft",
+  "method": "Fresh independent blind solve of the single revision-3 reading asset and its three questions, persisted before reveal; then keyed full-source review, semantic/gloss/annotation audit and pinned revision-2 comparison. The current decision is an independent draft-model judgment.",
+  "review_status": {
+    "model_review": "draft_model_review",
+    "human_review": "pending",
+    "publication": "draft",
+    "audio": "not produced or reviewed"
+  },
+  "assets": [
+    {
+      "asset_id": "a-000511-reading-002",
+      "revision": 3,
+      "input_revision": 3,
+      "input_content_sha256": "eb9740cdee7dd117736eb8944c93990d15f6b63820eb172070419deccc7dbdcd",
+      "decision": "accepted_draft",
+      "findings": [
+        {
+          "id": "R3-R002-donate-precision",
+          "severity": "minor",
+          "field": "payload.questions[0].prompt.en; payload.questions[0].explanation.en; payload.author_support_glosses[surface=送来]; glossed_exceptions[surface=送来]; corresponding field annotations",
+          "explanation": "The English donate/donated and the editorial gloss bring; donate here are slightly more specific than 送来, which establishes bringing or sending something here without itself requiring ownership transfer. Donation is a plausible contextual interpretation of the community sharing shelf. This does not alter the object, create answer ambiguity, disclose books, or invalidate any key. Retained from the independent blind observation as optional wording cleanup, not a required repair.",
+          "proposed_repair": "Optionally use What did the neighbors bring?, The items the neighbors brought are on the shelf, and bring/send here for the 送来 gloss, keeping the Chinese and all keys unchanged. Regenerate derived annotations if an author chooses that editorial revision."
+        }
+      ],
+      "key_comparison": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "independent_answer": "C",
+            "revealed_answer": "C",
+            "match": true,
+            "independent_reasoning": "邻居送来的书都放在这里 directly identifies the objects brought by the neighbors as 书 (books). 做饭的 and 养花的 subsequently describe subjects of those books; neither food nor flowers is said to have been brought. C is the unique best answer.",
+            "evidence_quote": "邻居送来的书都放在这里。",
+            "evidence_span": {
+              "start": 11,
+              "end": 23
+            }
+          },
+          {
+            "question_id": "q2",
+            "independent_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "independent_reasoning": "The narrator explicitly says 做饭的放左边，养花的放右边: the cooking-related books go on the left, while the flower-growing books go on the right. Thus the cooking section is on the left, A; the floor is never mentioned.",
+            "evidence_quote": "做饭的放左边",
+            "evidence_span": {
+              "start": 30,
+              "end": 36
+            }
+          },
+          {
+            "question_id": "q3",
+            "independent_answer": "A",
+            "revealed_answer": "A",
+            "match": true,
+            "independent_reasoning": "Each side has a little sign, and 新来的人可以按牌子找，不用一本一本地翻 explains its purpose: newcomers can use the signs to locate the desired items instead of looking through them one at a time. This supports A. The passage gives no opening hours or list of neighbors.",
+            "evidence_quote": "新来的人可以按牌子找",
+            "evidence_span": {
+              "start": 52,
+              "end": 62
+            }
+          }
+        ],
+        "matches": 3,
+        "mismatches": 0
+      },
+      "repair_ancestry": [
+        {
+          "predecessor_finding": "R2-R002-English-question-reveals-target",
+          "result": "resolved",
+          "evidence": "Revision 2 q2 prompt.en was Where are the books about cooking placed? Revision 3 is Where is the cooking section? The current pre-response q2 no longer names books."
+        },
+        {
+          "predecessor_finding": "B-R002-literal-classifier-de",
+          "result": "repair preserved",
+          "evidence": "The current text-scoped occurrence override and actual derived tokens retain 一|本|一|本|地|翻 at [65,71); 本[68,69) and 地[69,70) are separate, with no erroneous 本地=local reading."
+        }
+      ],
+      "reviewed_scope": {
+        "full_source": {
+          "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/assembled/assets.jsonl",
+          "sha256": "d8a67e3402da6f0a3b81bb2f4fec141aceada82d83455093301a059f214a51d9"
+        },
+        "author_support_glosses_count": 80,
+        "grammar_exceptions_count": 4,
+        "annotation_overrides_count": 1,
+        "learner_field_annotations_count": 17,
+        "canonical_token_count": 60,
+        "learner_field_token_count": 72,
+        "declared_pattern_ids": [
+          "p000961"
+        ],
+        "han_characters": 74,
+        "estimated_seconds": null,
+        "semantic_fields": "All Chinese/English instructions, scenario, three prompts, nine options, three post-response explanations, canonical text, all 80 actual author_support_glosses, four grammar explanations, segmentation note, and occurrence override were reviewed from the full pinned source."
+      },
+      "linguistic_observation": "The community shelf, neighbor-supplied books, topic sorting, signs for newcomers, and take/read/return sequence are coherent. 做饭的 and 养花的 naturally recover the previously established books by subject; the omitted-head scaffold supports this. English cooking section refers to the corresponding shelf category and asks for the same left-side location as 做饭的放在哪里, without introducing the earlier explicit object-name clue. q3 items/东西 preserves its generic referent. All answers and evidence are uniquely supported.",
+      "target_dependence": "q1 is the designated target-meaning item: the explicit evidence 邻居送来的书 identifies readable books in the frozen s000485 sense. q2 and q3 are correctly marked target_dependent=false. Neither of those questions nor their pre-response options names books; the scenario and local support inventory also do not translate standalone target 书. The normal bilingual q1 answer choices include Books/书 as a response candidate. Passage-internal reading, flipping, and bound-item cues provide contextual inference, so this is a scaffolded contextual recognition item, not an isolated demonstration of unassisted lexical mastery. The specific cross-question disclosure found in revision 2 is absent.",
+      "scaffold_and_reading_review": "All 80 exact support entries were inspected, including 送来=bring; donate here, 本=counting unit for a bound item, 地=manner linker, 翻=flip through, 读=read, 送回来=bring back, and the contextual sign/shelf/topic glosses. Non-target learner words are supported directly or compositionally; 哪里 is supported within the contiguous 在哪里=where phrase even though the automatic field segmentation is 放在|哪里. Foundation membership was not treated as proof of learner mastery. Grammar scaffolds explain classifier grammar, omitted heads, repeated numeral/classifier plus 地, verb+完, modal/location and direction constructions. 本 here is ben3 and manner 地 is de; the target citation is shū/shu1 from frozen pr000247. No acoustic or connected-speech claim is made. Embedded dictionary candidates were inspected as evidence candidates rather than selected meanings; the selected senses fit these occurrences."
+    }
+  ],
+  "phase_A_concerns_resolution": [
+    {
+      "id": "A-bilingual-q1-verb",
+      "result": "retained as minor optional editorial wording, R3-R002-donate-precision; does not require changes for draft acceptance"
+    },
+    {
+      "scope": "ambiguity, narrative, cross-question leakage",
+      "result": "Blind observations remain supported after full source and key reveal. No answer mismatch or new required repair found."
+    }
+  ],
+  "family_review": {
+    "receptive_source_comparison": "Compared current topic-sorting community-shelf passage against all six actual predecessor receptive texts and the repaired borrowed-book/rain and large-print-gift texts. The current story has different actions and causal structure from rain protection, a shop pickup mix-up, power-outage reading, a light train-travel book, and an eyesight-driven gift choice. Its unchanged family identity is justified by preserved story content, not merely the ID.",
+    "cross_modal_plan_comparison": "The pinned speaking plan includes shelf placements, repair needs, and reader recommendations; writing includes moving/donating, a birthday gift, and learning a skill. Generic shelf or donation themes overlap, but the current topical labels/newcomer-finding task is materially distinct in causal goal and assessed details.",
+    "limit": "Productive/introduction authored sources were not supplied or inspected in this focused review. Source-level family acceptance across all 15 modality subsets and reserve readiness remain coordinator scope; this report accepts only the exact reviewed asset as a draft."
+  },
+  "checks": {
+    "keys_equal_full_source": true,
+    "independent_answers": "3/3 match revealed keys",
+    "narrow_diff": "Only learner-semantic change from revision 2 is payload.questions[1].prompt.en; other differences are revision and lineage metadata.",
+    "annotations": "All 60 canonical and 72 field token substring spans, ordering and uncovered Han gaps checked; all 17 annotated field texts match their source fields. Ten embedded lexical-candidate source-row hashes checked.",
+    "evidence": "All three stored evidence spans recover the exact unique quote.",
+    "phase_A_integrity": "answers_A.json SHA256 remains fa3dcf2c8157a033935a06c712073f9b6cd54f50fd1b51e7f07ed5fae307ff15.",
+    "limits": "Read-only targeted audits and JSON parsing; no corpus validator that writes canonical reports, no asset edits, no additional workers, no human/audio/publication approval."
+  },
+  "actual_inputs": [
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/assignment.json",
+      "sha256": "5bc9eef438b3debbb51a61567b7059439c260976e230ef337266daece876f96d",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/inputs.json",
+      "sha256": "09dfa029b11877c600116f0c85a4cbf753a9fdeee16bebc7463287f72941a0f5",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/answers_A.json",
+      "sha256": "fa3dcf2c8157a033935a06c712073f9b6cd54f50fd1b51e7f07ed5fae307ff15",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-assignment.json",
+      "sha256": "e52982cb624952042f1c9142c1c2d473a3cc205bba2986c744b1d46718b5a185",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-inputs.json",
+      "sha256": "23af3714ef9f7df6fe18cd3be5d38dc06569fbcbb47d260868121c851b8dc0bd",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/keys_B.json",
+      "sha256": "775271f181caa8e4805ee8cd82ee0e7b05679cff7c71cd336a47f2d4efbc1e25",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/report-header.json",
+      "sha256": "b9c15622bc64ad1c52168184679a515187f1eb99d23de21b044b7b6a466f9215",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/assembled/assets.jsonl",
+      "sha256": "d8a67e3402da6f0a3b81bb2f4fec141aceada82d83455093301a059f214a51d9",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000485.json",
+      "sha256": "6e52db2f641fba88255242fa7ee207f8d80ffe6d3496d14942d279b91bf2386b",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json",
+      "sha256": "fe879730877dae9150aa9e5bc91ec5e67c2e42607acd4f701ea47c92dc8244c5",
+      "scope": "review evidence as described in report"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/review.json",
+      "sha256": "a3110ac4e325266d5d325b2425fe10f690aa9a548d1e63c89192f018898a2233",
+      "scope": "prior review metadata, findings and reading-002 decision for ancestry; no prior verdict copied as the current decision"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+      "sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f",
+      "scope": "actual text/family IDs of contained receptive records for family comparison; revision-2 reading-002 also compared recursively with current full record"
+    },
+    {
+      "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+      "sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754",
+      "scope": "actual text/family IDs of contained receptive records for family comparison; revision-2 reading-002 also compared recursively with current full record"
+    },
+    {
+      "path": "content/production/author-policy-0.4.md",
+      "sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "scope": "review evidence as described in report"
+    }
+  ],
+  "approval_limits": "Draft model review only for a-000511-reading-002 revision 3, input_content_sha256 eb9740cdee7dd117736eb8944c93990d15f6b63820eb172070419deccc7dbdcd. Human review, publication authorization, audio review and complete authored cross-modal release checks are not granted."
+}

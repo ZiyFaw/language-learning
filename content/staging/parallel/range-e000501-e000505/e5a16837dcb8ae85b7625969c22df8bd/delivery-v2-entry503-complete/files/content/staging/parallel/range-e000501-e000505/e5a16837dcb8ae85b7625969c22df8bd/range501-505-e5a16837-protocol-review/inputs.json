@@ -1,0 +1,16 @@
+{
+  "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "assignment_id": "range-e000501-e000505",
+  "run_id": "e5a16837dcb8ae85b7625969c22df8bd",
+  "suspected_issues": [
+    {
+      "id": "PATH-001",
+      "evidence": "production/parallel/delivery.py owned_prefix restricts every new output to content/staging/parallel/<assignment>/<run>/, but tools/production_packets.py prepare requires simple job_id and write_set requires exactly staging/<job_id>/<file>; reveal requires this original path. User requires direct staging job shape where tool needs it. Check whether documented overlay procedure offers a compliant exact-original-path solution."
+    },
+    {
+      "id": "IDENTITY-001",
+      "evidence": "production/parallel/delivery.py requires all frozen_author_assignments worker_identity equal singular manifest author_identity. User requires fresh workers for unrelated bounded batches and actual author identities. Check multi-author representation and evidence-binding implications; do not relabel different workers as same actual identity."
+    }
+  ],
+  "task": "Independently verify or refute these suspected production blockers against pinned code, docs and tests. Create minimal deterministic regression cases using actual pinned functions in disposable temporary directories. Determine any documented safe compatible workflow; do not invent standard or relax checks. If blocked, produce isolated proposal and exact integration-owner next action, not modifications to shared validators. No lexical or lesson authorship."
+}

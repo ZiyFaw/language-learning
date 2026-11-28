@@ -1,0 +1,200 @@
+{
+  "job_id": "V2-REPAIR-506-SPEAK-R1-5dbb0394",
+  "batch_id": "V2-REPAIR-506-SPEAK-R1-5dbb0394",
+  "role": "semantic_repair",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000385.json": "16afe7e673d84132a0e239b719a1b0675594c74bdd37e494ca80dd47f6cf06ab",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000385.json": "ad6b87484269a3d1edf18e18a8e9dd61866e65a1a7c6eca48291e8948d738619",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-SPEAK-R1-5dbb0394/inputs.json": "729f1f231eeb6576a6b4eab096931d8cd7fc17ab0083476f363df5ec0ba18f8d",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl": "b809e946614f02325cecae7feab1269e2904ec151f797ab5b78e43ffeb6ba94b",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-SPEAK-INTRO-5dbb0394/review.json": "db51d08de33444775524e65f90c50fd5330391c9e8a0dfbe2df50de344d54443",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json": "f7e7a0a7c4393efa50d0bf1d7961f2b0813f2e61a1a94517958a470cc2fad37a"
+  },
+  "entry_ids": [
+    "e000506"
+  ],
+  "sense_ids": [
+    "s000385"
+  ],
+  "pronunciation_ids": [
+    "pr000197"
+  ],
+  "pattern_ids": [
+    "p000762"
+  ],
+  "allocated_asset_ids": [
+    "a-000506-speaking-002"
+  ],
+  "required_outputs": {
+    "assets.jsonl": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000385.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 48042,
+      "line_text": "控制 控制 [kong4 zhi4] /to control/",
+      "line_sha256_utf8_without_newline": "8df0098548675da22cdb80de4dd3982f29d6ba193b84f97de45e4bf17e98223b"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and data/lexicon.jsonl are scaffolded references only; use contextual support, not presumed learner mastery.",
+  "grammar_prerequisites": [
+    "g-svo",
+    "g-shi",
+    "g-time-before-verb",
+    "g-negation-bu",
+    "g-negation-mei",
+    "g-reason-yinwei",
+    "g-location-zai",
+    "g-possessive-de"
+  ],
+  "scaffold_rules": "Supply concise asset-local contextual glosses for unranked vocabulary. Include 短文 = short passage when used. Treat segmentation as context-specific; flag forced splits e.g. 我 + 去, 不 + 知道 and verb/number/classifier boundaries. Do not blanket-replace substrings. Canonical turns/evidence are mirrors and get no duplicate overrides. Every realized non-target word must be scaffolded or knowledge-checked; rank/foundation never proves mastery.",
+  "development_examples": [
+    {
+      "type": "speaking",
+      "text": "",
+      "instructions": {
+        "en": "Choose tasks you can do and explain one preference.",
+        "zh": "选你能做的事，说明一个选择。"
+      },
+      "payload": {
+        "scenario": {
+          "en": "Helping at a shared meal",
+          "zh": "一起准备吃饭"
+        },
+        "roles": [
+          {
+            "id": "tutor",
+            "role": "friend organizing a meal"
+          },
+          {
+            "id": "learner",
+            "role": "friend choosing tasks"
+          }
+        ],
+        "goal": {
+          "en": "Choose tasks you can do and explain one preference.",
+          "zh": "选你能做的事，说明一个选择。"
+        },
+        "opening": {
+          "en": "We need water, bowls, and a clean table. Tell me what you can do.",
+          "zh": "我们需要水、碗和干净的桌子。说说你能做什么。"
+        },
+        "opportunities": [
+          {
+            "en": "Choose one task you can do first.",
+            "zh": "先选一件你能做的事。"
+          },
+          {
+            "en": "The bowls are ready now. Tell me what you would like to do next.",
+            "zh": "碗准备好了。说说接下来你想做什么。"
+          },
+          {
+            "en": "We also need someone to buy water. Explain whether you can help.",
+            "zh": "还需要一个人买水。说说你能不能帮忙。"
+          }
+        ],
+        "acceptable_patterns": [
+          "我 + 能 / 想 + action"
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Using 他 to describe your own choice",
+            "correction": "Use 我 when the choice belongs to you as speaker."
+          }
+        ],
+        "avoidance_redirection": {
+          "en": "Return to this situation and refer explicitly to yourself with the target expression. Give a fresh idea in your own words.",
+          "zh": "回到这个情况，请用目标词说一个新的想法，用自己的话表达。"
+        },
+        "closing_strategy": "After the application confirms three independent successful uses, offer a brief positive close. The application owns opportunity counts, assessable limits, pauses and termination. Do not count correction repetition, repeated identical utterances or multiple target mentions in one turn as new successes. If the application pauses or ends earlier, preserve its state and close supportively.",
+        "difficulty_constraints": {
+          "mode": "scaffolded",
+          "support_policy": "Check each tutor turn against approved actual learner knowledge; gloss listed exceptions before asking. Keep corrective examples out of subsequent independent prompts.",
+          "register": "friendly peer interaction",
+          "approved_support_forms": [
+            "碗",
+            "干净",
+            "桌子",
+            "准备好",
+            "帮忙"
+          ],
+          "grammar_exceptions": []
+        }
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-negation-bu",
+        "g-reason-yinwei"
+      ]
+    },
+    {
+      "type": "introduction",
+      "text": "这是我的书，我想带回家。",
+      "instructions": {
+        "en": "Read the meaning and example. This introduction is practice support, not a test.",
+        "zh": "请看意思和例句。这个介绍是学习帮助，不是测试。"
+      },
+      "payload": {
+        "explanation_en": "Use 我 to refer to yourself as the speaker. It can mean I or me. For possession, this lesson uses 我的 plus a noun.",
+        "meaning_zh": "说话的人自己。",
+        "example": {
+          "zh": "这是我的书，我想带回家。",
+          "pinyin": "Zhè shì wǒ de shū, wǒ xiǎng dài huí jiā.",
+          "en": "This is my book; I want to take it home."
+        },
+        "usage_notes": [
+          "The person referred to by 我 changes when the speaker changes.",
+          "The same 我 form works as subject and object. Use 我的 for the possessive pattern taught here; do not omit 的 as a general rule."
+        ],
+        "pronunciation_notes": [
+          "Citation pinyin for 我 is available in the linked pronunciation record. Example pinyin is authored display guidance and requires review; connected speech and tone realization remain unverified without audio."
+        ]
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-shi",
+        "g-possessive-de"
+      ]
+    }
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-SPEAK-R1-5dbb0394/"
+  ],
+  "validation_commands": [
+    "Parse JSONL, exact allocated IDs/counts, bilingual field coverage, target use and task constraints. No annotation or global validators."
+  ],
+  "explicit_exclusions": [
+    "No other IDs or entries as assessed targets",
+    "No agents, Git writes, tokens, audio, publication, self-review or shared-file edits",
+    "Do not copy exemplar plots, distractors or keys",
+    "Do not edit assignment.json, inputs.json or any historical file"
+  ],
+  "handoff_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-SPEAK-R1-5dbb0394/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local issue ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "concrete action"
+  },
+  "task": "Same actual author bounded repair round1 of ONLY a-000506-speaking-002. Preserve current accepted speaking001/003 and introduction unchanged. Follow SP002-FRESHNESS-01: require each airport-card response to contain its current next action or event-linked reason, aligned in English and Chinese; supply hidden models that instantiate distinct propositions and enough local support, keeping the single-explicit-subject 自己 scope. Factual link to current card must be assessable; identical generic 我控制自己 cannot satisfy all cards. Retain application-owned counting/termination, no correction repetition as independent success, and no complete model before elicitation. Preserve old source/review/freeze/envelope bytes. Produce one raw successor revision2 in assets.jsonl with lineage.supersedes \"a-000506-speaking-002@1\", lineage.predecessor_source exactly as inputs (repository-relative content/...), predecessor_content_sha256 exact inputs hash, repair_job_id V2-REPAIR-506-SPEAK-R1-5dbb0394. Retain original lineage author metadata and record this repair assignment accurately. Rebuild changed semantic fields and fresh asset-local support; omit tokens/annotations/offsets/difficulty for coordinator recalculation. Do not self-review, spawn agents, access Git/secrets, alter shared files, publish or generate audio. Read complete inputs/frozen objective/contract as needed. Write a hash-bound handoff with exact changed fields and unresolved issues. Actual same original worker identity in envelope is intentional, not a new author attribution.",
+  "state": "frozen"
+}

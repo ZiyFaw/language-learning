@@ -1,0 +1,62 @@
+{
+  "job_id": "range501-505-e5a16837-protocol-review",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-protocol",
+  "actual_model": null,
+  "actual_model_explanation": "Actual model not exposed to this worker; assignment requests gpt-6.1-terra/high, which is not evidence of actual model.",
+  "state": "completed_with_blocking_findings",
+  "outputs": {
+    "findings.json": "ebef086d8de98412ba80e9b92c50ae5bd17ef08a418ca38e442130a4912263e9",
+    "regression.py": "ae15a00cbad7f5e12dab3b2673f48d3d0d38be97030955e44dde8b0c44d69348",
+    "regression.log": "060f597e135ff29c4eae35388f5d34877b95eb910e5c316dbed219b24b5da412",
+    "proposal.md": "178ea2a5f06768182414e57ba321684acb4597b67ca41ddc1d40591da641c3c0"
+  },
+  "checks": [
+    {
+      "command": "/tmp/mandarin-501-505-venv/bin/python staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-protocol-review/regression.py",
+      "result": "passed, exit 0",
+      "log": "regression.log"
+    },
+    {
+      "check": "all input_hashes in assignment.json",
+      "result": "matched"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "PATH-001",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000501",
+        "e000502",
+        "e000503",
+        "e000504",
+        "e000505"
+      ],
+      "evidence": [
+        "tools/production_packets.py:143-145 restricts job_id to a single simple name; :119-130 accepts only staging/<job>/<file>; :193-205 pins that original path; :218-225 requires that exact Phase A assignment path; :264-269 records those original pins in Phase B.",
+        "production/parallel/delivery.py:89-112 restricts new payloads to the owned run prefix unless byte-identical pinned dependencies in the frozen repository; :144-145 maps embedded content-root paths under content/; :401-426 binds reviewer assignment, blind packet, answers and reveal through those paths.",
+        "production/parallel/README.md:85 describes disposable aggregate validation and copying evidence at original relative paths; FORMAT.md:3,17 require original repository paths and exact review evidence; it does not document a path translation that solves this conflict.",
+        "regression.log shows actual prepare and reveal in a disposable overlay, rejection at the exact original new path, and a generic embedded-input binding failure for a nested owned copy. The latter is a proxy for the same embedded path resolution used by receptive review; no full accepted-review package was constructed."
+      ],
+      "next_action": "Integration owner to approve and implement a coherent versioned path solution before generating deliverable review evidence; see proposal.md. Do not relabel paths or pin new files as frozen dependencies."
+    },
+    {
+      "id": "IDENTITY-001",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000501",
+        "e000502",
+        "e000503",
+        "e000504",
+        "e000505"
+      ],
+      "evidence": [
+        "production/parallel/delivery.schema.json:39-42 defines one author_identity string; frozen_author_assignments is an array at :345-347.",
+        "production/parallel/delivery.py:153-158 requires every author envelope identity to equal that single string; :241-243 associates assets with allocated jobs; :173-175, :288-291, :395 checks independence against package-level identity.",
+        "regression.log verifies a valid baseline and that either honest choice of manifest identity rejects the other frozen assignment. The two-author fixture uses synthetic IDs and does not claim actual authoring or construct a full authored package."
+      ],
+      "next_action": "Integration owner to establish a supported multi-author lifecycle or approve a versioned per-asset author binding and reviewer independence design; do not relabel workers. See proposal.md."
+    }
+  ],
+  "scope": "No shared standards edits, content authorship, identity relabeling, agents, remote mutations, or ledger changes."
+}

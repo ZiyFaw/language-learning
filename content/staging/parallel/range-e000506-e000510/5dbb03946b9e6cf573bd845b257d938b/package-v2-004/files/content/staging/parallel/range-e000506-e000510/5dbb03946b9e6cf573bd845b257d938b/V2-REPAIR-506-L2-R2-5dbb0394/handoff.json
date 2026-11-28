@@ -1,0 +1,92 @@
+{
+  "job_id": "V2-REPAIR-506-L2-R2-5dbb0394",
+  "role": "semantic_repair",
+  "repair_round": 2,
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394",
+  "assigned_model": "gpt-6.1-sol",
+  "assigned_reasoning_effort": "high",
+  "actual_model_identifier": null,
+  "actual_model_visibility": "Runtime does not expose a verifiable provider model identifier; assigned envelope fields are recorded separately.",
+  "assignment_sha256": "953951f417284cbb3d40cba948a1ef57836c31cba35dbfa5a9de978db35f1b9a",
+  "inputs_sha256": "66a29385b4aa65194f87b8360fc7842a3f812af55cb43a77fcd96b2366535933",
+  "produced_ids": [
+    "a-000506-listening-002"
+  ],
+  "produced_revision": 3,
+  "output_hashes": {
+    "assets.jsonl": "0a68805caeefe528d3d01f13cfffd3b111dcf2ec9392a85a394a93f5c49046ca"
+  },
+  "records": [
+    {
+      "asset_id": "a-000506-listening-002",
+      "revision": 3,
+      "content_family_id": "f-000506-listening-002",
+      "pattern_ids": [
+        "p000762"
+      ],
+      "supersedes": "a-000506-listening-002@2",
+      "predecessor_source": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "predecessor_content_sha256": "eb2a9452066fbb9060d72e051e2b46454eb269894756eb17e69899e121e62cf3",
+      "current_raw_record_sha256": "0f8c29c0796934e0b230984aab7847ad1acab3840be5b9dedbe23e07233bc999",
+      "current_raw_content_sha256": "1be615f0ff404d0b2e8cd698762d291a22d8ba9509714ee413d6ffc99ce88b6f",
+      "addressed_finding_ids": [
+        "B-L2-01"
+      ],
+      "changes": [
+        {
+          "field": "payload.questions[2].options[2].text",
+          "before": {
+            "zh": "放水的柜子",
+            "en": "A cabinet with water on it"
+          },
+          "after": {
+            "zh": "柜子",
+            "en": "A cabinet"
+          }
+        },
+        {
+          "field": "payload.author_support_glosses",
+          "action": "Remove only the obsolete surface 放水的柜子 entry; retain 柜子 = cabinet; cupboard."
+        },
+        {
+          "field": "annotation_overrides",
+          "action": "Remove only the obsolete surface 放水的柜子 override; preserve all other overrides exactly."
+        }
+      ],
+      "family_impact": "No change to scene, events, target premise, question keys or evidence. Same board-game family."
+    }
+  ],
+  "checks": {
+    "scope": "Bounded author structural and exact-diff checks only; no self-review or acceptance.",
+    "all_input_pins_verified": true,
+    "exact_one_allocated_id_revision3": true,
+    "immediate_predecessor_delivery_content_hash_verified": true,
+    "semantic_diff_limited_to_required_option_and_obsolete_support_removals": true,
+    "all_other_semantics_preserved": true,
+    "canonical_turns_preserved": true,
+    "keys_and_evidence_preserved": true,
+    "three_unique_exact_evidence_quotes": true,
+    "ABC_keys_resolve": true,
+    "han_characters_author_count": 61,
+    "retained_scoped_override_count": 20,
+    "removed_obsolete_override_count": 1,
+    "derived_annotations_and_measurements_omitted": true,
+    "cabinet_gloss_retained": true,
+    "historical_author_and_prior_repair_attribution_preserved": true
+  },
+  "hash_definitions": {
+    "file_sha256": "SHA-256 of exact UTF-8 file bytes including final LF.",
+    "record_sha256": "SHA-256 of exact JSONL line without LF.",
+    "content_sha256": "delivery.py content_hash: drop top-level status/review_refs; JSON ensure_ascii=False, sort_keys=True, separators comma/colon; SHA-256 UTF-8."
+  },
+  "scope_note": "The assignment validation_commands entry retains previous-round six-ID/revision2 wording; the explicit frozen task and allocated IDs govern this one-ID revision3 repair. Optional B-L2-02 style remains unchanged as instructed.",
+  "review_ancestry": {
+    "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/review.json",
+    "sha256": "6137944607be6882179feec617f38692c334477434d947440f2160bc0c07cd21"
+  },
+  "review_status": "Pending focused nonblind correction recheck by current reviewer ancestry; no new blinded solve or approval claimed. Historical round1 provenance in the record is retained as history.",
+  "preservation": "Historical files, original outputs/reviews, assignments, inputs, lexical freeze, family plan and shared files were not modified.",
+  "unresolved_issues": [],
+  "next_step": "Coordinator regenerates derived annotations for this owned revision3 successor, binds assembled hashes, then obtains the focused nonblind B-L2-01 correction recheck against the current reviewer ancestry.",
+  "completed_at_utc": "2026-11-05T06:19:58.124920+00:00"
+}

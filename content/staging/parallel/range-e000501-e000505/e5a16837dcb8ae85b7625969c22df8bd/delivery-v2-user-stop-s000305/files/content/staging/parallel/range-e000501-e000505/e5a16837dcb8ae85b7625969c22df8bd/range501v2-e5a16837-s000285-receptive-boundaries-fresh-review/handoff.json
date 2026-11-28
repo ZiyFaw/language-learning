@@ -1,0 +1,160 @@
+{
+  "job_id": "range501v2-e5a16837-s000285-receptive-boundaries-fresh-review",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000285-receptive-boundaries-fresh-review",
+  "role": "independent_linguistic_review",
+  "requested_model": "gpt-6.1-sol",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-boundaries-fresh-review/assignment.json",
+  "assignment_sha256": "97f56e9dc6ff9c7d39455f0b0f2fe18fb91612f68bcc084dabd192be7330540e",
+  "phase_B_assignment_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-boundaries-fresh-review/phase-B-assignment.json",
+  "phase_B_assignment_sha256": "8fe86bcb30c3b939a47618d09f1ad23fc9a4add8fa49b6b8612e64f8a83b5bd1",
+  "phase_A_unchanged": true,
+  "phase_A_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-boundaries-fresh-review/answers_A.json",
+  "phase_A_sha256": "6855e3a8e9bb6d634cbb4a2bb28f03a7ba9123955716b8365749728eb3b9220c",
+  "keys_B_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-boundaries-fresh-review/keys_B.json",
+  "keys_B_sha256": "8c151f9f1d0aba282d71314ae2caa46a5f7fcb862cb46300ea755e0eb069c575",
+  "review_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-boundaries-fresh-review/review.json",
+  "review_sha256": "6addec9b528160dcda4fd586efed7c34fd9daa09b11d6145415c5ff4baf76e58",
+  "outputs": [
+    {
+      "path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-boundaries-fresh-review/review.json",
+      "sha256": "6addec9b528160dcda4fd586efed7c34fd9daa09b11d6145415c5ff4baf76e58"
+    }
+  ],
+  "decision": "changes_required",
+  "counts": {
+    "accepted_draft": 4,
+    "changes_required": 2,
+    "major_findings": 4,
+    "minor_findings": 1,
+    "blocking_findings": 0,
+    "overall_decision": "changes_required",
+    "remaining_issues": [
+      "L002: two contextual segmentation repairs, incorrect predecessor file SHA, and one incorrect override-context description.",
+      "R001: incorrect predecessor file SHA."
+    ],
+    "human_review": "pending",
+    "publication": "draft",
+    "audio": "not_produced"
+  },
+  "exact_asset_decisions": [
+    {
+      "asset_id": "a-000501-listening-001",
+      "revision": 2,
+      "input_content_sha256": "38d012c4fcd8522cb3cf3a1110cf1ec1160019bf87c89ce251b9feaa2e11cc81",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000501-listening-002",
+      "revision": 3,
+      "input_content_sha256": "b8d104f8a29d4b58f1dd938af9dfb9d9c74590ef6799651921156e267da3f229",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000501-listening-003",
+      "revision": 2,
+      "input_content_sha256": "5a5beef448209d9a6f5a99d79f2a04ee281b76c6d4894a5c33dbf246d8083fb0",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000501-reading-001",
+      "revision": 4,
+      "input_content_sha256": "b08cc713f0eb09c836355abd70480f842296e45eabb155ed149919f66a79c4da",
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000501-reading-002",
+      "revision": 2,
+      "input_content_sha256": "bc531f0bc9b4203b88d7561e82660397ae0c951567b817e84475cdcb582a8f5b",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000501-reading-003",
+      "revision": 2,
+      "input_content_sha256": "b7bc4cc988084ad1f8383e85191f6a045ff04114383b5c2a4152e9702c9d2d5d",
+      "decision": "accepted_draft"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "fresh-L002-negated-wish-binding",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-listening-002"
+      ],
+      "evidence": "field_annotations[path=payload.questions[0].options[0].text.zh].tokens[2]; field_annotations[path=payload.questions[0].explanation.zh].tokens[14]: In 他目前不想取得导游资格 and 不是说他不想取得..., 不想 is compositional 不 + 想 (does not want). Both occurrences are linked to e000876, whose dictionary candidate is 不想 [bu4 xiang3] /unexpectedly; to one's surprise/ (line 2525). That lexical item is not realized here. The option translation and explicit grammar scaffold correctly express a negated wish, so the entry binding contradicts the learner support and the intended distractor semantics.",
+      "next_action": "Add field-specific occurrence overrides for 不想 -> [不, 想] in q1 option A and q1 Chinese explanation. Rebind to e000011 and e000095; regenerate field annotations and derived supporting/required-known vocabulary without e000876. Preserve the correct bilingual wording and the non-answer-bearing wish scaffold."
+    },
+    {
+      "id": "fresh-L002-photograph-boundary",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-listening-002"
+      ],
+      "evidence": "field_annotations[path=payload.questions[1].options[2].text.zh].tokens: 拍照片 is segmented as 拍照/e004694 + 片/e001663. The actual phrase is 拍 (take) + 照片 (photograph). The current split cuts the noun 照片 and creates an unattached 片 linked to disk/sheet/piece/film senses; those are not the phrase's compositional units. This is a learner-visible option, so support/knowledge checks would use the wrong units.",
+      "next_action": "Add an exact field-specific override for q2 option C 拍照片 -> [拍, 照片], using e000758 and e000393. Reannotate offsets and derived vocabulary support; keep the Chinese option and English Take a photograph unchanged."
+    },
+    {
+      "id": "fresh-L002-predecessor-file-binding",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-listening-002"
+      ],
+      "evidence": "lineage.predecessor_source_sha256: The predecessor_source names content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-repair/assets-annotated.jsonl, but predecessor_source_sha256 is c8c63ca816725559842e9f74138ec768458ddeb94210fddf33c5e1ea0415ed9d, which belongs to the original receptive file. The named repair file actually hashes to ab714bde518205a72b8872b0eae834653aa63358fa89b2df4a7cd4fa83c9ca99. Thus the revision-3 immediate predecessor cannot be reproduced from the recorded file/hash pair.",
+      "next_action": "Correct the immediate predecessor file SHA to ab714bde518205a72b8872b0eae834653aa63358fa89b2df4a7cd4fa83c9ca99 for the existing repair-file path; retain the original author, semantic repair contributor, coordinator repair operator and historical ancestry. Bind any new annotation repair to the actual current exact predecessor as well."
+    },
+    {
+      "id": "fresh-L002-override-context-description",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000501-listening-002"
+      ],
+      "evidence": "annotation_overrides[1].reason: The 请看 override correctly splits 请/看, but its reason says the clerk asks the listener to look at a notice. The actual first turn is the candidate asking the desk worker to inspect the candidate's assessment result. This metadata explanation does not describe the reviewed context.",
+      "next_action": "Keep the correct 请/看 override and replace its reason with: The candidate politely asks the desk worker to look at the candidate's assessment result; 请 is the request marker and 看 is the verb."
+    },
+    {
+      "id": "fresh-R001-predecessor-file-binding",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-reading-001"
+      ],
+      "evidence": "lineage.predecessor_source_sha256: The predecessor_source names content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-repair/assets-annotated.jsonl, but predecessor_source_sha256 is b6703effb5da35648aa852c680427133194a5d42619f8d76631d20368f273db1, the earlier r501001-boundary/assets.jsonl hash. The named immediate repair file actually hashes to ab714bde518205a72b8872b0eae834653aa63358fa89b2df4a7cd4fa83c9ca99. The path/hash pair therefore does not identify revision 3 as the immediate predecessor of revision 4.",
+      "next_action": "Correct the immediate predecessor source SHA to ab714bde518205a72b8872b0eae834653aa63358fa89b2df4a7cd4fa83c9ca99 while retaining the existing repair-file path, verified predecessor content binding, semantic repair authorship, coordinator operator and earlier r501001 boundary history. Re-review the exact new revision/hash after correction."
+    }
+  ],
+  "contributor_provenance": [
+    {
+      "identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000285-receptive",
+      "role": "Original six-asset receptive author; requested gpt-6.1-sol medium; retained in history."
+    },
+    {
+      "identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000285-receptive-repair",
+      "role": "New semantic repair author of all six current semantic records; requested gpt-6.1-sol high. Four records are unchanged carry-forwards."
+    },
+    {
+      "identity": "e5a16837dcb8ae85b7625969c22df8bd-coordinator",
+      "role": "Deterministic annotation contributor for L002 请/看 and R001 没有/法律, earlier R001 boundary history, and lexical metadata edition repair. Does not acquire authorship of four carry-forwards."
+    },
+    {
+      "identity": "e5a16837dcb8ae85b7625969c22df8bd-author-lex501503",
+      "role": "Original lexical research and v2 lexical retained-output revalidation contributor for the frozen e000501 objective; requested gpt-6.1-sol high."
+    }
+  ],
+  "independence_declaration": "I independently persisted Phase A answers before the actual versioned-helper key reveal. I did not author these assets, their semantic/annotation repairs or lexical objective, and had no conversation with any author. The coordinator provided the bounded review task and reveal only. This is independent exact-revision model review, not self-approval or human approval.",
+  "checks": {
+    "phase_A_preserved_before_reveal": true,
+    "phase_A_answers_compared": 18,
+    "keys_matched": 18,
+    "all_evidence_quotes_exact_unique_and_sufficient": true,
+    "key_records_identical_to_pinned_source": true,
+    "all_108_Chinese_field_paths_checked": true,
+    "four_exact_carry_forwards_verified": true,
+    "no_source_or_shared_writes": true,
+    "no_author_conversation": true,
+    "no_subagents": true,
+    "no_human_approval_claim": true,
+    "no_audio_or_publication": true
+  },
+  "next_action": "Repair the listed exact contextual bindings and predecessor provenance, preserve semantic authorship/history and unchanged Phase A, then obtain independent review bound to each newly changed revision/content hash. Four accepted carry-forwards retain only these exact-revision draft decisions. Human review remains pending."
+}

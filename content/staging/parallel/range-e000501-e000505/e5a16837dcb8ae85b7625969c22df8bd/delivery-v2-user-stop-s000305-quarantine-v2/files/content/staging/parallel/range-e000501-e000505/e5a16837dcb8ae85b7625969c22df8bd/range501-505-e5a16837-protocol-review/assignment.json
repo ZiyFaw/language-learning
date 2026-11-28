@@ -1,0 +1,87 @@
+{
+  "job_id": "range501-505-e5a16837-protocol-review",
+  "batch_id": "range501-505-e5a16837-protocol-review",
+  "role": "independent_protocol_review",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-protocol",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-protocol-review/inputs.json": "108d62ef4b22b59a205b45adcca6cb690a2f697c372b0fb65a8e81e3428dca98",
+    "production/parallel/release.json": "1c8524c806b3b226f0e334ad70a2feb9b6caf8bac37ae3ada372844f8d50d259",
+    "production/parallel/README.md": "fce9be300214562a4db9f9ef9a69f55750d5e9b7001a664df49f0cfc92b6082c",
+    "production/parallel/FORMAT.md": "087b1b322a503785bfa4037a3d0fe801ed24af63e6d363c5a43affde40af93bd",
+    "production/parallel/INTEGRATION.md": "e50735a3f78ea457ef6813eaacc95e9b716f0577a448544e9b660f00ace1121b",
+    "production/parallel/delivery.schema.json": "0acb6b81b91b6e101d23a785803e56879b056587ba41d7b3d2d0f21f407a5222",
+    "production/parallel/delivery.py": "d210c57cbbdcf285902e2ef6ccb11a3cf308a2f93bb5a35419de28d51f757dbf",
+    "production/parallel/test_delivery.py": "fe42ed821419766a755883da81c2535665f0bc948a1802911a07eed4aa929b25",
+    "tools/production_packets.py": "4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+    "tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f"
+  },
+  "entry_ids": [
+    "e000501",
+    "e000502",
+    "e000503",
+    "e000504",
+    "e000505"
+  ],
+  "sense_ids": [],
+  "pronunciation_ids": [],
+  "pattern_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "findings.json": "Independently verified/refuted findings, exact paths/lines and next actions",
+    "regression.py": "Executable deterministic reproduction against unchanged pinned helpers",
+    "regression.log": "Actual results",
+    "proposal.md": "Isolated integration-owner proposal only if needed",
+    "handoff.json": "Hashes and actual checks"
+  },
+  "lexical_packet": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-protocol-review/inputs.json",
+  "evidence_excerpts": [
+    {
+      "id": "PATH-001",
+      "evidence": "production/parallel/delivery.py owned_prefix restricts every new output to content/staging/parallel/<assignment>/<run>/, but tools/production_packets.py prepare requires simple job_id and write_set requires exactly staging/<job_id>/<file>; reveal requires this original path. User requires direct staging job shape where tool needs it. Check whether documented overlay procedure offers a compliant exact-original-path solution."
+    },
+    {
+      "id": "IDENTITY-001",
+      "evidence": "production/parallel/delivery.py requires all frozen_author_assignments worker_identity equal singular manifest author_identity. User requires fresh workers for unrelated bounded batches and actual author identities. Check multi-author representation and evidence-binding implications; do not relabel different workers as same actual identity."
+    }
+  ],
+  "allowed_vocabulary_reference": "production/parallel/frozen/range-e000501-e000505.json",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Not applicable: protocol review produces no learner content.",
+  "development_examples": [
+    "production/parallel/test_delivery.py"
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-protocol-review"
+  ],
+  "validation_commands": [
+    "python staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-protocol-review/regression.py"
+  ],
+  "explicit_exclusions": [
+    "No shared tools/schema/contracts modifications",
+    "No authoring content",
+    "No identity relabeling or approval fabrication",
+    "No agents",
+    "No remote mutations"
+  ],
+  "handoff_path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-protocol-review/handoff.json",
+  "unresolved_issue_format": {
+    "id": "stable finding ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": "explicit IDs",
+    "evidence": "path and exact issue",
+    "next_action": "specific resolving action"
+  },
+  "task": "Independently verify or refute these suspected production blockers against pinned code, docs and tests. Create minimal deterministic regression cases using actual pinned functions in disposable temporary directories. Determine any documented safe compatible workflow; do not invent standard or relax checks. If blocked, produce isolated proposal and exact integration-owner next action, not modifications to shared validators. No lexical or lesson authorship.",
+  "state": "independent_review",
+  "attempts": 1,
+  "repair_count": 0,
+  "created_at": "2026-11-05T04:12:49.732314+00:00"
+}

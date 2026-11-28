@@ -1,0 +1,260 @@
+{
+  "job_id": "range501v2-e5a16837-s000285-speaking",
+  "batch_id": "range501v2-e5a16837-s000285-speaking",
+  "role": "speaking_author",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000285-speaking",
+  "produced_asset_ids": [
+    "a-000501-speaking-001",
+    "a-000501-speaking-002",
+    "a-000501-speaking-003"
+  ],
+  "produced_files": [
+    "assets.jsonl",
+    "handoff.json"
+  ],
+  "output_sha256s": {
+    "assets.jsonl": "af8c80c51d5a6a04ffd673c07b55cb28775861e928241f7e76de45fcd7cd8884"
+  },
+  "provenance": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_reasoning_effort": null,
+    "actual_identity_status": "Runtime does not expose an independently verifiable actual model or reasoning setting; requested identity is not claimed as measured provenance.",
+    "execution_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+    "prompt_version": "production-envelope-0.2.0",
+    "dataset_version": "zh-Hans-en-3000-0.1.0",
+    "schema_version": "0.1.0",
+    "source_manifest_version": "sources-0.1.0",
+    "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "assignment_sha256": "6ed6d58b038b30740a3bd3aefba12c6b57a9393917e65e1c400ba21868ad982a"
+  },
+  "checks": [
+    {
+      "check": "exact_allocation",
+      "result": "passed",
+      "details": [
+        "a-000501-speaking-001",
+        "a-000501-speaking-002",
+        "a-000501-speaking-003"
+      ]
+    },
+    {
+      "check": "families_and_target",
+      "result": "passed",
+      "details": [
+        "f-000501-speaking-001",
+        "f-000501-speaking-002",
+        "f-000501-speaking-003"
+      ]
+    },
+    {
+      "check": "semantic_schema_projection",
+      "result": "passed",
+      "details": "Schema required fields checked with only coordinator-owned annotation/metric fields omitted. No annotator or global validator invoked."
+    },
+    {
+      "check": "pending_status_and_no_annotation",
+      "result": "passed",
+      "details": "Authored records retain pending review states; no annotations, offsets or derived metrics."
+    },
+    {
+      "check": "bilingual_structure_and_three_fresh_prompts",
+      "result": "passed",
+      "details": {
+        "a-000501-speaking-001": {
+          "opportunities": 3,
+          "chinese_learner_fields": 15,
+          "canonical_han_characters": 0,
+          "chinese_learner_field_han_characters": 323,
+          "local_glosses": 74,
+          "annotation_overrides": 0
+        },
+        "a-000501-speaking-002": {
+          "opportunities": 3,
+          "chinese_learner_fields": 15,
+          "canonical_han_characters": 0,
+          "chinese_learner_field_han_characters": 432,
+          "local_glosses": 95,
+          "annotation_overrides": 1
+        },
+        "a-000501-speaking-003": {
+          "opportunities": 3,
+          "chinese_learner_fields": 15,
+          "canonical_han_characters": 0,
+          "chinese_learner_field_han_characters": 426,
+          "local_glosses": 89,
+          "annotation_overrides": 2
+        }
+      }
+    },
+    {
+      "check": "chinese_models_and_hidden_visibility",
+      "result": "passed",
+      "details": "Chinese-only acceptable models and mistake/correction utterances, separate English explanations, and explicit per-card hidden-before-attempt routing."
+    },
+    {
+      "check": "application_counter_contract",
+      "result": "passed",
+      "details": "Application-only counters/termination; at most one success per fresh card; modeled/coached retries and correction repetitions do not count."
+    },
+    {
+      "check": "local_gloss_and_override_integrity",
+      "result": "passed",
+      "details": "All gloss surfaces occur in actual discovered Chinese learner fields; override paths/occurrences/pieces verified without generating annotations."
+    },
+    {
+      "check": "realized_pattern_models",
+      "result": "passed",
+      "details": "001: app + 具有 + function; 002: three 不具有 property statements; 003: three 具有 + educational property + 的书 selections. Actual prompts elicit each construction; models are hidden."
+    },
+    {
+      "check": "receptive_only_fields_not_applicable",
+      "result": "passed",
+      "details": "No evidence quotes, receptive questions, audio or duration claims for empty-text speaking briefs."
+    },
+    {
+      "check": "release_commit",
+      "result": "passed",
+      "details": "ab5620589f0480211f6684fb8f068981c5f4a1d6"
+    },
+    {
+      "check": "immutable_input_hashes",
+      "result": "passed",
+      "details": [
+        {
+          "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/objectives/s000285.json",
+          "expected_sha256": "4f02e419fde27d9686ff43936f68f7fc17ffc2c1efc393945f3e49baa4327fb8",
+          "actual_sha256": "4f02e419fde27d9686ff43936f68f7fc17ffc2c1efc393945f3e49baa4327fb8",
+          "match": true
+        },
+        {
+          "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/families/s000285.json",
+          "expected_sha256": "8cfffe1db8aab75eb1b5676e5c63f2a7c5e7a2aefd483aa71a0a3cc79534e32c",
+          "actual_sha256": "8cfffe1db8aab75eb1b5676e5c63f2a7c5e7a2aefd483aa71a0a3cc79534e32c",
+          "match": true
+        },
+        {
+          "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/frozen/v2-lex501503.json",
+          "expected_sha256": "c4a5977f978bd6f31c1cb372a940335adfc91a2332c565bd51a204ff5be51eda",
+          "actual_sha256": "c4a5977f978bd6f31c1cb372a940335adfc91a2332c565bd51a204ff5be51eda",
+          "match": true
+        },
+        {
+          "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/development/speaking.json",
+          "expected_sha256": "9b9d2366149507887dfdec58a65b89d55785785bb21fee8ef53875e38e12aa8c",
+          "actual_sha256": "9b9d2366149507887dfdec58a65b89d55785785bb21fee8ef53875e38e12aa8c",
+          "match": true
+        },
+        {
+          "path": "schemas/contract.md",
+          "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+          "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+          "match": true
+        },
+        {
+          "path": "schemas/asset.schema.json",
+          "expected_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+          "actual_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+          "match": true
+        },
+        {
+          "path": "manifests/sources.json",
+          "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+          "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+          "match": true
+        },
+        {
+          "path": "manifests/foundation.json",
+          "expected_sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+          "actual_sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+          "match": true
+        },
+        {
+          "path": "tools/validate.py",
+          "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+          "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+          "match": true
+        },
+        {
+          "path": "production/author-policy-0.4.md",
+          "expected_sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+          "actual_sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+          "match": true
+        },
+        {
+          "path": "production/components/receptive-directions-v1.json",
+          "expected_sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+          "actual_sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "scenario_summaries": [
+    {
+      "asset_id": "a-000501-speaking-001",
+      "family_id": "f-000501-speaking-001",
+      "situation": "Project teammates evaluate three study-app functions: shared notes, due-date reminders and offline notes. Each feature card requires a fresh affirmative property judgment.",
+      "realized_pattern_ids": [
+        "p000561"
+      ],
+      "causal_structure": "Different project needs are matched to software functional properties.",
+      "cross_modal_distinction": "No bag material, guiding qualification, photograph selection, legal document, travel-route notice, historical-building survey, folding-chair recommendation, event-ticket dispute or public-art selection."
+    },
+    {
+      "asset_id": "a-000501-speaking-002",
+      "family_id": "f-000501-speaking-002",
+      "situation": "Meeting organizer and participant check an inaccessible main entrance, tiny projected text and a video system without subtitles, then choose available alternatives.",
+      "realized_pattern_ids": [
+        "p000562"
+      ],
+      "causal_structure": "Three separate access barriers require negative property statements and practical alternatives.",
+      "cross_modal_distinction": "Venue access and accommodations; no recruitment qualification, route correction or admission validity dispute."
+    },
+    {
+      "asset_id": "a-000501-speaking-003",
+      "family_id": "f-000501-speaking-003",
+      "situation": "Reading-corner volunteers compare three book pairs for six-year-olds: weather learning, road safety and emotional understanding.",
+      "realized_pattern_ids": [
+        "p000563"
+      ],
+      "causal_structure": "Three lesson objectives motivate book selections described by different educational-value relative clauses and brief reasons.",
+      "cross_modal_distinction": "Educational resource selection; no family-photo archive or historical-building restoration survey."
+    }
+  ],
+  "authoring_decisions": {
+    "canonical_text": "Empty in all three briefs; assessed speech is live. All Chinese instruction, card, model and correction fields require coordinator field annotation.",
+    "source_boundary": "Dictionary row supports the target gloss only; all fictional facts and construction applications are editorial.",
+    "model_routing": "All acceptable patterns and common mistakes/corrections are tutor-only until the corresponding independent attempt. No full desired answer appears in a card.",
+    "counting": "Three distinct cards per brief, not guaranteed three successes. Application may stop below the goal. Corrected repetitions stay assisted.",
+    "gloss_policy": "Concise contextual asset-local glosses, including instructions, question words, labels and hidden Chinese examples. No historical gloss cache or HSK inference.",
+    "annotation_decisions": [
+      {
+        "asset_id": "a-000501-speaking-001",
+        "decision": "No specific overlapping lexical/grammar segmentation requires an override in the authored fields."
+      },
+      {
+        "asset_id": "a-000501-speaking-002",
+        "decision": "Card 3 有声音 is literal 有 + 声音, not 有声 + 音; explicit field/occurrence override supplied."
+      },
+      {
+        "asset_id": "a-000501-speaking-003",
+        "decision": "Two instruction occurrences 一本 are literal numeral + book classifier; explicit per-field occurrences supplied. Local phrase gloss explains the quantity; it does not override the component boundaries."
+      }
+    ]
+  },
+  "unresolved_issues": [],
+  "inherited_unresolved_statuses": [
+    "Human review/publication remain pending/draft.",
+    "Pronunciation contextual status remains unresolved; citation ju4 you3 is not an audio claim.",
+    "Edition-specific HSK mapping levels remain unresolved; no new mapping authored."
+  ],
+  "authorship_status": "authored_only_not_self_reviewed_or_accepted",
+  "repair_count": 0,
+  "next_step": "Coordinator verifies envelope inputs, assembles only these semantic records with field annotations and derived metadata using the exact v2 release, validates locally, and submits a key-free fresh independent review. Review Chinese field glosses, field-specific segmentation and cross-modal family distinction; preserve pending human approval and all inherited unresolved statuses.",
+  "authoring_completed_at": "2026-11-05T05:29:15.678042+00:00",
+  "mechanical_author_checks_at": "2026-11-05T05:29:15.678042+00:00",
+  "review_started_at": null,
+  "accepted_at": null
+}

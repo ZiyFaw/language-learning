@@ -1,0 +1,140 @@
+{
+  "job_id": "V2-AUTH-s000485-WRITI-26f023aa",
+  "worker_identity": "v2-auth-s000485-writi-26f023aa-gpt-6.1-sol",
+  "role": "author_writi",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "author_completed_at_utc": "2026-11-05T05:47:34.540082+00:00",
+  "assignment_sha256": "24d2016d3fb376385d2f904d2a7de05e0f772063c4487afc7ddd1f53c79b6d20",
+  "target_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "target_release_head_verified": true,
+  "input_hashes_verified": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json": "fe879730877dae9150aa9e5bc91ec5e67c2e42607acd4f701ea47c92dc8244c5",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000485.json": "6e52db2f641fba88255242fa7ee207f8d80ffe6d3496d14942d279b91bf2386b",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/inputs.json": "3fb206d8647db4fc7f5c615e3ecd126769ac9678d0ccf343bdfac054cb2d96ca",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/development-examples.json": "e5e4cd146d5108b5cf85fcfcb8cae26bc892e3ba78de4b8c4381e72086cc1bdf",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4"
+  },
+  "lexical_source": {
+    "source_id": "cedict-20261103",
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "verification": "Local immutable dictionary artifact SHA-256 and all 3 exact assignment excerpt lines/line hashes verified."
+  },
+  "produced_ids": [
+    "a-000511-writing-001",
+    "a-000511-writing-002",
+    "a-000511-writing-003"
+  ],
+  "output_hashes": {
+    "assets.jsonl": "c363312a5f3a11213983d31ec9b53ffdde70811536570d54664992e095d209d8"
+  },
+  "source_hash": "c363312a5f3a11213983d31ec9b53ffdde70811536570d54664992e095d209d8",
+  "source_hash_meaning": "SHA-256 of exact authored assets.jsonl bytes handed to coordinator for assembly.",
+  "scenario_summaries": [
+    {
+      "asset_id": "a-000511-writing-001",
+      "content_family_id": "f-000511-writing-001",
+      "scenario": "W1: A mover has finished a story book and has one free shelf space in the new home. Choose keep or donate and justify through readable contents or storage space.",
+      "causal_structure": "Trade off rereading value against moving-house storage capacity; the hidden reference keeps it for rereading.",
+      "patterns": [
+        "p000961"
+      ]
+    },
+    {
+      "asset_id": "a-000511-writing-002",
+      "content_family_id": "f-000511-writing-002",
+      "scenario": "W2: Select one birthday book for a friend who enjoys looking at stars and dislikes cooking, choosing between star-map and cooking material.",
+      "causal_structure": "Match a readable present to the recipient’s stargazing interest and explicitly count the one copy. No large-print, eyesight, elderly-reader or animal-book facts.",
+      "patterns": [
+        "p000961",
+        "p000962"
+      ]
+    },
+    {
+      "asset_id": "a-000511-writing-003",
+      "content_family_id": "f-000511-writing-003",
+      "scenario": "W3: A first-time home bread maker chooses a picture-and-step guide or a history book with no making instructions, then explains reading and practice.",
+      "causal_structure": "Select actionable instructions for a new practical skill and follow the readable steps in hands-on practice.",
+      "patterns": [
+        "p000961",
+        "p000963"
+      ]
+    }
+  ],
+  "family_plan_deviations": [],
+  "related_families": [],
+  "material_provenance": "Original fictional development material. The development exemplar informed contract shape only; its garden story, response and causal facts were not reused. English and Chinese versions within each asset are translations in the same reserved family. Source references support lexical use only.",
+  "checks": [
+    {
+      "check": "input_pins",
+      "result": "passed",
+      "detail": "Assignment SHA-256, all 12 input digests, and the exact immutable release HEAD match."
+    },
+    {
+      "check": "allocations",
+      "result": "passed",
+      "detail": "Exactly 3 assigned IDs and 3 corresponding reserved families; only e000511/s000485 writing."
+    },
+    {
+      "check": "author_semantic_schema",
+      "result": "passed",
+      "detail": "Full asset schema validated in memory with only 4 coordinator-assembly required fields removed. No validator tool or shared file was executed or changed."
+    },
+    {
+      "check": "writing_scoring_and_hidden_reference",
+      "result": "passed",
+      "detail": "Every task requires a reason. Content and usage each have exactly 0/1/2 guidance; missing reason explicitly means content 0. Text exactly equals reference_response and visibility is post_submission_only."
+    },
+    {
+      "check": "bilingual_metadata",
+      "result": "passed",
+      "detail": "Instructions, task facts, expectations, grammar support and additional reference explanation pairs are populated in both languages. All mechanical/model/human review states remain pending; publication remains draft."
+    },
+    {
+      "check": "pattern_structure",
+      "result": "passed",
+      "detail": "References contain book noun uses; W2 realizes numeral + 本 + 书 and W3 literal 看书. Only the 3 reviewed book constructions are claimed across the batch; no school-attendance sense or classifier interchangeability is asserted."
+    },
+    {
+      "check": "context_gloss_structure",
+      "result": "passed",
+      "detail": "219 nonempty, nonduplicated asset-local gloss selections occur in the actual text/Chinese fields. 18 canonical/Chinese fields decompose into target plus these selected support surfaces. A stale gloss for 加 was removed after wording changed. This local check is not dictionary annotation, a linguistic review or evidence of learner knowledge."
+    },
+    {
+      "check": "scoped_override_structure",
+      "result": "passed",
+      "detail": "12 proposals have valid actual field paths, exact phrase occurrences, concatenating pieces and no overlaps. They cover specific book/count/reading phrases; mirrored reference_response strings have no duplicate override."
+    },
+    {
+      "check": "assembly_boundary",
+      "result": "passed",
+      "detail": "No tokens, field_annotations, evidence spans, derived counts or durations authored. No annotator or global/legacy validator run."
+    },
+    {
+      "check": "lexical_excerpt_hashes",
+      "result": "passed",
+      "detail": "Local immutable dictionary artifact SHA-256 and all 3 exact assignment excerpt lines/line hashes verified."
+    }
+  ],
+  "unresolved_issues": [],
+  "remaining_dependencies": [
+    "Coordinator assembles annotations and derived metadata, then runs its mechanical checks on these exact bytes or a traceable assembled revision.",
+    "Fresh independent review must assess equivalence, usage, gloss choices, scoring and cross-modal family distinctness; this author handoff does not claim acceptance.",
+    "Application must keep canonical text and reference responses/explanations hidden until submission. Prompt and support contain no complete reference response."
+  ],
+  "next_action": "Verify assets.jsonl hash, assemble all 3 semantic records, and send a key-free projection to the designated independent reviewer before revealing hidden reference material.",
+  "prohibited_actions_not_performed": [
+    "No shared, canonical, ledger, assignment or historical file changes",
+    "No annotator/global validator execution",
+    "No network or credential changes",
+    "No extra agents",
+    "No human, publication or audio approval claim"
+  ]
+}

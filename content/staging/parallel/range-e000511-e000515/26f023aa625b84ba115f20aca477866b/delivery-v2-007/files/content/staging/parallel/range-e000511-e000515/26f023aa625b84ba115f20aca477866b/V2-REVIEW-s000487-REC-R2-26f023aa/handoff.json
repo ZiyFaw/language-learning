@@ -1,0 +1,95 @@
+{
+  "job_id": "V2-REVIEW-s000487-REC-R2-26f023aa",
+  "worker_identity": "v2-review-s000487-rec-r2-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "completed_at": "2026-11-05T07:54:51.657659+00:00",
+  "state": "completed_bounded_independent_review",
+  "produced_ids": [
+    "a-000511-listening-007",
+    "a-000511-listening-009",
+    "a-000511-reading-007",
+    "a-000511-reading-009"
+  ],
+  "review_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/review.json",
+  "review_sha256": "9cc84abb27f6bcc547f9b5eb7098c3751c6a4100d38ddc4dd43760d9c1e1270e",
+  "phase_A_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/answers_A.json",
+  "phase_A_sha256": "02a8ca72c8e27a4f319a615d0464e568775619774cd0c80a6df9e10e7e7d66d7",
+  "phase_A_unchanged": true,
+  "outputs": {
+    "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/review.json": "9cc84abb27f6bcc547f9b5eb7098c3751c6a4100d38ddc4dd43760d9c1e1270e",
+    "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/answers_A.json": "02a8ca72c8e27a4f319a615d0464e568775619774cd0c80a6df9e10e7e7d66d7"
+  },
+  "checks": {
+    "all_27_assignment_input_hashes_match": true,
+    "phase_A_unchanged": true,
+    "blind_answers_correct": 12,
+    "blind_questions_total": 12,
+    "keys_B_equal_actual_full_source_objects": true,
+    "all_four_content_hashes_recomputed_match": true,
+    "token_spans_checked": 536,
+    "local_source_candidate_citations_checked": 49,
+    "word_specific_source_rows_checked": 7,
+    "exact_unique_evidence_quotes_checked": 12,
+    "all_non_target_token_surfaces_locally_supported": true,
+    "method": "Bounded read-only Python assertions on allocated source records; manual independent linguistic review. No global validator or canonical mutation.",
+    "canonical_validator_run": false,
+    "additional_agents_used": false
+  },
+  "local_decisions": [
+    {
+      "asset_id": "a-000511-listening-007",
+      "revision": 2,
+      "content_sha256": "46695c685948c696387497a46cbea812b0f74eb65f81c0307f33b7f6878c432c",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000511-listening-009",
+      "revision": 2,
+      "content_sha256": "1f9dc8111f33c7081eacec30272e2621a1ae36bd12cc7d16329ce79843c2620d",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000511-reading-007",
+      "revision": 2,
+      "content_sha256": "7e24063ebc4d569d569992b9fc339957e3e93aa1e208a2bf546f27838fbe897a",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000511-reading-009",
+      "revision": 2,
+      "content_sha256": "9d80e72e858fc497437fc08497177b173eb856dc490a0f1e114c9ff0618674d2",
+      "decision": "accepted_draft"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "S487REC-R2-R007-AUDIO-WORDING",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000511-reading-007"
+      ],
+      "evidence": "payload.questions[0].options[0].text.zh; payload.author_support_glosses[surface=录下来的]",
+      "next_action": "In a future revision, use 用录音记录的约定 for A, supply the corresponding exact contextual support and reassemble/review that revised content. This minor note does not invalidate the current supported best-answer distinction."
+    },
+    {
+      "id": "S487REC-R2-FAMILY-PLAN-RECONCILIATION",
+      "severity": "major",
+      "affected_ids": [
+        "a-000511-listening-007",
+        "a-000511-listening-009",
+        "a-000511-reading-007",
+        "a-000511-reading-009"
+      ],
+      "evidence": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000487.json#/scenario_plan; #/related_family_edges; content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/family-designs-remaining-v2.json#/plans/s000487",
+      "next_action": "Before granting family independence or coverage, coordinator should reconcile current scenario records and compare the actual relevant productive contexts, record any related/adapted-family edges, and apply exposure exclusions or family replacement where overlap is substantive. Preserve the pinned historical plan and this report; no repair was undertaken in this review."
+    }
+  ],
+  "scope_limits": {
+    "no_content_edits": true,
+    "no_global_validator": true,
+    "no_additional_agents": true,
+    "no_audio_human_publication_approval": true,
+    "coverage_credit_awarded": 0
+  },
+  "next_step": "Coordinator may use these exact local linguistic decisions in the checkpoint. Preserve Phase A and review hashes. Resolve the family-plan dependency before coverage/exposure acceptance; optional minor R007 wording repair requires a new exact revision and review. Do not expand this round."
+}

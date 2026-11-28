@@ -1,0 +1,71 @@
+{
+  "job_id": "V2-REVIEW-s000486-REC-R2-26f023aa",
+  "worker_identity": "v2-review-s000486-rec-r2-26f023aa-sol-high",
+  "completed_at": "2026-11-05T06:51:53.240607+00:00",
+  "state": "independent_model_review_complete_changes_required",
+  "produced_ids": [
+    "a-000511-listening-004",
+    "a-000511-listening-005",
+    "a-000511-listening-006",
+    "a-000511-reading-004",
+    "a-000511-reading-005",
+    "a-000511-reading-006"
+  ],
+  "reviewed_revision": 2,
+  "accepted_asset_ids": [
+    "a-000511-listening-004",
+    "a-000511-listening-006",
+    "a-000511-reading-004",
+    "a-000511-reading-005",
+    "a-000511-reading-006"
+  ],
+  "changes_required_asset_ids": [
+    "a-000511-listening-005"
+  ],
+  "output_sha256": {
+    "answers_A.json": "894932a3702e45f1a0a482caf0cb4067aae1219ee67763f9fe8478071d065312",
+    "phase-B-audit.json": "56965fcfb6710a2dc49cfd0fc3fedf114391f58ee2aa4a0a6026969222b0c72f",
+    "review.json": "d4c4914bc3d93ecce627413dbe63c4395d83b23baa947e72f9482af803a9476e"
+  },
+  "phase_A_preserved": true,
+  "actual_support_input_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-s486-rec-r2.json",
+  "actual_support_input_sha256": "e3c4abfc77a628eb5b38893c0d3f1cd4b4bb9ff080641941d1373412fca769bd",
+  "checks": {
+    "pinned_hashes_verified": 26,
+    "assets": 6,
+    "questions": 18,
+    "blind_key_matches": 18,
+    "canonical_and_chinese_fields_audited": 108,
+    "target_occurrences_audited": 12,
+    "phase_A_preserved": true,
+    "canonical_validator_run": false,
+    "scope": "Read-only independent consistency audit; linguistic decisions are in review.json; no audio produced or auditioned."
+  },
+  "review_scope": {
+    "entry_id": "e000511",
+    "sense_id": "s000486",
+    "pattern_id": "p000964",
+    "pronunciation_id": "pr000247",
+    "assets": 6,
+    "questions": 18,
+    "human_approval": false,
+    "audio_produced_or_auditioned": false,
+    "audio_approval": false,
+    "publication_approval": false,
+    "held_out_material_used": false,
+    "canonical_or_shared_changes": false,
+    "coverage_claim": "Only independent model draft review of these exact hashes. Coordinator mechanical, family/exposure, modality-bank/reserve and later human/publication gates remain separate; no canonical coverage count is assigned by this report."
+  },
+  "unresolved_issues": [
+    {
+      "id": "S486-R2-L005-EXPLANATORY-JIU",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000511-listening-005"
+      ],
+      "evidence": "payload.author_support_glosses[27].gloss; payload.questions[0].explanation.zh; payload.grammar_exceptions",
+      "next_action": "Add an explicit asset-local English grammar scaffold for explanatory 也就是 meaning that is / in other words, and make the 就 support contextual to that phrase; alternatively revise the Chinese explanation to a fully supported paraphrase. Keep 情书 intact and preserve the valid assessment question, key and non-target support. Reassemble to bind the new content hash and independently check the exact changed scaffold/annotation fields before accepting the repaired revision."
+    }
+  ],
+  "next_step": "Coordinator may record independent draft acceptance for the five exact accepted hashes, subject to its separate gates. Repair only L005 explanatory-phrase support in a new immutable output/revision, reassemble and independently review its actual changed fields/hash; do not alter historical source or Phase A. Keep human/audio/publication pending and perform global family/exposure/reserve checks separately."
+}

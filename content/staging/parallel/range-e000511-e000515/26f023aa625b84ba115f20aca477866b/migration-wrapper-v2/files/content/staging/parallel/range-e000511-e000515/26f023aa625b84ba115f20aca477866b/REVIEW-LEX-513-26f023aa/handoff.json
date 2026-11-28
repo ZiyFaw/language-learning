@@ -1,0 +1,125 @@
+{
+  "job_id": "REVIEW-LEX-513-26f023aa",
+  "role": "lexical_review",
+  "worker_identity": "26f023aa-review-lex513-sol-high",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "model_report": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "tool_route_model": "gpt-6.1-sol",
+    "tool_route_reasoning_effort": "high",
+    "route_status": "Parent confirms spawn tool accepted this explicit model and effort.",
+    "actual_tool_routed_worker_identity": "26f023aa-review-lex513-sol-high",
+    "actual_runtime_model_identifier": null,
+    "runtime_telemetry_status": "Not exposed by worker context or spawn response; no backend telemetry inferred."
+  },
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "state": "completed_limited_lexical_draft_accepted_production_blocked",
+  "procedural_independence": {
+    "author": "26f023aa-lex513-sol-high",
+    "reviewer": "26f023aa-review-lex513-sol-high",
+    "author_conversation_seen": false,
+    "basis": "Fresh assigned reviewer; read frozen envelope, exact author files and pinned local evidence, with no author conversation."
+  },
+  "owned_directory": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-513-26f023aa",
+  "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-513-26f023aa/review.json",
+  "review_sha256": "e4c294e3c9c0adc8105504d8af2009d6507ed948cda9ffeaf0a4761665f61b66",
+  "review_bytes": 45854,
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/lexicon.jsonl": "a1ea5d5eaf63d00686dc95722d26769c8ff302b9e356b0515b981d96c8085fed",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/senses.jsonl": "5e01bd74fed0e46c272c798984ff0dfddba35ebb4c0084d3333a1649afae8125",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/patterns.jsonl": "868c26b351ea20d4449cac0a6f86267f8236a60159678368a8b534128cd30ac5",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/pronunciations.jsonl": "297b6a492bdd5b3edfb29c4afd2efd0da08bd06dfd4c9b125b8afe3385935a93",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/freeze-proposal.json": "d6fdfa670be4cd0e9037ccafee567b6664d68e329b5330ef7a67a108826534df",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/evidence-checks.json": "bcbb79baa3a5d48a14e333f79d8ed216200b9d9cfa90bcafd56ea5e0d8d654a6",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-513-26f023aa/handoff.json": "aee89db1995b2b5445d89f506bec54465ce9e33a00d42b35a5b1ed31024b21e3"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "all_input_pins_match": true,
+  "entry_decisions": [
+    {
+      "entry_id": "e000513",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000525",
+        "s000526",
+        "s000527",
+        "s000528",
+        "s000529",
+        "s000530"
+      ],
+      "ready_pattern_ids": [
+        "p001041",
+        "p001042",
+        "p001043",
+        "p001044",
+        "p001045",
+        "p001046",
+        "p001047"
+      ],
+      "whole_entry_inventory_finalized": false,
+      "source_gloss_inventory_complete": true,
+      "reason": "Accept the six selected source-backed semantic groups and all seven constrained patterns as a limited lexical draft subset. All English/Chinese definitions and reading-specific traditional mappings are acceptable within declared scope. Separation/category are morpheme recognition only. Literary/dialect/surname deferrals are accepted; bie4 usage remains blocked. The inventory is complete as a source disposition ledger, while whole-entry pedagogical finalization and production remain unresolved.",
+      "production_authorized": false
+    }
+  ],
+  "source_checks": {
+    "headword_rows": 3,
+    "cited_evidence_occurrences": 66,
+    "unique_cited_rows": 22,
+    "all_match": true
+  },
+  "findings_summary": [
+    {
+      "id": "R513-SUPPORT",
+      "severity": "minor",
+      "affected_ids": [
+        "p001046",
+        "p001047"
+      ],
+      "next_action": "Carry this explicit condition into future morphology objectives; do not repair author outputs in this review."
+    },
+    {
+      "id": "R513-BIE4",
+      "severity": "major",
+      "affected_ids": [
+        "s000534",
+        "pr000269"
+      ],
+      "next_action": "Keep s000534 outside all ready teaching subsets."
+    },
+    {
+      "id": "R513-INTEGRATION",
+      "severity": "major",
+      "affected_ids": [
+        "p001041",
+        "p001042",
+        "p001043",
+        "p001044",
+        "p001045",
+        "p001046",
+        "p001047"
+      ],
+      "next_action": "Resolve in centrally authorized immutable per-objective envelopes after delivery amendment."
+    },
+    {
+      "id": "R513-DELIVERY",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000513"
+      ],
+      "next_action": "Keep production blocked until centrally authorized repair and verification."
+    }
+  ],
+  "production_authorized": false,
+  "whole_entry_inventory_finalized": false,
+  "next_action": "Coordinator preserves exact reviewed payloads and this limited draft judgment; resolves central delivery defects before production. Future author envelopes must resolve grammar/vocabulary scaffolds and the R513-SUPPORT condition. Keep bie4 teaching blocked.",
+  "outputs_written": [
+    "review.json",
+    "handoff.json"
+  ],
+  "handoff_hash_policy": "Self hash excluded to avoid self-reference; exact final hash reported to coordinator.",
+  "author_and_frozen_inputs_modified": false,
+  "human_review": "pending; not represented as a blocker to this lexical draft judgment"
+}

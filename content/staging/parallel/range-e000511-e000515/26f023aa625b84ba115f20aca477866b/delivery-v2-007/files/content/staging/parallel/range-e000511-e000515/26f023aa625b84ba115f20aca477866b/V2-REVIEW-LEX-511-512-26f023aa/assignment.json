@@ -1,0 +1,176 @@
+{
+  "job_id": "V2-REVIEW-LEX-511-512-26f023aa",
+  "batch_id": "V2-REVIEW-LEX-511-512-26f023aa",
+  "role": "lexical_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/frozen/range-e000511-e000515.json": "92d29a1f2b4d4f8744f2ce18cad48fbecb9ec9fabb2f9c5e80cecf3924a33e77",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/inputs.json": "926880bb4dc18a0d2000c7c638e3fdddc5d5445f6f918f08a09a4d6ae34e9f1b",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/development-examples.json": "e329879c8c653ab87cce02cad1ed7d9411882507bb3f70c72ed80d055e4021fe",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/freeze-proposal.json": "de291324abd11d6feb5b27f45dc10e21191dca1a8ac28a803417b8f98913c4fd",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/evidence-checks.json": "1db9d5ad61bb594986fe6536dab0885fe576b7f32cc95a1b5db55c22f7e7cdd7",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/handoff.json": "99467de65ab2006a6afad1dd14cf9c7e1ab6f6b82dfa89e1a8fbe8b08f2d1f8a",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/assignment.json": "e39509ac2ad7f07df2e0026001d5ae71a1550c20607c00cf5d679a50b9b0a6fd",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/inputs.json": "312e3f11926b0ff362140917cfff79228998aa07f65cba46a93e081510c27930",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/inputs.json": "34d9d0304a287281da9ffee32bd126196fa724cc7222d751d7d974d3af7da173",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/REVIEW-LEX-511-512-26f023aa/review.json": "c0fb5adc5c427a6d1b05142a35ec59a6cba5b899b4d6d93732eae737f5477a09",
+    "production/parallel/FORMAT.md": "3cae930b751f5bd14cffc481b449bf0cb6592186d018d2e66db4ff4bf2c5f1dc"
+  },
+  "entry_ids": [
+    "e000511",
+    "e000512"
+  ],
+  "sense_ids": [
+    "s000485",
+    "s000486",
+    "s000487",
+    "s000488",
+    "s000489",
+    "s000490",
+    "s000491",
+    "s000492",
+    "s000505",
+    "s000506",
+    "s000507",
+    "s000508",
+    "s000509",
+    "s000510",
+    "s000511",
+    "s000512"
+  ],
+  "pattern_ids": [
+    "p000961",
+    "p000962",
+    "p000963",
+    "p000964",
+    "p000965",
+    "p000966",
+    "p000967",
+    "p000968",
+    "p000969",
+    "p000970",
+    "p000971",
+    "p000972",
+    "p001001",
+    "p001002",
+    "p001003",
+    "p001004",
+    "p001005",
+    "p001006",
+    "p001007",
+    "p001008",
+    "p001009",
+    "p001010",
+    "p001011",
+    "p001012"
+  ],
+  "pronunciation_ids": [
+    "pr000247",
+    "pr000248",
+    "pr000249",
+    "pr000257",
+    "pr000258",
+    "pr000259"
+  ],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/inputs.json",
+  "evidence_excerpts": [
+    {
+      "entry_id": "e000511",
+      "rows": [
+        {
+          "traditional": "書",
+          "simplified": "书",
+          "pinyin_numbered": "Shu1",
+          "glosses": [
+            "abbr. for 書經|书经[Shu1 jing1]"
+          ],
+          "source_line": 54509,
+          "source_row": "書 书 [Shu1] /abbr. for 書經|书经[Shu1 jing1]/",
+          "row_sha256": "fac5e322d3bcd24436877e7f86d1553196ce3f325d430647b9cf36728df38e1e"
+        },
+        {
+          "traditional": "書",
+          "simplified": "书",
+          "pinyin_numbered": "shu1",
+          "glosses": [
+            "book",
+            "letter",
+            "document",
+            "CL:本[ben3],冊|册[ce4],部[bu4]",
+            "to write"
+          ],
+          "source_line": 54510,
+          "source_row": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+          "row_sha256": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000512",
+      "rows": [
+        {
+          "traditional": "亦",
+          "simplified": "亦",
+          "pinyin_numbered": "yi4",
+          "glosses": [
+            "also"
+          ],
+          "source_line": 5541,
+          "source_row": "亦 亦 [yi4] /also/",
+          "row_sha256": "00134255e2144c90629fe8d285762e3481e6e5c552345c89e5e68ff9408507c0"
+        }
+      ]
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; do not infer learner knowledge or use historical scaffold cache as lexical authority",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Independently re-evaluate the exact original lexical author outputs for e000511 书 and e000512 亦, using source evidence and current assessment contract. Fresh v2 review must bind author_job LEX-511-512-26f023aa, author_assignment_sha256 and actual original author identity. Preserve all historical bytes. Verify every reviewed_output_hashes entry. Review common sense boundaries/register/pronunciations, bound-element versus standalone-word assessment and all proposed patterns. Do not lower supported common scope to simplify quotas. Explain whether existing patterns already enable assessment of 书 itself or require semantic repair; accept narrow valid subsets explicitly without claiming full inventory. 反之亦然 must not count automatically as 亦 assessment. Historical D-1/D-2 are centrally repaired and no longer production blockers. Do not invent a new contract requirement or grammar ID; explicit scaffolding is allowed. If a subset is linguistically supported for draft, entry_decisions may say frozen_for_draft for exactly approved sense/pattern IDs, with whole_entry_inventory_finalized false and all remaining common senses explicitly unresolved. Nothing forces acceptance. Write only review.json and handoff.json. Required report: job_id, reviewer_identity, reviewer_model, reasoning_effort, author_job, author_assignment_sha256, procedural_independence {author,reviewer,author_conversation_seen:false}, reviewed_output_hashes of original seven author files, all_reviewed_output_hashes_match_envelope, entry_decisions [{entry_id,decision,frozen_sense_ids,ready_pattern_ids,whole_entry_inventory_finalized,reason}], findings severity/affected_ids/fields/evidence/explanation/proposed_repair. Include source gloss inventory completeness and exact useful planning subset; no new author content or approvals. HSK/human/audio pending does not block draft lexical acceptance. No extra agents.",
+  "worker_identity": "26f023aa-v2-review-lex511512-sol-high",
+  "state": "lexical_review"
+}

@@ -1,0 +1,277 @@
+{
+  "job_id": "V2-REVIEW-506-RECEPTIVE-R1-5dbb0394",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394",
+  "blind_input_sha256": "966a3d67ea30748f7445a77e16da6b25565b4dc6b60db06b987fce069dd001e0",
+  "assets": [
+    {
+      "asset_id": "a-000506-listening-001",
+      "input_revision": 2,
+      "input_content_sha256": "3ee99164eadc623b9ccd49e4fbf87d2a9082673ba32d24d196e2d3857ceac099",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The second speaker says 我在后面的操作间控制幕布: the action is operating the curtain, rather than watching or recording it. B is the best available answer, although 升降 adds a specific motion not stated in the dialogue. Masking every occurrence of 控制: B remains strongly inferable from the first question about responsibility, the booth location, and waiting for the actor’s hand signal; observation/recording are still logically possible, so lexical meaning is not uniquely supplied by the remaining text."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "今天请演员给信号 explicitly assigns today’s cue to the actor; 我等演员举手 confirms the hand signal. Masking 控制 does not affect this answer: yes, solvable."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "The first speaker contrasts the original cue arrangement with 可是开场时我要上台, then asks the actor to give the cue. Going onstage at the start explains the change. Masking 控制 does not affect this answer: yes, solvable."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-global-blinding-disclosure",
+          "severity": "minor",
+          "category": "protocol_disclosure",
+          "question_ids": [],
+          "detail": "Only the permitted assignment.json and inputs.json were opened before preserving these answers. The initial full display of permitted assignment.json incidentally exposed its unrelated 我们 development examples, including embedded example answer, explanation and evidence_quote fields, and its inline lexical evidence excerpt. These are not current-six-asset keys; no current keys/explanations/evidence, source assets, author output, freeze/family/history pins, prior reviews, helper code, or other files were opened or hashed. Therefore the envelope was not completely answer-free; the qualification is preserved explicitly. Requested model: gpt-6.1-sol, high. Actual runtime model identity is unexposed and recorded as null in the accompanying report."
+        },
+        {
+          "id": "A-L1-masking",
+          "severity": "major",
+          "category": "target_dependence_risk",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "After masking 控制 in all learner-visible occurrences, the dialogue still asks who is responsible for the curtain, puts the respondent in an 操作间, and ends with that respondent waiting for the actor’s cue. Those combined operational cues make B highly guessable by context. They do not logically rule out observing or recording, so this is a strong inference/elimination risk rather than a claim of a second correct unmasked answer."
+        },
+        {
+          "id": "A-L1-motion-specificity",
+          "severity": "minor",
+          "category": "semantic_precision",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "控制幕布 establishes control of the curtain, but does not establish vertical 升降 rather than horizontal opening/closing. All three options add rising/falling. B is still the clear action-type match; an option such as 操纵幕布 / operates the curtain would avoid unsupported mechanical specificity."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-listening-002",
+      "input_revision": 2,
+      "input_content_sha256": "eb2a9452066fbb9060d72e051e2b46454eb269894756eb17e69899e121e62cf3",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "控制情绪 denotes keeping one’s emotions in check; it does not mean observing or recording them. Masking all occurrences of 控制: the loss/anger context makes restraint a plausible or expected response, but it does not establish whether the person restrains, observes, or records the emotion. No uniquely supported answer survives; C can still be guessed from social expectations."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "The first speaker says 棋室六点关门. 六点 is six o’clock; 五点 is the current time, not the closing time. Masking 控制: yes, independently solvable."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "The speakers propose 窗边的桌子 and add 那里有台灯, supporting the table with a desk lamp. Masking 控制: yes, independently solvable."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-L2-naturalness",
+          "severity": "minor",
+          "category": "naturalness",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "我输了，心里很生气。我控制情绪。你呢？ is comprehensible but the bare 我控制情绪 sounds like an isolated textbook assertion in this immediate reaction. Natural conversational framing would more often mark intention/necessity (我得控制一下情绪) or achieved restraint (我控制住了情绪). The present wording does not make clear whether this is an ongoing effort, a general practice, or a completed success; C remains the best meaning match."
+        },
+        {
+          "id": "A-L2-distractor-equivalence",
+          "severity": "minor",
+          "category": "zh_en_equivalence",
+          "question_ids": [
+            "q3"
+          ],
+          "detail": "放水的柜子 does not specifically encode the English on it; it can describe a cabinet where water is kept, and 放水 also has a common release-water reading. A cabinet with water on it would require clearer placement language such as 上面放着水的柜子, or the English can omit on it. This distractor cannot challenge the best answer A."
+        },
+        {
+          "id": "A-L2-masking",
+          "severity": "minor",
+          "category": "target_dependence_observation",
+          "question_ids": [
+            "q1",
+            "q2",
+            "q3"
+          ],
+          "detail": "q1 retains a plausible social-expectation guess toward restraint after anger, but no explicit paraphrase proves restraint when 控制 is removed. q2 and q3 remain fully solvable with the target masked."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-listening-003",
+      "input_revision": 2,
+      "input_content_sha256": "cf61f9ac2ab5bc6456edfa2b4e717969ca397ebc678ccfa6362f74cc97f0a607",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "把每个包的重量控制在四公斤以内 describes actively keeping each bag’s weight within the limit, not merely estimating or verifying a weight. 四公斤以内 allows no more than four kilograms. Masking 控制: the residual 把每个包的重量___在四公斤以内 is itself an active, resultative/locative frame; A can be selected by construction-based elimination because estimating or verifying a proposition does not naturally fill this 把 frame. Thus the word’s lexical meaning is avoidable even though the full construction conveys the intended limiting action."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "午饭在蓝袋子里 directly locates lunch in the blue bag. Masking 控制: yes, independently solvable."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "地图不用带，旅馆会发新的 gives the reason: the hotel will issue new maps. 新的 has 地图 as its recoverable referent. Masking 控制: yes, independently solvable."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-L3-masking",
+          "severity": "major",
+          "category": "target_dependence_risk",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "Masking only 控制 leaves the 把 + quantity + 在 + numerical-limit construction. A is the only option with an active result-maintaining meaning; B/C merely estimate or verify a proposition. A learner can eliminate B/C from the remaining syntactic frame without decoding 控制. This threatens a lexical-dependence requirement; if the assessment target is the whole limiting construction rather than the word alone, the distinction requires explicit Phase B adjudication."
+        },
+        {
+          "id": "A-L3-cross-modal-template",
+          "severity": "minor",
+          "category": "assessment_transfer_observation",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "This q1 and reading-003 q1 use the same active-limiting versus estimate versus verify distinction, the same 把…控制在…以内 frame, and matching bilingual option templates with nouns and quantities changed. The plots differ (walking-tour packing versus watering flowers), so this is an item-template transfer concern rather than a claim that shared target usage alone makes the scenarios equivalent."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-reading-001",
+      "input_revision": 2,
+      "input_content_sha256": "6da104c34d16c98febdbca2903be241a8b1bee09476a459e1df47815219a54f1",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "控制缝纫机的速度 means regulating/controlling the machine’s speed, rather than observing or recording it. Masking all occurrences of 控制: a learner seated at a sewing machine, working on a scarf while a teacher checks stitches, makes regulating speed the most likely practical action; observing speed remains compatible and recording is also possible. The passage does not logically settle the verb, but the scenario supports guessing C."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "老师给我一块蓝色的布 specifies blue fabric. Masking 控制: yes, independently solvable."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "我的围巾还没有做完，明天下午继续 identifies tomorrow afternoon as the next work session. Masking 控制: yes, independently solvable."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-R1-masking",
+          "severity": "minor",
+          "category": "target_dependence_risk",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "The sewing task, learner’s seat at a sewing machine, and teacher checking stitches make speed regulation a strong practical inference after 控制 is masked. Observing or recording speed remains logically possible, and neither an explicit speed-adjustment paraphrase nor a pedal/hand-action description gives the answer away. The unmasked answer is unambiguous, with some context-based guessability."
+        },
+        {
+          "id": "A-R1-subject-continuity",
+          "severity": "minor",
+          "category": "referent_ambiguity",
+          "question_ids": [],
+          "detail": "In 老师在旁边看我的针脚，下课前把作品放到长桌上, the unexpressed subject of 把作品放到长桌上 defaults to 老师, but the surrounding learner narrative also invites a writer-subject reading. No current question asks who puts the work on the table; explicit subject marking would improve precision if that event matters."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-reading-002",
+      "input_revision": 2,
+      "input_content_sha256": "cf994258b21b9bfa3f5693a965017f9f08bfebf23c5930f4b90f787d14acae7e",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "控制自己 refers here to restraining the urge to laugh at the dog. It does not mean describing or observing the reaction. Masking all occurrences of 控制: the funny-dog/想笑 context makes restraint pragmatically likely, but it never says the writer refrains from laughing or adopts any particular response; self-observation or description is still possible. No uniquely entailed answer remains, although B is readily guessable from the expected photo-session behavior."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "摄影师身后的小狗一直追尾巴，我看了很想笑 identifies the dog chasing its tail as the cause of wanting to laugh. The photographer does not chase the dog. Masking 控制: yes, independently solvable."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "摄影师说照片下午三点发给我 sets the sending time at three in the afternoon. Masking 控制: yes, independently solvable."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-R2-naturalness",
+          "severity": "minor",
+          "category": "naturalness",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "The standalone 我控制自己 is understandable as restraint but is abrupt in this anecdote; 我努力控制自己 or 我控制住自己 makes the intended effort or outcome more natural and determinate. Also 约束自己的反应 is intelligible but 克制自己的反应/克制笑的冲动 is the more idiomatic collocation. Current q1 still has a single best meaning match B."
+        },
+        {
+          "id": "A-R2-masking",
+          "severity": "minor",
+          "category": "target_dependence_observation",
+          "question_ids": [
+            "q1",
+            "q2",
+            "q3"
+          ],
+          "detail": "The urge to laugh during a photo session makes q1 B pragmatically easy to guess when 控制 is masked. The text never separately says the person refrains from laughing, so masking does remove the explicit semantic evidence. q2 and q3 remain fully solvable without the target."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-reading-003",
+      "input_revision": 2,
+      "input_content_sha256": "bc04252048a79005581e96a132ab26672acbbce73a35fbd9631dc4ebf0cf8b08",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "把每盆花的用水量控制在两百毫升以内 denotes actively limiting each pot’s water allocation to at most two hundred milliliters. Neither confirming nor estimating alone means maintaining that limit. Masking 控制: 把每盆花的用水量___在两百毫升以内 retains a causative/resultative frame that matches C and disfavors propositional estimates or verifications; construction-based elimination can recover C without knowledge of 控制 itself."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "窗边的三盆先浇 explicitly says the three pots by the window are watered first; the rest are for the afternoon. Masking 控制: yes, independently solvable."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "蓝色记录本放在门旁 explicitly places the notebook beside the door. Masking 控制: yes, independently solvable."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-R3-masking",
+          "severity": "major",
+          "category": "target_dependence_risk",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "With 控制 masked in every occurrence, 把每盆花的用水量___在两百毫升以内 still points to an active caused-result construction. C alone expresses actively maintaining a limit; A/B merely verify or estimate a proposition. This permits grammatical elimination without knowing 控制. q2 and q3 independently remain solvable with the target masked."
+        },
+        {
+          "id": "A-R3-cross-modal-template",
+          "severity": "minor",
+          "category": "assessment_transfer_observation",
+          "question_ids": [
+            "q1"
+          ],
+          "detail": "The q1 distinction and bilingual option template closely parallel listening-003 q1, with a different measurement, object and scene. Actual narratives are distinct. The shared active-limiting/estimate/verify contrast and residual 把…在…以内 clue are the concrete transfer overlap; no source-family material has been inspected."
+        }
+      ]
+    }
+  ]
+}

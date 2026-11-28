@@ -1,0 +1,191 @@
+{
+  "job_id": "V2-REPAIR-s000485-WRITI-INTRO-R2-26f023aa",
+  "review_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/review.json",
+  "review_sha256": "1aeeea7849a3816fc535c39f87cf48ba278521066a5750ded3ae2bf1f7635b14",
+  "predecessors": {
+    "a-000511-writing-001": {
+      "revision": 1,
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "predecessor_content_sha256": "554026c8a19305e0a1a80bcc3aad1dcfe7db824a25821298ac8b313ff7f72150",
+      "source_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c"
+    },
+    "a-000511-writing-002": {
+      "revision": 1,
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "predecessor_content_sha256": "37d19f9153c7d319034bccdab5c8670015642ea88a0011f87c213a9cf2aed8be",
+      "source_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c"
+    },
+    "a-000511-writing-003": {
+      "revision": 1,
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "predecessor_content_sha256": "0880436c2399fe75461318d6d8051fbde8c657929e7735f3543a341e9f033ae9",
+      "source_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c"
+    },
+    "a-000511-introduction-001": {
+      "revision": 1,
+      "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/assembled/assets.jsonl",
+      "predecessor_content_sha256": "03a07e1c3d1e4f2dc1916b8904cadc229e959282374002a5e4d2c85aeeae6aa9",
+      "source_sha256": "f96d00f4a0d8fd6f192d07735f51357aa1b69e036a9d9db8a10892695a26d259"
+    }
+  },
+  "findings": [
+    {
+      "asset_id": "a-000511-writing-001",
+      "revision": 1,
+      "input_content_sha256": "554026c8a19305e0a1a80bcc3aad1dcfe7db824a25821298ac8b313ff7f72150",
+      "source_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "source_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "W001-CAINENG",
+          "severity": "major",
+          "field": "field_annotations[path=instructions.zh].tokens[surface=才能; entry_id=e000519]",
+          "explanation": "In 提交后才能看参考答案, 才 means only then and 能 expresses ability/permission. The assembled token maps 才能 to e000519, whose exact lexical candidate is the noun talent/ability/capacity, rather than this compositional construction. The correct author gloss only then be able to does not repair the incorrect lexical binding.",
+          "proposed_repair": "Add an override confined to instructions.zh, occurrence 1, splitting 才能 into 才 + 能; keep the local glosses only then and can/be able to, explicitly support the 后…才… relation, then reassemble and verify offsets and supporting IDs. Do not globally split lexical 才能 meaning talent."
+        },
+        {
+          "id": "W001-QIANMIAN",
+          "severity": "minor",
+          "field": "payload.author_support_glosses[surface=前面]; payload.grammar_support.zh occurrence 2",
+          "explanation": "The gloss earlier in this task is incorrect for “的”前面可以说明…. Here 前面 locates material before 的 in a noun phrase. In writing-001 the first 前面 in 前面提到的物品 does mean earlier in the task, so a single narrow gloss cannot cover both occurrences.",
+          "proposed_repair": "Use before; preceding in the phrase for the grammar-position occurrence. For writing-001 either provide field/occurrence-sensitive scaffolds or a concise gloss covering both earlier in the task and before in the phrase. Preserve the current natural Chinese."
+        }
+      ],
+      "checks": {
+        "selected_sense": "Every actual 书 use refers to a readable book; no letter/document/write/title-abbreviation sense is substituted.",
+        "bilingual_alignment": "English and Chinese scene facts, required response elements and explanation agree.",
+        "natural_mandarin": "Scene, task, model and explanation Chinese are natural; the identified issues concern contextual scaffolds and lexical binding.",
+        "annotation_coverage": "All canonical and discovered Chinese learner fields have exact UTF-16 contiguous token coverage; this mechanical pass does not select meanings.",
+        "full_source_lookup": "Reviewed complete pinned assembled source, including author_support_glosses, annotation_overrides, tokens, field_annotations, glossed_exceptions and difficulty/support metadata omitted from compact packet.",
+        "rubric": "Exactly content 0/1/2 and usage 0/1/2; absent reason earns content 0, a thin/unclear stated reason may earn 1. Target usage remains separately scorable; no grammar-score dimension.",
+        "independent_operation": "Task supplies its own scene, options, goal and support; no preceding module required.",
+        "reference_gating": "reference_visibility is post_submission_only, canonical text equals reference_response; reference response and both reference explanations must be gated together at rendering. No full desired response appears in the elicitation; vocabulary/grammar cues support rather than replace choice and reasoning. Runtime gating itself was not executed.",
+        "variants_failures": "Acceptable variants preserve causal justification and sense; failures distinguish missing reason, scene contradiction and target failure from unrelated grammar.",
+        "grammar_load": "Scaffolded beginner task rather than presumed mastery; local extra constructions are disclosed. W1 resultative 看完 and demonstrative 本, W2 numeral 本 and 快…了, W3 先…再…/照着/能 are supported. No HSK level inferred."
+      },
+      "pattern_realization": {
+        "p000961": "留下这本书 realizes verb + readable-book noun; no p000962 count claim is made from demonstrative 这本."
+      }
+    },
+    {
+      "asset_id": "a-000511-writing-002",
+      "revision": 1,
+      "input_content_sha256": "37d19f9153c7d319034bccdab5c8670015642ea88a0011f87c213a9cf2aed8be",
+      "source_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "source_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "W002-CAINENG",
+          "severity": "major",
+          "field": "field_annotations[path=instructions.zh].tokens[surface=才能; entry_id=e000519]",
+          "explanation": "In 提交后才能看参考答案, 才 means only then and 能 expresses ability/permission. The assembled token maps 才能 to e000519, whose exact lexical candidate is the noun talent/ability/capacity, rather than this compositional construction. The correct author gloss only then be able to does not repair the incorrect lexical binding.",
+          "proposed_repair": "Add an override confined to instructions.zh, occurrence 1, splitting 才能 into 才 + 能; keep the local glosses only then and can/be able to, explicitly support the 后…才… relation, then reassemble and verify offsets and supporting IDs. Do not globally split lexical 才能 meaning talent."
+        },
+        {
+          "id": "W002-QIANMIAN",
+          "severity": "minor",
+          "field": "payload.author_support_glosses[surface=前面]; payload.grammar_support.zh occurrence 1",
+          "explanation": "The gloss earlier in this task is incorrect for “的”前面可以说明…. Here 前面 locates material before 的 in a noun phrase. In writing-001 the first 前面 in 前面提到的物品 does mean earlier in the task, so a single narrow gloss cannot cover both occurrences.",
+          "proposed_repair": "Use before; preceding in the phrase for the grammar-position occurrence. For writing-001 either provide field/occurrence-sensitive scaffolds or a concise gloss covering both earlier in the task and before in the phrase. Preserve the current natural Chinese."
+        }
+      ],
+      "checks": {
+        "selected_sense": "Every actual 书 use refers to a readable book; no letter/document/write/title-abbreviation sense is substituted.",
+        "bilingual_alignment": "English and Chinese scene facts, required response elements and explanation agree.",
+        "natural_mandarin": "Scene, task, model and explanation Chinese are natural; the identified issues concern contextual scaffolds and lexical binding.",
+        "annotation_coverage": "All canonical and discovered Chinese learner fields have exact UTF-16 contiguous token coverage; this mechanical pass does not select meanings.",
+        "full_source_lookup": "Reviewed complete pinned assembled source, including author_support_glosses, annotation_overrides, tokens, field_annotations, glossed_exceptions and difficulty/support metadata omitted from compact packet.",
+        "rubric": "Exactly content 0/1/2 and usage 0/1/2; absent reason earns content 0, a thin/unclear stated reason may earn 1. Target usage remains separately scorable; no grammar-score dimension.",
+        "independent_operation": "Task supplies its own scene, options, goal and support; no preceding module required.",
+        "reference_gating": "reference_visibility is post_submission_only, canonical text equals reference_response; reference response and both reference explanations must be gated together at rendering. No full desired response appears in the elicitation; vocabulary/grammar cues support rather than replace choice and reasoning. Runtime gating itself was not executed.",
+        "variants_failures": "Acceptable variants preserve causal justification and sense; failures distinguish missing reason, scene contradiction and target failure from unrelated grammar.",
+        "grammar_load": "Scaffolded beginner task rather than presumed mastery; local extra constructions are disclosed. W1 resultative 看完 and demonstrative 本, W2 numeral 本 and 快…了, W3 先…再…/照着/能 are supported. No HSK level inferred."
+      },
+      "pattern_realization": {
+        "p000961": "有星图的书 realizes modifier + 的 + 书; 送…书 has the noun as object.",
+        "p000962": "一本书 has numeral 一 + classifier 本 + noun 书; no interchangeability of 册/部 is claimed."
+      }
+    },
+    {
+      "asset_id": "a-000511-writing-003",
+      "revision": 1,
+      "input_content_sha256": "0880436c2399fe75461318d6d8051fbde8c657929e7735f3543a341e9f033ae9",
+      "source_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "source_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "W003-CAINENG",
+          "severity": "major",
+          "field": "field_annotations[path=instructions.zh].tokens[surface=才能; entry_id=e000519]",
+          "explanation": "In 提交后才能看参考答案, 才 means only then and 能 expresses ability/permission. The assembled token maps 才能 to e000519, whose exact lexical candidate is the noun talent/ability/capacity, rather than this compositional construction. The correct author gloss only then be able to does not repair the incorrect lexical binding.",
+          "proposed_repair": "Add an override confined to instructions.zh, occurrence 1, splitting 才能 into 才 + 能; keep the local glosses only then and can/be able to, explicitly support the 后…才… relation, then reassemble and verify offsets and supporting IDs. Do not globally split lexical 才能 meaning talent."
+        },
+        {
+          "id": "W003-QIANMIAN",
+          "severity": "minor",
+          "field": "payload.author_support_glosses[surface=前面]; payload.grammar_support.zh occurrence 1",
+          "explanation": "The gloss earlier in this task is incorrect for “的”前面可以说明…. Here 前面 locates material before 的 in a noun phrase. In writing-001 the first 前面 in 前面提到的物品 does mean earlier in the task, so a single narrow gloss cannot cover both occurrences.",
+          "proposed_repair": "Use before; preceding in the phrase for the grammar-position occurrence. For writing-001 either provide field/occurrence-sensitive scaffolds or a concise gloss covering both earlier in the task and before in the phrase. Preserve the current natural Chinese."
+        },
+        {
+          "id": "W003-ZAISHUO",
+          "severity": "major",
+          "field": "field_annotations[path=payload.task.zh].tokens[surface=再说; entry_id=e002824]; payload.author_support_glosses",
+          "explanation": "In 写你选哪种书和理由，再说你怎样看书、怎样练习, 再 is sequential then and 说 means state. The assembled token instead binds 再说 to e002824, whose source candidates are say again, defer discussion, moreover/besides. There is no whole-token contextual author gloss for 再说; the asset already supplies the appropriate separate 再 and 说 scaffolds.",
+          "proposed_repair": "Add a field-scoped override for payload.task.zh occurrence 1: 再说 -> 再 + 说, with then + state/say. Reassemble and verify supporting IDs/offsets; retain lexical 再说 elsewhere when its lexical senses apply."
+        }
+      ],
+      "checks": {
+        "selected_sense": "Every actual 书 use refers to a readable book; no letter/document/write/title-abbreviation sense is substituted.",
+        "bilingual_alignment": "English and Chinese scene facts, required response elements and explanation agree.",
+        "natural_mandarin": "Scene, task, model and explanation Chinese are natural; the identified issues concern contextual scaffolds and lexical binding.",
+        "annotation_coverage": "All canonical and discovered Chinese learner fields have exact UTF-16 contiguous token coverage; this mechanical pass does not select meanings.",
+        "full_source_lookup": "Reviewed complete pinned assembled source, including author_support_glosses, annotation_overrides, tokens, field_annotations, glossed_exceptions and difficulty/support metadata omitted from compact packet.",
+        "rubric": "Exactly content 0/1/2 and usage 0/1/2; absent reason earns content 0, a thin/unclear stated reason may earn 1. Target usage remains separately scorable; no grammar-score dimension.",
+        "independent_operation": "Task supplies its own scene, options, goal and support; no preceding module required.",
+        "reference_gating": "reference_visibility is post_submission_only, canonical text equals reference_response; reference response and both reference explanations must be gated together at rendering. No full desired response appears in the elicitation; vocabulary/grammar cues support rather than replace choice and reasoning. Runtime gating itself was not executed.",
+        "variants_failures": "Acceptable variants preserve causal justification and sense; failures distinguish missing reason, scene contradiction and target failure from unrelated grammar.",
+        "grammar_load": "Scaffolded beginner task rather than presumed mastery; local extra constructions are disclosed. W1 resultative 看完 and demonstrative 本, W2 numeral 本 and 快…了, W3 先…再…/照着/能 are supported. No HSK level inferred."
+      },
+      "pattern_realization": {
+        "p000961": "有图片和步骤的书 realizes modifier + 的 + 书.",
+        "p000963": "我先看书 refers to literally reading the chosen bread guide; 读书 is allowed only with the same literal reference."
+      }
+    },
+    {
+      "asset_id": "a-000511-introduction-001",
+      "revision": 1,
+      "input_content_sha256": "03a07e1c3d1e4f2dc1916b8904cadc229e959282374002a5e4d2c85aeeae6aa9",
+      "source_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/assembled/assets.jsonl",
+      "source_sha256": "f96d00f4a0d8fd6f192d07735f51357aa1b69e036a9d9db8a10892695a26d259",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "I001-DE",
+          "severity": "minor",
+          "field": "payload.author_support_glosses[surface=的]; payload.meaning_zh",
+          "explanation": "The sole 的 gloss says marks possession; after 我, forms my. This fits 我的书 but not 供阅读的书本, where 的 links a modifying phrase to its head noun. The definition is natural, and de5 is the correct reading in both uses; the scaffold is too narrow for this second learner field.",
+          "proposed_repair": "Expand the asset-local gloss to links an owner or modifier to a noun; after 我 forms my, or scope the two glosses to their actual fields. Keep the example, pinyin and definition."
+        }
+      ],
+      "checks": {
+        "selected_sense": "Every actual 书 use refers to a readable book; no letter/document/write/title-abbreviation sense is substituted.",
+        "bilingual_alignment": "English and Chinese scene facts, required response elements and explanation agree.",
+        "natural_mandarin": "Scene, task, model and explanation Chinese are natural; the identified issues concern contextual scaffolds and lexical binding.",
+        "annotation_coverage": "All canonical and discovered Chinese learner fields have exact UTF-16 contiguous token coverage; this mechanical pass does not select meanings.",
+        "full_source_lookup": "Reviewed complete pinned assembled source, including author_support_glosses, annotation_overrides, tokens, field_annotations, glossed_exceptions and difficulty/support metadata omitted from compact packet.",
+        "example_and_pinyin": "这是我的书。我看书。 equals canonical text. Zhè shì wǒ de shū. Wǒ kàn shū. and This is my book. I read books. align; citation shū/first tone is correct. Contextual prosody remains unresolved.",
+        "usage_and_exposure": "Ownership, identification and SVO explanations are correct; 看书 is taught as a whole expression in its literal reading use, without inferring a new study sense of bare 书. Exposure/repetition explicitly does not establish mastery.",
+        "independent_operation": "Meaning, example, translation, usage/pronunciation notes and supports are local; no practice plot or preceding module needed."
+      },
+      "pattern_realization": {
+        "p000961": "我的书 realizes possessor + 的 + book noun.",
+        "p000963": "我看书 is explicitly explained as the whole literal-reading expression."
+      }
+    }
+  ],
+  "repair_scope": "Fix exact contextual segmentation and support defects while preserving task design, reference text, questions and examples; no replacement stories. Original writing author repairs own three tasks plus closely related one-introduction support defect, truthful additional actual contributor."
+}

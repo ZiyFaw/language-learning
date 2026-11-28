@@ -1,0 +1,860 @@
+{
+  "job_id": "V2-REVIEW-507-000405-RECEPTIVE-5dbb0394",
+  "reviewer_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_note": "Assigned model is recorded as requested; no independently verifiable runtime model identifier is exposed.",
+  "reviewed_at": "2026-11-05T06:49:34.109959+00:00",
+  "review_type": "independent_model_review",
+  "independent": true,
+  "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+  "assignment_sha256": "edc170ef123d8181a5e05ae61bffda688c3877253839605c55634ec55ba86de2",
+  "phase_A_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/answers_A.json",
+  "phase_A_sha256": "9766e0f17c4740a9d82602b54a2b72e97a463549bd8eaa143ae29532ebe0346d",
+  "keys_B_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/keys_B.json",
+  "keys_B_sha256": "af8960de60d4e216d47a8fee63de62836ef67bb8072faeb8f67d48d90f218544",
+  "phase_B_assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/phase-B-assignment.json",
+  "phase_B_assignment_sha256": "f150bbcf5215110fbc05eb17dc5f9eeadbacb25e0bc56cbffccef02e61d328ad",
+  "phase_B_inputs_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/phase-B-inputs.json",
+  "phase_B_inputs_sha256": "b0d06568640d0255ed176136d988b65d829a0c38cdeb6b17747f93defc07f072",
+  "blind_inputs_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/inputs.json",
+  "blind_inputs_sha256": "8e6ad9448d0e0c55ea18c69341fc918fe56b870368dc9364539db40b5a5029bb",
+  "phase_A_unchanged": true,
+  "immutable_release": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "decision": "changes_required",
+  "summary": "All six exact revision-1 assets require assessment repair. The eighteen persisted blind answers match all eighteen keys, and the adjective/p000801 forms, evidence and offsets are sound, but every asset’s only claimed target-dependent question can be solved through redundant causal/before-after facts and/or unsupported-distractor elimination. q2/q3 do not depend on 根本. Correct answers and mechanical validity do not meet the required target-dependence criterion.",
+  "author_independence": {
+    "actual_author_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394",
+    "annotation_contributor_identity": "5dbb03946b9e6cf573bd845b257d938b/lead",
+    "reviewer_distinct_from_both": true,
+    "authoring_or_annotation_edits_performed": false
+  },
+  "blinding_account": {
+    "phase_A": "Verified original envelope and blind input hashes first. Read envelope key names and nonsemantic identity/scope/output/model/hash/exclusion fields plus complete learner-facing blind inputs. No source, author asset, key, prior review, family/freeze file or helper code was opened before answers_A.json was saved. The envelope hash map revealed file identities/hashes but no source or answer content.",
+    "phase_A_saved_sha256": "9766e0f17c4740a9d82602b54a2b72e97a463549bd8eaa143ae29532ebe0346d",
+    "phase_B": "After coordinator authorization and confirmation of the saved Phase A hash, verified keys_B, phase-B-inputs and phase-B-assignment. Read full exact assets/annotations, frozen objective, source row, policy, contract, directions and actual available family content. Did not consult prior reviewer judgment files. Metadata references to prior reviews inside frozen/component packets were not treated as evidence for these independent decisions.",
+    "compact_projection_account": "phase-B-inputs intentionally omits derived annotation metadata and author_support_glosses. Full keys_B assets equal the six pinned assembled JSONL source records. Full source was used for actual boundaries/glosses. The canonical content hash excludes only status and review_refs; recomputation with that convention matches all six frozen input hashes.",
+    "inputs_preserved": true
+  },
+  "verified_input_pins": [
+    {
+      "path": "content/manifests/sources.json",
+      "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matches": true
+    },
+    {
+      "path": "content/schemas/contract.md",
+      "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matches": true
+    },
+    {
+      "path": "content/schemas/asset.schema.json",
+      "expected_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "actual_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "matches": true
+    },
+    {
+      "path": "content/tools/validate.py",
+      "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "matches": true
+    },
+    {
+      "path": "content/production/author-policy-0.4.md",
+      "expected_sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "actual_sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "matches": true
+    },
+    {
+      "path": "content/production/parallel/reservations.json",
+      "expected_sha256": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+      "actual_sha256": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+      "matches": true
+    },
+    {
+      "path": "content/production/components/receptive-directions-v1.json",
+      "expected_sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "actual_sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json",
+      "expected_sha256": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+      "actual_sha256": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json",
+      "expected_sha256": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+      "actual_sha256": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/inputs.json",
+      "expected_sha256": "30452752bccf5d543045977c6e83179a7d532359eb0341e608a96f9f1bc31b2e",
+      "actual_sha256": "30452752bccf5d543045977c6e83179a7d532359eb0341e608a96f9f1bc31b2e",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "expected_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "actual_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "expected_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876",
+      "actual_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876",
+      "matches": true
+    },
+    {
+      "path": "content/tools/production_queue.py",
+      "expected_sha256": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+      "actual_sha256": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/inputs.json",
+      "expected_sha256": "8e6ad9448d0e0c55ea18c69341fc918fe56b870368dc9364539db40b5a5029bb",
+      "actual_sha256": "8e6ad9448d0e0c55ea18c69341fc918fe56b870368dc9364539db40b5a5029bb",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "expected_sha256": "edc170ef123d8181a5e05ae61bffda688c3877253839605c55634ec55ba86de2",
+      "actual_sha256": "edc170ef123d8181a5e05ae61bffda688c3877253839605c55634ec55ba86de2",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/answers_A.json",
+      "expected_sha256": "9766e0f17c4740a9d82602b54a2b72e97a463549bd8eaa143ae29532ebe0346d",
+      "actual_sha256": "9766e0f17c4740a9d82602b54a2b72e97a463549bd8eaa143ae29532ebe0346d",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/keys_B.json",
+      "expected_sha256": "af8960de60d4e216d47a8fee63de62836ef67bb8072faeb8f67d48d90f218544",
+      "actual_sha256": "af8960de60d4e216d47a8fee63de62836ef67bb8072faeb8f67d48d90f218544",
+      "matches": true
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/phase-B-inputs.json",
+      "expected_sha256": "b0d06568640d0255ed176136d988b65d829a0c38cdeb6b17747f93defc07f072",
+      "actual_sha256": "b0d06568640d0255ed176136d988b65d829a0c38cdeb6b17747f93defc07f072",
+      "matches": true
+    }
+  ],
+  "source_evidence_check": {
+    "artifact_path": "content/research/lexical/snapshots/cedict-20261103.txt.gz",
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "artifact_hash_verified": true,
+    "line_number_1_based": 57583,
+    "line_text": "根本 根本 [gen1 ben3] /fundamental/basic/root/simply/absolutely (not)/(not) at all/CL:個|个[ge4]/",
+    "line_sha256_utf8_without_newline": "626f394255d3effa2c056873d4a7d2cce420ad0ea010894ded144abefa723562",
+    "line_hash_verified": true,
+    "evidence_scope": "The exact row supports the fundamental/basic glosses and citation gen1 ben3. Adjective grouping, p000801 constructions, naturalness, contexts, translations, phonetic guidance and causal interpretations are editorial judgments. No corpus attestation, sense frequency, HSK mapping or acoustic measurement is inferred.",
+    "frozen_objective_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json",
+    "frozen_objective_sha256": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+    "frozen_pattern_review": "p000801 is realized within its compact 根本问题, explicit 根本的改变 and 最根本的问题 scopes. No free 的 deletion, arbitrary degree rule, blanket predicative ban, noun-basis or emphatic-adverb assessment is introduced."
+  },
+  "batch_checks": {
+    "blind_questions_solved": 18,
+    "blind_key_matches": 18,
+    "equally_defensible_alternative_answers": 0,
+    "genuinely_target_dependent_questions_by_asset": {
+      "a-000507-listening-001": 0,
+      "a-000507-listening-002": 0,
+      "a-000507-listening-003": 0,
+      "a-000507-reading-001": 0,
+      "a-000507-reading-002": 0,
+      "a-000507-reading-003": 0
+    },
+    "answer_positions": "L1 B/C/A; L2 A/B/B; L3 C/A/C; R1 C/B/A; R2 B/A/C; R3 C/A/B. No simple repeating answer-letter cycle was found.",
+    "distractor_assessment": "The logistical foils are generally interpretable alternatives. The six semantic q1 items reuse one underlying/foundational option against absent cost/time/speed dimensions; this batch-level shape creates an additional elimination strategy. Presence of target_dependent:true booleans or exact evidence quotes is not validity evidence.",
+    "new_models_or_audio_created": false,
+    "legacy_validator_run": false,
+    "mechanical_validation_scope": "Independent read-only hash/JSON/UTF-16/unique-quote/turn/content-hash checks only; no canonical report or shared file written.",
+    "non_receptive_policy": "Writing reason rubrics, speaking success counting and correction handling are not fields in these six receptive assets; they were not awarded approval by this bounded review."
+  },
+  "actual_family_review": {
+    "family_plan_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json",
+    "family_plan_sha256": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+    "receptive_scenarios": [
+      "Caretaker and cracked pipe with cleaning/repair logistics",
+      "Choir breathing coordination and rehearsal logistics",
+      "Canteen ordering-system change and trial logistics",
+      "Village-library access hours and meeting/card samples",
+      "Workshop outages and proposed independent power supply",
+      "Student copying-to-error-analysis habits and notebook layout"
+    ],
+    "within_six_result": "These are materially different settings, causal structures and question facts; shared 根本 forms and problem/change framing alone do not make them translations or adaptations. The repeated semantic-option strategy is an assessment-design flaw documented separately.",
+    "actual_other_source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assets.jsonl",
+    "actual_other_source_sha256": "abe19b812bdc841d18fa40ba485f32b613d9b3a9831eadcf1be859e735f60391",
+    "actual_other_content_inspected": [
+      "Speaking parking: forty cars/twenty spaces, missing entrance sign, evening delivery-space conflict",
+      "Speaking furniture apprentice: missing drawing-reading training, clamping demonstration, inspection criteria",
+      "Speaking custom cloth-bag shop: lost dimension slips, confirmation before cutting, matching bags and records by order number",
+      "Introduction: neutral plan-needs-change example"
+    ],
+    "cross_modal_result": "No actual plot equivalence or specific answer leakage found between these available productive/introduction records and the six receptive records. Canteen individual ordering and cloth-bag custom orders have different problem/solution structures; workshop outages and furniture-station training are likewise different. The introduction teaches the adjective but reveals none of the six scene answers. This is not a full acceptance review of the other assets.",
+    "limitation": "No actual writing assets.jsonl exists yet in the allocated V2 writing-author directory at this review time; only its planned families were available. Future writing content must receive an actual cross-modal comparison. No global final family clearance is claimed.",
+    "unproduced_replacement_banks": "The family plan reserves two additional families per receptive modality, but they remain unproduced; this six-asset initial bank does not establish the full runtime reserve release gate.",
+    "release_clearance": false
+  },
+  "assets": [
+    {
+      "asset_id": "a-000507-listening-001",
+      "revision": 1,
+      "content_sha256": "0ccdba9978d0b110bf8ce7d35a8d4e132b4ba9ab204cb0a8c74ac9b80d862c12",
+      "decision": "changes_required",
+      "review_type": "independent_model_review",
+      "independent": true,
+      "author_source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "questions": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "matches": true,
+          "evidence_quote": "水管上有裂口，这是根本问题。",
+          "evidence_span": {
+            "start": 20,
+            "end": 34
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": true,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "matches": true,
+          "evidence_quote": "下午两点来。",
+          "evidence_span": {
+            "start": 46,
+            "end": 52
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "matches": true,
+          "evidence_quote": "我在一楼等你。",
+          "evidence_span": {
+            "start": 60,
+            "end": 67
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        }
+      ],
+      "linguistic_assessment": {
+        "frozen_sense": "s000405 adjective fundamental/basic/underlying; not noun basis, emphatic adverb, or elementary/easy",
+        "realized_pattern_id": "p000801",
+        "realized_form": "compact 根本问题",
+        "sense_and_scoped_form_correct": true,
+        "mandarin_naturalness": "Natural short caretaker dialogue overall; see minor morning-option and explanation-scope findings.",
+        "bilingual_alignment": "All three prompts, all nine options, all three explanations, scenario and directions were read in both languages. Keys are defensible and no option is equally supported. Contextual foundation/cause paraphrases are editorial explanations rather than source attestations; specific wording findings are below.",
+        "actual_annotation_review": "楼道|地上, 擦|地 (dì), 有|水, 根本|问题, 哪|一|方面, 一|楼 and 二|楼 correctly preserve context. 几点 is a valid what-time support headword; the grammar explains it, so a lexical whole-token analysis is defensible.",
+        "pronunciation_notes_review": "Citation gēnběn/gen1 ben3 and floor dì are sound. yīlóu is explicitly citation notation rather than a prescription against contextual yìlóu; no measured audio claim is made.",
+        "scaffold_and_difficulty": "Non-target entry IDs are required-known/knowledge-check candidates, not evidence of mastery. Unranked forms have local contextual glosses and 短文 is explicitly short passage in reading directions. Grammar exceptions provide local support beyond the listed foundation references; source rank/familiarity ratios do not license serving without actual support or checks. Local representation/support gaps are listed where found.",
+        "model_visibility": "Keys, explanations, evidence, author metadata and full models were absent from the blind learner packet and are declared post-answer/internal. Non-target support must be available symmetrically without pre-answer target gloss or full passage translation.",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "mechanical_observations": {
+        "evidence_all_exact_unique_utf16": true,
+        "token_offsets_checked": true,
+        "actual_chinese_field_annotations_count": 17,
+        "canonical_token_count": 48,
+        "field_token_count": 103,
+        "all_realized_han_tokens_have_entry_id_or_explicit_gloss": true,
+        "listening_canonical_turns_agree": true,
+        "han_characters": 55,
+        "within_type_length_range": true,
+        "estimated_seconds": 18.33,
+        "duration_is_estimate_only": true,
+        "mechanics_establish_linguistic_acceptance": false
+      },
+      "findings": [
+        {
+          "id": "L1-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "After masking 根本, the repeated water on the floor and the explicitly cracked water pipe still make the leak-source relationship the obvious choice. q1 B is that relationship; repair cost and crack-onset date in A/C are absent. The causal scene and elimination therefore recover B without knowing the adjective. q2/q3 are only time/location facts. The asset has no genuinely target-dependent question despite q1.target_dependent=true.",
+          "proposed_repair": "Preserve the scoped adjective construction but redesign q1 and its scene together. Use a neutral issue whose underlying status cannot be inferred from a physically obvious cause; make rival interpretations plausible for the same issue rather than unmentioned cost/onset facts. If cost/date appear as rivals, supply them as balanced background without paraphrasing 根本. Verify with a fresh masked-target solve that scene facts and elimination do not uniquely select the key.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "L1-TIME-WORDING",
+          "severity": "minor",
+          "field": "payload.questions[1].options[0].text.zh",
+          "explanation": "上午两点 is not idiomatic standard Mandarin for 2 a.m.; 上午 normally denotes the later morning. The English says Two in the morning. The correct key remains C, but this avoidable flaw also weakens an already easy distractor.",
+          "proposed_repair": "Use 凌晨两点 with the corresponding English, or choose a plausible contrasting hour in the stated afternoon. Update its local support/annotations if the form changes.",
+          "blocks_acceptance": false
+        },
+        {
+          "id": "L1-CAUSE-SCOPE",
+          "severity": "minor",
+          "field": "payload.questions[0].explanation.zh/en",
+          "explanation": "The explanation defines 根本问题 in terms of the main cause. That is a reasonable contextual interpretation here, but the frozen adjective means fundamental/basic/underlying and does not universally encode causal origin. The current first clause can overteach a narrower equivalence.",
+          "proposed_repair": "State the fundamental/underlying property first and mark the causal connection explicitly as an interpretation of this particular context. Do not present main cause as an exhaustive lexical definition.",
+          "blocks_acceptance": false
+        }
+      ],
+      "accepted_draft": false,
+      "human_approved": false,
+      "publication_approved": false
+    },
+    {
+      "asset_id": "a-000507-listening-002",
+      "revision": 1,
+      "content_sha256": "e5c7163876fc9c4e39a3f74f8218a96c8cfa60ace1a5805fb4b2d436bd3f29b5",
+      "decision": "changes_required",
+      "review_type": "independent_model_review",
+      "independent": true,
+      "author_source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "questions": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "matches": true,
+          "evidence_quote": "换气配合是最根本的问题。",
+          "evidence_span": {
+            "start": 23,
+            "end": 35
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": true,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "matches": true,
+          "evidence_quote": "下次去音乐教室",
+          "evidence_span": {
+            "start": 46,
+            "end": 53
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "matches": true,
+          "evidence_quote": "请带上乐谱。",
+          "evidence_span": {
+            "start": 63,
+            "end": 69
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        }
+      ],
+      "linguistic_assessment": {
+        "frozen_sense": "s000405 adjective fundamental/basic/underlying; not noun basis, emphatic adverb, or elementary/easy",
+        "realized_pattern_id": "p000801",
+        "realized_form": "最根本的 + 问题",
+        "sense_and_scoped_form_correct": true,
+        "mandarin_naturalness": "Conversational choir scene is coherent. 换气配合 is interpretable as coordination of singers’ breathing; see the awkward q1 Chinese option.",
+        "bilingual_alignment": "All three prompts, all nine options, all three explanations, scenario and directions were read in both languages. Keys are defensible and no option is equally supported. Contextual foundation/cause paraphrases are editorial explanations rather than source attestations; specific wording findings are below.",
+        "actual_annotation_review": "换气|配合, 最|根本|的|问题 and 带上|乐谱 are contextually sound. Music-classroom is a defensible whole phrase with an explicit local gloss. Review the highest-degree boundary noted below.",
+        "pronunciation_notes_review": "gēnběn/gen1 ben3, huànqì, pèihé, yuèpǔ, neutral de/ma and the warning against mechanically full dipping third tones are sound editorial guidance.",
+        "scaffold_and_difficulty": "Non-target entry IDs are required-known/knowledge-check candidates, not evidence of mastery. Unranked forms have local contextual glosses and 短文 is explicitly short passage in reading directions. Grammar exceptions provide local support beyond the listed foundation references; source rank/familiarity ratios do not license serving without actual support or checks. Local representation/support gaps are listed where found.",
+        "model_visibility": "Keys, explanations, evidence, author metadata and full models were absent from the blind learner packet and are declared post-answer/internal. Non-target support must be available symmetrically without pre-answer target gloss or full passage translation.",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "mechanical_observations": {
+        "evidence_all_exact_unique_utf16": true,
+        "token_offsets_checked": true,
+        "actual_chinese_field_annotations_count": 17,
+        "canonical_token_count": 44,
+        "field_token_count": 93,
+        "all_realized_han_tokens_have_entry_id_or_explicit_gloss": true,
+        "listening_canonical_turns_agree": true,
+        "han_characters": 59,
+        "within_type_length_range": true,
+        "estimated_seconds": 19.67,
+        "duration_is_estimate_only": true,
+        "mechanics_establish_linguistic_acceptance": false
+      },
+      "findings": [
+        {
+          "id": "L2-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "Even without 根本, the explicit clothing-color versus breathing-coordination pair in a choir setting makes the foundational-importance option A available through common sense. B/C assert longest practice duration and highest cost, with no supporting facts. 最 supplies a general superlative but does not force knowledge of 根本. The only other questions ask the venue and what to bring. This named issue pair plus elimination defeats the sole claimed target-dependent question.",
+          "proposed_repair": "Remove the obvious costume-versus-breathing hierarchy or replace it with equally plausible, neutrally described rehearsal issues. Preserve 最根本的 + noun and its comparison scope. Build q1 alternatives about the same referent with comparable contextual plausibility, so the criterion expressed by the target is decisive; avoid absent-time/absent-cost foils and retest with the target masked.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "L2-OPTION-NATURALNESS",
+          "severity": "minor",
+          "field": "payload.questions[0].options[0].text.zh",
+          "explanation": "换气配合对合唱的基础最重要 is understandable but awkward: 对合唱的基础最重要 treats the foundation as the beneficiary of importance. The English foundational-importance interpretation is defensible, but the Chinese reads like a literal paraphrase.",
+          "proposed_repair": "Use an idiomatic formulation such as 对合唱来说，换气配合是最基础的问题, then align the English and redo the option as part of the target-dependence repair.",
+          "blocks_acceptance": false
+        },
+        {
+          "id": "L2-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "field_annotations at payload.questions[0].options[2].text.zh; payload.segmentation_concerns",
+          "explanation": "The actual option is tokenized 换气|配合|的|练习|费用|最高, whereas the field-specific author concern requests 最|高. 最高 as highest is a real contextual dictionary reading, so the existing token is not semantically false. However, the intended local degree construction and assembled lexical treatment were not reconciled; the local gloss list supplies 最 and 高 rather than a selected whole-token gloss.",
+          "proposed_repair": "Adjudicate this exact occurrence: split 最|高 to match the declared degree analysis, or explicitly retain the whole unit with the contextual meaning highest in cost and document that decision. Do not use a global substring rule or duplicate evidence/turn overrides.",
+          "blocks_acceptance": false
+        }
+      ],
+      "accepted_draft": false,
+      "human_approved": false,
+      "publication_approved": false
+    },
+    {
+      "asset_id": "a-000507-listening-003",
+      "revision": 1,
+      "content_sha256": "033b5dca7d7edfc3303c7ad1a23d8ff843999222dff24265a79908d8d855af43",
+      "decision": "changes_required",
+      "review_type": "independent_model_review",
+      "independent": true,
+      "author_source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "questions": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "matches": true,
+          "evidence_quote": "食堂下月有根本的改变：",
+          "evidence_span": {
+            "start": 0,
+            "end": 11
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": true,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "matches": true,
+          "evidence_quote": "前一天晚上八点截止。",
+          "evidence_span": {
+            "start": 40,
+            "end": 50
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "matches": true,
+          "evidence_quote": "下周一先试一次",
+          "evidence_span": {
+            "start": 50,
+            "end": 57
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        }
+      ],
+      "linguistic_assessment": {
+        "frozen_sense": "s000405 adjective fundamental/basic/underlying; not noun basis, emphatic adverb, or elementary/easy",
+        "realized_pattern_id": "p000801",
+        "realized_form": "根本的 + 改变",
+        "sense_and_scoped_form_correct": true,
+        "mandarin_naturalness": "The lunch announcement and question/answer turn are coherent; a preliminary trial next Monday can precede general adoption next month.",
+        "bilingual_alignment": "All three prompts, all nine options, all three explanations, scenario and directions were read in both languages. Keys are defensible and no option is equally supported. Contextual foundation/cause paraphrases are editorial explanations rather than source attestations; specific wording findings are below.",
+        "actual_annotation_review": "Target boundaries, 改变 noun use, 点菜 versus clock 点, and 完成|得|很|快 are correct. 前一天 is explicitly glossed as the previous day; 一次 needs the documented local analysis below.",
+        "pronunciation_notes_review": "gēnběn/gen1 ben3, diǎn for both ordering and clock time, and citation-versus-connected 一 distinctions are sound; no audio or measured sandhi is asserted.",
+        "scaffold_and_difficulty": "Non-target entry IDs are required-known/knowledge-check candidates, not evidence of mastery. Unranked forms have local contextual glosses and 短文 is explicitly short passage in reading directions. Grammar exceptions provide local support beyond the listed foundation references; source rank/familiarity ratios do not license serving without actual support or checks. Local representation/support gaps are listed where found.",
+        "model_visibility": "Keys, explanations, evidence, author metadata and full models were absent from the blind learner packet and are declared post-answer/internal. Non-target support must be available symmetrically without pre-answer target gloss or full passage translation.",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "mechanical_observations": {
+        "evidence_all_exact_unique_utf16": true,
+        "token_offsets_checked": true,
+        "actual_chinese_field_annotations_count": 17,
+        "canonical_token_count": 41,
+        "field_token_count": 98,
+        "all_realized_han_tokens_have_entry_id_or_explicit_gloss": true,
+        "listening_canonical_turns_agree": true,
+        "han_characters": 58,
+        "within_type_length_range": true,
+        "estimated_seconds": 19.33,
+        "duration_is_estimate_only": true,
+        "mechanics_establish_linguistic_acceptance": false
+      },
+      "findings": [
+        {
+          "id": "L3-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "The explicit switch from uniform meal provision to individual advance orders already describes an operating-model change, so C can be inferred with 根本 masked. A/B claim cheapness or fast completion, neither mentioned. The colon supplies a redundant concrete route to the foundational answer. q2/q3 ask the ordering deadline and trial day and do not depend on the target.",
+          "proposed_repair": "Keep 根本的改变 but remove the explicit diagnostic before/after system contrast from the assessed scene, or otherwise make it insufficient to decide the target characterization. Redesign q1 with plausible competing interpretations of the same neutral change; balance any cost/speed background instead of leaving both foils unsupported. Do not add a synonymous underlying-change paraphrase. Obtain a new blind masked-target check.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "L3-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "tokens at text 试一次 and 前一天; matching actual question fields; payload.segmentation_concerns",
+          "explanation": "The actual annotation keeps 一次 as e000330 and 前一天 as a whole glossed phrase, although the author explicitly requests 试|一|次 and 前|一|天 in the named fields. Once and the previous day are valid contextual meanings, so this is an unresolved local representation choice, not proof that either whole phrase is linguistically impossible. e000330 also has unrelated first/linear candidates that must not become selected meanings.",
+          "proposed_repair": "For the declared literal action-count construction, implement field/occurrence-specific 试|一|次 and the intended relative-day analysis, or record an explicit reviewed decision to retain the phrases with once/the previous day. Cover actual prompt/explanation occurrences separately; do not add mirror overrides for turns/evidence.",
+          "blocks_acceptance": false
+        }
+      ],
+      "accepted_draft": false,
+      "human_approved": false,
+      "publication_approved": false
+    },
+    {
+      "asset_id": "a-000507-reading-001",
+      "revision": 1,
+      "content_sha256": "f7a851e6b464a8216b1aaa789bf7e79896e0afe80c2cf12a030d850858ece6d8",
+      "decision": "changes_required",
+      "review_type": "independent_model_review",
+      "independent": true,
+      "author_source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "questions": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "matches": true,
+          "evidence_quote": "开放时间是根本问题。",
+          "evidence_span": {
+            "start": 30,
+            "end": 40
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": true,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "matches": true,
+          "evidence_quote": "会议在周六上午举行",
+          "evidence_span": {
+            "start": 40,
+            "end": 49
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "matches": true,
+          "evidence_quote": "借书证的样本放在门边桌上",
+          "evidence_span": {
+            "start": 50,
+            "end": 62
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        }
+      ],
+      "linguistic_assessment": {
+        "frozen_sense": "s000405 adjective fundamental/basic/underlying; not noun basis, emphatic adverb, or elementary/easy",
+        "realized_pattern_id": "p000801",
+        "realized_form": "compact 根本问题",
+        "sense_and_scoped_form_correct": true,
+        "mandarin_naturalness": "The library-meeting passage is coherent; a Saturday meeting need not share the library’s weekday public opening hours.",
+        "bilingual_alignment": "All three prompts, all nine options, all three explanations, scenario and directions were read in both languages. Keys are defensible and no option is equally supported. Contextual foundation/cause paraphrases are editorial explanations rather than source attestations; specific wording findings are below.",
+        "actual_annotation_review": "村|图书馆, 工作日|白天, 根本|问题, 一|张, 门边|桌|上 and 窗边|桌|上 are sound. 会上 is a defensible phrase glossed at the meeting, not a modal 会.",
+        "pronunciation_notes_review": "The contextual xíng in 举行 and tiáo in 调整 are correct. Target citation is supported by the frozen pronunciation, but contextual phonetics remain unresolved.",
+        "scaffold_and_difficulty": "Non-target entry IDs are required-known/knowledge-check candidates, not evidence of mastery. Unranked forms have local contextual glosses and 短文 is explicitly short passage in reading directions. Grammar exceptions provide local support beyond the listed foundation references; source rank/familiarity ratios do not license serving without actual support or checks. Local representation/support gaps are listed where found.",
+        "model_visibility": "Keys, explanations, evidence, author metadata and full models were absent from the blind learner packet and are declared post-answer/internal. Non-target support must be available symmetrically without pre-answer target gloss or full passage translation.",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "mechanical_observations": {
+        "evidence_all_exact_unique_utf16": true,
+        "token_offsets_checked": true,
+        "actual_chinese_field_annotations_count": 17,
+        "canonical_token_count": 46,
+        "field_token_count": 99,
+        "all_realized_han_tokens_have_entry_id_or_explicit_gloss": true,
+        "listening_canonical_turns_agree": null,
+        "han_characters": 65,
+        "within_type_length_range": true,
+        "estimated_seconds": null,
+        "duration_is_estimate_only": null,
+        "mechanics_establish_linguistic_acceptance": false
+      },
+      "findings": [
+        {
+          "id": "R1-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "The passage explicitly says the library opens only while villagers are working. That clash independently identifies an underlying access/service problem, selecting C with 根本 masked. A/B about high adjustment cost and early onset have no evidence. q2/q3 concern meeting time and card-sample location, so no other item repairs target dependence.",
+          "proposed_repair": "Retain the compact 根本问题 phrase in a less diagnostically causal context. Remove the separately stated access-barrier explanation or replace it with balanced facts that do not establish the key. Make competing q1 evaluations plausible for the same opening-hours issue and require the target meaning to distinguish them. Recheck both languages and the full masked scene/options.",
+          "blocks_acceptance": true
+        }
+      ],
+      "accepted_draft": false,
+      "human_approved": false,
+      "publication_approved": false
+    },
+    {
+      "asset_id": "a-000507-reading-002",
+      "revision": 1,
+      "content_sha256": "671bff1e67214aa4ea4edc4036df840a2242dfc060d5a769c2ae505d4ad4b97e",
+      "decision": "changes_required",
+      "review_type": "independent_model_review",
+      "independent": true,
+      "author_source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "questions": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "matches": true,
+          "evidence_quote": "负责人提出根本的改变：",
+          "evidence_span": {
+            "start": 22,
+            "end": 33
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": true,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "matches": true,
+          "evidence_quote": "技术员带图纸来。",
+          "evidence_span": {
+            "start": 57,
+            "end": 65
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "matches": true,
+          "evidence_quote": "不用写姓名。",
+          "evidence_span": {
+            "start": 79,
+            "end": 85
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        }
+      ],
+      "linguistic_assessment": {
+        "frozen_sense": "s000405 adjective fundamental/basic/underlying; not noun basis, emphatic adverb, or elementary/easy",
+        "realized_pattern_id": "p000801",
+        "realized_form": "根本的 + 改变",
+        "sense_and_scoped_form_correct": true,
+        "mandarin_naturalness": "The workshop log is coherent; the independent power system is a proposal, not an already completed installation.",
+        "bilingual_alignment": "All three prompts, all nine options, all three explanations, scenario and directions were read in both languages. Keys are defensible and no option is equally supported. Contextual foundation/cause paraphrases are editorial explanations rather than source attestations; specific wording findings are below.",
+        "actual_annotation_review": "三|次 correctly avoids the unrelated cubic headword; 写|意见 avoids freehand-painting 写意; 姓名|表 means name list. 为 is benefactive wèi, 供电 has gōng, and 不用 means need not. See local construction-boundary consistency finding.",
+        "pronunciation_notes_review": "Benefactive wèi and gōng in 供电 are correct. Need-not 不用 is correctly distinguished from tool-use 用 and prohibition; target contextual phonetics remain unresolved.",
+        "scaffold_and_difficulty": "Non-target entry IDs are required-known/knowledge-check candidates, not evidence of mastery. Unranked forms have local contextual glosses and 短文 is explicitly short passage in reading directions. Grammar exceptions provide local support beyond the listed foundation references; source rank/familiarity ratios do not license serving without actual support or checks. Local representation/support gaps are listed where found.",
+        "model_visibility": "Keys, explanations, evidence, author metadata and full models were absent from the blind learner packet and are declared post-answer/internal. Non-target support must be available symmetrically without pre-answer target gloss or full passage translation.",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "mechanical_observations": {
+        "evidence_all_exact_unique_utf16": true,
+        "token_offsets_checked": true,
+        "actual_chinese_field_annotations_count": 17,
+        "canonical_token_count": 52,
+        "field_token_count": 98,
+        "all_realized_han_tokens_have_entry_id_or_explicit_gloss": true,
+        "listening_canonical_turns_agree": null,
+        "han_characters": 75,
+        "within_type_length_range": true,
+        "estimated_seconds": null,
+        "duration_is_estimate_only": null,
+        "mechanics_establish_linguistic_acceptance": false
+      },
+      "findings": [
+        {
+          "id": "R2-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "Repeated outages followed by a proposed independent supply system already make the underlying-system answer B inferable without 根本. A/C introduce speed and cheapness without evidence. The independent-system proposal after the colon duplicates the conceptual work of the adjective. q2/q3 ask drawings and name requirements and are target-independent.",
+          "proposed_repair": "Preserve 根本的改变 but use a neutral proposal or remove the detailed outage-to-independent-system causal solution from what determines q1. Supply balanced non-diagnostic context and plausible rival readings of the same proposal, without a synonymous foundational paraphrase. Retest the complete passage/options with the target masked.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R2-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "tokens text 只能/不用; field_annotations at payload.questions[2].options[2].text.zh; payload.segmentation_concerns",
+          "explanation": "The assembled text keeps 只能 and 不用 as lexical units and the option keeps 不用, while the author requests 只|能 and 不|用 for specific constructions. Their dictionary meanings can only/need not are correct in context, and the grammar support correctly distinguishes need not from prohibition. The field-specific intended analysis remains unreconciled.",
+          "proposed_repair": "Adjudicate those exact occurrences: either apply the declared pieces and contextual need/can support, or explicitly retain the lexical units and attach can only/need not as the selected local readings. Preserve the no-prohibition distinction and avoid blanket replacement.",
+          "blocks_acceptance": false
+        }
+      ],
+      "accepted_draft": false,
+      "human_approved": false,
+      "publication_approved": false
+    },
+    {
+      "asset_id": "a-000507-reading-003",
+      "revision": 1,
+      "content_sha256": "bcfb913b2e175dae873242b6505ebcedc2ae9955f18452057d4ab595a6e09ef7",
+      "decision": "changes_required",
+      "review_type": "independent_model_review",
+      "independent": true,
+      "author_source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "questions": [
+        {
+          "question_id": "q1",
+          "phase_A_answer": "C",
+          "revealed_key": "C",
+          "matches": true,
+          "evidence_quote": "这个月我的学习习惯有根本的改变：",
+          "evidence_span": {
+            "start": 16,
+            "end": 32
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": true,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "phase_A_answer": "A",
+          "revealed_key": "A",
+          "matches": true,
+          "evidence_quote": "错题写在左页",
+          "evidence_span": {
+            "start": 58,
+            "end": 64
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "phase_A_answer": "B",
+          "revealed_key": "B",
+          "matches": true,
+          "evidence_quote": "星期五我把本子交给老师。",
+          "evidence_span": {
+            "start": 75,
+            "end": 87
+          },
+          "utf16_half_open_exact": true,
+          "unique_evidence_quote": true,
+          "declared_target_dependent": false,
+          "independently_target_dependent": false
+        }
+      ],
+      "linguistic_assessment": {
+        "frozen_sense": "s000405 adjective fundamental/basic/underlying; not noun basis, emphatic adverb, or elementary/easy",
+        "realized_pattern_id": "p000801",
+        "realized_form": "根本的 + 改变",
+        "sense_and_scoped_form_correct": true,
+        "mandarin_naturalness": "The study diary is coherent. 找错在哪里 is colloquial but interpretable as locating the error; the final 的 sentence is natural but needs its own support.",
+        "bilingual_alignment": "All three prompts, all nine options, all three explanations, scenario and directions were read in both languages. Keys are defensible and no option is equally supported. Contextual foundation/cause paraphrases are editorial explanations rather than source attestations; specific wording findings are below.",
+        "actual_annotation_review": "再|说明 correctly avoids 再说|明; 出错|的|原因, 左|页, 右|页, 交给|老师, 星期|几 and 持续|时间 are sound. 每次 and final 的 support need the adjudications below.",
+        "pronunciation_notes_review": "gěi in 交给 and cháng for duration are correct. The target citation remains gēnběn and no contextual acoustic claim is made.",
+        "scaffold_and_difficulty": "Non-target entry IDs are required-known/knowledge-check candidates, not evidence of mastery. Unranked forms have local contextual glosses and 短文 is explicitly short passage in reading directions. Grammar exceptions provide local support beyond the listed foundation references; source rank/familiarity ratios do not license serving without actual support or checks. Local representation/support gaps are listed where found.",
+        "model_visibility": "Keys, explanations, evidence, author metadata and full models were absent from the blind learner packet and are declared post-answer/internal. Non-target support must be available symmetrically without pre-answer target gloss or full passage translation.",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "mechanical_observations": {
+        "evidence_all_exact_unique_utf16": true,
+        "token_offsets_checked": true,
+        "actual_chinese_field_annotations_count": 17,
+        "canonical_token_count": 59,
+        "field_token_count": 99,
+        "all_realized_han_tokens_have_entry_id_or_explicit_gloss": true,
+        "listening_canonical_turns_agree": null,
+        "han_characters": 78,
+        "within_type_length_range": true,
+        "estimated_seconds": null,
+        "duration_is_estimate_only": null,
+        "mechanics_establish_linguistic_acceptance": false
+      },
+      "findings": [
+        {
+          "id": "R3-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "The explicit change from copying answers to locating and explaining errors independently establishes a deep change of learning method, selecting C with 根本 masked. A/B concern rapid onset or long duration without evidence. 这个月 does not establish either rival. q2/q3 ask page side and weekday. Thus q1 is answerable through the before/after pair and elimination, leaving no genuinely target-dependent question.",
+          "proposed_repair": "Retain 根本的改变 but remove the independently diagnostic copying-versus-analysis contrast from the assessed inference, or use neutral habit details that do not establish depth. Build plausible alternatives whose selection requires the target meaning rather than unsupported temporal claims. Keep supports symmetrical and run a fresh masked-target blind solve.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R3-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "tokens text 每次; payload.segmentation_concerns",
+          "explanation": "The actual text has 每次 as e001011, while the author explicitly asks for 每|次 and states that a lexicalized every-time unit is not assumed. Each time is a defensible contextual unit, and the grammar support explains the sequence, but the intended constituent scaffold and actual token boundary were not reconciled.",
+          "proposed_repair": "Choose this exact occurrence explicitly: split 每|次 as declared, or retain 每次 with an asset-local each time gloss and a reviewed contextual decision. Do not infer mastery from the dictionary/rank entry.",
+          "blocks_acceptance": false
+        },
+        {
+          "id": "R3-FINAL-DE-SUPPORT",
+          "severity": "minor",
+          "field": "text 新本子是绿色的; payload.grammar_exceptions; payload.author_support_glosses 的",
+          "explanation": "The local 的 gloss only describes linking a modifier to its noun. In 新本子是绿色的, sentence-final 的 has no overt following noun; this color-description/nominalized-property use is not the same surface construction as 根本的改变. The grammar exceptions do not explain it, despite the no-presumed-mastery policy. The sentence itself is natural.",
+          "proposed_repair": "Add concise asset-local support for the color-description pattern 是 + color expression + 的, explicitly explaining that this final 的 does not introduce an overt following noun. Keep it separate from the target adjective-linker construction. The existing natural sentence can be retained.",
+          "blocks_acceptance": false
+        }
+      ],
+      "accepted_draft": false,
+      "human_approved": false,
+      "publication_approved": false
+    }
+  ],
+  "required_next_step": "Author repair all six q1 scenes/questions while retaining the frozen adjective objective and scoped forms. Resolve the listed local wording/annotation/support issues, increment revisions, reassemble/reannotate and mechanically check changed content, then obtain a fresh independent blind solve and full review bound to the new exact hashes. Keep this report and Phase A immutable.",
+  "human_review": "pending",
+  "human_approved": false,
+  "publication": "draft",
+  "publication_approved": false
+}

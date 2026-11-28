@@ -1,0 +1,216 @@
+{
+  "job_id": "V2-REVIEW-s000486-SPEAK-26f023aa",
+  "reviewer_identity": "v2-review-s000486-speak-26f023aa-sol-high",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/recheck-1-assignment.json",
+  "assignment_sha256": "a6fe68e49d2159e666ed9ac84405abf4ed30a445c3960dfed6d657c10b1ca2bd",
+  "review_method": "nonblinded_repair_recheck",
+  "original_review": {
+    "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/review-delivery.json",
+    "sha256": "861920e923d7224d426abf31036a08f14b2ca6791b1db59e4c044272172dd1a2"
+  },
+  "repair_assignment_paths": {
+    "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-SPEAK-R2-26f023aa/assignment.json": "e0f62e50faf1cc1b50adffda7a67a9014b51867e7d51cd13ac5ef33a27691344"
+  },
+  "review_type": "independent_model_review",
+  "independent": true,
+  "fresh_blind_review": false,
+  "repair_round": 1,
+  "reviewed_at": "2026-11-05T06:55:39.132496+00:00",
+  "decision": "accepted_draft",
+  "assets": [
+    {
+      "asset_id": "a-000511-speaking-004",
+      "revision": 2,
+      "input_content_sha256": "eb0d6971fe99d2865a59eead84e9ae2b3f7d6259623129ee68a10a8e4e06aafc",
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_prior_finding_ids": [
+        "S004-01",
+        "S004-02",
+        "S004-03"
+      ],
+      "rationale": "All original field-level findings are resolved; full-source semantic, annotation, support and assessment regression review found no remaining issue in this exact r2 asset."
+    },
+    {
+      "asset_id": "a-000511-speaking-005",
+      "revision": 2,
+      "input_content_sha256": "224b0280c967bbd2fed76b3f5b368e8d0e2d4519311eab043c9028f643066f08",
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_prior_finding_ids": [
+        "S005-01",
+        "S005-02",
+        "S005-03"
+      ],
+      "rationale": "All original field-level findings are resolved; full-source semantic, annotation, support and assessment regression review found no remaining issue in this exact r2 asset."
+    },
+    {
+      "asset_id": "a-000511-speaking-006",
+      "revision": 2,
+      "input_content_sha256": "d4593f6d755f499418d16a475598ddb319579fb9ec906e71418925a7f95d7758",
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_prior_finding_ids": [
+        "S006-01"
+      ],
+      "rationale": "All original field-level findings are resolved; full-source semantic, annotation, support and assessment regression review found no remaining issue in this exact r2 asset."
+    }
+  ],
+  "prior_finding_resolutions": [
+    {
+      "finding_id": "S004-01",
+      "status": "resolved",
+      "asset_id": "a-000511-speaking-004",
+      "field": "/payload/scenario/zh",
+      "evidence": "3号卡：妈妈和她的姐姐互相写信，谈搬家和照顾孩子。",
+      "analysis": "Now explicitly describes written correspondence between the mother and her own older sister, matching the English facts. 她 is the mother; the corresponding support says so. The card provides the situation, while the learner still independently selects an established word, interview focus and reason."
+    },
+    {
+      "finding_id": "S004-02",
+      "status": "resolved",
+      "asset_id": "a-000511-speaking-004",
+      "fields": [
+        [
+          "payload",
+          "scenario",
+          "zh"
+        ],
+        [
+          "payload",
+          "acceptable_patterns",
+          0
+        ],
+        [
+          "payload",
+          "model_examples",
+          0,
+          "zh"
+        ]
+      ],
+      "analysis": "All three 在外地 occurrences now segment 在|外地: 在 uses e000007 and 外地 remains a truthful whole place word with its explicit away-from-home scaffold. Checked actual assembled tokens and offsets, not only proposed overrides."
+    },
+    {
+      "finding_id": "S004-03",
+      "status": "resolved",
+      "asset_id": "a-000511-speaking-004",
+      "field": "/payload/scenario/zh",
+      "analysis": "The actual scenario tokens now use 不/e000011 at [63,64) plus 想/e000095 at [64,65), preserving ordinary negative wanting and avoiding the unrelated unexpectedness lexical candidate."
+    },
+    {
+      "finding_id": "S005-01",
+      "status": "resolved",
+      "asset_id": "a-000511-speaking-005",
+      "field": "/payload/scenario/zh",
+      "analysis": "Following the expanded card, 的 [41,42) uses e000005 and 话 [42,43) uses e000250. These denote words written on paper, not conditional 的话."
+    },
+    {
+      "finding_id": "S005-02",
+      "status": "resolved",
+      "asset_id": "a-000511-speaking-005",
+      "fields": [
+        [
+          "payload",
+          "acceptable_patterns",
+          1
+        ],
+        [
+          "payload",
+          "model_examples",
+          1
+        ]
+      ],
+      "evidence": "先别分享书信的照片，因为表哥还没同意。先问表哥。",
+      "analysis": "Both Chinese hidden model copies now state the consent reason; the English model likewise says because your cousin has not agreed. Model visibility remains post-attempt only."
+    },
+    {
+      "finding_id": "S005-03",
+      "status": "resolved",
+      "asset_id": "a-000511-speaking-005",
+      "field": "/payload/scenario",
+      "evidence_zh": "朋友留着以前的恋人在恋爱时写在纸上的话，内容表达爱意，读了难过。",
+      "analysis": "Both languages now specify affectionate messages written during the former relationship, making 情书 a supported contextual model choice. The new 恋爱, 内容, 表达 and 爱意 scaffolds select the intended meanings. The scenario still leaves the learner to compose advice and a reason."
+    },
+    {
+      "finding_id": "S006-01",
+      "status": "resolved",
+      "asset_id": "a-000511-speaking-006",
+      "field": "/payload/scenario/zh",
+      "analysis": "The actual tokens at [99,101) are 的/e000005 then 话/e000250, correctly naming words on paper instead of the conditional connector."
+    }
+  ],
+  "checks": [
+    {
+      "check": "exact_assignment_input_and_source_hashes",
+      "result": "pass",
+      "details": "Assignment SHA-256 a6fe68e49d2159e666ed9ac84405abf4ed30a445c3960dfed6d657c10b1ca2bd matched; all 21 pinned input hashes and current source_hashes matched. Also verified the header-bound original review-delivery.json and repair assignment hashes."
+    },
+    {
+      "check": "prior_and_current_content_hashes_lineage",
+      "result": "pass",
+      "details": "Recomputed the canonical production_queue content hash excluding status/review_refs for all three prior and current source records; all packet hashes matched. Confirmed r1→r2, exact supersedes id@1, predecessor source/hash, original_author_lineage and repair job. No prior asset was accepted by this recheck."
+    },
+    {
+      "check": "original_report_preservation",
+      "result": "pass",
+      "details": "Original review.json still hashes to 55e151397595e9bfdbb8d6f05562ecb780f631ee3be859e3dd7e0de4cc07625b and handoff.json to 879c24bbba6288b9101d09b11fb25a1ac036d036464649a14582e9afbcfdab11. Original findings equal the delivery normalization findings; its added assets/input_content_sha256 aliases and decision spelling normalization do not constitute another review."
+    },
+    {
+      "check": "complete_full_source_semantic_review",
+      "result": "pass",
+      "details": "Reviewed all current Chinese/English instructions and payload semantic fields from the full pinned source, with prior/current comparisons. This includes scenarios, roles, goals, openings, all opportunities, acceptable_patterns, bilingual models, pattern explanations, mistake/correction utterances and explanations, redirection, closing strategy, difficulty constraints, prepractice vocabulary/grammar support, visibility, entities and all 129/123/125 exact author support glosses. All seven original findings are resolved without a new semantic defect."
+    },
+    {
+      "check": "all_contextual_segmentations_and_new_boundary",
+      "result": "pass",
+      "details": "Inspected all 63 current Chinese field segmentations including ordinary ID-bound phrases. S004 new 妈妈和她的姐姐 uses 她/e000059 [77,78), 的/e000005 [78,79), 姐姐/e001682 [79,81), and whole 写信 with an explicit write-a-letter gloss. The narrow 的|姐姐 override preserves the sister word and avoids spurious 的姐 taxi-driver matching. Other valid overrides, including 再|说明, 上|交流, 做|作业 and 有|帮助, remain appropriate."
+    },
+    {
+      "check": "offsets_projection_and_support_structure",
+      "result": "pass_structure_only",
+      "details": "Source subset fields match the recheck projection. Field text and contiguous surface/offset coverage pass for all 21 fields per asset (450/430/426 tokens). No Han/digit token lacks both canonical identity and explicit support. Structural results supplement the contextual review and do not supply semantic approval by themselves."
+    },
+    {
+      "check": "contextual_reading_and_reread_repair",
+      "result": "pass",
+      "details": "S006 consistently replaces 重读 with 再读 in the scenario and both corresponding model copies, using 再/e000127 + 读/e001132. Support distinguishes then in 再说明 from again in 再读 and supplies read for 读. The unrelated zhong4 du2 stress candidate is no longer involved; no source endorsement is invented. Target whole-word readings remain shu1 xin4 and qing2 shu1. No audio/prosody or pronunciation mastery is established."
+    },
+    {
+      "check": "truthful_compound_identity_and_independent_assessment",
+      "result": "pass",
+      "details": "书信 and 情书 remain established whole words with null companion IDs and truthful lexical glosses; they are not falsely mapped wholesale to e000511 or split solely to pass a target check. Appropriate self-composed whole-word selection/use plus a fresh decision/reason can evidence the bounded letter objective. Neither prepractice word glosses nor new situation facts supply the entire desired response. No bare literary 书, invented compound or isolated-morpheme mastery claim is introduced."
+    },
+    {
+      "check": "fresh_cards_hidden_models_and_application_ownership",
+      "result": "pass",
+      "details": "Each brief retains its three distinct fresh opportunities. Closings, difficulty constraints, prepractice support, grammar notes, goals, roles, openings and opportunities are byte-value identical to r1. Matching full models/corrections remain hidden before the attempt; copied, correction/repetition, incidental, avoidant and assisted reuse responses do not count independently. Application alone owns counts and termination."
+    },
+    {
+      "check": "family_and_exposure_regression",
+      "result": "pass_for_this_bounded_recheck",
+      "details": "No scenario family was replaced or copied across modalities. The repaired interview, privacy-advice and public-talk tasks retain the distinct causal structures already reviewed. Cross-modal comparison remains at the pinned family-plan level; exact sibling asset exposure/family reconciliation and release-level quantities remain coordinator work. This draft asset acceptance does not certify full-bank or publication readiness."
+    }
+  ],
+  "source": {
+    "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+    "sha256": "1ff06fd200858d4f118d83f401a42f635399d6acb633d5df11ead2efae5c2f6f"
+  },
+  "report_path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/recheck-1.json",
+  "output_sha256s": {
+    "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/recheck-1.json": "a6869e2dc8d3a359088c95d3fe14782737e059eb79de5de1f8eb802e63c9b089"
+  },
+  "unresolved_issues": [],
+  "next_step": "Coordinator may reconcile the exact three accepted r2 hashes into draft coverage after its mechanical/family/exposure gates. Preserve original review and source lineage. Human, audio, release reserve and publication gates remain separate.",
+  "model_route": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_reasoning_effort": "high",
+    "execution": "Same independent reviewer rechecking its own previous findings, nonblinded and separate from repair author. No workers or paid/external model API. Header model metadata retained verbatim; unseen backend routing telemetry is not claimed."
+  },
+  "approval_limits": {
+    "human_review": "pending",
+    "publication": "draft; not approved",
+    "audio": "not produced/reviewed",
+    "acceptance_scope": "Only these three exact r2 content hashes, as draft model-reviewed speaking assets. No fresh-blind, isolated-morpheme, pronunciation-mastery, bank-wide, human or publication approval."
+  }
+}
