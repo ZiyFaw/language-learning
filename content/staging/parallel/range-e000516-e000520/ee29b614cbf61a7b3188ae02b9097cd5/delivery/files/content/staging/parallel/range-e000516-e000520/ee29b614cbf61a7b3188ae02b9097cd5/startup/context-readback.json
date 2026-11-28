@@ -1,0 +1,187 @@
+{
+  "manifests/remaining-batches.json": {
+    "sha256": "fcf877d80316d254322877fabb4d1c1c1609bc97651d2745d695366b65130c13",
+    "keys": [
+      "not_a_reduced_scope",
+      "remaining_entries",
+      "batch_size",
+      "batches"
+    ],
+    "policy": {
+      "not_a_reduced_scope": true,
+      "remaining_entries": 2988,
+      "batch_size": 50
+    },
+    "assigned_batches": [
+      {
+        "batch_id": "LEX-NEXT-011",
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "source_registry": "manifests/sources.json",
+        "entry_ids": [
+          "e000513",
+          "e000514",
+          "e000515",
+          "e000516",
+          "e000517",
+          "e000518",
+          "e000519",
+          "e000520",
+          "e000521",
+          "e000522",
+          "e000523",
+          "e000524",
+          "e000525",
+          "e000526",
+          "e000527",
+          "e000528",
+          "e000529",
+          "e000530",
+          "e000531",
+          "e000532",
+          "e000533",
+          "e000534",
+          "e000535",
+          "e000536",
+          "e000537",
+          "e000538",
+          "e000539",
+          "e000540",
+          "e000541",
+          "e000542",
+          "e000543",
+          "e000544",
+          "e000545",
+          "e000546",
+          "e000547",
+          "e000548",
+          "e000549",
+          "e000550",
+          "e000551",
+          "e000552",
+          "e000553",
+          "e000554",
+          "e000555",
+          "e000556",
+          "e000557",
+          "e000558",
+          "e000559",
+          "e000560",
+          "e000561",
+          "e000562"
+        ],
+        "sense_ids": null,
+        "usage_pattern_ids": null,
+        "state": "lexical_research_required_before_authoring",
+        "next_action": "Adjudicate senses and constructions; allocate IDs and freeze an authoring envelope."
+      }
+    ]
+  },
+  "manifests/id-registry.json": {
+    "sha256": "02718a2e29c9118dc2b7349066c6fab9a54d628f9af8835da0543dc8c1c76515",
+    "assigned_mappings": {
+      "回": "e000516",
+      "如此": "e000517",
+      "媒体": "e000518",
+      "才能": "e000519",
+      "整个": "e000520"
+    }
+  },
+  "manifests/family-links.json": {
+    "sha256": "c1230b0a7c3d0eeb1846253452815c2113bba8fd488ffc96f1ea0a3f6e5a80fb",
+    "keys": [
+      "version",
+      "dataset_version",
+      "owner",
+      "purpose",
+      "id_policy",
+      "source",
+      "human_review",
+      "publication_approval",
+      "edges",
+      "excluded_from_claim"
+    ],
+    "policy": {
+      "version": "content-family-links-0.4.0",
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "owner": "coordinator",
+      "purpose": "Versioned conservative cross-modal exposure-exclusion groups; not a claim that all linked texts are identical.",
+      "id_policy": "Equivalence IDs allocated explicitly here; aliases preserved on union. Existing shared families propagate to every member, including members not named in an edge.",
+      "source": "Independent model review findings with exact observed asset IDs",
+      "human_review": "pending",
+      "publication_approval": false,
+      "excluded_from_claim": "No exhaustive guarantee that other semantic duplicates do not exist. Runtime selector must enforce the family relation; data linking alone does not implement app selection."
+    }
+  },
+  "reports/sequence-coverage.json": {
+    "sha256": "1a6b16242122abc675f9b00476155a6e954ef863a1e7521bcd03e675be5c807b",
+    "keys": [
+      "version",
+      "family_links_version",
+      "family_resolution_complete",
+      "family_resolution_issues",
+      "interpretation",
+      "checks",
+      "checks_count",
+      "passed_count",
+      "passed",
+      "publication_approved"
+    ],
+    "summary": {
+      "version": "family-reservation-0.4.0",
+      "family_links_version": "content-family-links-0.4.0",
+      "family_resolution_complete": true,
+      "interpretation": "Structural draft feasibility only; three primary and two replacement families per receptive module and one family per productive module. Introduction and supplied prior-exposure families are excluded. Empty history is a structural first-cycle assumption, not learner history. Runtime must resolve and reserve families. No semantic or publication approval.",
+      "checks_count": 300,
+      "passed_count": 93,
+      "passed": false,
+      "publication_approved": false
+    }
+  },
+  "reports/initial-cycle-coverage.json": {
+    "sha256": "27f6b633dc98e9f39a0ded6cd2ef7eb7729205104627c5e52c40becb06f14ac5",
+    "keys": [
+      "version",
+      "family_links_version",
+      "family_resolution_complete",
+      "family_resolution_issues",
+      "interpretation",
+      "checks",
+      "checks_count",
+      "passed_count",
+      "passed",
+      "publication_approved",
+      "diagnostic",
+      "replacement_readiness_approved"
+    ],
+    "summary": {
+      "version": "family-reservation-0.4.0",
+      "family_links_version": "content-family-links-0.4.0",
+      "family_resolution_complete": true,
+      "interpretation": "Initial primary availability diagnostic only: three families per receptive module and one per productive module. Introduction and supplied prior-exposure families are excluded. Empty history is a structural first-cycle assumption. No replacement readiness, semantic or publication approval.",
+      "checks_count": 300,
+      "passed_count": 105,
+      "passed": false,
+      "publication_approved": false,
+      "diagnostic": "initial_primary_availability",
+      "replacement_readiness_approved": false
+    }
+  },
+  "production/restart-state.json": {
+    "sha256": "f2fc1e10262271f2fcb80db6a97a15f6d484c72caa8226e90f2f278d88395718",
+    "keys": [
+      "recorded_at",
+      "active_workers",
+      "root_execution_active",
+      "production_state",
+      "stop_reason",
+      "jobs",
+      "closed_job_ids",
+      "input_version_transitions",
+      "remaining",
+      "next_ready_work",
+      "restart_commands",
+      "materialization_rule",
+      "release_blockers"
+    ]
+  }
+}
