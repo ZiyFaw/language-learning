@@ -1,0 +1,147 @@
+{
+  "development_only": true,
+  "source_path": "content/batches/productive-0001/assets.jsonl",
+  "source_sha256": "f48628e139ec0fdd132cfc5bd898cf26a66ab73458ce1fa8dff14de8583904e8",
+  "asset": {
+    "id": "a-000001-speaking-001",
+    "revision": 2,
+    "dataset_version": "zh-Hans-en-3000-0.1.0",
+    "type": "speaking",
+    "entry_id": "e000001",
+    "sense_id": "s000001",
+    "pattern_ids": [
+      "p000001"
+    ],
+    "content_family_id": "f-000001-speaking-001",
+    "source_refs": [
+      "cedict-20261103"
+    ],
+    "text": "",
+    "instructions": {
+      "en": "Choose tasks you can do and explain one preference.",
+      "zh": "选你能做的事，说明一个选择。"
+    },
+    "payload": {
+      "scenario": {
+        "en": "Helping at a shared meal",
+        "zh": "一起准备吃饭"
+      },
+      "roles": [
+        {
+          "id": "tutor",
+          "role": "friend organizing a meal"
+        },
+        {
+          "id": "learner",
+          "role": "friend choosing tasks"
+        }
+      ],
+      "goal": {
+        "en": "Choose tasks you can do and explain one preference.",
+        "zh": "选你能做的事，说明一个选择。"
+      },
+      "opening": {
+        "en": "We need water, bowls, and a clean table. Tell me what you can do.",
+        "zh": "我们需要水、碗和干净的桌子。说说你能做什么。"
+      },
+      "opportunities": [
+        {
+          "en": "Choose one task you can do first.",
+          "zh": "先选一件你能做的事。"
+        },
+        {
+          "en": "The bowls are ready now. Tell me what you would like to do next.",
+          "zh": "碗准备好了。说说接下来你想做什么。"
+        },
+        {
+          "en": "We also need someone to buy water. Explain whether you can help.",
+          "zh": "还需要一个人买水。说说你能不能帮忙。"
+        }
+      ],
+      "acceptable_patterns": [
+        "我 + 能 / 想 + action"
+      ],
+      "common_mistakes": [
+        {
+          "mistake": "Using 他 to describe your own choice",
+          "correction": "Use 我 when the choice belongs to you as speaker."
+        }
+      ],
+      "avoidance_redirection": {
+        "en": "Return to this situation and refer explicitly to yourself with the target expression. Give a fresh idea in your own words.",
+        "zh": "回到这个情况，请用目标词说一个新的想法，用自己的话表达。"
+      },
+      "closing_strategy": "After the application confirms three independent successful uses, offer a brief positive close. The application owns opportunity counts, assessable limits, pauses and termination. Do not count correction repetition, repeated identical utterances or multiple target mentions in one turn as new successes. If the application pauses or ends earlier, preserve its state and close supportively.",
+      "difficulty_constraints": {
+        "mode": "scaffolded",
+        "support_policy": "Check each tutor turn against approved actual learner knowledge; gloss listed exceptions before asking. Keep corrective examples out of subsequent independent prompts.",
+        "register": "friendly peer interaction",
+        "approved_support_forms": [
+          "碗",
+          "干净",
+          "桌子",
+          "准备好",
+          "帮忙"
+        ],
+        "grammar_exceptions": []
+      }
+    },
+    "grammar_prerequisites": [
+      "g-svo",
+      "g-negation-bu",
+      "g-reason-yinwei"
+    ],
+    "status": {
+      "generation": "authored",
+      "mechanical": "passed",
+      "model_review": "changes_required",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    "lineage": {
+      "supersedes": "a-000001-speaking-001@1",
+      "generator": "ChatGPT",
+      "prompt_version": "PROD-0001-independent-review-repair"
+    },
+    "declared_support_glosses": [
+      {
+        "surface": "碗",
+        "en": "bowl",
+        "reason": "Explicit scaffold if not in actual learner knowledge"
+      },
+      {
+        "surface": "干净",
+        "en": "clean",
+        "reason": "Explicit scaffold if not in actual learner knowledge"
+      },
+      {
+        "surface": "桌子",
+        "en": "table",
+        "reason": "Explicit scaffold if not in actual learner knowledge"
+      },
+      {
+        "surface": "准备好",
+        "en": "get ready",
+        "reason": "Explicit scaffold if not in actual learner knowledge"
+      },
+      {
+        "surface": "帮忙",
+        "en": "help",
+        "reason": "Explicit scaffold if not in actual learner knowledge"
+      }
+    ],
+    "grammar_exceptions": [
+      {
+        "construction": "准备好 result complement",
+        "field_paths": [
+          "payload.opportunities[1].zh"
+        ],
+        "status": "requires_review",
+        "reason": "Observed in independent review; canonical grammar binding or explicit instruction required before use."
+      }
+    ],
+    "evidence_scope": "Dictionary supports the selected lexical gloss; sentence, scenario and construction choices are newly authored editorial material, not source quotations.",
+    "profile_note": "Scaffolded adult learner; actual known vocabulary and construction knowledge must be checked per learner. No static familiarity percentage claimed."
+  },
+  "reuse_scope": "Structure only; do not clone passage, plot, choices or key. Human approval is not claimed."
+}

@@ -1,0 +1,60 @@
+{
+  "job_id": "range501v2-e5a16837-s000305-receptive-duration-fresh-review",
+  "batch_id": "range501v2-e5a16837-s000305-receptive-duration-fresh-review",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-receptive-duration-fresh-review",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "entry_ids": [
+    "e000502"
+  ],
+  "sense_ids": [
+    "s000305"
+  ],
+  "pronunciation_ids": [
+    "pr000157"
+  ],
+  "pattern_ids": [
+    "p000601",
+    "p000602",
+    "p000603",
+    "p000605",
+    "p000607"
+  ],
+  "allocated_asset_ids": [
+    "a-000502-listening-001",
+    "a-000502-listening-002",
+    "a-000502-listening-003",
+    "a-000502-reading-001",
+    "a-000502-reading-002",
+    "a-000502-reading-003"
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-fresh-review/"
+  ],
+  "required_outputs": {
+    "phase_A_answers": 6,
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "handoff_path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-fresh-review/handoff.json",
+  "explicit_exclusions": [
+    "No agents",
+    "No shared files or canonical writes",
+    "No other targets or ID allocation",
+    "No audio or publication",
+    "No self-review/acceptance",
+    "Do not copy plots or answers from development examples"
+  ],
+  "phase": "A",
+  "assignment_path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-fresh-review/assignment.json",
+  "assignment_sha256": "348b3b4112422f1a5628641cd9298ee839b75e58d82e206e7323c9019e308175",
+  "blind_input_path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-fresh-review/inputs.json",
+  "blind_input_sha256": "191327f8991e0d81fc7db682a97f777ab494365035ced1802f94d192e6467ddb",
+  "task": "Solve the provided learner projection only, preserve all actual answers/reasons/ambiguity in answers_A.json, then notify root and stop before reveal. Do not open full assignment until PhaseB because it includes author metadata; do not traverse audit hashes or sources beforeB. This safe routing view is coordinator dispatch metadata only; the exact release-generated blind packet and envelope remain unchanged. No self-approval, edits, audio or publication. Actual reviewer must be independent of all actual authors."
+}

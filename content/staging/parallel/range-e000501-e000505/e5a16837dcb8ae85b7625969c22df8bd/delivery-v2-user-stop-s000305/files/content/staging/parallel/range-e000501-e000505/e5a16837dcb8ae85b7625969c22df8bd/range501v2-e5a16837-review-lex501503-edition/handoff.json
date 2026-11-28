@@ -1,0 +1,166 @@
+{
+  "job_id": "range501v2-e5a16837-review-lex501503-edition",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-v2-lex501503",
+  "created_at": "2026-11-05T05:25:15.327093+00:00",
+  "status": "completed_focused_nonblind_recheck",
+  "review_type": "focused_nonblind_recheck",
+  "model_provenance": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_model_status": "not_exposed_by_runtime",
+    "actual_reasoning_effort": null,
+    "actual_reasoning_effort_status": "not_exposed_by_runtime"
+  },
+  "author_job": "range501v2-e5a16837-lex501503-retain",
+  "author_assignment_sha256": "63d922eae7e3cdf94466f1fe1be93e37d67b0568ef8c9ee857dcfdcdec0ec0f1",
+  "repair_job_id": "range501v2-e5a16837-lex501503-edition",
+  "repair_assignment_sha256": "3025f4a636bdc79f4d95ff1aaee1d5ad310d8af3552a8de14a12d081fd18bc4f",
+  "original_review": {
+    "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-review-lex501503/review.json",
+    "sha256": "7ec1bc9dd0d979f0718350599f52a28156c0f4188c322a41ae112cab85ec0ac3"
+  },
+  "contributors": [
+    {
+      "identity": "e5a16837dcb8ae85b7625969c22df8bd-author-lex501503",
+      "role": "original_lexical_author_and_retained_output_producer",
+      "job_id": "range501v2-e5a16837-lex501503-retain"
+    },
+    {
+      "identity": "e5a16837dcb8ae85b7625969c22df8bd-coordinator",
+      "role": "actual_run_coordinator_deterministic_metadata_repair_operator",
+      "job_id": "range501v2-e5a16837-lex501503-edition",
+      "operation": "Python 3.12 deterministic coordinator operation; not a new model lexical author."
+    }
+  ],
+  "checks": [
+    {
+      "check": "v2 production_queue.validate_envelope and verify_hashes",
+      "result": "passed",
+      "tool_path": "/workspace/mandarin-release-v2-ab562058/content/tools/production_queue.py",
+      "tool_sha256": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+      "details": "29 reviewer pins, 22 repair-job pins and 14 retained-author pins validated against the content root."
+    },
+    {
+      "check": "complete lexical-row object comparison",
+      "result": "passed",
+      "details": "For each of e000501/e000503, expected repaired object constructed from retained row by revision 1->2 plus edition=framework_id on all three HSK mappings; exact equality with current row. No other parsed-field changes."
+    },
+    {
+      "check": "four other output files",
+      "result": "passed",
+      "details": "senses.jsonl, patterns.jsonl, pronunciations.jsonl and inventory.json byte-identical to the previously reviewed retained files."
+    },
+    {
+      "check": "five current exact hashes",
+      "result": "passed",
+      "details": "Each current output SHA-256 matches both focused reviewer packet and envelope."
+    },
+    {
+      "check": "review lineage and actual contributors",
+      "result": "passed",
+      "details": "Prior review hash matches; repair assignment pins prior report and all five prior reviewed outputs. Original author and actual coordinator repair operator remain attributed. Reviewer identity is distinct from both."
+    },
+    {
+      "check": "unresolved boundaries",
+      "result": "passed",
+      "details": "All six HSK mappings retain null levels/unresolved statuses and original source_refs/reasons; contextual pronunciations remain unresolved; human review remains pending."
+    }
+  ],
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex501503-edition/lexicon.jsonl": "6d7637a0e9d79c80470e34c964e8441b383143573445244c4b8910b26bd9049d",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex501503-edition/senses.jsonl": "6e3216d2a98ede842a9e431b90b604b329a7f460b0375a52724a5152ce111e1c",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex501503-edition/patterns.jsonl": "0175fb6c48e671231fa8d071239fc60de290658a776fdc0828f478c2cf3a5ed7",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex501503-edition/pronunciations.jsonl": "dd3acbdd83382f1e1d2a16ea46126174c3111c9dfe91c3f8b1cf859c225f020c",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex501503-edition/inventory.json": "4800d635d17f048dac63cda27c7925fc0001b21faa5b70ec1eec7c85bd62e4b0"
+  },
+  "entry_decisions": [
+    {
+      "entry_id": "e000501",
+      "decision": "frozen_for_draft",
+      "lexicon_revision": 2,
+      "frozen_sense_ids": [
+        "s000285"
+      ],
+      "frozen_pattern_ids": [
+        "p000561",
+        "p000562",
+        "p000563"
+      ],
+      "pronunciation_ids": [
+        "pr000147"
+      ],
+      "inventory_finalized": true,
+      "findings": [],
+      "rationale": "Focused nonblind recheck confirms the only changes are lexicon revision 1->2 and edition metadata copied from existing framework_id. All sense inventory, usage boundaries, common-gloss dispositions, constructions, source evidence and pronunciation records reviewed previously remain unchanged; the prior bounded draft lexical approval is retained for these exact current outputs.",
+      "semantic_review_ancestry": {
+        "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-review-lex501503/review.json",
+        "sha256": "7ec1bc9dd0d979f0718350599f52a28156c0f4188c322a41ae112cab85ec0ac3"
+      }
+    },
+    {
+      "entry_id": "e000503",
+      "decision": "frozen_for_draft",
+      "lexicon_revision": 2,
+      "frozen_sense_ids": [
+        "s000325"
+      ],
+      "frozen_pattern_ids": [
+        "p000641",
+        "p000642",
+        "p000643"
+      ],
+      "pronunciation_ids": [
+        "pr000167"
+      ],
+      "inventory_finalized": true,
+      "findings": [],
+      "rationale": "Focused nonblind recheck confirms the only changes are lexicon revision 1->2 and edition metadata copied from existing framework_id. All sense inventory, usage boundaries, common-gloss dispositions, constructions, source evidence and pronunciation records reviewed previously remain unchanged; the prior bounded draft lexical approval is retained for these exact current outputs.",
+      "semantic_review_ancestry": {
+        "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-review-lex501503/review.json",
+        "sha256": "7ec1bc9dd0d979f0718350599f52a28156c0f4188c322a41ae112cab85ec0ac3"
+      }
+    }
+  ],
+  "findings": [],
+  "resolved_findings": [
+    {
+      "id": "LEX501503-V2-HSK-EDITION-MISSING",
+      "affected_ids": [
+        "e000501",
+        "e000503"
+      ],
+      "resolution": "Each of the six hsk_mappings objects now contains edition identical to its existing framework_id; row revisions are 2. All unresolved levels/statuses and source evidence remain intact.",
+      "status": "resolved_by_exact_metadata_repair"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "LEX501503-V2-HSK",
+      "severity": "minor",
+      "affected_ids": [
+        "e000501",
+        "e000503"
+      ],
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex501503-edition/lexicon.jsonl: all three edition-specific mappings are unresolved with null levels.",
+      "next_action": "Keep unresolved until authoritative edition-specific inventory evidence is imported and verified. This does not block the bounded draft lexical freeze."
+    },
+    {
+      "id": "LEX501503-V2-CONTEXTUAL-PRON",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000147",
+        "pr000167"
+      ],
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex501503-edition/pronunciations.jsonl: citation reading only; contextual pronunciation unresolved and audio not produced.",
+      "next_action": "Resolve contextual phonetic choices during later context/audio review with appropriate evidence; preserve citation readings meanwhile. This does not block the bounded draft lexical freeze."
+    }
+  ],
+  "human_review": "pending",
+  "publication": "draft",
+  "output_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-review-lex501503-edition/review.json": "3dc5068c6dcf26f9a0a8a19025f3cab27cd02c10b5565312cfa1b8ae51314d7c"
+  },
+  "next_step": "Coordinator may bind this focused review and full retained ancestry to the exact repaired five-file lexical outputs. Preserve prior reports and all HSK/contextual-pronunciation unresolved states; lexical approval does not approve lessons, human review or publication.",
+  "hash_note": "This handoff binds review.json; its own exact file hash is returned externally to avoid self-reference."
+}

@@ -1,0 +1,172 @@
+{
+  "job_id": "range501-505-e5a16837-reviewlex502",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-lex502",
+  "created_at": "2026-11-05T04:27:30.959690+00:00",
+  "model_provenance": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_model_status": "Exact runtime model identifier is not exposed by available tools; requested model is not asserted as observed identity.",
+    "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-lex502"
+  },
+  "role": "independent_lexical_review",
+  "status": "independent_lexical_review_complete",
+  "decision": "passed",
+  "entry_decisions": [
+    {
+      "entry_id": "e000502",
+      "decision": "frozen_for_draft",
+      "inventory_finalized": true,
+      "frozen_sense_ids": [
+        "s000305",
+        "s000306",
+        "s000307"
+      ],
+      "frozen_pattern_ids": [
+        "p000601",
+        "p000602",
+        "p000603",
+        "p000604",
+        "p000605",
+        "p000606",
+        "p000607",
+        "p000608"
+      ]
+    }
+  ],
+  "human_review": "pending",
+  "produced_paths": [
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex502/review.json",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex502/handoff.json"
+  ],
+  "output_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex502/review.json": "cd50ed119b7f9f2955fd6ea91032ad7ce7a2d6b32fdcae870848c86c39110f58"
+  },
+  "hash_scope": "review.json is bound here; handoff.json is not self-hashed. Lead computes final hashes for both files when recording job state.",
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/lexicon.jsonl": "1818556d305228faa3fc3c2c0bac9905fbd9801070d66f678acb9dca8cc36957",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/senses.jsonl": "5ee4fa604a7f9cf7347c13a93c0d44a5f3d21a8c11e0926d0518f8e1d0723d1a",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/patterns.jsonl": "e1827a16ca1c2437570b96f791e4f6d074db9d95dac8e886e9f0e563c1ff3706",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/pronunciations.jsonl": "095cad25cb6ea3833739e53d91a6c11c375c6daec4414c14bf299893ff7bc8d7",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/inventory.json": "7d4a0d369ea2fca6493979d4cc4fd65800e0b9ede79a8f0ef00d6c64244a6796"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "checks": [
+    {
+      "name": "production_queue_envelope_and_inputs",
+      "command": "/tmp/mandarin-501-505-venv/bin/python tools/production_queue.py validate staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-reviewlex502/assignment.json --verify-inputs",
+      "cwd": "/workspace/mandarin-e000501-e000505/content",
+      "exit_code": 0,
+      "result": {
+        "valid": 1
+      }
+    },
+    {
+      "name": "independent_sha256_and_source_checks",
+      "result": "17/17 input hashes; 5/5 reviewed outputs; compressed and decompressed source hashes; 14 pinned exact rows; all record evidence; complete exact 学 headword scan passed."
+    },
+    {
+      "name": "independent_linguistic_review",
+      "result": "All 3 senses, 8 patterns, 5 gloss dispositions, 14 source rows, script mapping, citation reading and bound-objective feasibility independently adjudicated."
+    }
+  ],
+  "findings": [
+    {
+      "id": "学-lex502-contextual-pronunciation",
+      "severity": "minor",
+      "field": "pronunciations.jsonl:pr000157.contextual_pronunciation",
+      "affected_ids": [
+        "e000502",
+        "pr000157"
+      ],
+      "status": "retained_unresolved",
+      "blocking_for_lexical_freeze": false,
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/pronunciations.jsonl: citation xue2/xué is supported, while contextual realization is explicitly unresolved.",
+      "explanation": "The pinned citation and compound readings establish no measured context-specific pitch, reduction, phrasing or audio realization. No contextual exception is needed to finalize this citation mapping.",
+      "repair": "No author-record repair. Keep contextual status unresolved; review actual future utterances and audio before any narrower phonetic claim.",
+      "next_action": "Lead preserves citation-only approval and contextual pronunciation unresolved in frozen packet."
+    },
+    {
+      "id": "学-lex502-hsk-unresolved",
+      "severity": "minor",
+      "field": "lexicon.jsonl:e000502.hsk_mappings",
+      "affected_ids": [
+        "e000502"
+      ],
+      "status": "retained_unresolved",
+      "blocking_for_lexical_freeze": false,
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/lexicon.jsonl: all three edition-specific levels are null with status unresolved.",
+      "explanation": "No exact official inventory has been imported or verified; form frequency does not establish proficiency classification or not-listed status.",
+      "repair": "No author-record repair. Retain all three unresolved mappings until exact authoritative inventory evidence exists.",
+      "next_action": "Lead carries unresolved 2010 HSK, GF0025-2021 and current exam mappings forward."
+    },
+    {
+      "id": "学-lex502-bound-assessment-boundary",
+      "severity": "minor",
+      "field": "senses.jsonl:s000307; patterns.jsonl:p000606; downstream objective/annotation plan",
+      "affected_ids": [
+        "e000502",
+        "s000307",
+        "p000606"
+      ],
+      "status": "downstream_gate_existing_constraints_accepted",
+      "blocking_for_lexical_freeze": false,
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/patterns.jsonl:p000606 requires explicit morphological contribution, whole-compound support and separation from free-verb usage; no actual lesson or family plan is in this review packet.",
+      "explanation": "A bound-morpheme objective is linguistically teachable under e000502. Recognizing or explaining the discipline/knowledge contribution of 学 is distinct from recalling the whole word 医学 and from producing the free verb. A whole-word token or character hit alone cannot prove this objective; a gloss that states the contribution in an assessed item can also reveal its answer.",
+      "repair": "No lexical-record repair. Before authoring/release, require a concrete family and annotation plan that keeps e000502/s000307/p000606 primary, represents its morpheme-in-compound relationship without false free-word segmentation, separately supports the complete compound, and demonstrates target-dependent evidence without an answer-revealing scaffold. Do not reassign the primary objective to compound entries.",
+      "next_action": "Lead resolves the separate protocol/annotation gate before lesson generation; this lexical freeze grants no protocol acceptance."
+    }
+  ],
+  "blocking_lexical_findings": [],
+  "unresolved_issues": [
+    {
+      "id": "学-lex502-contextual-pronunciation",
+      "severity": "minor",
+      "field": "pronunciations.jsonl:pr000157.contextual_pronunciation",
+      "affected_ids": [
+        "e000502",
+        "pr000157"
+      ],
+      "status": "retained_unresolved",
+      "blocking_for_lexical_freeze": false,
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/pronunciations.jsonl: citation xue2/xué is supported, while contextual realization is explicitly unresolved.",
+      "explanation": "The pinned citation and compound readings establish no measured context-specific pitch, reduction, phrasing or audio realization. No contextual exception is needed to finalize this citation mapping.",
+      "repair": "No author-record repair. Keep contextual status unresolved; review actual future utterances and audio before any narrower phonetic claim.",
+      "next_action": "Lead preserves citation-only approval and contextual pronunciation unresolved in frozen packet."
+    },
+    {
+      "id": "学-lex502-hsk-unresolved",
+      "severity": "minor",
+      "field": "lexicon.jsonl:e000502.hsk_mappings",
+      "affected_ids": [
+        "e000502"
+      ],
+      "status": "retained_unresolved",
+      "blocking_for_lexical_freeze": false,
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/lexicon.jsonl: all three edition-specific levels are null with status unresolved.",
+      "explanation": "No exact official inventory has been imported or verified; form frequency does not establish proficiency classification or not-listed status.",
+      "repair": "No author-record repair. Retain all three unresolved mappings until exact authoritative inventory evidence exists.",
+      "next_action": "Lead carries unresolved 2010 HSK, GF0025-2021 and current exam mappings forward."
+    },
+    {
+      "id": "学-lex502-bound-assessment-boundary",
+      "severity": "minor",
+      "field": "senses.jsonl:s000307; patterns.jsonl:p000606; downstream objective/annotation plan",
+      "affected_ids": [
+        "e000502",
+        "s000307",
+        "p000606"
+      ],
+      "status": "downstream_gate_existing_constraints_accepted",
+      "blocking_for_lexical_freeze": false,
+      "evidence": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501-505-e5a16837-lex502/patterns.jsonl:p000606 requires explicit morphological contribution, whole-compound support and separation from free-verb usage; no actual lesson or family plan is in this review packet.",
+      "explanation": "A bound-morpheme objective is linguistically teachable under e000502. Recognizing or explaining the discipline/knowledge contribution of 学 is distinct from recalling the whole word 医学 and from producing the free verb. A whole-word token or character hit alone cannot prove this objective; a gloss that states the contribution in an assessed item can also reveal its answer.",
+      "repair": "No lexical-record repair. Before authoring/release, require a concrete family and annotation plan that keeps e000502/s000307/p000606 primary, represents its morpheme-in-compound relationship without false free-word segmentation, separately supports the complete compound, and demonstrates target-dependent evidence without an answer-revealing scaffold. Do not reassign the primary objective to compound entries.",
+      "next_action": "Lead resolves the separate protocol/annotation gate before lesson generation; this lexical freeze grants no protocol acceptance."
+    }
+  ],
+  "next_step": "Lead may record this independent lexical freeze and construct an exact frozen packet. Resolve separate protocol/annotation and family feasibility before authoring; retain all three senses, eight patterns, qualified 學 mapping, human pending, HSK unresolved and contextual pronunciation unresolved.",
+  "shared_mutations": false,
+  "author_mutations": false,
+  "lessons_generated": false
+}

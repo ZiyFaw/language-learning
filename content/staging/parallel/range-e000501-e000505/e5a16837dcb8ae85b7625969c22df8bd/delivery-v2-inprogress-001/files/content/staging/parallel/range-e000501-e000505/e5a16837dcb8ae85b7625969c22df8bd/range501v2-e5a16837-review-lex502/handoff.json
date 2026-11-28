@@ -1,0 +1,71 @@
+{
+  "job_id": "range501v2-e5a16837-review-lex502",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-v2-lex502",
+  "reviewer_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-v2-lex502",
+  "runtime_agent_identity": "/root/v2_reviewlex502",
+  "model_provenance": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_model_status": "Exact actual runtime model identifier is not exposed; requested model is not asserted as observed identity.",
+    "runtime_agent_identity": "/root/v2_reviewlex502"
+  },
+  "author_job": "range501v2-e5a16837-lex502-retain",
+  "author_assignment_sha256": "7ba3cc2172d1e1b05a37c15e59b10a11a8e91e3e5c311eeec2a0d6b9d4fbfa0b",
+  "assignment_sha256": "3504a2bea4f785ce668237013105be30e63e001d1b18347ed89db81ca6500daa",
+  "produced_files": [
+    "review.json",
+    "handoff.json"
+  ],
+  "output_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-review-lex502/review.json": "e3172c2000aaef72010a8a38f1e240bd0455e919f78bfbaea4640e296e098693"
+  },
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex502-retain/lexicon.jsonl": "1818556d305228faa3fc3c2c0bac9905fbd9801070d66f678acb9dca8cc36957",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex502-retain/senses.jsonl": "5ee4fa604a7f9cf7347c13a93c0d44a5f3d21a8c11e0926d0518f8e1d0723d1a",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex502-retain/patterns.jsonl": "e1827a16ca1c2437570b96f791e4f6d074db9d95dac8e886e9f0e563c1ff3706",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex502-retain/pronunciations.jsonl": "095cad25cb6ea3833739e53d91a6c11c375c6daec4414c14bf299893ff7bc8d7",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lex502-retain/inventory.json": "7d4a0d369ea2fca6493979d4cc4fd65800e0b9ede79a8f0ef00d6c64244a6796"
+  },
+  "decision": "accepted_for_freeze",
+  "checks": {
+    "pinned_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+    "production_queue_path": "/workspace/mandarin-release-v2-ab562058/content/tools/production_queue.py",
+    "production_queue_sha256": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "envelope_validation": "passed using unchanged pinned v2 validate_envelope",
+    "review_input_hashes_verified": 23,
+    "author_input_hashes_verified": 16,
+    "reviewed_output_hashes_verified": 5,
+    "retained_original_output_byte_equality_verified": 5,
+    "dictionary_compressed_and_decompressed_hashes": "passed",
+    "exact_simplified_headword_scan": {
+      "headword": "学",
+      "matching_lines": [
+        31739
+      ],
+      "all_rows_preserved": true
+    },
+    "output_source_evidence_occurrences_verified": 37,
+    "supplemental_evidence_rows_verified": 14,
+    "ids_versions_links_frequency_and_source_candidates": "passed"
+  },
+  "findings": [],
+  "unresolved_issues": [
+    "Human linguistic review remains pending.",
+    "All three HSK/proficiency edition mappings remain unresolved.",
+    "Contextual pronunciation and audio realization remain unresolved/not produced.",
+    "Future assets require their own semantic, segmentation, scaffold-validity and grammar review; this lexical review creates no lessons or asset acceptance."
+  ],
+  "human_review": "pending",
+  "independence": {
+    "independent": true,
+    "reviewer_identity": "e5a16837dcb8ae85b7625969c22df8bd-review-v2-lex502",
+    "runtime_agent_identity": "/root/v2_reviewlex502",
+    "author_identity": "e5a16837dcb8ae85b7625969c22df8bd-author-lex502",
+    "reviewer_is_author": false,
+    "author_conversation_read": false,
+    "historical_reviews_read_or_modified": false,
+    "basis": "Fresh separately assigned review of exact retained author outputs, pinned packet and source artifact; no author conversation or old review consulted."
+  },
+  "next_step": "Lead may use this fresh v2 independent lexical decision with the separate protocol review to freeze the accepted inventory in a coordinator-owned packet. Preserve human pending, unresolved HSK/contextual pronunciation, bound versus free-word distinctions and explicit primary assessed unit requirements. No shared freeze was performed by this reviewer."
+}

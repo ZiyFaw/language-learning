@@ -1,0 +1,816 @@
+{
+  "job_id": "range501v2-e5a16837-s000305-speaking-context",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-speaking-context",
+  "runtime_identity": "/root/v2_auth305_speaking",
+  "assignment_sha256": "a262cc21bc8d859419f24b2f1572ed4dd1276ae8be83e8681881be49cae19a71",
+  "role": "speaking_contextual_annotation_repair",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "execution_release_root": "/workspace/mandarin-release-v2-ab562058/content",
+  "execution_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "repair_round": 1,
+  "provenance": {
+    "original_author_identity": "/root/v2_auth305_speaking",
+    "repair_author_identity": "/root/v2_auth305_speaking",
+    "envelope_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-speaking-context",
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_reasoning_effort": null,
+    "actual_model_reason": "Runtime model identity and actual effort were not exposed; requested values are not asserted as actual values."
+  },
+  "predecessor_source": {
+    "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-speaking/assets-annotated.jsonl",
+    "sha256": "0de220813ab9a26921faaac4ade90b0926268ccdc6803a7b02ff4b84b22c0c94",
+    "content_hash_contract": "SHA-256 of UTF-8 json.dumps(record excluding status and review_refs, ensure_ascii=False, sort_keys=True, separators=(comma,colon)); all remaining annotated source fields participate."
+  },
+  "produced_ids": [
+    "a-000502-speaking-001",
+    "a-000502-speaking-002",
+    "a-000502-speaking-003"
+  ],
+  "output_hashes": {
+    "assets.jsonl": "d7de0480bcbcdfa6ee3243ad613be35860546c19ae3cc900fa7700eba0e2ad04"
+  },
+  "per_asset_checks": [
+    {
+      "asset_id": "a-000502-speaking-001",
+      "revision": 2,
+      "predecessor_revision": 1,
+      "predecessor_content_sha256": "33443b3683de19d53118ae8ede8849b64123e9f75d42428538caff0ebd35afd5",
+      "semantic_successor_content_sha256": "7348bf5db667bdec4449d477f16e42c68294c84faf5a313f87b2d65ea3eb8745",
+      "chinese_fields_inspected": 13,
+      "prior_overrides_preserved": 5,
+      "new_occurrence_overrides": 2,
+      "total_overrides": 7,
+      "all_content_except_revision_lineage_and_new_overrides_unchanged": true
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "revision": 2,
+      "predecessor_revision": 1,
+      "predecessor_content_sha256": "02b9c9ab8e521778fbe1e3c2d685992ab1b53c6caf502b3b8af2dba731c94b62",
+      "semantic_successor_content_sha256": "81a3fa728b3d5a5b4fd01c2e9cbc4e5bbef146e333760f08bb93df801bd6b5e2",
+      "chinese_fields_inspected": 15,
+      "prior_overrides_preserved": 11,
+      "new_occurrence_overrides": 1,
+      "total_overrides": 12,
+      "all_content_except_revision_lineage_and_new_overrides_unchanged": true
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "revision": 2,
+      "predecessor_revision": 1,
+      "predecessor_content_sha256": "386cc9ae865f58b0bbd27043d12472b2a7edc25ca27449a42caf92877c821b05",
+      "semantic_successor_content_sha256": "ac2d1da9f0b907f985856c9515aee90a05f5b94bc07dc0527b6614a3123dc0eb",
+      "chinese_fields_inspected": 15,
+      "prior_overrides_preserved": 10,
+      "new_occurrence_overrides": 4,
+      "total_overrides": 14,
+      "all_content_except_revision_lineage_and_new_overrides_unchanged": true
+    }
+  ],
+  "input_hash_checks": [
+    {
+      "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/objectives/s000305.json",
+      "expected_sha256": "93169d84d0551539e066448d669c3b7664cadd08b7d8f77df21798fe737f8d92",
+      "actual_sha256": "93169d84d0551539e066448d669c3b7664cadd08b7d8f77df21798fe737f8d92",
+      "match": true
+    },
+    {
+      "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/families/s000305.json",
+      "expected_sha256": "77248e8f6b4dbc6556443c36743bdcb012b34d137cb6e9ef649994d3be0982d5",
+      "actual_sha256": "77248e8f6b4dbc6556443c36743bdcb012b34d137cb6e9ef649994d3be0982d5",
+      "match": true
+    },
+    {
+      "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/frozen/v2-lex502.json",
+      "expected_sha256": "7cddca5562fc65bef6d8fd6bc076393057b46e2e82278d0af82f1dfb74a442bb",
+      "actual_sha256": "7cddca5562fc65bef6d8fd6bc076393057b46e2e82278d0af82f1dfb74a442bb",
+      "match": true
+    },
+    {
+      "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/development/speaking.json",
+      "expected_sha256": "9b9d2366149507887dfdec58a65b89d55785785bb21fee8ef53875e38e12aa8c",
+      "actual_sha256": "9b9d2366149507887dfdec58a65b89d55785785bb21fee8ef53875e38e12aa8c",
+      "match": true
+    },
+    {
+      "path": "schemas/contract.md",
+      "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "match": true
+    },
+    {
+      "path": "schemas/asset.schema.json",
+      "expected_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "actual_sha256": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "match": true
+    },
+    {
+      "path": "manifests/sources.json",
+      "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "match": true
+    },
+    {
+      "path": "manifests/foundation.json",
+      "expected_sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "actual_sha256": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "match": true
+    },
+    {
+      "path": "tools/validate.py",
+      "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "match": true
+    },
+    {
+      "path": "production/author-policy-0.4.md",
+      "expected_sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "actual_sha256": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+      "match": true
+    },
+    {
+      "path": "production/components/receptive-directions-v1.json",
+      "expected_sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "actual_sha256": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+      "match": true
+    },
+    {
+      "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-speaking/assets-annotated.jsonl",
+      "expected_sha256": "0de220813ab9a26921faaac4ade90b0926268ccdc6803a7b02ff4b84b22c0c94",
+      "actual_sha256": "0de220813ab9a26921faaac4ade90b0926268ccdc6803a7b02ff4b84b22c0c94",
+      "match": true
+    },
+    {
+      "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-speaking/assignment.json",
+      "expected_sha256": "f979fbf6c2be885682694c0fbc3bd513b1526e80d03e94f6c7d7309cc1f67c4b",
+      "actual_sha256": "f979fbf6c2be885682694c0fbc3bd513b1526e80d03e94f6c7d7309cc1f67c4b",
+      "match": true
+    },
+    {
+      "path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-speaking/mechanical-preflight.json",
+      "expected_sha256": "1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f",
+      "actual_sha256": "1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f",
+      "match": true
+    }
+  ],
+  "checks": {
+    "author_checks": "passed; no acceptance or independent review claimed",
+    "exact_allocation": "Exactly the three allocated speaking successors, all revisions advanced 1 to 2; entry, sense, pronunciation, pattern sets, family allocation and versions unchanged.",
+    "schema": "Pinned speaking schema checked with only coordinator-owned top-level annotation requirements removed. No annotator or global/legacy validator invoked.",
+    "preservation": "All learner strings, instructions, facts, bilingual requests, models, corrections, support glosses, names, constructions, grammar prerequisites, and prior 26 overrides remain byte-identical as strings/JSON values. Only revision, lineage and seven appended occurrence overrides differ in semantic records.",
+    "report_reconciliation": "The report’s 14 contextual rows are seven token occurrences plus their seven duplicate exception records. Added seven exact occurrence overrides, with no duplicate mirror overrides.",
+    "override_validity": "All 33 override surfaces exist at their stated actual field/occurrence; pieces concatenate exactly and no override spans overlap.",
+    "full_context_inspection": "All 43 original annotated Chinese fields and their complete token streams were inspected, including bindings not flagged by mechanics. No further contextual segmentation mismatch was found. Evaluative 得 versus potential/result complements, source phrases, ordinary possession, numeral/classifier/time units, and adjacent whole nouns retain the existing intended bindings. The repair preserves 事实 as one noun rather than leaving 实 stranded.",
+    "glosses": "All original local glosses preserved and every surface still occurs in actual learner fields; no new glosses or blanket substitutions.",
+    "source_immutability": "Assignment, exact annotated predecessor, original envelope, report and all other 14 pinned inputs verified before and after successor creation.",
+    "prohibited_operations": "No original/shared file write, annotation, global validator, audio, publication, subagents, review status promotion or self-approval."
+  },
+  "field_inspection": [
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "source_tokens_inspected": 10,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "source_tokens_inspected": 31,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "source_tokens_inspected": 17,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "opening",
+        "zh"
+      ],
+      "source_tokens_inspected": 27,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "opportunities",
+        0,
+        "zh"
+      ],
+      "source_tokens_inspected": 17,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "opportunities",
+        1,
+        "zh"
+      ],
+      "source_tokens_inspected": 20,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "opportunities",
+        2,
+        "zh"
+      ],
+      "source_tokens_inspected": 15,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        0
+      ],
+      "source_tokens_inspected": 11,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        1
+      ],
+      "source_tokens_inspected": 7,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        2
+      ],
+      "source_tokens_inspected": 7,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        0,
+        "mistake"
+      ],
+      "source_tokens_inspected": 5,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        0,
+        "correction"
+      ],
+      "source_tokens_inspected": 7,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "field_path": [
+        "payload",
+        "avoidance_redirection",
+        "zh"
+      ],
+      "source_tokens_inspected": 22,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "source_tokens_inspected": 11,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "source_tokens_inspected": 25,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "source_tokens_inspected": 15,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "opening",
+        "zh"
+      ],
+      "source_tokens_inspected": 16,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "opportunities",
+        0,
+        "zh"
+      ],
+      "source_tokens_inspected": 25,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "opportunities",
+        1,
+        "zh"
+      ],
+      "source_tokens_inspected": 24,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "opportunities",
+        2,
+        "zh"
+      ],
+      "source_tokens_inspected": 25,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        0
+      ],
+      "source_tokens_inspected": 11,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        1
+      ],
+      "source_tokens_inspected": 10,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        2
+      ],
+      "source_tokens_inspected": 13,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        0,
+        "mistake"
+      ],
+      "source_tokens_inspected": 10,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        0,
+        "correction"
+      ],
+      "source_tokens_inspected": 11,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        1,
+        "mistake"
+      ],
+      "source_tokens_inspected": 6,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        1,
+        "correction"
+      ],
+      "source_tokens_inspected": 9,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "field_path": [
+        "payload",
+        "avoidance_redirection",
+        "zh"
+      ],
+      "source_tokens_inspected": 22,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "instructions",
+        "zh"
+      ],
+      "source_tokens_inspected": 12,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "source_tokens_inspected": 27,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "goal",
+        "zh"
+      ],
+      "source_tokens_inspected": 10,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "opening",
+        "zh"
+      ],
+      "source_tokens_inspected": 19,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "opportunities",
+        0,
+        "zh"
+      ],
+      "source_tokens_inspected": 23,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "opportunities",
+        1,
+        "zh"
+      ],
+      "source_tokens_inspected": 19,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "opportunities",
+        2,
+        "zh"
+      ],
+      "source_tokens_inspected": 20,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        0
+      ],
+      "source_tokens_inspected": 6,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        1
+      ],
+      "source_tokens_inspected": 6,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "acceptable_patterns",
+        2
+      ],
+      "source_tokens_inspected": 6,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        0,
+        "mistake"
+      ],
+      "source_tokens_inspected": 12,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        0,
+        "correction"
+      ],
+      "source_tokens_inspected": 12,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        1,
+        "mistake"
+      ],
+      "source_tokens_inspected": 5,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "common_mistakes",
+        1,
+        "correction"
+      ],
+      "source_tokens_inspected": 6,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "field_path": [
+        "payload",
+        "avoidance_redirection",
+        "zh"
+      ],
+      "source_tokens_inspected": 22,
+      "learner_string_unchanged": true,
+      "additional_unreported_contextual_mismatch_found": false
+    }
+  ],
+  "new_context_decisions": [
+    {
+      "asset_id": "a-000502-speaking-001",
+      "override": {
+        "field_path": [
+          "payload",
+          "opening",
+          "zh"
+        ],
+        "surface": "请看",
+        "occurrence": 1,
+        "pieces": [
+          "请",
+          "看"
+        ],
+        "reason": "In the proactive request to look at the teacher list, qing is the politeness marker and kan is the action verb. Preserve adjacent whole words 老师 and 表; this is not a bibliographic vide reference.",
+        "review_reference": "Author field-specific context repair from mechanical-preflight.json SHA-256 1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f; independent review pending."
+      }
+    },
+    {
+      "asset_id": "a-000502-speaking-001",
+      "override": {
+        "field_path": [
+          "payload",
+          "avoidance_redirection",
+          "zh"
+        ],
+        "surface": "只读",
+        "occurrence": 1,
+        "pieces": [
+          "只",
+          "读"
+        ],
+        "reason": "The learner is asked not merely to read the words on the card: zhi is a limiting adverb and du is the reading verb. Adjacent 卡 + 上 + 的 + 词 remain literal card-location words; this is not a computing read-only property.",
+        "review_reference": "Author field-specific context repair from mechanical-preflight.json SHA-256 1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f; independent review pending."
+      }
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "override": {
+        "field_path": [
+          "payload",
+          "avoidance_redirection",
+          "zh"
+        ],
+        "surface": "只读",
+        "occurrence": 1,
+        "pieces": [
+          "只",
+          "读"
+        ],
+        "reason": "The learner is asked not merely to read the current household fact card: limiting adverb zhi plus reading verb du. Preserve adjacent card/location/word boundaries; no computing read-only sense is intended.",
+        "review_reference": "Author field-specific context repair from mechanical-preflight.json SHA-256 1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f; independent review pending."
+      }
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "override": {
+        "field_path": [
+          "payload",
+          "opening",
+          "zh"
+        ],
+        "surface": "给事实",
+        "occurrence": 1,
+        "pieces": [
+          "给",
+          "事实"
+        ],
+        "reason": "The tutor gives the facts before eliciting an evaluation: gei is the verb give, and shishi is the complete noun facts. Bound the full three-character span to prevent the imperial-official lexical candidate 给事 from consuming the noun’s first character.",
+        "review_reference": "Author field-specific context repair from mechanical-preflight.json SHA-256 1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f; independent review pending."
+      }
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "override": {
+        "field_path": [
+          "payload",
+          "opening",
+          "zh"
+        ],
+        "surface": "都会",
+        "occurrence": 1,
+        "pieces": [
+          "都",
+          "会"
+        ],
+        "reason": "After 全部, dou quantifies all relevant skills and hui expresses ability in the warning against claiming complete mastery. The city/metropolis noun reading du-hui is excluded by this clause.",
+        "review_reference": "Author field-specific context repair from mechanical-preflight.json SHA-256 1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f; independent review pending."
+      }
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "override": {
+        "field_path": [
+          "payload",
+          "common_mistakes",
+          0,
+          "mistake"
+        ],
+        "surface": "都会",
+        "occurrence": 1,
+        "pieces": [
+          "都",
+          "会"
+        ],
+        "reason": "In the diagnostic overclaim that fast learning means one can do everything, dou is the all-quantifier and hui is the ability modal. The error is the unsupported mastery inference; 都会 is not a metropolis noun.",
+        "review_reference": "Author field-specific context repair from mechanical-preflight.json SHA-256 1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f; independent review pending."
+      }
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "override": {
+        "field_path": [
+          "payload",
+          "avoidance_redirection",
+          "zh"
+        ],
+        "surface": "只读",
+        "occurrence": 1,
+        "pieces": [
+          "只",
+          "读"
+        ],
+        "reason": "The learner is asked not merely to read the progress card words: limiting adverb zhi plus reading verb du. Preserve the literal following card/location phrase; this is not the computing adjective read-only.",
+        "review_reference": "Author field-specific context repair from mechanical-preflight.json SHA-256 1782714b972ed8068a52bf0307838a7d77a3c93e51dc738e428648883265050f; independent review pending."
+      }
+    }
+  ],
+  "situations": [
+    {
+      "asset_id": "a-000502-speaking-001",
+      "family_id": "f-000502-speaking-001",
+      "summary": "You help a newcomer choose among three subjects and three available teachers; independently describe what to study and whom to learn from, p000601+p000603.",
+      "changed": false
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "family_id": "f-000502-speaking-002",
+      "summary": "A housemate asks about three different practical skills and whether you have or can learn each result; p000602+p000605. Separate supplied facts from learner-generated sentences.",
+      "changed": false
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "family_id": "f-000502-speaking-003",
+      "summary": "A tutor discusses three fresh learning-progress cards; evaluate pace or quality using 学得很… p000607 without treating it as automatic mastery.",
+      "changed": false
+    }
+  ],
+  "unresolved_issues": [],
+  "next_step": "Root assembles and annotates these semantic successors, reruns mechanical checks against the exact release, and obtains fresh actual independent review. Output semantic content hashes will change when coordinator annotation is added; source hashes above bind the exact annotated predecessors.",
+  "completed_at": "2026-11-05T07:25:13.699307+00:00"
+}

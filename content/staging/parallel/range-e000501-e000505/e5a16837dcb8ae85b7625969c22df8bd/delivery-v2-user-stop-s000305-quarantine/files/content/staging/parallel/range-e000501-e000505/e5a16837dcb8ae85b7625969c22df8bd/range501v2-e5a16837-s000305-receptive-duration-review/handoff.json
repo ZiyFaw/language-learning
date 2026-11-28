@@ -1,0 +1,35 @@
+{
+  "job_id": "range501v2-e5a16837-s000305-receptive-duration-review",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-receptive-duration-review",
+  "status": "blocked_phase_A_boundary_breach",
+  "runtime_reviewer": "/root/v2_review305_receptive",
+  "actual_model": null,
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "outputs": {
+    "answers_A.json": "7c33070678d1765421c15c37bf27b2169d1c588ccdf703127bc0f3394121c21c",
+    "phase-A-boundary-breach.json": "fe63f08fcb0ee891add544998ea54f037fcb7b0a7f1b3e73518dfd63b410fbea"
+  },
+  "unresolved_issues": [
+    {
+      "id": "phase-a-routing-boundary-breach",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000502-listening-001",
+        "a-000502-listening-002",
+        "a-000502-listening-003",
+        "a-000502-reading-001",
+        "a-000502-reading-002",
+        "a-000502-reading-003"
+      ],
+      "evidence": "The initial read printed the complete assignment.json, rather than selecting safe routing metadata. Its inline evidence_excerpts (dictionary line for 学) and allocation entries (six author situation summaries and intended patterns/semantic distinctions) became visible before the blind solve. All remaining envelope fields were also printed. No answer key, source asset, annotated asset, development example, or prior answer example was opened.",
+      "next_action": "Terminate this assignment without Phase B or acceptance; dispatch a new reviewer under a fresh helper-generated job with a safe routing projection and blind learner input only before reveal."
+    }
+  ],
+  "phase_B_performed": false,
+  "accepted_asset_ids": [],
+  "approval_claimed": false,
+  "human_approval": "pending",
+  "next_action": "Coordinator to dispatch a fresh independent reviewer; this assignment ends after preservation.",
+  "summary": "Preserved six real independently reasoned answer rows covering 18 questions, with the explicit limitation that unsafe inline envelope author context was exposed before solving. No key or source asset was opened and no acceptance is issued."
+}
