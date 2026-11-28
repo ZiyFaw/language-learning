@@ -1,0 +1,85 @@
+{
+  "job_id": "REVIEW-AUTH-e000027-introduction-001",
+  "assignment_sha256": "9f5c2ad66fd9d474b00030e8a455474c6e4478303b45e34b0f1a85c41ead1118",
+  "review_type": "independent_linguistic_model_review",
+  "reviewer_identity": "/root/review_auth_e000027_introduction_001",
+  "reviewer_model": "gpt-6.1-sol",
+  "author_identity": "/root/auth_e000027_introduction_001",
+  "independent": true,
+  "reviewed_at": "2026-11-04T14:58:54Z",
+  "source_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "production/author-policy-0.3.md": "4069a1e2dbac549f5b2ff415218e21bfb78cfdac07b54359fda9740b2c9a879d",
+    "staging/AUTH-e000027-introduction-001/assets.jsonl": "abd77795ddfb58b316f616182e831fdedb7b8d05e547256d6242ff68ad869b42",
+    "staging/REVIEW-AUTH-e000027-introduction-001/inputs.json": "2f03cdeea237dae87b5a99f3305d15dc96c8719cb332fbea4b7116dfcbb344c2"
+  },
+  "assets": [
+    {
+      "asset_id": "a-000027-introduction-001",
+      "revision": 1,
+      "content_sha256": "d7baf2a84b95185a85a7be992ebf8fb76ef5a2d45d98bb0ff0570b8a7323a755",
+      "decision": "accepted_draft",
+      "reviewer_identity": "/root/review_auth_e000027_introduction_001",
+      "findings": [
+        {
+          "check": "sense_and_pattern",
+          "result": "pass",
+          "evidence": "e000027 / s000009; pattern_ids is exactly [p000015]. 我们做饭。 realizes subject 我们 + cooking predicate, with no claim to realize p000016 or p000017. 我们 remains one target lexical unit."
+        },
+        {
+          "check": "group_membership_and_naturalness",
+          "result": "pass",
+          "evidence": "payload.context establishes speaker and mother cooking together at home; usage_guidance explicitly identifies these two people. Both languages are natural and consistent. Listener inclusion remains contextual, rather than a fixed pronoun rule. We cook. is a valid English rendering of the aspect-unmarked example; the scene provides the current event context."
+        },
+        {
+          "check": "example_pinyin_and_pronunciation",
+          "result": "pass",
+          "evidence": "text equals payload.example.zh, 我们做饭。; Wǒmen zuòfàn. has correct word grouping and citation tones. Notes preserve wo3 men5 / wǒmen with neutral-tone men, and make no fixed contextual pitch, duration, third-tone realization, or audio-evidence claim."
+        },
+        {
+          "check": "all_chinese_guidance_and_segmentation",
+          "result": "pass",
+          "evidence": "Reviewed instructions.zh, payload.meaning_zh, example.zh, context.zh, usage_guidance.zh and pronunciation_guidance.zh, plus the Chinese fragments in English explanation/notes/grammar/provenance and field-local overrides. All six required Chinese guidance fields are annotated; canonical text is tokenized separately. Literal 一/个/或/多/个 and 说话/的/人 or 听/的/人 suit their contexts. 做饭 remains the cooking lexical predicate. No target-sense confusion or missing field was found."
+        },
+        {
+          "check": "contextual_glosses_and_grammar",
+          "result": "pass",
+          "evidence": "Manually checked all 40 asset-local support glosses, including 做饭 cook/prepare a meal, 在家 at home, contextual 要/看/过, and pinyin-notation wǒmen and men. Every alphanumeric non-target token in canonical text and required field annotations has local support. 轻声 is neutral tone in this linguistic context, not softly; 标 is mark/indicate. Subject-predicate order is explicitly scaffolded; explanatory Chinese constructions have aligned English and declared guidance scaffolding. Foundation/frequency is not presented as learner mastery."
+        },
+        {
+          "check": "source_and_original_content_boundary",
+          "result": "pass",
+          "evidence": "Frozen CC-CEDICT excerpt at line 43946 is 我們 我们 [wo3 men5] /we; us; ourselves/. Its UTF-8 row hash reproduces 6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c. Newly authored scene, example, translation, pinyin display and scaffolds are explicitly distinguished from source-backed lexical meaning. Ourselves is retained as a dictionary gloss without claiming unsupported reflexive/emphatic constructions; possessives and omission of 的 are outside this introduction."
+        },
+        {
+          "check": "exposure_and_scope",
+          "result": "pass",
+          "evidence": "English usage_notes and bilingual usage_guidance explicitly state that reading does not establish mastery. No preceding module is required. Human review remains pending and publication draft; this decision is independent model acceptance of a draft only. No receptive blind solve is applicable."
+        }
+      ],
+      "defects": [],
+      "required_repairs": []
+    }
+  ],
+  "checks": {
+    "all_9_pinned_input_hashes": "passed",
+    "projection_content_and_revision_binding": "passed",
+    "source_projection_semantic_fields_match": "passed; asset-local author_support_glosses were read directly from the pinned source",
+    "json_schema": "passed using jsonschema.validate; no validate.py CLI invoked",
+    "field_coverage": "passed using read-only check_assets; zero issues across six fields",
+    "local_scaffold_token_coverage": "passed; 40 glosses, zero missing non-target scaffolds",
+    "author_handoff_json": "passed python -m json.tool",
+    "source_row_excerpt_hash": "passed",
+    "raw_dictionary_artifact": "not reopened; exact pinned frozen excerpt and manifest metadata reviewed",
+    "canonical_writes": "none"
+  },
+  "unresolved_issues": [],
+  "human_approved": false,
+  "publication_approved": false,
+  "next_step": "Coordinator may bind this accepted_draft decision to the exact source revision/content hash, reconcile family exclusions, and integrate according to the production workflow. Human approval and publication remain pending."
+}

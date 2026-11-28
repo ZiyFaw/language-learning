@@ -1,0 +1,2628 @@
+{
+  "records": [
+    {
+      "content_sha256": "23f1860d42c24ea538d0b98e615cb8c047940118485fcd4a63e6cc8f79facfa4",
+      "asset": {
+        "id": "a-000012-speaking-001",
+        "revision": 2,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "speaking",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009",
+          "p000010"
+        ],
+        "content_family_id": "f-000012-speaking-001",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "",
+        "instructions": {
+          "en": "Use 人 for people. Respond to each new situation in Mandarin. Word meanings and sentence help are available; there is no need to memorize a model answer.",
+          "zh": "用“人”说一说。每次说新的情况。可以看词语帮助。"
+        },
+        "payload": {
+          "scenario": {
+            "en": "You stand at a window while your colleague is working away from it. Use separate English situation cards to report people visible outside; no picture is required.",
+            "zh": "你在窗边，同事看不见窗外。你告诉同事窗外的情况。"
+          },
+          "roles": {
+            "learner": "Observer at the window; only you receive each new situation card.",
+            "assistant": "Colleague who cannot see outside; ask one question at a time and respond to the information."
+          },
+          "goal": {
+            "en": "Help your colleague understand that the visible figures are people and how many people are in two different places.",
+            "zh": "告诉同事窗外有什么，门口和树下各有多少人。"
+          },
+          "opening": {
+            "en": "I cannot see outside from here. Look at your first situation card and tell me what you see.",
+            "zh": "我看不见窗外。你看见什么？"
+          },
+          "opportunities": [
+            {
+              "en": "Card: Through the window you can see human figures, as well as parked bicycles. Tell your colleague what living beings you see; explicitly identify them as people.",
+              "zh": "窗外有自行车，也有一些身影。你看见什么？",
+              "assessed_patterns": [
+                "p000009"
+              ],
+              "freshness": "Human-reference identification, without a supplied Mandarin answer."
+            },
+            {
+              "en": "New card: At the gate there are two people. Tell your colleague how many are at the gate, using a counted people phrase.",
+              "zh": "看新的情况：门口有几个人？",
+              "situation_card_en": "At the gate: two people.",
+              "assessed_patterns": [
+                "p000009",
+                "p000010"
+              ],
+              "freshness": "First count, gate referent; do not display a Mandarin count phrase."
+            },
+            {
+              "en": "New card: Under the tree there are four people. Report this separate group using a counted people phrase.",
+              "zh": "再看新的情况：树下有几个人？",
+              "situation_card_en": "Under the tree: four people.",
+              "assessed_patterns": [
+                "p000009",
+                "p000010"
+              ],
+              "freshness": "Different place, referent and count; not a correction repetition."
+            }
+          ],
+          "acceptable_patterns": [
+            "人 as the free noun for the human figures: 窗外有人。",
+            "Literal counting: 门口有两个人。 / 树下有四个人。",
+            "Contextual counted fragments such as 两个人 are acceptable when they clearly answer the current place question."
+          ],
+          "common_mistakes": [
+            {
+              "mistake": "两人。",
+              "correction": "两个人。",
+              "issue_type": "required_pattern_not_demonstrated",
+              "note_en": "The classifier-free people phrase can be grammatical. It does not demonstrate the explicitly requested numeral + classifier + people construction in this exercise. Do not describe it as universally ungrammatical."
+            },
+            {
+              "mistake": "两个人们。",
+              "correction": "两个人。",
+              "issue_type": "ungrammatical_counted_plural",
+              "note_en": "Remove the plural suffix from this counted people phrase. This concerns the displayed counted construction; do not generalize to all plural expressions."
+            },
+            {
+              "mistake": "我一个人在窗边。",
+              "correction": "门口有两个人。",
+              "issue_type": "task_mismatch",
+              "note_en": "The learner describes being alone at the window instead of answering the supplied gate head-count card. The original alone/by-oneself utterance is grammatical in context; it is not a failed literal count and is not generally incorrect. The correction models the requested gate report, not a grammatical replacement for every alone expression."
+            }
+          ],
+          "avoidance_redirection": {
+            "en": "If you name only bicycles or give just an English number, return to the human figures: identify what they are, then say the count as a people phrase. Offer word-level support only; move to a new scene after any complete model.",
+            "zh": "再看看身影。先说是什么，再说数量。"
+          },
+          "closing_strategy": "The application alone tracks independent successes and decides when to end. Report observations about each opportunity without assigning a success total or declaring completion. A correction, prompted completion, or immediate repetition is assisted and never an independent success. After assistance, offer a fresh situation with a different referent or count; do not treat a retry as a new independent success. Close only when the application requests it.",
+          "difficulty_constraints": [
+            "Independently scaffold this module; presume no vocabulary mastery from frequency or another module.",
+            "Show English situation cards and the Chinese/English word bank before elicitation. Do not show acceptable patterns or correction examples before the corresponding first attempt.",
+            "Only literal person/people noun uses and numeral + 个 + 人 are assessed. Do not elicit alone/by oneself, lexicalized compounds, or alternative classifiers.",
+            "Keep each answer to a short phrase or one clause. Accept contextual fragments if their human reference and counted phrase are clear. Do not assess unrelated grammar as an additional target.",
+            "Reserve after assistance: a fresh card showing three people beside a bench. The assistant asks for this new group without giving its Mandarin count phrase."
+          ],
+          "author_support_glosses": [
+            {
+              "surface": "个",
+              "gloss": "counting word used here before 人"
+            },
+            {
+              "surface": "两",
+              "gloss": "two, used here for counting"
+            },
+            {
+              "surface": "四",
+              "gloss": "four"
+            },
+            {
+              "surface": "窗外",
+              "gloss": "outside the window"
+            },
+            {
+              "surface": "门口",
+              "gloss": "at the gate"
+            },
+            {
+              "surface": "树下",
+              "gloss": "under the tree"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is/are"
+            },
+            {
+              "surface": "看见",
+              "gloss": "see"
+            },
+            {
+              "surface": "人",
+              "gloss": "person; people"
+            },
+            {
+              "surface": "们",
+              "gloss": "plural suffix shown only in the deliberately incorrect counted-people examples"
+            },
+            {
+              "surface": "一",
+              "gloss": "one"
+            },
+            {
+              "surface": "窗边",
+              "gloss": "beside the window"
+            },
+            {
+              "surface": "一个人",
+              "gloss": "alone/by oneself in the displayed learner mistake; not a literal counted-person use"
+            }
+          ],
+          "named_entities": [],
+          "pattern_realization_notes": {
+            "p000009": "Opportunity 1 requires identifying human figures as people; the target is a free noun, not a compound.",
+            "p000010": "Opportunities 2 and 3 require separately generated literal numeral + 个 + 人 phrases."
+          },
+          "correction_examples_note_en": "These are authored learner examples and assisted models, never independent learner success evidence. Give an appropriate fresh opportunity after assistance; only the application counts and terminates."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "numeral + 个 + 人",
+            "explanation": "Explicitly teach that the numeral comes first, followed by the counting word 个 and then 人. Use only literal counted people.",
+            "explicit_scaffold_status": "required_before_practice"
+          },
+          {
+            "construction": "location + 有 + noun phrase",
+            "explanation": "Explain that this frame reports the presence of something at a place; show an unrelated object example with English support, not the requested human answer.",
+            "explicit_scaffold_status": "required_before_practice"
+          }
+        ],
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "instructions",
+              "zh"
+            ],
+            "surface": "人",
+            "occurrence": 1,
+            "pieces": [
+              "人"
+            ],
+            "reason": "This exact occurrence denotes people as a free noun in the authored instruction, question or task example; prevent an adjacent dictionary match from absorbing it.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "goal",
+              "zh"
+            ],
+            "surface": "多少人",
+            "occurrence": 1,
+            "pieces": [
+              "多少",
+              "人"
+            ],
+            "reason": "Question quantity modifies the free people noun; do not combine it with adjacent material.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "opportunities",
+              1,
+              "zh"
+            ],
+            "surface": "几个人",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "个",
+              "人"
+            ],
+            "reason": "Question asks how many human participants/recipients are present; preserve classifier and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "opportunities",
+              2,
+              "zh"
+            ],
+            "surface": "几个人",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "个",
+              "人"
+            ],
+            "reason": "Question asks how many human participants/recipients are present; preserve classifier and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              0,
+              "mistake"
+            ],
+            "surface": "两人",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "人"
+            ],
+            "reason": "Compressed classifier-free people phrase in a learner example; grammatical but does not demonstrate the requested counting-word pattern.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              0,
+              "correction"
+            ],
+            "surface": "两个人",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the gate or chair context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              1,
+              "mistake"
+            ],
+            "surface": "两个人们",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "个",
+              "人",
+              "们"
+            ],
+            "reason": "Deliberately incorrect counted plural: expose numeral, counting word, free people noun and erroneous suffix separately.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              1,
+              "correction"
+            ],
+            "surface": "两个人",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the gate or chair context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              2,
+              "mistake"
+            ],
+            "surface": "一个人",
+            "occurrence": 1,
+            "pieces": [
+              "一个人"
+            ],
+            "reason": "This learner example means alone/by oneself, not a literal head count. Keep it whole for local scaffolding; it supplies no assessed free-noun evidence.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              2,
+              "correction"
+            ],
+            "surface": "两个人",
+            "occurrence": 1,
+            "pieces": [
+              "两",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the gate or chair context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          }
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-speaking-001@1",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "source_path": "staging/AUTH-e000012-speaking-001/assets.jsonl",
+          "source_sha256": "5f4174b3541789b01abf00dd4ad71a2bd6492dd4c4f44e0229717dd448ae3818",
+          "source_revision_review_status": "initial_unreviewed"
+        }
+      },
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "一个人",
+          null,
+          "alone/by oneself in the displayed learner mistake; not a literal counted-person use"
+        ],
+        [
+          "一说",
+          null,
+          "an expression of opinion; according to some"
+        ],
+        [
+          "两",
+          "e000226",
+          null
+        ],
+        [
+          "个",
+          "e000039",
+          null
+        ],
+        [
+          "也",
+          "e000013",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "什么",
+          "e000045",
+          null
+        ],
+        [
+          "们",
+          "e000133",
+          null
+        ],
+        [
+          "你",
+          "e000002",
+          null
+        ],
+        [
+          "先",
+          "e000488",
+          null
+        ],
+        [
+          "再",
+          "e000127",
+          null
+        ],
+        [
+          "再说",
+          "e002824",
+          null
+        ],
+        [
+          "几",
+          "e001011",
+          null
+        ],
+        [
+          "可以",
+          "e000040",
+          null
+        ],
+        [
+          "各",
+          "e000396",
+          null
+        ],
+        [
+          "同事",
+          "e002289",
+          null
+        ],
+        [
+          "告诉",
+          "e000466",
+          null
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "在",
+          "e000007",
+          null
+        ],
+        [
+          "多少",
+          "e000440",
+          null
+        ],
+        [
+          "帮助",
+          "e000483",
+          null
+        ],
+        [
+          "情况",
+          "e000149",
+          null
+        ],
+        [
+          "我",
+          "e000001",
+          null
+        ],
+        [
+          "数量",
+          "e001044",
+          null
+        ],
+        [
+          "新",
+          "e000078",
+          null
+        ],
+        [
+          "是",
+          "e000006",
+          null
+        ],
+        [
+          "有",
+          "e000010",
+          null
+        ],
+        [
+          "有一些",
+          null,
+          "somewhat; rather; some"
+        ],
+        [
+          "树下",
+          null,
+          "under the tree"
+        ],
+        [
+          "每次",
+          "e002021",
+          null
+        ],
+        [
+          "用",
+          "e000086",
+          null
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "看",
+          "e000068",
+          null
+        ],
+        [
+          "看不见",
+          null,
+          "cannot see; cannot be seen; invisible"
+        ],
+        [
+          "看看",
+          "e000690",
+          null
+        ],
+        [
+          "看见",
+          "e000843",
+          null
+        ],
+        [
+          "窗外",
+          null,
+          "outside the window"
+        ],
+        [
+          "窗边",
+          null,
+          "beside the window"
+        ],
+        [
+          "自行车",
+          "e004325",
+          null
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "说",
+          "e000025",
+          null
+        ],
+        [
+          "身影",
+          null,
+          "silhouette; figure"
+        ],
+        [
+          "门口",
+          "e003190",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "：",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          []
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "用",
+            "“",
+            "人",
+            "”",
+            "说",
+            "一说",
+            "。",
+            "每次",
+            "说",
+            "新",
+            "的",
+            "情况",
+            "。",
+            "可以",
+            "看",
+            "词语",
+            "帮助",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "你",
+            "在",
+            "窗边",
+            "，",
+            "同事",
+            "看不见",
+            "窗外",
+            "。",
+            "你",
+            "告诉",
+            "同事",
+            "窗外",
+            "的",
+            "情况",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "goal",
+            "zh"
+          ],
+          [
+            "告诉",
+            "同事",
+            "窗外",
+            "有",
+            "什么",
+            "，",
+            "门口",
+            "和",
+            "树下",
+            "各",
+            "有",
+            "多少",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opening",
+            "zh"
+          ],
+          [
+            "我",
+            "看不见",
+            "窗外",
+            "。",
+            "你",
+            "看见",
+            "什么",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            0,
+            "zh"
+          ],
+          [
+            "窗外",
+            "有",
+            "自行车",
+            "，",
+            "也",
+            "有一些",
+            "身影",
+            "。",
+            "你",
+            "看见",
+            "什么",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            1,
+            "zh"
+          ],
+          [
+            "看",
+            "新",
+            "的",
+            "情况",
+            "：",
+            "门口",
+            "有",
+            "几",
+            "个",
+            "人",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            2,
+            "zh"
+          ],
+          [
+            "再",
+            "看",
+            "新",
+            "的",
+            "情况",
+            "：",
+            "树下",
+            "有",
+            "几",
+            "个",
+            "人",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            0,
+            "mistake"
+          ],
+          [
+            "两",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            0,
+            "correction"
+          ],
+          [
+            "两",
+            "个",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            1,
+            "mistake"
+          ],
+          [
+            "两",
+            "个",
+            "人",
+            "们",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            1,
+            "correction"
+          ],
+          [
+            "两",
+            "个",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            2,
+            "mistake"
+          ],
+          [
+            "我",
+            "一个人",
+            "在",
+            "窗边",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            2,
+            "correction"
+          ],
+          [
+            "门口",
+            "有",
+            "两",
+            "个",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "avoidance_redirection",
+            "zh"
+          ],
+          [
+            "再",
+            "看看",
+            "身影",
+            "。",
+            "先",
+            "说",
+            "是",
+            "什么",
+            "，",
+            "再说",
+            "数量",
+            "。"
+          ]
+        ]
+      ]
+    },
+    {
+      "content_sha256": "ae74cafe1588503334b31ec83e002ac22574a19976d363589b483ababe714073",
+      "asset": {
+        "id": "a-000012-speaking-002",
+        "revision": 2,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "speaking",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009",
+          "p000010"
+        ],
+        "content_family_id": "f-000012-speaking-002",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "",
+        "instructions": {
+          "en": "Use 人 for people. Respond to each new situation in Mandarin. Word meanings and sentence help are available; there is no need to memorize a model answer.",
+          "zh": "用“人”说一说。每次说新的情况。可以看词语帮助。"
+        },
+        "payload": {
+          "scenario": {
+            "en": "You are a volunteer describing who needs assistance at a community rest area. The assistant is a supply coordinator. This is ordinary practical help, not a medical emergency. Each separate card supplies a new request.",
+            "zh": "你在休息区帮忙。你告诉同事谁需要帮助。"
+          },
+          "roles": {
+            "learner": "Volunteer who receives English cards about people asking for practical help.",
+            "assistant": "Supply coordinator who needs clear human-reference and head-count information."
+          },
+          "goal": {
+            "en": "Identify people as needing help and give separate counts so the coordinator can bring water and chairs.",
+            "zh": "说清楚谁需要帮助，有多少人要水，有多少人要椅子。"
+          },
+          "opening": {
+            "en": "I can bring supplies. Read your first card and tell me who needs help.",
+            "zh": "我可以拿东西。谁需要帮助？"
+          },
+          "opportunities": [
+            {
+              "en": "Card: The request comes from people in the rest area, not from an animal shelter. Identify who needs help, using the noun for people.",
+              "zh": "休息区里，谁需要帮助？",
+              "assessed_patterns": [
+                "p000009"
+              ],
+              "freshness": "Identify the human recipients before counting; Mandarin response is unsupplied."
+            },
+            {
+              "en": "New card: Three people ask for water. Tell the coordinator how many people need water.",
+              "zh": "看新的情况：有几个人要水？",
+              "situation_card_en": "Water requests: three people.",
+              "assessed_patterns": [
+                "p000009",
+                "p000010"
+              ],
+              "freshness": "Count the water recipients, not bottles."
+            },
+            {
+              "en": "New card: Two different people ask for chairs. Tell the coordinator how many people need chairs.",
+              "zh": "再看新的情况：有几个人要椅子？",
+              "situation_card_en": "Chair requests: two other people.",
+              "assessed_patterns": [
+                "p000009",
+                "p000010"
+              ],
+              "freshness": "New recipients and need; count people rather than chairs."
+            }
+          ],
+          "acceptable_patterns": [
+            "人需要帮助。 / 这里的人需要帮助。",
+            "三个人要水。 / 有三个人需要水。",
+            "两个人要椅子。 / 有两个人需要椅子。",
+            "A contextual counted phrase such as 三个人 may answer the coordinator when the need is already clear."
+          ],
+          "common_mistakes": [
+            {
+              "mistake": "三水。",
+              "correction": "三个人要水。",
+              "issue_type": "malformed_phrase_and_wrong_counted_entity",
+              "note_en": "The displayed numeral plus water fragment does not identify the recipients. Count the people requesting water; the number of containers is a different question."
+            },
+            {
+              "mistake": "三个人们要水。",
+              "correction": "三个人要水。",
+              "issue_type": "ungrammatical_counted_plural",
+              "note_en": "Remove the plural suffix from the counted people phrase."
+            },
+            {
+              "mistake": "水。",
+              "correction": "三个人要水。",
+              "issue_type": "required_pattern_not_demonstrated",
+              "note_en": "A grammatical object-name fragment can identify a needed supply, but it does not answer the current question about how many people need it. Do not award target evidence for the object name alone."
+            }
+          ],
+          "avoidance_redirection": {
+            "en": "If you only list water or chairs, ask who needs them and how many recipients there are. Provide the word meaning for people if necessary, then use a different request card after assistance.",
+            "zh": "先说谁需要，再说数量。"
+          },
+          "closing_strategy": "The application alone tracks independent successes and decides when to end. Report observations about each opportunity without assigning a success total or declaring completion. A correction, prompted completion, or immediate repetition is assisted and never an independent success. After assistance, offer a fresh situation with a different referent or count; do not treat a retry as a new independent success. Close only when the application requests it.",
+          "difficulty_constraints": [
+            "Independently scaffold this module; presume no vocabulary mastery from frequency or another module.",
+            "Show English situation cards and the Chinese/English word bank before elicitation. Do not show acceptable patterns or correction examples before the corresponding first attempt.",
+            "Only literal person/people noun uses and numeral + 个 + 人 are assessed. Do not elicit alone/by oneself, lexicalized compounds, or alternative classifiers.",
+            "Keep each answer to a short phrase or one clause. Accept contextual fragments if their human reference and counted phrase are clear. Do not assess unrelated grammar as an additional target.",
+            "No diagnosis, urgency ranking, or medical vocabulary. Counts are two to four.",
+            "Reserve after assistance: four new people request water at another rest point; elicit that count without a Mandarin answer."
+          ],
+          "author_support_glosses": [
+            {
+              "surface": "个",
+              "gloss": "counting word used here before 人"
+            },
+            {
+              "surface": "三",
+              "gloss": "three"
+            },
+            {
+              "surface": "两",
+              "gloss": "two, used here for counting"
+            },
+            {
+              "surface": "休息区",
+              "gloss": "rest area"
+            },
+            {
+              "surface": "帮助",
+              "gloss": "help"
+            },
+            {
+              "surface": "需要",
+              "gloss": "need"
+            },
+            {
+              "surface": "水",
+              "gloss": "water"
+            },
+            {
+              "surface": "椅子",
+              "gloss": "chair"
+            },
+            {
+              "surface": "要",
+              "gloss": "want/need in this request context"
+            },
+            {
+              "surface": "谁",
+              "gloss": "who"
+            },
+            {
+              "surface": "这里",
+              "gloss": "here"
+            },
+            {
+              "surface": "人",
+              "gloss": "person; people"
+            },
+            {
+              "surface": "们",
+              "gloss": "plural suffix shown only in the deliberately incorrect counted-people examples"
+            },
+            {
+              "surface": "一",
+              "gloss": "one"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is/are in presence reports"
+            },
+            {
+              "surface": "窗边",
+              "gloss": "beside the window"
+            }
+          ],
+          "named_entities": [],
+          "pattern_realization_notes": {
+            "p000009": "Opportunity 1 requires identifying people as the recipients of help, not just naming supplies.",
+            "p000010": "Opportunities 2 and 3 independently elicit counted people with different needs and head counts."
+          },
+          "correction_examples_note_en": "These are authored learner examples and assisted models, never independent learner success evidence. Give an appropriate fresh opportunity after assistance; only the application counts and terminates."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "numeral + 个 + 人",
+            "explanation": "Explicitly teach that the numeral comes first, followed by the counting word 个 and then 人. Use only literal counted people.",
+            "explicit_scaffold_status": "required_before_practice"
+          },
+          {
+            "construction": "location + 有 + noun phrase",
+            "explanation": "Explain that this frame reports the presence of something at a place; show an unrelated object example with English support, not the requested human answer.",
+            "explicit_scaffold_status": "required_before_practice"
+          },
+          {
+            "construction": "noun phrase + 需要 + object",
+            "explanation": "Teach 需要 as need; give English glosses for help, water and chair before practice.",
+            "explicit_scaffold_status": "required_before_practice"
+          },
+          {
+            "construction": "noun phrase + 要 + object",
+            "explanation": "Accept 要 as want/need in the immediate request context after explicit English support.",
+            "explicit_scaffold_status": "supported_optional_variant"
+          }
+        ],
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "instructions",
+              "zh"
+            ],
+            "surface": "人",
+            "occurrence": 1,
+            "pieces": [
+              "人"
+            ],
+            "reason": "This exact occurrence denotes people as a free noun in the authored instruction, question or task example; prevent an adjacent dictionary match from absorbing it.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "goal",
+              "zh"
+            ],
+            "surface": "多少人",
+            "occurrence": 1,
+            "pieces": [
+              "多少",
+              "人"
+            ],
+            "reason": "Question quantity modifies the free people noun; do not combine it with adjacent material.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "goal",
+              "zh"
+            ],
+            "surface": "多少人",
+            "occurrence": 2,
+            "pieces": [
+              "多少",
+              "人"
+            ],
+            "reason": "Question quantity modifies the free people noun; do not combine it with adjacent material.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "opportunities",
+              1,
+              "zh"
+            ],
+            "surface": "几个人",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "个",
+              "人"
+            ],
+            "reason": "Question asks how many human participants/recipients are present; preserve classifier and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "opportunities",
+              2,
+              "zh"
+            ],
+            "surface": "几个人",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "个",
+              "人"
+            ],
+            "reason": "Question asks how many human participants/recipients are present; preserve classifier and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              0,
+              "correction"
+            ],
+            "surface": "三个人",
+            "occurrence": 1,
+            "pieces": [
+              "三",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the water or singing context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              1,
+              "mistake"
+            ],
+            "surface": "三个人们",
+            "occurrence": 1,
+            "pieces": [
+              "三",
+              "个",
+              "人",
+              "们"
+            ],
+            "reason": "Deliberately incorrect counted plural; separate the erroneous suffix from the counted people phrase.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              1,
+              "correction"
+            ],
+            "surface": "三个人",
+            "occurrence": 1,
+            "pieces": [
+              "三",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the water or singing context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              2,
+              "correction"
+            ],
+            "surface": "三个人",
+            "occurrence": 1,
+            "pieces": [
+              "三",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the water or singing context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          }
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-speaking-002@1",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "source_path": "staging/AUTH-e000012-speaking-001/assets.jsonl",
+          "source_sha256": "5f4174b3541789b01abf00dd4ad71a2bd6492dd4c4f44e0229717dd448ae3818",
+          "source_revision_review_status": "initial_unreviewed"
+        }
+      },
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "一说",
+          null,
+          "an expression of opinion; according to some"
+        ],
+        [
+          "三",
+          "e000105",
+          null
+        ],
+        [
+          "三水",
+          null,
+          "see 三水區|三水区[San1 shui3 Qu1]"
+        ],
+        [
+          "东西",
+          "e000263",
+          null
+        ],
+        [
+          "个",
+          "e000039",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "们",
+          "e000133",
+          null
+        ],
+        [
+          "休息区",
+          null,
+          "rest area"
+        ],
+        [
+          "你",
+          "e000002",
+          null
+        ],
+        [
+          "先",
+          "e000488",
+          null
+        ],
+        [
+          "再",
+          "e000127",
+          null
+        ],
+        [
+          "再说",
+          "e002824",
+          null
+        ],
+        [
+          "几",
+          "e001011",
+          null
+        ],
+        [
+          "可以",
+          "e000040",
+          null
+        ],
+        [
+          "同事",
+          "e002289",
+          null
+        ],
+        [
+          "告诉",
+          "e000466",
+          null
+        ],
+        [
+          "在",
+          "e000007",
+          null
+        ],
+        [
+          "多少",
+          "e000440",
+          null
+        ],
+        [
+          "帮助",
+          "e000483",
+          null
+        ],
+        [
+          "帮忙",
+          "e002566",
+          null
+        ],
+        [
+          "情况",
+          "e000149",
+          null
+        ],
+        [
+          "我",
+          "e000001",
+          null
+        ],
+        [
+          "拿",
+          "e000470",
+          null
+        ],
+        [
+          "数量",
+          "e001044",
+          null
+        ],
+        [
+          "新",
+          "e000078",
+          null
+        ],
+        [
+          "有",
+          "e000010",
+          null
+        ],
+        [
+          "椅子",
+          "e006766",
+          null
+        ],
+        [
+          "每次",
+          "e002021",
+          null
+        ],
+        [
+          "水",
+          "e000614",
+          null
+        ],
+        [
+          "清楚",
+          "e000862",
+          null
+        ],
+        [
+          "用",
+          "e000086",
+          null
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "看",
+          "e000068",
+          null
+        ],
+        [
+          "要",
+          "e000030",
+          null
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "说",
+          "e000025",
+          null
+        ],
+        [
+          "谁",
+          "e000146",
+          null
+        ],
+        [
+          "里",
+          "e000079",
+          null
+        ],
+        [
+          "需要",
+          "e000123",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "：",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          []
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "用",
+            "“",
+            "人",
+            "”",
+            "说",
+            "一说",
+            "。",
+            "每次",
+            "说",
+            "新",
+            "的",
+            "情况",
+            "。",
+            "可以",
+            "看",
+            "词语",
+            "帮助",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "你",
+            "在",
+            "休息区",
+            "帮忙",
+            "。",
+            "你",
+            "告诉",
+            "同事",
+            "谁",
+            "需要",
+            "帮助",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "goal",
+            "zh"
+          ],
+          [
+            "说",
+            "清楚",
+            "谁",
+            "需要",
+            "帮助",
+            "，",
+            "有",
+            "多少",
+            "人",
+            "要",
+            "水",
+            "，",
+            "有",
+            "多少",
+            "人",
+            "要",
+            "椅子",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opening",
+            "zh"
+          ],
+          [
+            "我",
+            "可以",
+            "拿",
+            "东西",
+            "。",
+            "谁",
+            "需要",
+            "帮助",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            0,
+            "zh"
+          ],
+          [
+            "休息区",
+            "里",
+            "，",
+            "谁",
+            "需要",
+            "帮助",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            1,
+            "zh"
+          ],
+          [
+            "看",
+            "新",
+            "的",
+            "情况",
+            "：",
+            "有",
+            "几",
+            "个",
+            "人",
+            "要",
+            "水",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            2,
+            "zh"
+          ],
+          [
+            "再",
+            "看",
+            "新",
+            "的",
+            "情况",
+            "：",
+            "有",
+            "几",
+            "个",
+            "人",
+            "要",
+            "椅子",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            0,
+            "mistake"
+          ],
+          [
+            "三水",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            0,
+            "correction"
+          ],
+          [
+            "三",
+            "个",
+            "人",
+            "要",
+            "水",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            1,
+            "mistake"
+          ],
+          [
+            "三",
+            "个",
+            "人",
+            "们",
+            "要",
+            "水",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            1,
+            "correction"
+          ],
+          [
+            "三",
+            "个",
+            "人",
+            "要",
+            "水",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            2,
+            "mistake"
+          ],
+          [
+            "水",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            2,
+            "correction"
+          ],
+          [
+            "三",
+            "个",
+            "人",
+            "要",
+            "水",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "avoidance_redirection",
+            "zh"
+          ],
+          [
+            "先",
+            "说",
+            "谁",
+            "需要",
+            "，",
+            "再说",
+            "数量",
+            "。"
+          ]
+        ]
+      ]
+    },
+    {
+      "content_sha256": "732a6ce10d7890be40ef1be92dc39c1ba4f93d70a4e3d7d9cbc4da52714a54e0",
+      "asset": {
+        "id": "a-000012-speaking-003",
+        "revision": 2,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "speaking",
+        "entry_id": "e000012",
+        "sense_id": "s000006",
+        "pattern_ids": [
+          "p000009",
+          "p000010"
+        ],
+        "content_family_id": "f-000012-speaking-003",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "",
+        "instructions": {
+          "en": "Use 人 for people. Respond to each new situation in Mandarin. Word meanings and sentence help are available; there is no need to memorize a model answer.",
+          "zh": "用“人”说一说。每次说新的情况。可以看词语帮助。"
+        },
+        "payload": {
+          "scenario": {
+            "en": "You and the assistant are planning a small weekend group activity. You identify the intended participants and pass on separate head counts for painting and singing sessions, allowing the assistant to prepare space.",
+            "zh": "你和同事安排周末活动。你告诉同事谁参加，还有每组的数量。"
+          },
+          "roles": {
+            "learner": "Activity organizer with separate English participant cards.",
+            "assistant": "Co-organizer preparing space for each session."
+          },
+          "goal": {
+            "en": "Explain that the sessions are for people, then communicate the number joining each activity with literal counted people phrases.",
+            "zh": "说清楚谁参加，再说每组有几个人。"
+          },
+          "opening": {
+            "en": "Let us plan the activity. First, tell me who it is for; then we can prepare each group.",
+            "zh": "我们安排活动吧。先说谁参加。"
+          },
+          "opportunities": [
+            {
+              "en": "Card: This is a session for people, rather than a pet activity. Identify the intended participants using the noun for people. Do not give a count yet.",
+              "zh": "谁参加这个活动？先不说数量。",
+              "assessed_patterns": [
+                "p000009"
+              ],
+              "freshness": "Human participant identification, not a count or an alone/by-oneself expression."
+            },
+            {
+              "en": "New planning card: Four people will join painting. Give the head count for the painting group.",
+              "zh": "画画这组有几个人？",
+              "situation_card_en": "Painting: four people.",
+              "assessed_patterns": [
+                "p000009",
+                "p000010"
+              ],
+              "freshness": "First activity group and count; no complete Mandarin answer is displayed."
+            },
+            {
+              "en": "New planning card: Three other people will join singing. Give the head count for the singing group.",
+              "zh": "唱歌这组有几个人？",
+              "situation_card_en": "Singing: three other people.",
+              "assessed_patterns": [
+                "p000009",
+                "p000010"
+              ],
+              "freshness": "Separate activity, participants and count; not a restatement of painting information."
+            }
+          ],
+          "acceptable_patterns": [
+            "人参加。 / 人参加这个活动。",
+            "四个人参加画画。 / 画画这组有四个人。",
+            "三个人参加唱歌。 / 唱歌这组有三个人。",
+            "Contextual counted fragments such as 四个人 are acceptable when the current activity is unambiguous."
+          ],
+          "common_mistakes": [
+            {
+              "mistake": "画画。",
+              "correction": "四个人参加画画。",
+              "issue_type": "required_pattern_not_demonstrated",
+              "note_en": "The activity-name fragment is possible as an answer to a different question. Here the question requests the head count of participants, so the fragment does not demonstrate either the people noun or the counted people pattern."
+            },
+            {
+              "mistake": "四个参加画画。",
+              "correction": "四个人参加画画。",
+              "issue_type": "required_pattern_not_demonstrated",
+              "note_en": "Contextual nominal ellipsis can be grammatical. In this explicit production task the omitted people noun has not been demonstrated. Do not claim that the counting word alone is incorrect in every context."
+            },
+            {
+              "mistake": "四个人们。",
+              "correction": "四个人。",
+              "issue_type": "ungrammatical_counted_plural",
+              "note_en": "Remove the plural suffix from the counted people phrase."
+            }
+          ],
+          "avoidance_redirection": {
+            "en": "If you discuss only the activity names or supplies, ask about the participants for one group. Offer isolated word meanings, then elicit a different activity group after any modeled response.",
+            "zh": "再说参加的人。每组有多少？"
+          },
+          "closing_strategy": "The application alone tracks independent successes and decides when to end. Report observations about each opportunity without assigning a success total or declaring completion. A correction, prompted completion, or immediate repetition is assisted and never an independent success. After assistance, offer a fresh situation with a different referent or count; do not treat a retry as a new independent success. Close only when the application requests it.",
+          "difficulty_constraints": [
+            "Independently scaffold this module; presume no vocabulary mastery from frequency or another module.",
+            "Show English situation cards and the Chinese/English word bank before elicitation. Do not show acceptable patterns or correction examples before the corresponding first attempt.",
+            "Only literal person/people noun uses and numeral + 个 + 人 are assessed. Do not elicit alone/by oneself, lexicalized compounds, or alternative classifiers.",
+            "Keep each answer to a short phrase or one clause. Accept contextual fragments if their human reference and counted phrase are clear. Do not assess unrelated grammar as an additional target.",
+            "No budgeting, reasons, future tense, or schedule calculation is required. Present English participant cards one at a time.",
+            "Reserve after assistance: two new people join a walking group. Scaffold walking, then ask for the new head count without displaying a Mandarin response."
+          ],
+          "author_support_glosses": [
+            {
+              "surface": "个",
+              "gloss": "counting word used here before 人"
+            },
+            {
+              "surface": "四",
+              "gloss": "four"
+            },
+            {
+              "surface": "三",
+              "gloss": "three"
+            },
+            {
+              "surface": "两",
+              "gloss": "two, used here for counting"
+            },
+            {
+              "surface": "活动",
+              "gloss": "activity"
+            },
+            {
+              "surface": "参加",
+              "gloss": "take part in"
+            },
+            {
+              "surface": "画画",
+              "gloss": "paint/draw"
+            },
+            {
+              "surface": "唱歌",
+              "gloss": "sing"
+            },
+            {
+              "surface": "组",
+              "gloss": "group"
+            },
+            {
+              "surface": "每",
+              "gloss": "each"
+            },
+            {
+              "surface": "安排",
+              "gloss": "arrange/plan"
+            },
+            {
+              "surface": "数量",
+              "gloss": "quantity/count"
+            },
+            {
+              "surface": "人",
+              "gloss": "person; people"
+            },
+            {
+              "surface": "们",
+              "gloss": "plural suffix shown only in the deliberately incorrect counted-people examples"
+            },
+            {
+              "surface": "一",
+              "gloss": "one"
+            },
+            {
+              "surface": "有",
+              "gloss": "there is/are in presence reports"
+            },
+            {
+              "surface": "窗边",
+              "gloss": "beside the window"
+            }
+          ],
+          "named_entities": [],
+          "pattern_realization_notes": {
+            "p000009": "Opportunity 1 requires naming people as intended participants.",
+            "p000010": "Opportunities 2 and 3 require numeral + 个 + 人 for separate activity groups."
+          },
+          "correction_examples_note_en": "These are authored learner examples and assisted models, never independent learner success evidence. Give an appropriate fresh opportunity after assistance; only the application counts and terminates."
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "numeral + 个 + 人",
+            "explanation": "Explicitly teach that the numeral comes first, followed by the counting word 个 and then 人. Use only literal counted people.",
+            "explicit_scaffold_status": "required_before_practice"
+          },
+          {
+            "construction": "location + 有 + noun phrase",
+            "explanation": "Explain that this frame reports the presence of something at a place; show an unrelated object example with English support, not the requested human answer.",
+            "explicit_scaffold_status": "required_before_practice"
+          },
+          {
+            "construction": "noun phrase + 参加 + activity",
+            "explanation": "Teach 参加 as take part in; supply the activity names in English and Mandarin.",
+            "explicit_scaffold_status": "required_before_practice"
+          },
+          {
+            "construction": "noun phrase + 来 + verb",
+            "explanation": "Teach 来 plus activity verb as come to do the activity; it is optional support, not an assessed construction.",
+            "explicit_scaffold_status": "supported_optional_variant"
+          }
+        ],
+        "annotation_overrides": [
+          {
+            "field_path": [
+              "instructions",
+              "zh"
+            ],
+            "surface": "人",
+            "occurrence": 1,
+            "pieces": [
+              "人"
+            ],
+            "reason": "This exact occurrence denotes people as a free noun in the authored instruction, question or task example; prevent an adjacent dictionary match from absorbing it.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "goal",
+              "zh"
+            ],
+            "surface": "几个人",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "个",
+              "人"
+            ],
+            "reason": "Question asks how many human participants/recipients are present; preserve classifier and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "opportunities",
+              1,
+              "zh"
+            ],
+            "surface": "几个人",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "个",
+              "人"
+            ],
+            "reason": "Question asks how many human participants/recipients are present; preserve classifier and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "opportunities",
+              2,
+              "zh"
+            ],
+            "surface": "几个人",
+            "occurrence": 1,
+            "pieces": [
+              "几",
+              "个",
+              "人"
+            ],
+            "reason": "Question asks how many human participants/recipients are present; preserve classifier and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              0,
+              "correction"
+            ],
+            "surface": "四个人",
+            "occurrence": 1,
+            "pieces": [
+              "四",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the painting context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              1,
+              "correction"
+            ],
+            "surface": "四个人",
+            "occurrence": 1,
+            "pieces": [
+              "四",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the painting context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              2,
+              "mistake"
+            ],
+            "surface": "四个人们",
+            "occurrence": 1,
+            "pieces": [
+              "四",
+              "个",
+              "人",
+              "们"
+            ],
+            "reason": "Deliberately incorrect counted plural; separate the erroneous suffix from the counted people phrase.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "common_mistakes",
+              2,
+              "correction"
+            ],
+            "surface": "四个人",
+            "occurrence": 1,
+            "pieces": [
+              "四",
+              "个",
+              "人"
+            ],
+            "reason": "Literal head count in the painting context; separate numeral, counting word and free people noun.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          },
+          {
+            "field_path": [
+              "payload",
+              "avoidance_redirection",
+              "zh"
+            ],
+            "surface": "人",
+            "occurrence": 1,
+            "pieces": [
+              "人"
+            ],
+            "reason": "This exact occurrence denotes people as a free noun in the authored instruction, question or task example; prevent an adjacent dictionary match from absorbing it.",
+            "review_reference": "REPAIR-e000012-speaking-001 author contextual boundary decision; independent review pending"
+          }
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "passed",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": "a-000012-speaking-003@1",
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0",
+          "source_path": "staging/AUTH-e000012-speaking-001/assets.jsonl",
+          "source_sha256": "5f4174b3541789b01abf00dd4ad71a2bd6492dd4c4f44e0229717dd448ae3818",
+          "source_revision_review_status": "initial_unreviewed"
+        }
+      },
+      "lexical_bindings": [
+        [
+          "“",
+          null,
+          null
+        ],
+        [
+          "”",
+          null,
+          null
+        ],
+        [
+          "。",
+          null,
+          null
+        ],
+        [
+          "一说",
+          null,
+          "an expression of opinion; according to some"
+        ],
+        [
+          "不",
+          "e000011",
+          null
+        ],
+        [
+          "个",
+          "e000039",
+          null
+        ],
+        [
+          "人",
+          "e000012",
+          null
+        ],
+        [
+          "们",
+          "e000133",
+          null
+        ],
+        [
+          "你",
+          "e000002",
+          null
+        ],
+        [
+          "先",
+          "e000488",
+          null
+        ],
+        [
+          "再说",
+          "e002824",
+          null
+        ],
+        [
+          "几",
+          "e001011",
+          null
+        ],
+        [
+          "参加",
+          "e000307",
+          null
+        ],
+        [
+          "可以",
+          "e000040",
+          null
+        ],
+        [
+          "同事",
+          "e002289",
+          null
+        ],
+        [
+          "吧",
+          "e000107",
+          null
+        ],
+        [
+          "告诉",
+          "e000466",
+          null
+        ],
+        [
+          "周末",
+          "e002505",
+          null
+        ],
+        [
+          "和",
+          "e000009",
+          null
+        ],
+        [
+          "唱歌",
+          "e004592",
+          null
+        ],
+        [
+          "四",
+          "e000804",
+          null
+        ],
+        [
+          "多少",
+          "e000440",
+          null
+        ],
+        [
+          "安排",
+          "e001161",
+          null
+        ],
+        [
+          "帮助",
+          "e000483",
+          null
+        ],
+        [
+          "情况",
+          "e000149",
+          null
+        ],
+        [
+          "我们",
+          "e000027",
+          null
+        ],
+        [
+          "数量",
+          "e001044",
+          null
+        ],
+        [
+          "新",
+          "e000078",
+          null
+        ],
+        [
+          "有",
+          "e000010",
+          null
+        ],
+        [
+          "每",
+          "e000391",
+          null
+        ],
+        [
+          "每次",
+          "e002021",
+          null
+        ],
+        [
+          "活动",
+          "e000139",
+          null
+        ],
+        [
+          "清楚",
+          "e000862",
+          null
+        ],
+        [
+          "用",
+          "e000086",
+          null
+        ],
+        [
+          "画画",
+          null,
+          "paint/draw"
+        ],
+        [
+          "的",
+          "e000005",
+          null
+        ],
+        [
+          "看",
+          "e000068",
+          null
+        ],
+        [
+          "组",
+          "e001076",
+          null
+        ],
+        [
+          "词语",
+          null,
+          "vocabulary"
+        ],
+        [
+          "说",
+          "e000025",
+          null
+        ],
+        [
+          "谁",
+          "e000146",
+          null
+        ],
+        [
+          "还有",
+          "e000176",
+          null
+        ],
+        [
+          "这",
+          "e000016",
+          null
+        ],
+        [
+          "这个",
+          "e000047",
+          null
+        ],
+        [
+          "，",
+          null,
+          null
+        ],
+        [
+          "？",
+          null,
+          null
+        ]
+      ],
+      "tokenizations": [
+        [
+          [
+            "text"
+          ],
+          []
+        ],
+        [
+          [
+            "instructions",
+            "zh"
+          ],
+          [
+            "用",
+            "“",
+            "人",
+            "”",
+            "说",
+            "一说",
+            "。",
+            "每次",
+            "说",
+            "新",
+            "的",
+            "情况",
+            "。",
+            "可以",
+            "看",
+            "词语",
+            "帮助",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          [
+            "你",
+            "和",
+            "同事",
+            "安排",
+            "周末",
+            "活动",
+            "。",
+            "你",
+            "告诉",
+            "同事",
+            "谁",
+            "参加",
+            "，",
+            "还有",
+            "每",
+            "组",
+            "的",
+            "数量",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "goal",
+            "zh"
+          ],
+          [
+            "说",
+            "清楚",
+            "谁",
+            "参加",
+            "，",
+            "再说",
+            "每",
+            "组",
+            "有",
+            "几",
+            "个",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opening",
+            "zh"
+          ],
+          [
+            "我们",
+            "安排",
+            "活动",
+            "吧",
+            "。",
+            "先",
+            "说",
+            "谁",
+            "参加",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            0,
+            "zh"
+          ],
+          [
+            "谁",
+            "参加",
+            "这个",
+            "活动",
+            "？",
+            "先",
+            "不",
+            "说",
+            "数量",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            1,
+            "zh"
+          ],
+          [
+            "画画",
+            "这",
+            "组",
+            "有",
+            "几",
+            "个",
+            "人",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "opportunities",
+            2,
+            "zh"
+          ],
+          [
+            "唱歌",
+            "这",
+            "组",
+            "有",
+            "几",
+            "个",
+            "人",
+            "？"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            0,
+            "mistake"
+          ],
+          [
+            "画画",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            0,
+            "correction"
+          ],
+          [
+            "四",
+            "个",
+            "人",
+            "参加",
+            "画画",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            1,
+            "mistake"
+          ],
+          [
+            "四",
+            "个",
+            "参加",
+            "画画",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            1,
+            "correction"
+          ],
+          [
+            "四",
+            "个",
+            "人",
+            "参加",
+            "画画",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            2,
+            "mistake"
+          ],
+          [
+            "四",
+            "个",
+            "人",
+            "们",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "common_mistakes",
+            2,
+            "correction"
+          ],
+          [
+            "四",
+            "个",
+            "人",
+            "。"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "avoidance_redirection",
+            "zh"
+          ],
+          [
+            "再说",
+            "参加",
+            "的",
+            "人",
+            "。",
+            "每",
+            "组",
+            "有",
+            "多少",
+            "？"
+          ]
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "staging/REPAIR-e000012-speaking-001/assets.jsonl"
+  ],
+  "frozen_ref": "production/frozen/e000012-v1.json"
+}

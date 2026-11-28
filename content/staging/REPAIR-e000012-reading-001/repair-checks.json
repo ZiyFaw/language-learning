@@ -1,0 +1,203 @@
+{
+  "job_id": "REPAIR-e000012-reading-001",
+  "repair_round": 1,
+  "scope": "three owned reading assets only; raw semantic records",
+  "local_mechanical_checks": "passed",
+  "checks": [
+    {
+      "asset_id": "a-000012-reading-001",
+      "han_characters": 59,
+      "answer_sequence": "AAC",
+      "question_checks": [
+        {
+          "id": "q1",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 8,
+            "end": 20
+          },
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 20,
+            "end": 31
+          },
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 48,
+            "end": 72
+          },
+          "target_dependent": false
+        }
+      ],
+      "annotation_override_shape_occurrence_nonoverlap_check": "passed",
+      "override_count": 5,
+      "derived_annotation_status": "not_run; coordinator required"
+    },
+    {
+      "asset_id": "a-000012-reading-002",
+      "han_characters": 70,
+      "answer_sequence": "BCB",
+      "question_checks": [
+        {
+          "id": "q1",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 25,
+            "end": 39
+          },
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 34,
+            "end": 39
+          },
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 71,
+            "end": 77
+          },
+          "target_dependent": false
+        }
+      ],
+      "annotation_override_shape_occurrence_nonoverlap_check": "passed",
+      "override_count": 5,
+      "derived_annotation_status": "not_run; coordinator required"
+    },
+    {
+      "asset_id": "a-000012-reading-003",
+      "han_characters": 64,
+      "answer_sequence": "CBB",
+      "question_checks": [
+        {
+          "id": "q1",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 0,
+            "end": 33
+          },
+          "target_dependent": true
+        },
+        {
+          "id": "q2",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 34,
+            "end": 45
+          },
+          "target_dependent": false
+        },
+        {
+          "id": "q3",
+          "evidence_quote_unique_exact": true,
+          "calculated_utf16_span": {
+            "start": 46,
+            "end": 55
+          },
+          "target_dependent": false
+        }
+      ],
+      "annotation_override_shape_occurrence_nonoverlap_check": "passed",
+      "override_count": 9,
+      "derived_annotation_status": "not_run; coordinator required"
+    }
+  ],
+  "repair_actions": [
+    {
+      "finding_id": "R001-target",
+      "action": "Replaced object-lookup claim with occupancy-label interpretation; q2/q3 false; q1 masking analysis recorded in payload.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R001-coherence",
+      "action": "Removed inconsistent exhaustive inventory and hindsight empty-room claim; q1 explicitly concerns the arrival-time sign. Its exact quotation fully states the sign, while q2 has the whole inventory.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R001-someone",
+      "action": "Exact text and feedback 有人 paths overridden to 有 + 人; target 人 remains free noun.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R001-slang",
+      "action": "Exact revised q3 feedback path 我去 overridden to 我 + 去; no raw slang gloss/evidence retained.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R002-human",
+      "action": "Replaced human-only request action with photographing, which accepts humans, boxes, vehicles; first subject must be interpreted to choose folder category. Natural 哪个 wording and parallel plausible categories.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R002-arrival",
+      "action": "Removed 到了 entirely; no unrelated dao4 liao3 row in semantic records. Revised completed/change-of-state phrases have explicit local 了 overrides and grammar scaffolds.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R002-grammar",
+      "action": "Removed 一边…一边… distractor. Revised full-payload sequence, ordinal, aspect/directional, should-modal and explanatory forms scaffolded.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R003-countseg",
+      "action": "Revised counted phrase 六个人 has explicit 六 + 个 + 人 override in text and feedback. Family/guest count phrases are explicitly segmented at their actual field paths; no e000342 assertions supplied.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R003-target",
+      "action": "Replaced cat/bicycle category exclusions with a per-guest distribution task over six individuals, three groups, two families. No answer-specific exclusions in grammar help. q2/q3 false.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R003-equivalence",
+      "action": "Prompt now asks narrator intention 我想把照片送给谁; feedback also expresses intention. Lending distractor explicitly states 把书借给我; Chinese and English preserve direction.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "R003-evidence",
+      "action": "Recipient rewritten as contiguous 把照片送给抱着猫的人; the unique exact quote contains cat-holder and recipient relation together.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "COMMON-answer-order",
+      "action": "Independent revised sequences AAC, BCB, CBB each repeat a letter; no exactly-once A/B/C constraint.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "COMMON-question-support",
+      "action": "Explicit question-word, basic order, instructions and full-payload contextual scaffolds supplied. No 吗 questions retained. Only existing g-svo ID referenced; other constructions explicitly scaffolded.",
+      "status": "revised_for_independent_recheck"
+    },
+    {
+      "finding_id": "COMMON-gloss-selection",
+      "action": "Concise contextual author glosses supplied as editorial surface/gloss pairs. No source_evidence attached to these editorial choices; coordinator must regenerate and remove inherited dictionary source rows.",
+      "status": "revised_for_independent_recheck"
+    }
+  ],
+  "output_sha256": {
+    "assets.jsonl": "c324eee6ea237ad5c8b61411c56db30115728c3b6abdb6609d8b8a41cbc796cb"
+  },
+  "input_sha256": {
+    "inputs.json": "e04dcc7980407a00b03de8f52810663f9559599956ea48bb8af1e664aa4ee8da"
+  },
+  "limitations": [
+    "These are repair-author checks, not independent linguistic acceptance.",
+    "Coordinator reannotation, regenerated metadata/source-evidence cleanup, canonical validation and fresh blind review remain pending.",
+    "Evidence quotes are not discovered Chinese annotation fields in the documented tool, so no invalid evidence_quote override paths are supplied; root derives exact spans."
+  ],
+  "unresolved_issues": []
+}

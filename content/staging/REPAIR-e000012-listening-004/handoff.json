@@ -1,0 +1,51 @@
+{
+  "job_id": "REPAIR-e000012-listening-004",
+  "worker_identity": "/root/repair_e000012_listening_004",
+  "state": "semantic_repair_complete_pending_assembly_and_independent_review",
+  "produced_asset_ids": [
+    "a-000012-listening-004",
+    "a-000012-listening-005",
+    "a-000012-listening-006"
+  ],
+  "revision": 2,
+  "supersedes": [
+    "a-000012-listening-004@1",
+    "a-000012-listening-005@1",
+    "a-000012-listening-006@1"
+  ],
+  "outputs": {
+    "staging/REPAIR-e000012-listening-004/assets.jsonl": "388bfa4b006677658674a8f3527b3e36ff4cdb7483730e7e90a73bc6de2af4e6",
+    "staging/REPAIR-e000012-listening-004/repair-checks.json": "a54ed176c0030ad590c6fe3b96537a7c518fafd8762bf36b25e045844077aec0"
+  },
+  "checks_performed": [
+    "Exact allocation/revision/lineage/target-pattern IDs and expected three records",
+    "45–90 Han-character range and 180 Han/minute authoring rate",
+    "Three bilingual keyed questions with A/B/C choices and exact unique evidence quotes",
+    "Repeated-key option placement without one-of-each constraint",
+    "Canonical newline-joined speaker turns and valid speaker references",
+    "Override exact keys, extant Chinese paths, occurrence numbers, piece concatenation and nonoverlap",
+    "Author counterfactual masking of 人 to inspect target shortcuts; no independent/blind acceptance claim",
+    "Contextual editorial glossary selection and explicit full-payload grammar scaffolds"
+  ],
+  "check_results": "All asserted local checks passed; details in repair-checks.json. Mechanical/annotation/model/human statuses remain pending.",
+  "source_scope": "cedict-20261103 source_refs is retained as required lexical provenance for frozen 人 person/people only. Fictional dialogues, question interpretations, contextual English glosses and segmentation decisions are editorial; the dictionary does not endorse them.",
+  "family_notes": [
+    {
+      "id": "a-000012-listening-004",
+      "content_family_id": "f-000012-listening-004",
+      "scenario": "Repair-shop phone consultation; caller must return tomorrow because the shop lacks people to help, with separate entrance and appointment facts."
+    },
+    {
+      "id": "a-000012-listening-005",
+      "content_family_id": "f-000012-listening-005",
+      "scenario": "Transport arrival inventory; three humans rather than cargo, a parked vehicle, and access through a building back door."
+    },
+    {
+      "id": "a-000012-listening-006",
+      "content_family_id": "f-000012-listening-006",
+      "scenario": "Workplace closing check; unknown upstairs remainder is human, while window/light tasks and a ten-minute recheck form separate procedural details."
+    }
+  ],
+  "unresolved_issues": [],
+  "next_step": "Coordinator preserves immutable @1 records, assembles these @2 raw semantics, applies contextual annotation_overrides, selects/clears contextual support provenance, regenerates tokens/field annotations/evidence spans/timing/difficulty, runs canonical validation, and sends exact revised hashes to a fresh key-free independent reviewer before revealing keys. Cross-modal family and serving-time scaffold checks remain coordinator responsibilities."
+}

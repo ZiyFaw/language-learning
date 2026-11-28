@@ -1,0 +1,90 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-001",
+  "repair_round": 2,
+  "review_method": "nonblinded_semantic_repair_recheck_addendum",
+  "reviewer": "/root/review_auth_e000012_reading_001",
+  "overall_decision": "accepted_draft_for_one_exact_record",
+  "records": [
+    {
+      "asset_id": "a-000012-reading-005",
+      "revision": 3,
+      "content_sha256": "0aad85d0ebe29dc2440671dfe8b8315cd4669d4c213f28597ed868910f2dcf0e",
+      "validate": {
+        "content_hash": "0aad85d0ebe29dc2440671dfe8b8315cd4669d4c213f28597ed868910f2dcf0e"
+      },
+      "reviewer": "/root/review_auth_e000012_reading_001",
+      "decision": "accepted_draft",
+      "blocking_findings": [],
+      "resolved_findings": [
+        {
+          "finding_id": "RC1-005-numeric-shortcut",
+          "status": "resolved",
+          "evidence": "The passage now says 门口有两个人等候，其他的还没到. q1 alternatives remain six, three and four, all greater than two. q3 asks 等候的地点是哪里？ / Where does the waiting take place? and its pre-answer options contain no translated 人 phrase."
+        }
+      ],
+      "target_masking_review": {
+        "pre_answer_scope": [
+          "full Chinese assessed passage",
+          "instructions and scenario in both languages",
+          "all three bilingual prompts and alternatives",
+          "all vocabulary/grammar scaffolds available before answering"
+        ],
+        "result": "passes for q1 as a free-noun 人 assessment",
+        "reasoning": "With 人 masked in the form label and arrival phrase, the two arrivals plus others not yet present establish only a total above two. Three, four and six all satisfy that constraint. The known group count of three does not fix a participant count: groups may contain different numbers of members. Reading 人 as the human-count label maps six to the one-chair-per-participant rule. No chair total is stated independently and no sibling question or option translates the target. A learner must resolve the counted unit rather than choose the only total above the number already waiting.",
+        "feedback_visibility": "The q1 English explanation translates the target only in explicitly post-answer feedback; it is not a pre-answer shortcut."
+      },
+      "pattern_review": "p000009 is assessed through the 人：六 form label. p000010 is realized by literal 两 + 个 + 人 at [23,26), with 两[23,24)->e000226, 个[24,25)->e000039, 人[25,26)->e000012. It is not lexicalized alone or the independent word 个人. The question does not claim separate assessment of every pattern merely because the pattern is realized.",
+      "question_checks": [
+        {
+          "question_id": "q1",
+          "rechecked_answer": "A",
+          "rationale": "The form records six people; each participant needs one chair, requiring six.",
+          "target_dependent": true,
+          "evidence_exact_unique": true
+        },
+        {
+          "question_id": "q2",
+          "rechecked_answer": "C",
+          "rationale": "The explicit first/then sequence is read the short passage, then exchange ideas.",
+          "target_dependent": false,
+          "evidence_exact_unique": true
+        },
+        {
+          "question_id": "q3",
+          "rechecked_answer": "A",
+          "rationale": "The waiting location is the entrance.",
+          "target_dependent": false,
+          "evidence_exact_unique": true
+        }
+      ],
+      "bilingual_naturalness_review": "The changed q3 location prompts and explanations convey the same natural question and answer. q1 total/registration wording correctly distinguishes the full attendance requirement from current arrivals. Earlier contrived human/object alternatives and unnatural 什么 participant questions remain absent.",
+      "grammar_and_annotations_review": "New 两 classifier support explains two without translating the assessed 人. New 地点 gloss and the dedicated location-question scaffold support the revised q3. Full source tokens and changed fields have correct boundaries and offsets; the main literal count remains separated. No new wrong candidate gloss or source-evidence match was found. Existing contextual source/grammar treatment remains appropriate for a scaffolded beginner draft.",
+      "family_review": {
+        "content_family_id": "f-000012-reading-005",
+        "assessment": "Same registration/seating scenario and family as its predecessor; no new family conflict established."
+      },
+      "human_approved": false,
+      "publication_approved": false
+    }
+  ],
+  "accepted_draft_count": 1,
+  "changes_required_count": 0,
+  "source_file": "staging/REPAIR2-e000012-reading-005/assets.jsonl",
+  "source_sha256": "9e05a1e564926d14d885f04bb669841521eec9a29184a8baedea6883decf47b9",
+  "checks_performed": [
+    "Verified exact source file hash and revision-3 validate.content_hash against assignment/packet.",
+    "Read all revised semantic fields and compared them with the preceding rejected seating version.",
+    "Independently reapplied target masking across all pre-answer passage, sibling prompts/options and scaffold material.",
+    "Checked all changed main-text and q3 annotation boundaries, contextual bindings, support additions and evidence spans for regressions.",
+    "Rechecked all answers against the passage; matching keys did not substitute for the target-dependence and language review."
+  ],
+  "preserved_files": {
+    "answers_A.json": "231ec2d89e530c9a6e1861ac58f9686f1953b01fb4f79710c98d6b5002ce2d19",
+    "review.json": "cd8c8a65065c33d772c41fbb9a1caf499cb752e6d87dc4571424aa4dd1daa3e7",
+    "recheck-1.json": "2d1ede4b1bcb251a5b7e0c60ba3b317f8d28d3042958237aa6449a1d3a275a95",
+    "recheck-2.json": "383c7aed050cbe2990e974d5238c37497a1fe50ef630cc58de70b0ce5a217a05"
+  },
+  "human_approved": false,
+  "publication_approved": false,
+  "canonical_edits": false
+}

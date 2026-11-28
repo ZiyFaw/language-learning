@@ -1,0 +1,160 @@
+{
+  "job_id": "P521-c8132a-REPAIR-LEX-523-1",
+  "revision_round": 1,
+  "output_version": "v2",
+  "review_path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-523/review.json",
+  "review_sha256": "97a6eb06c749d82a432366b56fd344c9b4317db24c460c2c8c27c1456027c360",
+  "predecessor_output_hashes": {
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/lexicon.jsonl": "9c0f386197051be4f8e5a8ad0a58c3dd826c6e3e6475e4354e28d382cc508f05",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/senses.jsonl": "668e5985e8349cbdf7904e5bf2119f67d9da4ed460713b2d0cc1c3165cbba1c4",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/patterns.jsonl": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/pronunciations.jsonl": "920e2323cb2f4eda891758e2e60dcdeaa0ceff1dc0087322c0dec23e25c6d042",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/freeze-proposal.json": "7be5d3f7e29c5fcbcce90043f517025baf42c6627112ba3616f80abf397af567",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/evidence-checks.json": "63c97763bc8388ebae6fa320bde628ccde5c5938af1214d535737c71c55412c7"
+  },
+  "predecessor_handoff_preserved": {
+    "path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-523/handoff.json",
+    "sha256": "83635b5c313c50d872f7f2d8ea6b8149f791bee30e8daddf4f893a13f28e7130"
+  },
+  "changed_records": [
+    {
+      "record_id": "e000523",
+      "predecessor_revision": 1,
+      "revision": 2,
+      "predecessor_file_sha256": "9c0f386197051be4f8e5a8ad0a58c3dd826c6e3e6475e4354e28d382cc508f05"
+    },
+    {
+      "record_id": "s000725",
+      "predecessor_revision": 1,
+      "revision": 2,
+      "predecessor_file_sha256": "668e5985e8349cbdf7904e5bf2119f67d9da4ed460713b2d0cc1c3165cbba1c4"
+    },
+    {
+      "record_id": "p001441",
+      "predecessor_revision": 1,
+      "revision": 2,
+      "predecessor_file_sha256": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72"
+    },
+    {
+      "record_id": "p001442",
+      "predecessor_revision": 1,
+      "revision": 2,
+      "predecessor_file_sha256": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72"
+    },
+    {
+      "record_id": "p001443",
+      "predecessor_revision": 1,
+      "revision": 2,
+      "predecessor_file_sha256": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72"
+    },
+    {
+      "record_id": "p001444",
+      "predecessor_revision": 1,
+      "revision": 2,
+      "predecessor_file_sha256": "f213194ea1e97aecec1555a96e2e5d3e8adcf485049faa78a4bfe98ac4e96a72"
+    },
+    {
+      "record_id": "pr000367",
+      "predecessor_revision": 1,
+      "revision": 2,
+      "predecessor_file_sha256": "920e2323cb2f4eda891758e2e60dcdeaa0ceff1dc0087322c0dec23e25c6d042"
+    }
+  ],
+  "new_records": [
+    {
+      "record_id": "p001445",
+      "revision": 1,
+      "allocated_from": "existing assigned e000523 pattern pool"
+    },
+    {
+      "record_id": "p001446",
+      "revision": 1,
+      "allocated_from": "existing assigned e000523 pattern pool"
+    },
+    {
+      "record_id": "p001447",
+      "revision": 1,
+      "allocated_from": "existing assigned e000523 pattern pool"
+    }
+  ],
+  "removed_record_ids": [],
+  "reused_existing_ids": [
+    "e000523",
+    "s000725",
+    "p001441",
+    "p001442",
+    "p001443",
+    "p001444",
+    "pr000367"
+  ],
+  "finding_dispositions": [
+    {
+      "finding_id": "R523-01",
+      "repair_status": "essential_blocker_preserved_not_closed",
+      "changed_record_ids": [
+        "e000523",
+        "s000725"
+      ],
+      "changes": "Retained LEX523-C01 and LEX523-I02, made inventory_finalized=false explicit, and stated that specialized administrative use is not evidence of rarity.",
+      "remaining_requirement": "Separate authorized source pinning and category-boundary adjudication; no claim that all non-CCP persons belong to this status."
+    },
+    {
+      "finding_id": "R523-02",
+      "repair_status": "coverage_priority_repaired_source_gap_open",
+      "changed_record_ids": [
+        "e000523",
+        "s000725",
+        "p001444"
+      ],
+      "changes": "Marked ordinary individual classifier reference important/common pending evidence and part of incomplete final coverage; kept teaching blocked.",
+      "remaining_requirement": "Pinned contexts for classifier, ordinary-public interpretation and register; actual review before promotion."
+    },
+    {
+      "finding_id": "R523-03",
+      "repair_status": "explicit_construction_dispositions_added_contextual_gaps_open",
+      "changed_record_ids": [
+        "e000523",
+        "s000725",
+        "p001443",
+        "p001445",
+        "p001446",
+        "p001447"
+      ],
+      "changes": "Separated modifier + 群众 without 的, direct 群众 + noun, and 群众 + 的 + noun; declared grammar/scaffold needs, collocational/relative-clause distinctions and limits on productivity.",
+      "remaining_requirement": "Specific contextual evidence and adjudication before teaching new deferred patterns. No universal optional 的 rule."
+    },
+    {
+      "finding_id": "R523-04",
+      "repair_status": "core_wording_repaired_pending_recheck",
+      "changed_record_ids": [
+        "e000523",
+        "s000725",
+        "p001441",
+        "p001443"
+      ],
+      "changes": "Narrowed core English and Chinese explanations to ordinary public and contextually construed members/onlookers; excluded automatic equivalence to any crowd/group. Kept single grouped sense and editorial register guidance.",
+      "remaining_requirement": "Actual reviewer recheck; no synonym interchangeability or new source claim."
+    },
+    {
+      "finding_id": "R523-05",
+      "repair_status": "status_and_citation_gate_repaired_pending_recheck",
+      "changed_record_ids": [
+        "pr000367"
+      ],
+      "changes": "Set contextual_pronunciation.status exactly unresolved, retained source citation 2+4 and locale scope, and made LEX523-I04 nonblocking for citation readiness.",
+      "remaining_requirement": "Contextual realization remains unresolved as later delivery scope; audio measurements are not a citation readiness prerequisite."
+    }
+  ],
+  "source_evidence_changes": "None: same pinned artifact, exact headword row and previously inspected related rows. No new source or attestation added.",
+  "preserved_blockers": [
+    "LEX523-I02 essential political-status boundary",
+    "LEX523-I05 important common individual/classifier evidence",
+    "LEX523-I06 new construction context/grammar evidence",
+    "separate coordinator-owned shared delivery compatibility"
+  ],
+  "citation_policy_change": "Contextual status is unresolved; supported citation reading does not require measured audio.",
+  "actual_recheck_status": "pending",
+  "approval_claimed": false,
+  "human_review": "pending",
+  "canonical_write_performed": false
+}

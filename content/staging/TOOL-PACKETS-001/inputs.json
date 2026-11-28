@@ -1,0 +1,23 @@
+{
+  "portable_reference": "tools/production_queue.py",
+  "content_hash": "tools/validate.py:content_hash excludes only top-level status and review_refs",
+  "examples": [
+    "production/jobs/REVIEW-AUTH-e000012-reading-010.json",
+    "staging/REVIEW-AUTH-e000012-reading-010/phase-B-assignment.json",
+    "staging/REVIEW-AUTH-e000012-reading-007/recheck-1-assignment.json"
+  ],
+  "inspect_for_current_process_only": [
+    "/workspace/prepare_asset_review.py",
+    "/workspace/prepare_product_review.py",
+    "/workspace/reveal_review.py",
+    "/workspace/make_recheck.py"
+  ],
+  "known_defects_in_ephemeral_scripts": [
+    "hardcoded e000012 frozen packet and targetIDs",
+    "unbounded repeated reviewpayload",
+    "overwrite keys/recheck files possible",
+    "wrong sixasset wording",
+    "statusmutation despite helperpurpose"
+  ],
+  "API_requirement": "Functions can be called by coordinator with explicit root/authorpaths/targetjob/workeridentity. Preserve exact prior version hashes. Queue seed/lease optional separate coordinator action; output valid envelopes but no fabricate workerexecution/review."
+}

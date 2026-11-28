@@ -1,0 +1,9 @@
+PASS all assignment input hashes match pinned bytes
+PASS nested job id rejected: invalid job_id
+PASS unchanged prepare and reveal in disposable overlay; preserved path: staging/review-job/assignment.json
+PASS overlay artifact actual repo path: content/staging/parallel/a/run/overlay/staging/review-job/assignment.json
+PASS write_set rejects nested job output: output must be directly in non-symlink job staging
+PASS delivery rejects new evidence at exact original path: payload outside owned staging or pinned immutable dependency: content/staging/review-job/assignment.json
+PASS owned overlay path cannot bind embedded original: unbound author input: content/staging/review-job/inputs.json
+PASS manifest identity author rejects other envelope: author assignment identity or input pins missing: content/staging/parallel/a/run/author-two.json
+PASS manifest identity author-two rejects other envelope: author assignment identity or input pins missing: content/staging/parallel/a/run/author.json

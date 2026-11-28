@@ -1,0 +1,140 @@
+{
+  "job_id": "REPAIR-LEX-0005",
+  "author_job": "LEX-0005",
+  "worker_identity": "/root/lex_0005",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "status": "repaired_lexical_projection_ready_for_independent_recheck",
+  "finding_addressed": "RL5-01",
+  "review_reference": {
+    "path": "staging/REVIEW-LEX-0005/review.json",
+    "sha256": "fbb8bc22bcc1fccdb357acb25ce99761d3fecb0087096052b4c583c968633636"
+  },
+  "summary": "One active location meaning s000046 owns p000081 and p000082; s000047 is retained excluded and merged with no patterns, pronunciation ownership or teaching quota. Progressive s000048 and deferred existence/alive s000049 are unchanged.",
+  "counts": {
+    "taught_draft_meanings": 2,
+    "taught_draft_patterns": 3,
+    "deferred_meanings": 1,
+    "excluded_duplicate_allocations": 1
+  },
+  "active_sense_ids": [
+    "s000046",
+    "s000048",
+    "s000049"
+  ],
+  "excluded_sense_ids": [
+    "s000047"
+  ],
+  "changed_records": [
+    {
+      "file": "lexicon.jsonl",
+      "id": "e000007",
+      "revision": 2,
+      "supersedes_revision": 1
+    },
+    {
+      "file": "senses.jsonl",
+      "id": "s000046",
+      "revision": 2,
+      "supersedes_revision": 1
+    },
+    {
+      "file": "senses.jsonl",
+      "id": "s000047",
+      "revision": 2,
+      "supersedes_revision": 1
+    },
+    {
+      "file": "patterns.jsonl",
+      "id": "p000082",
+      "revision": 2,
+      "supersedes_revision": 1
+    },
+    {
+      "file": "pronunciations.jsonl",
+      "id": "pr000025",
+      "revision": 2,
+      "supersedes_revision": 1
+    }
+  ],
+  "unchanged_records": [
+    {
+      "file": "senses.jsonl",
+      "id": "s000048",
+      "revision": 1,
+      "record_unchanged": true
+    },
+    {
+      "file": "senses.jsonl",
+      "id": "s000049",
+      "revision": 1,
+      "record_unchanged": true
+    },
+    {
+      "file": "patterns.jsonl",
+      "id": "p000081",
+      "revision": 1,
+      "record_unchanged": true
+    },
+    {
+      "file": "patterns.jsonl",
+      "id": "p000083",
+      "revision": 1,
+      "record_unchanged": true
+    }
+  ],
+  "pronunciation_revision_note": "pr000025 citation content is unchanged, but removing excluded s000047 from active sense links changes record metadata; revision2 and revision1 lineage are therefore required.",
+  "outputs": [
+    {
+      "path": "staging/REPAIR-LEX-0005/lexicon.jsonl",
+      "sha256": "8d8514f38cf12b465a056d097a8ed276872e44d167bf615ced37649b0318e90a"
+    },
+    {
+      "path": "staging/REPAIR-LEX-0005/senses.jsonl",
+      "sha256": "88e0c6953dea5b81ff05f9df4e6b7b57dc4019574abeab9b4490a563050af9c9"
+    },
+    {
+      "path": "staging/REPAIR-LEX-0005/patterns.jsonl",
+      "sha256": "051da7a6c4471654b797d61b6517708cd982219b7cb394b55d4d5fa377eb03ee"
+    },
+    {
+      "path": "staging/REPAIR-LEX-0005/pronunciations.jsonl",
+      "sha256": "2a42552406218015a7828572ad5d579351a7b81d1e1600a20a3acf3179143e59"
+    },
+    {
+      "path": "staging/REPAIR-LEX-0005/freeze-proposal.json",
+      "sha256": "9758b4660153ce70a9163e335bc3eca62f8fcf4f51717aad1b3e054bd2c324bc"
+    },
+    {
+      "path": "staging/REPAIR-LEX-0005/repair-checks.json",
+      "sha256": "9d27d530a3b6fe51116d79acc5d0d383fd94766ffb2832e5bb1b47953fbbbadd"
+    }
+  ],
+  "input_immutability": "all original output files, review, envelope-pinned inputs and own inputs.json preserved",
+  "validation_commands": [
+    {
+      "command": "python -m json.tool staging/REPAIR-LEX-0005/handoff.json",
+      "status": "passed"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "RLEX5-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000007",
+        "s000046",
+        "s000047",
+        "p000082",
+        "pr000025"
+      ],
+      "evidence": "staging/REVIEW-LEX-0005/review.json finding RL5-01 and staging/REPAIR-LEX-0005/repair-checks.json",
+      "next_action": "Same independent reviewer rechecks this repaired lexical projection; root coordinator alone may integrate and decide draft freeze."
+    }
+  ],
+  "inventory_completeness": "unfinalized partial inventory; all three pinned gloss fields accounted for; broader blocked/deferred source and grammar scope unchanged",
+  "human_review": "pending",
+  "publication_status": "draft",
+  "canonical_write_performed": false,
+  "approval_claimed": false,
+  "next_action": "Targeted independent same-reviewer recheck, then root coordinator integration/freeze decision."
+}

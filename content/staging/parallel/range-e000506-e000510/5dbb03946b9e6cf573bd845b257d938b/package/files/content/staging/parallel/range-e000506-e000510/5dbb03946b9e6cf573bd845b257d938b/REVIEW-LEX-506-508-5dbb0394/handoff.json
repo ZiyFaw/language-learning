@@ -1,0 +1,66 @@
+{
+  "job_id": "REVIEW-LEX-506-508-5dbb0394",
+  "batch_id": "REVIEW-LEX-506-508-5dbb0394",
+  "role": "lexical_review",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "status": "review_complete_scoped_senses_ready_grammar_repairs_required",
+  "assignment_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/assignment.json",
+  "assignment_sha256": "81943154eaefc3ac180e888c0d55a7975b1d00e24135e3fc151a5c71581fd968",
+  "review_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json",
+  "review_sha256": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46",
+  "outputs": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46"
+  },
+  "entry_decisions": [
+    {
+      "entry_id": "e000506",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000385"
+      ],
+      "whole_entry_inventory_finalized": true,
+      "explanation": "Independently accept one contemporary broad verb sense of directing/governing, regulating and restraining. These related object-dependent subuses do not require distinct lexical senses for this inventory. The source gloss is fully accounted for; no omitted essential separate sense is identified. This is an editorial inventory decision, not proof of exhaustive dictionary or specialist coverage. The lexical sense may support draft authoring through ready p000761; p000762 and p000763 remain separately gated on grammar repairs. No freeze record is written by this review."
+    },
+    {
+      "entry_id": "e000508",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000425"
+      ],
+      "whole_entry_inventory_finalized": false,
+      "explanation": "Independently accept the supported adult-human man objective, including contextually plural men, with citation nan2 ren2. The English glosses a man, a male and men describe one human noun sense rather than three senses; 个 is classifier metadata. Ready p000842 permits scoped draft authoring. The essential husband/neutral-tone question remains blocked for whole-entry completion and must not be silently omitted from later inventory work or taught with these IDs. Source absence does not establish nonexistence, rarity, region or a rule mapping tone to meaning. No whole-entry finalization or human approval is claimed."
+    }
+  ],
+  "ready_pattern_ids": [
+    "p000761",
+    "p000842"
+  ],
+  "all_reviewed_output_hashes_match_envelope": true,
+  "author_outputs_modified": false,
+  "freeze_records_modified": false,
+  "human_approval_claimed": false,
+  "unresolved_issues": [
+    {
+      "id": "REVIEW-LEX-506-508-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000508"
+      ],
+      "evidence": "review.json lexical_adjudications.husband_and_neutral_tone; snapshot line 75046",
+      "next_action": "Retain whole-entry block; scoped man authoring is allowed only with ready patterns."
+    },
+    {
+      "id": "REVIEW-LEX-506-508-I02",
+      "severity": "major",
+      "affected_ids": [
+        "p000762",
+        "p000763",
+        "p000841"
+      ],
+      "evidence": "Exact patterns.jsonl unresolved_grammar fields, hash 80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+      "next_action": "Author narrow explicit grammar repairs, then freeze updated hashes for independent recheck."
+    }
+  ],
+  "next_action": "Lead may record scoped lexical decisions for s000385 and s000425 and authorize only ready patterns. Route three narrow grammar repairs to the author and freeze a new review envelope containing changed output hashes before independent recheck. Preserve 男人 whole-entry block."
+}

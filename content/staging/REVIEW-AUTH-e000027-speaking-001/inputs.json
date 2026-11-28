@@ -1,0 +1,3134 @@
+{
+  "records": [
+    {
+      "content_sha256": "df20a82a2f5ed43d3b653504c36f41c599a3d08c69daea10577557721386ee77",
+      "asset": {
+        "id": "a-000027-speaking-001",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "speaking",
+        "entry_id": "e000027",
+        "sense_id": "s000009",
+        "pattern_ids": [
+          "p000015"
+        ],
+        "content_family_id": "f-000027-speaking-001",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "",
+        "instructions": {
+          "en": "Read each card and say one short sentence using the target pronoun. You may check individual word meanings.",
+          "zh": "看卡片，用“我们”说一句话。可以查看词语的意思。"
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-time-before-verb"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "Declarative near-future plan with a time expression before the activity verb.",
+            "explanation": "The card establishes that the activity is planned; no future auxiliary, suggestion particle, or tense morphology is required.",
+            "scaffold_status": "explicit_before_practice",
+            "scaffold_en": "Identify the group, then the time, then the activity. Show word-level time and activity meanings; withhold the complete model."
+          }
+        ],
+        "lineage": {
+          "supersedes": null,
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0"
+        },
+        "payload": {
+          "scenario": {
+            "en": "You and one classmate plan activities for a school hobby club. Your listener is that classmate and takes part in every plan. Tell your classmate each shared plan from a new card.",
+            "zh": "你和同学安排学校兴趣小组的活动。听者就是这位同学，每次活动都参加。看新卡片，说共同安排。"
+          },
+          "roles": {
+            "learner": {
+              "en": "One club member speaking for yourself and your classmate.",
+              "zh": "小组成员，代表你和同学。"
+            },
+            "assistant": {
+              "en": "The other club member, the listener and participant in every plan. Ask for one new plan at a time.",
+              "zh": "另一位小组成员，也是听者，每次活动都参加。每次只听一个新安排。"
+            }
+          },
+          "goal": {
+            "en": "State three different shared plans, using the speaker-inclusive group as subject.",
+            "zh": "用“我们”作主语，说3个不同的共同安排。"
+          },
+          "opening": {
+            "en": "Let us start with card 1. Tell me the shared plan.",
+            "zh": "先看卡片1，说共同安排。"
+          },
+          "opportunities": [
+            {
+              "id": "1",
+              "en": "Tell your classmate the plan on card 1.",
+              "zh": "看卡片1，说共同安排。",
+              "situation_card": {
+                "en": "1; participants: you + your classmate; listener: that classmate; time: tomorrow; activity: drawing.",
+                "zh": "1；参加者：你＋同学；听者：这位同学；时间：明天；活动：画画。"
+              },
+              "assessed_patterns": [
+                "p000015"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            },
+            {
+              "id": "2",
+              "en": "A different activity is planned on card 2. Tell your classmate that plan.",
+              "zh": "看卡片2，说新的共同安排。",
+              "situation_card": {
+                "en": "2; participants: you + your classmate; listener: that classmate; time: Saturday; activity: reading.",
+                "zh": "2；参加者：你＋同学；听者：这位同学；时间：周六；活动：看书。"
+              },
+              "assessed_patterns": [
+                "p000015"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            },
+            {
+              "id": "3",
+              "en": "Tell your classmate the later plan on card 3.",
+              "zh": "看卡片3，说后面的共同安排。",
+              "situation_card": {
+                "en": "3; participants: you + your classmate; listener: that classmate; time: Sunday; activity: playing chess.",
+                "zh": "3；参加者：你＋同学；听者：这位同学；时间：周日；活动：下棋。"
+              },
+              "assessed_patterns": [
+                "p000015"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            }
+          ],
+          "acceptable_patterns": [
+            "我们明天画画。",
+            "我们周六看书。",
+            "我们周日下棋。"
+          ],
+          "common_mistakes": [
+            {
+              "mistake": "我明天画画。",
+              "correction": "我们明天画画。",
+              "issue_type": "group_reference_mismatch",
+              "note_en": "The singular sentence is grammatical, but omits the participating classmate. The card requires the speaker together with the classmate."
+            },
+            {
+              "mistake": "他们周六看书。",
+              "correction": "我们周六看书。",
+              "issue_type": "group_reference_mismatch",
+              "note_en": "This grammatical third-person subject does not include the speaker and therefore mismatches the card. The listener is included here because the scene names that listener as a participant."
+            }
+          ],
+          "avoidance_redirection": {
+            "en": "Return to the participants label: include yourself and your classmate. Give one shared plan, without copying a model. Offer individual word hints first.",
+            "zh": "再看参加者：你＋同学。说共同安排。先查看词语。"
+          },
+          "closing_strategy": "The application alone counts independent successes and decides when to end. The conversational assistant reports observed reference, construction, and assistance, never a total or completion decision. Models, corrections, prompted completions, and immediate repetitions are assisted and never independent successes. After any full model, use a genuinely new unused card with different content; the application decides eligibility. If no unused card remains, report that fact and wait for the application. Close only on an application signal.",
+          "difficulty_constraints": [
+            "This module stands alone. Check understanding and offer local word-level English glosses before practice; neither foundation membership nor earlier modules establish mastery.",
+            "Show the equivalent Chinese or English situation card with digit labels. Do not display acceptable_patterns or common_mistakes before the corresponding independent elicitation. No complete target sentence appears in a card or prompt.",
+            "Score reference and the declared construction, not target-string presence alone. Do not turn unrelated grammar, speed, accent, or length into extra success conditions.",
+            "The speaker and at least one other person must be included. Listener membership follows each explicit role/card, never a general inclusive or exclusive rule.",
+            "Only the frozen subject, object, or explicit possession pattern assigned to this brief is assessed. No reflexive/emphatic expansion, omitted possessive particle, or possessive noun ellipsis is elicited.",
+            "All complete models and corrections are post-attempt assistance. A learner repeating one never supplies independent success evidence. Use reserve_opportunities only as new unused facts, subject to the application’s counting policy."
+          ],
+          "model_visibility": "after_corresponding_first_attempt_only",
+          "acceptable_patterns_visibility": "after_corresponding_first_attempt_only",
+          "common_mistakes_visibility": "after_corresponding_first_attempt_only",
+          "situation_card_presentation": "Show one text card at a time in the chosen language; all situation facts are equivalent. No image is required. Digit labels do not encode a Chinese answer.",
+          "reserve_opportunities": [
+            {
+              "id": "4",
+              "en": "For a new unused card after assistance, tell the shared plan with the new time and activity.",
+              "zh": "看新卡片4，说新的共同安排。",
+              "situation_card": {
+                "en": "4; participants: you + your classmate; listener: that classmate; time: next week; activity: singing.",
+                "zh": "4；参加者：你＋同学；听者：这位同学；时间：下周；活动：唱歌。"
+              },
+              "assessed_patterns": [
+                "p000015"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            }
+          ],
+          "acceptable_pattern_notes_en": [
+            "These are hidden original teaching models, not source quotations or independent learner evidence. Contextual equivalents are allowed only if the speaker-inclusive reference and assigned construction remain clear."
+          ],
+          "named_entities": [],
+          "content_provenance": {
+            "target": "The frozen dictionary row at cedict-20261103 line 43946 supplies we/us/ourselves and citation pronunciation only.",
+            "teaching_content": "All situations, cards, prompts, models, error examples, contextual glosses, and construction scaffolds are original editorial teaching material; no source endorses them.",
+            "family_summary": "School hobby club: two members coordinate drawing, reading and chess on different days. New shared-plan facts, not workplace scheduling, neighborhood activity reporting, travel, or cooking."
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "text": "看卡片，用“我们”说一句话。可以查看词语的意思。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "，",
+            "用",
+            "“",
+            "我们",
+            "”",
+            "说",
+            "一",
+            "句",
+            "话",
+            "。",
+            "可以",
+            "查看",
+            "词语",
+            "的",
+            "意思",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "text": "你和同学安排学校兴趣小组的活动。听者就是这位同学，每次活动都参加。看新卡片，说共同安排。",
+          "token_surfaces": [
+            "你",
+            "和",
+            "同学",
+            "安排",
+            "学校",
+            "兴趣",
+            "小组",
+            "的",
+            "活动",
+            "。",
+            "听者",
+            "就是",
+            "这位",
+            "同学",
+            "，",
+            "每次",
+            "活动",
+            "都",
+            "参加",
+            "。",
+            "看",
+            "新",
+            "卡片",
+            "，",
+            "说",
+            "共同",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "roles",
+            "learner",
+            "zh"
+          ],
+          "text": "小组成员，代表你和同学。",
+          "token_surfaces": [
+            "小组",
+            "成员",
+            "，",
+            "代表",
+            "你",
+            "和",
+            "同学",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "roles",
+            "assistant",
+            "zh"
+          ],
+          "text": "另一位小组成员，也是听者，每次活动都参加。每次只听一个新安排。",
+          "token_surfaces": [
+            "另",
+            "一",
+            "位",
+            "小组",
+            "成员",
+            "，",
+            "也",
+            "是",
+            "听者",
+            "，",
+            "每次",
+            "活动",
+            "都",
+            "参加",
+            "。",
+            "每次",
+            "只",
+            "听",
+            "一个",
+            "新",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "goal",
+            "zh"
+          ],
+          "text": "用“我们”作主语，说3个不同的共同安排。",
+          "token_surfaces": [
+            "用",
+            "“",
+            "我们",
+            "”",
+            "作",
+            "主语",
+            "，",
+            "说",
+            "3",
+            "个",
+            "不同",
+            "的",
+            "共同",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opening",
+            "zh"
+          ],
+          "text": "先看卡片1，说共同安排。",
+          "token_surfaces": [
+            "先",
+            "看",
+            "卡片",
+            "1",
+            "，",
+            "说",
+            "共同",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            0,
+            "zh"
+          ],
+          "text": "看卡片1，说共同安排。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "1",
+            "，",
+            "说",
+            "共同",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            0,
+            "situation_card",
+            "zh"
+          ],
+          "text": "1；参加者：你＋同学；听者：这位同学；时间：明天；活动：画画。",
+          "token_surfaces": [
+            "1",
+            "；",
+            "参加者",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "这位",
+            "同学",
+            "；",
+            "时间",
+            "：",
+            "明天",
+            "；",
+            "活动",
+            "：",
+            "画画",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            1,
+            "zh"
+          ],
+          "text": "看卡片2，说新的共同安排。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "2",
+            "，",
+            "说",
+            "新",
+            "的",
+            "共同",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            1,
+            "situation_card",
+            "zh"
+          ],
+          "text": "2；参加者：你＋同学；听者：这位同学；时间：周六；活动：看书。",
+          "token_surfaces": [
+            "2",
+            "；",
+            "参加者",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "这位",
+            "同学",
+            "；",
+            "时间",
+            "：",
+            "周六",
+            "；",
+            "活动",
+            "：",
+            "看书",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            2,
+            "zh"
+          ],
+          "text": "看卡片3，说后面的共同安排。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "3",
+            "，",
+            "说",
+            "后面",
+            "的",
+            "共同",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            2,
+            "situation_card",
+            "zh"
+          ],
+          "text": "3；参加者：你＋同学；听者：这位同学；时间：周日；活动：下棋。",
+          "token_surfaces": [
+            "3",
+            "；",
+            "参加者",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "这位",
+            "同学",
+            "；",
+            "时间",
+            "：",
+            "周日",
+            "；",
+            "活动",
+            "：",
+            "下棋",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            0
+          ],
+          "text": "我们明天画画。",
+          "token_surfaces": [
+            "我们",
+            "明天",
+            "画画",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            1
+          ],
+          "text": "我们周六看书。",
+          "token_surfaces": [
+            "我们",
+            "周六",
+            "看书",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            2
+          ],
+          "text": "我们周日下棋。",
+          "token_surfaces": [
+            "我们",
+            "周日",
+            "下棋",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            0,
+            "mistake"
+          ],
+          "text": "我明天画画。",
+          "token_surfaces": [
+            "我",
+            "明天",
+            "画画",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            0,
+            "correction"
+          ],
+          "text": "我们明天画画。",
+          "token_surfaces": [
+            "我们",
+            "明天",
+            "画画",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            1,
+            "mistake"
+          ],
+          "text": "他们周六看书。",
+          "token_surfaces": [
+            "他们",
+            "周六",
+            "看书",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            1,
+            "correction"
+          ],
+          "text": "我们周六看书。",
+          "token_surfaces": [
+            "我们",
+            "周六",
+            "看书",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "avoidance_redirection",
+            "zh"
+          ],
+          "text": "再看参加者：你＋同学。说共同安排。先查看词语。",
+          "token_surfaces": [
+            "再",
+            "看",
+            "参加者",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "。",
+            "说",
+            "共同",
+            "安排",
+            "。",
+            "先",
+            "查看",
+            "词语",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "reserve_opportunities",
+            0,
+            "zh"
+          ],
+          "text": "看新卡片4，说新的共同安排。",
+          "token_surfaces": [
+            "看",
+            "新",
+            "卡片",
+            "4",
+            "，",
+            "说",
+            "新",
+            "的",
+            "共同",
+            "安排",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "reserve_opportunities",
+            0,
+            "situation_card",
+            "zh"
+          ],
+          "text": "4；参加者：你＋同学；听者：这位同学；时间：下周；活动：唱歌。",
+          "token_surfaces": [
+            "4",
+            "；",
+            "参加者",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "这位",
+            "同学",
+            "；",
+            "时间",
+            "：",
+            "下周",
+            "；",
+            "活动",
+            "：",
+            "唱歌",
+            "。"
+          ]
+        }
+      ],
+      "token_bindings": [
+        {
+          "surface": "1",
+          "entry_id": null,
+          "gloss": "first scene-card label"
+        },
+        {
+          "surface": "2",
+          "entry_id": null,
+          "gloss": "two; digit on a scene card"
+        },
+        {
+          "surface": "3",
+          "entry_id": null,
+          "gloss": "three; digit on a scene card"
+        },
+        {
+          "surface": "4",
+          "entry_id": null,
+          "gloss": "fourth scene-card label"
+        },
+        {
+          "surface": "“",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "”",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "。",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "一",
+          "entry_id": "e000051",
+          "gloss": null
+        },
+        {
+          "surface": "一个",
+          "entry_id": "e000023",
+          "gloss": null
+        },
+        {
+          "surface": "下周",
+          "entry_id": "e008832",
+          "gloss": null
+        },
+        {
+          "surface": "下棋",
+          "entry_id": null,
+          "gloss": "play chess"
+        },
+        {
+          "surface": "不同",
+          "entry_id": "e000209",
+          "gloss": null
+        },
+        {
+          "surface": "个",
+          "entry_id": "e000039",
+          "gloss": null
+        },
+        {
+          "surface": "主语",
+          "entry_id": null,
+          "gloss": "subject of a clause"
+        },
+        {
+          "surface": "也",
+          "entry_id": "e000013",
+          "gloss": null
+        },
+        {
+          "surface": "他们",
+          "entry_id": "e000035",
+          "gloss": null
+        },
+        {
+          "surface": "代表",
+          "entry_id": "e000244",
+          "gloss": null
+        },
+        {
+          "surface": "位",
+          "entry_id": "e000409",
+          "gloss": null
+        },
+        {
+          "surface": "作",
+          "entry_id": "e000410",
+          "gloss": null
+        },
+        {
+          "surface": "你",
+          "entry_id": "e000002",
+          "gloss": null
+        },
+        {
+          "surface": "先",
+          "entry_id": "e000488",
+          "gloss": null
+        },
+        {
+          "surface": "共同",
+          "entry_id": "e000661",
+          "gloss": null
+        },
+        {
+          "surface": "兴趣",
+          "entry_id": "e001234",
+          "gloss": null
+        },
+        {
+          "surface": "再",
+          "entry_id": "e000127",
+          "gloss": null
+        },
+        {
+          "surface": "卡片",
+          "entry_id": null,
+          "gloss": "text situation card"
+        },
+        {
+          "surface": "参加",
+          "entry_id": "e000307",
+          "gloss": null
+        },
+        {
+          "surface": "参加者",
+          "entry_id": null,
+          "gloss": "participants; scene-card label"
+        },
+        {
+          "surface": "句",
+          "entry_id": "e002723",
+          "gloss": null
+        },
+        {
+          "surface": "另",
+          "entry_id": "e000332",
+          "gloss": null
+        },
+        {
+          "surface": "只",
+          "entry_id": "e000116",
+          "gloss": null
+        },
+        {
+          "surface": "可以",
+          "entry_id": "e000040",
+          "gloss": null
+        },
+        {
+          "surface": "同学",
+          "entry_id": "e001503",
+          "gloss": null
+        },
+        {
+          "surface": "后面",
+          "entry_id": "e001650",
+          "gloss": null
+        },
+        {
+          "surface": "听",
+          "entry_id": "e000218",
+          "gloss": null
+        },
+        {
+          "surface": "听者",
+          "entry_id": null,
+          "gloss": "listener"
+        },
+        {
+          "surface": "周六",
+          "entry_id": null,
+          "gloss": "Saturday"
+        },
+        {
+          "surface": "周日",
+          "entry_id": null,
+          "gloss": "Sunday"
+        },
+        {
+          "surface": "和",
+          "entry_id": "e000009",
+          "gloss": null
+        },
+        {
+          "surface": "唱歌",
+          "entry_id": "e004592",
+          "gloss": null
+        },
+        {
+          "surface": "学校",
+          "entry_id": "e000275",
+          "gloss": null
+        },
+        {
+          "surface": "安排",
+          "entry_id": "e001161",
+          "gloss": null
+        },
+        {
+          "surface": "小组",
+          "entry_id": "e001653",
+          "gloss": null
+        },
+        {
+          "surface": "就是",
+          "entry_id": "e000087",
+          "gloss": null
+        },
+        {
+          "surface": "意思",
+          "entry_id": "e000654",
+          "gloss": null
+        },
+        {
+          "surface": "成员",
+          "entry_id": "e000543",
+          "gloss": null
+        },
+        {
+          "surface": "我",
+          "entry_id": "e000001",
+          "gloss": null
+        },
+        {
+          "surface": "我们",
+          "entry_id": "e000027",
+          "gloss": null
+        },
+        {
+          "surface": "新",
+          "entry_id": "e000078",
+          "gloss": null
+        },
+        {
+          "surface": "时间",
+          "entry_id": "e000121",
+          "gloss": null
+        },
+        {
+          "surface": "明天",
+          "entry_id": "e000004",
+          "gloss": null
+        },
+        {
+          "surface": "是",
+          "entry_id": "e000006",
+          "gloss": null
+        },
+        {
+          "surface": "查看",
+          "entry_id": "e002852",
+          "gloss": null
+        },
+        {
+          "surface": "每次",
+          "entry_id": "e002021",
+          "gloss": null
+        },
+        {
+          "surface": "活动",
+          "entry_id": "e000139",
+          "gloss": null
+        },
+        {
+          "surface": "用",
+          "entry_id": "e000086",
+          "gloss": null
+        },
+        {
+          "surface": "画画",
+          "entry_id": null,
+          "gloss": "draw/paint"
+        },
+        {
+          "surface": "的",
+          "entry_id": "e000005",
+          "gloss": null
+        },
+        {
+          "surface": "看",
+          "entry_id": "e000068",
+          "gloss": null
+        },
+        {
+          "surface": "看书",
+          "entry_id": null,
+          "gloss": "read"
+        },
+        {
+          "surface": "词语",
+          "entry_id": null,
+          "gloss": "word/expression"
+        },
+        {
+          "surface": "话",
+          "entry_id": "e000250",
+          "gloss": null
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "gloss": null
+        },
+        {
+          "surface": "这位",
+          "entry_id": "e001175",
+          "gloss": null
+        },
+        {
+          "surface": "都",
+          "entry_id": "e000022",
+          "gloss": null
+        },
+        {
+          "surface": "＋",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "，",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "：",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "；",
+          "entry_id": null,
+          "gloss": null
+        }
+      ]
+    },
+    {
+      "content_sha256": "5ea99af4def4c54eba998b972849ba6652a2824359bd28f6301845cb5d92c47a",
+      "asset": {
+        "id": "a-000027-speaking-002",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "speaking",
+        "entry_id": "e000027",
+        "sense_id": "s000009",
+        "pattern_ids": [
+          "p000016"
+        ],
+        "content_family_id": "f-000027-speaking-002",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "",
+        "instructions": {
+          "en": "Read each card and say one short sentence using the target pronoun. You may check individual word meanings.",
+          "zh": "看卡片，用“我们”说一句话。可以查看词语的意思。"
+        },
+        "grammar_prerequisites": [
+          "g-svo"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "Polite request with omitted second-person subject: please + transitive verb + group object.",
+            "explanation": "The listener is the understood actor; the group is the recipient or person-object. The teach model means please teach us, not the lexical compound meaning ask for advice.",
+            "scaffold_status": "explicit_before_practice",
+            "scaffold_en": "A polite request may begin with the please word. The action word precedes the people receiving the action. Supply individual words without the entire answer."
+          }
+        ],
+        "lineage": {
+          "supersedes": null,
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0"
+        },
+        "payload": {
+          "scenario": {
+            "en": "You and a classmate are two performers at a school rehearsal. The teacher coaches the rehearsal but does not perform. Ask the teacher for help that includes both performers, using each new card.",
+            "zh": "你和同学是学校排练的2名表演者。老师指导排练，不参加表演。看新卡片，请老师帮助2名表演者。"
+          },
+          "roles": {
+            "learner": {
+              "en": "One of the two performers; request something for yourself and your classmate.",
+              "zh": "2名表演者之一，代表你和同学提出请求。"
+            },
+            "assistant": {
+              "en": "The rehearsal teacher. You are the listener and helper, not a performer.",
+              "zh": "排练老师，也是听者，帮助表演者，不参加表演。"
+            }
+          },
+          "goal": {
+            "en": "Make three different short requests with the speaker-inclusive group as the verb object.",
+            "zh": "用“我们”作宾语，说3个不同的请求。"
+          },
+          "opening": {
+            "en": "Look at card 1. Tell me your request for both performers.",
+            "zh": "先看卡片1，说2名表演者的请求。"
+          },
+          "opportunities": [
+            {
+              "id": "1",
+              "en": "Ask the teacher to teach both performers, according to card 1.",
+              "zh": "看卡片1，说请求。",
+              "situation_card": {
+                "en": "1; recipients: you + your classmate; listener: teacher, not performing; need: teaching a song; cue verb: teach.",
+                "zh": "1；对象：你＋同学；听者：老师，不参加表演；需要：教唱歌；提示动词：教。"
+              },
+              "assessed_patterns": [
+                "p000016"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            },
+            {
+              "id": "2",
+              "en": "A heavy prop now needs moving. Ask the teacher for help for both performers.",
+              "zh": "看卡片2，说新的请求。",
+              "situation_card": {
+                "en": "2; recipients: you + your classmate; listener: teacher, not performing; need: help moving a heavy prop; cue verb: help.",
+                "zh": "2；对象：你＋同学；听者：老师，不参加表演；需要：帮助搬重道具；提示动词：帮。"
+              },
+              "assessed_patterns": [
+                "p000016"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            },
+            {
+              "id": "3",
+              "en": "Both performers need time to change shoes. Make the waiting request from card 3.",
+              "zh": "看卡片3，说新的请求。",
+              "situation_card": {
+                "en": "3; recipients: you + your classmate; listener: teacher, not performing; need: time to change shoes; cue verb: wait for.",
+                "zh": "3；对象：你＋同学；听者：老师，不参加表演；需要：时间换鞋；提示动词：等。"
+              },
+              "assessed_patterns": [
+                "p000016"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            }
+          ],
+          "acceptable_patterns": [
+            "请教我们。",
+            "请帮我们。",
+            "请等我们。"
+          ],
+          "common_mistakes": [
+            {
+              "mistake": "请帮我。",
+              "correction": "请帮我们。",
+              "issue_type": "group_reference_mismatch",
+              "note_en": "A natural singular request, but the help is needed by both the speaker and the classmate. It is not universally ungrammatical."
+            },
+            {
+              "mistake": "请等他们。",
+              "correction": "请等我们。",
+              "issue_type": "group_reference_mismatch",
+              "note_en": "The grammatical third-person object excludes the speaker. The teacher is outside this group because the scene says that the teacher is not performing."
+            }
+          ],
+          "avoidance_redirection": {
+            "en": "Check the recipients label: the request covers you and your classmate. Say a short polite request for both. Offer the needed verb as a word hint, not a complete sentence.",
+            "zh": "再看对象：你＋同学。说2人的请求。先查看提示动词。"
+          },
+          "closing_strategy": "The application alone counts independent successes and decides when to end. The conversational assistant reports observed reference, construction, and assistance, never a total or completion decision. Models, corrections, prompted completions, and immediate repetitions are assisted and never independent successes. After any full model, use a genuinely new unused card with different content; the application decides eligibility. If no unused card remains, report that fact and wait for the application. Close only on an application signal.",
+          "difficulty_constraints": [
+            "This module stands alone. Check understanding and offer local word-level English glosses before practice; neither foundation membership nor earlier modules establish mastery.",
+            "Show the equivalent Chinese or English situation card with digit labels. Do not display acceptable_patterns or common_mistakes before the corresponding independent elicitation. No complete target sentence appears in a card or prompt.",
+            "Score reference and the declared construction, not target-string presence alone. Do not turn unrelated grammar, speed, accent, or length into extra success conditions.",
+            "The speaker and at least one other person must be included. Listener membership follows each explicit role/card, never a general inclusive or exclusive rule.",
+            "Only the frozen subject, object, or explicit possession pattern assigned to this brief is assessed. No reflexive/emphatic expansion, omitted possessive particle, or possessive noun ellipsis is elicited.",
+            "All complete models and corrections are post-attempt assistance. A learner repeating one never supplies independent success evidence. Use reserve_opportunities only as new unused facts, subject to the application’s counting policy."
+          ],
+          "model_visibility": "after_corresponding_first_attempt_only",
+          "acceptable_patterns_visibility": "after_corresponding_first_attempt_only",
+          "common_mistakes_visibility": "after_corresponding_first_attempt_only",
+          "situation_card_presentation": "Show one text card at a time in the chosen language; all situation facts are equivalent. No image is required. Digit labels do not encode a Chinese answer.",
+          "reserve_opportunities": [
+            {
+              "id": "4",
+              "en": "After assistance, use the new unused card to ask the teacher for accompaniment for both performers.",
+              "zh": "看新卡片4，说新的请求。",
+              "situation_card": {
+                "en": "4; recipients: you + your classmate; listener: teacher, not performing; need: company at the stage entrance; cue verb: accompany.",
+                "zh": "4；对象：你＋同学；听者：老师，不参加表演；需要：在舞台入口陪伴；提示动词：陪。"
+              },
+              "assessed_patterns": [
+                "p000016"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            }
+          ],
+          "acceptable_pattern_notes_en": [
+            "These are hidden original teaching models, not source quotations or independent learner evidence. Contextual equivalents are allowed only if the speaker-inclusive reference and assigned construction remain clear."
+          ],
+          "named_entities": [],
+          "content_provenance": {
+            "target": "The frozen dictionary row at cedict-20261103 line 43946 supplies we/us/ourselves and citation pronunciation only.",
+            "teaching_content": "All situations, cards, prompts, models, error examples, contextual glosses, and construction scaffolds are original editorial teaching material; no source endorses them.",
+            "family_summary": "School performance rehearsal: two performers request instruction, practical prop assistance and waiting from a nonperforming teacher. Distinct request causes, not a travel problem or reading update."
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "text": "看卡片，用“我们”说一句话。可以查看词语的意思。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "，",
+            "用",
+            "“",
+            "我们",
+            "”",
+            "说",
+            "一",
+            "句",
+            "话",
+            "。",
+            "可以",
+            "查看",
+            "词语",
+            "的",
+            "意思",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "text": "你和同学是学校排练的2名表演者。老师指导排练，不参加表演。看新卡片，请老师帮助2名表演者。",
+          "token_surfaces": [
+            "你",
+            "和",
+            "同学",
+            "是",
+            "学校",
+            "排练",
+            "的",
+            "2",
+            "名",
+            "表演者",
+            "。",
+            "老师",
+            "指导",
+            "排练",
+            "，",
+            "不",
+            "参加",
+            "表演",
+            "。",
+            "看",
+            "新",
+            "卡片",
+            "，",
+            "请",
+            "老师",
+            "帮助",
+            "2",
+            "名",
+            "表演者",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "roles",
+            "learner",
+            "zh"
+          ],
+          "text": "2名表演者之一，代表你和同学提出请求。",
+          "token_surfaces": [
+            "2",
+            "名",
+            "表演者",
+            "之一",
+            "，",
+            "代表",
+            "你",
+            "和",
+            "同学",
+            "提出",
+            "请求",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "roles",
+            "assistant",
+            "zh"
+          ],
+          "text": "排练老师，也是听者，帮助表演者，不参加表演。",
+          "token_surfaces": [
+            "排练",
+            "老师",
+            "，",
+            "也",
+            "是",
+            "听者",
+            "，",
+            "帮助",
+            "表演者",
+            "，",
+            "不",
+            "参加",
+            "表演",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "goal",
+            "zh"
+          ],
+          "text": "用“我们”作宾语，说3个不同的请求。",
+          "token_surfaces": [
+            "用",
+            "“",
+            "我们",
+            "”",
+            "作",
+            "宾语",
+            "，",
+            "说",
+            "3",
+            "个",
+            "不同",
+            "的",
+            "请求",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opening",
+            "zh"
+          ],
+          "text": "先看卡片1，说2名表演者的请求。",
+          "token_surfaces": [
+            "先",
+            "看",
+            "卡片",
+            "1",
+            "，",
+            "说",
+            "2",
+            "名",
+            "表演者",
+            "的",
+            "请求",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            0,
+            "zh"
+          ],
+          "text": "看卡片1，说请求。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "1",
+            "，",
+            "说",
+            "请求",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            0,
+            "situation_card",
+            "zh"
+          ],
+          "text": "1；对象：你＋同学；听者：老师，不参加表演；需要：教唱歌；提示动词：教。",
+          "token_surfaces": [
+            "1",
+            "；",
+            "对象",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "老师",
+            "，",
+            "不",
+            "参加",
+            "表演",
+            "；",
+            "需要",
+            "：",
+            "教",
+            "唱歌",
+            "；",
+            "提示",
+            "动词",
+            "：",
+            "教",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            1,
+            "zh"
+          ],
+          "text": "看卡片2，说新的请求。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "2",
+            "，",
+            "说",
+            "新",
+            "的",
+            "请求",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            1,
+            "situation_card",
+            "zh"
+          ],
+          "text": "2；对象：你＋同学；听者：老师，不参加表演；需要：帮助搬重道具；提示动词：帮。",
+          "token_surfaces": [
+            "2",
+            "；",
+            "对象",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "老师",
+            "，",
+            "不",
+            "参加",
+            "表演",
+            "；",
+            "需要",
+            "：",
+            "帮助",
+            "搬",
+            "重",
+            "道具",
+            "；",
+            "提示",
+            "动词",
+            "：",
+            "帮",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            2,
+            "zh"
+          ],
+          "text": "看卡片3，说新的请求。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "3",
+            "，",
+            "说",
+            "新",
+            "的",
+            "请求",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            2,
+            "situation_card",
+            "zh"
+          ],
+          "text": "3；对象：你＋同学；听者：老师，不参加表演；需要：时间换鞋；提示动词：等。",
+          "token_surfaces": [
+            "3",
+            "；",
+            "对象",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "老师",
+            "，",
+            "不",
+            "参加",
+            "表演",
+            "；",
+            "需要",
+            "：",
+            "时间",
+            "换鞋",
+            "；",
+            "提示",
+            "动词",
+            "：",
+            "等",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            0
+          ],
+          "text": "请教我们。",
+          "token_surfaces": [
+            "请",
+            "教",
+            "我们",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            1
+          ],
+          "text": "请帮我们。",
+          "token_surfaces": [
+            "请",
+            "帮",
+            "我们",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            2
+          ],
+          "text": "请等我们。",
+          "token_surfaces": [
+            "请",
+            "等",
+            "我们",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            0,
+            "mistake"
+          ],
+          "text": "请帮我。",
+          "token_surfaces": [
+            "请",
+            "帮",
+            "我",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            0,
+            "correction"
+          ],
+          "text": "请帮我们。",
+          "token_surfaces": [
+            "请",
+            "帮",
+            "我们",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            1,
+            "mistake"
+          ],
+          "text": "请等他们。",
+          "token_surfaces": [
+            "请",
+            "等",
+            "他们",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            1,
+            "correction"
+          ],
+          "text": "请等我们。",
+          "token_surfaces": [
+            "请",
+            "等",
+            "我们",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "avoidance_redirection",
+            "zh"
+          ],
+          "text": "再看对象：你＋同学。说2人的请求。先查看提示动词。",
+          "token_surfaces": [
+            "再",
+            "看",
+            "对象",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "。",
+            "说",
+            "2",
+            "人",
+            "的",
+            "请求",
+            "。",
+            "先",
+            "查看",
+            "提示",
+            "动词",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "reserve_opportunities",
+            0,
+            "zh"
+          ],
+          "text": "看新卡片4，说新的请求。",
+          "token_surfaces": [
+            "看",
+            "新",
+            "卡片",
+            "4",
+            "，",
+            "说",
+            "新",
+            "的",
+            "请求",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "reserve_opportunities",
+            0,
+            "situation_card",
+            "zh"
+          ],
+          "text": "4；对象：你＋同学；听者：老师，不参加表演；需要：在舞台入口陪伴；提示动词：陪。",
+          "token_surfaces": [
+            "4",
+            "；",
+            "对象",
+            "：",
+            "你",
+            "＋",
+            "同学",
+            "；",
+            "听者",
+            "：",
+            "老师",
+            "，",
+            "不",
+            "参加",
+            "表演",
+            "；",
+            "需要",
+            "：",
+            "在",
+            "舞台",
+            "入口",
+            "陪伴",
+            "；",
+            "提示",
+            "动词",
+            "：",
+            "陪",
+            "。"
+          ]
+        }
+      ],
+      "token_bindings": [
+        {
+          "surface": "1",
+          "entry_id": null,
+          "gloss": "first scene-card label"
+        },
+        {
+          "surface": "2",
+          "entry_id": null,
+          "gloss": "two; digit on a scene card"
+        },
+        {
+          "surface": "3",
+          "entry_id": null,
+          "gloss": "three; digit on a scene card"
+        },
+        {
+          "surface": "4",
+          "entry_id": null,
+          "gloss": "fourth scene-card label"
+        },
+        {
+          "surface": "“",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "”",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "。",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "一",
+          "entry_id": "e000051",
+          "gloss": null
+        },
+        {
+          "surface": "不",
+          "entry_id": "e000011",
+          "gloss": null
+        },
+        {
+          "surface": "不同",
+          "entry_id": "e000209",
+          "gloss": null
+        },
+        {
+          "surface": "个",
+          "entry_id": "e000039",
+          "gloss": null
+        },
+        {
+          "surface": "之一",
+          "entry_id": "e000569",
+          "gloss": null
+        },
+        {
+          "surface": "也",
+          "entry_id": "e000013",
+          "gloss": null
+        },
+        {
+          "surface": "人",
+          "entry_id": "e000012",
+          "gloss": null
+        },
+        {
+          "surface": "他们",
+          "entry_id": "e000035",
+          "gloss": null
+        },
+        {
+          "surface": "代表",
+          "entry_id": "e000244",
+          "gloss": null
+        },
+        {
+          "surface": "作",
+          "entry_id": "e000410",
+          "gloss": null
+        },
+        {
+          "surface": "你",
+          "entry_id": "e000002",
+          "gloss": null
+        },
+        {
+          "surface": "先",
+          "entry_id": "e000488",
+          "gloss": null
+        },
+        {
+          "surface": "入口",
+          "entry_id": null,
+          "gloss": "entrance"
+        },
+        {
+          "surface": "再",
+          "entry_id": "e000127",
+          "gloss": null
+        },
+        {
+          "surface": "动词",
+          "entry_id": null,
+          "gloss": "verb"
+        },
+        {
+          "surface": "卡片",
+          "entry_id": null,
+          "gloss": "text situation card"
+        },
+        {
+          "surface": "参加",
+          "entry_id": "e000307",
+          "gloss": null
+        },
+        {
+          "surface": "句",
+          "entry_id": "e002723",
+          "gloss": null
+        },
+        {
+          "surface": "可以",
+          "entry_id": "e000040",
+          "gloss": null
+        },
+        {
+          "surface": "同学",
+          "entry_id": "e001503",
+          "gloss": null
+        },
+        {
+          "surface": "名",
+          "entry_id": "e000348",
+          "gloss": null
+        },
+        {
+          "surface": "听者",
+          "entry_id": null,
+          "gloss": "listener"
+        },
+        {
+          "surface": "和",
+          "entry_id": "e000009",
+          "gloss": null
+        },
+        {
+          "surface": "唱歌",
+          "entry_id": "e004592",
+          "gloss": null
+        },
+        {
+          "surface": "在",
+          "entry_id": "e000007",
+          "gloss": null
+        },
+        {
+          "surface": "学校",
+          "entry_id": "e000275",
+          "gloss": null
+        },
+        {
+          "surface": "宾语",
+          "entry_id": null,
+          "gloss": "object of a verb"
+        },
+        {
+          "surface": "对象",
+          "entry_id": "e001347",
+          "gloss": null
+        },
+        {
+          "surface": "帮",
+          "entry_id": "e000834",
+          "gloss": null
+        },
+        {
+          "surface": "帮助",
+          "entry_id": "e000483",
+          "gloss": null
+        },
+        {
+          "surface": "意思",
+          "entry_id": "e000654",
+          "gloss": null
+        },
+        {
+          "surface": "我",
+          "entry_id": "e000001",
+          "gloss": null
+        },
+        {
+          "surface": "我们",
+          "entry_id": "e000027",
+          "gloss": null
+        },
+        {
+          "surface": "指导",
+          "entry_id": "e001243",
+          "gloss": null
+        },
+        {
+          "surface": "换鞋",
+          "entry_id": null,
+          "gloss": "change shoes"
+        },
+        {
+          "surface": "排练",
+          "entry_id": null,
+          "gloss": "rehearsal/rehearse"
+        },
+        {
+          "surface": "提出",
+          "entry_id": "e000358",
+          "gloss": null
+        },
+        {
+          "surface": "提示",
+          "entry_id": null,
+          "gloss": "cue/hint"
+        },
+        {
+          "surface": "搬",
+          "entry_id": "e002844",
+          "gloss": null
+        },
+        {
+          "surface": "教",
+          "entry_id": "e001072",
+          "gloss": null
+        },
+        {
+          "surface": "新",
+          "entry_id": "e000078",
+          "gloss": null
+        },
+        {
+          "surface": "时间",
+          "entry_id": "e000121",
+          "gloss": null
+        },
+        {
+          "surface": "是",
+          "entry_id": "e000006",
+          "gloss": null
+        },
+        {
+          "surface": "查看",
+          "entry_id": "e002852",
+          "gloss": null
+        },
+        {
+          "surface": "用",
+          "entry_id": "e000086",
+          "gloss": null
+        },
+        {
+          "surface": "的",
+          "entry_id": "e000005",
+          "gloss": null
+        },
+        {
+          "surface": "看",
+          "entry_id": "e000068",
+          "gloss": null
+        },
+        {
+          "surface": "等",
+          "entry_id": "e000042",
+          "gloss": null
+        },
+        {
+          "surface": "老师",
+          "entry_id": "e000632",
+          "gloss": null
+        },
+        {
+          "surface": "舞台",
+          "entry_id": "e002311",
+          "gloss": null
+        },
+        {
+          "surface": "表演",
+          "entry_id": "e001255",
+          "gloss": null
+        },
+        {
+          "surface": "表演者",
+          "entry_id": null,
+          "gloss": "performer"
+        },
+        {
+          "surface": "词语",
+          "entry_id": null,
+          "gloss": "word/expression"
+        },
+        {
+          "surface": "话",
+          "entry_id": "e000250",
+          "gloss": null
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "gloss": null
+        },
+        {
+          "surface": "请",
+          "entry_id": "e000175",
+          "gloss": null
+        },
+        {
+          "surface": "请求",
+          "entry_id": "e001956",
+          "gloss": null
+        },
+        {
+          "surface": "道具",
+          "entry_id": null,
+          "gloss": "stage prop"
+        },
+        {
+          "surface": "重",
+          "entry_id": "e000981",
+          "gloss": null
+        },
+        {
+          "surface": "陪",
+          "entry_id": "e002274",
+          "gloss": null
+        },
+        {
+          "surface": "陪伴",
+          "entry_id": null,
+          "gloss": "company/accompaniment"
+        },
+        {
+          "surface": "需要",
+          "entry_id": "e000123",
+          "gloss": null
+        },
+        {
+          "surface": "＋",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "，",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "：",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "；",
+          "entry_id": null,
+          "gloss": null
+        }
+      ]
+    },
+    {
+      "content_sha256": "2b575f496ab321474c8d6859604c74b045dc6a58761243edf02af2aea3c5dd21",
+      "asset": {
+        "id": "a-000027-speaking-003",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "speaking",
+        "entry_id": "e000027",
+        "sense_id": "s000009",
+        "pattern_ids": [
+          "p000017"
+        ],
+        "content_family_id": "f-000027-speaking-003",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "",
+        "instructions": {
+          "en": "Read each card and say one short sentence using the target pronoun. You may check individual word meanings.",
+          "zh": "看卡片，用“我们”说一句话。可以查看词语的意思。"
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-shi",
+          "g-possessive-de"
+        ],
+        "grammar_exceptions": [
+          {
+            "construction": "Demonstrative identification clause containing an overt first-person-plural possessive noun phrase.",
+            "explanation": "The possessive linker precedes the item noun. Both the linker and noun are required in this exercise; omission and noun ellipsis remain outside the assigned pattern.",
+            "scaffold_status": "explicit_before_practice",
+            "scaffold_en": "Explain this / be and possessor / possessive linker / item noun separately, without displaying a complete target utterance."
+          }
+        ],
+        "lineage": {
+          "supersedes": null,
+          "generator": "gpt-6.1-sol",
+          "prompt_version": "production-envelope-0.2.0"
+        },
+        "payload": {
+          "scenario": {
+            "en": "You and a teammate share sports equipment. At a tournament equipment check, a staff member checks one item at a time. Explain that each listed item belongs to both teammates. The staff member owns none of these items.",
+            "zh": "你和队友共有运动用品。比赛检查用品时，工作人员每次检查一件。看卡片，说明物品归你和队友共有。工作人员不是物主。"
+          },
+          "roles": {
+            "learner": {
+              "en": "One of two teammates, explaining joint ownership for yourself and your teammate.",
+              "zh": "2名队员之一，代表你和队友说明物品归属。"
+            },
+            "assistant": {
+              "en": "Equipment-check staff member and listener; not an owner of these items.",
+              "zh": "检查用品的工作人员，也是听者，不是物主。"
+            }
+          },
+          "goal": {
+            "en": "Identify three different shared items with an explicit possessive particle and a stated noun.",
+            "zh": "说明3件不同物品的归属，使用“我们的＋名词”。"
+          },
+          "opening": {
+            "en": "Start with card 1. Explain who owns this item.",
+            "zh": "先看卡片1，说明物主。"
+          },
+          "opportunities": [
+            {
+              "id": "1",
+              "en": "Identify the shared item on card 1. Include the item noun in your answer.",
+              "zh": "看卡片1，说明物品归属，说出物品名称。",
+              "situation_card": {
+                "en": "1; item: ball; owners: you + your teammate; listener: staff member, not an owner.",
+                "zh": "1；物品：球；物主：你＋队友；听者：工作人员，不是物主。"
+              },
+              "assessed_patterns": [
+                "p000017"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            },
+            {
+              "id": "2",
+              "en": "The staff member checks a different item. Identify the shared item on card 2.",
+              "zh": "看卡片2，说明物品归属，说出物品名称。",
+              "situation_card": {
+                "en": "2; item: bag; owners: you + your teammate; listener: staff member, not an owner.",
+                "zh": "2；物品：包；物主：你＋队友；听者：工作人员，不是物主。"
+              },
+              "assessed_patterns": [
+                "p000017"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            },
+            {
+              "id": "3",
+              "en": "Now identify the last shared item on card 3. Keep both owners in the ownership phrase.",
+              "zh": "看卡片3，说明物品归属，说出物品名称。",
+              "situation_card": {
+                "en": "3; item: umbrella; owners: you + your teammate; listener: staff member, not an owner.",
+                "zh": "3；物品：伞；物主：你＋队友；听者：工作人员，不是物主。"
+              },
+              "assessed_patterns": [
+                "p000017"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            }
+          ],
+          "acceptable_patterns": [
+            "这是我们的球。",
+            "这是我们的包。",
+            "这是我们的伞。"
+          ],
+          "common_mistakes": [
+            {
+              "mistake": "这是我的球。",
+              "correction": "这是我们的球。",
+              "issue_type": "group_ownership_mismatch",
+              "note_en": "The singular ownership sentence is grammatical, but the card names the speaker and the teammate as joint owners."
+            },
+            {
+              "mistake": "这是我们包。",
+              "correction": "这是我们的包。",
+              "issue_type": "explicit_particle_pattern_not_demonstrated",
+              "note_en": "This task requires the explicit possessive particle before the item noun. Do not generalize this exercise into a claim that every possessive expression always requires the particle."
+            },
+            {
+              "mistake": "这是我们的。",
+              "correction": "这是我们的伞。",
+              "issue_type": "required_noun_not_demonstrated",
+              "note_en": "The nounless reply can be grammatical in conversation, but this frozen task requires an overt item noun and does not teach possessive noun ellipsis."
+            }
+          ],
+          "avoidance_redirection": {
+            "en": "Check the owners label: both you and your teammate own it. State the item noun and keep the explicit possessive particle. Offer individual word hints only.",
+            "zh": "再看物主：你＋队友。说出物品名称，保留“的”。先查看词语。"
+          },
+          "closing_strategy": "The application alone counts independent successes and decides when to end. The conversational assistant reports observed reference, construction, and assistance, never a total or completion decision. Models, corrections, prompted completions, and immediate repetitions are assisted and never independent successes. After any full model, use a genuinely new unused card with different content; the application decides eligibility. If no unused card remains, report that fact and wait for the application. Close only on an application signal.",
+          "difficulty_constraints": [
+            "This module stands alone. Check understanding and offer local word-level English glosses before practice; neither foundation membership nor earlier modules establish mastery.",
+            "Show the equivalent Chinese or English situation card with digit labels. Do not display acceptable_patterns or common_mistakes before the corresponding independent elicitation. No complete target sentence appears in a card or prompt.",
+            "Score reference and the declared construction, not target-string presence alone. Do not turn unrelated grammar, speed, accent, or length into extra success conditions.",
+            "The speaker and at least one other person must be included. Listener membership follows each explicit role/card, never a general inclusive or exclusive rule.",
+            "Only the frozen subject, object, or explicit possession pattern assigned to this brief is assessed. No reflexive/emphatic expansion, omitted possessive particle, or possessive noun ellipsis is elicited.",
+            "All complete models and corrections are post-attempt assistance. A learner repeating one never supplies independent success evidence. Use reserve_opportunities only as new unused facts, subject to the application’s counting policy."
+          ],
+          "model_visibility": "after_corresponding_first_attempt_only",
+          "acceptable_patterns_visibility": "after_corresponding_first_attempt_only",
+          "common_mistakes_visibility": "after_corresponding_first_attempt_only",
+          "situation_card_presentation": "Show one text card at a time in the chosen language; all situation facts are equivalent. No image is required. Digit labels do not encode a Chinese answer.",
+          "reserve_opportunities": [
+            {
+              "id": "4",
+              "en": "Use this new unused card after assistance to identify another shared item, including the noun.",
+              "zh": "看新卡片4，说明物品归属，说出物品名称。",
+              "situation_card": {
+                "en": "4; item: towel; owners: you + your teammate; listener: staff member, not an owner.",
+                "zh": "4；物品：毛巾；物主：你＋队友；听者：工作人员，不是物主。"
+              },
+              "assessed_patterns": [
+                "p000017"
+              ],
+              "freshness": "A new factual card; no complete requested Mandarin utterance is supplied. Not a correction retry."
+            }
+          ],
+          "acceptable_pattern_notes_en": [
+            "These are hidden original teaching models, not source quotations or independent learner evidence. Contextual equivalents are allowed only if the speaker-inclusive reference and assigned construction remain clear."
+          ],
+          "named_entities": [],
+          "content_provenance": {
+            "target": "The frozen dictionary row at cedict-20261103 line 43946 supplies we/us/ourselves and citation pronunciation only.",
+            "teaching_content": "All situations, cards, prompts, models, error examples, contextual glosses, and construction scaffolds are original editorial teaching material; no source endorses them.",
+            "family_summary": "Tournament equipment check: two teammates jointly own a ball, bag and umbrella, and explain ownership to a nonowner staff member. Different physical objects, task and causal purpose from reading plots and household cooking."
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "text": "看卡片，用“我们”说一句话。可以查看词语的意思。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "，",
+            "用",
+            "“",
+            "我们",
+            "”",
+            "说",
+            "一",
+            "句",
+            "话",
+            "。",
+            "可以",
+            "查看",
+            "词语",
+            "的",
+            "意思",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "text": "你和队友共有运动用品。比赛检查用品时，工作人员每次检查一件。看卡片，说明物品归你和队友共有。工作人员不是物主。",
+          "token_surfaces": [
+            "你",
+            "和",
+            "队友",
+            "共有",
+            "运动用品",
+            "。",
+            "比赛",
+            "检查",
+            "用品",
+            "时",
+            "，",
+            "工作人员",
+            "每次",
+            "检查",
+            "一",
+            "件",
+            "。",
+            "看",
+            "卡片",
+            "，",
+            "说明",
+            "物品",
+            "归",
+            "你",
+            "和",
+            "队友",
+            "共有",
+            "。",
+            "工作人员",
+            "不是",
+            "物主",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "roles",
+            "learner",
+            "zh"
+          ],
+          "text": "2名队员之一，代表你和队友说明物品归属。",
+          "token_surfaces": [
+            "2",
+            "名",
+            "队员",
+            "之一",
+            "，",
+            "代表",
+            "你",
+            "和",
+            "队友",
+            "说明",
+            "物品",
+            "归属",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "roles",
+            "assistant",
+            "zh"
+          ],
+          "text": "检查用品的工作人员，也是听者，不是物主。",
+          "token_surfaces": [
+            "检查",
+            "用品",
+            "的",
+            "工作人员",
+            "，",
+            "也",
+            "是",
+            "听者",
+            "，",
+            "不是",
+            "物主",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "goal",
+            "zh"
+          ],
+          "text": "说明3件不同物品的归属，使用“我们的＋名词”。",
+          "token_surfaces": [
+            "说明",
+            "3",
+            "件",
+            "不同",
+            "物品",
+            "的",
+            "归属",
+            "，",
+            "使用",
+            "“",
+            "我们",
+            "的",
+            "＋",
+            "名词",
+            "”",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opening",
+            "zh"
+          ],
+          "text": "先看卡片1，说明物主。",
+          "token_surfaces": [
+            "先",
+            "看",
+            "卡片",
+            "1",
+            "，",
+            "说明",
+            "物主",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            0,
+            "zh"
+          ],
+          "text": "看卡片1，说明物品归属，说出物品名称。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "1",
+            "，",
+            "说明",
+            "物品",
+            "归属",
+            "，",
+            "说出",
+            "物品",
+            "名称",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            0,
+            "situation_card",
+            "zh"
+          ],
+          "text": "1；物品：球；物主：你＋队友；听者：工作人员，不是物主。",
+          "token_surfaces": [
+            "1",
+            "；",
+            "物品",
+            "：",
+            "球",
+            "；",
+            "物主",
+            "：",
+            "你",
+            "＋",
+            "队友",
+            "；",
+            "听者",
+            "：",
+            "工作人员",
+            "，",
+            "不是",
+            "物主",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            1,
+            "zh"
+          ],
+          "text": "看卡片2，说明物品归属，说出物品名称。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "2",
+            "，",
+            "说明",
+            "物品",
+            "归属",
+            "，",
+            "说出",
+            "物品",
+            "名称",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            1,
+            "situation_card",
+            "zh"
+          ],
+          "text": "2；物品：包；物主：你＋队友；听者：工作人员，不是物主。",
+          "token_surfaces": [
+            "2",
+            "；",
+            "物品",
+            "：",
+            "包",
+            "；",
+            "物主",
+            "：",
+            "你",
+            "＋",
+            "队友",
+            "；",
+            "听者",
+            "：",
+            "工作人员",
+            "，",
+            "不是",
+            "物主",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            2,
+            "zh"
+          ],
+          "text": "看卡片3，说明物品归属，说出物品名称。",
+          "token_surfaces": [
+            "看",
+            "卡片",
+            "3",
+            "，",
+            "说明",
+            "物品",
+            "归属",
+            "，",
+            "说出",
+            "物品",
+            "名称",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "opportunities",
+            2,
+            "situation_card",
+            "zh"
+          ],
+          "text": "3；物品：伞；物主：你＋队友；听者：工作人员，不是物主。",
+          "token_surfaces": [
+            "3",
+            "；",
+            "物品",
+            "：",
+            "伞",
+            "；",
+            "物主",
+            "：",
+            "你",
+            "＋",
+            "队友",
+            "；",
+            "听者",
+            "：",
+            "工作人员",
+            "，",
+            "不是",
+            "物主",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            0
+          ],
+          "text": "这是我们的球。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "的",
+            "球",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            1
+          ],
+          "text": "这是我们的包。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "的",
+            "包",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "acceptable_patterns",
+            2
+          ],
+          "text": "这是我们的伞。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "的",
+            "伞",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            0,
+            "mistake"
+          ],
+          "text": "这是我的球。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我",
+            "的",
+            "球",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            0,
+            "correction"
+          ],
+          "text": "这是我们的球。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "的",
+            "球",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            1,
+            "mistake"
+          ],
+          "text": "这是我们包。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "包",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            1,
+            "correction"
+          ],
+          "text": "这是我们的包。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "的",
+            "包",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            2,
+            "mistake"
+          ],
+          "text": "这是我们的。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "的",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "common_mistakes",
+            2,
+            "correction"
+          ],
+          "text": "这是我们的伞。",
+          "token_surfaces": [
+            "这",
+            "是",
+            "我们",
+            "的",
+            "伞",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "avoidance_redirection",
+            "zh"
+          ],
+          "text": "再看物主：你＋队友。说出物品名称，保留“的”。先查看词语。",
+          "token_surfaces": [
+            "再",
+            "看",
+            "物主",
+            "：",
+            "你",
+            "＋",
+            "队友",
+            "。",
+            "说出",
+            "物品",
+            "名称",
+            "，",
+            "保留",
+            "“",
+            "的",
+            "”",
+            "。",
+            "先",
+            "查看",
+            "词语",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "reserve_opportunities",
+            0,
+            "zh"
+          ],
+          "text": "看新卡片4，说明物品归属，说出物品名称。",
+          "token_surfaces": [
+            "看",
+            "新",
+            "卡片",
+            "4",
+            "，",
+            "说明",
+            "物品",
+            "归属",
+            "，",
+            "说出",
+            "物品",
+            "名称",
+            "。"
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "reserve_opportunities",
+            0,
+            "situation_card",
+            "zh"
+          ],
+          "text": "4；物品：毛巾；物主：你＋队友；听者：工作人员，不是物主。",
+          "token_surfaces": [
+            "4",
+            "；",
+            "物品",
+            "：",
+            "毛巾",
+            "；",
+            "物主",
+            "：",
+            "你",
+            "＋",
+            "队友",
+            "；",
+            "听者",
+            "：",
+            "工作人员",
+            "，",
+            "不是",
+            "物主",
+            "。"
+          ]
+        }
+      ],
+      "token_bindings": [
+        {
+          "surface": "1",
+          "entry_id": null,
+          "gloss": "first scene-card label"
+        },
+        {
+          "surface": "2",
+          "entry_id": null,
+          "gloss": "two; digit on a scene card"
+        },
+        {
+          "surface": "3",
+          "entry_id": null,
+          "gloss": "three; digit on a scene card"
+        },
+        {
+          "surface": "4",
+          "entry_id": null,
+          "gloss": "fourth scene-card label"
+        },
+        {
+          "surface": "“",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "”",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "。",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "一",
+          "entry_id": "e000051",
+          "gloss": null
+        },
+        {
+          "surface": "不同",
+          "entry_id": "e000209",
+          "gloss": null
+        },
+        {
+          "surface": "不是",
+          "entry_id": "e000074",
+          "gloss": null
+        },
+        {
+          "surface": "之一",
+          "entry_id": "e000569",
+          "gloss": null
+        },
+        {
+          "surface": "也",
+          "entry_id": "e000013",
+          "gloss": null
+        },
+        {
+          "surface": "代表",
+          "entry_id": "e000244",
+          "gloss": null
+        },
+        {
+          "surface": "件",
+          "entry_id": "e000894",
+          "gloss": null
+        },
+        {
+          "surface": "伞",
+          "entry_id": "e007803",
+          "gloss": null
+        },
+        {
+          "surface": "你",
+          "entry_id": "e000002",
+          "gloss": null
+        },
+        {
+          "surface": "使用",
+          "entry_id": "e000136",
+          "gloss": null
+        },
+        {
+          "surface": "保留",
+          "entry_id": "e002246",
+          "gloss": null
+        },
+        {
+          "surface": "先",
+          "entry_id": "e000488",
+          "gloss": null
+        },
+        {
+          "surface": "共有",
+          "entry_id": "e001644",
+          "gloss": null
+        },
+        {
+          "surface": "再",
+          "entry_id": "e000127",
+          "gloss": null
+        },
+        {
+          "surface": "包",
+          "entry_id": "e001368",
+          "gloss": null
+        },
+        {
+          "surface": "卡片",
+          "entry_id": null,
+          "gloss": "text situation card"
+        },
+        {
+          "surface": "句",
+          "entry_id": "e002723",
+          "gloss": null
+        },
+        {
+          "surface": "可以",
+          "entry_id": "e000040",
+          "gloss": null
+        },
+        {
+          "surface": "名",
+          "entry_id": "e000348",
+          "gloss": null
+        },
+        {
+          "surface": "名称",
+          "entry_id": "e001466",
+          "gloss": null
+        },
+        {
+          "surface": "名词",
+          "entry_id": null,
+          "gloss": "noun"
+        },
+        {
+          "surface": "听者",
+          "entry_id": null,
+          "gloss": "listener"
+        },
+        {
+          "surface": "和",
+          "entry_id": "e000009",
+          "gloss": null
+        },
+        {
+          "surface": "工作人员",
+          "entry_id": "e003156",
+          "gloss": null
+        },
+        {
+          "surface": "归",
+          "entry_id": "e002121",
+          "gloss": null
+        },
+        {
+          "surface": "归属",
+          "entry_id": null,
+          "gloss": "ownership; who an item belongs to"
+        },
+        {
+          "surface": "意思",
+          "entry_id": "e000654",
+          "gloss": null
+        },
+        {
+          "surface": "我",
+          "entry_id": "e000001",
+          "gloss": null
+        },
+        {
+          "surface": "我们",
+          "entry_id": "e000027",
+          "gloss": null
+        },
+        {
+          "surface": "新",
+          "entry_id": "e000078",
+          "gloss": null
+        },
+        {
+          "surface": "时",
+          "entry_id": "e000064",
+          "gloss": null
+        },
+        {
+          "surface": "是",
+          "entry_id": "e000006",
+          "gloss": null
+        },
+        {
+          "surface": "查看",
+          "entry_id": "e002852",
+          "gloss": null
+        },
+        {
+          "surface": "检查",
+          "entry_id": "e000998",
+          "gloss": null
+        },
+        {
+          "surface": "每次",
+          "entry_id": "e002021",
+          "gloss": null
+        },
+        {
+          "surface": "比赛",
+          "entry_id": "e000531",
+          "gloss": null
+        },
+        {
+          "surface": "毛巾",
+          "entry_id": null,
+          "gloss": "towel"
+        },
+        {
+          "surface": "物主",
+          "entry_id": null,
+          "gloss": "owner"
+        },
+        {
+          "surface": "物品",
+          "entry_id": null,
+          "gloss": "item/object"
+        },
+        {
+          "surface": "球",
+          "entry_id": "e001797",
+          "gloss": null
+        },
+        {
+          "surface": "用",
+          "entry_id": "e000086",
+          "gloss": null
+        },
+        {
+          "surface": "用品",
+          "entry_id": null,
+          "gloss": "equipment/supplies"
+        },
+        {
+          "surface": "的",
+          "entry_id": "e000005",
+          "gloss": null
+        },
+        {
+          "surface": "看",
+          "entry_id": "e000068",
+          "gloss": null
+        },
+        {
+          "surface": "词语",
+          "entry_id": null,
+          "gloss": "word/expression"
+        },
+        {
+          "surface": "话",
+          "entry_id": "e000250",
+          "gloss": null
+        },
+        {
+          "surface": "说",
+          "entry_id": "e000025",
+          "gloss": null
+        },
+        {
+          "surface": "说出",
+          "entry_id": "e003064",
+          "gloss": null
+        },
+        {
+          "surface": "说明",
+          "entry_id": "e000592",
+          "gloss": null
+        },
+        {
+          "surface": "运动用品",
+          "entry_id": null,
+          "gloss": "sports equipment"
+        },
+        {
+          "surface": "这",
+          "entry_id": "e000016",
+          "gloss": null
+        },
+        {
+          "surface": "队友",
+          "entry_id": null,
+          "gloss": "teammate"
+        },
+        {
+          "surface": "队员",
+          "entry_id": null,
+          "gloss": "team member"
+        },
+        {
+          "surface": "＋",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "，",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "：",
+          "entry_id": null,
+          "gloss": null
+        },
+        {
+          "surface": "；",
+          "entry_id": null,
+          "gloss": null
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "staging/AUTH-e000027-speaking-001/assets.jsonl"
+  ],
+  "frozen_ref": "production/frozen/e000027-v1.json",
+  "projection_note": "All semantic content retained except repeated author_support_glosses; actual selected token bindings retained and full source available for exact lookup. Derived offsets checked mechanically, inspect targeted when needed."
+}

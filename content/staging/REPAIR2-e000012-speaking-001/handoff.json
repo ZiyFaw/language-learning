@@ -1,0 +1,70 @@
+{
+  "job_id": "REPAIR2-e000012-speaking-001",
+  "worker_identity": "/root/repair2_e000012_speaking_001",
+  "produced_ids": [
+    "a-000012-speaking-001",
+    "a-000012-speaking-002",
+    "a-000012-speaking-003"
+  ],
+  "revision": 3,
+  "output_paths": [
+    "staging/REPAIR2-e000012-speaking-001/assets.jsonl",
+    "staging/REPAIR2-e000012-speaking-001/repair-checks.json",
+    "staging/REPAIR2-e000012-speaking-001/handoff.json"
+  ],
+  "output_sha256": {
+    "assets.jsonl": "16f01ae3602e0df006a42f313759d00f1338fe8751138ffd63a78fab2216590c",
+    "repair-checks.json": "efb037820361ca54893c168190373641a0a00b30424926cd2eb66bb70ceb5fbf"
+  },
+  "input_sha256": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "production/author-policy.md": "7034ff21940e87066159837b18d75cdbb43b7d5d5e3f1489e763b314bc171e9a",
+    "staging/REPAIR-e000012-speaking-001/assets.jsonl": "88b5c75cae5d09bd8cf06b36d6d33c8fa67f8579c84d35fc332168f39f920ccb",
+    "staging/REVIEW-PROD-SPEAKING-001/review.json": "302eccee5b903a2f66933576ff7b57796bad721c75a7b60197f436780ba46e59",
+    "staging/REPAIR2-e000012-speaking-001/inputs.json": "2d2b37c71988e800d8cb218201412d79ee281d0e0f869aaaf06cdbe208ce0b81"
+  },
+  "checks_summary": {
+    "passed": 22,
+    "failed": 0,
+    "annotation_overrides": 82,
+    "details": "repair-checks.json"
+  },
+  "scenario_families": [
+    {
+      "id": "a-000012-speaking-001",
+      "content_family_id": "f-000012-speaking-001",
+      "description": "Window observer reports people, then gate/tree groups; reserve bench group."
+    },
+    {
+      "id": "a-000012-speaking-002",
+      "content_family_id": "f-000012-speaking-002",
+      "description": "Rest-area volunteer identifies people needing practical help, then water/chair recipients; reserve new rest point."
+    },
+    {
+      "id": "a-000012-speaking-003",
+      "content_family_id": "f-000012-speaking-003",
+      "description": "Weekend co-organizer reports people in an activity room, then painting/singing group counts; reserve walking group."
+    }
+  ],
+  "changes": [
+    "Repaired SPK-R2-01 through SPK-R2-07 and both supplied coordinator defects.",
+    "Preserved targets, patterns, families, exact counts and task-specific/ungrammatical mistake distinctions.",
+    "Added equivalent bilingual digit cards, bilingual reserves, Chinese-only hidden model strings, aligned zh/en hidden model examples and field-scoped overrides."
+  ],
+  "unresolved_issues": [],
+  "pending_work": [
+    "Coordinator reannotation with complete Chinese payload coverage, including acceptable_patterns strings, their zh example twins and all initial/reserve cards.",
+    "Recompute support metadata and verify contextual lexical bindings (existential 有, quantifier 一些, ordinary 三/水, sequential 再/说).",
+    "Run required coordinator mechanical/schema/annotation checks and obtain fresh independent review before claiming acceptance."
+  ],
+  "next_step": "Coordinator integrates these semantic revision-3 assets, applies strict Chinese-field annotation coverage, recomputes all derived fields, validates, then sends the new content hash for fresh independent speaking recheck.",
+  "approval_claims": {
+    "model_approved": false,
+    "human_approved": false,
+    "published": false
+  }
+}

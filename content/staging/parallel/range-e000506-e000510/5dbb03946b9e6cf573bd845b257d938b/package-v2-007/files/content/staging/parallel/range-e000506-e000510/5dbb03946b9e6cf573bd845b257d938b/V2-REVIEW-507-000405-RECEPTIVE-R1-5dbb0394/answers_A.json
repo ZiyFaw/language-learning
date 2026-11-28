@@ -1,0 +1,232 @@
+{
+  "job_id": "V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394",
+  "blind_input_sha256": "da6782f66d938914b514f92d51dfa46852d438d3986c799b4769060cebd9610e",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "actual_model": null,
+  "blinding_account": {
+    "phase": "A",
+    "assignment_sha256": "23fd4183c46f306173c79b9f30fb1faa48e333321e97b2da6f5cc3887608055e",
+    "assignment_fields_displayed": [
+      "top-level field names",
+      "job_id",
+      "model",
+      "worker_identity",
+      "required_outputs"
+    ],
+    "learner_material_read": "Complete inputs.json for all six assets: passages, instructions, scenarios, every question and option, plus supplied speaker/turn metadata for listening assets.",
+    "not_consulted": [
+      "answer keys",
+      "source lookups",
+      "source freezes or families",
+      "author outputs",
+      "repair history",
+      "prior reviews",
+      "helpers",
+      "development_examples",
+      "evidence_excerpts",
+      "source task context"
+    ],
+    "input_bytes_preserved": true,
+    "listening_limitation": "The blind packet supplies written scripts and turns; no audio was supplied or evaluated.",
+    "model_identity_note": "Requested model is recorded from the assignment. Actual runtime model identity is not exposed and is therefore null.",
+    "phase_b_or_acceptance_performed": false
+  },
+  "assets": [
+    {
+      "asset_id": "a-000507-listening-001",
+      "input_revision": 2,
+      "input_content_sha256": "e52e83df449b8312b4e92df945f66ba3f5459ddcaf018b59e26b81e7d5122b5b",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The caretaker says “这里有根本的问题.” Here 根本 modifies 问题 and classifies the issue as fundamental or underlying, matching 基础层面. A restricts the issue to surface details and C restricts it to a small number of items; neither expresses the stated classification."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "“师傅下午两点来” explicitly gives two in the afternoon."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "“请带蓝色登记表” explicitly identifies the registration form as blue."
+        }
+      ],
+      "ambiguities": [],
+      "ambiguity_assessment": "Each full-text question has one supported best answer; no alternative option is equally supported.",
+      "target_meaning_dependence": {
+        "question_id": "q1",
+        "target": "根本",
+        "depends_on_target_meaning": true,
+        "masked_target_unique_key": false,
+        "reasoning": "If 根本 is masked, the visit time, registration floor, waiting place, form color, and photo instruction do not explain the nature of the issue. Surface-level, underlying, and limited-scope issues remain possible. The broad wording of B against two “only” distractors may invite a test-taking guess but does not logically establish B."
+      },
+      "observations": [
+        "The caretaker’s abstract judgment is followed by practical visit details without elaboration. This abrupt connection does not create another defensible full-text answer."
+      ]
+    },
+    {
+      "asset_id": "a-000507-listening-002",
+      "input_revision": 2,
+      "input_content_sha256": "0d3ab40efae24ab507ecbef7f88eb6c8346e21f2394aa98c91b7a02f6eaa70cb",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "“这些是最根本的要求” means these are the most foundational/basic requirements. 最具体 and 最特别 describe specificity and distinctiveness instead, so B and C do not restate the conductor’s view."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "“在音乐教室集合” explicitly locates the gathering in the music classroom."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "“请带乐谱” explicitly asks the members to bring sheet music."
+        }
+      ],
+      "ambiguities": [],
+      "ambiguity_assessment": "Each full-text question has one supported best answer; no alternative option is equally supported.",
+      "target_meaning_dependence": {
+        "question_id": "q1",
+        "target": "根本",
+        "depends_on_target_meaning": true,
+        "masked_target_unique_key": false,
+        "reasoning": "Masking 根本 leaves “这些是最…的要求,” compatible with basic, specific, or distinctive requirements. The choir setting, gathering details, sheet music, and signature sheet supply no independent ranking or characterization of the requirements. Familiarity with choir rehearsals cannot uniquely recover A."
+      },
+      "observations": []
+    },
+    {
+      "asset_id": "a-000507-listening-003",
+      "input_revision": 2,
+      "input_content_sha256": "e2e804650550f39194ce2ec2e5f8589986680557a480c450da92c07968d6a953",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "“我们需要根本的改变” calls for fundamental change, which matches changing the basic way the arrangements work. Merely changing outward form (A) or individual details (B) understates that scope."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "“会议上午九点” explicitly gives nine in the morning."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "“表格放在入口” places the feedback forms at the entrance."
+        }
+      ],
+      "ambiguities": [],
+      "ambiguity_assessment": "Each full-text question has one supported best answer; no alternative option is equally supported.",
+      "target_meaning_dependence": {
+        "question_id": "q1",
+        "target": "根本",
+        "depends_on_target_meaning": true,
+        "masked_target_unique_key": false,
+        "reasoning": "With 根本 masked, the fact that lunch arrangements are being adjusted and discussed at a meeting does not specify the depth of change. A change of outward form, individual details, or basic operation could all be proposed. No problem description or redundant causal account independently selects C. A and B are similar limited-change distractors; their similarity is not evidence that C must be true."
+      },
+      "observations": []
+    },
+    {
+      "asset_id": "a-000507-reading-001",
+      "input_revision": 2,
+      "input_content_sha256": "472025884fde443908225f03eb2ce92dfe7e1d6cdaae5a19a02bf6059909fbce",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "The director explicitly writes “开放时间是根本问题.” 根本问题 identifies a fundamental issue, matching a concern with the foundations of the service arrangements. Neither 次要问题 nor 局部细节 captures that judgment."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "“周六上午开会讨论” explicitly states Saturday morning."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "“借书证的样本放在门边桌上” explicitly places the sample cards on the table by the door."
+        }
+      ],
+      "ambiguities": [],
+      "ambiguity_assessment": "Each full-text question has one supported best answer; no alternative option is equally supported.",
+      "target_meaning_dependence": {
+        "question_id": "q1",
+        "target": "根本",
+        "depends_on_target_meaning": true,
+        "masked_target_unique_key": false,
+        "reasoning": "If 根本 is masked in “开放时间是…问题,” receiving several feedback forms about hours and scheduling a discussion do not uniquely establish that the hours concern the foundations of the service. Hours can be consequential in a library, but world knowledge about that importance does not prove the director’s classification. Secondary or local concerns can also be discussed at meetings. The two downplaying distractors may make C appear salient without supplying passage evidence."
+      },
+      "observations": []
+    },
+    {
+      "asset_id": "a-000507-reading-002",
+      "input_revision": 2,
+      "input_content_sha256": "05defd220a16fa74c42fdd24f49d73b56a81d96ee635732c5e2482777ce91ed8",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "“供电安排需要根本的改变” asks for fundamental change to the power-supply arrangements. Redesigning their basic method matches this request. A and C both preserve the basic method and limit change to details or outward form, so they conflict with its scope."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "“技术员星期二下午带资料来” explicitly says the technician will bring materials. Drawings are mentioned as the place beside which the manager writes, not what the technician will bring."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "“不用写姓名” explicitly says people need not write their names when commenting."
+        }
+      ],
+      "ambiguities": [],
+      "ambiguity_assessment": "Each full-text question has one supported best answer; no alternative option is equally supported.",
+      "target_meaning_dependence": {
+        "question_id": "q1",
+        "target": "根本",
+        "depends_on_target_meaning": true,
+        "masked_target_unique_key": false,
+        "reasoning": "Masking 根本 leaves the scale of the requested change unspecified. A workshop discussing a power-supply plan, with drawings and a technician’s materials, could consider limited revisions as well as redesign. Those objects do not uniquely imply structural change, and no causal description of a defective basic design is supplied. The repeated “keep the basic way” in A and C can cue an opposition-based guess, but it cannot independently prove B."
+      },
+      "observations": []
+    },
+    {
+      "asset_id": "a-000507-reading-003",
+      "input_revision": 2,
+      "input_content_sha256": "4649378defb77bd09b06fcb6a2bfdbeb65bfe274296157045695a02cdb938946",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "“我的学习习惯需要根本的改变” expresses a wish for fundamental change to study habits. Reworking their basic operation matches that scope. A and B explicitly leave the basic method unchanged and thus do not express the stated wish."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "“我把日期写在左页” explicitly places the date on the left-hand page; the right page is reserved for the teacher’s advice."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "“星期五我把它交给老师” explicitly states that the notebook is handed in on Friday."
+        }
+      ],
+      "ambiguities": [],
+      "ambiguity_assessment": "Each full-text question has one supported best answer; no alternative option is equally supported.",
+      "target_meaning_dependence": {
+        "question_id": "q1",
+        "target": "根本",
+        "depends_on_target_meaning": true,
+        "masked_target_unique_key": false,
+        "reasoning": "If 根本 is masked, organizing a study record, writing dates on the left, leaving the right page for advice, and using a green notebook do not uniquely establish the desired depth of change in study habits. The record does not describe an old routine, a new routine, or a causal failure that would independently require basic change. Limited detail or presentation changes remain logically possible. The shared “basic method unchanged” structure of A and B may cue C by test strategy but does not prove it."
+      },
+      "observations": []
+    }
+  ]
+}

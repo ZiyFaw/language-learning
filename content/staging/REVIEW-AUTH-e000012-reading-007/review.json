@@ -1,0 +1,218 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-007",
+  "reviewer_identity": "/root/review_auth_e000012_reading_007",
+  "review_type": "independent_linguistic_model_review",
+  "reviewed_at": "2026-11-04T14:08:46Z",
+  "phase": "B",
+  "decision": "changes_required",
+  "phase_A": {
+    "path": "staging/REVIEW-AUTH-e000012-reading-007/answers_A.json",
+    "sha256": "1ae64541f9b278be53d35219d649ad594fd25d7784f8e1a6b56af13554a1087b",
+    "preserved_unchanged": true,
+    "blind_input_sha256": "118a9ea443c073fbaba64444d4aa80244833b612a9352a6d0a6a24c209bc8e63",
+    "all_nine_answers_match": true
+  },
+  "hash_convention": "tools/validate.py:content_hash: remove top-level status and review_refs, then SHA-256 of UTF-8 JSON with ensure_ascii=False, sort_keys=True and separators=(',', ':'). Each computed hash matches its Phase A input_content_sha256.",
+  "scope": {
+    "asset_ids": ["a-000012-reading-007", "a-000012-reading-008", "a-000012-reading-009"],
+    "entry_ids": ["e000012"],
+    "sense_ids": ["s000006"],
+    "pattern_ids": ["p000009", "p000010"],
+    "all_Chinese_and_English_question_fields_reviewed": true,
+    "all_passage_and_field_tokens_reviewed_in_context": true,
+    "pre_answer_help_reviewed": [
+      "instructions and scenarios in both languages",
+      "Chinese and English prompts/options",
+      "payload.author_support_glosses and named_entities",
+      "passage tokens and glossed_exceptions",
+      "field_annotations including their tokens and glossed_exceptions",
+      "grammar_prerequisites and grammar_exceptions",
+      "grammar_scaffold_visibility and passage_translation_visibility"
+    ],
+    "editorial_metadata_not_assumed_learner_visible": [
+      "annotation_overrides reasons/review references",
+      "difficulty diagnostic assumptions",
+      "post-answer explanations, evidence, and passage translations"
+    ]
+  },
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "revision": 1,
+      "content_sha256": "b41e0d5bc77cbf784a00b9a74640fa2c214ed86d41da67af2277ee03ece16cd0",
+      "reviewer_identity": "/root/review_auth_e000012_reading_007",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:08:46Z",
+      "decision": "changes_required",
+      "answer_comparison": [
+        {"question_id": "q1", "blind_answer": "B", "key": "B", "agreement": true},
+        {"question_id": "q2", "blind_answer": "C", "key": "C", "agreement": true},
+        {"question_id": "q3", "blind_answer": "A", "key": "A", "agreement": true}
+      ],
+      "assessment": {
+        "Chinese_and_English": "All nine option texts, all prompts and explanations have a consistent intended answer. 箱子 may mean a case; the author explicitly contextualizes it as a suitcase, which is reasonable at a wharf. Ferry is a slightly narrower scene choice than 码头, but not an answer conflict. 箱子跟着星星走 is comprehensible diagram shorthand, though a luggage-routing context would make the person/case separation more natural.",
+        "target_sense_and_pattern": "Bare 人 in 人跟着月亮走 is a free noun with generic human reference, consistent with s000006 and p000009. Token t15 is correctly bound to e000012 without a target translation in its gloss.",
+        "evidence": "All three evidence_quote strings occur exactly once, and every supplied UTF-16 evidence_span extracts its quote exactly. q1 supports the intended route mapping; q2/q3 support their direct details. Explanations agree with the intended keys.",
+        "target_masking": "After replacing 人 with an opaque placeholder and retaining every legitimate pre-answer scaffold, q1 can still be solved by structural role matching: the first route is moon, the suitcase route is star, and Xiaolin/suitcase are the only participants to assign. Options A and C each introduce the unassigned sun. B is the only pair using the two stated route assignments. The claim that q1 tests the lexical meaning of 人 is therefore not secure.",
+        "help_leakage": "No author glossary directly glosses 人. Generic grammar notes avoid instantiating the correct route, and the full translation is marked post_answer_only. The route shortcut arises from the prose/options themselves, rather than an explicit target translation in the help.",
+        "distractors": "q1 has a structural shortcut. q2 offers plausible alternate motivations for a photograph. q3's head/restaurant locations are weak but are usable easy detail controls; they should not be counted as target mastery evidence.",
+        "difficulty_and_grammar": "74 Han characters fit the scaffolded reading length. The reported familiar ratio is a reference profile only. Most supporting words have explicit contextual author glosses; the automatic longest-match output nevertheless contradicts those glosses in two places. Progressive 在 and the causative 让 construction require additional generic support."
+      },
+      "findings": [
+        {
+          "id": "B-R007-01",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "contextual_annotation",
+          "cause": "annotation_generated",
+          "evidence": "tokens[a-000012-reading-007-t4], UTF-16 [5,7): 一张 => one card; matching glossed_exceptions entry. The passage has 一张图, while author_support_glosses separately supplies 一=one and 张=counting word for flat sheets.",
+          "finding": "一张 is a numeral/classifier phrase modifying 图, not a card noun. The generated support teaches a false meaning.",
+          "repair": "Add a contextual segmentation override for this occurrence to 一 + 张, retaining their numeral and flat-object classifier support; alternatively supply the correct composed gloss one + classifier for flat objects. Regenerate token offsets, glossed_exceptions and support metadata. Do not change the natural original Chinese to fit one card."
+        },
+        {
+          "id": "B-R007-02",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "contextual_annotation",
+          "cause": "annotation_generated",
+          "evidence": "tokens[a-000012-reading-007-t43], UTF-16 [65,67): 很大 => loud, describing a sound; repeated in passage glossed_exceptions. Context: 入口风很大. Author gloss 大=strong; large.",
+          "finding": "风很大 describes strong wind. The sound-specific gloss changes the causal information needed for q2.",
+          "repair": "Split 很 + 大 with the contextual strong-wind interpretation for 大, or override the compound gloss to strong, describing wind. Remove the loud/sound exception and regenerate the affected annotations."
+        },
+        {
+          "id": "B-R007-03",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "target_dependence",
+          "cause": "original_prose_and_question_design",
+          "evidence": "payload.questions[0]: only two route clauses, 人...月亮 and 箱子...星星; options A sun/star, B moon/star, C moon/sun. Target-masked text: [opaque]跟着月亮走，箱子跟着星星走。",
+          "finding": "B is obtainable by assigning the only remaining participant to the only remaining stated route without knowing the lexical category named by 人.",
+          "repair": "Redesign the diagram with at least one additional explicitly scaffolded category/route and plausible alternatives such that, after masking 人 throughout the passage and permitted help, Xiaolin could follow at least two different stated routes. Retain a human-category inference to select the answer; recheck the full bilingual question and help set after rewriting. Merely changing the target_dependent flag would leave this asset without a target-dependent question."
+        },
+        {
+          "id": "B-R007-04",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "grammar_scaffold",
+          "cause": "original_support_declaration",
+          "evidence": "Text 纸图总在晃 uses progressive 在; q2 C 风让纸图晃 uses 让 + affected noun + verb. grammar_prerequisites includes g-location-zai (foundation definition: 在 location), and grammar_exceptions has neither construction. author_support_glosses 在=at; in; on and 让=let; make are word glosses.",
+          "finding": "The beginner receives no accurate construction help for progressive 在, which is not locative 在, or the causative clause in an answer option.",
+          "repair": "Declare generic grammar_exceptions for 在 + action as an action in progress and A让B + action as A causing B to act/change. Supply neutral explanations before practice, without instantiating the wind/diagram answer. Contextually distinguish progressive 在 from locative uses in annotations/help."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "revision": 1,
+      "content_sha256": "d975beef5cd2382a9b57c13551911f1129d9d6786cba032d638d00d2a69031bc",
+      "reviewer_identity": "/root/review_auth_e000012_reading_007",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:08:46Z",
+      "decision": "changes_required",
+      "answer_comparison": [
+        {"question_id": "q1", "blind_answer": "C", "key": "C", "agreement": true},
+        {"question_id": "q2", "blind_answer": "A", "key": "A", "agreement": true},
+        {"question_id": "q3", "blind_answer": "A", "key": "A", "agreement": true}
+      ],
+      "assessment": {
+        "Chinese_and_English": "All prompts, nine options and three explanations align. The comparison naturally continues the three depicted people as its subject; 同一排 helps discourage a stacked-group interpretation. C is the best of the supplied changes, even though making people smaller is another reasonable change outside this option set. No drawing is supplied, so the inference uses typical real-world proportions rather than a measured scale. The post-answer English indefinite a younger brother is slightly awkward but does not change the meaning.",
+        "target_sense_and_pattern": "The override 三 + 个 + 人 correctly preserves literal counted people, not lexical 个人 or alone. Both p000009 and p000010 apply. Generic classifier help does not translate the noun.",
+        "evidence": "All three quotations are unique exact substrings, and their UTF-16 spans are exact. q1's full relative-size sentence supports the comparison. q2's quote supports the photograph's reference purpose; q3 directly states the wall location.",
+        "target_masking": "With 人 masked, the text says three unknown entities are taller than a bus, while trees are somewhat taller than the bus. Without knowing those unknown entities are people, the drawing's unrealistic relation is no longer established; unknown entities could be taller things. The photo purpose and tree comparison alone do not uniquely establish which correction is needed. This is an acceptable target-linked inference, with ordinary people/bus height knowledge as a contextual assumption.",
+        "help_leakage": "No displayed target gloss or instantiated answer paraphrase was found. The grammar note literally distinguishing a counted noun from alone is generic. The annotation_overrides reason contains humans and must remain editorial metadata; exposing that reason before answers would defeat the target test. Explanation-only vocabulary such as 不合常理 and 正常 is generic in the global author glossary and should be served only where needed, not turned into a pre-answer explanation.",
+        "distractors": "q1 contrasts changes to the bus and tree and has a coherent best answer. q2's book-counting choice is weak; q3 behind the door could also be a wall location physically, but the text supports only the stated general wall answer. These are easy details, not evidence of target knowledge.",
+        "difficulty_and_grammar": "74 Han characters fit the length requirement. The comparison, omitted continued subject, numeral/classifier, 把, degree 得, action ordering and recipient constructions are explicitly covered by prerequisites or generic exceptions. The breadth of support makes scaffolded beginner a serving condition, not an assertion of independent beginner mastery."
+      },
+      "findings": [
+        {
+          "id": "B-R008-01",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "contextual_annotation",
+          "cause": "annotation_generated",
+          "evidence": "tokens[a-000012-reading-008-t45], UTF-16 [58,60): 一张 => one card; repeated in passage glossed_exceptions. Context: 一张街景照片. The author provides 张=counting word for flat sheets.",
+          "finding": "The phrase counts a photograph and does not introduce a card.",
+          "repair": "Override to 一 + 张 and correctly support the numeral and classifier, or use a composed numeral/classifier gloss that does not invent a noun. Regenerate the matching glossed_exceptions and annotation/support metadata. Preserve the original Chinese."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "revision": 1,
+      "content_sha256": "6afce9c648d2dcef4bd86052aa7365c66bc2eeed381bfa91b2ec9e55f9256325",
+      "reviewer_identity": "/root/review_auth_e000012_reading_007",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:08:46Z",
+      "decision": "changes_required",
+      "answer_comparison": [
+        {"question_id": "q1", "blind_answer": "A", "key": "A", "agreement": true},
+        {"question_id": "q2", "blind_answer": "C", "key": "C", "agreement": true},
+        {"question_id": "q3", "blind_answer": "B", "key": "B", "agreement": true}
+      ],
+      "assessment": {
+        "Chinese_and_English": "The q1 inference and q2/q3 correct answers align in both languages. Other visitors is a reasonable contextual narrowing of people, rather than the literal full meaning of 有人. A static sign announcing current path occupancy feels constructed but is understandable. 纸牌 is contextualized as a paper sign, not playing cards. q3 A has a near/short mismatch that requires repair.",
+        "target_sense_and_pattern": "The 有 + 人 override correctly analyzes existential 有 followed by the free person/people noun, matching p000009. It does not replace 人 with an indivisible someone gloss before assessment.",
+        "evidence": "All three quotes are unique and every evidence_span extracts the quote exactly. q1's quote supplies people on the west path; the inference also needs the earlier only-mountains-and-clouds goal. That earlier context is present, so the explanation is supported even though the single evidence_quote is not an exhaustive proof. q2/q3 quotations directly support their answers.",
+        "target_masking": "With 人 opaque throughout legitimate help, the sign only reports an unidentified thing on the western path. The scenic goal alone does not establish whether people or trees are the obstacle; knowing the noun identifies the supported concern. q1 remains a defensible target-dependent inference. q2/q3 are explicitly marked independent details.",
+        "help_leakage": "No direct 人 translation appears in author support, token glosses or generic grammar help. The full translation is post_answer_only. The editorial override reason includes free noun 人 rather than a served target gloss and must remain editorial. The alternative 游客 is scaffolded as visitor/tourist within an option; it does not itself establish what the sign says.",
+        "distractors": "q1 alternatives are coherent landscape-photo concerns; wanting clouds weakens but does not logically eliminate concern about an obscured summit. q2 has parallel scene-content alternatives. q3 options are easy factual contrasts. None creates a second supported key.",
+        "difficulty_and_grammar": "68 Han characters fit the length requirement. Restriction, existential location, 着/完, non-immediate negation, first-action ordering, sitting down and 来得及 receive generic support. The result complement 到 in q2's prompt is not accounted for by the supplied motion gloss, and the completed-action 了 in q3 C should have its foundation grammar requirement declared."
+      },
+      "findings": [
+        {
+          "id": "B-R009-01",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "contextual_annotation",
+          "cause": "annotation_generated",
+          "evidence": "tokens[a-000012-reading-009-t11], UTF-16 [14,16), and field_annotations[11].tokens[a-000012-reading-009-field11-t3], UTF-16 [3,5): 一张 => one card. Contexts: 拍一张...照片 and 想要一张...照片. Both passage and field glossed_exceptions repeat it.",
+          "finding": "These are numeral/classifier phrases counting photographs, not card nouns. The second error is in the post-answer explanation but still affects the full record.",
+          "repair": "Override each realized 一张 to 一 + 张 with numeral/classifier support, or correct both composed glosses. Regenerate all matching passage/field glossed_exceptions and related metadata without changing the original Chinese."
+        },
+        {
+          "id": "B-R009-02",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "contextual_segmentation_and_gloss",
+          "cause": "annotation_generated",
+          "evidence": "field_annotations[1], path payload.scenario.zh, text 选择拍山景的小路: field1-t3 山 at [3,4), field1-t4 景 at [4,5) => surname Jing. field glossed_exceptions repeats the surname gloss.",
+          "finding": "景 is the scenery element of 山景, not a person's surname. This corrupts the learner-visible scenario help.",
+          "repair": "Prefer a contextual 山景 token glossed mountain scenery, with an override if needed; alternatively retain the split and gloss 景 as scenery here. Replace the surname exception and regenerate field offsets/support metadata. Add the appropriate contextual author support so fallback lookup cannot restore the surname."
+        },
+        {
+          "id": "B-R009-03",
+          "severity": "minor",
+          "blocks_acceptance": true,
+          "category": "bilingual_equivalence",
+          "cause": "original_question_prose",
+          "evidence": "payload.questions[2].options[0].text: zh 每条路都很近。 / en Every route is very short.",
+          "finding": "近 expresses nearness to a reference point, whereas the English describes each route's length. The Chinese also lacks a clear object or destination for near.",
+          "repair": "For the intended English route-length distractor, revise the Chinese to 每条路都很短。 Update the contextual support for 短, then regenerate that field's annotations and metadata. Keep the unchanged correct key B."
+        },
+        {
+          "id": "B-R009-04",
+          "severity": "major",
+          "blocks_acceptance": true,
+          "category": "contextual_support_and_grammar",
+          "cause": "original_support_declaration",
+          "evidence": "payload.questions[1].prompt.zh 小月最想拍到什么？; field7-t5 到, UTF-16 [5,6), entry e000029. author_support_glosses 到=to; arrive at. No grammar_exception covers verb + 到. payload.questions[2].options[2] 她已经拍完了。 uses completed-action 了, but grammar_prerequisites omits g-aspect-le.",
+          "finding": "The motion-oriented 到 gloss does not explain the result complement in 拍到, and completed-action 了 has no declared grammatical prerequisite or exception. Frequency or foundation membership cannot supply presumed knowledge.",
+          "repair": "Add contextual 拍到 support such as capture in a photo and a generic verb + 到 result-complement exception indicating successful attainment of an action's result, or simplify the prompt to the already supported 拍. Declare g-aspect-le with the completed-action interpretation for the distractor, or supply an explicit equivalent exception. Keep all help generic and avoid translating the target or identifying the key."
+        }
+      ]
+    }
+  ],
+  "cross_asset_review": {
+    "family_diversity": "The three records use distinct contexts and operations: route/category mapping, relative-size correction in a drawing, and avoiding people in landscape photography. They are not translations or paraphrases of one passage. Two involve route decisions and all mention photographs, but their causal structures differ sufficiently for separate families. No hidden or held-out material was read.",
+    "answer_pattern": "q1 keys B/C/A are balanced. Overall keys B,C,A,C,A,A,A,C,B do not expose a simple fixed answer-position rule. Six direct details should not be credited as lexical-target mastery evidence.",
+    "source_scope": "The frozen CEDICT row supports only the person/people lexical sense and its listed classifier information. It does not endorse the generated scenarios, relative-size world knowledge, tourist interpretation, English translations or grammar notes.",
+    "mechanical_limits": "All supplied evidence spans and contiguous token offsets were independently checked and are exact. Mechanical success does not resolve contextual gloss errors, omitted grammar support or the route-question shortcut.",
+    "repair_boundary": "Most concrete gloss defects were introduced by annotation lookup/longest matching, while the routing shortcut, near/short mismatch and support declarations arise in original authoring. Revisions should repair the responsible layer and undergo fresh exact-content review. No canonical files were edited."
+  },
+  "qualification_and_release": {
+    "human_approval_claimed": false,
+    "audio_review_claimed": false,
+    "publication_approval_claimed": false,
+    "decision_scope": "Independent linguistic model review of the three exact supplied draft records only; unresolved listed defects block draft acceptance."
+  }
+}

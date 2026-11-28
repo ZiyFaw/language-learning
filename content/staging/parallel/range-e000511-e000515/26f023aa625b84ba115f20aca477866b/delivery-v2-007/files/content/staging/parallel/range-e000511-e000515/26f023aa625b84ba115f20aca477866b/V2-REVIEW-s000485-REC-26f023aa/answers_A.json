@@ -1,0 +1,187 @@
+{
+  "job_id": "V2-REVIEW-s000485-REC-26f023aa",
+  "worker_identity": "26f023aa-v2-review-s485-rec-sol-high",
+  "phase": "A",
+  "blind_input_sha256": "7e946d965ad7b9ad87ba0fca00206a2765321a0c5dc55cc901af0feba74741cf",
+  "assignment_sha256": "9f13390b07aae8367e5eb2c42598f373a082740fd9f80c6aba4e090e3624dfa7",
+  "assets": [
+    {
+      "asset_id": "a-000511-listening-001",
+      "input_revision": 1,
+      "input_content_sha256": "634b707158c48ddd9c4a3ce125fc0bb522d156c72f2734c7435d4e0b04dad1bf",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The visitor explicitly says 我今天来还书: they have come to return a book."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "The visitor says 外面下雨，我的伞太小了 immediately before the worker says 你先别出去; the stated rain and small umbrella explain the temporary wait while a bag is supplied."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "The worker explicitly says 袋子不用还, so the bag need not be returned."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-L001-narrative-referent",
+          "severity": "major",
+          "category": "narrative_coherence",
+          "affected_question_ids": [
+            "q1",
+            "q2"
+          ],
+          "evidence": "我今天来还书 → 我给你一个袋子 → 谢谢。我放进去，路上就不会湿了。",
+          "reasoning": "The only salient portable object is the book that the visitor has come to return. The later omitted object of 放进去 and implied subject of 不会湿了 suggest a book being protected on the journey home, although that book is being returned to the library. Other belongings could resolve the sequence, but none is introduced. The answers remain clear despite this unsupported transition.",
+          "suggested_action": "Make explicit what the visitor will take home and protect, or change the initial transaction so that carrying the book away is coherent."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000511-listening-002",
+      "input_revision": 1,
+      "input_content_sha256": "1bf0414cbf350f549450a4352f6629a1a9a4e21159481a6a7c504b6a7b13f606",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "The customer rejects the notebook and says 我买的是一本书, identifying the purchase as a book."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "钱昨天已经付了 explicitly states that payment was completed yesterday."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "The assistant says 你的在门边的纸袋里, locating the purchase in a paper bag by the door."
+        }
+      ],
+      "concerns": []
+    },
+    {
+      "asset_id": "a-000511-listening-003",
+      "input_revision": 1,
+      "input_content_sha256": "a798ab20a76f6306cb6739a2bf803670712011b514c99cdc98dc0cb32311a1bb",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "我想看书 explicitly identifies the intended reading material as a book."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "窗边现在还亮，我先坐那里 gives the remaining light by the window as the reason for sitting there first."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "The housemate says 我去拿小灯, so they will fetch a small lamp."
+        }
+      ],
+      "concerns": []
+    },
+    {
+      "asset_id": "a-000511-reading-001",
+      "input_revision": 1,
+      "input_content_sha256": "b76ca87c2d2643ddabd6b82d63ce0b8aecae6248258e21db026dc6fcadf13f9f",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "桌上有两本书 explicitly identifies the two objects on the table as books."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "我只带薄的，因为包里还要放水和饭 directly explains that the bag must also accommodate water and food."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "明天我要坐六个小时的火车 states that the train ride lasts six hours."
+        }
+      ],
+      "concerns": []
+    },
+    {
+      "asset_id": "a-000511-reading-002",
+      "input_revision": 1,
+      "input_content_sha256": "322cd5d29672a6f7b85779ff8b8467b1701dd993359a839ca35835f6a5e3a95e",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "邻居送来的书都放在这里 identifies the donated objects as books."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "做饭的放左边 places the books about cooking on the left; 养花的放右边 contrasts the gardening books on the right."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "新来的人可以按牌子找，不用一本一本地翻 explains that the signs help newcomers find the books they want."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-R002-en-q2-referent",
+          "severity": "minor",
+          "category": "bilingual_equivalence",
+          "affected_question_ids": [
+            "q2"
+          ],
+          "evidence": "English q2: Where are the cooking items placed? Chinese q2: 做饭的放在哪里？ Passage: 邻居送来的书…做饭的放左边，养花的放右边。",
+          "reasoning": "In the Chinese passage, 做饭的 is an elliptical reference to books about cooking. English cooking items ordinarily suggests ingredients or utensils, rather than cookbooks. This changes the implied referent, although left remains the unique supported answer.",
+          "suggested_action": "Use Where are the books about cooking placed? or Where are the cookbooks placed? in English."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000511-reading-003",
+      "input_revision": 1,
+      "input_content_sha256": "9359d40f367662d6de8148ec6b666fbd5e2a0c9749101301f57fbeadf9a9c51e",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "A",
+          "reasoning": "妈妈周末带我去给外公买书 directly says that Mom buys a book for Grandpa."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "外公喜欢花，可是眼睛不太好 precedes the choice of 字大的那本, making poor eyesight the reason for selecting large print."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "周日一起送到他家 explicitly gives Sunday as the delivery day."
+        }
+      ],
+      "concerns": []
+    }
+  ],
+  "family_observations": {
+    "answerability": "All eighteen questions have one clear best answer from the supplied passages; no answer key was inspected.",
+    "diversity": "The six passages use distinct situations: returning a library book, collecting a purchase, planning around a power outage, packing for a train trip, sorting shared books, and choosing an accessible gift. Each q1 directly tests the book referent; q2 and q3 primarily test surrounding details.",
+    "support_review_limit": "The blind packet does not expose full author support glosses or grammar exceptions. Scaffolding, contextual segmentation, and support coverage await a separately authorized Phase B."
+  },
+  "provenance": {
+    "content_inputs_read": [
+      "/workspace/mandarin-e000511-e000515-v2-work/content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/assignment.json",
+      "/workspace/mandarin-e000511-e000515-v2-work/content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/inputs.json"
+    ],
+    "source_assets_read": false,
+    "answer_keys_read": false,
+    "author_jobs_read": false,
+    "approval_claim": false
+  }
+}

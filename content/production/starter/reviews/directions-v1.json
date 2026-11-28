@@ -1,0 +1,86 @@
+{
+  "scope": "starter_bilingual_directions_only",
+  "independent": true,
+  "reviewer_identity": "/root/review_starter_directions",
+  "requested_model": "inherited route (not exposed)",
+  "actual_model": null,
+  "reasoning_effort": "high",
+  "actual_reasoning_effort": null,
+  "reviewed_at": "2026-11-06T05:59:46.974444+00:00",
+  "review_type": "independent_model_review",
+  "base_commit": "8817996795452ceff95ad17c5be56f6708c402ff",
+  "reviewed_inputs": {
+    "content/production/starter/receptive-directions-v1.json": "f9b1711e8b7bb06b8f57b1d3ac41a4249348e97be1e464e258eaf3c1779368f7",
+    "content/production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "content/production/starter/directions.py": "9dc73dec869b65b77b430cd05dca9826bce108e107cb2f973600da6fb3d3b093",
+    "content/production/starter/profile.json": "65f29159fa96370e151f033194f1ca0017e1e2580e05ec3d0addaf50d7259fd6",
+    "content/production/starter/templates.json": "7cf1f7d3dd11d26f87c79b7a3a5828efe934914434dacc31d566b530f0ba3cea",
+    "content/production/starter/asset.schema.json": "55f97db1e558a41d9f75d9e7b3bd2a1b8a1f1f223f83ef06bd18ae8928d55c55",
+    "content/production/starter/starter.py": "a8ca6f06de99f18f3d07f33a90a19bf4fa2a60d65d5dc6522469bd01be1e9dfb",
+    "content/production/starter/verify_release.py": "e647c45de88d8d512a6cc283d52085774acf1c50dd2be54fd6be5fe7fde10cde",
+    "content/production/starter/test_directions.py": "f66f3c4dbd07c6dda0e13225c682a5a0a2dc714170d351d7ff8f2f23cdc9b0f2",
+    "content/production/starter/test_starter.py": "f6f6047b1f361430b2b0f3a1aed4a9229b931ee04506dfe3d2fe1280cadafd17",
+    "content/production/starter/migration-v2.json": "0b34342ce9f278aa216cd502ee5692643b06c547596003a318d185aa1c823a38",
+    "content/production/starter/verify_objective_migration.py": "4e56ebd547bf1e87c89d316855eb77a21b0b52884e56ad3f235432eb843cd2c7",
+    "content/production/starter/README.md": "d89a771465b141f71f9f79789286e23a86440c5b427ba8b54807c258c8273c57"
+  },
+  "review_method": "Fresh independent assessment of both exact bilingual direction components, their explicit reuse boundaries, and their connection to the starter profile/template/schema/validator. The reviewer did not author or repair the components or implementation.",
+  "decisions": [
+    {
+      "component_id": "starter-listening-one-question-001",
+      "revision": 1,
+      "content_sha256": "3e82d03b9e941c089f44889ed76a9f23d197c0306ce6a3fe32f551dc77d277a9",
+      "decision": "approved_for_starter_reuse",
+      "blocking_findings": [],
+      "assessment": {
+        "mandarin_naturalness": "听录音 is a natural instruction to listen to recorded material; 回答这个问题 is grammatical, concise and natural with the single question visible in the exercise.",
+        "bilingual_equivalence": "Listen to the recording accurately conveys 听录音. Answer the question and 回答这个问题 are equivalent task instructions here: the English definite singular and Chinese demonstrative singular select the same question.",
+        "question_and_option_counts": "这个问题 is singular, and the English question is singular. A/B/C are three alternative answers to that one question, not three questions. Answer is compatible with choosing one listed answer; the visible options supply the response format.",
+        "modality_fit": "Refers to recorded listening material, appropriate to the listening script workflow; audio production remains separately gated.",
+        "reuse_boundary": "Bound to this modality, exactly one A/B/C question, and verbatim text. The component explicitly requires asset-context review and withholds asset-content approval and mastery. No extension to three-question exercises or other modalities is approved."
+      }
+    },
+    {
+      "component_id": "starter-reading-one-question-001",
+      "revision": 1,
+      "content_sha256": "b0a4d1147734d4785f47901c4db877118c9bfb8441cd7dd7eb10573745f7c36b",
+      "decision": "approved_for_starter_reuse",
+      "blocking_findings": [],
+      "assessment": {
+        "mandarin_naturalness": "读短文 is a natural, concise instruction for a short reading passage; 回答这个问题 naturally refers to its single visible comprehension question.",
+        "bilingual_equivalence": "Read the passage accurately conveys 读短文 for this 50–70 Han short-passage profile. Answer the question and 回答这个问题 select the same single question; omission of explicit short in English does not alter the task.",
+        "question_and_option_counts": "这个问题 is singular, and the English question is singular. A/B/C are three alternative answers to that one question, not three questions. Answer is compatible with choosing one listed answer; the visible options supply the response format.",
+        "modality_fit": "Refers to reading a short passage, appropriate to the reading asset rather than requiring audio.",
+        "reuse_boundary": "Bound to this modality, exactly one A/B/C question, and verbatim text. The component explicitly requires asset-context review and withholds asset-content approval and mastery. No extension to three-question exercises or other modalities is approved."
+      }
+    }
+  ],
+  "comparison_with_old_component": {
+    "listening": "The old full-bank component explicitly says three questions in both languages. The new starter component correctly refers to the single question required by this profile.",
+    "reading": "The old English directions use plural answers and the old component explicitly restricts reuse to a three-question format. The new starter directions fit one question without changing the original component or inheriting its approval.",
+    "approval_provenance": "These decisions derive from this fresh review, not from source_review fields or reviewers recorded in the full-bank component."
+  },
+  "implementation_observations": {
+    "scope": "Supporting consistency and preservation checks; not an approval of every release behavior or any lesson content.",
+    "blocking_findings": [],
+    "checks_completed": [
+      "Profile selects the two new starter component IDs, requires one receptive question, and names starter-five-v2; templates reproduce both direction values exactly.",
+      "The starter schema is valid Draft 2020-12 JSON Schema, requires profile mandarin-starter-1.0.1, and limits each receptive asset to one question with three A/B/C options. starter.validate_bundle additionally enforces A/B/C ordering and exact reviewed instructions.",
+      "directions.load binds approvals to component ID, revision and canonical content hash, rejects author self-review and the old three-question boundary, and requires an independent high-reasoning report.",
+      "All ten migration preserved-input hashes equal both current files and bytes at the immutable base commit. The archived v1 release manifest is byte-identical to that commit.",
+      "objective_hash, check_objective, inputs and pool function ASTs are unchanged from the base. The migration checker accepts all five files in /workspace/pr67-objectives at the recorded byte hashes while retaining their existing objective screens; this is compatibility evidence, not new lexical approval.",
+      "The new execution/delivery release is v2 while allocation/claim release remains v1. README requires fresh author jobs for starter-five-v2 and preserves old objective files, author/reviewer packets and consumed jobs.",
+      "git diff --check passes.",
+      "The focused independent run passed five existing regressions: correct single-question assembly, both old full-bank directions rejected with valid annotations, English/Chinese count mismatch rejected, old template job rejected, and allocation/legacy component preservation.",
+      "directions.load accepts this exact report. Isolated temporary-file probes reject a changed and rehashed component with stale approval, author self-review, and a three-question component. No authored implementation files were changed."
+    ],
+    "release_finalization_pending": "The author must add this report to release.json input_hashes, refresh changed release input hashes, and run release verification plus the full regression suite before declaring the release ready. This report does not grant that readiness."
+  },
+  "limitations": [
+    "Approves only verbatim bilingual directions for the bound modality and one-question A/B/C starter format; context fit must still be reviewed for each asset.",
+    "No lesson, passage, question, answer, annotation, pronunciation, recording, lexical objective, complete sense inventory, human editorial, or publication approval is granted; no mastery evidence is granted.",
+    "Listening is a draft script context with audio_status not_produced. The wording is appropriate for its intended listening modality and does not certify that a recording exists.",
+    "No lesson assets or learner interface were reviewed. The single question must be presented with the exercise so the Chinese demonstrative has an unambiguous referent.",
+    "The actual runtime model and reasoning configuration are not exposed. Model routing was inherited; no model switch or observed runtime setting is claimed."
+  ]
+}

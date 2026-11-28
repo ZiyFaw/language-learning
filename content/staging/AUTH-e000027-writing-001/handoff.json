@@ -1,0 +1,96 @@
+{
+  "job_id": "AUTH-e000027-writing-001",
+  "worker_identity": "/root/auth_e000027_writing_001",
+  "produced_ids": [
+    "a-000027-writing-001",
+    "a-000027-writing-002",
+    "a-000027-writing-003"
+  ],
+  "produced_outputs": {
+    "writing": 3,
+    "questions": 0,
+    "handoff": 1
+  },
+  "output_paths": [
+    "staging/AUTH-e000027-writing-001/assets.jsonl",
+    "staging/AUTH-e000027-writing-001/author-checks.json",
+    "staging/AUTH-e000027-writing-001/handoff.json"
+  ],
+  "output_sha256": {
+    "staging/AUTH-e000027-writing-001/assets.jsonl": "4966616d11c330146e0aaee551a3abbb89de4726660f04bd05f11f548d54e9bb",
+    "staging/AUTH-e000027-writing-001/author-checks.json": "25c33b087610d4dd63a1c816039de2d33dd7b4302ec345fa755322b25d319eae"
+  },
+  "hash_scope": "Handoff itself excluded to avoid a self-referential digest.",
+  "scenarios": [
+    {
+      "asset_id": "a-000027-writing-001",
+      "content_family_id": "f-000027-writing-001",
+      "scenario": "Shared garden watering plan sent to a gardener with a separate role.",
+      "causal_structure": "Choose timing using heat and shared availability.",
+      "assessed_patterns": [
+        "p000015"
+      ],
+      "group_reference": "Speaker and neighbor; the gardener is separately assigned other work.",
+      "cross_modal_overlap_status": "Coordinator comparison pending; distinctness not inferred solely from separate IDs."
+    },
+    {
+      "asset_id": "a-000027-writing-002",
+      "content_family_id": "f-000027-writing-002",
+      "scenario": "A learner absent from earlier park photos asks an outside photographer for a photo including learner and two friends.",
+      "causal_structure": "Justify a request through the speaker's absence and wish for group inclusion.",
+      "assessed_patterns": [
+        "p000016"
+      ],
+      "group_reference": "Speaker and two friends; photographer does not appear in the group photo.",
+      "cross_modal_overlap_status": "Coordinator comparison pending; distinctness not inferred solely from separate IDs."
+    },
+    {
+      "asset_id": "a-000027-writing-003",
+      "content_family_id": "f-000027-writing-003",
+      "scenario": "A reading-project group proposes where the library should display its poster.",
+      "causal_structure": "Justify display placement through reader visibility and foot traffic.",
+      "assessed_patterns": [
+        "p000017"
+      ],
+      "group_reference": "Speaker and two classmates own the project poster; librarian is not in that group.",
+      "cross_modal_overlap_status": "Coordinator comparison pending; distinctness not inferred solely from separate IDs."
+    }
+  ],
+  "source_scope": "Pinned dictionary evidence supports the frozen lexical meaning only; task situations, references and scaffolds are authored development material.",
+  "scoring_contract": {
+    "dimensions": [
+      "content",
+      "usage"
+    ],
+    "scale": [
+      0,
+      1,
+      2
+    ],
+    "absent_required_reason_content": 0,
+    "thin_stated_reason_content": 1,
+    "unrelated_grammar": "No third scoring dimension."
+  },
+  "checks": {
+    "report": "staging/AUTH-e000027-writing-001/author-checks.json",
+    "failed": 0,
+    "canonical_annotation_run": false,
+    "canonical_validation_run": false,
+    "questions": "Not applicable: no receptive questions."
+  },
+  "review_state": {
+    "mechanical": "pending_coordinator_assembly",
+    "model_review": "pending",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "unresolved_issues": [],
+  "remaining_required_work": [
+    "Coordinator assembles tokens, all Chinese field annotations, support bindings and derived measurements, preserving text.",
+    "Coordinator checks semantic consistency and family overlap against other modalities.",
+    "Coordinator runs canonical validation and gives a fresh reviewer a key-free projection before reference disclosure.",
+    "Model review and human review remain pending."
+  ],
+  "next_step": "Assemble the three semantic writing assets with field-scoped segmentation overrides; validate, then route a key-free task projection for independent review.",
+  "author_state": "Author handoff complete; no further author edits planned."
+}

@@ -1,0 +1,15 @@
+{
+  "job_id": "TOOL-PACKETS-001",
+  "root_inspection": "Blind allowlist, complete answer binding, no source mutation, exclusive packet writes, preserved contextual binding distinctions",
+  "tests": 6,
+  "installed_hashes": {
+    "tools/production_packets.py": "4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+    "tools/test_production_packets.py": "6db5e1b3a6aff863131dacd478f9203645de7c14839d9260076292f6e1777cc2"
+  },
+  "test_path_change": "ROOT=HERE.parent after relocation; original staging tests retained",
+  "limits": [
+    "Writes serialized by coordinator; multi-file writes not crash-atomic",
+    "Packet byte sizes measured, not model-token usage",
+    "Mechanical checks required separately before packet dispatch"
+  ]
+}

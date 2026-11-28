@@ -1,0 +1,111 @@
+{
+  "job_id": "range501v2-e5a16837-lineage-path-proposal",
+  "batch_id": "range501v2-e5a16837-lineage-path-proposal",
+  "role": "revision_lineage_tooling_proposal",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "worker_identity": "/root/v2_lineage_path_proposal",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "/workspace/mandarin-release-v2-ab562058/content/production/parallel/delivery.py": "67844039b9cc862c1d6931f18fb56283b42284c26e65f3874897469d3f275ea8",
+    "/workspace/mandarin-release-v2-ab562058/content/production/parallel/FORMAT.md": "3cae930b751f5bd14cffc481b449bf0cb6592186d018d2e66db4ff4bf2c5f1dc",
+    "/workspace/mandarin-release-v2-ab562058/content/production/parallel/PACKETS.md": "f6db8a1f6c25e9c3f70e5fb64120b6b6612d51136ca48dbc93b988ed1b7e5ad0",
+    "/workspace/mandarin-release-v2-ab562058/content/production/parallel/release.json": "bbc7eeff91d7b1ef91999a2cba285fe637aa93313792fe52039c21202411f23f",
+    "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/delivery-v2-user-stop-s000305/delivery.json": "afca11db594c9aa5cac86fcf659035cbdbc264f8c32f3e329a4f6b89a0e84bd8",
+    "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-speaking-context/assets-annotated.jsonl": "2cf4c5afa688c4356fd2ba32ec507f0bad1da4c108ea4b68384e0de4e68a5276",
+    "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-writing-context/assets-annotated.jsonl": "5059d858e2e54ea0ac4e255676903b9e901464487273780e1a6538c3414e9d2e",
+    "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/validation-user-stop-s000305.json": "806f0f8d80b528052a682e6c7f0662d4fa35c34266209efa4d22f949f1b4049d"
+  },
+  "entry_ids": [
+    "e000502"
+  ],
+  "sense_ids": [
+    "s000305"
+  ],
+  "pronunciation_ids": [
+    "pr000157"
+  ],
+  "pattern_ids": [
+    "p000601",
+    "p000602",
+    "p000603",
+    "p000605",
+    "p000607"
+  ],
+  "allocated_asset_ids": [
+    "a-000502-speaking-001",
+    "a-000502-speaking-002",
+    "a-000502-speaking-003",
+    "a-000502-writing-002",
+    "a-000502-writing-003"
+  ],
+  "required_outputs": [
+    "findings.json",
+    "regression.py",
+    "handoff.json"
+  ],
+  "lexical_packet": {
+    "path": "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/frozen/v2-lex502.json",
+    "sha256": "7cddca5562fc65bef6d8fd6bc076393057b46e2e82278d0af82f1dfb74a442bb"
+  },
+  "evidence_excerpts": [
+    "FORMAT.md: manifest payload paths are repository-relative including content/. Original predecessor assets must be preserved.",
+    "PACKETS.md: paths inside all files remain content-root-relative; package paths add content/.",
+    "delivery.py requires lineage.predecessor_source exact-string equality to manifest lineage file path."
+  ],
+  "allowed_vocabulary_reference": [],
+  "grammar_prerequisites": [],
+  "scaffold_rules": [],
+  "development_examples": [],
+  "owned_paths": [
+    "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lineage-path-proposal/"
+  ],
+  "validation_commands": [
+    "/tmp/mandarin-501-505-venv/bin/python /workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lineage-path-proposal/regression.py"
+  ],
+  "explicit_exclusions": [
+    "No shared tool, contract, asset, historic review, assignment, index, ledger or package mutation.",
+    "No new workers. No linguistic approval or rewrite. No network/ownership mutation."
+  ],
+  "handoff_path": "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-lineage-path-proposal/handoff.json",
+  "unresolved_issue_format": {
+    "id": "string",
+    "severity": "blocking|major|minor",
+    "finding": "string",
+    "next_action": "string"
+  },
+  "task": "First repair round for your three speaking briefs. All3 increment revision1→2 and preserve every learner string, card fact, model, correction, pattern/family, glossary and prior26 valid overrides. Inspect all43 Chinese fields/streams in actual annotated source, including non-flagged bindings. Actual report identifies seven contextual occurrences (14 with duplicate exception rows): 001 opening 请看 as polite请+看, allthree avoidance_redirection.zh 只读 as adverb只+verb读 (not computer read-only), 003 opening 给事实 as 给+事实 (not imperial给事), and 003 opening/common_mistakes[0].mistake 都会 as 都+会 (not metropolis). Add supported field/occurrence-specific boundaries to those actual spans, checking adjacent whole words. No blanket replacements or mirrored evidence overrides. Confirm no other contextual mismatch under full field inspection; log exact any additional finding if unavoidable before completion. No story/assessment rewrite. Bind lineage to exact annotated original source at content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-speaking/assets-annotated.jsonl, file SHA0de220813ab9a26921faaac4ade90b0926268ccdc6803a7b02ff4b84b22c0c94, computed contract content hash perasset, supersedes=ID@1, repair_job_id=range501v2-e5a16837-s000305-speaking-context. Root annotates/checks before fresh actual independent review. Do not modify original bytes, run global tools, self-approve or spawn workers. Return3semantic successors plus actual handoff with allpins/hashchecks and original/new authorship.",
+  "allocation": [
+    {
+      "asset_id": "a-000502-speaking-001",
+      "family_id": "f-000502-speaking-001",
+      "type": "speaking",
+      "situation": "You help a newcomer choose among three subjects and three available teachers; independently describe what to study and whom to learn from, p000601+p000603.",
+      "primary": true
+    },
+    {
+      "asset_id": "a-000502-speaking-002",
+      "family_id": "f-000502-speaking-002",
+      "type": "speaking",
+      "situation": "A housemate asks about three different practical skills and whether you have or can learn each result; p000602+p000605. Separate supplied facts from learner-generated sentences.",
+      "primary": true
+    },
+    {
+      "asset_id": "a-000502-speaking-003",
+      "family_id": "f-000502-speaking-003",
+      "type": "speaking",
+      "situation": "A tutor discusses three fresh learning-progress cards; evaluate pace or quality using 学得很… p000607 without treating it as automatic mastery.",
+      "primary": true
+    }
+  ],
+  "execution_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "created_at": "2026-11-05T07:23:05.620058+00:00",
+  "state": "repair",
+  "attempts": 1,
+  "repair_count": 1,
+  "exact_task": "Inspect the pinned strict lineage path mismatch affecting five current reviewed assets. Determine whether there is any compliant packaging-only repair preserving all historical bytes and exact review/content hashes. If not, independently identify whether this is invalid local lineage or a shared protocol/tool compatibility defect. Produce precise findings with lines, a read-only regression demonstrating actual unchanged validator behavior (may create a disposable /tmp package copy; do not alter source), and a minimal integration-owner proposal without modifying shared code. Explain whether a new revision alone can repair older malformed retained lineage, and whether preserving five affected assets as quarantined evidence while excluding them from the valid current-assets manifest is compliant. Return bounded findings promptly; user requested push and stop after this round."
+}

@@ -1,0 +1,1530 @@
+{
+  "review_id": "REVIEW-LISTEN-001",
+  "reviewer_task": "/root/frequency_research",
+  "review_type": "independent_model_review",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "reviewed_at": "2026-11-04",
+  "input_sha256": "f7411291c6a2c3664d21678cf2c23191bf3b721b601dce35aa512bd875152f36",
+  "input_path": "batches/listening-0001/assets.jsonl",
+  "method": {
+    "full_assets_reviewed": 48,
+    "questions_reviewed": 144,
+    "key_masking": "First asset was initially inspected with key to learn schema; other 47 scripts/questions/options were read with keys/explanations/evidence hidden. English intended answers independently selected then compared; Chinese lender/borrower ambiguity flagged separately.",
+    "independent_masked_assets": 47,
+    "unmasked_schema_inspection_assets": [
+      "a-000001-listening-001"
+    ],
+    "family_screen": "All 48x48 listening-reading character-sequence similarity comparisons; manually inspected top ten pairs and productive scenario/reference summaries. Four strong clusters flagged. Not an exhaustive semantic proof of uniqueness.",
+    "audio": "No audio produced, listened to or measured. Script-level review only.",
+    "difficulty": "Read for plausibility; final lexical annotations pending, so no learner familiarity percentage certified."
+  },
+  "mechanical_checks": {
+    "all_48_have_three_questions": true,
+    "all_144_evidence_quotes_exact": true,
+    "all_duration_estimates_match_Han_count_180_per_minute": true,
+    "duration_seconds_range": [
+      15.33,
+      22.0
+    ],
+    "all_144_English_intended_answers_match_independent_solution": true
+  },
+  "findings": [
+    {
+      "id": "LISTEN-R1",
+      "severity": "major",
+      "affected_asset_ids": [
+        "a-000001-listening-009"
+      ],
+      "question_ids": [
+        "q2"
+      ],
+      "status": "repaired_v2_and_rechecked",
+      "category": "bilingual_equivalence",
+      "explanation": "English asks who lent the bicycle; Chinese 现在用的车是谁借的？ can mean who borrowed it. The borrower is 小方, while keyed lender is 小胡.",
+      "correction": "Use 现在用的车是谁借给小方的？ or 谁把这辆车借给了小方？ and preserve lender answer.",
+      "blocks_assessment_acceptance": false
+    },
+    {
+      "id": "LISTEN-R2",
+      "severity": "major",
+      "affected_asset_ids": [
+        "a-000002-listening-001",
+        "a-000002-listening-002",
+        "a-000002-listening-003",
+        "a-000002-listening-004",
+        "a-000002-listening-005",
+        "a-000002-listening-006",
+        "a-000002-listening-007",
+        "a-000002-listening-008",
+        "a-000002-listening-009",
+        "a-000002-listening-010",
+        "a-000002-listening-011",
+        "a-000002-listening-012"
+      ],
+      "question_ids": [
+        "q1"
+      ],
+      "status": "repaired_v3_and_rechecked",
+      "category": "target_dependence_and_question_diversity",
+      "explanation": "All twelve targeted questions select the second/replying speaker. Direct vocatives and often a redundant first-person response allow the keyed answer without distinguishing 你 from 我. This recurring shortcut weakens the claimed target_dependent=true coverage.",
+      "correction": "Use contrastive speaker/addressee/third-person roles, vary which voice uses the target, and ask about a consequence or competing object/action. Remove redundant restatements that reveal the answer without the assessed pronoun. Re-review target dependence per revised asset.",
+      "blocks_assessment_acceptance": false,
+      "residual_asset_ids": [
+        "a-000002-listening-002",
+        "a-000002-listening-008",
+        "a-000002-listening-012"
+      ],
+      "resolution": "All twelve revision2 pronoun scenarios contrast roles and vary target location. Focused revision3 removes warm-water/charging/reading-purpose qualifiers from three target questions; they now require ownership or assigned-use reference interpretation."
+    },
+    {
+      "id": "LISTEN-R3",
+      "severity": "moderate",
+      "affected_asset_ids": [
+        "a-000003-listening-007",
+        "a-000003-listening-008"
+      ],
+      "question_ids": [
+        "q1"
+      ],
+      "status": "repaired_v2_with_scaffold_note",
+      "category": "explicit_paraphrase_bypass",
+      "explanation": "Broad-period 今天 is followed by an explicit explanation that the change did not occur in one day; q1 then asks whether 今天 denotes more than one day. The explanation supplies the answer without independent interpretation of the target.",
+      "correction": "Keep a natural long-term contrast but remove the explicit sense gloss; ask a contextual implication or classify the current version as scaffolded teaching, not independent assessment.",
+      "blocks_assessment_acceptance": false,
+      "resolution": "008 now uses practice history without explicit sense gloss. Both q1 prompts now ask implications; 007 retains explicit long-term process wording and should be treated as scaffolded broad-period practice pending editorial review."
+    },
+    {
+      "id": "LISTEN-R4",
+      "severity": "moderate",
+      "affected_asset_ids": [
+        "a-000001-listening-001",
+        "a-000001-listening-002",
+        "a-000001-listening-003",
+        "a-000001-listening-004",
+        "a-000001-listening-005",
+        "a-000001-listening-006",
+        "a-000001-listening-007",
+        "a-000001-listening-008",
+        "a-000001-listening-009",
+        "a-000001-listening-010",
+        "a-000001-listening-011",
+        "a-000001-listening-012",
+        "a-000002-listening-001",
+        "a-000002-listening-002",
+        "a-000002-listening-003",
+        "a-000002-listening-004",
+        "a-000002-listening-005",
+        "a-000002-listening-006",
+        "a-000002-listening-007",
+        "a-000002-listening-008",
+        "a-000002-listening-009",
+        "a-000002-listening-010",
+        "a-000002-listening-011",
+        "a-000002-listening-012",
+        "a-000003-listening-001",
+        "a-000003-listening-002",
+        "a-000003-listening-003",
+        "a-000003-listening-004",
+        "a-000003-listening-005",
+        "a-000003-listening-006",
+        "a-000003-listening-007",
+        "a-000003-listening-008",
+        "a-000003-listening-009",
+        "a-000003-listening-010",
+        "a-000003-listening-011",
+        "a-000003-listening-012",
+        "a-000004-listening-001",
+        "a-000004-listening-002",
+        "a-000004-listening-003",
+        "a-000004-listening-004",
+        "a-000004-listening-005",
+        "a-000004-listening-006",
+        "a-000004-listening-007",
+        "a-000004-listening-008",
+        "a-000004-listening-009",
+        "a-000004-listening-010",
+        "a-000004-listening-011",
+        "a-000004-listening-012"
+      ],
+      "question_ids": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "status": "repaired_v2_and_rechecked",
+      "category": "answer_position_pattern",
+      "explanation": "Every three-asset block repeats question keys CAB, ABC, BCA, and each entry repeats the identical pattern. Balanced counts alone do not prevent predictable answer-position cues.",
+      "correction": "Shuffle each question independently with a recorded deterministic seed or application-owned stable permutation; keep option IDs and answer keys aligned and store immutable revision lineage.",
+      "blocks_assessment_acceptance": false
+    },
+    {
+      "id": "LISTEN-R5",
+      "severity": "major",
+      "affected_asset_ids": [
+        "a-000001-listening-004",
+        "a-000001-listening-011",
+        "a-000003-listening-007",
+        "a-000003-listening-008"
+      ],
+      "status": "open_coordinator_family_review",
+      "category": "cross_modal_family_leakage",
+      "explanation": "Concrete shared scenario/assessment arcs have unrelated modality-specific family IDs. A learner may see essentially the same role assignment or narrative arc in another modality.",
+      "related_pairs": [
+        [
+          "a-000001-listening-004",
+          "a-000001-reading-001"
+        ],
+        [
+          "a-000001-listening-011",
+          "a-000001-reading-007"
+        ],
+        [
+          "a-000003-listening-008",
+          "a-000003-reading-008",
+          "a-000003-speaking-004",
+          "a-000003-writing-004"
+        ],
+        [
+          "a-000003-listening-007",
+          "a-000003-reading-007",
+          "a-000003-speaking-005",
+          "a-000003-writing-005"
+        ]
+      ],
+      "correction": "Add shared family IDs or explicit related-family exclusion links. Also inspect umbrella/book-ownership scenarios as candidates; semantic similarity screening is not exhausted by these four clusters.",
+      "blocks_assessment_acceptance": true
+    },
+    {
+      "id": "LISTEN-R6",
+      "severity": "moderate",
+      "affected_asset_ids": [
+        "a-000001-listening-001",
+        "a-000001-listening-002",
+        "a-000001-listening-003",
+        "a-000001-listening-004",
+        "a-000001-listening-005",
+        "a-000001-listening-006",
+        "a-000001-listening-007",
+        "a-000001-listening-008",
+        "a-000001-listening-009",
+        "a-000001-listening-010",
+        "a-000001-listening-011",
+        "a-000001-listening-012",
+        "a-000002-listening-001",
+        "a-000002-listening-002",
+        "a-000002-listening-003",
+        "a-000002-listening-004",
+        "a-000002-listening-005",
+        "a-000002-listening-006",
+        "a-000002-listening-007",
+        "a-000002-listening-008",
+        "a-000002-listening-009",
+        "a-000002-listening-010",
+        "a-000002-listening-011",
+        "a-000002-listening-012",
+        "a-000003-listening-001",
+        "a-000003-listening-002",
+        "a-000003-listening-003",
+        "a-000003-listening-004",
+        "a-000003-listening-005",
+        "a-000003-listening-006",
+        "a-000003-listening-007",
+        "a-000003-listening-008",
+        "a-000003-listening-009",
+        "a-000003-listening-010",
+        "a-000003-listening-011",
+        "a-000003-listening-012",
+        "a-000004-listening-001",
+        "a-000004-listening-002",
+        "a-000004-listening-003",
+        "a-000004-listening-004",
+        "a-000004-listening-005",
+        "a-000004-listening-006",
+        "a-000004-listening-007",
+        "a-000004-listening-008",
+        "a-000004-listening-009",
+        "a-000004-listening-010",
+        "a-000004-listening-011",
+        "a-000004-listening-012"
+      ],
+      "status": "known_pending_integration",
+      "category": "audio_identity_and_difficulty",
+      "explanation": "Pronoun attribution depends on two audibly distinct voices and the supplied first/replying-voice legend. Scripts include names in many but not all turns; no audio has been produced or measured. Supporting vocabulary/grammar scaffolding remains provisional.",
+      "correction": "Ensure module-independent player renders the neutral identity legend, maps turns to distinct voices, and excludes unsupported target-answer hints. Complete token/scaffold annotations and actual audio identity/duration review before publication.",
+      "blocks_assessment_acceptance": true
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "a-000001-listening-001",
+      "revision": 1,
+      "record_sha256": "2c21d7046461f3b8a4f1b7a016a062f49ff528e0390a292a9d0dc4d3f681a187",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-002",
+      "revision": 1,
+      "record_sha256": "fde849dbe43700eb85a26f4b71b050807919cdd287f76c0e67e306ead1cde557",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-003",
+      "revision": 1,
+      "record_sha256": "d6470a017185969c708dfd696aae64541535c116c8c09aba84bf18041ebaf37a",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-004",
+      "revision": 1,
+      "record_sha256": "8d4bbb2f999a947ecf649692ea9656a6de9588e8799203d51dd8dcdf130e6138",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R5",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-005",
+      "revision": 1,
+      "record_sha256": "32d14c5257d9730ece301d12ac60339e5620f6c8746caf8cdc39a68ab88ecd73",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-006",
+      "revision": 1,
+      "record_sha256": "c7cae736b6cc3d8e79868a2150ac46d1156db0083a5e86404f918156de335340",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-007",
+      "revision": 1,
+      "record_sha256": "6d108904b2f26683966f620ecb29a6505e9305a3849c2cbdc44dea356b91a50c",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-008",
+      "revision": 1,
+      "record_sha256": "0342c9aecea80000e41bab008326ef8a42b172ab49229c82e90b47f19fdf98fb",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-009",
+      "revision": 1,
+      "record_sha256": "470db22f6834e92c6d13599d2db9a05919d811164e48d2369eb4707a6ba23cb0",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R1",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-010",
+      "revision": 1,
+      "record_sha256": "19dd56a6aab0b01687649049850db2a3446cf0700ac94ea25770eec8783b33bc",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-011",
+      "revision": 1,
+      "record_sha256": "8e99a73bfe58a2aa2d58aeaede81e1e9e3b902f032fe5830aa3df8098c922386",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R5",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-012",
+      "revision": 1,
+      "record_sha256": "c49750ff01640ae330db712140198409608a660c26d52ff1967a7d6b7f64c450",
+      "sense_id": "s000001",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-001",
+      "revision": 1,
+      "record_sha256": "3ef8ffff8188269217fb7cbcf8414bb5c6e79c15a103449168b267fbce27af33",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-002",
+      "revision": 1,
+      "record_sha256": "05ee0378be22dcd0081c177a1f2dc108bc46692df91607bbde59cb87854ab59a",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-003",
+      "revision": 1,
+      "record_sha256": "a95fc74d830f7e497df155606a3aa57242239dfc1701799c8228636c8f248783",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-004",
+      "revision": 1,
+      "record_sha256": "baa09963a0d8e616d2bea783a92d2b13c3bfdcac13ada99d4e857939f8355f4f",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-005",
+      "revision": 1,
+      "record_sha256": "a6e3a0ec9fc6a1f8fa7e0f84ee65887f92ddcdb712c26134a4d53d5616ae0371",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-006",
+      "revision": 1,
+      "record_sha256": "9f5b6f91abdbc33de1959af5459fde2b8753cc31bc3fafb99f285738da752795",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-007",
+      "revision": 1,
+      "record_sha256": "faf825f1a980f3d1f86db97b136af20785a324517ceed6700268cb7968737b41",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-008",
+      "revision": 1,
+      "record_sha256": "48a7722de9e18d2d0d08671efe2c21da510573624c24ed5e46968a2d36a86c90",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-009",
+      "revision": 1,
+      "record_sha256": "3a3002463719c87a99c39acae7cdf0ab2eed3190a411eb8ca17cc76e23d3994d",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-010",
+      "revision": 1,
+      "record_sha256": "37db86fef457585e0b3b7a6ebd733828ce5adcee2a72b9520337208e1d983462",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-011",
+      "revision": 1,
+      "record_sha256": "4b3bfeed8798310ecd95c2dd53f5f5df3f1d41fb2d4b458ce9654779ba4d17f9",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-012",
+      "revision": 1,
+      "record_sha256": "75571b4ffaaa61ed82ee41148fcd865aec2a43d781197130eab18d28e918aaad",
+      "sense_id": "s000002",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R2",
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-001",
+      "revision": 1,
+      "record_sha256": "58b27dd58c8af9ae70ce17f11255356d08ea98522aaa901371d10066f78afd26",
+      "sense_id": "s000003",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-002",
+      "revision": 1,
+      "record_sha256": "b91b030bada8acb57a930cc4c694b8ff117ff853c1a9cc2ecfcfa024f9c7ef88",
+      "sense_id": "s000003",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-003",
+      "revision": 1,
+      "record_sha256": "42522155757af9a31eec726c7a05a8dc190d8cb17fa44fb0f565b9113f13e078",
+      "sense_id": "s000003",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-004",
+      "revision": 1,
+      "record_sha256": "6d451d69776ef5928d1652143d27ff30ef3e939afa1843a0744cd5a0a828668f",
+      "sense_id": "s000003",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-005",
+      "revision": 1,
+      "record_sha256": "b5c664a63febdd085950982b0f88c661bf86fd34748817b7de3a1c6ec0169054",
+      "sense_id": "s000003",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-006",
+      "revision": 1,
+      "record_sha256": "f49794e5a0b8b0aa5acabda18c68dd8da83e0ef7f53195a9b7122ac26f0888f8",
+      "sense_id": "s000003",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-007",
+      "revision": 1,
+      "record_sha256": "337354345f502410c349670cb2969f5386a618395580c4dc1a69a7cd7249e9c7",
+      "sense_id": "s000004",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R3",
+        "LISTEN-R4",
+        "LISTEN-R5",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-008",
+      "revision": 1,
+      "record_sha256": "c8c2a34a8ca9c31431bc8e513f6158476b26c738eeb02071a03eae65bafe3670",
+      "sense_id": "s000004",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R3",
+        "LISTEN-R4",
+        "LISTEN-R5",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-009",
+      "revision": 1,
+      "record_sha256": "adc4b8b9d69d1070fbd75b1f86ffd381d8b6dd27b5b15f23c98144dbce80a955",
+      "sense_id": "s000004",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-010",
+      "revision": 1,
+      "record_sha256": "99caffb695e366c66d90da061dfb7b6524dfc5e889cd302b420b7f1b2929baa1",
+      "sense_id": "s000004",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-011",
+      "revision": 1,
+      "record_sha256": "4f5b4ef9f366d4b4bf8932a26c575316496b722fb2bab5c1b1b74d079b2e4df2",
+      "sense_id": "s000004",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-012",
+      "revision": 1,
+      "record_sha256": "ad7ef9f647ab8cff009983abf9d03f426fb0d29067b2211c53179874a58e4f34",
+      "sense_id": "s000004",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-001",
+      "revision": 1,
+      "record_sha256": "3d4cc0663c86f4c38a4990cbece9e454d4b9cae0754aaae38c95704736ede08a",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-002",
+      "revision": 1,
+      "record_sha256": "2eee36adf2e02174167c50e20c741235e76f045149e5ca9d21b40a83a8281548",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-003",
+      "revision": 1,
+      "record_sha256": "40dca42e6ef27980f08ef9da0fbe1d577fce943915e8ee2a7bfc3a114d5969b2",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-004",
+      "revision": 1,
+      "record_sha256": "847f72b076db2011d643e611a8759e78f3fe47ef7d5dc0243a67faed84feac6e",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-005",
+      "revision": 1,
+      "record_sha256": "956b1c7092d44d0d9ec5ba8db8d4df4cf8fcf733a163a7f63996d4f09868f73d",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-006",
+      "revision": 1,
+      "record_sha256": "7bd1553d22de43e668b99ab017b3a2903229f03b117160db627abda355773f7d",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-007",
+      "revision": 1,
+      "record_sha256": "c1de0fed6cca1e51600bee154d5d885a93bde2fdce5ae8415efa65b2baf31611",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-008",
+      "revision": 1,
+      "record_sha256": "3726e61a04d9c6a6a672e987521092811ae345aa03de99dd2d361254337a0ed6",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-009",
+      "revision": 1,
+      "record_sha256": "e8a3f22553f07198497b305b88305b21ae32841f6ee4bf869191f061ccd9420a",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-010",
+      "revision": 1,
+      "record_sha256": "127bb34562c2e5509d5093bf2228aaf453cbd665d6194264afdcf262a465a83b",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-011",
+      "revision": 1,
+      "record_sha256": "1b825073dac5e5d53043673d7fb4eb175ff4b17beca7559719e6701b524ebff2",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-012",
+      "revision": 1,
+      "record_sha256": "2339c908410814e444f8483f4484604e7f43472fb1cbe1f76c089e731ba87235",
+      "sense_id": "s000005",
+      "linguistic_read": "full_script_and_all_bilingual_questions_options",
+      "key_comparison": "all_three_intended_English_answers_match",
+      "evidence_quotes": "all_exact",
+      "estimated_duration_check": "pass_180_Han_per_minute",
+      "findings": [
+        "LISTEN-R4",
+        "LISTEN-R6"
+      ],
+      "decision": "draft_revision_or_integration_checks_required",
+      "human_review": "pending"
+    }
+  ],
+  "decision": "All48 scripts reviewed with tracked repairs; linguistic and question defects addressed for draft status. Family isolation, learner-specific difficulty and actual audio identity/duration remain release gates. No human approval.",
+  "human_editorial_approval": "not_obtained",
+  "revision_checks": [
+    {
+      "revision": 2,
+      "input_sha256": "5048834dc2067b1712c01835e463b58e7026fb79a546e81b964a13b9ed24c445",
+      "changed_content_assets_reviewed": [
+        "a-000001-listening-009",
+        "a-000002-listening-001",
+        "a-000002-listening-002",
+        "a-000002-listening-003",
+        "a-000002-listening-004",
+        "a-000002-listening-005",
+        "a-000002-listening-006",
+        "a-000002-listening-007",
+        "a-000002-listening-008",
+        "a-000002-listening-009",
+        "a-000002-listening-010",
+        "a-000002-listening-011",
+        "a-000002-listening-012",
+        "a-000003-listening-007",
+        "a-000003-listening-008"
+      ],
+      "masked_solutions_45_of_45_match": true,
+      "other_33_scripts_questions_and_correct_option_text_preserved": true,
+      "all_144_exact_evidence_quotes": true,
+      "duration_estimate_range_seconds": [
+        15.33,
+        25.0
+      ],
+      "duration_formula_verified": true,
+      "human_approval": "pending"
+    },
+    {
+      "revision": 3,
+      "input_sha256": "3b332efdee687f6f1a3df7daafbe005917fa773d879070b7fc0f3c77a4ad4b8e",
+      "changed_content_assets_reviewed": [
+        "a-000002-listening-002",
+        "a-000002-listening-008",
+        "a-000002-listening-012"
+      ],
+      "masked_solutions_9_of_9_match": true,
+      "all_144_exact_evidence_quotes": true,
+      "duration_estimate_range_seconds": [
+        15.33,
+        25.0
+      ],
+      "human_approval": "pending"
+    }
+  ],
+  "latest_assets": [
+    {
+      "asset_id": "a-000001-listening-001",
+      "revision": 2,
+      "record_sha256": "7bfc953f7ac5d3a58afce9928a410a316bd1ce47cd093b811a87615a0324b275",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-002",
+      "revision": 2,
+      "record_sha256": "bd84063066bd711e454c67cd649a2243b2c7df14380864af7d5133d1bbe55870",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-003",
+      "revision": 2,
+      "record_sha256": "be91369ea1d1ce2b5b5f9a00935116d7e1a5efb5f97df40ccb01e8ec4c3b0bd2",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-004",
+      "revision": 2,
+      "record_sha256": "558efe373a3ef2ecbef25d3b09602c5dfa3d8cfdb6d7423ec9f15bfbef94a140",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-005",
+      "revision": 2,
+      "record_sha256": "057976ae9cc41a92c11f4fe3554c87519973eef83bf29750b5c72d3ae4de8e01",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-006",
+      "revision": 2,
+      "record_sha256": "9b5346ee4bbb5edc09673778d1ae4800210171e070be1c1be921c9fa267dfa13",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-007",
+      "revision": 2,
+      "record_sha256": "d314d71240b03377ffffb2be4c6fa86396706ec3d9e20ffc46bba4d311e2d21c",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-008",
+      "revision": 2,
+      "record_sha256": "9ccb02a0bd535550f3d39af905c602a8bae00ba59d427543b4e631987decdd87",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-009",
+      "revision": 2,
+      "record_sha256": "7827ca827f2e3f6a4ec0126737b3b16cc5bdafd3c023f195b6ecf714f6905cc1",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-010",
+      "revision": 2,
+      "record_sha256": "8ee3ac1704e4904e92cbb6e5d9570c7cb451e3894e03a1b74a607ab77c12c552",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-011",
+      "revision": 2,
+      "record_sha256": "ebcb3db3ec618efaaac0daf66583dec640d7a8ee3efa6e65cca9af1d7b5ead0b",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000001-listening-012",
+      "revision": 2,
+      "record_sha256": "8690a7fc82a768ab67ec6317c3ab3022d61a78e57e696f13e47b6c971eb11c86",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-001",
+      "revision": 2,
+      "record_sha256": "308ff5c1041b90f1cc7481a3a886280aeeead7b3781de08f776499c3f418a60d",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-002",
+      "revision": 3,
+      "record_sha256": "5f3dfa9f02cde066bc58e4841dfc2766f56d9d694cd3dc6c9d04aea38ff20f3e",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-003",
+      "revision": 2,
+      "record_sha256": "0f375db0021f8c6529e6d6af2073ebed415f72450eae9022a5050c6312c31b58",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-004",
+      "revision": 2,
+      "record_sha256": "c1ed59c1253f393a8d47b074fb9ca0833ba1587a9447353997229d7f07a227f3",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-005",
+      "revision": 2,
+      "record_sha256": "06f468f19d447f667e3d85a76e70d7273c95e22336a123d789ebaf0057911932",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-006",
+      "revision": 2,
+      "record_sha256": "33472c8a8ead51dc59e66683088eedb2f86c0f346a4f8d2d2b7ba5dba3eeca5e",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-007",
+      "revision": 2,
+      "record_sha256": "d25c8eeb2c24ef5e1ed0f0a04226263695428d641fa9308db74d7c3073b86e3d",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-008",
+      "revision": 3,
+      "record_sha256": "77716ea481db20d672c72d3aeac0463389a56bc6b2fad4fda5263ae77fb9f368",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-009",
+      "revision": 2,
+      "record_sha256": "7aec99edc4c83f629ac0a8fa475c78011f93faba0c007557b539e938a50d4ea8",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-010",
+      "revision": 2,
+      "record_sha256": "9ba8758edc199ab2ef39320161faadc048a4d8c9a75239b1f121e73597bba380",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-011",
+      "revision": 2,
+      "record_sha256": "28f4b48971e3199f5c9cbb7e8c359cbe6b2b61d15965b903319a0d78e5b3c154",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000002-listening-012",
+      "revision": 3,
+      "record_sha256": "434265c3a9a96d4946fee783a07e28d47ec35dd9e5dfe62e7711c23dfdd7c63e",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-001",
+      "revision": 2,
+      "record_sha256": "d7573975ec86ed708ca1e7a6eb2ad33efded749fde187069b9e12c5170656341",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-002",
+      "revision": 2,
+      "record_sha256": "96f8a5955cdee40e66fdc873b99a290be4e0d5e6e5407c009c5b37502afc3426",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-003",
+      "revision": 2,
+      "record_sha256": "f93e46be8c160c8e449abf85ba31ef2feb991e8a30d9d9b4613e8e1f85a6ffd3",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-004",
+      "revision": 2,
+      "record_sha256": "9c59e5727137da4c1d56910b38a17c8576ccf56f439154cb11936e3fb120706e",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-005",
+      "revision": 2,
+      "record_sha256": "ac085bb2b738954c75426faf1a4c7d1f89cc821cf1c6f93c29b38ebf40a1b82b",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-006",
+      "revision": 2,
+      "record_sha256": "8117965f26994758a2796b043147486c2df8eaf23e67907a6a8ab8074f5ced16",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-007",
+      "revision": 2,
+      "record_sha256": "dc70503522bd1c11724a6edd6483c22bb7b56de20c7232b5ba86863bc61fa14e",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-008",
+      "revision": 2,
+      "record_sha256": "fb4725e9f40c126ac33d6f9618ea89bdf280b4924c980f8627c82091a7807684",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-009",
+      "revision": 2,
+      "record_sha256": "80e2e4db2587432949c96030d2288b8e36937864853dacd725a85c9d23035fa5",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-010",
+      "revision": 2,
+      "record_sha256": "83315d0055df7b02d36a7dcf8e7ffb6aef35e338280c125f56fd0274c2663efb",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-011",
+      "revision": 2,
+      "record_sha256": "2f4237fe11479c03e81d823c124c1a35d09384b6166080a39007400317e30b4c",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000003-listening-012",
+      "revision": 2,
+      "record_sha256": "8b3c07adba27a967e0fea72ff112807271e170c5b410f5a6b4f683eeaaa08ca7",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-001",
+      "revision": 2,
+      "record_sha256": "af02ee72e5dbc92eb47ea5d171607d88aad79aee5f46ba84c29a59d4e8feed1a",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-002",
+      "revision": 2,
+      "record_sha256": "f08a04b5147a8d4c97f9782d6eb6341ba293809edb99f85be0f214ae42a34276",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-003",
+      "revision": 2,
+      "record_sha256": "d292e33e861b7e65e16b9df9f0a91da503ed1ea61f7b9400e73fea08032524e9",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-004",
+      "revision": 2,
+      "record_sha256": "2ae383b043511b702d94ef37e640a7aeb155604d321b3476c094edcd772e4da1",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-005",
+      "revision": 2,
+      "record_sha256": "11bca23dfac9be468d799c6eb1a272ef2b4b9a7408510ad2adc5bda0c4f30005",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-006",
+      "revision": 2,
+      "record_sha256": "35dc9aaf3916601efde194c46d38a8fe141b2f2cf2287eca3a8d0ccb2fa39a57",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-007",
+      "revision": 2,
+      "record_sha256": "a3cadfdaf08f712b60a23fda3dff8b0372b7e736a1a8c376380a36ce24d103eb",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-008",
+      "revision": 2,
+      "record_sha256": "b9ea92bc57c6ba46e18471125baaf1786fdf6441150a0cecb1b3d44d38154185",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-009",
+      "revision": 2,
+      "record_sha256": "8fe45d2736005b41826b4244c573ee6565872462a16eb9601a299d1e603de72e",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-010",
+      "revision": 2,
+      "record_sha256": "4c866c8652053c8815d08b17be3e20175ed938b963a89f3a7cff2d0cc317c516",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-011",
+      "revision": 2,
+      "record_sha256": "2d623bcf2a402654a22216315875a20963e16f0dd9c7d89672ff206cfad7c9fd",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    },
+    {
+      "asset_id": "a-000004-listening-012",
+      "revision": 2,
+      "record_sha256": "e394d6293ad2996892e0951ce08c658398bb4fbb6a3235258e8ea05d181088ca",
+      "linguistic_model_review": "reviewed_draft_after_repairs",
+      "question_target_dependence": "adequate_for_draft_with_speaker_legend_and_declared_scaffolding",
+      "audio_verification": "not_performed",
+      "human_review": "pending"
+    }
+  ]
+}

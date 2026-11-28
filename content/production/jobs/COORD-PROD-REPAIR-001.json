@@ -1,0 +1,71 @@
+{
+  "job_id": "COORD-PROD-REPAIR-001",
+  "batch_id": "COORD-PROD-REPAIR-001",
+  "role": "precise_reviewed_annotation_repair",
+  "model": "parent-runtime-not-exposed",
+  "reasoning_effort": "not-exposed",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "staging/REVIEW-PROD-WRITING-001/review.json": "cdbb5eff642fcdf30c7242b469fa8b7f5176ea14d5489943430f1c2c145c5087",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "tools/annotate.py": "e7bd9c52c3660afbd0d8d7b3f062b5cdeb5528d0e755b738c00543938ae59635",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "staging/COORD-PROD-REPAIR-001/inputs.json": "0ecff457b1ef4988c16095261fd5c41f9e48aea8ef4ec8f3b1c084b0f0e487cc"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-writing-001",
+    "a-000012-writing-003",
+    "a-000012-introduction-001"
+  ],
+  "required_outputs": {
+    "repaired_assets": 3,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/COORD-PROD-REPAIR-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/COORD-PROD-REPAIR-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/COORD-PROD-REPAIR-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/COORD-PROD-REPAIR-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Coordinator applies exactly reviewer-prescribed field segmentation/gloss repairs and literal 不用+verb support. Preserve revision1, generate revision2, rerun annotations/validation, obtain same independent reviewer recheck; no automatic acceptance.",
+  "worker_identity": "/root",
+  "state": "repair",
+  "reserved_id_fields": []
+}

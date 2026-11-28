@@ -1,0 +1,81 @@
+{
+  "job_id": "AUTH-e000012-introduction-001",
+  "batch_id": "AUTH-e000012-introduction-001",
+  "role": "introduction_author",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "production/author-policy.md": "7034ff21940e87066159837b18d75cdbb43b7d5d5e3f1489e763b314bc171e9a",
+    "staging/AUTH-e000012-introduction-001/inputs.json": "b9df5f7c742ec0c58a5ba94d808314866e82ef2ace961d482e90cc5ebdad9e49"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-introduction-001"
+  ],
+  "required_outputs": {
+    "introduction": 1,
+    "questions": 0,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/AUTH-e000012-introduction-001/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 5664,
+      "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+      "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [
+    "g-svo"
+  ],
+  "scaffold_rules": "Read production/author-policy.md. Only 个+人 counting; scaffold numeral/classifier explicitly. No assumed known vocabulary. Annotate source-listed 位/名 only as deferred, never interchangeable choices.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/AUTH-e000012-introduction-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/AUTH-e000012-introduction-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/AUTH-e000012-introduction-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Author exactly 1 introduction assets for frozen 人 s000006. IDs a-000012-introduction-001. Read production/author-policy.md and pertinent schema/contract. Use only p000009 and narrowed p000010, matching actual assessed construction. Explain 人 person/people and natural noun/counting example in a distinct introduction family. Pinyin rén verified. Never imply whole entry exhaustive inventory or mastery. Write assets.jsonl, author-checks.json, handoff.json only under owned staging. Metadata may be generated deterministically, semantic texts/questions/criteria must be authored. Output raw complete semantic records; coordinator supplies annotations and measures. Include exact quote and bilingual three-option questions for receptive assets. No canonical edits or agents.",
+  "worker_identity": "/root/auth_e000012_introduction_001"
+}

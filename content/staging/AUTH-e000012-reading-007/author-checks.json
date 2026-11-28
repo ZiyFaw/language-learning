@@ -1,0 +1,7060 @@
+{
+  "job_id": "AUTH-e000012-reading-007",
+  "check_kind": "Author structural checks and target-masking rationale; not independent model review or acceptance",
+  "author_model": "gpt-6.1-sol",
+  "author_reasoning_effort": "high",
+  "results": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "han_characters": 74,
+      "question_count": 3,
+      "keys": [
+        "B",
+        "C",
+        "A"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "han_characters": 74,
+      "question_count": 3,
+      "keys": [
+        "C",
+        "A",
+        "A"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "han_characters": 68,
+      "question_count": 3,
+      "keys": [
+        "A",
+        "C",
+        "B"
+      ],
+      "exact_unique_evidence_counts": [
+        1,
+        1,
+        1
+      ],
+      "local_structural_checks": "passed",
+      "not_independent_semantic_review": true
+    }
+  ],
+  "total_assets": 3,
+  "total_questions": 9,
+  "frozen_scope": {
+    "entry_id": "e000012",
+    "sense_id": "s000006",
+    "patterns_realized": {
+      "a-000012-reading-007": [
+        "p000009"
+      ],
+      "a-000012-reading-008": [
+        "p000009",
+        "p000010"
+      ],
+      "a-000012-reading-009": [
+        "p000009"
+      ]
+    },
+    "counted_use": "reading008 uses a literal three-person noun phrase, split as 三 + 个 + 人; no 位/名 substitution and no alone sense."
+  },
+  "pre_answer_scope": "Canonical passage, both instruction/scenario languages, every question prompt and every option in both languages, every authored glossary/name item, and every generic construction/scaffold note. Full translations, keys, explanations and evidence quotations are post-answer only. Internal IDs, source references, statuses and editorial boundary records are not served as learner help.",
+  "target_masking_analysis": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "target_question": "q1",
+      "meaning_required": "The first route assignment must be understood as governing a human traveler. The noun, not the numeral, connects Xiaolin to the moon symbol.",
+      "masked_ambiguity": "With 人 replaced by [X], the star route for the suitcase is still known. Options A and B both preserve that route and disagree about Xiaolin. Nothing states that [X] is the category containing Xiaolin, so the moon assignment cannot be carried over to Xiaolin without resolving the noun. The sun remains a visible candidate symbol without an assigned route for Xiaolin.",
+      "shortcut_audit": [
+        "No number occurs in the target instruction. The three listed symbols do not encode a quantity answer.",
+        "Options A and B have the same suitcase assignment, preventing the known suitcase route from deciding the answer.",
+        "The decisive predicate 跟着…走 is usable of moving objects and living beings; suitcases use the same predicate in the adjacent clause.",
+        "Xiaolin is explicitly presented as a fictional traveler, rather than being inferred from an unspoken speaker role. That does not supply the meaning of the route noun.",
+        "The two remaining questions concern photograph stability and suitcase placement; neither assigns a human route."
+      ],
+      "all_pre_answer_material": [
+        {
+          "path": [
+            "text"
+          ],
+          "masked_value": "码头入口有一张图，上面画着月亮、星星和太阳。[X]跟着月亮走，箱子跟着星星走。小林第一次到这里，先把图拍下来，再把箱子放到脚边。入口风很大，纸图总在晃，手机里的照片却很清楚。"
+        },
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "masked_value": "读短文，选择最合适的答案。"
+        },
+        {
+          "path": [
+            "instructions",
+            "en"
+          ],
+          "masked_value": "Read the passage and choose the best answers."
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "masked_value": "码头入口的图"
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "en"
+          ],
+          "masked_value": "A diagram at the ferry entrance."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "按图走，小林和箱子应该分别跟着什么标记？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "According to the diagram, which symbols should Xiaolin and the suitcase follow, respectively?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "小林跟太阳，箱子跟星星。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "Xiaolin follows the sun; the suitcase follows the star."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "小林跟月亮，箱子跟星星。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "Xiaolin follows the moon; the suitcase follows the star."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "小林跟月亮，箱子跟太阳。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "Xiaolin follows the moon; the suitcase follows the sun."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "为什么手机里的照片有用？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "Why is the photo on the phone useful?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "入口太暗，看不到纸图。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "The entrance is too dark to see the paper diagram."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "纸图太小，拍照能放大。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "The paper diagram is too small, and the photo can be enlarged."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "风让纸图晃，照片却很清楚。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "The wind moves the paper diagram, but the photo stays clear."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "小林拍完图，把箱子放在哪里？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "Where does Xiaolin put the suitcase after photographing the diagram?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "脚边。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "By their feet."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "头顶上。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "Over their head."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "餐厅里。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "Inside the restaurant."
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            0,
+            "surface"
+          ],
+          "masked_value": "读"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            0,
+            "gloss"
+          ],
+          "masked_value": "read"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            1,
+            "surface"
+          ],
+          "masked_value": "短文"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            1,
+            "gloss"
+          ],
+          "masked_value": "short passage"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            2,
+            "surface"
+          ],
+          "masked_value": "选择"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            2,
+            "gloss"
+          ],
+          "masked_value": "choose"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            3,
+            "surface"
+          ],
+          "masked_value": "最"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            3,
+            "gloss"
+          ],
+          "masked_value": "most; -est"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            4,
+            "surface"
+          ],
+          "masked_value": "合适"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            4,
+            "gloss"
+          ],
+          "masked_value": "suitable"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            5,
+            "surface"
+          ],
+          "masked_value": "的"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            5,
+            "gloss"
+          ],
+          "masked_value": "modifier/linking particle"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            6,
+            "surface"
+          ],
+          "masked_value": "答案"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            6,
+            "gloss"
+          ],
+          "masked_value": "answer"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            7,
+            "surface"
+          ],
+          "masked_value": "什么"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            7,
+            "gloss"
+          ],
+          "masked_value": "what"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            8,
+            "surface"
+          ],
+          "masked_value": "哪里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            8,
+            "gloss"
+          ],
+          "masked_value": "where"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            9,
+            "surface"
+          ],
+          "masked_value": "为什么"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            9,
+            "gloss"
+          ],
+          "masked_value": "why"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            10,
+            "surface"
+          ],
+          "masked_value": "因为"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            10,
+            "gloss"
+          ],
+          "masked_value": "because"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            11,
+            "surface"
+          ],
+          "masked_value": "先"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            11,
+            "gloss"
+          ],
+          "masked_value": "first"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            12,
+            "surface"
+          ],
+          "masked_value": "再"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            12,
+            "gloss"
+          ],
+          "masked_value": "then"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            13,
+            "surface"
+          ],
+          "masked_value": "和"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            13,
+            "gloss"
+          ],
+          "masked_value": "and"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            14,
+            "surface"
+          ],
+          "masked_value": "把"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            14,
+            "gloss"
+          ],
+          "masked_value": "marks an affected object before an action"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            15,
+            "surface"
+          ],
+          "masked_value": "在"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            15,
+            "gloss"
+          ],
+          "masked_value": "at; in; on"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            16,
+            "surface"
+          ],
+          "masked_value": "到"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            16,
+            "gloss"
+          ],
+          "masked_value": "to; arrive at"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            17,
+            "surface"
+          ],
+          "masked_value": "是"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            17,
+            "gloss"
+          ],
+          "masked_value": "be"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            18,
+            "surface"
+          ],
+          "masked_value": "有"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            18,
+            "gloss"
+          ],
+          "masked_value": "there is/are; have"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            19,
+            "surface"
+          ],
+          "masked_value": "没有"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            19,
+            "gloss"
+          ],
+          "masked_value": "not have; did not"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            20,
+            "surface"
+          ],
+          "masked_value": "就"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            20,
+            "gloss"
+          ],
+          "masked_value": "then; as a result"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            21,
+            "surface"
+          ],
+          "masked_value": "不"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            21,
+            "gloss"
+          ],
+          "masked_value": "not"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            22,
+            "surface"
+          ],
+          "masked_value": "很"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            22,
+            "gloss"
+          ],
+          "masked_value": "very"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            23,
+            "surface"
+          ],
+          "masked_value": "一个"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            23,
+            "gloss"
+          ],
+          "masked_value": "one + general counting word"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            24,
+            "surface"
+          ],
+          "masked_value": "个"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            24,
+            "gloss"
+          ],
+          "masked_value": "general counting word after a number"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            25,
+            "surface"
+          ],
+          "masked_value": "上"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            25,
+            "gloss"
+          ],
+          "masked_value": "on; above"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            26,
+            "surface"
+          ],
+          "masked_value": "下"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            26,
+            "gloss"
+          ],
+          "masked_value": "below; down"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            27,
+            "surface"
+          ],
+          "masked_value": "边"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            27,
+            "gloss"
+          ],
+          "masked_value": "side"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            28,
+            "surface"
+          ],
+          "masked_value": "里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            28,
+            "gloss"
+          ],
+          "masked_value": "inside"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            29,
+            "surface"
+          ],
+          "masked_value": "来"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            29,
+            "gloss"
+          ],
+          "masked_value": "come"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            30,
+            "surface"
+          ],
+          "masked_value": "去"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            30,
+            "gloss"
+          ],
+          "masked_value": "go"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            31,
+            "surface"
+          ],
+          "masked_value": "还"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            31,
+            "gloss"
+          ],
+          "masked_value": "still; even"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            32,
+            "surface"
+          ],
+          "masked_value": "了"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            32,
+            "gloss"
+          ],
+          "masked_value": "marks an attained state or completed change"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            33,
+            "surface"
+          ],
+          "masked_value": "才"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            33,
+            "gloss"
+          ],
+          "masked_value": "only then"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            34,
+            "surface"
+          ],
+          "masked_value": "也"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            34,
+            "gloss"
+          ],
+          "masked_value": "also"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            35,
+            "surface"
+          ],
+          "masked_value": "看"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            35,
+            "gloss"
+          ],
+          "masked_value": "look; read"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            36,
+            "surface"
+          ],
+          "masked_value": "想"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            36,
+            "gloss"
+          ],
+          "masked_value": "want; think"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            37,
+            "surface"
+          ],
+          "masked_value": "给"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            37,
+            "gloss"
+          ],
+          "masked_value": "to; for"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            38,
+            "surface"
+          ],
+          "masked_value": "更"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            38,
+            "gloss"
+          ],
+          "masked_value": "more"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            39,
+            "surface"
+          ],
+          "masked_value": "哪"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            39,
+            "gloss"
+          ],
+          "masked_value": "which"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            40,
+            "surface"
+          ],
+          "masked_value": "这"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            40,
+            "gloss"
+          ],
+          "masked_value": "this"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            41,
+            "surface"
+          ],
+          "masked_value": "那"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            41,
+            "gloss"
+          ],
+          "masked_value": "that"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            42,
+            "surface"
+          ],
+          "masked_value": "几"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            42,
+            "gloss"
+          ],
+          "masked_value": "several; how many"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            43,
+            "surface"
+          ],
+          "masked_value": "都"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            43,
+            "gloss"
+          ],
+          "masked_value": "all; both"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            44,
+            "surface"
+          ],
+          "masked_value": "它"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            44,
+            "gloss"
+          ],
+          "masked_value": "it"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            45,
+            "surface"
+          ],
+          "masked_value": "让"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            45,
+            "gloss"
+          ],
+          "masked_value": "let; make"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            46,
+            "surface"
+          ],
+          "masked_value": "得"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            46,
+            "gloss"
+          ],
+          "masked_value": "links an action to a degree/result description"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            47,
+            "surface"
+          ],
+          "masked_value": "码头"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            47,
+            "gloss"
+          ],
+          "masked_value": "ferry wharf"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            48,
+            "surface"
+          ],
+          "masked_value": "入口"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            48,
+            "gloss"
+          ],
+          "masked_value": "entrance"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            49,
+            "surface"
+          ],
+          "masked_value": "一"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            49,
+            "gloss"
+          ],
+          "masked_value": "one"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            50,
+            "surface"
+          ],
+          "masked_value": "张"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            50,
+            "gloss"
+          ],
+          "masked_value": "counting word for flat sheets"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            51,
+            "surface"
+          ],
+          "masked_value": "图"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            51,
+            "gloss"
+          ],
+          "masked_value": "diagram"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            52,
+            "surface"
+          ],
+          "masked_value": "上面"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            52,
+            "gloss"
+          ],
+          "masked_value": "on it; above"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            53,
+            "surface"
+          ],
+          "masked_value": "画着"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            53,
+            "gloss"
+          ],
+          "masked_value": "be drawn; show in a drawing"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            54,
+            "surface"
+          ],
+          "masked_value": "三"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            54,
+            "gloss"
+          ],
+          "masked_value": "three"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            55,
+            "surface"
+          ],
+          "masked_value": "种"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            55,
+            "gloss"
+          ],
+          "masked_value": "kind; type"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            56,
+            "surface"
+          ],
+          "masked_value": "标记"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            56,
+            "gloss"
+          ],
+          "masked_value": "symbol; mark"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            57,
+            "surface"
+          ],
+          "masked_value": "跟着"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            57,
+            "gloss"
+          ],
+          "masked_value": "follow"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            58,
+            "surface"
+          ],
+          "masked_value": "跟"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            58,
+            "gloss"
+          ],
+          "masked_value": "follow"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            59,
+            "surface"
+          ],
+          "masked_value": "月亮"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            59,
+            "gloss"
+          ],
+          "masked_value": "moon"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            60,
+            "surface"
+          ],
+          "masked_value": "太阳"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            60,
+            "gloss"
+          ],
+          "masked_value": "sun"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            61,
+            "surface"
+          ],
+          "masked_value": "走"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            61,
+            "gloss"
+          ],
+          "masked_value": "go; move along"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            62,
+            "surface"
+          ],
+          "masked_value": "箱子"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            62,
+            "gloss"
+          ],
+          "masked_value": "suitcase in this passage"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            63,
+            "surface"
+          ],
+          "masked_value": "星星"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            63,
+            "gloss"
+          ],
+          "masked_value": "star"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            64,
+            "surface"
+          ],
+          "masked_value": "第一次"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            64,
+            "gloss"
+          ],
+          "masked_value": "for the first time"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            65,
+            "surface"
+          ],
+          "masked_value": "这里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            65,
+            "gloss"
+          ],
+          "masked_value": "here"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            66,
+            "surface"
+          ],
+          "masked_value": "拍下来"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            66,
+            "gloss"
+          ],
+          "masked_value": "capture in a photo"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            67,
+            "surface"
+          ],
+          "masked_value": "拍完"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            67,
+            "gloss"
+          ],
+          "masked_value": "finish photographing"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            68,
+            "surface"
+          ],
+          "masked_value": "拍照"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            68,
+            "gloss"
+          ],
+          "masked_value": "take a photo"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            69,
+            "surface"
+          ],
+          "masked_value": "放到"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            69,
+            "gloss"
+          ],
+          "masked_value": "put at"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            70,
+            "surface"
+          ],
+          "masked_value": "放"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            70,
+            "gloss"
+          ],
+          "masked_value": "put"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            71,
+            "surface"
+          ],
+          "masked_value": "脚边"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            71,
+            "gloss"
+          ],
+          "masked_value": "by one’s feet"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            72,
+            "surface"
+          ],
+          "masked_value": "脚"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            72,
+            "gloss"
+          ],
+          "masked_value": "foot"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            73,
+            "surface"
+          ],
+          "masked_value": "风"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            73,
+            "gloss"
+          ],
+          "masked_value": "wind"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            74,
+            "surface"
+          ],
+          "masked_value": "大"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            74,
+            "gloss"
+          ],
+          "masked_value": "strong; large"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            75,
+            "surface"
+          ],
+          "masked_value": "纸图"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            75,
+            "gloss"
+          ],
+          "masked_value": "paper diagram"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            76,
+            "surface"
+          ],
+          "masked_value": "总"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            76,
+            "gloss"
+          ],
+          "masked_value": "keep doing; always"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            77,
+            "surface"
+          ],
+          "masked_value": "晃"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            77,
+            "gloss"
+          ],
+          "masked_value": "move back and forth"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            78,
+            "surface"
+          ],
+          "masked_value": "手机"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            78,
+            "gloss"
+          ],
+          "masked_value": "mobile phone"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            79,
+            "surface"
+          ],
+          "masked_value": "照片"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            79,
+            "gloss"
+          ],
+          "masked_value": "photo"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            80,
+            "surface"
+          ],
+          "masked_value": "却"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            80,
+            "gloss"
+          ],
+          "masked_value": "yet; but"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            81,
+            "surface"
+          ],
+          "masked_value": "清楚"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            81,
+            "gloss"
+          ],
+          "masked_value": "clear"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            82,
+            "surface"
+          ],
+          "masked_value": "按图"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            82,
+            "gloss"
+          ],
+          "masked_value": "according to the diagram"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            83,
+            "surface"
+          ],
+          "masked_value": "应该"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            83,
+            "gloss"
+          ],
+          "masked_value": "should"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            84,
+            "surface"
+          ],
+          "masked_value": "分别"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            84,
+            "gloss"
+          ],
+          "masked_value": "respectively; separately"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            85,
+            "surface"
+          ],
+          "masked_value": "有用"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            85,
+            "gloss"
+          ],
+          "masked_value": "useful"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            86,
+            "surface"
+          ],
+          "masked_value": "太"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            86,
+            "gloss"
+          ],
+          "masked_value": "too"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            87,
+            "surface"
+          ],
+          "masked_value": "暗"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            87,
+            "gloss"
+          ],
+          "masked_value": "dark"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            88,
+            "surface"
+          ],
+          "masked_value": "看不到"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            88,
+            "gloss"
+          ],
+          "masked_value": "cannot see"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            89,
+            "surface"
+          ],
+          "masked_value": "小"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            89,
+            "gloss"
+          ],
+          "masked_value": "small"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            90,
+            "surface"
+          ],
+          "masked_value": "能"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            90,
+            "gloss"
+          ],
+          "masked_value": "can"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            91,
+            "surface"
+          ],
+          "masked_value": "放大"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            91,
+            "gloss"
+          ],
+          "masked_value": "enlarge"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            92,
+            "surface"
+          ],
+          "masked_value": "头顶上"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            92,
+            "gloss"
+          ],
+          "masked_value": "over one’s head"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            93,
+            "surface"
+          ],
+          "masked_value": "餐厅"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            93,
+            "gloss"
+          ],
+          "masked_value": "restaurant"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            94,
+            "surface"
+          ],
+          "masked_value": "后"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            94,
+            "gloss"
+          ],
+          "masked_value": "after"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            95,
+            "surface"
+          ],
+          "masked_value": "要"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            95,
+            "gloss"
+          ],
+          "masked_value": "should; need to"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            96,
+            "surface"
+          ],
+          "masked_value": "所以"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            96,
+            "gloss"
+          ],
+          "masked_value": "so; therefore"
+        },
+        {
+          "path": [
+            "payload",
+            "named_entities",
+            0,
+            "surface"
+          ],
+          "masked_value": "小林"
+        },
+        {
+          "path": [
+            "payload",
+            "named_entities",
+            0,
+            "gloss"
+          ],
+          "masked_value": "Xiaolin, fictional personal name"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "construction"
+          ],
+          "masked_value": "跟着 + noun + 走"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "explanation"
+          ],
+          "masked_value": "Follow the named symbol when moving; the construction itself does not identify the class of the moving entity."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "construction"
+          ],
+          "masked_value": "先 + action，再 + action"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "explanation"
+          ],
+          "masked_value": "The first action precedes the second."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "construction"
+          ],
+          "masked_value": "verb + 着"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "explanation"
+          ],
+          "masked_value": "Describes an ongoing or persisting state."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "construction"
+          ],
+          "masked_value": "把 + object + action/result"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "explanation"
+          ],
+          "masked_value": "Presents an affected object before the action that changes its position or state."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "construction"
+          ],
+          "masked_value": "拍 + 下来 / verb + 完"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "explanation"
+          ],
+          "masked_value": "下来 can mark recording/capturing something; 完 marks finishing an action."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "construction"
+          ],
+          "masked_value": "却 + description"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "explanation"
+          ],
+          "masked_value": "Introduces a contrast between two stated conditions."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "payload",
+            "scaffolded_difficulty"
+          ],
+          "masked_value": "Beginner reading with explicit contextual vocabulary glosses and construction notes; no vocabulary or grammar mastery is presumed."
+        },
+        {
+          "path": [
+            "payload",
+            "grammar_scaffold_visibility"
+          ],
+          "masked_value": "Show generic construction help before practice; keep instantiated answer explanations and full passage translation until after answers."
+        }
+      ],
+      "masked_free_target_occurrences": 1,
+      "sibling_translation_check": "No free target token occurs in any bilingual question or option, so no sibling English field translates an assessed occurrence. No authored scaffold defines 人 or contains a target-bearing phrase. Full passage English and answer explanations are post-answer only.",
+      "visibility_boundary": [
+        "answer",
+        "explanation",
+        "evidence_quote",
+        "passage_translation_en are excluded from pre-answer display"
+      ],
+      "boundary_proposals": []
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "target_question": "q1",
+      "meaning_required": "The height comparison is implausible specifically because the larger entities are human beings. An unidentified category may naturally be taller than a bus; the target supplies the ordinary physical-scale interpretation.",
+      "masked_ambiguity": "After masking, [X] is taller than a bus while roadside trees are a little taller than the bus. Whether the bus should be enlarged or reduced depends on what [X] denotes: human figures make enlargement sensible, while sufficiently large background entities could make reduction sensible. The options are all size modifications, so their grammatical or semantic category cannot identify a unique human answer.",
+      "shortcut_audit": [
+        "The count three never distinguishes the options. No option extracts or compares counts.",
+        "比…高 is a nonexclusive property comparison and does not reveal that [X] is human.",
+        "Every option changes the relative size of a bus or trees. No 谁 prompt or unique human option permits category elimination.",
+        "The other questions give the purpose of the reference photograph and where the drawing will be hung, without identifying the unusually tall category.",
+        "The intended comparison is ordinary street-drawing scale, with the depicted subjects in a row. Independent review must assess this contextual interpretation; no surreal-art claim is assumed."
+      ],
+      "all_pre_answer_material": [
+        {
+          "path": [
+            "text"
+          ],
+          "masked_value": "小青给弟弟画一条街。画里同一排有三个[X]，比公交车还高；路边的树又比公交车高一些。弟弟说想把这幅画挂在墙上。小青先拿来一张街景照片，准备把大小改得更像真的，再给弟弟。"
+        },
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "masked_value": "读短文，选择最合适的答案。"
+        },
+        {
+          "path": [
+            "instructions",
+            "en"
+          ],
+          "masked_value": "Read the passage and choose the best answers."
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "masked_value": "修改一幅街景画"
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "en"
+          ],
+          "masked_value": "Revising a drawing of a street."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "照着真实街景修改，哪种做法最合适？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "Which change would best make the drawing resemble a real street?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "把公交车画得更小，树保持原样。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "Make the bus smaller and leave the trees as they are."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "把树画得更小，公交车保持原样。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "Make the trees smaller and leave the bus as it is."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "把公交车画得更大，树保持原样。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "Make the bus larger and leave the trees as they are."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "小青为什么拿来街景照片？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "Why does Xiaoqing get a street photograph?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "想参考真实的大小关系。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "To use realistic relative sizes as a reference."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "想照着照片重新粉刷墙。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "To use the photograph as a guide for repainting the wall."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "想数一数家里的书。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "To count the books at home."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "弟弟想把画挂在哪里？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "Where does the younger brother want to hang the drawing?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "墙上。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "On the wall."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "门后。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "Behind the door."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "窗外。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "Outside the window."
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            0,
+            "surface"
+          ],
+          "masked_value": "读"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            0,
+            "gloss"
+          ],
+          "masked_value": "read"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            1,
+            "surface"
+          ],
+          "masked_value": "短文"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            1,
+            "gloss"
+          ],
+          "masked_value": "short passage"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            2,
+            "surface"
+          ],
+          "masked_value": "选择"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            2,
+            "gloss"
+          ],
+          "masked_value": "choose"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            3,
+            "surface"
+          ],
+          "masked_value": "最"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            3,
+            "gloss"
+          ],
+          "masked_value": "most; -est"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            4,
+            "surface"
+          ],
+          "masked_value": "合适"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            4,
+            "gloss"
+          ],
+          "masked_value": "suitable"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            5,
+            "surface"
+          ],
+          "masked_value": "的"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            5,
+            "gloss"
+          ],
+          "masked_value": "modifier/linking particle"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            6,
+            "surface"
+          ],
+          "masked_value": "答案"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            6,
+            "gloss"
+          ],
+          "masked_value": "answer"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            7,
+            "surface"
+          ],
+          "masked_value": "什么"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            7,
+            "gloss"
+          ],
+          "masked_value": "what"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            8,
+            "surface"
+          ],
+          "masked_value": "哪里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            8,
+            "gloss"
+          ],
+          "masked_value": "where"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            9,
+            "surface"
+          ],
+          "masked_value": "为什么"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            9,
+            "gloss"
+          ],
+          "masked_value": "why"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            10,
+            "surface"
+          ],
+          "masked_value": "因为"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            10,
+            "gloss"
+          ],
+          "masked_value": "because"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            11,
+            "surface"
+          ],
+          "masked_value": "先"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            11,
+            "gloss"
+          ],
+          "masked_value": "first"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            12,
+            "surface"
+          ],
+          "masked_value": "再"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            12,
+            "gloss"
+          ],
+          "masked_value": "then"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            13,
+            "surface"
+          ],
+          "masked_value": "和"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            13,
+            "gloss"
+          ],
+          "masked_value": "and"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            14,
+            "surface"
+          ],
+          "masked_value": "把"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            14,
+            "gloss"
+          ],
+          "masked_value": "marks an affected object before an action"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            15,
+            "surface"
+          ],
+          "masked_value": "在"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            15,
+            "gloss"
+          ],
+          "masked_value": "at; in; on"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            16,
+            "surface"
+          ],
+          "masked_value": "到"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            16,
+            "gloss"
+          ],
+          "masked_value": "to; arrive at"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            17,
+            "surface"
+          ],
+          "masked_value": "是"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            17,
+            "gloss"
+          ],
+          "masked_value": "be"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            18,
+            "surface"
+          ],
+          "masked_value": "有"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            18,
+            "gloss"
+          ],
+          "masked_value": "there is/are; have"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            19,
+            "surface"
+          ],
+          "masked_value": "没有"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            19,
+            "gloss"
+          ],
+          "masked_value": "not have; did not"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            20,
+            "surface"
+          ],
+          "masked_value": "就"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            20,
+            "gloss"
+          ],
+          "masked_value": "then; as a result"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            21,
+            "surface"
+          ],
+          "masked_value": "不"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            21,
+            "gloss"
+          ],
+          "masked_value": "not"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            22,
+            "surface"
+          ],
+          "masked_value": "很"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            22,
+            "gloss"
+          ],
+          "masked_value": "very"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            23,
+            "surface"
+          ],
+          "masked_value": "一个"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            23,
+            "gloss"
+          ],
+          "masked_value": "one + general counting word"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            24,
+            "surface"
+          ],
+          "masked_value": "个"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            24,
+            "gloss"
+          ],
+          "masked_value": "general counting word after a number"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            25,
+            "surface"
+          ],
+          "masked_value": "上"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            25,
+            "gloss"
+          ],
+          "masked_value": "on; above"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            26,
+            "surface"
+          ],
+          "masked_value": "下"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            26,
+            "gloss"
+          ],
+          "masked_value": "below; down"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            27,
+            "surface"
+          ],
+          "masked_value": "边"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            27,
+            "gloss"
+          ],
+          "masked_value": "side"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            28,
+            "surface"
+          ],
+          "masked_value": "里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            28,
+            "gloss"
+          ],
+          "masked_value": "inside"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            29,
+            "surface"
+          ],
+          "masked_value": "来"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            29,
+            "gloss"
+          ],
+          "masked_value": "come"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            30,
+            "surface"
+          ],
+          "masked_value": "去"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            30,
+            "gloss"
+          ],
+          "masked_value": "go"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            31,
+            "surface"
+          ],
+          "masked_value": "还"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            31,
+            "gloss"
+          ],
+          "masked_value": "still; even"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            32,
+            "surface"
+          ],
+          "masked_value": "了"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            32,
+            "gloss"
+          ],
+          "masked_value": "marks an attained state or completed change"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            33,
+            "surface"
+          ],
+          "masked_value": "才"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            33,
+            "gloss"
+          ],
+          "masked_value": "only then"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            34,
+            "surface"
+          ],
+          "masked_value": "也"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            34,
+            "gloss"
+          ],
+          "masked_value": "also"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            35,
+            "surface"
+          ],
+          "masked_value": "看"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            35,
+            "gloss"
+          ],
+          "masked_value": "look; read"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            36,
+            "surface"
+          ],
+          "masked_value": "想"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            36,
+            "gloss"
+          ],
+          "masked_value": "want; think"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            37,
+            "surface"
+          ],
+          "masked_value": "给"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            37,
+            "gloss"
+          ],
+          "masked_value": "to; for"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            38,
+            "surface"
+          ],
+          "masked_value": "更"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            38,
+            "gloss"
+          ],
+          "masked_value": "more"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            39,
+            "surface"
+          ],
+          "masked_value": "哪"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            39,
+            "gloss"
+          ],
+          "masked_value": "which"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            40,
+            "surface"
+          ],
+          "masked_value": "这"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            40,
+            "gloss"
+          ],
+          "masked_value": "this"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            41,
+            "surface"
+          ],
+          "masked_value": "那"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            41,
+            "gloss"
+          ],
+          "masked_value": "that"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            42,
+            "surface"
+          ],
+          "masked_value": "几"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            42,
+            "gloss"
+          ],
+          "masked_value": "several; how many"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            43,
+            "surface"
+          ],
+          "masked_value": "都"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            43,
+            "gloss"
+          ],
+          "masked_value": "all; both"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            44,
+            "surface"
+          ],
+          "masked_value": "它"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            44,
+            "gloss"
+          ],
+          "masked_value": "it"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            45,
+            "surface"
+          ],
+          "masked_value": "让"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            45,
+            "gloss"
+          ],
+          "masked_value": "let; make"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            46,
+            "surface"
+          ],
+          "masked_value": "得"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            46,
+            "gloss"
+          ],
+          "masked_value": "links an action to a degree/result description"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            47,
+            "surface"
+          ],
+          "masked_value": "弟弟"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            47,
+            "gloss"
+          ],
+          "masked_value": "younger brother"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            48,
+            "surface"
+          ],
+          "masked_value": "画"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            48,
+            "gloss"
+          ],
+          "masked_value": "draw; drawing"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            49,
+            "surface"
+          ],
+          "masked_value": "条"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            49,
+            "gloss"
+          ],
+          "masked_value": "counting word for long things"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            50,
+            "surface"
+          ],
+          "masked_value": "街"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            50,
+            "gloss"
+          ],
+          "masked_value": "street"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            51,
+            "surface"
+          ],
+          "masked_value": "三"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            51,
+            "gloss"
+          ],
+          "masked_value": "three"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            52,
+            "surface"
+          ],
+          "masked_value": "比"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            52,
+            "gloss"
+          ],
+          "masked_value": "compared with; than"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            53,
+            "surface"
+          ],
+          "masked_value": "公交车"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            53,
+            "gloss"
+          ],
+          "masked_value": "bus"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            54,
+            "surface"
+          ],
+          "masked_value": "高"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            54,
+            "gloss"
+          ],
+          "masked_value": "tall; high"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            55,
+            "surface"
+          ],
+          "masked_value": "路边"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            55,
+            "gloss"
+          ],
+          "masked_value": "by the roadside"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            56,
+            "surface"
+          ],
+          "masked_value": "路"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            56,
+            "gloss"
+          ],
+          "masked_value": "road"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            57,
+            "surface"
+          ],
+          "masked_value": "树"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            57,
+            "gloss"
+          ],
+          "masked_value": "tree"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            58,
+            "surface"
+          ],
+          "masked_value": "又"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            58,
+            "gloss"
+          ],
+          "masked_value": "also; in addition"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            59,
+            "surface"
+          ],
+          "masked_value": "一些"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            59,
+            "gloss"
+          ],
+          "masked_value": "a little; some"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            60,
+            "surface"
+          ],
+          "masked_value": "说"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            60,
+            "gloss"
+          ],
+          "masked_value": "say"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            61,
+            "surface"
+          ],
+          "masked_value": "幅"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            61,
+            "gloss"
+          ],
+          "masked_value": "counting word for a picture"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            62,
+            "surface"
+          ],
+          "masked_value": "挂"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            62,
+            "gloss"
+          ],
+          "masked_value": "hang"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            63,
+            "surface"
+          ],
+          "masked_value": "墙上"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            63,
+            "gloss"
+          ],
+          "masked_value": "on the wall"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            64,
+            "surface"
+          ],
+          "masked_value": "墙"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            64,
+            "gloss"
+          ],
+          "masked_value": "wall"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            65,
+            "surface"
+          ],
+          "masked_value": "拿来"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            65,
+            "gloss"
+          ],
+          "masked_value": "get and bring here"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            66,
+            "surface"
+          ],
+          "masked_value": "张"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            66,
+            "gloss"
+          ],
+          "masked_value": "counting word for flat sheets"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            67,
+            "surface"
+          ],
+          "masked_value": "街景"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            67,
+            "gloss"
+          ],
+          "masked_value": "street scene"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            68,
+            "surface"
+          ],
+          "masked_value": "照片"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            68,
+            "gloss"
+          ],
+          "masked_value": "photograph"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            69,
+            "surface"
+          ],
+          "masked_value": "准备"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            69,
+            "gloss"
+          ],
+          "masked_value": "plan; prepare"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            70,
+            "surface"
+          ],
+          "masked_value": "大小"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            70,
+            "gloss"
+          ],
+          "masked_value": "size; relative sizes"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            71,
+            "surface"
+          ],
+          "masked_value": "改"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            71,
+            "gloss"
+          ],
+          "masked_value": "change; revise"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            72,
+            "surface"
+          ],
+          "masked_value": "像"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            72,
+            "gloss"
+          ],
+          "masked_value": "look like"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            73,
+            "surface"
+          ],
+          "masked_value": "真的"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            73,
+            "gloss"
+          ],
+          "masked_value": "real; realistic"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            74,
+            "surface"
+          ],
+          "masked_value": "修改"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            74,
+            "gloss"
+          ],
+          "masked_value": "revise"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            75,
+            "surface"
+          ],
+          "masked_value": "照着"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            75,
+            "gloss"
+          ],
+          "masked_value": "following; using as a reference"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            76,
+            "surface"
+          ],
+          "masked_value": "真实"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            76,
+            "gloss"
+          ],
+          "masked_value": "real; realistic"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            77,
+            "surface"
+          ],
+          "masked_value": "做法"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            77,
+            "gloss"
+          ],
+          "masked_value": "way of doing something"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            78,
+            "surface"
+          ],
+          "masked_value": "小"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            78,
+            "gloss"
+          ],
+          "masked_value": "small"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            79,
+            "surface"
+          ],
+          "masked_value": "保持原样"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            79,
+            "gloss"
+          ],
+          "masked_value": "leave as it is"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            80,
+            "surface"
+          ],
+          "masked_value": "大"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            80,
+            "gloss"
+          ],
+          "masked_value": "large"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            81,
+            "surface"
+          ],
+          "masked_value": "参考"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            81,
+            "gloss"
+          ],
+          "masked_value": "use as a reference"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            82,
+            "surface"
+          ],
+          "masked_value": "关系"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            82,
+            "gloss"
+          ],
+          "masked_value": "relationship; relative arrangement"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            83,
+            "surface"
+          ],
+          "masked_value": "重新"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            83,
+            "gloss"
+          ],
+          "masked_value": "again; anew"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            84,
+            "surface"
+          ],
+          "masked_value": "粉刷"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            84,
+            "gloss"
+          ],
+          "masked_value": "repaint; paint a wall"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            85,
+            "surface"
+          ],
+          "masked_value": "数一数"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            85,
+            "gloss"
+          ],
+          "masked_value": "count"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            86,
+            "surface"
+          ],
+          "masked_value": "家里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            86,
+            "gloss"
+          ],
+          "masked_value": "at home"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            87,
+            "surface"
+          ],
+          "masked_value": "书"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            87,
+            "gloss"
+          ],
+          "masked_value": "book"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            88,
+            "surface"
+          ],
+          "masked_value": "门后"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            88,
+            "gloss"
+          ],
+          "masked_value": "behind the door"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            89,
+            "surface"
+          ],
+          "masked_value": "窗外"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            89,
+            "gloss"
+          ],
+          "masked_value": "outside the window"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            90,
+            "surface"
+          ],
+          "masked_value": "不合常理"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            90,
+            "gloss"
+          ],
+          "masked_value": "contrary to ordinary expectations"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            91,
+            "surface"
+          ],
+          "masked_value": "这种"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            91,
+            "gloss"
+          ],
+          "masked_value": "this kind of"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            92,
+            "surface"
+          ],
+          "masked_value": "常理"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            92,
+            "gloss"
+          ],
+          "masked_value": "ordinary expectations"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            93,
+            "surface"
+          ],
+          "masked_value": "些"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            93,
+            "gloss"
+          ],
+          "masked_value": "a little; some"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            94,
+            "surface"
+          ],
+          "masked_value": "改善"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            94,
+            "gloss"
+          ],
+          "masked_value": "improve"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            95,
+            "surface"
+          ],
+          "masked_value": "这个"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            95,
+            "gloss"
+          ],
+          "masked_value": "this"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            96,
+            "surface"
+          ],
+          "masked_value": "问题"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            96,
+            "gloss"
+          ],
+          "masked_value": "problem"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            97,
+            "surface"
+          ],
+          "masked_value": "本身"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            97,
+            "gloss"
+          ],
+          "masked_value": "in itself"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            98,
+            "surface"
+          ],
+          "masked_value": "正常"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            98,
+            "gloss"
+          ],
+          "masked_value": "normal; ordinary"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            99,
+            "surface"
+          ],
+          "masked_value": "同一排"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            99,
+            "gloss"
+          ],
+          "masked_value": "in the same row"
+        },
+        {
+          "path": [
+            "payload",
+            "named_entities",
+            0,
+            "surface"
+          ],
+          "masked_value": "小青"
+        },
+        {
+          "path": [
+            "payload",
+            "named_entities",
+            0,
+            "gloss"
+          ],
+          "masked_value": "Xiaoqing, fictional personal name"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "construction"
+          ],
+          "masked_value": "numeral + 个 + noun"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "explanation"
+          ],
+          "masked_value": "A numeral plus general counting word forms a counted noun phrase; this is a literal count, not an expression meaning alone."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "construction"
+          ],
+          "masked_value": "A 比 B 还 + adjective"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "explanation"
+          ],
+          "masked_value": "A has the stated property to a greater degree than B; 还 adds emphasis."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "construction"
+          ],
+          "masked_value": "又 / 一些"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "explanation"
+          ],
+          "masked_value": "又 adds a further parallel observation; 一些 after an adjective marks a small difference."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "construction"
+          ],
+          "masked_value": "把 + object + action/result"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "explanation"
+          ],
+          "masked_value": "Presents an affected object before the action."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "construction"
+          ],
+          "masked_value": "verb + 得 + degree/result"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "explanation"
+          ],
+          "masked_value": "Describes the degree or resulting quality of an action."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "construction"
+          ],
+          "masked_value": "先 + action，再 + action"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "explanation"
+          ],
+          "masked_value": "Orders two actions in time."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            6,
+            "construction"
+          ],
+          "masked_value": "给 + recipient + verb phrase"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            6,
+            "explanation"
+          ],
+          "masked_value": "States the recipient for whom an action is performed."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            6,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            7,
+            "construction"
+          ],
+          "masked_value": "introduced subject followed by a comparison with its subject omitted"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            7,
+            "explanation"
+          ],
+          "masked_value": "A following comparison clause may leave out the subject when it continues describing the subject just introduced."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            7,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "payload",
+            "scaffolded_difficulty"
+          ],
+          "masked_value": "Beginner reading with explicit contextual vocabulary glosses and construction notes; no vocabulary or grammar mastery is presumed."
+        },
+        {
+          "path": [
+            "payload",
+            "grammar_scaffold_visibility"
+          ],
+          "masked_value": "Show generic construction help before practice; keep instantiated answer explanations and full passage translation until after answers."
+        }
+      ],
+      "masked_free_target_occurrences": 1,
+      "sibling_translation_check": "No free target token occurs in any bilingual question or option, so no sibling English field translates an assessed occurrence. No authored scaffold defines 人 or contains a target-bearing phrase. Full passage English and answer explanations are post-answer only.",
+      "visibility_boundary": [
+        "answer",
+        "explanation",
+        "evidence_quote",
+        "passage_translation_en are excluded from pre-answer display"
+      ],
+      "boundary_proposals": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "surface": "三个人",
+          "occurrence": 1,
+          "pieces": [
+            "三",
+            "个",
+            "人"
+          ],
+          "reason": "Literal existential count of depicted humans; 个 is a counting word and 人 is the free target noun. Not lexical 个人 or an alone expression.",
+          "review_reference": "AUTH-e000012-reading-007 author contextual proposal; independent review pending"
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "target_question": "q1",
+      "meaning_required": "Human presence on the western route explains a possible visitor entering a photo intended to show only mountains and clouds. Knowing only that an unidentified category is present does not determine the visual problem.",
+      "masked_ambiguity": "With 人 replaced by [X], the sign reports only an unidentified category on the western path. The reason could involve visitors or vegetation depending on the noun. All three options describe plausible visual obstructions; the passage does not otherwise report people, trees, or obstructing clouds on this route.",
+      "shortcut_audit": [
+        "The decisive clause has no numeral and the question asks for a qualitative reason.",
+        "有 is a neutral existential predicate usable for objects, plants and living beings; it does not identify [X] as human.",
+        "All options explain a potential photographic obstruction. There is no human-only verb in the decisive clause and no question-word category mismatch.",
+        "The narrator and photographer are distinct from the unnamed route occupants; no narrator or speaker identity substitutes for understanding the target.",
+        "The other questions reveal the desired photographic contents and available time, without specifying which obstacle is on the western route."
+      ],
+      "all_pre_answer_material": [
+        {
+          "path": [
+            "text"
+          ],
+          "masked_value": "周末，小月去山上拍照。她想拍一张只有山和云的照片。路口的纸牌写着：西边的小路上有[X]。小月看完，没有马上向西走，先坐下来查看别的路线。天还早，慢慢选也来得及。"
+        },
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "masked_value": "读短文，选择最合适的答案。"
+        },
+        {
+          "path": [
+            "instructions",
+            "en"
+          ],
+          "masked_value": "Read the passage and choose the best answers."
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "masked_value": "选择拍山景的小路"
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "en"
+          ],
+          "masked_value": "Choosing a path for landscape photography."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "小月为什么没有马上向西走？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "Why does Xiaoyue hesitate to head west?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "担心别的游客进入画面。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "She is concerned that other visitors may enter the frame."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "担心树林挡住远山。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "She is concerned that trees may block the distant mountains."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "担心云挡住山顶。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "She is concerned that clouds may block the summit."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "小月最想拍到什么？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "What does Xiaoyue most want in the photo?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "山和汽车。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "Mountains and cars."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "山和房子。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "Mountains and houses."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "山和云。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "Mountains and clouds."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          "masked_value": "为什么小月可以慢慢选路线？"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "en"
+          ],
+          "masked_value": "Why can Xiaoyue take her time choosing a route?"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "masked_value": "每条路都很近。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "en"
+          ],
+          "masked_value": "Every route is very short."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "masked_value": "时间还早，来得及。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "en"
+          ],
+          "masked_value": "It is still early, so there is enough time."
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "masked_value": "她已经拍完了。"
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "en"
+          ],
+          "masked_value": "She has already finished taking photos."
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            0,
+            "surface"
+          ],
+          "masked_value": "读"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            0,
+            "gloss"
+          ],
+          "masked_value": "read"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            1,
+            "surface"
+          ],
+          "masked_value": "短文"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            1,
+            "gloss"
+          ],
+          "masked_value": "short passage"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            2,
+            "surface"
+          ],
+          "masked_value": "选择"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            2,
+            "gloss"
+          ],
+          "masked_value": "choose"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            3,
+            "surface"
+          ],
+          "masked_value": "最"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            3,
+            "gloss"
+          ],
+          "masked_value": "most; -est"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            4,
+            "surface"
+          ],
+          "masked_value": "合适"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            4,
+            "gloss"
+          ],
+          "masked_value": "suitable"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            5,
+            "surface"
+          ],
+          "masked_value": "的"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            5,
+            "gloss"
+          ],
+          "masked_value": "modifier/linking particle"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            6,
+            "surface"
+          ],
+          "masked_value": "答案"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            6,
+            "gloss"
+          ],
+          "masked_value": "answer"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            7,
+            "surface"
+          ],
+          "masked_value": "什么"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            7,
+            "gloss"
+          ],
+          "masked_value": "what"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            8,
+            "surface"
+          ],
+          "masked_value": "哪里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            8,
+            "gloss"
+          ],
+          "masked_value": "where"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            9,
+            "surface"
+          ],
+          "masked_value": "为什么"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            9,
+            "gloss"
+          ],
+          "masked_value": "why"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            10,
+            "surface"
+          ],
+          "masked_value": "因为"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            10,
+            "gloss"
+          ],
+          "masked_value": "because"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            11,
+            "surface"
+          ],
+          "masked_value": "先"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            11,
+            "gloss"
+          ],
+          "masked_value": "first"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            12,
+            "surface"
+          ],
+          "masked_value": "再"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            12,
+            "gloss"
+          ],
+          "masked_value": "then"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            13,
+            "surface"
+          ],
+          "masked_value": "和"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            13,
+            "gloss"
+          ],
+          "masked_value": "and"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            14,
+            "surface"
+          ],
+          "masked_value": "把"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            14,
+            "gloss"
+          ],
+          "masked_value": "marks an affected object before an action"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            15,
+            "surface"
+          ],
+          "masked_value": "在"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            15,
+            "gloss"
+          ],
+          "masked_value": "at; in; on"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            16,
+            "surface"
+          ],
+          "masked_value": "到"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            16,
+            "gloss"
+          ],
+          "masked_value": "to; arrive at"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            17,
+            "surface"
+          ],
+          "masked_value": "是"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            17,
+            "gloss"
+          ],
+          "masked_value": "be"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            18,
+            "surface"
+          ],
+          "masked_value": "有"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            18,
+            "gloss"
+          ],
+          "masked_value": "there is/are; have"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            19,
+            "surface"
+          ],
+          "masked_value": "没有"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            19,
+            "gloss"
+          ],
+          "masked_value": "not have; did not"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            20,
+            "surface"
+          ],
+          "masked_value": "就"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            20,
+            "gloss"
+          ],
+          "masked_value": "then; as a result"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            21,
+            "surface"
+          ],
+          "masked_value": "不"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            21,
+            "gloss"
+          ],
+          "masked_value": "not"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            22,
+            "surface"
+          ],
+          "masked_value": "很"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            22,
+            "gloss"
+          ],
+          "masked_value": "very"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            23,
+            "surface"
+          ],
+          "masked_value": "一个"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            23,
+            "gloss"
+          ],
+          "masked_value": "one + general counting word"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            24,
+            "surface"
+          ],
+          "masked_value": "个"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            24,
+            "gloss"
+          ],
+          "masked_value": "general counting word after a number"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            25,
+            "surface"
+          ],
+          "masked_value": "上"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            25,
+            "gloss"
+          ],
+          "masked_value": "on; above"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            26,
+            "surface"
+          ],
+          "masked_value": "下"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            26,
+            "gloss"
+          ],
+          "masked_value": "below; down"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            27,
+            "surface"
+          ],
+          "masked_value": "边"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            27,
+            "gloss"
+          ],
+          "masked_value": "side"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            28,
+            "surface"
+          ],
+          "masked_value": "里"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            28,
+            "gloss"
+          ],
+          "masked_value": "inside"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            29,
+            "surface"
+          ],
+          "masked_value": "来"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            29,
+            "gloss"
+          ],
+          "masked_value": "come"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            30,
+            "surface"
+          ],
+          "masked_value": "去"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            30,
+            "gloss"
+          ],
+          "masked_value": "go"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            31,
+            "surface"
+          ],
+          "masked_value": "还"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            31,
+            "gloss"
+          ],
+          "masked_value": "still; even"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            32,
+            "surface"
+          ],
+          "masked_value": "了"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            32,
+            "gloss"
+          ],
+          "masked_value": "marks an attained state or completed change"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            33,
+            "surface"
+          ],
+          "masked_value": "才"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            33,
+            "gloss"
+          ],
+          "masked_value": "only then"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            34,
+            "surface"
+          ],
+          "masked_value": "也"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            34,
+            "gloss"
+          ],
+          "masked_value": "also"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            35,
+            "surface"
+          ],
+          "masked_value": "看"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            35,
+            "gloss"
+          ],
+          "masked_value": "look; read"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            36,
+            "surface"
+          ],
+          "masked_value": "想"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            36,
+            "gloss"
+          ],
+          "masked_value": "want; think"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            37,
+            "surface"
+          ],
+          "masked_value": "给"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            37,
+            "gloss"
+          ],
+          "masked_value": "to; for"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            38,
+            "surface"
+          ],
+          "masked_value": "更"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            38,
+            "gloss"
+          ],
+          "masked_value": "more"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            39,
+            "surface"
+          ],
+          "masked_value": "哪"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            39,
+            "gloss"
+          ],
+          "masked_value": "which"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            40,
+            "surface"
+          ],
+          "masked_value": "这"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            40,
+            "gloss"
+          ],
+          "masked_value": "this"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            41,
+            "surface"
+          ],
+          "masked_value": "那"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            41,
+            "gloss"
+          ],
+          "masked_value": "that"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            42,
+            "surface"
+          ],
+          "masked_value": "几"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            42,
+            "gloss"
+          ],
+          "masked_value": "several; how many"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            43,
+            "surface"
+          ],
+          "masked_value": "都"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            43,
+            "gloss"
+          ],
+          "masked_value": "all; both"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            44,
+            "surface"
+          ],
+          "masked_value": "它"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            44,
+            "gloss"
+          ],
+          "masked_value": "it"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            45,
+            "surface"
+          ],
+          "masked_value": "让"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            45,
+            "gloss"
+          ],
+          "masked_value": "let; make"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            46,
+            "surface"
+          ],
+          "masked_value": "得"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            46,
+            "gloss"
+          ],
+          "masked_value": "links an action to a degree/result description"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            47,
+            "surface"
+          ],
+          "masked_value": "周末"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            47,
+            "gloss"
+          ],
+          "masked_value": "weekend"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            48,
+            "surface"
+          ],
+          "masked_value": "山上"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            48,
+            "gloss"
+          ],
+          "masked_value": "in the hills; up on a mountain"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            49,
+            "surface"
+          ],
+          "masked_value": "她"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            49,
+            "gloss"
+          ],
+          "masked_value": "she"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            50,
+            "surface"
+          ],
+          "masked_value": "拍照"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            50,
+            "gloss"
+          ],
+          "masked_value": "take photos"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            51,
+            "surface"
+          ],
+          "masked_value": "拍"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            51,
+            "gloss"
+          ],
+          "masked_value": "take a photo"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            52,
+            "surface"
+          ],
+          "masked_value": "张"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            52,
+            "gloss"
+          ],
+          "masked_value": "counting word for flat sheets"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            53,
+            "surface"
+          ],
+          "masked_value": "只有"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            53,
+            "gloss"
+          ],
+          "masked_value": "only have; have nothing but"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            54,
+            "surface"
+          ],
+          "masked_value": "山"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            54,
+            "gloss"
+          ],
+          "masked_value": "mountain"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            55,
+            "surface"
+          ],
+          "masked_value": "云"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            55,
+            "gloss"
+          ],
+          "masked_value": "cloud"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            56,
+            "surface"
+          ],
+          "masked_value": "照片"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            56,
+            "gloss"
+          ],
+          "masked_value": "photograph"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            57,
+            "surface"
+          ],
+          "masked_value": "路口"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            57,
+            "gloss"
+          ],
+          "masked_value": "path junction"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            58,
+            "surface"
+          ],
+          "masked_value": "纸牌"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            58,
+            "gloss"
+          ],
+          "masked_value": "paper sign"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            59,
+            "surface"
+          ],
+          "masked_value": "写着"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            59,
+            "gloss"
+          ],
+          "masked_value": "have written on it"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            60,
+            "surface"
+          ],
+          "masked_value": "西边"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            60,
+            "gloss"
+          ],
+          "masked_value": "to the west"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            61,
+            "surface"
+          ],
+          "masked_value": "小路"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            61,
+            "gloss"
+          ],
+          "masked_value": "small path"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            62,
+            "surface"
+          ],
+          "masked_value": "马上"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            62,
+            "gloss"
+          ],
+          "masked_value": "immediately"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            63,
+            "surface"
+          ],
+          "masked_value": "向西"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            63,
+            "gloss"
+          ],
+          "masked_value": "toward the west"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            64,
+            "surface"
+          ],
+          "masked_value": "向"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            64,
+            "gloss"
+          ],
+          "masked_value": "toward"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            65,
+            "surface"
+          ],
+          "masked_value": "西"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            65,
+            "gloss"
+          ],
+          "masked_value": "west"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            66,
+            "surface"
+          ],
+          "masked_value": "走"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            66,
+            "gloss"
+          ],
+          "masked_value": "go; walk"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            67,
+            "surface"
+          ],
+          "masked_value": "看完"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            67,
+            "gloss"
+          ],
+          "masked_value": "finish reading"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            68,
+            "surface"
+          ],
+          "masked_value": "坐下来"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            68,
+            "gloss"
+          ],
+          "masked_value": "sit down"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            69,
+            "surface"
+          ],
+          "masked_value": "查看"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            69,
+            "gloss"
+          ],
+          "masked_value": "check; look through"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            70,
+            "surface"
+          ],
+          "masked_value": "别的"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            70,
+            "gloss"
+          ],
+          "masked_value": "other"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            71,
+            "surface"
+          ],
+          "masked_value": "路线"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            71,
+            "gloss"
+          ],
+          "masked_value": "route"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            72,
+            "surface"
+          ],
+          "masked_value": "天"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            72,
+            "gloss"
+          ],
+          "masked_value": "time of day here"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            73,
+            "surface"
+          ],
+          "masked_value": "早"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            73,
+            "gloss"
+          ],
+          "masked_value": "early"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            74,
+            "surface"
+          ],
+          "masked_value": "慢慢"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            74,
+            "gloss"
+          ],
+          "masked_value": "slowly; at leisure"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            75,
+            "surface"
+          ],
+          "masked_value": "选"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            75,
+            "gloss"
+          ],
+          "masked_value": "choose"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            76,
+            "surface"
+          ],
+          "masked_value": "来得及"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            76,
+            "gloss"
+          ],
+          "masked_value": "have enough time"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            77,
+            "surface"
+          ],
+          "masked_value": "担心"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            77,
+            "gloss"
+          ],
+          "masked_value": "be concerned"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            78,
+            "surface"
+          ],
+          "masked_value": "游客"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            78,
+            "gloss"
+          ],
+          "masked_value": "visitor; tourist"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            79,
+            "surface"
+          ],
+          "masked_value": "进入"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            79,
+            "gloss"
+          ],
+          "masked_value": "enter"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            80,
+            "surface"
+          ],
+          "masked_value": "画面"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            80,
+            "gloss"
+          ],
+          "masked_value": "picture frame; image"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            81,
+            "surface"
+          ],
+          "masked_value": "树林"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            81,
+            "gloss"
+          ],
+          "masked_value": "woods; trees"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            82,
+            "surface"
+          ],
+          "masked_value": "挡住"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            82,
+            "gloss"
+          ],
+          "masked_value": "block; obscure"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            83,
+            "surface"
+          ],
+          "masked_value": "远山"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            83,
+            "gloss"
+          ],
+          "masked_value": "distant mountains"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            84,
+            "surface"
+          ],
+          "masked_value": "山顶"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            84,
+            "gloss"
+          ],
+          "masked_value": "summit"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            85,
+            "surface"
+          ],
+          "masked_value": "汽车"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            85,
+            "gloss"
+          ],
+          "masked_value": "car"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            86,
+            "surface"
+          ],
+          "masked_value": "房子"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            86,
+            "gloss"
+          ],
+          "masked_value": "house"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            87,
+            "surface"
+          ],
+          "masked_value": "可以"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            87,
+            "gloss"
+          ],
+          "masked_value": "can; may"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            88,
+            "surface"
+          ],
+          "masked_value": "时间"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            88,
+            "gloss"
+          ],
+          "masked_value": "time"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            89,
+            "surface"
+          ],
+          "masked_value": "每条路"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            89,
+            "gloss"
+          ],
+          "masked_value": "every route"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            90,
+            "surface"
+          ],
+          "masked_value": "每"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            90,
+            "gloss"
+          ],
+          "masked_value": "every"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            91,
+            "surface"
+          ],
+          "masked_value": "条"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            91,
+            "gloss"
+          ],
+          "masked_value": "counting word for a path"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            92,
+            "surface"
+          ],
+          "masked_value": "路"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            92,
+            "gloss"
+          ],
+          "masked_value": "route; road"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            93,
+            "surface"
+          ],
+          "masked_value": "近"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            93,
+            "gloss"
+          ],
+          "masked_value": "near; short in distance"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            94,
+            "surface"
+          ],
+          "masked_value": "已经"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            94,
+            "gloss"
+          ],
+          "masked_value": "already"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            95,
+            "surface"
+          ],
+          "masked_value": "拍完"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            95,
+            "gloss"
+          ],
+          "masked_value": "finish taking photos"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            96,
+            "surface"
+          ],
+          "masked_value": "说"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            96,
+            "gloss"
+          ],
+          "masked_value": "say"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            97,
+            "surface"
+          ],
+          "masked_value": "所以"
+        },
+        {
+          "path": [
+            "payload",
+            "author_support_glosses",
+            97,
+            "gloss"
+          ],
+          "masked_value": "so; therefore"
+        },
+        {
+          "path": [
+            "payload",
+            "named_entities",
+            0,
+            "surface"
+          ],
+          "masked_value": "小月"
+        },
+        {
+          "path": [
+            "payload",
+            "named_entities",
+            0,
+            "gloss"
+          ],
+          "masked_value": "Xiaoyue, fictional personal name"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "construction"
+          ],
+          "masked_value": "只有 + noun phrase"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "explanation"
+          ],
+          "masked_value": "Restricts what is included to the named items."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            0,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "construction"
+          ],
+          "masked_value": "noun + 上 + 有 + noun"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "explanation"
+          ],
+          "masked_value": "States that something is present on a named surface or route; 有 does not itself identify its category."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            1,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "construction"
+          ],
+          "masked_value": "verb + 着 / verb + 完"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "explanation"
+          ],
+          "masked_value": "着 marks an ongoing state; 完 marks completion."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            2,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "construction"
+          ],
+          "masked_value": "没有 + 马上 + action"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "explanation"
+          ],
+          "masked_value": "Says that the action did not happen immediately."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            3,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "construction"
+          ],
+          "masked_value": "先 + action"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "explanation"
+          ],
+          "masked_value": "Marks the first action in a sequence."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            4,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "construction"
+          ],
+          "masked_value": "坐 + 下来"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "explanation"
+          ],
+          "masked_value": "下来 marks the transition into a seated state."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            5,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            6,
+            "construction"
+          ],
+          "masked_value": "来得及"
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            6,
+            "explanation"
+          ],
+          "masked_value": "States that there is sufficient time to do something."
+        },
+        {
+          "path": [
+            "grammar_exceptions",
+            6,
+            "status"
+          ],
+          "masked_value": "explicit_scaffold_required_before_serving"
+        },
+        {
+          "path": [
+            "payload",
+            "scaffolded_difficulty"
+          ],
+          "masked_value": "Beginner reading with explicit contextual vocabulary glosses and construction notes; no vocabulary or grammar mastery is presumed."
+        },
+        {
+          "path": [
+            "payload",
+            "grammar_scaffold_visibility"
+          ],
+          "masked_value": "Show generic construction help before practice; keep instantiated answer explanations and full passage translation until after answers."
+        }
+      ],
+      "masked_free_target_occurrences": 1,
+      "sibling_translation_check": "No free target token occurs in any bilingual question or option, so no sibling English field translates an assessed occurrence. No authored scaffold defines 人 or contains a target-bearing phrase. Full passage English and answer explanations are post-answer only.",
+      "visibility_boundary": [
+        "answer",
+        "explanation",
+        "evidence_quote",
+        "passage_translation_en are excluded from pre-answer display"
+      ],
+      "boundary_proposals": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "surface": "有人",
+          "occurrence": 1,
+          "pieces": [
+            "有",
+            "人"
+          ],
+          "reason": "Existential 有 followed by free noun 人 on a described path; not an indivisible lexical gloss for 有人.",
+          "review_reference": "AUTH-e000012-reading-007 author contextual proposal; independent review pending"
+        }
+      ]
+    }
+  ],
+  "scenario_families": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "family_id": "f-000012-reading-007",
+      "situation": "A ferry-entrance diagram separately routes a traveler and a suitcase; a stable phone photograph preserves wind-shaken instructions.",
+      "causal_structure": "Interpret a category-specific route and coordinate two entities; a known bag route does not decide the traveler route.",
+      "exclusion_comparison": "Does not involve an arriving vehicle carrying people/goods, a counted seating arrangement, an occupancy sign, a photo-folder classification, or distributed per-person supplies."
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "family_id": "f-000012-reading-008",
+      "situation": "A street drawing for a younger brother has human figures taller than a bus; the artist uses a real street photograph before gifting it.",
+      "causal_structure": "Use human physical scale to choose a corrective visual proportion, rather than extract a count or classify the subject of a photograph.",
+      "exclusion_comparison": "No photo sorting, group seating, human staffing, or garden planting. The photograph is a reference for scale correction."
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "family_id": "f-000012-reading-009",
+      "situation": "A landscape photographer pauses after a route sign reports human presence, because the intended composition contains only mountains and clouds.",
+      "causal_structure": "Infer an interference risk to a photographic goal, then compare route choices while time allows.",
+      "exclusion_comparison": "No door camera, noise-source test, room occupancy rule, box-moving anchor, intended biscuit recipient, or photo-folder sorting."
+    }
+  ],
+  "support_policy": "Every contextual glossary is editorial and not dictionary evidence. Generic 个 is not glossed as a human-exclusive classifier. All realized constructions require explicit scaffolding; foundation membership is not learner mastery. Root supplies canonical support bindings and derived annotations.",
+  "source_scope": "Pinned cedict-20261103 line5664 supports lexical person/people and the listed classifiers only; generated stories and grammatical interpretations are editorial.",
+  "approvals": {
+    "author_self_approval": false,
+    "independent_model_review": "pending",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "unresolved_issues": []
+}

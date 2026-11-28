@@ -1,0 +1,59 @@
+{
+  "job_id": "REPAIR-e000012-listening-010",
+  "produced_ids": [
+    "a-000012-listening-010",
+    "a-000012-listening-011",
+    "a-000012-listening-012"
+  ],
+  "revision": 2,
+  "scenario_families": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "family_id": "f-000012-listening-010",
+      "scenario": "A voice note about a jigsaw puzzle.",
+      "adaptation": "Revision of its own predecessor; family unchanged."
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "family_id": "f-000012-listening-011",
+      "scenario": "A household conversation about a robot vacuum cleaner.",
+      "adaptation": "Revision of its own predecessor; family unchanged."
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "family_id": "f-000012-listening-012",
+      "scenario": "A conversation about a multipurpose scale in an exhibition hall.",
+      "adaptation": "Revision of its own predecessor; family unchanged."
+    }
+  ],
+  "actual_checks": {
+    "allocated_ids_quantity_revision_family_and_patterns": "passed",
+    "one_primary_sense_and_target_occurrence": "passed",
+    "three_bilingual_questions_and_aligned_distinct_options": "passed",
+    "keys_and_unique_exact_quotes": "passed",
+    "canonical_newline_joined_turns": "passed",
+    "45_to_90_han_planning_range": "passed",
+    "scoped_segmentation_overrides_valid_and_nonoverlapping": "passed (prepare_overrides imported and called without CLI mutation)",
+    "local_support_surfaces_present_no_target_translation": "passed",
+    "derived_arrays_spans_and_measurements_omitted": "passed",
+    "predecessor_and_inputs_unchanged": "passed SHA-256 comparison against assignment hashes",
+    "new_support_and_post_answer_request_grammar_audit": "passed; L012 什么/现在 explicitly glossed; L010 request-causation grammar declared"
+  },
+  "output_sha256s": {
+    "assets.jsonl": "0429af79ab1e0f9cc1f57d4be449f79f3791d54eb6f92f8a5bdbe5484d8aabd8",
+    "repair-checks.json": "4654f7752f828ddb893b6e0e88e7d8710f3884de156b3b223e582f1bb58a3f1b"
+  },
+  "unresolved_issues": [],
+  "pending_work": [
+    "Apply scoped contextual gloss proposals; current annotator does not execute scope metadata.",
+    "Recompute evidence spans, Han/3 durations, canonical and all zh-field annotations/support/difficulty; review long-match ambiguities.",
+    "Run schema/mechanical validation, then fresh key-free independent linguistic review of revision2."
+  ],
+  "status": "semantic_repair_authored; coordinator assembly and independent review pending",
+  "approval_claims": {
+    "model_review": "pending",
+    "human_review": "pending",
+    "publication": "draft"
+  },
+  "next_step": "Coordinator assembles derived annotations and scoped contextual glosses, validates revision2 and requests fresh key-free review. No audio has been produced."
+}

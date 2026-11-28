@@ -1,0 +1,73 @@
+{
+  "release_id": "mandarin-parallel-20261105-v2",
+  "protocol_version": "1.1.0",
+  "tested_code_commit": "05e107a0e528a80b80621bbdfbffc800f2915dd1",
+  "independent_review": {
+    "path": "content/production/parallel/validation/v2/independent-review.json",
+    "sha256": "db7075f4f5264d0b006aab126a779e57fb9edba4b5eeda4144867fde7a593519",
+    "reviewer_identity": "/root/independent_review_v2",
+    "reviewer_model": "gpt-6.1-terra",
+    "reasoning_effort": "high",
+    "findings_remaining": 0
+  },
+  "checks": [
+    {
+      "command": "python -m unittest discover -s content/production/parallel -p test_*.py",
+      "passed": 66,
+      "failed": 0
+    },
+    {
+      "command": "python -m unittest discover -s content/tools -p test_*.py",
+      "passed": 118,
+      "failed": 0
+    },
+    {
+      "command": "python content/production/parallel/verify_release.py",
+      "result": "valid true; all source, tool and application object pins match"
+    },
+    {
+      "command": "python content/production/parallel/multi_author_smoke.py",
+      "result": "passed: two distinct asset authors, a distinct repair author, retained predecessor, independent mock lexical/asset reviewers, nested prepare/blind responses/reveal, real mechanical validator, real canonical checkpoints, two accepted synthetic assets, local atomic two-ref push/lock release"
+    },
+    {
+      "command": "python content/production/parallel/smoke.py",
+      "result": "passed: real unchanged corpus and empty incomplete checkpoint, exact owner delivery hash, isolated canonical reports and local atomic two-ref push/lock release"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    },
+    {
+      "command": "Compare original assignments, reservations, frozen/input packets and old packet helper to 4b74a99",
+      "result": "15 files byte-identical; all changed paths confined to content/production/parallel/"
+    },
+    {
+      "command": "Compare current full Pages to specification snapshots",
+      "result": "both byte-identical on 2026-11-05"
+    }
+  ],
+  "scope": {
+    "new_production_lexical_entries": 0,
+    "new_production_assets": 0,
+    "canonical_acceptance_writes": 0,
+    "shared_claim_changes": 0,
+    "application_contract_changes": 0,
+    "merges": 0,
+    "learner_publication": false,
+    "background_authoring_started": false
+  },
+  "limitations": [
+    "Mock review evidence in synthetic tests is not Mandarin linguistic approval.",
+    "Hash bindings enforce evidence consistency; actual reviewer independence and blind-answer custody also require the documented procedure.",
+    "Incomplete legacy provenance requires explicit v1.1 evidence or new review; historical files are never silently repinned.",
+    "Remote writers share the authorized account; per-agent server ACLs are not claimed.",
+    "Current active ownership is always read from the remote ledger; recorded snapshots are historical."
+  ],
+  "evidence_sha256": {
+    "content/production/parallel/validation/v2/empty-smoke.log": "a350a52b0ee980d0698278a79e8b2f053c71250b223b478c72c96bc9123a102b",
+    "content/production/parallel/validation/v2/existing-tests.log": "2e9a79b89260fa660d03a8aae6267943f51434c3107b31f487599da0aaff7259",
+    "content/production/parallel/validation/v2/independent-review.json": "db7075f4f5264d0b006aab126a779e57fb9edba4b5eeda4144867fde7a593519",
+    "content/production/parallel/validation/v2/multi-author-smoke.log": "0775ed1b23c30dcc8919e447998948ae0264e6760c68d0d4415be7611a4286a8",
+    "content/production/parallel/validation/v2/protocol-tests.log": "392f1a1b5f70d5f30093fcdb79d4311aab82a9787417505b23067a0be8d03e54"
+  }
+}

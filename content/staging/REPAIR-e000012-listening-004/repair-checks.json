@@ -1,0 +1,195 @@
+{
+  "job_id": "REPAIR-e000012-listening-004",
+  "check_kind": "local_author_semantic_and_structure_checks",
+  "result": "passed_local_checks_only",
+  "independent_review": "pending; no acceptance or annotation-review pass claimed",
+  "input_sha256": {
+    "production/jobs/REPAIR-e000012-listening-004.json": "eead913a08ed4d770c70d83b1e17b1b60f22160b749f57452b6c68e0e37e0760",
+    "staging/REPAIR-e000012-listening-004/inputs.json": "9fc99872eef94cd2e7c00866ad0d17f4a4f8e5c97563746558e8dbf85207eee6",
+    "production/author-policy.md": "7034ff21940e87066159837b18d75cdbb43b7d5d5e3f1489e763b314bc171e9a",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "staging/REVIEW-AUTH-e000012-listening-001/review.json": "7550adfb59f9a77a8797c030a7a280ffa8a527e0c0b230b9b23fb644fb3bf6f9",
+    "staging/TOOL-ANNOTATE-001/README.md": "ad8768fe579a82883b50abea0beb3297ec1760a367ac395bcd4cea8049a964b9"
+  },
+  "assets_jsonl_sha256": "388bfa4b006677658674a8f3527b3e36ff4cdb7483730e7e90a73bc6de2af4e6",
+  "asset_checks": [
+    {
+      "asset_id": "a-000012-listening-004",
+      "revision": 2,
+      "han_count": 54,
+      "answer_keys": [
+        "B",
+        "B",
+        "A"
+      ],
+      "questions": [
+        {
+          "question_id": "q1",
+          "key": "B",
+          "unique_exact_evidence": "店里缺人",
+          "bilingual_and_options_aligned": true
+        },
+        {
+          "question_id": "q2",
+          "key": "B",
+          "unique_exact_evidence": "车先放在门口",
+          "bilingual_and_options_aligned": true
+        },
+        {
+          "question_id": "q3",
+          "key": "A",
+          "unique_exact_evidence": "早上九点来",
+          "bilingual_and_options_aligned": true
+        }
+      ],
+      "annotation_override_count": 2,
+      "override_shape_paths_occurrences_nonoverlap_pass": true,
+      "speaker_turn_text_join_pass": true,
+      "target_pattern_realization": "ordinary human noun",
+      "record_sha256_utf8_jsonl_line_without_newline": "1c7452e922ef28cd0b02c102d9dd59c71d887ca9c92656c8bb724ba1fb043db4"
+    },
+    {
+      "asset_id": "a-000012-listening-005",
+      "revision": 2,
+      "han_count": 51,
+      "answer_keys": [
+        "C",
+        "A",
+        "A"
+      ],
+      "questions": [
+        {
+          "question_id": "q1",
+          "key": "C",
+          "unique_exact_evidence": "三个人",
+          "bilingual_and_options_aligned": true
+        },
+        {
+          "question_id": "q2",
+          "key": "A",
+          "unique_exact_evidence": "车停在树下",
+          "bilingual_and_options_aligned": true
+        },
+        {
+          "question_id": "q3",
+          "key": "A",
+          "unique_exact_evidence": "在桌上",
+          "bilingual_and_options_aligned": true
+        }
+      ],
+      "annotation_override_count": 4,
+      "override_shape_paths_occurrences_nonoverlap_pass": true,
+      "speaker_turn_text_join_pass": true,
+      "target_pattern_realization": "ordinary human noun; literal 三+个+人 additionally realized in 005",
+      "record_sha256_utf8_jsonl_line_without_newline": "6c0adce175513b47cd94035971fd94cdaee5914f5e4adaaf5d9e4e605da6a83c"
+    },
+    {
+      "asset_id": "a-000012-listening-006",
+      "revision": 2,
+      "han_count": 55,
+      "answer_keys": [
+        "C",
+        "A",
+        "C"
+      ],
+      "questions": [
+        {
+          "question_id": "q1",
+          "key": "C",
+          "unique_exact_evidence": "还有人",
+          "bilingual_and_options_aligned": true
+        },
+        {
+          "question_id": "q2",
+          "key": "A",
+          "unique_exact_evidence": "先关窗，十分钟后",
+          "bilingual_and_options_aligned": true
+        },
+        {
+          "question_id": "q3",
+          "key": "C",
+          "unique_exact_evidence": "十分钟后再检查一次",
+          "bilingual_and_options_aligned": true
+        }
+      ],
+      "annotation_override_count": 5,
+      "override_shape_paths_occurrences_nonoverlap_pass": true,
+      "speaker_turn_text_join_pass": true,
+      "target_pattern_realization": "ordinary human noun",
+      "record_sha256_utf8_jsonl_line_without_newline": "025820ec37d0fe5d2a8429d843768b03ae4803c6a6eb9fdba253aef65cecf491",
+      "distinct_free_ren_and_renyuan_contexts_checked": true
+    }
+  ],
+  "repaired_findings": [
+    {
+      "finding_id": "L004-TD",
+      "asset_id": "a-000012-listening-004",
+      "change": "Replaced helper-availability proposition and later 他/接电话 shortcuts with 店里缺人. q1 distinguishes more helpers from more tools or parking spaces; only 人 gives the shortage category.",
+      "author_target_assessment": "With 人 masked in 店里缺□, the rest of the dialogue supplies no shortage category. The caller problem, tomorrow return and key request fit several shop-resource shortages. This is an author counterfactual check, not independent acceptance."
+    },
+    {
+      "finding_id": "L004-WORD",
+      "asset_id": "a-000012-listening-004",
+      "change": "The question asks which resource this shop needs more of. 缺人 is explicitly scaffolded as a staffing shortage; the question no longer asks whether somebody is physically in the shop."
+    },
+    {
+      "finding_id": "L004-ANN",
+      "asset_id": "a-000012-listening-004",
+      "change": "Removed the original 有人 propositions. Actual new 缺人 occurrences in passage and Chinese explanation have local 缺+人 overrides, preserving the free noun 人."
+    },
+    {
+      "finding_id": "L005-TD",
+      "asset_id": "a-000012-listening-005",
+      "change": "The arrival reports 三个人. q1 uses luggage/food/passenger alternatives; there is no getting-out, waiting, washing, human pronoun or other paraphrase identifying the arriving human category. Building doors and key location support separate questions.",
+      "author_target_assessment": "With 人 masked, 三个□ reports three units without identifying their category. The stationary vehicle, building door and key facts do not distinguish passengers from transported luggage or food. Target 人 supplies human reference; count alone does not."
+    },
+    {
+      "finding_id": "L005-ANN",
+      "asset_id": "a-000012-listening-005",
+      "change": "Overrides split actual 到+了, 三+个+人 (passage and explanation) and 我+去. Removed old 组织者要带大家去哪里 wording, so 带大/家去 require no override. No global 个人 or 到了 split is asserted."
+    },
+    {
+      "finding_id": "L006-TD",
+      "asset_id": "a-000012-listening-006",
+      "change": "Replaced kitchen washing and coming-out cues with the bare remaining-presence report 还有人. q1 distinguishes people remaining from goods awaiting removal or operating machinery. Window/light conditions and ten-minute recheck support separate general questions.",
+      "author_target_assessment": "With 人 masked in 还有□, upstairs could still contain goods, machinery or people. The speaker preparing to leave is not the unknown upstairs referent. There is no upstairs activity or personal pronoun selecting the human answer."
+    },
+    {
+      "finding_id": "L006-ANN",
+      "asset_id": "a-000012-listening-006",
+      "change": "Bare 还有人 in the canonical report and explanatory quotation splits 还+有+人. The distinct option/explanatory compound 人员 remains lexical via separate 还+有+人员+停留 and 仍+有+人员+停留 overrides. 我等会儿 splits 我+等会儿. Removed old 我等厨房的人 and 交班时机器 strings; no archaic-we or 时机 gloss is inherited."
+    },
+    {
+      "finding_id": "L006-ZH",
+      "asset_id": "a-000012-listening-006",
+      "change": "Removed the old unnatural 机器停止响后 and ambiguous cup-delivery alternative. New choices use natural 关窗/锁门/关灯 and 马上/一小时后/十分钟后 with aligned English."
+    },
+    {
+      "finding_id": "LB-KEY-PATTERN",
+      "asset_ids": [
+        "a-000012-listening-004",
+        "a-000012-listening-005",
+        "a-000012-listening-006"
+      ],
+      "change": "Independent option positions now yield B-B-A, C-A-A and C-A-C; no asset has a one-of-each A/B/C constraint."
+    },
+    {
+      "finding_id": "LB-SUPPORT",
+      "asset_ids": [
+        "a-000012-listening-004",
+        "a-000012-listening-005",
+        "a-000012-listening-006"
+      ],
+      "change": "Supplied contextual editorial supports for canonical dialogue and Chinese instructions/questions/options/explanations. Explicit grammar declarations include placement, question/explanation constructions, aspect, sequencing, possession and the counted-person scaffold. Removed old ambiguous-source gloss metadata by supplying raw semantic records; automatic annotation statuses remain pending. CEDICT remains only the target lexical provenance."
+    }
+  ],
+  "canonical_mutation_tools_run": false,
+  "audio_calls_or_artifacts": false,
+  "limitations": [
+    "These are local author checks, not a fresh blinded review.",
+    "Offsets, token-entry bindings, support coverage and derived difficulty must be regenerated by the coordinator with the annotation overrides.",
+    "No blanket lexical sense or dictionary candidate approval is asserted.",
+    "No audio exists; connected speech, timing, intelligibility and measured listening difficulty remain unverified."
+  ],
+  "unresolved_issues": []
+}

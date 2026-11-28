@@ -1,0 +1,187 @@
+{
+  "job_id": "LEX-0005",
+  "batch_id": "LEX-0005",
+  "worker_identity": "/root/lex_0005",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "status": "lexical_proposal_ready_for_independent_review",
+  "entry_ids": [
+    "e000007"
+  ],
+  "outputs": [
+    {
+      "path": "staging/LEX-0005/lexicon.jsonl",
+      "sha256": "349e4c275942a84f1e0ab5857398117d55cd881bda6fd0e30fa928219384be62",
+      "records": 1
+    },
+    {
+      "path": "staging/LEX-0005/senses.jsonl",
+      "sha256": "0067447fde9b71b51a8fb98c4900559b1eb2d8038ac450a79295b2247b8c556d",
+      "records": 4
+    },
+    {
+      "path": "staging/LEX-0005/patterns.jsonl",
+      "sha256": "1abc69c4e1d00ec5f699c24fc93dad284df9adca85846dfcf236491b953ebc0c",
+      "records": 3
+    },
+    {
+      "path": "staging/LEX-0005/pronunciations.jsonl",
+      "sha256": "652a06c178b519fd75233c5d672a364e6c9b4d962df9c9592369b7f383e8596f",
+      "records": 1
+    },
+    {
+      "path": "staging/LEX-0005/freeze-proposal.json",
+      "sha256": "6a799b569e2768d4e370e9fbb04c55b19b5cd28fc80883c81c0f7dbde31aa4d2",
+      "records": null
+    },
+    {
+      "path": "staging/LEX-0005/evidence-checks.json",
+      "sha256": "e742057ffc6c99591993651a20a9dd09b26c3edbbbe6edfcc4908a0803f9dd6c",
+      "records": null
+    }
+  ],
+  "counts": {
+    "lexical_entries": 1,
+    "senses": 4,
+    "proposed_supported_objectives": 3,
+    "secondary_deferred_senses": 1,
+    "patterns": 3,
+    "pronunciations": 1,
+    "assets": 0
+  },
+  "summary": "Verified one exact 在 row and zai4 citation reading. Proposes locative predicate, locative action adjunct (editorial realization of the same location meaning), and pre-verbal progress as three scoped objectives. Existence/alive remains grouped and deferred. Broader grammar and unsupported temporal/abstract objectives remain explicitly blocked/deferred.",
+  "id_usage": {
+    "entry_ids": [
+      "e000007"
+    ],
+    "sense_ids": [
+      "s000046",
+      "s000047",
+      "s000048",
+      "s000049"
+    ],
+    "pattern_ids": [
+      "p000081",
+      "p000082",
+      "p000083"
+    ],
+    "pronunciation_ids": [
+      "pr000025"
+    ]
+  },
+  "reserved_but_unused": {
+    "sense_ids": [
+      "s000050",
+      "s000051",
+      "s000052",
+      "s000053",
+      "s000054",
+      "s000055",
+      "s000056",
+      "s000057",
+      "s000058",
+      "s000059",
+      "s000060"
+    ],
+    "pattern_ids": [
+      "p000084",
+      "p000085",
+      "p000086",
+      "p000087",
+      "p000088",
+      "p000089",
+      "p000090",
+      "p000091",
+      "p000092",
+      "p000093",
+      "p000094",
+      "p000095",
+      "p000096",
+      "p000097",
+      "p000098",
+      "p000099",
+      "p000100",
+      "p000101",
+      "p000102",
+      "p000103",
+      "p000104",
+      "p000105",
+      "p000106",
+      "p000107",
+      "p000108",
+      "p000109",
+      "p000110",
+      "p000111",
+      "p000112"
+    ],
+    "pronunciation_ids": [
+      "pr000026",
+      "pr000027",
+      "pr000028",
+      "pr000029",
+      "pr000030",
+      "pr000031",
+      "pr000032"
+    ]
+  },
+  "evidence_verification": "All eight envelope-pinned input hashes, compressed/decompressed CEDICT hashes, exact line 24937 and UTF-8 row checksum verified. One exhaustive exact simplified-headword match.",
+  "inventory_status": "partial; complete accounting of the one pinned row, not exhaustive Mandarin sense or construction coverage",
+  "unresolved_issues": [
+    {
+      "id": "LEX5-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000046",
+        "s000047",
+        "s000048",
+        "p000081",
+        "p000082",
+        "p000083"
+      ],
+      "evidence": "staging/LEX-0005/freeze-proposal.json; CC-CEDICT line 24937 supports meanings, while construction templates/POS/commonness are editorial.",
+      "next_action": "Fresh independent reviewer must adjudicate the scoped proposal; coordinator must record freeze decision before authoring."
+    },
+    {
+      "id": "LEX5-I02",
+      "severity": "major",
+      "affected_ids": [
+        "s000049"
+      ],
+      "evidence": "CC-CEDICT line 24937 gloss to exist; to be alive; no contextual distribution supplied.",
+      "next_action": "Keep deferred; obtain contextual evidence or scoped editorial adjudication before a pattern or assets."
+    },
+    {
+      "id": "LEX5-I03",
+      "severity": "major",
+      "affected_ids": [
+        "s000048",
+        "p000083",
+        "e000007"
+      ],
+      "evidence": "staging/LEX-0005/freeze-proposal.json blocked_objectives LEX5-B01/LEX5-B03; line 24937 does not establish full progressive grammar, temporal/abstract uses.",
+      "next_action": "Restrict any scoped freeze to declared affirmative templates; separately research blocked extensions before broadening."
+    }
+  ],
+  "reviews": {
+    "mechanical": "local_evidence_and_reference_checks_passed",
+    "independent_model_review": "pending",
+    "human_review": "pending",
+    "approval_claimed": false
+  },
+  "next_action": "Fresh independent reviewer inspects these six payload files and records a decision before coordinator freeze. Author only scoped objectives approved by that decision.",
+  "constraints_observed": [
+    "Writes confined to seven requested output files under staging/LEX-0005/.",
+    "Envelope and inputs.json unchanged.",
+    "No canonical registry/schema/source/coverage edits, agents, remote writes, audio, HSK inference or fabricated approvals.",
+    "No held-out evaluation material read."
+  ],
+  "validation_commands": [
+    {
+      "command": "python -m json.tool staging/LEX-0005/handoff.json",
+      "status": "passed"
+    }
+  ]
+}

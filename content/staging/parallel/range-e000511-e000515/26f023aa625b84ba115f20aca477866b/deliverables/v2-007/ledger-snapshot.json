@@ -1,0 +1,2232 @@
+{
+  "run_id": "26f023aa625b84ba115f20aca477866b",
+  "release_id": "mandarin-parallel-20261105-v2",
+  "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "claim_release_id": "mandarin-parallel-20261105-v2",
+  "claim_commit": "00f0aeac53afa7ecdb061b14e35786f3234f8430",
+  "token_sha256": "61539b869cb9dda124d65809efa181d5cfe35e4728d6e81fa0f66a2aedb6ea6f",
+  "state": "working",
+  "lease_state": "active",
+  "historical_ledger": {
+    "path": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/ledger.json",
+    "sha256": "ffd7850044d29284a18ca2df2e48e3bf1fde322a11b3d214449fba94fc794705"
+  },
+  "jobs": {
+    "V2-REVIEW-LEX-511-512-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/assignment.json",
+      "assignment_sha256": "647db190051f556b47f324f80b59845a9ca7cd78a82d912d2f8009868452ce71",
+      "started_at": "2026-11-05T05:09:37.128586+00:00",
+      "worker_identity": "26f023aa-v2-review-lex511512-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "completed_at": "2026-11-05T05:17:07.823422+00:00",
+      "output_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/handoff.json": "da58911af7ef5eb18734d7f5ce9449351d50fded8efd65ee4730b9beac655e92"
+      },
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000485-REC-26f023aa": {
+      "state": "accepted_draft",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assignment.json",
+      "assignment_sha256": "a9e369193d0fc1e4dcaa8af55675af8a0287d4771b4e5d4ea9bd9a25d217f010",
+      "worker_identity": "v2-auth-s000485-rec-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_at": "2026-11-05T05:16:14.490673+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-001",
+        "a-000511-listening-002",
+        "a-000511-listening-003",
+        "a-000511-reading-001",
+        "a-000511-reading-002",
+        "a-000511-reading-003"
+      ],
+      "family_ids": [
+        "f-000511-listening-001",
+        "f-000511-listening-002",
+        "f-000511-listening-003",
+        "f-000511-reading-001",
+        "f-000511-reading-002",
+        "f-000511-reading-003"
+      ],
+      "author_completed_at": "2026-11-05T05:23:55.143843+00:00",
+      "raw_author_sha256": "4139efab08e48c2032dd605166928640b180ef8b807440d0fd8609414d834b98",
+      "handoff_sha256": "b19365bc3b1e9eb579b092e1eb0edd9ff5aa56119a5a0b8a250d57f85890261d",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:23:55.143843+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-listening-001",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+              "reviewer_identity": "26f023aa-v2-review-s485-rec-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-listening-002",
+          "revision": 1,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+              "reviewer_identity": "26f023aa-v2-review-s485-rec-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-listening-003",
+          "revision": 1,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+              "reviewer_identity": "26f023aa-v2-review-s485-rec-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-reading-001",
+          "revision": 1,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+              "reviewer_identity": "26f023aa-v2-review-s485-rec-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-reading-002",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+              "reviewer_identity": "26f023aa-v2-review-s485-rec-sol-high"
+            }
+          ],
+          "superseded_by_revision": 3
+        },
+        {
+          "asset_id": "a-000511-reading-003",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+              "reviewer_identity": "26f023aa-v2-review-s485-rec-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-ADJUDICATE-511-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/assignment.json",
+      "assignment_sha256": "212f6fe9fb9ed05051bcd6c04ada4a7c1da8ea551488fefa32f4ee7ec3b9d549",
+      "worker_identity": "26f023aa-v2-adjudicator-astra-high",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:17:07.823624+00:00",
+      "completed_at": "2026-11-05T05:24:43.373737+00:00",
+      "output_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c"
+      },
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000485-SPEAK-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assignment.json",
+      "assignment_sha256": "482fc9a787904ed337ee93d327ea1d27b39c7b08cc79a95f9f23ff59c7d100a9",
+      "worker_identity": "v2-auth-s000485-speak-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:21:20.730448+00:00",
+      "allocated_asset_ids": [
+        "a-000511-speaking-001",
+        "a-000511-speaking-002",
+        "a-000511-speaking-003"
+      ],
+      "family_ids": [
+        "f-000511-speaking-001",
+        "f-000511-speaking-002",
+        "f-000511-speaking-003"
+      ],
+      "author_completed_at": "2026-11-05T05:33:52.043159+00:00",
+      "raw_author_sha256": "f4375cd0204ab1e2f14d287192849007c778a9738ed673281c4fbe52a07d6da3",
+      "handoff_sha256": "ac2391c6b98d1f9da9f6c8882b7f371f68942c09b2f0012842edcf6763492858",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "ab26dcaba293e4e33bedd0fb607f5a5a2cf8d05d239b9c5b301619eaab6590c3",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-SPEAK-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:33:52.043159+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-speaking-001",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-speaking-002",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-speaking-003",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000485-REC-26f023aa": {
+      "state": "repair",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:24:43.373846+00:00",
+      "worker_identity": "26f023aa-v2-review-s485-rec-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/inputs.json": "7e946d965ad7b9ad87ba0fca00206a2765321a0c5dc55cc901af0feba74741cf",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/assignment.json": "9f13390b07aae8367e5eb2c42598f373a082740fd9f80c6aba4e090e3624dfa7"
+      },
+      "phase_A_sha256": "5f6c2a4744d5fe050160fd0c10f41be64fadd21ec440ad933bc750ef55cb001c",
+      "phase_A_completed_at": "2026-11-05T05:26:33.471335+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/keys_B.json": "714138c4b622bda8547a284f467ce381c8d98b0bfe55854b8d880f5a731400d6",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/phase-B-inputs.json": "81698a8ab7f98239992c296445846e06cd324cf71a1889f5b2fbc2f24c2bc284",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/phase-B-assignment.json": "cb2d23cffb5f492f6b74ee0bdfd937aab90853d48ff83e5e0817c3a9932f4617"
+      },
+      "completed_at": "2026-11-05T05:40:44.301598+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-26f023aa/review-delivery.json",
+      "review_sha256": "b6c574681d60fa1e333321d4dd7151fbb2854d213eed8dec2aba4b9c1a731436",
+      "accepted_asset_ids": [
+        "a-000511-listening-002",
+        "a-000511-listening-003",
+        "a-000511-reading-001"
+      ],
+      "failed_asset_ids": [
+        "a-000511-listening-001",
+        "a-000511-reading-002",
+        "a-000511-reading-003"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000485-REC-R2-26f023aa": {
+      "state": "accepted_draft",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assignment.json",
+      "assignment_sha256": "d740c9110ba48a21728d408b690b6857845d6feaf406bcc05547eee50374a151",
+      "worker_identity": "26f023aa-v2-repair-s485-rec-r2-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:31:56.012067+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-001",
+        "a-000511-reading-002",
+        "a-000511-reading-003"
+      ],
+      "predecessors": {
+        "a-000511-listening-001": {
+          "revision": 1,
+          "content_sha256": "634b707158c48ddd9c4a3ce125fc0bb522d156c72f2734c7435d4e0b04dad1bf",
+          "source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+          "source_sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754"
+        },
+        "a-000511-reading-002": {
+          "revision": 1,
+          "content_sha256": "322cd5d29672a6f7b85779ff8b8467b1701dd993359a839ca35835f6a5e3a95e",
+          "source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+          "source_sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754"
+        },
+        "a-000511-reading-003": {
+          "revision": 1,
+          "content_sha256": "9359d40f367662d6de8148ec6b666fbd5e2a0c9749101301f57fbeadf9a9c51e",
+          "source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-REC-26f023aa/assembled/assets.jsonl",
+          "source_sha256": "6471bb39ed7a05cfdff7cd70fdbe5ad358c1c01bdc054dcc8390ab8cc0dcb754"
+        }
+      },
+      "author_completed_at": "2026-11-05T05:38:50.448308+00:00",
+      "raw_author_sha256": "9f3a94568216fe747da7be9ede350f005c9184af0b2bac99479f817997718624",
+      "handoff_sha256": "94aba6bfd54a6bdef71e1ca8b1707e5185885de5636b550a3fac7250ebd4b935",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:38:50.448308+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-listening-001",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-rec-r2-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-reading-002",
+          "revision": 2,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-rec-r2-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 3
+        },
+        {
+          "asset_id": "a-000511-reading-003",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-rec-r2-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000485-WRITI-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assignment.json",
+      "assignment_sha256": "24d2016d3fb376385d2f904d2a7de05e0f772063c4487afc7ddd1f53c79b6d20",
+      "worker_identity": "v2-auth-s000485-writi-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:38:49.139109+00:00",
+      "allocated_asset_ids": [
+        "a-000511-writing-001",
+        "a-000511-writing-002",
+        "a-000511-writing-003"
+      ],
+      "family_ids": [
+        "f-000511-writing-001",
+        "f-000511-writing-002",
+        "f-000511-writing-003"
+      ],
+      "author_completed_at": "2026-11-05T05:49:52.134475+00:00",
+      "raw_author_sha256": "c363312a5f3a11213983d31ec9b53ffdde70811536570d54664992e095d209d8",
+      "handoff_sha256": "32b974a5626dacf898a5acf206d76188859f0d0d565fffc8510465ceff800e00",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "a3677fb282ee35dd55f4f75864e6177157586463d48afd02f5c50895285fdd0c",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-WRITI-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:49:52.134475+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-writing-001",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-writing-002",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-writing-003",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000485-REC-R2-26f023aa": {
+      "state": "repair",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:40:44.353926+00:00",
+      "worker_identity": "v2-review-s000485-rec-r2-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/inputs.json": "0499da03566c8862686829f765c5f86bd68d9bf9f97e270d0c51c7270e852584",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/assignment.json": "ccae0c254aa863716d37459972b4fdbe1db468e9cacc034d25b73e6cea2d6282"
+      },
+      "author_jobs": [
+        "V2-REPAIR-s000485-REC-R2-26f023aa"
+      ],
+      "phase_A_sha256": "b1bf2d874a1b46bf60e3a4e8365510ed4a2101cb75fc18f088c90e5855509d07",
+      "phase_A_completed_at": "2026-11-05T05:41:55.375184+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/keys_B.json": "441bb18b8ee2b750812228071b3ff958c7b30a38b13d97c20001756aa26dc4e7",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-inputs.json": "ca9c14fbc5ffc95569b897e526542c3591081426ebf1baff3bb70595a0791c67",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/phase-B-assignment.json": "503ec099fe4c123665a134a56d4620ee5bcdbaf470fe79cc4b6b80b634daf1f0"
+      },
+      "completed_at": "2026-11-05T05:45:48.997408+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/review.json",
+      "review_sha256": "a3110ac4e325266d5d325b2425fe10f690aa9a548d1e63c89192f018898a2233",
+      "accepted_asset_ids": [
+        "a-000511-listening-001",
+        "a-000511-reading-003"
+      ],
+      "failed_asset_ids": [
+        "a-000511-reading-002"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000485-SPEAK-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "productive",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:45:49.065676+00:00",
+      "worker_identity": "v2-review-s000485-speak-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/inputs.json": "41cf2233c95bf953aaa5fec9d15e519b19a30847a1e179560b1723e3c06e073d",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/assignment.json": "4704681831c15164fca2726c9c794bde94bae0f889e32a29ac75638fc7a633b7"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000485-SPEAK-26f023aa"
+      ],
+      "completed_at": "2026-11-05T06:05:37.485334+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1.json",
+      "review_sha256": "a284dbc0f9a5b12f1e315affde58f37ef7000c435170eefad7daa8687042e1c9",
+      "accepted_asset_ids": [
+        "a-000511-speaking-001",
+        "a-000511-speaking-002",
+        "a-000511-speaking-003"
+      ],
+      "failed_asset_ids": [],
+      "recheck_1": {
+        "state": "independent_review",
+        "started_at": "2026-11-05T06:01:31.751090+00:00",
+        "trusted_hashes": {
+          "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-inputs.json": "48354d6af9e300b1c082ce2f3ffd6bc9fc181f2d6ddb8345533f88e8a238fece",
+          "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1-assignment.json": "cd83de1c530a78f6e9c76f7eebb65f153f90e810017e661917f58aa3b2b538af"
+        }
+      },
+      "retained_review_paths": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/review.json"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000485-R002-R3-26f023aa": {
+      "state": "accepted_draft",
+      "dispatch_state": "prepared_not_started",
+      "attempts": 1,
+      "repair_count": 2,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/assignment.json",
+      "assignment_sha256": "5e4e71dfdad233aa2adfb1f005bbe686d5e0a8908c81e50f8dd994c23dd26ca9",
+      "worker_identity": "26f023aa-v2-repair-s485-rec-r2-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "allocated_asset_ids": [
+        "a-000511-reading-002"
+      ],
+      "prepared_at": "2026-11-05T05:46:29.679301+00:00",
+      "author_completed_at": "2026-11-05T05:50:18.802137+00:00",
+      "raw_author_sha256": "d8a67e3402da6f0a3b81bb2f4fec141aceada82d83455093301a059f214a51d9",
+      "handoff_sha256": "f05de7e5c576dadde3267bd90a7cb2d1c1026d7084259d86ad899999bfeab5d7",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "d8a67e3402da6f0a3b81bb2f4fec141aceada82d83455093301a059f214a51d9",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-R002-R3-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:50:18.802137+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-reading-002",
+          "revision": 3,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-r002-r3-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000485-INTRO-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/assignment.json",
+      "assignment_sha256": "524fd8d2ca22fdccbea1fe1c890cbe76678e0713b75070e28cf4d8574db46b7e",
+      "worker_identity": "v2-auth-s000485-intro-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_at": "2026-11-05T05:46:39.559077+00:00",
+      "allocated_asset_ids": [
+        "a-000511-introduction-001"
+      ],
+      "family_ids": [
+        "f-000511-introduction-001"
+      ],
+      "author_completed_at": "2026-11-05T05:53:56.918492+00:00",
+      "raw_author_sha256": "adbd76a59d8209df892f43e817078618a4e1f01de7ba6b1d5c3e805e0ae209d0",
+      "handoff_sha256": "d636e699558468126e856b5dbf85359c37be5944f86e01edb9fd0718199fb749",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "f96d00f4a0d8fd6f192d07735f51357aa1b69e036a9d9db8a10892695a26d259",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:53:56.918492+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-introduction-001",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000485-R002-R3-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:50:54.871914+00:00",
+      "worker_identity": "v2-review-s000485-r002-r3-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/inputs.json": "09dfa029b11877c600116f0c85a4cbf753a9fdeee16bebc7463287f72941a0f5",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/assignment.json": "5bc9eef438b3debbb51a61567b7059439c260976e230ef337266daece876f96d"
+      },
+      "author_jobs": [
+        "V2-REPAIR-s000485-R002-R3-26f023aa"
+      ],
+      "phase_A_sha256": "fa3dcf2c8157a033935a06c712073f9b6cd54f50fd1b51e7f07ed5fae307ff15",
+      "phase_A_completed_at": "2026-11-05T05:52:56.562681+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/keys_B.json": "775271f181caa8e4805ee8cd82ee0e7b05679cff7c71cd336a47f2d4efbc1e25",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-inputs.json": "23af3714ef9f7df6fe18cd3be5d38dc06569fbcbb47d260868121c851b8dc0bd",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/phase-B-assignment.json": "e52982cb624952042f1c9142c1c2d473a3cc205bba2986c744b1d46718b5a185"
+      },
+      "completed_at": "2026-11-05T05:56:23.317299+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-R002-R3-26f023aa/review.json",
+      "review_sha256": "c4760a6a6bcc4fdb3a3ef784229926604438783d872f77ccd92f466feed472c4",
+      "accepted_asset_ids": [
+        "a-000511-reading-002"
+      ],
+      "failed_asset_ids": [],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000485-SPEAK-R2-26f023aa": {
+      "state": "accepted_draft",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assignment.json",
+      "assignment_sha256": "246c6e17a426c1273a64f7dc1722493374110a44dae4ceabb2a11470c70f40a2",
+      "worker_identity": "26f023aa-coordinator-deterministic",
+      "model": "deterministic-python-3.12.14-no-model",
+      "model_requested": null,
+      "model_actual": null,
+      "reasoning_effort": "not-applicable-deterministic",
+      "allocated_asset_ids": [
+        "a-000511-speaking-001",
+        "a-000511-speaking-002",
+        "a-000511-speaking-003"
+      ],
+      "started_at": "2026-11-05T05:52:35.703130+00:00",
+      "author_completed_at": "2026-11-05T05:53:16.413501+00:00",
+      "raw_author_sha256": "dee8f30b715e43de981c29f4d34c2195cb8d18b29416834a9794b5793afa668e",
+      "handoff_sha256": "e94a4272f9b8c28453281887f8721496e3bd35cc50ae785ab46e0360732591b5",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "6f704dbbcaf3d9840be61b405a137bc82eab81a9360f92c98b095c732d8e5cd5",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-SPEAK-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T05:53:16.413501+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-speaking-001",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1.json",
+              "reviewer_identity": "v2-review-s000485-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-speaking-002",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1.json",
+              "reviewer_identity": "v2-review-s000485-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-speaking-003",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-SPEAK-26f023aa/recheck-1.json",
+              "reviewer_identity": "v2-review-s000485-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000485-WRITI-INTRO-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "productive",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T05:56:23.387307+00:00",
+      "worker_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/inputs.json": "92dbeea8860d9e62867a2f639150133f1e693ad30217bba0f58398c2d791a484",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/assignment.json": "fd94a73d737c63c62abfe2f3f0ff9f6a2f2aa169e85b56f380343e7930682682"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000485-WRITI-26f023aa",
+        "V2-AUTH-s000485-INTRO-26f023aa"
+      ],
+      "completed_at": "2026-11-05T06:16:41.032941+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/recheck-1.json",
+      "review_sha256": "158a31369b73b148f76248a2a59283192489dd76de3fc09d572b180af07ed427",
+      "accepted_asset_ids": [
+        "a-000511-writing-001",
+        "a-000511-writing-002",
+        "a-000511-writing-003",
+        "a-000511-introduction-001"
+      ],
+      "failed_asset_ids": [],
+      "recheck_1": {
+        "state": "independent_review",
+        "started_at": "2026-11-05T06:13:10.976566+00:00",
+        "trusted_hashes": {
+          "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/recheck-1-inputs.json": "216fa14a27e6508b78a58624be848f4cc825d45e31d7439d9c7b11e62aa2272f",
+          "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/recheck-1-assignment.json": "b8a1a3128b540238a9ca983995680ce97257d606783d11ba5349a69ed40b0a63"
+        }
+      },
+      "retained_review_paths": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/review.json"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000486-REC-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assignment.json",
+      "assignment_sha256": "a26a1496192dc86e34609b89fd208365e4e76df6c31b345220893d13119a0ef5",
+      "worker_identity": "v2-auth-s000486-rec-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T05:58:22.879952+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "family_ids": [
+        "f-000511-listening-004",
+        "f-000511-listening-005",
+        "f-000511-listening-006",
+        "f-000511-reading-004",
+        "f-000511-reading-005",
+        "f-000511-reading-006"
+      ],
+      "author_completed_at": "2026-11-05T06:12:18.376973+00:00",
+      "raw_author_sha256": "aba3c1ace543eb25c7bff073620d52db49e6f8cf3c7f11ee6f0acc1355625560",
+      "handoff_sha256": "17a346b0bd5db66c4eb4c362cb36f0a4ad9a3163b260e2b4f9cf4293aa899359",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "f4b3833117083d80f9fe3837c613b7ed3167abc621fa4b2262e6689f1f38442c",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/mechanical-2.json",
+      "mechanical_passed": false,
+      "mechanical_at": "2026-11-05T06:12:18.376973+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-listening-004",
+          "revision": 1,
+          "current": false,
+          "decisions": [],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-listening-005",
+          "revision": 1,
+          "current": false,
+          "decisions": [],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-listening-006",
+          "revision": 1,
+          "current": false,
+          "decisions": [],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-reading-004",
+          "revision": 1,
+          "current": false,
+          "decisions": [],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-reading-005",
+          "revision": 1,
+          "current": false,
+          "decisions": [],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-reading-006",
+          "revision": 1,
+          "current": false,
+          "decisions": [],
+          "superseded_by_revision": 2
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000485-WRITI-INTRO-R2-26f023aa": {
+      "state": "accepted_draft",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-WRITI-INTRO-R2-26f023aa/assignment.json",
+      "assignment_sha256": "dc098dc4d8152ebc9b20470251cc9a94b952b8ec7821573e45c5fabafc9ac935",
+      "worker_identity": "v2-auth-s000485-writi-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "allocated_asset_ids": [
+        "a-000511-writing-001",
+        "a-000511-writing-002",
+        "a-000511-writing-003",
+        "a-000511-introduction-001"
+      ],
+      "started_at": "2026-11-05T06:06:16.850687+00:00",
+      "author_completed_at": "2026-11-05T06:10:24.046899+00:00",
+      "raw_author_sha256": "ca6fd8c3f83d0cc391a9e34709e791df4d4351206ce12eda714ed9cf635416d9",
+      "handoff_sha256": "8321a2146b761c1be98a7ac03f54c2fd5a6ea5c4677e6f23e8f25c1affb01686",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-WRITI-INTRO-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "93bdee116e272d08549917a2ab4f767286256cd2885018cf2b23cf3c5a28cba3",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-WRITI-INTRO-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:10:24.046899+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-writing-001",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/recheck-1.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-writing-002",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/recheck-1.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-writing-003",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/recheck-1.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-introduction-001",
+          "revision": 2,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-WRITI-INTRO-26f023aa/recheck-1.json",
+              "reviewer_identity": "v2-review-s000485-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-LEX-513-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-513-26f023aa/assignment.json",
+      "assignment_sha256": "4582b67e440feed87c9ce5306b38dc2da3750398d56f46ab05c5ee93c326e348",
+      "worker_identity": "26f023aa-v2-review-lex513-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:07:31.624090+00:00",
+      "completed_at": "2026-11-05T06:13:10.976880+00:00",
+      "output_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-513-26f023aa/review.json": "ac2ba4ff03dbc71f146eaffa58102573520d1ec5b0a2ca87d029d1d43eb9070f",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-513-26f023aa/handoff.json": "61742e6b367953385657cbbe9cdb4fd898a84c83490caba23e4c15542e94b0a0"
+      },
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000486-SPEAK-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assignment.json",
+      "assignment_sha256": "1ed3ccef17b5a62ed9cf4b91dad45df6f3073f8a078749f9fed9742e9a1aeacd",
+      "worker_identity": "v2-auth-s000486-speak-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:10:20.696758+00:00",
+      "allocated_asset_ids": [
+        "a-000511-speaking-004",
+        "a-000511-speaking-005",
+        "a-000511-speaking-006"
+      ],
+      "family_ids": [
+        "f-000511-speaking-004",
+        "f-000511-speaking-005",
+        "f-000511-speaking-006"
+      ],
+      "author_completed_at": "2026-11-05T06:30:44.204215+00:00",
+      "raw_author_sha256": "f3cfb18d5f24602b8334ad3d8e0ec868624c41c6772ee6204aa51a1c52f0761f",
+      "handoff_sha256": "db80feb18fc6c2a73dadb433309c94a0c78bcc56425d1bc4778fd6e5260b5447",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "c7ef6109333ea3711189fd8c48461a3c259167ac91fcfd84bf542b92b6e2ba90",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:30:44.204215+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-speaking-004",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/review-delivery.json",
+              "reviewer_identity": "v2-review-s000486-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-speaking-005",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/review-delivery.json",
+              "reviewer_identity": "v2-review-s000486-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-speaking-006",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/review-delivery.json",
+              "reviewer_identity": "v2-review-s000486-speak-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000486-WRITI-26f023aa": {
+      "state": "accepted_draft",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-WRITI-26f023aa/assignment.json",
+      "assignment_sha256": "9bfbfad761eb6f2a68ef205aaa4f552d60ecac49fac5b1d4477c2effcbe9d260",
+      "worker_identity": "v2-auth-s000486-writi-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:16:41.184423+00:00",
+      "allocated_asset_ids": [
+        "a-000511-writing-004",
+        "a-000511-writing-005",
+        "a-000511-writing-006"
+      ],
+      "family_ids": [
+        "f-000511-writing-004",
+        "f-000511-writing-005",
+        "f-000511-writing-006"
+      ],
+      "author_completed_at": "2026-11-05T06:30:52.986905+00:00",
+      "raw_author_sha256": "2bbd241e29292260fe4d9eb2689e5d67796865225cbfc5c98b2367912b27ce5c",
+      "handoff_sha256": "9931502e920dd71cc9aec4e639e5b74a245c7a98b3662f7e8a9b8a011c17a612",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-WRITI-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "d75391530a8057a7748f88db2b580e9f4dcd4321dbcc3d9198c89e83af15b63c",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-WRITI-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:30:52.986905+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-writing-004",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000486-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-writing-005",
+          "revision": 1,
+          "current": false,
+          "decisions": [
+            {
+              "decision": "changes_required",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000486-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": 2
+        },
+        {
+          "asset_id": "a-000511-writing-006",
+          "revision": 1,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000486-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/assignment.json",
+      "assignment_sha256": "f9a65b888a01886e2b067973b51222edda13bf7e1ccb320761f0a0276cbdf364",
+      "worker_identity": "26f023aa-v2-bound-annotation-adjudicator-astra-high",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:23:56.296069+00:00",
+      "completed_at": "2026-11-05T06:30:16.370758+00:00",
+      "assets_accepted": 0,
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000486-INTRO-26f023aa": {
+      "state": "accepted_draft",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-INTRO-26f023aa/assignment.json",
+      "assignment_sha256": "e98519d6118da434eaddf6ead1ba2d4c3493f1829094fc6d4adaf5992175ec61",
+      "worker_identity": "v2-auth-s000486-intro-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:23:56.341552+00:00",
+      "allocated_asset_ids": [
+        "a-000511-introduction-002"
+      ],
+      "family_ids": [
+        "f-000511-introduction-002"
+      ],
+      "author_completed_at": "2026-11-05T06:29:59.255769+00:00",
+      "raw_author_sha256": "1963d800a9020b4a04720de3f2c2c21f334302221abd6624245c3ca895d80302",
+      "handoff_sha256": "eeb29bf49d747fe278b84ecc72c90f116f13dd43d1ea71c734f6ecab30751edd",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-INTRO-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "83426601e58cd7a55832adfa0c995edacba76b6bc747d347b3af34a79f8d22e7",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-INTRO-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:29:59.255769+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-introduction-002",
+          "revision": 1,
+          "current": true,
+          "decisions": [
+            {
+              "decision": "accepted_draft",
+              "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/review.json",
+              "reviewer_identity": "v2-review-s000486-writi-intro-26f023aa-sol-high"
+            }
+          ],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000486-SPEAK-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "nonblind_recheck",
+      "attempts": 1,
+      "repair_count": 1,
+      "started_at": "2026-11-05T06:31:47.693867+00:00",
+      "worker_identity": "v2-review-s000486-speak-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/inputs.json": "e745c54c5a5ec2cd99756022754f45d4420ac63d303e5cc71150ce5e2d74c119",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/assignment.json": "f26e0206ccc3c8dbbcdbdd90ec9dfd7f0356eb92079b8203b5e0092d01412a3c"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000486-SPEAK-26f023aa"
+      ],
+      "completed_at": "2026-11-05T06:56:07.512411+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/recheck-1.json",
+      "review_sha256": "a6869e2dc8d3a359088c95d3fe14782737e059eb79de5de1f8eb802e63c9b089",
+      "accepted_asset_ids": [
+        "a-000511-speaking-004",
+        "a-000511-speaking-005",
+        "a-000511-speaking-006"
+      ],
+      "failed_asset_ids": [],
+      "recheck_assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/recheck-1-assignment.json",
+      "recheck_assignment_sha256": "a6fe68e49d2159e666ed9ac84405abf4ed30a445c3960dfed6d657c10b1ca2bd",
+      "recheck_started_at": "2026-11-05T06:46:52.525125+00:00",
+      "retained_review_paths": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-SPEAK-26f023aa/review-delivery.json"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000486-REC-R2-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/assignment.json",
+      "assignment_sha256": "2205b920eb993c15f4e3e4b4f520e3d00183856991c47e5da8586d2df0a852ff",
+      "worker_identity": "26f023aa-v2-repair-s486-rec-r2-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:32:20.168376+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "family_ids": [
+        "f-000511-listening-004",
+        "f-000511-listening-005",
+        "f-000511-listening-006",
+        "f-000511-reading-004",
+        "f-000511-reading-005",
+        "f-000511-reading-006"
+      ],
+      "author_completed_at": "2026-11-05T06:38:25.254153+00:00",
+      "raw_author_sha256": "f2b54e47c1c3f69174321d134e572ca5f6e822b6387c65036da45218adcedc01",
+      "handoff_sha256": "e7db9342913cb4613ab1c471fbc5a470e84a6c74008ccf17cf44c901837e122f",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "585f12b59fc5dff7ada910943fb0f8f078daaa289b823258d7d725d0fbb4dac0",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-REC-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:38:25.254153+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-listening-004",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-listening-005",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-listening-006",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-reading-004",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-reading-005",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-reading-006",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000486-WRITI-INTRO-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "nonblind_recheck",
+      "attempts": 1,
+      "repair_count": 1,
+      "started_at": "2026-11-05T06:36:50.471273+00:00",
+      "worker_identity": "v2-review-s000486-writi-intro-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/inputs.json": "315353477aca731a74564f2eb0384dd402afb97a44d3cca191f450d207f7ac01",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/assignment.json": "981bc1294c9f8c6539cd0c185d51c6fe2aa62ba9581e2540e34b780aa79a20ad"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000486-WRITI-26f023aa",
+        "V2-AUTH-s000486-INTRO-26f023aa"
+      ],
+      "completed_at": "2026-11-05T06:59:13.253540+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/recheck-1.json",
+      "review_sha256": "0b7712c87269839f88c95602180b5f5417fd49ed6adfff4172f4d2602edf2981",
+      "accepted_asset_ids": [
+        "a-000511-writing-004",
+        "a-000511-writing-005"
+      ],
+      "failed_asset_ids": [],
+      "recheck_assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/recheck-1-assignment.json",
+      "recheck_assignment_sha256": "f3595737869bce243332f272b30fd9d7329c9a9a39032d659d1e1c75dd914be5",
+      "recheck_started_at": "2026-11-05T06:46:52.760244+00:00",
+      "retained_review_paths": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-WRITI-INTRO-26f023aa/review.json"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000486-SPEAK-R2-26f023aa": {
+      "state": "mechanical_validation",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-SPEAK-R2-26f023aa/assignment.json",
+      "assignment_sha256": "e0f62e50faf1cc1b50adffda7a67a9014b51867e7d51cd13ac5ef33a27691344",
+      "worker_identity": "v2-auth-s000486-speak-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:39:06.374899+00:00",
+      "allocated_asset_ids": [
+        "a-000511-speaking-004",
+        "a-000511-speaking-005",
+        "a-000511-speaking-006"
+      ],
+      "family_ids": [
+        "f-000511-speaking-004",
+        "f-000511-speaking-005",
+        "f-000511-speaking-006"
+      ],
+      "author_completed_at": "2026-11-05T06:44:38.193294+00:00",
+      "raw_author_sha256": "4cb3c9af015a77f168547d05a0218cab47372146628a37c272ff0c14c8ff609d",
+      "handoff_sha256": "bf4580544a479e44d2c54d42191c2bef0456b6ad04ceb8ff1025cb9fa2f9646f",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "1ff06fd200858d4f118d83f401a42f635399d6acb633d5df11ead2efae5c2f6f",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-SPEAK-R2-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:44:38.193294+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-speaking-004",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-speaking-005",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-speaking-006",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000486-REC-R2-26f023aa": {
+      "state": "repair",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T06:42:53.145228+00:00",
+      "worker_identity": "v2-review-s000486-rec-r2-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/inputs.json": "b18581af60a153047319e7c58eb41253b11960c41170ab946b2903f8705de0b5",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/assignment.json": "c5baf14207b15cd965a156a41bca9d82483e350134ce0197723930934c6c0e2e"
+      },
+      "author_jobs": [
+        "V2-REPAIR-s000486-REC-R2-26f023aa"
+      ],
+      "extra_actual_inputs": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-s486-rec-r2.json": "e3c4abfc77a628eb5b38893c0d3f1cd4b4bb9ff080641941d1373412fca769bd"
+      },
+      "phase_A_sha256": "894932a3702e45f1a0a482caf0cb4067aae1219ee67763f9fe8478071d065312",
+      "phase_A_completed_at": "2026-11-05T06:44:46.034816+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/keys_B.json": "9b77ba1aba041988685db92b1a58ba66cc302007e304dabb1746ea59b8c3da65",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-inputs.json": "188009d1ecab6b28b3bfa31c6178a106adf9eb61dc0c626bcf4a706f4ec3b5a1",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/phase-B-assignment.json": "d684e8e28a85d9968bef019e1b642309955aa8f95935654db7375655d9e68889"
+      },
+      "completed_at": "2026-11-05T06:53:01.537219+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-REC-R2-26f023aa/review.json",
+      "review_sha256": "d4c4914bc3d93ecce627413dbe63c4395d83b23baa947e72f9482af803a9476e",
+      "accepted_asset_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "failed_asset_ids": [
+        "a-000511-listening-005"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000486-WRITI-R2-26f023aa": {
+      "state": "mechanical_validation",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-WRITI-R2-26f023aa/assignment.json",
+      "assignment_sha256": "5f83fd5c3f4b3b0798d24e9df6665ffa9ce497dc2ecf98bd339b214e692277d6",
+      "worker_identity": "26f023aa-coordinator-deterministic",
+      "model": "deterministic-python-3.12.14-no-model",
+      "reasoning_effort": "not-applicable-deterministic",
+      "allocated_asset_ids": [
+        "a-000511-writing-004",
+        "a-000511-writing-005"
+      ],
+      "family_ids": [
+        "f-000511-writing-004",
+        "f-000511-writing-005"
+      ],
+      "started_at": "2026-11-05T06:43:57.462539+00:00",
+      "author_completed_at": "2026-11-05T06:44:48.518731+00:00",
+      "raw_author_sha256": "d9b661660a5648313bd50c22253e1e7773f0993ef0177cfe28ee7681b51e6d80",
+      "handoff_sha256": "bcff1274a38090b11359f51e8bbfaa0d8a7b776d0a4da58e690f0e7b4d2b67c2",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-WRITI-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "1c51bcbe5f17a973e2498fcbdb7c26ba64b4b5f588718236e224aafcfcfafee8",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-WRITI-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:44:48.518731+00:00",
+      "revision_outcomes": [
+        {
+          "asset_id": "a-000511-writing-004",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        },
+        {
+          "asset_id": "a-000511-writing-005",
+          "revision": 2,
+          "current": true,
+          "decisions": [],
+          "superseded_by_revision": null
+        }
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000487-REC-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-REC-26f023aa/assignment.json",
+      "assignment_sha256": "2267fa1f841131ce03e15ed0f192f5509eb31ec0d5e5cfe3de742e05f6e42ae7",
+      "worker_identity": "v2-auth-s000487-rec-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:45:48.130216+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-007",
+        "a-000511-listening-008",
+        "a-000511-listening-009",
+        "a-000511-reading-007",
+        "a-000511-reading-008",
+        "a-000511-reading-009"
+      ],
+      "family_ids": [
+        "f-000511-listening-007",
+        "f-000511-listening-008",
+        "f-000511-listening-009",
+        "f-000511-reading-007",
+        "f-000511-reading-008",
+        "f-000511-reading-009"
+      ],
+      "author_completed_at": "2026-11-05T06:55:23.867442+00:00",
+      "raw_author_sha256": "b94bf1102f1e9adc5eb902ab5717c4ca9115e95bf8b7ea24f2342267e8321aed",
+      "handoff_sha256": "3023b98fc7b319b6f3786f79859c71e60da024ad4a5b30f16f48be4bb82b8c8e",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-REC-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "4641684642da4c7ae49319af26751b61325e58c01896d7c89b75feb01cd3a46f",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-REC-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:55:23.867442+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000486-L005-R3-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 2,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-L005-R3-26f023aa/assignment.json",
+      "assignment_sha256": "32063b40ffc8898682efdba4ff0594b313dc62ac06a7f15c324f73901566695a",
+      "worker_identity": "26f023aa-v2-repair-s486-rec-r2-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:53:54.396336+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-005"
+      ],
+      "family_ids": [
+        "f-000511-listening-004",
+        "f-000511-listening-005",
+        "f-000511-listening-006",
+        "f-000511-reading-004",
+        "f-000511-reading-005",
+        "f-000511-reading-006"
+      ],
+      "author_completed_at": "2026-11-05T06:56:10.150769+00:00",
+      "raw_author_sha256": "a43792bc80b17a7311a8382770f8d45dc683536d3becfd2ccb97a3faecf8762d",
+      "handoff_sha256": "a2558c6279f735eade7fe660fd22905823c374178b8a52c7eaed5267c9c58487",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-L005-R3-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "a22ccc4d50a77d25513448aeecd38e72f2b72d2b93a3d760481687da4775f283",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000486-L005-R3-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T06:56:10.150769+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000487-SPEAK-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-SPEAK-26f023aa/assignment.json",
+      "assignment_sha256": "c073eb07ca35c6ffd777472c3317d40908f15f3dfd7519e17a8aaff6cea21c82",
+      "worker_identity": "v2-auth-s000487-speak-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T06:56:07.749138+00:00",
+      "allocated_asset_ids": [
+        "a-000511-speaking-007",
+        "a-000511-speaking-008",
+        "a-000511-speaking-009"
+      ],
+      "family_ids": [
+        "f-000511-speaking-007",
+        "f-000511-speaking-008",
+        "f-000511-speaking-009"
+      ],
+      "author_completed_at": "2026-11-05T07:07:43.700242+00:00",
+      "raw_author_sha256": "c36f01c9fc795113d6a9d7eca318fcd8e94257924d7c420e2a3026adf092317e",
+      "handoff_sha256": "5a4daec2234a1a69c082c2f3ecd0f472b07128178085de1bad75b463e054ea4a",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-SPEAK-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "72360fffef9ebf32a3c6c496f8852cf814038df019795db1d2317a132edb3b43",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-SPEAK-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T07:07:43.700242+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000486-L005-R3-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T06:59:47.227330+00:00",
+      "worker_identity": "v2-review-s000486-l005-r3-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-L005-R3-26f023aa/inputs.json": "171ac1ca503b8571d85001e11ab81574af4d6cd2ebd6db2709854370af215155",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-L005-R3-26f023aa/assignment.json": "f6c549f7cec1d47d3118b83db4790aa639d0d6caeb091882cae20ac9a687af86"
+      },
+      "author_jobs": [
+        "V2-REPAIR-s000486-L005-R3-26f023aa"
+      ],
+      "extra_actual_inputs": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-V2-REVIEW-s000486-L005-R3-26f023aa.json": "a081a5dc7c44ec6905b931ce10bff12a441ddd8976facc7362401cc28083f158"
+      },
+      "phase_A_sha256": "f642ac1fb9e3339d581d437bc6dd7dc95a60360a74334dbf3a13bbbb0d286ca3",
+      "phase_A_completed_at": "2026-11-05T07:01:25.718213+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-L005-R3-26f023aa/keys_B.json": "0e770d7cbea60aa18f777258017b638ed23383f1609a90b3a3bc40db8f5c16c8",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-L005-R3-26f023aa/phase-B-inputs.json": "d1cdfa01aee90d2a84a58673f837371ff04ad7301509df8285ea136be5b1544d",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-L005-R3-26f023aa/phase-B-assignment.json": "bb92a900e6e4c1676d5fc4fa1542005570ab39109ee3d16d6d36e4be777a54ef"
+      },
+      "completed_at": "2026-11-05T07:05:58.715389+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000486-L005-R3-26f023aa/review.json",
+      "review_sha256": "71aa94aabdb1e6d8b3aad096456b9402eaea8c0b94ddc6bf696d5ec4ed9fccf9",
+      "accepted_asset_ids": [
+        "a-000511-listening-005"
+      ],
+      "failed_asset_ids": [],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000487-WRITI-INTRO-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-WRITI-INTRO-26f023aa/assignment.json",
+      "assignment_sha256": "adb827a66ca10655f3224f5c8e22007b2a40f0ccb784e113b85024c7c4798a52",
+      "worker_identity": "v2-auth-s000487-writi-intro-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T07:04:45.670278+00:00",
+      "allocated_asset_ids": [
+        "a-000511-writing-007",
+        "a-000511-writing-008",
+        "a-000511-writing-009",
+        "a-000511-introduction-003"
+      ],
+      "family_ids": [
+        "f-000511-writing-007",
+        "f-000511-writing-008",
+        "f-000511-writing-009",
+        "f-000511-introduction-003"
+      ],
+      "author_completed_at": "2026-11-05T07:20:11.766426+00:00",
+      "raw_author_sha256": "1909912114df34c99105c6611b2682ae47deac3942613c4ce611d6cf4f0a9943",
+      "handoff_sha256": "c38f4bdfcfe7b139c05991535eaea8c7ed9021fa8aa65bf19f904d70a530b61d",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-WRITI-INTRO-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "394043c45554a33b1710a46af88ee60a928f414b8012e43025253db677fc0c49",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000487-WRITI-INTRO-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T07:20:11.766426+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000487-REC-26f023aa": {
+      "state": "repair",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T07:05:58.964582+00:00",
+      "worker_identity": "v2-review-s000487-rec-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-26f023aa/inputs.json": "15e1b80daba7846b644ec555381ca59b93e3e618b9981dfb5e0eddf50bd2e251",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-26f023aa/assignment.json": "fb58f037e20cb782e31e92a8c16255f05a934363fe2234e3b813594090611251"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000487-REC-26f023aa"
+      ],
+      "extra_actual_inputs": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-V2-REVIEW-s000487-REC-26f023aa.json": "fb06e2f22aa38038f67d4ff94d81b83c8bd6687dc72692ac4184d1fdb196f901"
+      },
+      "phase_A_sha256": "33f6391013b3ab88b3a9d12816517b63f6c453fff3b93a4a4c5c229121dcb105",
+      "phase_A_completed_at": "2026-11-05T07:08:29.021420+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-26f023aa/keys_B.json": "ed8a382b4a50b17983c36137713d4d447a96f9888a1c7b7836f9a15bcfbe1f52",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-26f023aa/phase-B-inputs.json": "c191b9224731f786c9924ceb39838c3915ccd3f72f5b0b5fb68c3ac5f1b90ab4",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-26f023aa/phase-B-assignment.json": "944eb5a89e102ab888846bc4b6179d2784ea7d1f38c8f9c8b7f1d6e6008ad494"
+      },
+      "completed_at": "2026-11-05T07:16:13.667530+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-26f023aa/review.json",
+      "review_sha256": "b245d1253138978429c3dd53e98b8b19e0d351813d8fee33d2b51ba3f9d17ba0",
+      "accepted_asset_ids": [
+        "a-000511-listening-007",
+        "a-000511-listening-008",
+        "a-000511-listening-009",
+        "a-000511-reading-008"
+      ],
+      "failed_asset_ids": [
+        "a-000511-reading-007",
+        "a-000511-reading-009"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-LEX-s488-EXT-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/assignment.json",
+      "assignment_sha256": "a79102e7ea9794f02f875006c8f18ee2b3f0438bfb20c389619cc9862ea67abc",
+      "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "allocated_pattern_ids": [
+        "p000967"
+      ],
+      "allocated_asset_ids": [],
+      "started_at": "2026-11-05T07:15:43.237839+00:00",
+      "author_completed_at": "2026-11-05T07:26:00.711909+00:00",
+      "output_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/handoff.json": "962fce5d7e39b7b1fd0ed1c2982f627caffb4081ff0d7d4d1583b371b953b02b",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/proposal.json": "2dfa1513c7c99b909b1859bbbbf776cca4feabfa5e2da11980f06ed03b8ab8c5",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/evidence-checks.json": "b11b3d47ce93b3ef02c6db6f2d22f8040cc4b988d2753d5b51dbd324778438b4",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83"
+      },
+      "worker_active": false,
+      "next_action": "Original proposal retained; coherent candidate in V2-LEX-s488-REVISE receives joint independent review.",
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000487-SPEAK-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "nonblind_recheck",
+      "attempts": 1,
+      "repair_count": 1,
+      "started_at": "2026-11-05T07:16:13.922064+00:00",
+      "worker_identity": "v2-review-s000487-speak-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-SPEAK-26f023aa/inputs.json": "13b81967d5b51081a52a2a1dda83cf59ff053043f944ece346e41a81fccfe252",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-SPEAK-26f023aa/assignment.json": "fd37a512236e506402582922f82bfeba0fccc7dab625ebcd726987bc18e48c26"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000487-SPEAK-26f023aa"
+      ],
+      "extra_actual_inputs": {},
+      "completed_at": "2026-11-05T07:33:20.154703+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-SPEAK-26f023aa/recheck-1.json",
+      "review_sha256": "9372820ee826c203d1011d757b98e4fa73c52a3b40f5180d2b5e3a19efefe145",
+      "accepted_asset_ids": [
+        "a-000511-speaking-007",
+        "a-000511-speaking-008",
+        "a-000511-speaking-009"
+      ],
+      "failed_asset_ids": [],
+      "recheck_assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-SPEAK-26f023aa/recheck-1-assignment.json",
+      "recheck_assignment_sha256": "07479430408be09900992292dc3d50100c5d9dd847413c0b7df91c3171ae4cfe",
+      "recheck_started_at": "2026-11-05T07:29:24.701469+00:00",
+      "retained_review_paths": [
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-SPEAK-26f023aa/review.json"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000487-REC-R2-26f023aa": {
+      "state": "independent_review",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000487-REC-R2-26f023aa/assignment.json",
+      "assignment_sha256": "4e620de4b5239f4dff4e94daf8c15ab5fbac244402cdf050ac9dd14a94e58615",
+      "worker_identity": "v2-auth-s000487-rec-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T07:18:26.042826+00:00",
+      "allocated_asset_ids": [
+        "a-000511-listening-007",
+        "a-000511-listening-009",
+        "a-000511-reading-007",
+        "a-000511-reading-009"
+      ],
+      "family_ids": [
+        "f-000511-listening-007",
+        "f-000511-listening-008",
+        "f-000511-listening-009",
+        "f-000511-reading-007",
+        "f-000511-reading-008",
+        "f-000511-reading-009"
+      ],
+      "author_completed_at": "2026-11-05T07:24:07.419587+00:00",
+      "raw_author_sha256": "e6b67de7217cbdd416f99ad8618d543d3b07ca736c928447856d532a9b2801df",
+      "handoff_sha256": "758c30cfd264930a198469545413e905d9adc546923f8069147b48100748f485",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000487-REC-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "05bf7b11402a06000fcd5dee3a953da2f2347787a48fddae1a4373e4058d82ac",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000487-REC-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T07:24:07.419587+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000487-WRITI-INTRO-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "productive",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T07:24:03.865761+00:00",
+      "worker_identity": "v2-review-s000487-writi-intro-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-WRITI-INTRO-26f023aa/inputs.json": "587719b95cbd7fd25ce560d16345d0a56017909b4faf10040abd8ec3732121e2",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-WRITI-INTRO-26f023aa/assignment.json": "b26abc8433655f2e39464bfb591f610dbd9036a4d53c7ccc79b5acad7b9b600d"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000487-WRITI-INTRO-26f023aa"
+      ],
+      "extra_actual_inputs": {},
+      "completed_at": "2026-11-05T07:29:24.430081+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-WRITI-INTRO-26f023aa/review.json",
+      "review_sha256": "f7c954c68a3f7f4fcd0ed4f4438bc82bc62cfbff5449e104f8f9a348d3b66596",
+      "accepted_asset_ids": [
+        "a-000511-writing-007",
+        "a-000511-writing-008",
+        "a-000511-writing-009",
+        "a-000511-introduction-003"
+      ],
+      "failed_asset_ids": [],
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-LEX-s488-REVISE-26f023aa": {
+      "state": "lexical_review",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/assignment.json",
+      "assignment_sha256": "9ec63dfc8e50bc6db257d5b0de71a1b59f83ed981b1693427dd941e224c29f7c",
+      "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "allocated_pattern_ids": [
+        "p000967"
+      ],
+      "allocated_asset_ids": [],
+      "started_at": "2026-11-05T07:26:00.712237+00:00",
+      "output_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/lexicon.jsonl": "082ee0047e9c2cd89c13b6ebec00c1a9064e1f6d7e8ee2cd73b61af973b30d47",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/senses.jsonl": "e36fd58be0ec03a9ab8467b8814346b14dd5e1d7705b761be3bd3be90c3918cd",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/patterns.jsonl": "b98bcbcda9c9c2365deb198abe1492ddb4fd2b26f6f80b23301dcf6dc290a5c4",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/pronunciations.jsonl": "edc724a63fcc47cedb64e3964aca0ccc650af27cb774648eb2215061667b1859",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/freeze-proposal.json": "4fb6e8c395b5bcab00baf9c95c2799e9fa50b3019b8c8ddf632eb855d0f76113",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/evidence-checks.json": "6d94a6a90877db86ec95ac16d2ba82a171517fb67cd5dc2ed53e32900a32326f",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/handoff.json": "1894caa19cbecc0332c609c0811525f8b37a795baa94867ecd0e31e9049a9f36"
+      },
+      "author_completed_at": "2026-11-05T07:33:20.111151+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REPAIR-s000487-SPEAK-R2-26f023aa": {
+      "state": "mechanical_validation",
+      "attempts": 1,
+      "repair_count": 1,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000487-SPEAK-R2-26f023aa/assignment.json",
+      "assignment_sha256": "c196796f724b21c90ec45bc1fe832f823056b2a5b0229dfa71157bbed4812f0c",
+      "worker_identity": "26f023aa-coordinator-deterministic",
+      "model": "deterministic-python-3.12.14-no-model",
+      "reasoning_effort": "not-applicable-deterministic",
+      "allocated_asset_ids": [
+        "a-000511-speaking-007",
+        "a-000511-speaking-008",
+        "a-000511-speaking-009"
+      ],
+      "family_ids": [
+        "f-000511-speaking-007",
+        "f-000511-speaking-008",
+        "f-000511-speaking-009"
+      ],
+      "started_at": "2026-11-05T07:27:26.468934+00:00",
+      "author_completed_at": "2026-11-05T07:27:29.649083+00:00",
+      "raw_author_sha256": "14cfeaccb484a97df81e5164b817b05e1e5089a2cfbee664e349f41d6f097f2c",
+      "handoff_sha256": "83e43344c40a43e633635e6d015c13d21ad5ec851b6722f1d77f64bd61023d69",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000487-SPEAK-R2-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "ce2299a230ae4cb8a72cbd3a5d43e57b3be8f1d08312722d81ca6ce54a91d343",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000487-SPEAK-R2-26f023aa/mechanical-1.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T07:27:29.649083+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-AUTH-s000505-REC-26f023aa": {
+      "state": "quarantined",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000505-REC-26f023aa/assignment.json",
+      "assignment_sha256": "4eba03d0fbe57abbbbadfc4a7d211a9e7bb4b8e7b0274b2b7b7688848b37b0da",
+      "worker_identity": "v2-auth-s000505-rec-26f023aa-gpt-6.1-sol",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T07:29:24.951167+00:00",
+      "allocated_asset_ids": [
+        "a-000512-listening-001",
+        "a-000512-listening-002",
+        "a-000512-listening-003",
+        "a-000512-reading-001",
+        "a-000512-reading-002",
+        "a-000512-reading-003"
+      ],
+      "family_ids": [
+        "f-000512-listening-001",
+        "f-000512-listening-002",
+        "f-000512-listening-003",
+        "f-000512-reading-001",
+        "f-000512-reading-002",
+        "f-000512-reading-003"
+      ],
+      "author_completed_at": "2026-11-05T07:52:07.697475+00:00",
+      "raw_author_sha256": "726e89904ca0586012f1c4c2a5ef928f70593b5adb9caad4227c470cfd9334b4",
+      "handoff_sha256": "51b44f9ba4b2045a6366f560a80ffb6bcc0c6a023377dac0ad635139f2c4bc4b",
+      "assembled_source": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000505-REC-26f023aa/assembled/assets.jsonl",
+      "assembled_sha256": "db78d5c5ac10b3b0ca0f14b29b0d7c9d5757e592060fbc52f92aaabc233743c0",
+      "mechanical_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000505-REC-26f023aa/mechanical-2.json",
+      "mechanical_passed": true,
+      "mechanical_at": "2026-11-05T07:52:07.697475+00:00",
+      "worker_active": false,
+      "lease_state": "released_local_worker",
+      "next_action": "Retain exact rejected r1; new authorized revision and fresh review required for all six; see V2-REVIEW-s000505-REC-26f023aa/review.json."
+    },
+    "V2-REVIEW-LEX-s488-26f023aa": {
+      "state": "frozen",
+      "attempts": 1,
+      "repair_count": 0,
+      "assignment": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-s488-26f023aa/assignment.json",
+      "assignment_sha256": "566047574ea03a796af61d1c73575a77744b1eb5acc4c7bdcc2a6186024c0167",
+      "worker_identity": "26f023aa-v2-review-lex-s488-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "started_at": "2026-11-05T07:33:20.111262+00:00",
+      "author_jobs": [
+        "V2-LEX-s488-REVISE-26f023aa",
+        "LEX-511-512-26f023aa"
+      ],
+      "allocated_asset_ids": [],
+      "completed_at": "2026-11-05T07:38:04.309408+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-s488-26f023aa/review.json",
+      "review_sha256": "973bb51d8cd880b2991f96502a6818e85c9e6b3f52d1782d900947f66ec5ff1d",
+      "accepted_lexical_scope": [
+        {
+          "entry_id": "e000511",
+          "decision": "frozen_for_draft",
+          "frozen_sense_ids": [
+            "s000485",
+            "s000486",
+            "s000487",
+            "s000488"
+          ],
+          "ready_pattern_ids": [
+            "p000961",
+            "p000962",
+            "p000963",
+            "p000964",
+            "p000965",
+            "p000966",
+            "p000967"
+          ],
+          "whole_entry_inventory_finalized": true,
+          "reason": "All original headword glosses have explicit supported dispositions. Preserve four selected common meanings and specialist title deferral. The unchanged core writing definition/p966 and the narrower attested p967 are coherent under s488 revision 2. Ready means exact lexical scope for draft planning and bounded authoring after a new immutable freeze/objective plan; no asset, bank feasibility, learner mastery, audio, human or publication approval."
+        }
+      ],
+      "next_action": "Create new immutable s488 objective and family plan before future authoring; no assets authored this round.",
+      "worker_active": false,
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000487-REC-R2-26f023aa": {
+      "state": "accepted_draft",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T07:37:43.061880+00:00",
+      "worker_identity": "v2-review-s000487-rec-r2-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/inputs.json": "4a30feb4a2f0ab7378fa3b7ae0d56a9016df0b8f78e722dc8dc6c668735d3983",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/assignment.json": "311b13f654e0aaae371bece2144dd6e3034d9ee512e9a0ded6985d3e84fa52e6"
+      },
+      "author_jobs": [
+        "V2-REPAIR-s000487-REC-R2-26f023aa"
+      ],
+      "extra_actual_inputs": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-V2-REVIEW-s000487-REC-R2-26f023aa.json": "4d273cc1eb8fd2f2baf99b70180fcaf9b842994e69c2c7e272ec17824360262f"
+      },
+      "worker_active": false,
+      "next_action": "Dispatch fresh sol/high Phase A only after current lexical reviewer finishes; do not overlap reviewers.",
+      "phase_A_sha256": "02a8ca72c8e27a4f319a615d0464e568775619774cd0c80a6df9e10e7e7d66d7",
+      "phase_A_completed_at": "2026-11-05T07:50:19.788239+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/keys_B.json": "53b8d8cd6d1304b65cc15f67f07cef820cb93c3dbb24fb3a4bc8beed161ee5c4",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/phase-B-inputs.json": "e9780b1f12d2a5c489d72e19ff240413a04e755d5c4cce8e26c8cb352577b704",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/phase-B-assignment.json": "d1eef0929b3e65aeb9bd1915fe4bd6a9a7671743eab1ebd14bda364e0529684d"
+      },
+      "completed_at": "2026-11-05T07:56:16.698390+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/review.json",
+      "review_sha256": "9cc84abb27f6bcc547f9b5eb7098c3751c6a4100d38ddc4dd43760d9c1e1270e",
+      "accepted_asset_ids": [
+        "a-000511-listening-007",
+        "a-000511-listening-009",
+        "a-000511-reading-007",
+        "a-000511-reading-009"
+      ],
+      "failed_asset_ids": [],
+      "lease_state": "released_local_worker"
+    },
+    "V2-REVIEW-s000505-REC-26f023aa": {
+      "state": "repair",
+      "phase": "B",
+      "attempts": 1,
+      "repair_count": 0,
+      "started_at": "2026-11-05T07:53:20.410145+00:00",
+      "worker_identity": "v2-review-s000505-rec-26f023aa-sol-high",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "trusted_prepare_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/inputs.json": "e4c85538ab7a9793e6cab119f173fbb9bbcc3de7ca903338926121f2e7a6ea0a",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/assignment.json": "046e07285439827f18f56165954b33c526803dfd6c85724016a949dd6e7301fb"
+      },
+      "author_jobs": [
+        "V2-AUTH-s000505-REC-26f023aa"
+      ],
+      "extra_actual_inputs": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-V2-REVIEW-s000505-REC-26f023aa.json": "5ad3cc1d7e905808d355d7b9bf5625ffb864b609163fe658c6a6b9ea2f1256ba"
+      },
+      "phase_A_sha256": "f61605e7c06886b0fa6b2db1a0692e11057029d820356caa48f7ed89144fc008",
+      "phase_A_completed_at": "2026-11-05T07:57:32.652951+00:00",
+      "reveal_hashes": {
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/keys_B.json": "c6f55b2b19191b400208fae1159be6d9fed8592c06e2628e5a166beb0d187736",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/phase-B-inputs.json": "487a350ce3c6309562d5b127c7c42cea42a0027096d61c8f5ed0ca34799afd9c",
+        "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/phase-B-assignment.json": "e9d6980851b0ad406deffd4977bbc818b5475f3da98e619811fe989a41b672df"
+      },
+      "completed_at": "2026-11-05T08:04:44.138095+00:00",
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000505-REC-26f023aa/review.json",
+      "review_sha256": "50a8e5696033bc6b0af439d8bde18467a5f33c910085dcda209657c165bfe734",
+      "accepted_asset_ids": [],
+      "failed_asset_ids": [
+        "a-000512-listening-001",
+        "a-000512-listening-002",
+        "a-000512-listening-003",
+        "a-000512-reading-001",
+        "a-000512-reading-002",
+        "a-000512-reading-003"
+      ],
+      "worker_active": false,
+      "lease_state": "released_local_worker",
+      "next_action": "Review round complete. Findings remain unaddressed; no active worker. Resume with bounded repairs only after user requests resumption."
+    }
+  },
+  "asset_ids_used": [
+    "a-000511-introduction-001",
+    "a-000511-introduction-002",
+    "a-000511-introduction-003",
+    "a-000511-listening-001",
+    "a-000511-listening-002",
+    "a-000511-listening-003",
+    "a-000511-listening-004",
+    "a-000511-listening-005",
+    "a-000511-listening-006",
+    "a-000511-listening-007",
+    "a-000511-listening-008",
+    "a-000511-listening-009",
+    "a-000511-reading-001",
+    "a-000511-reading-002",
+    "a-000511-reading-003",
+    "a-000511-reading-004",
+    "a-000511-reading-005",
+    "a-000511-reading-006",
+    "a-000511-reading-007",
+    "a-000511-reading-008",
+    "a-000511-reading-009",
+    "a-000511-speaking-001",
+    "a-000511-speaking-002",
+    "a-000511-speaking-003",
+    "a-000511-speaking-004",
+    "a-000511-speaking-005",
+    "a-000511-speaking-006",
+    "a-000511-speaking-007",
+    "a-000511-speaking-008",
+    "a-000511-speaking-009",
+    "a-000511-writing-001",
+    "a-000511-writing-002",
+    "a-000511-writing-003",
+    "a-000511-writing-004",
+    "a-000511-writing-005",
+    "a-000511-writing-006",
+    "a-000511-writing-007",
+    "a-000511-writing-008",
+    "a-000511-writing-009",
+    "a-000512-listening-001",
+    "a-000512-listening-002",
+    "a-000512-listening-003",
+    "a-000512-reading-001",
+    "a-000512-reading-002",
+    "a-000512-reading-003"
+  ],
+  "family_ids_used": [
+    "f-000511-introduction-001",
+    "f-000511-introduction-002",
+    "f-000511-introduction-003",
+    "f-000511-listening-001",
+    "f-000511-listening-002",
+    "f-000511-listening-003",
+    "f-000511-listening-004",
+    "f-000511-listening-005",
+    "f-000511-listening-006",
+    "f-000511-listening-007",
+    "f-000511-listening-008",
+    "f-000511-listening-009",
+    "f-000511-reading-001",
+    "f-000511-reading-002",
+    "f-000511-reading-003",
+    "f-000511-reading-004",
+    "f-000511-reading-005",
+    "f-000511-reading-006",
+    "f-000511-reading-007",
+    "f-000511-reading-008",
+    "f-000511-reading-009",
+    "f-000511-speaking-001",
+    "f-000511-speaking-002",
+    "f-000511-speaking-003",
+    "f-000511-speaking-004",
+    "f-000511-speaking-005",
+    "f-000511-speaking-006",
+    "f-000511-speaking-007",
+    "f-000511-speaking-008",
+    "f-000511-speaking-009",
+    "f-000511-writing-001",
+    "f-000511-writing-002",
+    "f-000511-writing-003",
+    "f-000511-writing-004",
+    "f-000511-writing-005",
+    "f-000511-writing-006",
+    "f-000511-writing-007",
+    "f-000511-writing-008",
+    "f-000511-writing-009",
+    "f-000512-listening-001",
+    "f-000512-listening-002",
+    "f-000512-listening-003",
+    "f-000512-reading-001",
+    "f-000512-reading-002",
+    "f-000512-reading-003"
+  ],
+  "frozen_objectives": [
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000486.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000487.json",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000505.json"
+  ],
+  "blockers": [
+    {
+      "id": "e000513",
+      "severity": "blocking",
+      "finding": "s000534 bie4 preserves its exact source gloss but lacks a sense-matching natural construction/register/current-use treatment; selected common-versus-justified-deferral decision unresolved. Six other senses frozen for full initial drafting.",
+      "next_action": "Obtain an independently inspectable sense-matching usage treatment for bare 彆/别 bie4 causative meaning under centrally versioned source authorization; do not infer from 别扭. Continue six supported senses."
+    },
+    {
+      "id": "e000514",
+      "severity": "major",
+      "finding": "Lexical research and independent review have not started. Ordinary pending second-cohort work, paused by explicit user instruction to stop after the current round; not an indispensable dependency.",
+      "next_action": "After finishing unblocked work in current ≤3-entry cohort, research 努力 using reserved IDs, independently review, freeze and author all selected senses."
+    },
+    {
+      "id": "e000515",
+      "severity": "major",
+      "finding": "Lexical research and independent review have not started. Ordinary pending second-cohort work, paused by explicit user instruction to stop after the current round; not an indispensable dependency.",
+      "next_action": "Research 只要 in second cohort; preserve sufficient-condition scope and constructions, independently review and author full initial quotas."
+    },
+    {
+      "id": "S505-RECEPTIVE-REPAIR",
+      "severity": "major",
+      "finding": "Six current receptive assets are authored and mechanically valid but fail independent assessment review: the sole target question can be answered from the supported parallel positive propositions without knowing 亦. L002 q3 also has overlapping service-desk/front-desk options. These revisions are not accepted and cannot count toward family readiness.",
+      "next_action": "On a later authorized resume, repair all six assessments in bounded author jobs with actual target-meaning dependence and exclusive choices; preserve r1, increment revisions and obtain fresh blinded review where the assessment premise changes. Do not reuse correct key agreement as approval."
+    }
+  ],
+  "cost": null,
+  "usage": null,
+  "lexical_inventory_decisions": [
+    {
+      "entry_id": "e000511",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000485",
+        "s000486",
+        "s000487",
+        "s000488"
+      ],
+      "ready_pattern_ids": [
+        "p000961",
+        "p000962",
+        "p000963",
+        "p000964",
+        "p000965",
+        "p000966",
+        "p000967"
+      ],
+      "whole_entry_inventory_finalized": true,
+      "reason": "All original headword glosses have explicit supported dispositions. Preserve four selected common meanings and specialist title deferral. The unchanged core writing definition/p966 and the narrower attested p967 are coherent under s488 revision 2. Ready means exact lexical scope for draft planning and bounded authoring after a new immutable freeze/objective plan; no asset, bank feasibility, learner mastery, audio, human or publication approval."
+    },
+    {
+      "entry_id": "e000512",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000505"
+      ],
+      "ready_pattern_ids": [
+        "p001001"
+      ],
+      "whole_entry_inventory_finalized": true,
+      "reason": "The sole headword also sense is supported and has a valid constrained formal written additive pattern. Separate whole expressions do not establish additional independent senses. p001002 is explicitly companion-only, excluded from target pattern readiness and automatic coverage; this is an explicit disposition, not an unresolved additional common sense. No missing lexical research remains for the selected draft inventory. Per-sense asset quotas apply once to s000505, not once more for the optional idiom."
+    },
+    {
+      "entry_id": "e000513",
+      "decision": "frozen_for_draft",
+      "frozen_sense_ids": [
+        "s000525",
+        "s000526",
+        "s000527",
+        "s000528",
+        "s000529",
+        "s000530"
+      ],
+      "ready_pattern_ids": [
+        "p001041",
+        "p001042",
+        "p001043",
+        "p001044",
+        "p001045",
+        "p001046",
+        "p001047"
+      ],
+      "frozen_for_draft": true,
+      "whole_entry_inventory_finalized": false,
+      "reason": "Approve the exact six selected common meanings and all seven constructions within their retained narrow assessment scopes. Preserve the explicit literary/dialect/surname deferrals with the stated register qualifications. Whole-entry inventory remains unfinalized solely because s000534 bie4 lacks indispensable sense-matching construction and register/current-use evidence for a common-versus-justified-deferral decision. Pending HSK, human review, audio and actual future assets do not independently block this lexical subset freeze.",
+      "blocked_sense_ids": [
+        "s000534"
+      ],
+      "deferred_sense_ids": [
+        "s000531",
+        "s000532",
+        "s000533"
+      ]
+    }
+  ],
+  "adjudication": {
+    "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json",
+    "sha256": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c"
+  },
+  "progress": {
+    "authored": 45,
+    "mechanically_valid": 45,
+    "independently_asset_reviewed": 45,
+    "accepted_draft": 39,
+    "human_approved": 0,
+    "integrated": 0
+  },
+  "last_reconciled_at": "2026-11-05T08:04:44.829210+00:00",
+  "bound_annotation_adjudication": {
+    "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json",
+    "sha256": "10ecf7caf0fd9ad337eec8309117b643b212aca4e5be4a9d60d9d3b83c8a78fd",
+    "decision": "truthful_declared_morphemic_annotation_permitted_for_these_established_words_under_existing_contract; actual_assets_require_repair_and_fresh_review",
+    "assets_accepted": 0
+  },
+  "historical_lexical_inventory_decisions": [
+    {
+      "decision": {
+        "entry_id": "e000511",
+        "decision": "frozen_for_draft",
+        "frozen_sense_ids": [
+          "s000485",
+          "s000486",
+          "s000487",
+          "s000488"
+        ],
+        "ready_pattern_ids": [
+          "p000961",
+          "p000962",
+          "p000963",
+          "p000964",
+          "p000965",
+          "p000966"
+        ],
+        "whole_entry_inventory_finalized": true,
+        "reason": "All headword glosses have explicit defensible dispositions: four selected common meanings are taught_draft; classifier evidence is not a fabricated extra sense; title s000489 is a justified specialist deferral. The book noun and restricted common bound letter/document/write meanings have valid existing patterns. No semantic repair is needed. Bare literary uses stay explicitly deferred as usage limits. No concrete missing lexical research remains for this selected draft inventory. Finalization is lexical only, not authored coverage or human/publication approval."
+      },
+      "review_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json",
+      "review_sha256": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260"
+    }
+  ],
+  "stop_request": {
+    "requested_at_observed": "2026-11-05T07:52:03.980795+00:00",
+    "instruction": "Finish current round, push completed work, record progress and remaining work in PR, then stop.",
+    "round_scope": [
+      "Finish s487 current four receptive revisions independent review",
+      "Assemble and review six s505 receptive assets already authored",
+      "Record completed s488 lexical review without starting new authoring",
+      "Package, verify, owner-authorize delivery, commit, push and update PR"
+    ],
+    "no_new_author_batches": true
+  },
+  "execution_boundary": {
+    "instruction": "Finish current round, push completed work, record progress and remaining work in PR, then stop.",
+    "production_round_finished_at": "2026-11-05T08:04:44.467768+00:00",
+    "remaining_authorized_action": "Validate/package and submit checkpoint, push branch and update draft PR; no new author or repair batch.",
+    "unfinished_asset_ids": [
+      "a-000512-listening-001",
+      "a-000512-listening-002",
+      "a-000512-listening-003",
+      "a-000512-reading-001",
+      "a-000512-reading-002",
+      "a-000512-reading-003"
+    ],
+    "active_author_workers": 0,
+    "active_reviewer_workers": 0,
+    "no_background_work": true
+  }
+}

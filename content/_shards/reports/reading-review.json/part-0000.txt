@@ -1,0 +1,2968 @@
+{
+  "review_id": "REVIEW-READ-001",
+  "reviewer": "independent ChatGPT agent /root/lexical_sources",
+  "review_type": "automated_model_linguistic_review",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "schema_version": "0.1.0",
+  "source_id": "cedict-20261103",
+  "reviewed_file_sha256": "dda548b55eb9e09fd8fbfbe1805b7f1723e4dcb9438fdee3a7658b9cc0d08b5a",
+  "method": "Read all48 Chinese passages and all144 bilingual questions/options. First asset inspected with key; remaining47 presented with answers, explanations, evidence masked, independently answered before comparison. All answer choices agree. Exact evidence quote inclusion checked mechanically. Pattern/sense support inspected against canonical records and actual pinned CEDICT. Not a held-out provider evaluation or qualified human approval.",
+  "summary": {
+    "assets_reviewed": 48,
+    "questions": 144,
+    "blind_first_pass_questions": 141,
+    "answer_agreements": 144,
+    "evidence_quote_inclusion_passed": 144,
+    "high_findings": 1,
+    "medium_findings": 7,
+    "low_findings": 3,
+    "human_approved": 0,
+    "publication_approved": 0,
+    "named_person_spans": 129
+  },
+  "limitations": [
+    "Token annotations not finalized at review time; missing offsets are a separate mechanical integration task, not falsely recorded as a linguistic pass.",
+    "No validated learner-known-vocabulary profile; author gloss lists alone do not establish difficulty suitability.",
+    "Question explanations use mostly generic quote-and-answer templates; human editors should enrich reasoning for pronoun and time anchoring.",
+    "Model review cannot certify natural Mandarin or replace qualified editorial approval."
+  ],
+  "findings": [
+    {
+      "id": "RR-001",
+      "severity": "medium",
+      "asset_ids": [
+        "a-000001-reading-001"
+      ],
+      "field": "payload.questions[2].prompt.en",
+      "finding": "English asks after eating while Chinese and passage say after food is prepared. These are different temporal claims.",
+      "proposed_correction": "Change English to How do they clean up after the food is ready? or revise both language versions and passage coherently.",
+      "status": "resolved_in_revision_2_model_recheck"
+    },
+    {
+      "id": "RR-002",
+      "severity": "medium",
+      "asset_ids": [
+        "a-000003-reading-008"
+      ],
+      "field": "payload.questions[2].prompt.zh",
+      "finding": "第一封短信 conventionally reads as an SMS/text message; passage and English mean first short letter.",
+      "proposed_correction": "Use 她为什么保存第一封短短的信？",
+      "status": "resolved_in_revision_2_model_recheck"
+    },
+    {
+      "id": "RR-003",
+      "severity": "high",
+      "asset_ids": [
+        "a-000004-reading-001",
+        "a-000004-reading-007"
+      ],
+      "field": "payload.questions[0]; target validity",
+      "finding": "Only target-dependent question asks a weekday explicitly repeated outside the target phrase. e4-001 says 朋友在日历上写下星期二十点; e4-007 says 知道小青说的是星期一，不是星期二. A reader can answer without understanding 明天.",
+      "proposed_correction": "Remove explicit answer-restating weekday sentence. Preserve message writing/reading dates and ask learner to infer correct action date from 明天. Add a plausible wrong-date distractor and revise evidence spans.",
+      "status": "resolved_in_revision_2_model_recheck"
+    },
+    {
+      "id": "RR-004",
+      "severity": "medium",
+      "asset_ids": [
+        "a-000001-reading-001",
+        "a-000002-reading-004",
+        "a-000004-reading-003",
+        "a-000004-reading-012"
+      ],
+      "field": "payload.questions.options",
+      "finding": "Distractors include type mismatch or implausible behavior: e1-001 q1 asks who but C describes cooking; e2-004 q3 washing a book; e4-003 q3 large cups cannot hold water; e4-012 q3 writing a new textbook. These lower assessment discrimination.",
+      "proposed_correction": "Replace with plausible participants/actions/reasons anchored in the story, then recheck unique correct answer.",
+      "status": "resolved_in_revision_2_model_recheck"
+    },
+    {
+      "id": "RR-005",
+      "severity": "medium",
+      "asset_ids": [
+        "a-000001-reading-003",
+        "a-000002-reading-005",
+        "a-000002-reading-009",
+        "a-000003-reading-008",
+        "a-000003-reading-010",
+        "a-000004-reading-005"
+      ],
+      "field": "grammar_prerequisites",
+      "finding": "All48 carry same generic six-prerequisite list, but these passages require extra constructions: 一边…一边, experiential 过, 一…就, 连…都, 各…各/少多了, potential complement 关不紧 and 把. Generic note does not identify each prerequisite.",
+      "proposed_correction": "Declare actual per-asset grammar IDs or scaffolded exceptions; revise beginner suitability after actual learner profile check. Author gloss for 一边…一边 is useful but should not be mistaken for ordinary token coverage.",
+      "status": "partially_addressed_in_revision_2"
+    },
+    {
+      "id": "RR-006",
+      "severity": "low",
+      "asset_ids": [
+        "a-000003-reading-002"
+      ],
+      "field": "payload.questions[0].prompt.en",
+      "finding": "English Which bread does Xiaoqing choose? lacks explicit date focus in Chinese 哪天做的面包. Options disambiguate, but semantic alignment can be sharper.",
+      "proposed_correction": "Use On which day was the bread Xiaoqing chooses made?",
+      "status": "resolved_in_revision_2_model_recheck"
+    },
+    {
+      "id": "RR-007",
+      "severity": "low",
+      "asset_ids": [
+        "a-000004-reading-003",
+        "a-000004-reading-008",
+        "a-000004-reading-010"
+      ],
+      "field": "English options",
+      "finding": "Today afternoon, Today morning, Today evening are unnatural English.",
+      "proposed_correction": "Use This afternoon, This morning, This evening.",
+      "status": "resolved_in_revision_3_model_recheck"
+    },
+    {
+      "id": "RR-008",
+      "severity": "medium",
+      "asset_ids": [
+        "a-000002-reading-012",
+        "a-000003-reading-010",
+        "a-000003-reading-012",
+        "a-000004-reading-007"
+      ],
+      "field": "payload.author_support_glosses",
+      "finding": "Some gloss surfaces do not occur in learner-facing text: 步骤, 日程, 之内, and reference_time. The latter leaks implementation terminology rather than Chinese support vocabulary.",
+      "proposed_correction": "Remove stale unused glosses or classify teacher-only concepts separately. Use actual surface strings for span annotations; replace reference_time with a bilingual tutor-only explanation of message-writing date.",
+      "status": "resolved_in_revision_2_model_recheck"
+    },
+    {
+      "id": "RR-009",
+      "severity": "medium",
+      "asset_ids": [
+        "a-000003-reading-007"
+      ],
+      "field": "content_family_id",
+      "finding": "Reading small-shop history (one table years ago; more seating now) overlaps materially with a-000003-writing-005 (one table five years ago; three tables now), but families differ.",
+      "proposed_correction": "Link related family/adaptation IDs or assign shared family to prevent transfer of scenario answers across assessment modes.",
+      "status": "partially_addressed_in_revision_2"
+    },
+    {
+      "id": "RR-010",
+      "severity": "low",
+      "asset_ids": [
+        "a-000001-reading-009"
+      ],
+      "field": "content_family_id",
+      "finding": "Blue/black umbrella ownership, wet blue umbrella drying at doorway context resembles a-000001-listening-003, though ownership and result differ. Text similarity alone cannot decide leakage.",
+      "proposed_correction": "Mark related-context family for editorial review; runtime should avoid selecting both as novel independent contexts until adjudicated.",
+      "status": "partially_addressed_in_revision_2"
+    },
+    {
+      "id": "RR-011",
+      "severity": "medium",
+      "asset_ids": [
+        "a-000003-reading-007",
+        "a-000003-reading-008",
+        "a-000003-reading-009",
+        "a-000003-reading-010",
+        "a-000003-reading-011",
+        "a-000003-reading-012"
+      ],
+      "field": "difficulty_notes; payload.questions[0]",
+      "finding": "All broad-present 今天 passages explicitly explain not one day or years-long change and q1 is metalinguistic. These are defensible instructional checks but weak evidence of transfer; genre is formal reflective writing beyond basic pronoun/calendar-day texts.",
+      "proposed_correction": "Retain as scaffolded instructional assets; add transfer assessments requiring present-period inference without explicit disambiguating commentary. Do not claim beginner suitability from frequency rank alone.",
+      "status": "partially_addressed_in_revision_2"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "a-000001-reading-001",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "272719d752b11c69575b533fd53db8dfaee06b56bdc3051d0a2c4f9b1f2e60aa",
+      "sha256_text_utf8": "5fd2412031be960571b39377bc3e86eb6104c58b5c12bc83dfe4df06dc4dcceb",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000001"
+      ],
+      "independent_answers": [
+        "A",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "not_blind_initial_key_exposed",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-001",
+        "RR-004"
+      ],
+      "person_name_spans": [
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小林",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "surface": "小周",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "小林",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 30,
+          "end": 32,
+          "surface": "小周",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 40,
+          "end": 42,
+          "surface": "小林",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-002",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "0a1288e2a2e21c2709d9acfd963a06af8c96fb88cd8ef24c54dba0e6ac0cf4e3",
+      "sha256_text_utf8": "46b3ca656e40c005496c818ae3af29775ce91906fe4b44cc3ecf2fd51ba3dc4f",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000001"
+      ],
+      "independent_answers": [
+        "C",
+        "C",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "小雨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 21,
+          "end": 23,
+          "surface": "小安",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 36,
+          "end": 38,
+          "surface": "小雨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-003",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "2163266590ac2f5f8d0d6e1b6e252993aece5725154144e7e116918fb7a06458",
+      "sha256_text_utf8": "e248be0cbf9499a4d0eb98a6493094f38bd8e472392836ebd6dc241daed28ee7",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000001"
+      ],
+      "independent_answers": [
+        "B",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-005"
+      ],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小方",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 43,
+          "end": 45,
+          "surface": "小方",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-004",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "6a38a668f3ddf2cec424eb21aa2ff2c988aa68f5e95ee37e678277f8fded7425",
+      "sha256_text_utf8": "3f6f747872760814da41e88140e2722fc0109afb844be7bebd4e99fcfcc42ab3",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000001"
+      ],
+      "independent_answers": [
+        "A",
+        "B",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 7,
+          "end": 9,
+          "surface": "小文",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 24,
+          "end": 26,
+          "surface": "小杰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 45,
+          "end": 47,
+          "surface": "小文",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-005",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "ba85a81d63a7efbd3571433a12682abc98b2c971de27ac389846fd35c9fd0d43",
+      "sha256_text_utf8": "cbeccad854bccb29d2f8f9475682035de24e78f11fc922ad7c3b6dd691b1dc79",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000002"
+      ],
+      "independent_answers": [
+        "B",
+        "C",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小海",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小宁",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "surface": "小宁",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 53,
+          "end": 55,
+          "surface": "小海",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-006",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "2707506681bd6bc49ca4eb483a7b3968b5e7358581983983aafd22e8230f05ae",
+      "sha256_text_utf8": "01b6a4a46923dc8dc7a9af3ef214fa66fea69450f84f625222e42627fbc85274",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000002"
+      ],
+      "independent_answers": [
+        "C",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "小美",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "surface": "小东",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 36,
+          "end": 38,
+          "surface": "小东",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 45,
+          "end": 47,
+          "surface": "小美",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-007",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "dbae88c637b096a586d800be2d1d68e16f3ccabbb87ea4300dd794b659056a21",
+      "sha256_text_utf8": "7c77af16ec98b629981ffa04ee1679c1fbb36889934582155d6aa6632e8de0fc",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000002"
+      ],
+      "independent_answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小乐",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 18,
+          "end": 20,
+          "surface": "小青",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 39,
+          "end": 41,
+          "surface": "小青",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 50,
+          "end": 52,
+          "surface": "小乐",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-008",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "c2c6114615b90d6b6d71cacb00d1be2cd460580e5115e35d1115b17d98dc02fe",
+      "sha256_text_utf8": "38a3b5e1d7fdf19c395ef778c9de92352ac951333e9a8d5104f6fe357526d70e",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000002"
+      ],
+      "independent_answers": [
+        "C",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小月",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "小何",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 37,
+          "end": 39,
+          "surface": "小何",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 63,
+          "end": 65,
+          "surface": "小何",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 68,
+          "end": 70,
+          "surface": "小月",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-009",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "c83d6961822eacae79222617763368a985acb8d1f3b4ab6ebd161e45e8176d89",
+      "sha256_text_utf8": "3c70c492f33d1b179b683c6a3cd5bb766604e1b79716a77cee1ae3350e562a28",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000003"
+      ],
+      "independent_answers": [
+        "A",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-010"
+      ],
+      "person_name_spans": [
+        {
+          "start": 17,
+          "end": 19,
+          "surface": "小川",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 34,
+          "end": 36,
+          "surface": "小河",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 39,
+          "end": 41,
+          "surface": "小河",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 61,
+          "end": 63,
+          "surface": "小川",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-010",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "67c4c5ab8c4ab2e4a7751d7ea1e5a6d651dc83c4e6e7df9fce14f0d7a689aad4",
+      "sha256_text_utf8": "1e2cd13c262e38f96e788f19915afc0f430360bed482379747c98fbba1513742",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000003"
+      ],
+      "independent_answers": [
+        "C",
+        "A",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "小岚",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 46,
+          "end": 48,
+          "surface": "小江",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-011",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "c5daa14ba6a9710e414de5362cec5d7d6be06ec5c6908fcb296d2e393cec07c2",
+      "sha256_text_utf8": "f2dab71cf55f214cf0f7b44924c9ee7b507af0d81fb46498abd01a572b225dc6",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000003"
+      ],
+      "independent_answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小成",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小夏",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 48,
+          "end": 50,
+          "surface": "小夏",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 55,
+          "end": 57,
+          "surface": "小成",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000001-reading-012",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "cd78bd8bb72447d0d28f1f29ffd1a1a51af9e79ba58b2c00ac10ea22f7cf3f26",
+      "sha256_text_utf8": "ddbc4c5a52f477e4954f17d869fc9243db1bba58127c4dcc5c6f7dee7dc1a1eb",
+      "sense_id": "s000001",
+      "pattern_ids": [
+        "p000003"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小兰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小文",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "小兰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 38,
+          "end": 40,
+          "surface": "小文",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 52,
+          "end": 54,
+          "surface": "小兰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-001",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "f8dc860d9f3ab8001aed011006a4f5de0bdf934d30ef7911346773feb0851311",
+      "sha256_text_utf8": "9723731074a00167aaa3f879653bad168b85a25961cb880c74e3b156dc4bd924",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000004"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小平",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小佳",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 16,
+          "end": 18,
+          "surface": "小平",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 41,
+          "end": 43,
+          "surface": "小佳",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 59,
+          "end": 61,
+          "surface": "小平",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-002",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "31436f4d602963c13d711d57d4a77478d290bea7ad1adace19ca818d638f67e0",
+      "sha256_text_utf8": "cc8c8b17337f05257a0a35868333dedf54ace3fa9e4ec8bd4279797864dc837b",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000004"
+      ],
+      "independent_answers": [
+        "B",
+        "B",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "小安",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "surface": "小于",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 39,
+          "end": 41,
+          "surface": "小于",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 60,
+          "end": 62,
+          "surface": "小安",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-003",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "1e97dc4ef4e15b4079ac9168ebd1401b3ac5d277607766fc8488d4a405ad7594",
+      "sha256_text_utf8": "de2f471d8dcfc28aab002f4eccb3530a9b2bf0df1a3ef69f2a27ca7d3eb25f5a",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000004"
+      ],
+      "independent_answers": [
+        "A",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小莉",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小明",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "surface": "小莉",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 29,
+          "end": 31,
+          "surface": "小明",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 51,
+          "end": 53,
+          "surface": "小莉",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-004",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "09220904986d7d70439d4bafbfad268b9757486e7a57ec0c153888f017b27e06",
+      "sha256_text_utf8": "6f3a8c11c88690176f7b7e79b51abfef617b3418bb0d62bff88780aa8d069e68",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000004"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-004"
+      ],
+      "person_name_spans": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "小芳",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "小杰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 33,
+          "end": 35,
+          "surface": "小杰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 47,
+          "end": 49,
+          "surface": "小芳",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-005",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "cce288f5c16e36a3bebca06937526fb1c76cfe5feb68deacc72e26705604a1df",
+      "sha256_text_utf8": "d5ed13f0d3686153b08d9498dae2f88a8a6191a0b6fbc400695dc9b5c781ae97",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000004"
+      ],
+      "independent_answers": [
+        "B",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-005"
+      ],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小辰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "小林",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 28,
+          "end": 30,
+          "surface": "小辰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 42,
+          "end": 44,
+          "surface": "小林",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 63,
+          "end": 65,
+          "surface": "小辰",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-006",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "be4b6ab2c33e9742a458400f296a67e0991c69491a028211c241a8fe0add2195",
+      "sha256_text_utf8": "05a097a3717fe7fdaea1e51f76c57372c9370abeba8edfbd374b6f47e1da203b",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000004"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小河",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 7,
+          "end": 9,
+          "surface": "小川",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 24,
+          "end": 26,
+          "surface": "小河",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 53,
+          "end": 55,
+          "surface": "小川",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 62,
+          "end": 64,
+          "surface": "小河",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-007",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "5111ef4a78b0e2db6d03659ea6a781fc227ecbee2287b85812a5ac10f9c1cd9b",
+      "sha256_text_utf8": "00a88dfb70e0dca5217d3d1071be61155c2d5069a3c5312548e31b6096bdfd20",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000005"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小夕",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "surface": "小晴",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 42,
+          "end": 44,
+          "surface": "小夕",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 50,
+          "end": 52,
+          "surface": "小晴",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-008",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "2652b517063201b2999c08e1439804a0364f92667ee6d2a4ab4bb56309994f9d",
+      "sha256_text_utf8": "b9df35d68287344f2500a79e5b5bf21b251947213c113b9eb761b2b7cddc9cc4",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000005"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小卓",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小宁",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "小卓",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 47,
+          "end": 49,
+          "surface": "小宁",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-009",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "6f4598f0ccdacf6ff1548b94020ad9bcc62c5bb5ef226623795c08b6c4dca1a9",
+      "sha256_text_utf8": "ad5dbd842239af975d2f6d976deabfe0fa2fbafc215d491845936a07bd768b73",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000005"
+      ],
+      "independent_answers": [
+        "B",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-005"
+      ],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小北",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小南",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "小北",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 41,
+          "end": 43,
+          "surface": "小南",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-010",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "ce97accd498c508247e552852fef76c1c6b46f12005f5286e16e70528e861cad",
+      "sha256_text_utf8": "699b0c0a66756bda570ab6f07e6122f2b9136953597d7834754ae627dfaf79f2",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000005"
+      ],
+      "independent_answers": [
+        "B",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小章",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "小杨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 34,
+          "end": 36,
+          "surface": "小章",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 48,
+          "end": 50,
+          "surface": "小杨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 58,
+          "end": 60,
+          "surface": "小章",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-011",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "db9a8d8f69809362a80debc49ba02d67e375a5d7a70b58cee52b590f9e5c60ee",
+      "sha256_text_utf8": "919ae84f0d5ee3cdcc674e3fd240c7a415f7d91f8361b6ba9e788cc94b4f5d07",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000005"
+      ],
+      "independent_answers": [
+        "C",
+        "A",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "小雨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "surface": "小文",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 42,
+          "end": 44,
+          "surface": "小文",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 48,
+          "end": 50,
+          "surface": "小雨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000002-reading-012",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "76b3265f77dc8735438eeb4db01125b6b5cf14b31172c8e22468568d307147f7",
+      "sha256_text_utf8": "d5986a8b09f3286875d65d2f1eb65f4ae17769467624156f53a07dbfaf6363ec",
+      "sense_id": "s000002",
+      "pattern_ids": [
+        "p000005"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-008"
+      ],
+      "person_name_spans": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "小远",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "小秋",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 36,
+          "end": 38,
+          "surface": "小秋",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 53,
+          "end": 55,
+          "surface": "小远",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-001",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "5b198132f775e0a8b272527fce0b7da0038005653f38a3c3ff603ff62cdc2da6",
+      "sha256_text_utf8": "ab108bdca1a9ca5a113030ee6a5fe1e3a3bf2f41be56ac03e4bedb862c0c3c28",
+      "sense_id": "s000003",
+      "pattern_ids": [
+        "p000006"
+      ],
+      "independent_answers": [
+        "C",
+        "C",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 7,
+          "end": 9,
+          "surface": "小玲",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-002",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "53ab6ab39e6899ed7320384616dd69dd702c6e51b5d42c69c24b3b99df1172c8",
+      "sha256_text_utf8": "7dd310412cdd7aa5be311d2926192e3a7081ee4cf014fc505b34183dc0d74197",
+      "sense_id": "s000003",
+      "pattern_ids": [
+        "p000006"
+      ],
+      "independent_answers": [
+        "B",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-006"
+      ],
+      "person_name_spans": [
+        {
+          "start": 39,
+          "end": 41,
+          "surface": "小清",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-003",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "e3e96c91f23d22f59dc7b2f88e01a7a72c32b913ce4d97d57ab6994ea1f48162",
+      "sha256_text_utf8": "9079075ea79b5c26474f22480ffa62f020cd88f5ea5c49526935081d81e5eae2",
+      "sense_id": "s000003",
+      "pattern_ids": [
+        "p000006"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 41,
+          "end": 43,
+          "surface": "小玉",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-004",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "d10f0f4a4b80b88853f87b0c52370fc281e5a3f66acd983973fb14bd6e4849b5",
+      "sha256_text_utf8": "0c65c8e89d817b24ad466d3941ae0523ee3ddda2735488befa7bcbc27771fc4a",
+      "sense_id": "s000003",
+      "pattern_ids": [
+        "p000006"
+      ],
+      "independent_answers": [
+        "C",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小宇",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 56,
+          "end": 58,
+          "surface": "小宇",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-005",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "49b2ff579494230e567f94aeacc67167fa8f3f7d9daa4ab18dc1d130005e5b95",
+      "sha256_text_utf8": "43eaa75e2038cedfb4d9dac741debe47acddd0b0f720258e219461729ca04827",
+      "sense_id": "s000003",
+      "pattern_ids": [
+        "p000006"
+      ],
+      "independent_answers": [
+        "C",
+        "C",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小宁",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-006",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "630d7aa49fada571ed05d6c55269309ead6321b74bc3b010a4cc4da13bb9eda8",
+      "sha256_text_utf8": "07054839bd98a0dec0d42548abe4a061648752bbaac9f6a1068660ec1a31f300",
+      "sense_id": "s000003",
+      "pattern_ids": [
+        "p000006"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小雨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-007",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "008cd7b9d236b284d5aab32bc09e8b302bc03831419bdb68552f20150e384aa9",
+      "sha256_text_utf8": "7991f266273b547d721508ff4f0f2584a83d3903cc9662139d071d42895e77db",
+      "sense_id": "s000004",
+      "pattern_ids": [
+        "p000007"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-009",
+        "RR-011"
+      ],
+      "person_name_spans": [],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-008",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "e61d1bde3c78f40b5449dc6098ad837d6f49e7dcd7a08e08ad643d9c5baa95a4",
+      "sha256_text_utf8": "b4b36f53c8acf377e78a9032a4b8a71e03437128341d4d52eced99df2fdba605",
+      "sense_id": "s000004",
+      "pattern_ids": [
+        "p000007"
+      ],
+      "independent_answers": [
+        "B",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-002",
+        "RR-005",
+        "RR-011"
+      ],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小岚",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-009",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "e18f32b83809b7bdfe8a5cf35b8884371be4af089f28bbe98ac22b2269a6b73b",
+      "sha256_text_utf8": "59763988a5083e7401245c52a475792add5a093211c6656ec31134fd3cbdce09",
+      "sense_id": "s000004",
+      "pattern_ids": [
+        "p000007"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-011"
+      ],
+      "person_name_spans": [],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-010",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "ac37ce7e1918f893a3faf78e1cf6f033a04024c5066f688622e1efba0406ab6e",
+      "sha256_text_utf8": "0fddcfcd82f11f8f3a7fa8e037b7e0647756ffbd7b1178b5e86061393f472fa1",
+      "sense_id": "s000004",
+      "pattern_ids": [
+        "p000007"
+      ],
+      "independent_answers": [
+        "B",
+        "B",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-005",
+        "RR-008",
+        "RR-011"
+      ],
+      "person_name_spans": [],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-011",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "30052ab6f4949b2fcfc3e0eec0517d16f2559f4ce9b0332c035d3a6d27795a25",
+      "sha256_text_utf8": "6490dfd89c2902c366c122c18fdeadf20ce8e5b68976ea3936a457f56be908fb",
+      "sense_id": "s000004",
+      "pattern_ids": [
+        "p000007"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-011"
+      ],
+      "person_name_spans": [
+        {
+          "start": 31,
+          "end": 33,
+          "surface": "小东",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000003-reading-012",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "539780fb4b035923ddc988554b4c10993d19e86c22c9ab8b766191a5641bbacb",
+      "sha256_text_utf8": "b29847ebeec46552bd206a9502a7755e887f02019a53fc1275f64a0e44c55c5c",
+      "sense_id": "s000004",
+      "pattern_ids": [
+        "p000007"
+      ],
+      "independent_answers": [
+        "C",
+        "C",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-008",
+        "RR-011"
+      ],
+      "person_name_spans": [],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-001",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "ef9887cd23645fbe1589211e83000f923eb82942b5231f4e3277d61f6feae403",
+      "sha256_text_utf8": "666117253116904253d27097a11d3a247029f06d4002d05b10cbd12590f8babd",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-003"
+      ],
+      "person_name_spans": [
+        {
+          "start": 6,
+          "end": 8,
+          "surface": "小东",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 43,
+          "end": 45,
+          "surface": "小东",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-002",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "3a05012570f2919603dbc7ff0f521e2a63d0919c55a94f7c9e61d36c7240cfd1",
+      "sha256_text_utf8": "c1341bc1b62eae2848a4855edab2c596d60260ebcf589676dea63185f6e85c3c",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "A",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小雨",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-003",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "f0165e0b5de38685185f964c541b4ac7db87e4f0e1cef7483a15af5c71026709",
+      "sha256_text_utf8": "cc887a0f37dc4f7376722932b30c503fb7bea90f5101c2ebd335da94e52f1540",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-004",
+        "RR-007"
+      ],
+      "person_name_spans": [],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-004",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "1871cfa9bebf034fd810b5d645ca908dafa253b48c5d8bf205f35dbb68021f1d",
+      "sha256_text_utf8": "2cff5ff0f94989dc588be2ccb0eea093892b0c0445c44c21cd58d710c4e89dc7",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "B",
+        "C",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小琳",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-005",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "edeb255f07e0913718a81faade92b65112c0125419fdab66c6c3b86b56a7b06a",
+      "sha256_text_utf8": "57cd15e3cf08e5786a0f277ea2490655b9a33ae5c1941db8f2eee9e500c362d9",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "B",
+        "B",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-005"
+      ],
+      "person_name_spans": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "小秋",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 37,
+          "end": 39,
+          "surface": "小秋",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-006",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "3ea5a8fdaeea2d29b97b2a2c218cc4f13c92f9d01783a467c20a9249504b3790",
+      "sha256_text_utf8": "0174e4fecedbab1aa5b3a03a9b2f1ed33a26e646af54178aacf5bbbb701ed389",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "C",
+        "B",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "小周",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 42,
+          "end": 44,
+          "surface": "小周",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-007",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "9ed918186534d576883b3f758d13f1dbebb9bfafa5793849624d4cdbe545cc58",
+      "sha256_text_utf8": "2e92a0b9087aaaaa7f2a587a4c96a9db0d330afb8fdfec76a9f005012590e286",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "B",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-003",
+        "RR-008"
+      ],
+      "person_name_spans": [
+        {
+          "start": 6,
+          "end": 8,
+          "surface": "小青",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "小方",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "surface": "小方",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 42,
+          "end": 44,
+          "surface": "小青",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-008",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "51d5bce27f934c2c832118d31a821c06af72e1fdc9971e824934caf7e01c692a",
+      "sha256_text_utf8": "6d0423bf9f9bc3b0f573a631ba31fef57d5114b85f98534850a6c2e726fb42c7",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "B",
+        "B",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-007"
+      ],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小竹",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "小叶",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "小竹",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 19,
+          "end": 21,
+          "surface": "小叶",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 44,
+          "end": 46,
+          "surface": "小叶",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-009",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "76da0577bdc93e010acb3f2da672385c21bf4a1fcb92dcd60a35535446c55190",
+      "sha256_text_utf8": "84b27a7e87bdbed590f0db13ea8cc2b994c8b69b2e98114a033317f7dc467b08",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "A",
+        "C",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小梅",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-010",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "8445f58b90137646accdacec7d678153878f2057f5d313a94d26721a51c74233",
+      "sha256_text_utf8": "1f533d670739d46d074bd29e6e70734793aa12f0758dfa20bb9da06d5a398376",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "B",
+        "A",
+        "C"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-007"
+      ],
+      "person_name_spans": [
+        {
+          "start": 18,
+          "end": 20,
+          "surface": "小方",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        },
+        {
+          "start": 43,
+          "end": 45,
+          "surface": "小乔",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-011",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "13231cb61f459efa8e6c131648c4bba7ea18424beeb0ee805a68e1a9359c8b73",
+      "sha256_text_utf8": "5fb6f0774e08c2a825ccdc32759ab3579c21c9f017a0a58f7e92997f2babbfba",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "A",
+        "B",
+        "A"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小安",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_no_specific_text_defect_found",
+      "human_review": "pending",
+      "publication": "draft"
+    },
+    {
+      "asset_id": "a-000004-reading-012",
+      "revision": 1,
+      "sha256_record_utf8_without_newline": "5ae2d7a6c615ea65bf43934d89d0687fadf45fd6aa268400f559532e81454686",
+      "sha256_text_utf8": "89a5fe61469ec42bc530825e907413f0a8a50702aa205ce2e7d223c1c9ecd953",
+      "sense_id": "s000005",
+      "pattern_ids": [
+        "p000008"
+      ],
+      "independent_answers": [
+        "C",
+        "C",
+        "B"
+      ],
+      "answer_key_agreement": true,
+      "solve_method": "masked_answer_explanation_evidence_first_pass",
+      "evidence_quotes_exact": true,
+      "finding_ids": [
+        "RR-004"
+      ],
+      "person_name_spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "小清",
+          "entity_type": "person",
+          "lexical_entry_id": null,
+          "reason": "Fictional personal name in this passage; do not tag as literal rain/river/etc."
+        }
+      ],
+      "review_status": "model_reviewed_changes_requested",
+      "human_review": "pending",
+      "publication": "draft"
+    }
+  ],
+  "disposition": "changes_requested; retain draft; repair high/medium findings and rerun affected review",
+  "rechecks": [
+    {
+      "recheck_id": "REVIEW-READ-001-R2",
+      "method": "Delta review of repaired questions/options, changed e4-001/e4-007 passages, explicit grammar exceptions, removed glosses, declared name entities and related-family metadata. Rechecked all48 text/evidence token offsets mechanically. Did not repeat blind solving of unchanged144 questions.",
+      "file_sha256": "bc881726be49af9e61b830d8d7e9e0d3d514ec7457b2b2a6a6f6d7ce382ad80b",
+      "author_preannotation_sha256": "e0db22d319a429f7c854f621fe608e65fb9d182c9cdc55d534ee82132adab90a",
+      "resolved_findings": [
+        "RR-001",
+        "RR-002",
+        "RR-003",
+        "RR-004",
+        "RR-006",
+        "RR-008"
+      ],
+      "partially_resolved_findings": [
+        "RR-005",
+        "RR-007",
+        "RR-009",
+        "RR-010",
+        "RR-011"
+      ],
+      "independently_rechecked_target_questions": [
+        {
+          "id": "a-000004-reading-001-q1",
+          "answer": "C",
+          "reason": "Monday speech time plus 明天 yields Tuesday; the former explicit Tuesday paraphrase was removed."
+        },
+        {
+          "id": "a-000004-reading-007-q1",
+          "answer": "B",
+          "reason": "Sunday sending time plus 明天 yields Monday despite Monday reading time; explicit weekday answer-restatement removed."
+        }
+      ],
+      "remaining_details": {
+        "RR-005": "Per-asset declared_grammar_exceptions address omission. Their descriptive claims and actual learner scaffolding remain human-review obligations.",
+        "RR-007": "e4-003 This afternoon and e4-008 This morning repaired; e4-010 q1 optionC still It moves to today evening at this snapshot. Requested It moves to this evening.",
+        "RR-009": "related_asset_ids and family_review exclusion flag present; coordinator must still merge/enforce family selection.",
+        "RR-010": "related-context flag present; coordinator family/exclusion handling still pending.",
+        "RR-011": "All6 broad-present passages now explicitly scaffolded_instructional_comprehension, not transfer-validated. Additional unscaffolded transfer coverage remains missing."
+      },
+      "reviewer_corrections": [
+        {
+          "asset_id": "a-000003-reading-011",
+          "correction": "Original regex-proposed 小东 span inside 小东西 was a false positive. Withdraw that person-name proposal. Revision2 explicitly has no person names in this text.",
+          "status": "corrected"
+        },
+        {
+          "asset_id": "a-000004-reading-003",
+          "correction": "Original proposal omitted fictional name 小丹; revision2 author list explicitly includes it.",
+          "status": "corrected"
+        }
+      ],
+      "annotation_limits": "Offsets pass but contextual sense selection/gloss candidates remain automatic_requires_context_review; no comprehensive lexical annotation approval implied.",
+      "assets": [
+        {
+          "asset_id": "a-000001-reading-001",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "7780ccabecf8df0381a92e7c50aac4b8e6ae0255d857262e7d33a2281c68a2c7",
+          "sha256_text_utf8": "5fd2412031be960571b39377bc3e86eb6104c58b5c12bc83dfe4df06dc4dcceb",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 3,
+              "end": 5,
+              "surface": "小林",
+              "entity_type": "person"
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "surface": "小林",
+              "entity_type": "person"
+            },
+            {
+              "start": 40,
+              "end": 42,
+              "surface": "小林",
+              "entity_type": "person"
+            },
+            {
+              "start": 6,
+              "end": 8,
+              "surface": "小周",
+              "entity_type": "person"
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "surface": "小周",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-002",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "c481115c0b293eaaf0755076c9b1c15b0061fe8f47f56f56f2e6f9b556ce4dce",
+          "sha256_text_utf8": "46b3ca656e40c005496c818ae3af29775ce91906fe4b44cc3ecf2fd51ba3dc4f",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 9,
+              "end": 11,
+              "surface": "小雨",
+              "entity_type": "person"
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "surface": "小雨",
+              "entity_type": "person"
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "surface": "小安",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-003",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "f65c637c4a30a79af9413b382dc99d09060df7af80c706a8c9aa09a765332e6c",
+          "sha256_text_utf8": "e248be0cbf9499a4d0eb98a6493094f38bd8e472392836ebd6dc241daed28ee7",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小方",
+              "entity_type": "person"
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "surface": "小方",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-004",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "408a6759c65e0d5b38a2a482849db213531bf3401cf682a4865783cd9b41a584",
+          "sha256_text_utf8": "3f6f747872760814da41e88140e2722fc0109afb844be7bebd4e99fcfcc42ab3",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 7,
+              "end": 9,
+              "surface": "小文",
+              "entity_type": "person"
+            },
+            {
+              "start": 45,
+              "end": 47,
+              "surface": "小文",
+              "entity_type": "person"
+            },
+            {
+              "start": 24,
+              "end": 26,
+              "surface": "小杰",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-005",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "bd881b64bd4abef1b1aed579818146db78a90aeebbb9282800bee30937b81125",
+          "sha256_text_utf8": "cbeccad854bccb29d2f8f9475682035de24e78f11fc922ad7c3b6dd691b1dc79",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小海",
+              "entity_type": "person"
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "surface": "小海",
+              "entity_type": "person"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "surface": "小宁",
+              "entity_type": "person"
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "surface": "小宁",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-006",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "eb53c6feef1246a747f75e461da250782bc37dfd3a0af8f69b661d823f568449",
+          "sha256_text_utf8": "01b6a4a46923dc8dc7a9af3ef214fa66fea69450f84f625222e42627fbc85274",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 5,
+              "end": 7,
+              "surface": "小美",
+              "entity_type": "person"
+            },
+            {
+              "start": 45,
+              "end": 47,
+              "surface": "小美",
+              "entity_type": "person"
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "surface": "小东",
+              "entity_type": "person"
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "surface": "小东",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-007",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "b075e56ccd7e3f7fc0f1d225714b8529b250606cbdf10108ba109292ebb72f62",
+          "sha256_text_utf8": "7c77af16ec98b629981ffa04ee1679c1fbb36889934582155d6aa6632e8de0fc",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小乐",
+              "entity_type": "person"
+            },
+            {
+              "start": 50,
+              "end": 52,
+              "surface": "小乐",
+              "entity_type": "person"
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "surface": "小青",
+              "entity_type": "person"
+            },
+            {
+              "start": 39,
+              "end": 41,
+              "surface": "小青",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-008",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "df5f0bf5c88078e398cccc136446e60a53db6f5a5a7755fc896eae63378bccef",
+          "sha256_text_utf8": "38a3b5e1d7fdf19c395ef778c9de92352ac951333e9a8d5104f6fe357526d70e",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小月",
+              "entity_type": "person"
+            },
+            {
+              "start": 68,
+              "end": 70,
+              "surface": "小月",
+              "entity_type": "person"
+            },
+            {
+              "start": 9,
+              "end": 11,
+              "surface": "小何",
+              "entity_type": "person"
+            },
+            {
+              "start": 37,
+              "end": 39,
+              "surface": "小何",
+              "entity_type": "person"
+            },
+            {
+              "start": 63,
+              "end": 65,
+              "surface": "小何",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-009",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "72523a6dae50677d483ce58ccdf4a8d8d39b03398dab3bcfca4668b1f63e7943",
+          "sha256_text_utf8": "3c70c492f33d1b179b683c6a3cd5bb766604e1b79716a77cee1ae3350e562a28",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 17,
+              "end": 19,
+              "surface": "小川",
+              "entity_type": "person"
+            },
+            {
+              "start": 61,
+              "end": 63,
+              "surface": "小川",
+              "entity_type": "person"
+            },
+            {
+              "start": 34,
+              "end": 36,
+              "surface": "小河",
+              "entity_type": "person"
+            },
+            {
+              "start": 39,
+              "end": 41,
+              "surface": "小河",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-010",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "c2c68d8d0ec04e0a501354241eb96d8c86e3b355d3aa85162024dcd3a9348a4e",
+          "sha256_text_utf8": "1e2cd13c262e38f96e788f19915afc0f430360bed482379747c98fbba1513742",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 10,
+              "end": 12,
+              "surface": "小岚",
+              "entity_type": "person"
+            },
+            {
+              "start": 46,
+              "end": 48,
+              "surface": "小江",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-011",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "6201db5be3705dde86d72b0ad0a7e093450353a48a32c4449d8a4b8f5c9985be",
+          "sha256_text_utf8": "f2dab71cf55f214cf0f7b44924c9ee7b507af0d81fb46498abd01a572b225dc6",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小成",
+              "entity_type": "person"
+            },
+            {
+              "start": 55,
+              "end": 57,
+              "surface": "小成",
+              "entity_type": "person"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "surface": "小夏",
+              "entity_type": "person"
+            },
+            {
+              "start": 48,
+              "end": 50,
+              "surface": "小夏",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000001-reading-012",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "63549e310f266d61a5dbb89286497044dac3e3b991c864850baee0e1018ad259",
+          "sha256_text_utf8": "ddbc4c5a52f477e4954f17d869fc9243db1bba58127c4dcc5c6f7dee7dc1a1eb",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小兰",
+              "entity_type": "person"
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "surface": "小兰",
+              "entity_type": "person"
+            },
+            {
+              "start": 52,
+              "end": 54,
+              "surface": "小兰",
+              "entity_type": "person"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "surface": "小文",
+              "entity_type": "person"
+            },
+            {
+              "start": 38,
+              "end": 40,
+              "surface": "小文",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000002-reading-001",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "0a3a087135aca90083a5431403e00ce95b6042507e1ca920379bc4dd747ba1dc",
+          "sha256_text_utf8": "9723731074a00167aaa3f879653bad168b85a25961cb880c74e3b156dc4bd924",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小平",
+              "entity_type": "person"
+            },
+            {
+              "start": 16,
+              "end": 18,
+              "surface": "小平",
+              "entity_type": "person"
+            },
+            {
+              "start": 59,
+              "end": 61,
+              "surface": "小平",
+              "entity_type": "person"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "surface": "小佳",
+              "entity_type": "person"
+            },
+            {
+              "start": 41,
+              "end": 43,
+              "surface": "小佳",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000002-reading-002",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "d9817f4a9b0494f727c0595bf677443c79c86d68bfa375b9f875cbec188e30a4",
+          "sha256_text_utf8": "cc8c8b17337f05257a0a35868333dedf54ace3fa9e4ec8bd4279797864dc837b",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 5,
+              "end": 7,
+              "surface": "小安",
+              "entity_type": "person"
+            },
+            {
+              "start": 60,
+              "end": 62,
+              "surface": "小安",
+              "entity_type": "person"
+            },
+            {
+              "start": 11,
+              "end": 13,
+              "surface": "小于",
+              "entity_type": "person"
+            },
+            {
+              "start": 39,
+              "end": 41,
+              "surface": "小于",
+              "entity_type": "person"
+            }
+          ],
+          "human_review": "pending"
+        },
+        {
+          "asset_id": "a-000002-reading-003",
+          "revision": 2,
+          "sha256_record_utf8_without_newline": "f97aa4d0cdf69f6f5f42ae879388e883af28a705ef0998b82e07587d5a09df64",
+          "sha256_text_utf8": "de2f471d8dcfc28aab002f4eccb3530a9b2bf0df1a3ef69f2a27ca7d3eb25f5a",
+          "evidence_offsets_valid": true,
+          "token_offsets_valid": true,
+          "named_person_spans": [
+            {
+              "start": 0,
+              "end": 2,
+              "surface": "小莉",
+              "entity_type": "person"
+            },
+            {
+              "start": 11,
+              "end": 13,
+              "surface": "小莉",
+              "entity_type": "person"
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "surface": "小莉",
+              "entity_type": "person"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "surface": "小明",
+              "entity_type": "person"
+            },
+            {

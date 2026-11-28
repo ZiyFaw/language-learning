@@ -1,0 +1,67 @@
+{
+  "job_id": "REVIEW-AUTH-e000027-speaking-001",
+  "worker_identity": "/root/review_auth_e000027_speaking_001",
+  "produced_ids": [
+    "a-000027-speaking-001",
+    "a-000027-speaking-002",
+    "a-000027-speaking-003"
+  ],
+  "review_decisions": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "revision": 1,
+      "content_sha256": "df20a82a2f5ed43d3b653504c36f41c599a3d08c69daea10577557721386ee77",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "revision": 1,
+      "content_sha256": "5ea99af4def4c54eba998b972849ba6652a2824359bd28f6301845cb5d92c47a",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "revision": 1,
+      "content_sha256": "2b575f496ab321474c8d6859604c74b045dc6a58761243edf02af2aea3c5dd21",
+      "decision": "accepted_draft"
+    }
+  ],
+  "outputs": [
+    "review.json",
+    "handoff.json"
+  ],
+  "output_sha256s": {
+    "staging/REVIEW-AUTH-e000027-speaking-001/review.json": "29bdef4f652c659c171bab155f65eb32793e3640d70a8bc7fe647196f4aaa3d1"
+  },
+  "input_source_sha256": "bdfeb5a2a3564d6ce05bc6d3cd358138a0996e11fce1ade2668475473083d06f",
+  "checks": [
+    "Envelope input SHA-256 verification passed for every declared input.",
+    "All three production content hashes equal review packet hashes.",
+    "Read-only tools/field_coverage.py check returned [].",
+    "All 68 Chinese field paths and 854 contextual tokens independently inspected; text reconstruction and UTF-16 spans agree.",
+    "No canonical, author, or input files were edited."
+  ],
+  "unresolved_issues": [],
+  "nonblocking_editorial_findings": [
+    {
+      "id": "SPK-002-M1",
+      "severity": "minor",
+      "blocking": false,
+      "fields": [
+        [
+          "payload",
+          "opportunities",
+          2,
+          "situation_card",
+          "zh"
+        ]
+      ],
+      "evidence": "需要：时间换鞋",
+      "defect": "This compressed Chinese card fragment is awkward; the intended fact is the performers need time to change shoes. The cue 等 and English card still make the task unambiguous, so this does not block draft acceptance.",
+      "repair": "At the next editorial revision, use 需要：换鞋的时间 (or 需要：换鞋时间), then reannotate the changed field and bind review to the new content hash."
+    }
+  ],
+  "human_review": "pending",
+  "next_step": "Coordinator may record exact-hash accepted_draft model evidence and integrate mechanically passed drafts. Preserve pending human/publication status. If optional Chinese card polish is applied, increment revision, reannotate and obtain exact-content review before carrying acceptance forward.",
+  "handoff_self_hash": "Not embedded to avoid circular hashing; coordinator can hash the finalized handoff."
+}

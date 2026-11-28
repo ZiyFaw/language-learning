@@ -1,0 +1,446 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-001",
+  "phase": "A_blind_solve_complete",
+  "reviewer": "/root/review_auth_e000012_reading_001",
+  "input_scope": [
+    "production/jobs/REVIEW-AUTH-e000012-reading-001.json",
+    "staging/REVIEW-AUTH-e000012-reading-001/inputs.json",
+    "production/frozen/e000012-v1.json",
+    "schemas/contract.md"
+  ],
+  "blindness": {
+    "author_output_read": false,
+    "keys_read": false,
+    "canonical_assets_read": false
+  },
+  "approval": "not_assessed_phase_A_only",
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-001",
+      "input_revision": 1,
+      "input_content_sha256": "db2e6193308c8a85e3a0ba800eefafdb8618a5946425362321b5a679f58a863e",
+      "answers": [
+        {
+          "question_id": "q1",
+          "selected_option": "A",
+          "confidence": "high",
+          "rationale": "The initial classroom inspection states 里面没有人 and then identifies the apparent person as only a coat on a chair; desks and chairs are also present.",
+          "passage_reference": "里面没有人，只有桌子和椅子。窗边的外套很像坐着的人，我走近一看，椅子上只有外套。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q2",
+          "selected_option": "C",
+          "confidence": "high",
+          "rationale": "The coat by the window is explicitly said to resemble a seated person.",
+          "passage_reference": "窗边的外套很像坐着的人",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q3",
+          "selected_option": "B",
+          "confidence": "high",
+          "rationale": "The final action is to go outside the door and wait for the teacher.",
+          "passage_reference": "去门外等老师。",
+          "unique_best_answer": true
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          {
+            "severity": "minor",
+            "reference": "text / q1",
+            "observation": "只有桌子和椅子 initially sounds exhaustive although a coat is subsequently found. The narrator also enters after the initial no-people observation; q1 does not explicitly anchor its time. A remains the clearly intended and best available option.",
+            "suggestion": "Use an explicitly initial observation such as 教室里没有其他人，只有桌椅和一件外套, with the apparent-person discovery phrased consistently."
+          }
+        ],
+        "naturalness": [],
+        "bilingual_equivalence": [
+          {
+            "severity": "minor",
+            "reference": "q1 option A",
+            "observation": "Furniture is broader than the Chinese 桌椅, but both match this scene."
+          }
+        ],
+        "target_dependence": [
+          {
+            "reference": "q1",
+            "assessment": "Partial: absence of people versus the apparent seated person engages 人, but the coat-only discovery can establish the same answer without interpreting 人."
+          },
+          {
+            "reference": "q2",
+            "assessment": "Weak: 外套 and the direct descriptive match identify C; understanding 人 is not needed to distinguish the object options."
+          },
+          {
+            "reference": "q3",
+            "assessment": "None: tests location 门外."
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-002",
+      "input_revision": 1,
+      "input_content_sha256": "1c779cd4f54e61fb4d694266e4c19f36caf3e75634fe0e7ddaae3183b6297bf8",
+      "answers": [
+        {
+          "question_id": "q1",
+          "selected_option": "B",
+          "confidence": "high",
+          "rationale": "The shopkeeper explicitly asks the people at the front to stand farther back.",
+          "passage_reference": "店主请前面的人往后站",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q2",
+          "selected_option": "C",
+          "confidence": "high",
+          "rationale": "Boxes placed in front of the door explain the narrow route; the delivery vehicle arrives later.",
+          "passage_reference": "门前放着箱子，路很窄。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q3",
+          "selected_option": "A",
+          "confidence": "high",
+          "rationale": "Everyone retreats slowly and nobody pushes.",
+          "passage_reference": "大家慢慢后退，谁也不推。",
+          "unique_best_answer": true
+        }
+      ],
+      "concerns": {
+        "ambiguity": [],
+        "naturalness": [
+          {
+            "severity": "major",
+            "reference": "q1 zh prompt: 店主请什么往后站？",
+            "observation": "什么 is unnatural for an already human request to stand back; 谁 is the normal interrogative. The wording appears designed to license inanimate distractors.",
+            "suggestion": "Recast the question and distractors as a natural referential contrast among plausible participants."
+          }
+        ],
+        "bilingual_equivalence": [],
+        "target_dependence": [
+          {
+            "reference": "q1",
+            "assessment": "Weak: 站 and 请 plus animate subject expectations eliminate boxes and vehicle even if 人 is unknown; the Chinese 前面 and exact answer phrase also match."
+          },
+          {
+            "reference": "q2",
+            "assessment": "None: tests boxes and causality."
+          },
+          {
+            "reference": "q3",
+            "assessment": "None: tests manner 慢慢 and 不推."
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-003",
+      "input_revision": 1,
+      "input_content_sha256": "a3a19a74ad68253487063ceb40cdb787ad68e92879760ec077d7c0b11828df87",
+      "answers": [
+        {
+          "question_id": "q1",
+          "selected_option": "C",
+          "confidence": "high",
+          "rationale": "三个人 counts three human participants, separately described at the middle, left and right; neither cat nor bicycle is a person.",
+          "passage_reference": "这张照片里有三个人：中间的人抱着猫，左边的人拿着书，右边的人扶着自行车。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q2",
+          "selected_option": "A",
+          "confidence": "high",
+          "rationale": "The intended recipient is the middle person, who is holding the cat.",
+          "passage_reference": [
+            "中间的人抱着猫",
+            "我想把照片送给中间的人"
+          ],
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q3",
+          "selected_option": "B",
+          "confidence": "high",
+          "rationale": "The narrator explicitly wishes to thank this person for helping look after the cat.",
+          "passage_reference": "谢谢他帮我照顾猫。",
+          "unique_best_answer": true
+        }
+      ],
+      "concerns": {
+        "ambiguity": [],
+        "naturalness": [
+          {
+            "severity": "minor",
+            "reference": "scenario zh: 用照片辨认收照片的人。",
+            "observation": "The scenario is slightly circular; the task actually identifies an intended recipient from a verbal description."
+          }
+        ],
+        "bilingual_equivalence": [
+          {
+            "severity": "minor",
+            "reference": "q2 prompts",
+            "observation": "English asks intended recipient, matching 想把照片送给; Chinese 谁会收到照片 asks who will receive it and implies a firmer future outcome.",
+            "suggestion": "Use 我想把照片送给谁？"
+          },
+          {
+            "severity": "minor",
+            "reference": "q3 option A zh: 谢谢借书。",
+            "observation": "This ellipsis does not distinguish lending from borrowing as clearly as English lending a book.",
+            "suggestion": "Use 谢谢他把书借给我 or another explicit recipient construction if retained."
+          }
+        ],
+        "target_dependence": [
+          {
+            "reference": "q1",
+            "assessment": "Directly probes the human referent of 三个人, but English options and elementary world knowledge make the cat/bicycle alternatives implausible. It does not distinguish mastery of numeral+个+人 from knowledge of 人 alone."
+          },
+          {
+            "reference": "q2",
+            "assessment": "Partial: linking 中间的人 to 抱着猫的人 is legitimate reference comprehension, although shared cat wording and the noun phrase positions may suffice."
+          },
+          {
+            "reference": "q3",
+            "assessment": "None: tests caregiving reason."
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-004",
+      "input_revision": 1,
+      "input_content_sha256": "1139a03d4c85c33bad9b21eec39c2039ab8a0fcbb2f1cf0066a6e0bbbf47981a",
+      "answers": [
+        {
+          "question_id": "q1",
+          "selected_option": "B",
+          "confidence": "high",
+          "rationale": "一个人 here is a counted human standing beside the service desk and wearing a work badge; it does not mean alone.",
+          "passage_reference": "旁边站着一个人，胸前挂着工作牌。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q2",
+          "selected_option": "C",
+          "confidence": "high",
+          "rationale": "In response to the exit question the person points to the right-hand door.",
+          "passage_reference": "我问这个人怎么出去。他放下手里的书，指着右边的门。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q3",
+          "selected_option": "A",
+          "confidence": "high",
+          "rationale": "The narrator puts the map back onto the desk, referring to the service desk already introduced.",
+          "passage_reference": "再把地图放回台上。",
+          "unique_best_answer": true
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          {
+            "severity": "minor",
+            "reference": "text: 再把地图放回台上",
+            "observation": "Returning the map presupposes that the narrator picked it up, an unstated but ordinary inference; no answer ambiguity results."
+          }
+        ],
+        "naturalness": [
+          {
+            "severity": "major",
+            "reference": "q1 zh prompt: 服务台旁边的“一个人”是什么？",
+            "observation": "Asking what a person is is awkward here; the intended task is reference identification. Objects held or sitting on a desk are transparently not a standing person.",
+            "suggestion": "Use a natural question identifying a described person among plausible people; retain literal counted-person context."
+          }
+        ],
+        "bilingual_equivalence": [
+          {
+            "severity": "minor",
+            "reference": "q1 option B",
+            "observation": "English staff badge makes the employment inference explicit; Chinese 工作牌 literally specifies a work badge. This is reasonable in context."
+          }
+        ],
+        "target_dependence": [
+          {
+            "reference": "q1",
+            "assessment": "Partial for counted-human reference, but weak as assessment: 站着 and 胸前挂着工作牌 plus animate expectations eliminate book and map. No contrast tests counted-person versus alone or classifier interpretation."
+          },
+          {
+            "reference": "q2",
+            "assessment": "None: tests right-hand direction."
+          },
+          {
+            "reference": "q3",
+            "assessment": "None: tests location of the returned map."
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-005",
+      "input_revision": 1,
+      "input_content_sha256": "aa64d02b0be12cb4e67e06d2da371ab109a4bd252caefcc826f7d4089a3f6ef8",
+      "answers": [
+        {
+          "question_id": "q1",
+          "selected_option": "A",
+          "confidence": "high",
+          "rationale": "The passage explicitly prohibits counting the bag as a person.",
+          "passage_reference": "不能把包算成人。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q2",
+          "selected_option": "B",
+          "confidence": "high",
+          "rationale": "The first sentence directly states that four people participate in the reading gathering.",
+          "passage_reference": "今天的小型读书会有四个人参加。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q3",
+          "selected_option": "C",
+          "confidence": "high",
+          "rationale": "The stated first/then sequence is reading the short text followed by exchanging thoughts.",
+          "passage_reference": "我们先读短文，再交流想法。",
+          "unique_best_answer": true
+        }
+      ],
+      "concerns": {
+        "ambiguity": [],
+        "naturalness": [
+          {
+            "severity": "major",
+            "reference": "text: 不能把包算成人; q1 options",
+            "observation": "The explicit instruction not to count a bag as a human is contrived in this ordinary attendance scene. The bag-attended-the-gathering distractor is transparently absurd.",
+            "suggestion": "Ground the counting issue in a plausible attendance uncertainty, such as a person temporarily absent or several visible people with different roles."
+          },
+          {
+            "severity": "major",
+            "reference": "q2 zh prompt: 参加读书会的是什么？",
+            "observation": "什么 is unnatural when asking which human participants attend; 谁 or 多少人 would normally fit, depending on the intended assessment.",
+            "suggestion": "Write a natural attendance question with plausible alternatives."
+          }
+        ],
+        "bilingual_equivalence": [
+          {
+            "severity": "minor",
+            "reference": "q2 prompts",
+            "observation": "English asks what the attendance count refers to; Chinese asks what participates. They lead to B, but assess different question formulations.",
+            "suggestion": "Align both to a natural question about attendance or number of people."
+          }
+        ],
+        "target_dependence": [
+          {
+            "reference": "q1",
+            "assessment": "Very weak: the English prompt and common knowledge establish that a bag is not a human without reading the Chinese or knowing 人."
+          },
+          {
+            "reference": "q2",
+            "assessment": "Weak: ordinary participant selection eliminates chairs and books; the passage also gives 四个人 verbatim. It does not require interpreting the numeral/classifier construction."
+          },
+          {
+            "reference": "q3",
+            "assessment": "None: tests the 先...再... activity sequence."
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "a-000012-reading-006",
+      "input_revision": 1,
+      "input_content_sha256": "21f08f68c69001d38eb7749737d42a6c0a62d6fd2f7999f531d18f61bd068186",
+      "answers": [
+        {
+          "question_id": "q1",
+          "selected_option": "C",
+          "confidence": "high",
+          "rationale": "The feared disturbance is waking the people who are resting.",
+          "passage_reference": "又怕吵醒休息的人",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q2",
+          "selected_option": "A",
+          "confidence": "high",
+          "rationale": "The narrator wants to turn on the television but refrains because of the resting people, choosing quiet magazine reading instead.",
+          "passage_reference": "我想开电视，又怕吵醒休息的人，就拿起杂志轻轻翻页。",
+          "unique_best_answer": true
+        },
+        {
+          "question_id": "q3",
+          "selected_option": "B",
+          "confidence": "high",
+          "rationale": "The magazine is closed only when the number-calling sound starts.",
+          "passage_reference": "叫号声响起时，我才合上杂志。",
+          "unique_best_answer": true
+        }
+      ],
+      "concerns": {
+        "ambiguity": [
+          {
+            "severity": "minor",
+            "reference": "q1 English option C: The people resting.",
+            "observation": "Chinese 休息的人 is number-neutral; the scene establishes one person with closed eyes and another looking at a phone, so plural resting people is not required by the passage. C remains the only possible option.",
+            "suggestion": "Use The person or people resting, or the resting person if the passage specifies singular."
+          }
+        ],
+        "naturalness": [
+          {
+            "severity": "major",
+            "reference": "q1 zh prompt: 我怕吵醒什么？",
+            "observation": "什么 sounds unnatural for the already specified resting human referent; 谁 is natural. Cup and magazine cannot be woken, creating a trivial selectional cue.",
+            "suggestion": "Use a natural human-reference question with plausible human alternatives."
+          }
+        ],
+        "bilingual_equivalence": [
+          {
+            "severity": "minor",
+            "reference": "q1/q2 resting people English",
+            "observation": "English plural narrows number beyond the number-neutral Chinese 人."
+          }
+        ],
+        "target_dependence": [
+          {
+            "reference": "q1",
+            "assessment": "Very weak: 吵醒 selection and basic world knowledge identify the human option independently of 人."
+          },
+          {
+            "reference": "q2",
+            "assessment": "Partial thematic reference to resting people, but shared 怕 and rest/disturbance language provides the reason without requiring 人 specifically."
+          },
+          {
+            "reference": "q3",
+            "assessment": "None: tests event timing."
+          }
+        ]
+      }
+    }
+  ],
+  "cross_asset_concerns": [
+    {
+      "severity": "major",
+      "scope": "target dependence and distractors",
+      "observation": "Several intended human-reference checks contrast a human with objects that cannot stand, wake, wear badges or attend meetings. These can be solved by verb selection, English wording and world knowledge. A target-dependent annotation requires a stricter independent counterfactual assessment in phase B; target presence alone is insufficient."
+    },
+    {
+      "severity": "major",
+      "scope": "Chinese assessment register",
+      "observation": "Repeated 什么 questions for an explicitly human referent (002 q1, 004 q1, 005 q2, 006 q1) make the Chinese less natural in order to accommodate inanimate distractors."
+    },
+    {
+      "severity": "minor",
+      "scope": "difficulty and support",
+      "observation": "Passages contain substantial non-target vocabulary and grammar, including relative clauses, 把, existential 着, result complements, sequence and restrictive 才. The key-free packet promises help but omits its actual content. Completeness and correctness of scaffolding cannot be judged in phase A."
+    },
+    {
+      "severity": "minor",
+      "scope": "cross-asset family similarity",
+      "observation": "Scenes differ, but 003/005 both test people-versus-inanimate counting, and 002/004/006 reuse human-versus-inanimate referent contrasts. Final family metadata is withheld and cannot be evaluated yet."
+    }
+  ],
+  "phase_B_pending": [
+    "Compare durable independent answers with subsequently disclosed keys and explanations.",
+    "Assess exact target_dependent annotations, scaffolding, evidence spans and family metadata when authorized."
+  ]
+}

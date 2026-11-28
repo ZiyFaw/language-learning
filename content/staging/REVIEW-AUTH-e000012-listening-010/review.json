@@ -1,0 +1,1502 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-010",
+  "review_type": "independent_linguistic_model_review",
+  "reviewer_identity": "/root/review_auth_e000012_listening_010",
+  "model": "gpt-6.1-sol",
+  "reviewed_at": "2026-11-04T14:37:24.101107+00:00",
+  "phase": "B",
+  "phase_A_sha256": "a76e65691890d67bb6f57235e29a312b6fb022e217732ef12d353c6c73b4fa52",
+  "keys_B_sha256": "eb747ee12092d5839cb28e8c29c057edf7282af8374756344ea7d94337ba685c",
+  "content_hash_convention": "tools/validate.py:content_hash; exclude only top-level status and review_refs; UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(comma,colon))",
+  "key_agreement": "9/9; agreement does not establish answer sufficiency, linguistic quality, or approval",
+  "scope": "Only own three revealed assets, own blind outputs, assignment, and relevant contract/hash convention; text-based review. No canonical writes or human approval claims.",
+  "assets": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "revision": 1,
+      "content_sha256": "c9f212de737f58c80a5778b1a6f9a41753dc472213c8364fddacb425438da3ac",
+      "review_type": "independent_linguistic_model_review",
+      "reviewer_identity": "/root/review_auth_e000012_listening_010",
+      "model": "gpt-6.1-sol",
+      "reviewed_at": "2026-11-04T14:37:24.101107+00:00",
+      "decision": "changes_required",
+      "severity": "major",
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "blind_answer": "B",
+          "revealed_key": "B",
+          "agreement": true,
+          "evidence_quote": "缺的那块上面画着人",
+          "evidence_span": {
+            "start": 14,
+            "end": 23
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "insufficient portrait genre inference"
+        },
+        {
+          "question_id": "q2",
+          "blind_answer": "B",
+          "revealed_key": "B",
+          "agreement": true,
+          "evidence_quote": "下面是蓝色",
+          "evidence_span": {
+            "start": 24,
+            "end": 29
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        },
+        {
+          "question_id": "q3",
+          "blind_answer": "C",
+          "revealed_key": "C",
+          "agreement": true,
+          "evidence_quote": "你先找一下桌上的小盒子",
+          "evidence_span": {
+            "start": 30,
+            "end": 41
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        }
+      ],
+      "assessment": {
+        "naturalness_register": "The short voice note is broadly natural; q1 category vocabulary is more formal than the domestic context. The box request needs the object/location repair above.",
+        "bilingual_equivalence": "All instructions/scenario and q2 prompt/options/explanations align. Q1 aligns bilingually but shares an unsupported portrait inference. Q3 has the search/find mismatch noted above. Map/portrait/flower and colour/location alternatives are internally intelligible.",
+        "target_sense_and_patterns": "人 is the standalone core person/people noun in 画 / 着 / 人, not a suffix or lexicalized phrase; p000009 use is consistent with the supplied target. The lexical source supports this noun, not generated puzzle facts or portrait classification.",
+        "target_dependence": "Q1 requires identifying the pictured human category, but its present genre conclusion is invalid. Q2/q3 are appropriately false: neither needs 人.",
+        "distractors": "Colour and location alternatives are distinct; current q1 alternatives are easy eliminations and the portrait answer is over-specific.",
+        "annotation_boundaries": "画/着/人 and 我/去 are contextually correct splits. 哪/一/类 is transparent. 一块 requires the local classifier resolution above. Missing-piece and small-box compound glosses are compositionally sound.",
+        "grammar_support": "Existing state 着, request 一下, missing-piece modifier and omitted arguments are recognized. Add explicit piece classifier support; verbal 拼图 requires a contextual gloss. Existing scaffolds are editorial requirements, not evidence of taught mastery."
+      },
+      "issues": [
+        {
+          "id": "L010-B1",
+          "severity": "major",
+          "fields": [
+            "payload.questions[0].options[1].text",
+            "payload.questions[0].explanation"
+          ],
+          "evidence": "缺的那块上面画着人 → A portrait / 肖像; 缺块上画着人，所以是肖像类图案。",
+          "finding": "A picture containing a person need not be a portrait. Both explanation languages assert a genre that the script does not establish. The blind B choice was a qualified best fit, not proof of sufficient evidence.",
+          "next_action": "Replace the genre classification with a broader category entailed by a human depiction, using parallel plausible nonhuman categories and a revised explanation. For example ask whether the depicted subject is living or nonliving, with properly parallel options. Preserve a meaning-sensitive target question; regenerate annotation/hash and blind-review the revision."
+        },
+        {
+          "id": "L010-B2",
+          "severity": "minor",
+          "fields": [
+            "text",
+            "payload.turns[0].text",
+            "payload.questions[2].prompt",
+            "payload.questions[2].explanation.en"
+          ],
+          "evidence": "你先找一下桌上的小盒子; Where should the listener look first?; check the small box",
+          "finding": "The Chinese literally asks the listener to find the box, while the English question/explanation construe searching in/checking it for the piece. The likely intention is clear but object versus search location is underspecified.",
+          "next_action": "If the box is a search location, revise to 你先在桌上的小盒子里找一下 and align both explanations. If the task is finding the box itself, ask what should be found first and preserve the direct object reading. Regenerate spans and annotations."
+        },
+        {
+          "id": "L010-B3",
+          "severity": "minor",
+          "fields": [
+            "payload.author_support_glosses",
+            "glossed_exceptions",
+            "field_annotations[payload.scenario.zh]"
+          ],
+          "evidence": "拼图 → jigsaw puzzle in 我现在在客厅拼图",
+          "finding": "The local noun gloss is correct in the scenario but does not supply the verb sense used in the assessed clause. Supporting vocabulary is not presumed known.",
+          "next_action": "Give the text occurrence the contextual gloss do a jigsaw puzzle; retain jigsaw puzzle for the scenario noun. Record occurrence-specific local editorial choices without a global cache promotion."
+        },
+        {
+          "id": "L010-B4",
+          "severity": "minor",
+          "fields": [
+            "tokens[8]",
+            "grammar_exceptions[0]"
+          ],
+          "evidence": "一块 at [11,13), entry_id e002367, gloss null; 还差一块",
+          "finding": "Here 一块 is literally one piece with an elided noun. A whole-word dictionary ID alone does not establish the local numeral-classifier reading, and the declared classifier construction only covers a general classifier.",
+          "next_action": "Prefer an explicit local split 一 / 块 with glosses one / piece classifier, and declare numeral + piece classifier + omitted shared noun. Alternatively document the exact one-piece contextual sense for the retained token. Recompute dependent support/difficulty metadata."
+        }
+      ],
+      "author_support_gloss_review": [
+        {
+          "surface": "听",
+          "gloss": "listen",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "录音",
+          "gloss": "recording",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "回答",
+          "gloss": "answer",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "三个",
+          "gloss": "three; numeral plus general classifier",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "问题",
+          "gloss": "questions",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "什么",
+          "gloss": "what",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "哪里",
+          "gloss": "where",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "哪",
+          "gloss": "which",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "是",
+          "gloss": "be; identify",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "在",
+          "gloss": "at; located at",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "的",
+          "gloss": "linking modifier particle",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "一",
+          "gloss": "one",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "个",
+          "gloss": "general classifier; no noun meaning supplied",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "上",
+          "gloss": "on; upper part",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "下面",
+          "gloss": "lower part; below",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "我",
+          "gloss": "I",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "你",
+          "gloss": "you",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "那",
+          "gloss": "that",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "先",
+          "gloss": "first; for now",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "地上",
+          "gloss": "on the floor",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "客厅",
+          "gloss": "living room",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "拼图",
+          "gloss": "jigsaw puzzle",
+          "contextual_review": "revise verbal occurrence; noun scenario occurrence valid",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "还",
+          "gloss": "still",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "差",
+          "gloss": "be short of; lack",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "块",
+          "gloss": "classifier for pieces",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "缺",
+          "gloss": "be missing",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "那块",
+          "gloss": "that piece",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "上面",
+          "gloss": "upper part; on top",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "画",
+          "gloss": "draw; depict",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "着",
+          "gloss": "ongoing-state marker",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "蓝色",
+          "gloss": "blue",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "找",
+          "gloss": "look for",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "一下",
+          "gloss": "briefly; a little",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "桌上",
+          "gloss": "on the table",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "小",
+          "gloss": "small",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "盒子",
+          "gloss": "box",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "去",
+          "gloss": "go",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "拿",
+          "gloss": "fetch; get",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "水",
+          "gloss": "water",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "等会儿",
+          "gloss": "in a little while",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "回来",
+          "gloss": "come back",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "图案",
+          "gloss": "picture; design",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "肖像",
+          "gloss": "portrait",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "地图",
+          "gloss": "map",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "花卉图",
+          "gloss": "flower picture",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "颜色",
+          "gloss": "colour",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "绿色",
+          "gloss": "green",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "红色",
+          "gloss": "red",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "底部",
+          "gloss": "bottom part",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "应该",
+          "gloss": "should",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "椅子",
+          "gloss": "chair",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "窗边",
+          "gloss": "beside a window",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "语音",
+          "gloss": "voice message",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "蓝",
+          "gloss": "blue",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "缺块",
+          "gloss": "missing piece",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "小盒子",
+          "gloss": "small box",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "现在",
+          "gloss": "now",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "关于",
+          "gloss": "about",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "段",
+          "gloss": "segment; classifier for passages",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "属于",
+          "gloss": "belong to a category",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "类",
+          "gloss": "category; kind",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "对方",
+          "gloss": "the other party",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "让",
+          "gloss": "ask; cause",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "说",
+          "gloss": "say",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "所以",
+          "gloss": "therefore; so",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        }
+      ],
+      "annotation_review": {
+        "fields_reviewed": 18,
+        "all_supplied_token_offsets_and_field_coverage_checked": true,
+        "turns_equal_canonical_text": true,
+        "target_translation_in_preanswer_scaffolds": false,
+        "automatic_pending_flags": "Retained; this report supplies local contextual review findings, not canonical annotation status changes."
+      },
+      "timing_review": {
+        "han_characters": 46,
+        "rate_han_per_minute": 180,
+        "estimated_seconds": 15.33,
+        "assessment": "Arithmetic is correct and at the lower end of the 45–90 Han target. Estimate covers characters only; pauses, turn changes and speech realization remain unmeasured.",
+        "audio_status": "not_produced"
+      },
+      "release_requirements": [
+        "Qualified human review is pending.",
+        "Produced audio, pronunciation, timing and rights review remain pending. These are release requirements, not the grounds for changes_required."
+      ]
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "revision": 1,
+      "content_sha256": "03638b970b155613beaad14a871c4e5ccfef5c349729d309601d9e0929e63b5f",
+      "review_type": "independent_linguistic_model_review",
+      "reviewer_identity": "/root/review_auth_e000012_listening_010",
+      "model": "gpt-6.1-sol",
+      "reviewed_at": "2026-11-04T14:37:24.101107+00:00",
+      "decision": "changes_required",
+      "severity": "minor",
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "blind_answer": "A",
+          "revealed_key": "A",
+          "agreement": true,
+          "evidence_quote": "它前面有人",
+          "evidence_span": {
+            "start": 9,
+            "end": 14
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        },
+        {
+          "question_id": "q2",
+          "blind_answer": "B",
+          "revealed_key": "B",
+          "agreement": true,
+          "evidence_quote": "机器在门边",
+          "evidence_span": {
+            "start": 15,
+            "end": 20
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        },
+        {
+          "question_id": "q3",
+          "blind_answer": "C",
+          "revealed_key": "C",
+          "agreement": true,
+          "evidence_quote": "电量也够",
+          "evidence_span": {
+            "start": 27,
+            "end": 31
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        }
+      ],
+      "assessment": {
+        "naturalness_register": "The dialogue is idiomatic and coherent; the trip for water is incidental. The category question is formal but intelligible. 生物 correctly includes a person; it is not limited to animals.",
+        "bilingual_equivalence": "All three question prompts, option sets, evidence-linked explanations, scenario, and instructions align in meaning. A living being / 生物 is broad but valid. No translation supplies a different keyed answer.",
+        "target_sense_and_patterns": "有 / 人 correctly preserves the standalone existential core noun, p000009. No suffix or lexicalized 有人 meaning is needed.",
+        "target_dependence": "Q1 genuinely needs identification of the obstacle as human/living; surrounding door, no-water, battery details do not identify its category. Q2 and q3 appropriately do not depend on 人.",
+        "distractors": "Q1 categories yield a single conventional answer; person-to-food readings are not relevant in this household context. Q2 three adjacent-location alternatives are plausible. Q3 overlap requires repair.",
+        "annotation_boundaries": "有/人 and 我/现在/去 are correct. 杯 is the omitted-one cup classifier, not a separate object. 看看 is an ordinary brief-action form. 那 needs an inference connective gloss.",
+        "grammar_support": "The existing 怎么/吧, stative predicate, timing, reduplication, omitted 一 and omitted arguments exceptions are contextually relevant and do not translate 人. Missing copular/attributive question grammar must be declared."
+      },
+      "issues": [
+        {
+          "id": "L011-B1",
+          "severity": "minor",
+          "fields": [
+            "payload.author_support_glosses[surface=那]",
+            "tokens[surface=那]"
+          ],
+          "evidence": "那先不开吧; 那 → that",
+          "finding": "那 introduces a consequence/inference here: then / in that case. A bare demonstrative gloss is misleading for this connective use.",
+          "next_action": "Use then; in that case for the text occurrence and identify the local inference connective in a neutral scaffold. Keep the choice local to this occurrence."
+        },
+        {
+          "id": "L011-B2",
+          "severity": "minor",
+          "fields": [
+            "payload.questions[2].options"
+          ],
+          "evidence": "A 不足 / Insufficient; B 已经耗尽 / Already depleted; C 够用 / Sufficient for use",
+          "finding": "A depleted battery is also insufficient. The keyed positive state is unique, but two negative distractors overlap, reducing the quality of the three-way discrimination.",
+          "next_action": "Replace the overlapping states with parallel distinct alternatives, such as depleted / charging / sufficient, and update bilingual annotations."
+        },
+        {
+          "id": "L011-B3",
+          "severity": "minor",
+          "fields": [
+            "grammar_prerequisites",
+            "grammar_exceptions"
+          ],
+          "evidence": "机器前方的障碍属于哪一类？; 电量是什么状态？",
+          "finding": "The Chinese question payload uses attributive 的 and copular 是, but g-possessive-de and g-shi are absent from prerequisites and are not covered by the listed exceptions. Word glosses alone do not explain these constructions.",
+          "next_action": "Declare and scaffold the relevant 的 and 是 constructions for the question payload, or explicitly point to a neutral verified scaffold. No prior learner mastery may be assumed."
+        }
+      ],
+      "author_support_gloss_review": [
+        {
+          "surface": "听",
+          "gloss": "listen",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "录音",
+          "gloss": "recording",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "回答",
+          "gloss": "answer",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "三个",
+          "gloss": "three; numeral plus general classifier",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "问题",
+          "gloss": "questions",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "什么",
+          "gloss": "what",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "哪里",
+          "gloss": "where",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "哪",
+          "gloss": "which",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "是",
+          "gloss": "be; identify",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "在",
+          "gloss": "at; located at",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "的",
+          "gloss": "linking modifier particle",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "一",
+          "gloss": "one",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "个",
+          "gloss": "general classifier; no noun meaning supplied",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "了",
+          "gloss": "change or completion marker, depending on clause",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "上",
+          "gloss": "on; upper part",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "没有",
+          "gloss": "not have; there is no",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "有",
+          "gloss": "there is; have",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "我",
+          "gloss": "I",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "它",
+          "gloss": "it",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "那",
+          "gloss": "that",
+          "contextual_review": "revise text occurrence to then/in that case",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "也",
+          "gloss": "also",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "先",
+          "gloss": "first; for now",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "再",
+          "gloss": "then; later",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "不",
+          "gloss": "not",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "用",
+          "gloss": "use",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "地上",
+          "gloss": "on the floor",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "门边",
+          "gloss": "beside the door",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "扫地机",
+          "gloss": "robot vacuum cleaner",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "怎么",
+          "gloss": "why; how",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "停",
+          "gloss": "stop; pause",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "机器",
+          "gloss": "machine",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "电量",
+          "gloss": "battery charge level",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "够",
+          "gloss": "be sufficient",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "开",
+          "gloss": "switch on; start",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "吧",
+          "gloss": "suggestion or softening particle",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "杯",
+          "gloss": "cupful; cup classifier",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "一会儿",
+          "gloss": "in a little while",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "来",
+          "gloss": "come",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "看看",
+          "gloss": "take a look",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "前面",
+          "gloss": "in front",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "前方",
+          "gloss": "ahead; in front",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "障碍",
+          "gloss": "obstacle",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "属于",
+          "gloss": "belong to a category",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "类",
+          "gloss": "category; kind",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "生物",
+          "gloss": "living being",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "家具",
+          "gloss": "furniture",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "食品",
+          "gloss": "food",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "现在",
+          "gloss": "now",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "窗边",
+          "gloss": "beside a window",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "桌边",
+          "gloss": "beside a table",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "状态",
+          "gloss": "state; condition",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "够用",
+          "gloss": "sufficient for use",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "不足",
+          "gloss": "insufficient",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "已经",
+          "gloss": "already",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "耗尽",
+          "gloss": "be depleted",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "表示",
+          "gloss": "indicate",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "家中",
+          "gloss": "at home",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "说",
+          "gloss": "say",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "厨房",
+          "gloss": "kitchen",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "关于",
+          "gloss": "about",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "段",
+          "gloss": "segment; classifier for passages",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "对话",
+          "gloss": "dialogue",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "去",
+          "gloss": "go",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "拿",
+          "gloss": "fetch; get",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "水",
+          "gloss": "water",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        }
+      ],
+      "annotation_review": {
+        "fields_reviewed": 18,
+        "all_supplied_token_offsets_and_field_coverage_checked": true,
+        "turns_equal_canonical_text": true,
+        "target_translation_in_preanswer_scaffolds": false,
+        "automatic_pending_flags": "Retained; this report supplies local contextual review findings, not canonical annotation status changes."
+      },
+      "timing_review": {
+        "han_characters": 47,
+        "rate_han_per_minute": 180,
+        "estimated_seconds": 15.67,
+        "assessment": "Arithmetic is correct and at the lower end of the 45–90 Han target. Estimate covers characters only; pauses, turn changes and speech realization remain unmeasured.",
+        "audio_status": "not_produced"
+      },
+      "release_requirements": [
+        "Qualified human review is pending.",
+        "Produced audio, pronunciation, timing and rights review remain pending. These are release requirements, not the grounds for changes_required."
+      ]
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "revision": 1,
+      "content_sha256": "4c12749c6bb686d73552efe451e2a24c215cbcc66c6f3d2e35cf44238cfa54a0",
+      "review_type": "independent_linguistic_model_review",
+      "reviewer_identity": "/root/review_auth_e000012_listening_010",
+      "model": "gpt-6.1-sol",
+      "reviewed_at": "2026-11-04T14:37:24.101107+00:00",
+      "decision": "changes_required",
+      "severity": "major",
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "blind_answer": "C",
+          "revealed_key": "C",
+          "agreement": true,
+          "evidence_quote": "刚才秤上有一个人",
+          "evidence_span": {
+            "start": 14,
+            "end": 22
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        },
+        {
+          "question_id": "q2",
+          "blind_answer": "B",
+          "revealed_key": "B",
+          "agreement": true,
+          "evidence_quote": "显示六十公斤",
+          "evidence_span": {
+            "start": 23,
+            "end": 29
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        },
+        {
+          "question_id": "q3",
+          "blind_answer": "A",
+          "revealed_key": "A",
+          "agreement": true,
+          "evidence_quote": "在门边的地上",
+          "evidence_span": {
+            "start": 38,
+            "end": 44
+          },
+          "quote_span_exact_and_unique": true,
+          "sufficiency": "sufficient for keyed answer"
+        }
+      ],
+      "assessment": {
+        "naturalness_register": "The script is grammatical and understandable but the anonymous on-scale report and abstract question can be more natural; the placement reply and evening storage plan are natural.",
+        "bilingual_equivalence": "Instructions, scenario, all options, q2/q3 prompts and explanations align. Q1 English and Chinese share the abstract classification wording; its explanation correctly derives body weight from a person. The Chinese nominalizer gloss is the substantive support defect.",
+        "target_sense_and_patterns": "一/个/人 is a literal one + general classifier + person count in an existential location clause, not alone/by oneself. Both supplied p000009/p000010 patterns are represented; source supports the noun and 个 classifier possibility.",
+        "target_dependence": "Q1 is semantically anchored to 人 but has substantial contextual guessing cues; q2/q3 correctly have false flags. Strong semantic dependence should be retested after context revision.",
+        "distractors": "Parcel/ingredient/body weight are comprehensible conventional categories but the sixty-kilogram household floor-scale cues make the first two less plausible. Fifteen/sixty/ninety is a fair written contrast; actual Mandarin auditory discrimination is untested. Location options vary one component at a time.",
+        "annotation_boundaries": "一/个/人 is correct in text and explanation; 秤/上 is a compositional location, with 秤 cheng4 a scale rather than cheng1 weigh. The modern weighing-scale gloss is a valid local editorial usage, not established by the narrower supplied steelyard dictionary candidate. 测试的 requires the nominalizer repair.",
+        "grammar_support": "Modal 能 with short answer, literal classifier count, placement/topic omission and sequencing are identified. The nominalizer and copula required by questions remain undeclared. Neutral examples must avoid translating the target proposition."
+      },
+      "issues": [
+        {
+          "id": "L012-B1",
+          "severity": "major",
+          "fields": [
+            "payload.questions[0].prompt",
+            "payload.questions[0].explanation.zh",
+            "payload.author_support_glosses[surface=测试的]",
+            "field_annotations",
+            "grammar_exceptions"
+          ],
+          "evidence": "测试的 → being tested; 刚才测试的是哪一种重量？; 测试的是体重",
+          "finding": "测试的 is a nominalized phrase meaning what was tested/measured in these sentences. The English participial gloss omits its nominalizing function, and the grammar list covers only possessive 的, not this construction. This is required to understand the target-dependent Chinese question.",
+          "next_action": "Split 测试 / 的 for transparent annotation, use an appropriate test/measure verb gloss, and explicitly scaffold verb phrase + 的 as a nominal expression with unrelated examples. Alternatively simplify the question in both languages while preserving human/body-weight meaning dependence. Add g-shi for both q1/q2 and explanations."
+        },
+        {
+          "id": "L012-B2",
+          "severity": "minor",
+          "fields": [
+            "payload.questions[0]",
+            "payload.scenario",
+            "text"
+          ],
+          "evidence": "Household new scale; sixty kilograms; floor placement; q1 body weight versus parcel/ingredient weight",
+          "finding": "The key is entailed by the explicit person, but the household floor-scale setting and sixty-kilogram reading independently make body weight a strong guess. The true flag should not be treated as evidence of exclusive dependence on 人.",
+          "next_action": "Reduce the shortcut in the next revision: use a neutral multipurpose scale context and object/parcel alternatives plausible at the stated reading, and recheck q1 with the target masked. Keep the target meaning necessary to resolve the item confidently."
+        },
+        {
+          "id": "L012-B3",
+          "severity": "minor",
+          "fields": [
+            "text",
+            "payload.turns[1].text",
+            "payload.questions[0].prompt"
+          ],
+          "evidence": "刚才秤上有一个人; 哪一种重量 / Which kind of weight",
+          "finding": "The existential is grammatical, but an unspecified person appearing on a household scale is marked conversational reporting. Asking which kind of weight was tested is understandable but abstract in both languages.",
+          "next_action": "Use a more natural event description, such as 刚才有一个人站在秤上, and a direct measurement-purpose question with bilingual options; declare any added construction and regenerate exact annotations. Avoid an extra body-weight synonym in the script that bypasses 人."
+        }
+      ],
+      "author_support_gloss_review": [
+        {
+          "surface": "听",
+          "gloss": "listen",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "录音",
+          "gloss": "recording",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "回答",
+          "gloss": "answer",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "三个",
+          "gloss": "three; numeral plus general classifier",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "问题",
+          "gloss": "questions",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "哪里",
+          "gloss": "where",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "哪",
+          "gloss": "which",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "是",
+          "gloss": "be; identify",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "在",
+          "gloss": "at; located at",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "的",
+          "gloss": "linking modifier particle",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "一",
+          "gloss": "one",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "个",
+          "gloss": "general classifier; no noun meaning supplied",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "吗",
+          "gloss": "yes/no question particle",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "上",
+          "gloss": "on; upper part",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "有",
+          "gloss": "there is; have",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "我",
+          "gloss": "I",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "这",
+          "gloss": "this",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "先",
+          "gloss": "first; for now",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "再",
+          "gloss": "then; later",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "能",
+          "gloss": "can; be able to",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "用",
+          "gloss": "use",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "地上",
+          "gloss": "on the floor",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "门边",
+          "gloss": "beside the door",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "新",
+          "gloss": "new",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "秤",
+          "gloss": "weighing scale",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "刚才",
+          "gloss": "a moment ago",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "显示",
+          "gloss": "display; show a reading",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "六十",
+          "gloss": "sixty",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "公斤",
+          "gloss": "kilogram",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "放",
+          "gloss": "put; be placed",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "这里",
+          "gloss": "here",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "晚上",
+          "gloss": "in the evening",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "收",
+          "gloss": "put away",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "试",
+          "gloss": "test; try",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "试用",
+          "gloss": "try out; test",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "重量",
+          "gloss": "weight",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "体重",
+          "gloss": "body weight",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "食材",
+          "gloss": "food ingredients",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "包裹",
+          "gloss": "parcel",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "读数",
+          "gloss": "reading; displayed number",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "十五",
+          "gloss": "fifteen",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "九十",
+          "gloss": "ninety",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "桌上",
+          "gloss": "on the table",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "窗边",
+          "gloss": "beside a window",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "对话",
+          "gloss": "dialogue",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "测试",
+          "gloss": "test",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "测试的",
+          "gloss": "being tested",
+          "contextual_review": "revise nominalizer analysis and gloss",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "正常",
+          "gloss": "normal; properly",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "一种",
+          "gloss": "one kind",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "关于",
+          "gloss": "about",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "家里",
+          "gloss": "at home; in the home",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "段",
+          "gloss": "segment; classifier for passages",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "所以",
+          "gloss": "therefore; so",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "多少",
+          "gloss": "how many; how much",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        },
+        {
+          "surface": "说明",
+          "gloss": "indicate; explain",
+          "contextual_review": "valid local editorial gloss for its relevant occurrence; not proof of learner knowledge",
+          "scope": "asset-local; no global cache endorsement"
+        }
+      ],
+      "annotation_review": {
+        "fields_reviewed": 18,
+        "all_supplied_token_offsets_and_field_coverage_checked": true,
+        "turns_equal_canonical_text": true,
+        "target_translation_in_preanswer_scaffolds": false,
+        "automatic_pending_flags": "Retained; this report supplies local contextual review findings, not canonical annotation status changes."
+      },
+      "timing_review": {
+        "han_characters": 45,
+        "rate_han_per_minute": 180,
+        "estimated_seconds": 15.0,
+        "assessment": "Arithmetic is correct and at the lower end of the 45–90 Han target. Estimate covers characters only; pauses, turn changes and speech realization remain unmeasured.",
+        "audio_status": "not_produced"
+      },
+      "release_requirements": [
+        "Qualified human review is pending.",
+        "Produced audio, pronunciation, timing and rights review remain pending. These are release requirements, not the grounds for changes_required."
+      ]
+    }
+  ],
+  "family_review": {
+    "families": [
+      "f-000012-listening-010",
+      "f-000012-listening-011",
+      "f-000012-listening-012"
+    ],
+    "assessment": "Puzzle identification, vacuum obstruction, and scale test are distinct situations and target functions. The two dialogues both use door/floor placement and fetching/storing household objects, but they are not translations or adaptations of the same passage. No same-family leakage identified within the three supplied assets. No claim about unseen families.",
+    "answer_pattern": "BBC / ABC / CBA; all three q2 keys are B. This is a local positional concentration to rebalance at assembly, not an inference from transcript semantics."
+  },
+  "mechanical_check_reference": "staging/REVIEW-AUTH-e000012-listening-010/phase_B_mechanical_checks.json",
+  "decisions_are_draft_only": true
+}

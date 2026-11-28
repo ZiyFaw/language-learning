@@ -1,0 +1,89 @@
+{
+  "job_id": "REVIEW-WE-LISTENING-002",
+  "reviewer_identity": "/root/review_we_listening_002",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "650f1dce485a10d926bfe9596cdf1c0620b9a02d23203a5fc9462de31950dcca",
+  "review_type": "nonblinded_repair_recheck",
+  "reviewed_at": "2026-11-04T16:18:07.363861Z",
+  "repair_round": 1,
+  "source_hashes": {
+    "staging/COORD-WE-LISTENING-003/assets.jsonl": "a87b73defe19605fd790f4938bf4f5ac79c3da08fbe02921289628c2b6e156d5",
+    "staging/AUTH-e000027-listening-001/assets.jsonl": "13625b05ea9000f009ef86c13bae5c38e483b606f8cbcbfca8de71bd2cc58c95",
+    "staging/REVIEW-WE-LISTENING-002/recheck-1-inputs.json": "155827ca83168831e35d71fede94152f53cb43569b85835d4b85a42388f093e3",
+    "staging/REVIEW-WE-LISTENING-002/review.json": "5c7f0a687a5e58a80cf34fcb7f535c4354a2eb8738ace49176bd0e4f68fa1b0e",
+    "staging/REVIEW-WE-LISTENING-002/answers_A.json": "7050e3ad054086d501999c5a87c8f4e3043be8596f28d1d1b6ff5dd2f1787edd",
+    "staging/COORD-WE-LISTENING-003/preflight-v1.json": "5187c388b68db7681770c2da00a9c748c9aa9b107a8a7fe6ada0665152595479"
+  },
+  "prior_artifact_hashes": {
+    "answers_A.json": "7050e3ad054086d501999c5a87c8f4e3043be8596f28d1d1b6ff5dd2f1787edd",
+    "phase-B-assignment.json": "f6e4442837e305ebec972b8be583e9fca0d1a0ab535a3d33ed606ac09d8ddadc",
+    "phase-B-inputs.json": "8632437ab46b3a0a07226496df31b9d6a041a90559cd63c13fb7218d565f94d6",
+    "review.json": "5c7f0a687a5e58a80cf34fcb7f535c4354a2eb8738ace49176bd0e4f68fa1b0e",
+    "handoff.json": "6dbbb3730dfd1dd7a2c4eb44af305d98bffd8f09593897ecb660719cfdd44bff"
+  },
+  "assets": [
+    {
+      "asset_id": "a-000027-listening-003",
+      "revision": 2,
+      "content_sha256": "6ab6772ca03e320f8528f1e3a86d6f030840d384876c8bb7ca803ca1a6b51ae4",
+      "decision": "accepted_draft",
+      "findings": [],
+      "resolved_findings": [
+        {
+          "id": "WE-LISTENING-002-F01",
+          "status": "resolved",
+          "evidence_paths": [
+            "/annotation_overrides/5",
+            "/tokens/36",
+            "/tokens/37",
+            "/payload/grammar_exceptions/2",
+            "/supporting_entry_ids",
+            "/required_known_vocabulary",
+            "/frequency_support_exceptions"
+          ],
+          "explanation": "The contextual split, sequencing scaffold and regenerated support dependencies address the prior major defect; no remaining linguistic or assessment defect was found in this focused recheck."
+        }
+      ],
+      "checks": [
+        {
+          "check": "assignment_and_source_pins",
+          "result": "passed",
+          "detail": "All 18 assignment input hashes match; revision 1 and revision 2 contract hashes and predecessor lineage verified."
+        },
+        {
+          "check": "reviewer_directed_repair",
+          "result": "passed",
+          "detail": "Field-scoped 先进 override gives 先/e000488 at [53,54) and 进/e000376 at [54,55); all other token bindings are preserved after accounting for regenerated token IDs. The explicit sequencing-adverb scaffold accurately explains children entering first."
+        },
+        {
+          "check": "support_dependencies",
+          "result": "passed",
+          "detail": "Supporting and required-known lists remove e001105 and add e000488/e000376. Frequency-support exceptions follow the same replacement; local first/enter glosses are present. Difficulty metadata reflects resegmentation; Han count and 19.33-second estimate remain unchanged."
+        },
+        {
+          "check": "compact_projection_and_offsets",
+          "result": "passed",
+          "detail": "All 18 compact field orders match source tokens, entry IDs, glosses and annotation statuses; all offsets and evidence spans match unchanged text."
+        },
+        {
+          "check": "semantic_regression_diff",
+          "result": "passed",
+          "detail": "Assessed Chinese text, instructions, scenarios, turns, all bilingual prompts/options/explanations, keys B/C/A and target-dependence flags are unchanged. Explicit 的 ownership, contextual listener membership, neutral men notes and prior accepted contextual segmentations remain sound."
+        },
+        {
+          "check": "coordinator_preflight_evidence",
+          "result": "passed",
+          "detail": "Read preflight-v1.json: validator exit 0, mechanical checks passed, no field or contextual diagnostics; its revision/content hash equals the reviewed asset. Its batch byte hash differs from the current pinned file, so the preflight is linked here by the identical contract content hash rather than asserted to be a current-byte rerun."
+        },
+        {
+          "check": "prior_artifact_immutability",
+          "result": "passed",
+          "detail": "Saved Phase A, Phase B assignment/input, original review and handoff hashes were checked and preserved. This is a nonblinded repair recheck, not a fresh blind solve."
+        }
+      ]
+    }
+  ],
+  "human_approved": false,
+  "publication_approved": false
+}

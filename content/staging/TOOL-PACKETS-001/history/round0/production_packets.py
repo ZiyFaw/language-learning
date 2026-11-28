@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Prepare immutable review assignments. All paths in specs are root-relative."""
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+import re
+from pathlib import Path
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encode(obj):
+    return (json.dumps(obj, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+
+def module(root, name):
+    spec = importlib.util.spec_from_file_location('packet_' + name, root / 'tools' / (name + '.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def path(root, name):
+    if not isinstance(name, str) or not name or Path(name).is_absolute() or '..' in Path(name).parts:
+        raise ValueError('unsafe relative path: ' + repr(name))
+    p = (root / name).resolve()
+    if not p.is_relative_to(root.resolve()):
+        raise ValueError('path escapes root: ' + name)
+    return p
+
+
+def read_json(root, name):
+    return json.loads(path(root, name).read_bytes())
+
+
+def pinned(root, hashes, queue):
+    queue.verify_hashes(root, hashes)
+
+
+def load_sources(root, sources, queue):
+    if not isinstance(sources, dict) or not sources:
+        raise ValueError('explicit source path/hash mapping required')
+    pinned(root, sources, queue)
+    assets = []
+    for name in sources:
+        for line in path(root, name).read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                assets.append(json.loads(line))
+    if not assets or len({a['id'] for a in assets}) != len(assets):
+        raise ValueError('empty or duplicate source assets')
+    return assets
+
+
+def compact(asset, queue):
+    # Keep every field, including all semantic payload and annotation details. Only
+    # move token streams into their field contexts; never merge bindings by surface.
+    body = copy.deepcopy(asset)
+    tokens = body.pop('tokens', [])
+    fields = body.pop('field_annotations', [])
+    return {'content_sha256': queue.content_hash(asset), 'asset': body,
+            'tokens': tokens, 'field_annotations': fields}
+
+
+def union(jobs, key):
+    result = []
+    for job in jobs:
+        for value in job[key]:
+            if value not in result:
+                result.append(value)
+    return result
+
+
+def write_set(root, files):
+    # Exclusive create, roll back only files created by this call if any fails.
+    created = []
+    try:
+        for name, data in files.items():
+            parts = Path(name).parts
+            if len(parts) != 3 or parts[0] != 'staging' or any((root.joinpath(*parts[:i])).is_symlink() for i in range(1, len(parts) + 1)):
+                raise ValueError('output must be directly in non-symlink job staging')
+            p = path(root, name)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with p.open('xb') as stream:
+                created.append(p)
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+    except BaseException:
+        for p in reversed(created):
+            p.unlink(missing_ok=True)
+        raise
+
+
+def prepare(root, spec, write=False):
+    root = Path(root).resolve()
+    q = module(root, 'production_queue')
+    jid = spec['job_id']
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', jid):
+        raise ValueError('invalid job_id')
+    if not isinstance(spec.get('worker_identity'), str) or not spec['worker_identity'].strip():
+        raise ValueError('explicit worker_identity required')
+    paths = spec['author_jobs']
+    if not isinstance(paths, dict) or not paths:
+        raise ValueError('author job path/hash mapping required')
+    pinned(root, paths, q)
+    jobs = [read_json(root, p) for p in paths]
+    for job in jobs:
+        if job.get('worker_identity') == spec['worker_identity']:
+            raise ValueError('reviewer must differ from author')
+        q.validate_envelope(job)
+        pinned(root, job['input_hashes'], q)
+    assets = load_sources(root, spec['sources'], q)
+    if set(a['id'] for a in assets) != set(union(jobs, 'allocated_asset_ids')):
+        raise ValueError('source IDs must exactly match author job allocations')
+    for key in ('dataset_version', 'source_manifest_version', 'schema_version', 'prompt_version', 'validator_version'):
+        if len({j[key] for j in jobs}) != 1:
+            raise ValueError('author job version mismatch: ' + key)
+    for a in assets:
+        if a['entry_id'] not in union(jobs, 'entry_ids') or a['sense_id'] not in union(jobs, 'sense_ids') or not set(a['pattern_ids']) <= set(union(jobs, 'pattern_ids')):
+            raise ValueError('asset targets do not match jobs')
+    base = copy.deepcopy(jobs[0])
+    hashes = {}
+    for job in jobs:
+        for k, v in job['input_hashes'].items():
+            if k in hashes and hashes[k] != v:
+                raise ValueError('conflicting frozen input hashes: ' + k)
+            hashes[k] = v
+    for k, v in {**paths, **spec['sources']}.items():
+        if k in hashes and hashes[k] != v:
+            raise ValueError('conflicting source hashes: ' + k)
+        hashes[k] = v
+    validator = 'tools/validate.py'
+    if digest(path(root, validator).read_bytes()) != base['validator_version']:
+        raise ValueError('current validator differs from author jobs')
+    hashes[validator] = base['validator_version']
+    queue_path = 'tools/production_queue.py'
+    hashes[queue_path] = digest(path(root, queue_path).read_bytes())
+    receptive = all(a.get('type') in ('reading', 'listening') for a in assets)
+    if any(a.get('type') in ('reading', 'listening') for a in assets) and not receptive:
+        raise ValueError('mixed receptive and productive assets')
+    packet = q.blind(assets) if receptive else {'phase': 'productive_review', 'records': [compact(a, q) for a in assets]}
+    packet_name = f'staging/{jid}/inputs.json'
+    hashes[packet_name] = digest(encode(packet))
+    base.update(job_id=jid, batch_id=jid, role='independent_linguistic_review',
+                model=spec['model'], reasoning_effort=spec['reasoning_effort'],
+                worker_identity=spec['worker_identity'], state='independent_review',
+                input_hashes=hashes, lexical_packet=packet_name,
+                owned_paths=[f'staging/{jid}/'], handoff_path=f'staging/{jid}/handoff.json',
+                validation_commands=[f'python -m json.tool staging/{jid}/handoff.json'],
+                reserved_id_fields=[], source_hashes=copy.deepcopy(spec['sources']), evidence_excerpts=union(jobs, 'evidence_excerpts'),
+                grammar_prerequisites=union(jobs, 'grammar_prerequisites'),
+                development_examples=union(jobs, 'development_examples'),
+                required_outputs=({'phase_A_answers': len(assets), 'review.json': 1, 'handoff.json': 1} if receptive else {'review.json': 1, 'handoff.json': 1}),
+                task=('Phase A only: solve independently from this packet. Record answers, rationale and concerns in answers_A.json. Do not open source assets, keys, sibling paths or author output. Stop for Phase B; no approval claims.' if receptive else 'Independently review exact revisions and semantic fields, Chinese prompts and models, contextual annotations, target dependence, scaffolding and family diversity. Record findings and decisions in review.json and handoff.json; do not fabricate approval.'))
+    for key in q.ID_FIELDS:
+        base[key] = union(jobs, key)
+    q.validate_envelope(base)
+    files = {packet_name: encode(packet), f'staging/{jid}/assignment.json': encode(base)}
+    if write:
+        write_set(root, files)
+    return files
+
+
+def reveal(root, assignment, assignment_sha256, write=False):
+    root = Path(root).resolve(); q = module(root, 'production_queue')
+    if digest(path(root, assignment).read_bytes()) != assignment_sha256:
+        raise ValueError('stale assignment')
+    env = read_json(root, assignment); q.validate_envelope(env); pinned(root, env['input_hashes'], q)
+    jid = env['job_id']; expected = f'staging/{jid}/assignment.json'
+    if assignment != expected or env.get('phase') == 'B':
+        raise ValueError('expected original Phase A assignment')
+    packet = read_json(root, env['lexical_packet'])
+    if packet.get('phase') != 'blind_solve':
+        raise ValueError('not a blind Phase A packet')
+    answer = f'staging/{jid}/answers_A.json'
+    answers = path(root, answer).read_bytes(); response = json.loads(answers)
+    if (not isinstance(response, dict) or response.get('job_id') != jid or response.get('worker_identity') != env['worker_identity'] or response.get('blind_input_sha256') != env['input_hashes'][env['lexical_packet']]):
+        raise ValueError('Phase A identity or packet hash mismatch')
+    rows = response.get('assets')
+    if not isinstance(rows, list) or len(rows) != len(packet['assets']):
+        raise ValueError('incomplete Phase A assets')
+    indexed = {r.get('asset_id'): r for r in rows if isinstance(r, dict)}
+    if len(indexed) != len(rows):
+        raise ValueError('invalid or duplicate Phase A assets')
+    for item in packet['assets']:
+        row = indexed.get(item['asset_id'], {})
+        if row.get('input_revision') != item['input_revision'] or row.get('input_content_sha256') != item['input_content_sha256']:
+            raise ValueError('Phase A asset revision/hash mismatch')
+        answers_by_question = row.get('answers')
+        if not isinstance(answers_by_question, list) or len(answers_by_question) != len(item['questions']):
+            raise ValueError('incomplete Phase A questions')
+        by_id = {a.get('question_id'): a for a in answers_by_question if isinstance(a, dict)}
+        if len(by_id) != len(answers_by_question):
+            raise ValueError('invalid or duplicate Phase A questions')
+        for question in item['questions']:
+            response_item = by_id.get(question['id'], {})
+            if response_item.get('answer') not in [o['id'] for o in question['options']] or not isinstance(response_item.get('reasoning'), str) or not response_item['reasoning'].strip():
+                raise ValueError('Phase A answer and reasoning required')
+    # Sources were pinned in the original assignment. Match exact blind revision/hash.
+    sources = env['source_hashes']
+    assets = load_sources(root, sources, q)
+    if q.blind(assets) != packet:
+        raise ValueError('Phase A packet does not match pinned sources')
+    key = f'staging/{jid}/keys_B.json'; assignment_b = f'staging/{jid}/phase-B-assignment.json'
+    kb = encode({'assets': assets})
+    env.update(phase='B', phase_A_sha256=digest(answers),
+               original_assignment_sha256=digest(path(root, assignment).read_bytes()),
+               task='Phase B: compare persisted independent answers with revealed keys and full source records. Review exact revisions, annotations, naturalness, target dependence, scaffolds and all findings. Return review.json and handoff.json; no fabricated approvals.')
+    env['input_hashes'].update({assignment: env['original_assignment_sha256'], answer: digest(answers), key: digest(kb)})
+    q.validate_envelope(env)
+    files = {key: kb, assignment_b: encode(env)}
+    if write:
+        write_set(root, files)
+    return files
+
+
+def recheck(root, assignment, assignment_sha256, sources, previous, write=False):
+    root = Path(root).resolve(); q = module(root, 'production_queue')
+    if digest(path(root, assignment).read_bytes()) != assignment_sha256:
+        raise ValueError('stale assignment')
+    env = read_json(root, assignment); q.validate_envelope(env); pinned(root, env['input_hashes'], q)
+    jid = env['job_id']
+    if not re.fullmatch(r'staging/' + re.escape(jid) + r'/(?:assignment|recheck-[1-9][0-9]*-assignment)\.json', assignment):
+        raise ValueError('expected review or recheck assignment')
+    old = {a['id']: a for a in load_sources(root, previous, q)}
+    original = env['source_hashes']
+    if previous != original:
+        raise ValueError('prior sources must match original assignment')
+    new = load_sources(root, sources, q)
+    if not set(a['id'] for a in new) <= set(old) or not new:
+        raise ValueError('recheck IDs must be original review targets')
+    for a in new:
+        before = old[a['id']]
+        if a['revision'] != before['revision'] + 1 or a.get('lineage', {}).get('supersedes') != f"{a['id']}@{before['revision']}" or q.content_hash(a) == q.content_hash(before):
+            raise ValueError('invalid changed revision or lineage: ' + a['id'])
+    n = 1
+    while path(root, f'staging/{jid}/recheck-{n}-inputs.json').exists() or path(root, f'staging/{jid}/recheck-{n}-assignment.json').exists() or path(root, f'staging/{jid}/recheck-{n}.json').exists():
+        n += 1
+    name = f'staging/{jid}/recheck-{n}-inputs.json'
+    packet = {'method': 'nonblinded_repair_recheck', 'records': [dict(compact(a, q), prior_revision=old[a['id']]['revision'], prior_content_sha256=q.content_hash(old[a['id']])) for a in new]}
+    data = encode(packet)
+    for source, sha in sources.items():
+        if source in env['input_hashes'] and env['input_hashes'][source] != sha:
+            raise ValueError('recheck must use new immutable source paths')
+    env['input_hashes'].update(sources)
+    env['source_hashes'] = copy.deepcopy(sources)
+    env['input_hashes'][assignment] = digest(path(root, assignment).read_bytes())
+    env['input_hashes'][name] = digest(data)
+    env.update(lexical_packet=name, review_method='nonblinded_repair_recheck', repair_round=n,
+               allocated_asset_ids=[a['id'] for a in new],
+               required_outputs={f'recheck-{n}.json': 1, 'handoff.json': 1},
+               task=f'Nonblinded repair recheck {n}: verify exact prior and current revisions, lineage, original findings and regressions. Review semantic fields, contextual annotations and scaffolds. Return recheck-{n}.json; do not manufacture approval.')
+    q.validate_envelope(env)
+    files = {name: data, f'staging/{jid}/recheck-{n}-assignment.json': encode(env)}
+    if write:
+        write_set(root, files)
+    return files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--write', action='store_true', help='create files exclusively; default prints proposed files')
+    sub = parser.add_subparsers(dest='action', required=True)
+    a = sub.add_parser('prepare'); a.add_argument('spec')
+    a = sub.add_parser('reveal'); a.add_argument('assignment'); a.add_argument('assignment_sha256')
+    a = sub.add_parser('recheck'); a.add_argument('assignment'); a.add_argument('assignment_sha256'); a.add_argument('spec')
+    args = parser.parse_args()
+    if args.action == 'prepare':
+        files = prepare(args.root, read_json(args.root, args.spec), args.write)
+    elif args.action == 'reveal':
+        files = reveal(args.root, args.assignment, args.assignment_sha256, args.write)
+    else:
+        spec = read_json(args.root, args.spec)
+        files = recheck(args.root, args.assignment, args.assignment_sha256, spec['sources'], spec['previous'], args.write)
+    print(json.dumps({p: digest(data) for p, data in files.items()}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

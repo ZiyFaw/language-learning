@@ -1,0 +1,131 @@
+{
+  "job_id": "range501v2-e5a16837-s000325-speaking",
+  "batch_id": "range501v2-e5a16837-s000325-speaking",
+  "role": "speaking_author",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000325-speaking",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/objectives/s000325.json": "d227fbb8b7edea43ced2f9d26171f9efc79125d5aa193be663181938ab976fea",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/families/s000325.json": "ded2daeaa2a651f3634f4245413503587ead39c704616dc7b2ab999df4afce26",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/frozen/v2-lex501503-edition.json": "4321b686c10dd6415b27cab06462543358d212b21dc9c148389aaf21636e6db5",
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/development/speaking.json": "9b9d2366149507887dfdec58a65b89d55785785bb21fee8ef53875e38e12aa8c",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4"
+  },
+  "entry_ids": [
+    "e000503"
+  ],
+  "sense_ids": [
+    "s000325"
+  ],
+  "pronunciation_ids": [
+    "pr000167"
+  ],
+  "pattern_ids": [
+    "p000641",
+    "p000642",
+    "p000643"
+  ],
+  "allocated_asset_ids": [
+    "a-000503-speaking-001",
+    "a-000503-speaking-002",
+    "a-000503-speaking-003"
+  ],
+  "required_outputs": {
+    "assets.jsonl": "Exact semantic authored records; coordinator annotation is separate",
+    "handoff.json": "Output hash, actual model provenance, checks, situations, unresolved findings"
+  },
+  "lexical_packet": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/objectives/s000325.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 33490,
+      "line_text": "實現 实现 [shi2 xian4] /to achieve; to implement; to realize; to bring about/",
+      "line_sha256_utf8_without_newline": "78f4d92342824aa26fe8266618e47ad36fd12ce689532c729f56b5ce80d48230"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json",
+  "grammar_prerequisites": [
+    "g-svo",
+    "g-time-before-verb",
+    "g-negation-bu",
+    "g-negation-mei",
+    "g-shi",
+    "g-you",
+    "g-possessive-de",
+    "g-question-ma",
+    "g-question-word",
+    "g-reason-yinwei",
+    "g-modal-hui",
+    "g-aspect-le",
+    "g-location-zai",
+    "g-comparison-bi"
+  ],
+  "scaffold_rules": "Foundation and frequency do not establish knowledge. Explicitly scaffold unfamiliar words and constructions. English explanations; all learner instructions/questions bilingual. Local glossary meanings require contextual review.",
+  "development_examples": [
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/development/speaking.json"
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking/"
+  ],
+  "validation_commands": [
+    "Verify exact ID/type/quantity allocation and input hashes; check bilingual structure, unique evidence quotes, Han counts. Do not invoke annotator or legacy global validator."
+  ],
+  "explicit_exclusions": [
+    "No agents",
+    "No shared files or canonical writes",
+    "No other targets or ID allocation",
+    "No audio or publication",
+    "No self-review/acceptance",
+    "Do not copy plots or answers from development examples"
+  ],
+  "handoff_path": "staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000325-speaking/handoff.json",
+  "unresolved_issue_format": {
+    "id": "stable finding",
+    "severity": "blocking|major|minor",
+    "affected_ids": "exact IDs",
+    "evidence": "field and reason",
+    "next_action": "specific resolution"
+  },
+  "task": "Author exactly 3 speaking assets for 实现 e000503/s000325, using the assigned IDs, families and distinct planned situations below. Read the compact shared objective and family plan, pertinent schema/contract and author-policy sections, and development examples (structure only). Return semantic assets.jsonl plus handoff.json. Coordinator supplies annotation, offsets and derived metrics in a separate assembled file. Do not self-review or touch historical/shared files. Preserve every selected pattern with actual realized coverage across this modality; list only realized pattern IDs per asset. No unsupported senses, traditional substitution, HSK guesses or assumed learner knowledge. Supply concise asset-local author_support_glosses for unfamiliar/unranked Chinese words including all Chinese questions/options/prompts. Prefer natural low-load vocabulary; avoid name-label ambiguity. Add explicit field/occurrence annotation_overrides only where contextual segmentation needs it, never evidence/turn mirrors. Receptive: use exact pinned direction component, 3 A/B/C equivalent bilingual questions each, unique exact evidence quotes, plausible distractors, varied keys. At least one question must require target meaning without redundant paraphrase/named-pair shortcut. Listening 45–90 Han, reading 50–110 Han. Natural spoken turns; canonical newline-joined text; 180 Han/minute; audio not_produced. For the target-dependent question, alternatives should share the relevant subject/object but differ in the target semantic relation, so noun matching does not solve it. Do not supply the scored relation through a redundant plot cue or pre-answer grammar scaffold. Support unfamiliar surrounding language without giving the target answer. Speaking: 3 genuinely distinct briefs, equivalent bilingual situation facts, proactive opening, >=3 fresh elicitation opportunities, no complete desired response before attempt; Chinese models/corrections hidden until elicitation; application owns counters/termination and corrected repetition is assisted. Writing: 3 tasks require a reason/explanation/comparison/justification; separate content and target usage 0–2, missing reason content0, thin reason1; no third grammar score; hidden post-submission reference equals text. Introduction: one natural example with pinyin/translation, usage/pronunciation notes; exposure is not mastery. Return checks and scenario summaries for cross-modal family review. No workers may be spawned.",
+  "allocation": [
+    {
+      "asset_id": "a-000503-speaking-001",
+      "family_id": "f-000503-speaking-001",
+      "type": "speaking",
+      "situation": "You and a club organizer plan three attainable community goals and state how the team will realize them; p000641. Three genuinely fresh scenario cards.",
+      "primary": true
+    },
+    {
+      "asset_id": "a-000503-speaking-002",
+      "family_id": "f-000503-speaking-002",
+      "type": "speaking",
+      "situation": "A mentor asks which of three personal plans has become a reality and what remains pending; p000642. Three different events, app owns success counts.",
+      "primary": true
+    },
+    {
+      "asset_id": "a-000503-speaking-003",
+      "family_id": "f-000503-speaking-003",
+      "type": "speaking",
+      "situation": "An office colleague asks for three different ways to implement practical functions with available equipment; p000643. Three fresh means/function problems, no complete model upfront.",
+      "primary": true
+    }
+  ],
+  "execution_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "created_at": "2026-11-05T06:07:28.878835+00:00",
+  "state": "authoring",
+  "attempts": 1,
+  "repair_count": 0
+}

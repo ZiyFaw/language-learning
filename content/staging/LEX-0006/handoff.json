@@ -1,0 +1,194 @@
+{
+  "job_id": "LEX-0006",
+  "worker_identity": "/root/lex_0006",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "status": "lexical_proposal_ready_for_fresh_independent_review",
+  "summary": "Four exact rows and nine gloss fields accounted for without slash splitting. Three bounded teaching functions (completed event, changed/new situation, negative potential source example); four deferred function/lexical candidates; positive potential realization deferred under the same possibility function; unofficial liào variant excluded.",
+  "counts": {
+    "taught_draft_meanings": 3,
+    "deferred_semantic_or_function_candidates": 4,
+    "taught_draft_patterns": 3,
+    "deferred_patterns": 1,
+    "excluded_unofficial_variant_pronunciations": 1
+  },
+  "id_usage": {
+    "entry_ids": [
+      "e000008"
+    ],
+    "sense_ids": [
+      "s000061",
+      "s000062",
+      "s000063",
+      "s000064",
+      "s000065",
+      "s000066",
+      "s000067"
+    ],
+    "pattern_ids": [
+      "p000113",
+      "p000114",
+      "p000115",
+      "p000116"
+    ],
+    "pronunciation_ids": [
+      "pr000033",
+      "pr000034",
+      "pr000035"
+    ]
+  },
+  "reserved_but_unused": {
+    "sense_ids": [
+      "s000068",
+      "s000069",
+      "s000070",
+      "s000071",
+      "s000072",
+      "s000073",
+      "s000074",
+      "s000075",
+      "s000076",
+      "s000077",
+      "s000078",
+      "s000079",
+      "s000080"
+    ],
+    "pattern_ids": [
+      "p000117",
+      "p000118",
+      "p000119",
+      "p000120",
+      "p000121",
+      "p000122",
+      "p000123",
+      "p000124",
+      "p000125",
+      "p000126",
+      "p000127",
+      "p000128",
+      "p000129",
+      "p000130",
+      "p000131",
+      "p000132",
+      "p000133",
+      "p000134",
+      "p000135",
+      "p000136",
+      "p000137",
+      "p000138",
+      "p000139",
+      "p000140",
+      "p000141",
+      "p000142",
+      "p000143",
+      "p000144",
+      "p000145",
+      "p000146",
+      "p000147",
+      "p000148",
+      "p000149",
+      "p000150",
+      "p000151",
+      "p000152",
+      "p000153",
+      "p000154"
+    ],
+    "pronunciation_ids": [
+      "pr000036",
+      "pr000037",
+      "pr000038",
+      "pr000039",
+      "pr000040",
+      "pr000041",
+      "pr000042",
+      "pr000043",
+      "pr000044"
+    ]
+  },
+  "outputs": [
+    {
+      "path": "staging/LEX-0006/lexicon.jsonl",
+      "sha256": "167abf888be81281aa9758718da177ba6b8184e0fd028572f0599f2519d2aa45"
+    },
+    {
+      "path": "staging/LEX-0006/senses.jsonl",
+      "sha256": "60106bfb93ea73b4fe1f4ac42c1f13218a64d2484bcc39febff2501326ae52d6"
+    },
+    {
+      "path": "staging/LEX-0006/patterns.jsonl",
+      "sha256": "289c3b477a2cdfe1379eebf492f905dd988547782c949d336d3113582575c444"
+    },
+    {
+      "path": "staging/LEX-0006/pronunciations.jsonl",
+      "sha256": "fcc68b9e0eb98d309f21de6639b78aad69c38e5220a965fe5cc233c866e15d98"
+    },
+    {
+      "path": "staging/LEX-0006/freeze-proposal.json",
+      "sha256": "8dd2969c3c4d080fe287a91e62d901f3cfb7b167b437bac3e1c78d89186b7acf"
+    },
+    {
+      "path": "staging/LEX-0006/evidence-checks.json",
+      "sha256": "d050a48648549a21c369aea5270758eca94cacd7a32aee7cd9de5df5996f4397"
+    }
+  ],
+  "output_hash_note": "Six artifacts listed; handoff does not hash itself.",
+  "validation_commands": [
+    {
+      "command": "python -m json.tool staging/LEX-0006/handoff.json",
+      "status": "passed"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "LEX6-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000008",
+        "s000061",
+        "s000062",
+        "s000063",
+        "s000064",
+        "s000065",
+        "s000066",
+        "s000067",
+        "p000113",
+        "p000114",
+        "p000115",
+        "p000116"
+      ],
+      "evidence": "staging/LEX-0006/freeze-proposal.json and source gloss accounting; no independent review yet",
+      "next_action": "Independent reviewer adjudicates the bounded proposals, semantic grouping, grammar templates, pronunciation/form scopes and blockers; coordinator decides scoped draft freeze."
+    },
+    {
+      "id": "LEX6-I02",
+      "severity": "major",
+      "affected_ids": [
+        "s000063",
+        "s000064",
+        "s000066",
+        "s000067",
+        "p000116",
+        "pr000035"
+      ],
+      "evidence": "Pinned lines 4603, 4604, 78972, 78973 supply broad glosses/cross-references without sufficient selected contexts; record-specific blockers in senses.jsonl, patterns.jsonl, pronunciations.jsonl",
+      "next_action": "Keep nonready records deferred/excluded; commission pinned contextual evidence and explicit adjudication for each listed blocker before authoring."
+    },
+    {
+      "id": "LEX6-I03",
+      "severity": "major",
+      "affected_ids": [
+        "s000061",
+        "s000062",
+        "s000065"
+      ],
+      "evidence": "Pinned headword rows are not a full grammar reference; template claims marked editorial in patterns.jsonl",
+      "next_action": "Review current narrow templates explicitly; keep negation/questions, event bounding, double 了, verb substitution, particle combinations and English tense generalizations outside this proposal."
+    }
+  ],
+  "inventory_completeness": "Complete for four exact simplified-headword rows in the pinned artifact only; grammar and full Mandarin inventory remain partial.",
+  "input_immutability": "Envelope-pinned input hashes verified; own inputs.json preserved.",
+  "canonical_write_performed": false,
+  "approval_claimed": false,
+  "human_review": "pending",
+  "publication_status": "draft",
+  "next_action": "Fresh independent lexical review, then coordinator scoped freeze decision. Nonready records remain deferred/excluded until their precise blockers are resolved."
+}

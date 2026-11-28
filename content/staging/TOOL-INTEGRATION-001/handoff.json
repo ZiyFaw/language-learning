@@ -1,0 +1,25 @@
+{
+  "job_id": "TOOL-INTEGRATION-001",
+  "status": "proposal_for_root_review",
+  "files": {
+    "staging/TOOL-INTEGRATION-001/integrate_drafts.py": "910adcad1a46a983d5325b3eb621807f2dddc4bb3c8131508ae72bf841839f8f",
+    "staging/TOOL-INTEGRATION-001/test_integration.py": "a069c881bdbe012840a05adcb0f5e2db234157b6096dad7586ca3978812697b2",
+    "staging/TOOL-INTEGRATION-001/README.md": "2c87823c481bacef051b7815c01c031edb9f874c832e68aa14d68a083bc9b0fc"
+  },
+  "checks_run": [
+    "python -m unittest discover -s staging/TOOL-INTEGRATION-001 -p test_integration.py -v: 10 passed; fixture mechanics mocked",
+    "Read-only API dry run: staging/REVIEW-PROD-WRITING-001/recheck-2.json with production/jobs/REVIEW-PROD-WRITING-001.json, production/jobs/AUTH-e000012-writing-001.json and staging/COORD-PROD-REPAIR-001/round2/assets.jsonl; actual validator and installed incoming-only field checker passed; accepted a-000012-writing-003; no writes"
+  ],
+  "known_limitations": [
+    "Two-file writes are not crash-atomic; marker requires manual recovery after interruption. Cooperative lock cannot stop other writers.",
+    "Optional field checker is not frozen in existing assignments.",
+    "Full prospective corpus validation ignores errors attributed solely to preexisting assets; global errors still block."
+  ],
+  "install_command": "install -m 0755 staging/TOOL-INTEGRATION-001/integrate_drafts.py tools/integrate_drafts.py",
+  "restart_commands": [
+    "python tools/checkpoint.py",
+    "python tools/refresh_shards.py --write",
+    "python tools/materialize.py"
+  ],
+  "unresolved_issues": []
+}

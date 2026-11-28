@@ -1,0 +1,129 @@
+{
+  "job_id": "range501v2-e5a16837-s000285-receptive-review",
+  "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000285-receptive-review",
+  "role": "independent_linguistic_review",
+  "phase": "B_complete",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "actual_model": null,
+  "human_review": "pending",
+  "produced_ids": [
+    "a-000501-listening-001",
+    "a-000501-listening-002",
+    "a-000501-listening-003",
+    "a-000501-reading-001",
+    "a-000501-reading-002",
+    "a-000501-reading-003"
+  ],
+  "outputs": [
+    {
+      "path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-review/answers_A.json",
+      "sha256": "44cb4a7f22798cf3cd92b6bd3187747e55070f35844b50eadcfc8675b94c89d0"
+    },
+    {
+      "path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-review/review.json",
+      "sha256": "df9b03e2fabca3cf2b16b56a9fb39c5826c87f82f725d0e374240ade74a94287"
+    }
+  ],
+  "phase_A_unchanged": true,
+  "phase_A_sha256": "44cb4a7f22798cf3cd92b6bd3187747e55070f35844b50eadcfc8675b94c89d0",
+  "phase_B_assignment_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-review/phase-B-assignment.json",
+  "phase_B_assignment_sha256": "a4f6f658c444c6a62eb356c414e156eb6317d63ca02a1c6b4a206ae05ef13e6c",
+  "keys_B_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-review/keys_B.json",
+  "keys_B_sha256": "a5b86023aa89c26d2a606a517143f08d4ab31ec11fac8166de618a25ac1278a7",
+  "phase_B_inputs_path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000285-receptive-review/phase-B-inputs.json",
+  "phase_B_inputs_sha256": "be6cb26b9775741c9b34d75b8aeca265526efe39f94f7d3539008ae66afdee34",
+  "checks": {
+    "independent_answers_match_keys": "18/18",
+    "exact_unique_evidence_quotes": "18/18",
+    "field_token_offsets": "pass",
+    "all_six_exact_revisions_reviewed": true,
+    "review_json_parse": "pass",
+    "source_and_answers_A_mutated": false
+  },
+  "decision": "changes_required",
+  "unresolved_issues": [
+    {
+      "id": "s000285-L001-TD-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-listening-001"
+      ],
+      "evidence": "text; payload.turns[0].text; payload.turns[2].text; payload.questions[0].target_dependent/options: q1 is keyed A, already has water resistance, against B, needs water resistance added, and C, decoration only. The customer first asks which material suits rain, then explicitly chooses grey after the clerk responds. This practical choice independently cues existing water resistance, while the flower-material decoration statement eliminates C. The item has a better same-property distractor than the other positive items, but its full causal context supplies a shortcut around interpreting 具有. Key agreement does not resolve the Phase A concern.",
+      "next_action": "Retain the material-shop family but remove the rain-use goal and the explicit resulting choice: ask neutrally about grey schoolbag material, describe it using 具有, and keep the quantity/collection detail without a stated rain-based decision. Make all q1 alternatives discuss the same water-resistance property with distinct possession, absence, or need-to-add relations. Update evidence, bilingual fields and exact-revision review after revision."
+    },
+    {
+      "id": "s000285-L002-TD-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-listening-002"
+      ],
+      "evidence": "grammar_exceptions[0].explanation; payload.questions[0].options/target_dependent: The declared pre-practice scaffold says 不 negates the predicate and does not imply a former qualification or expiry, then explicitly locates the status in the present. These statements eliminate A, qualification expired, and select C, current lack of qualification, over unrelated B, teaching others. This is answer-specific discrimination supplied before the attempt. The certificate-return context supplies a further cue. The fact that the hidden post-answer explanation says the same thing does not justify showing it in a pre-answer scaffold.",
+      "next_action": "Move the expiry/current-status inference explanation after answering. Teach general negation and time reference using an unrelated example. Replace the teaching distractor with a plausible alternative involving the same qualification, and make the response require distinguishing the target possession relation rather than merely current time versus expiry. Avoid a return-with-certificate instruction that restates the tested status through context."
+    },
+    {
+      "id": "s000285-L002-COH-01",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000501-listening-002"
+      ],
+      "evidence": "text; payload.turns[1].text: A categorical statement that the person lacks guide qualification is followed only by an instruction to return with a certificate. This leaves unclear whether qualification must first be acquired or whether existing qualification simply lacks documentary proof. C remains the unique explicitly supported answer, so this is contextual coherence rather than key ambiguity.",
+      "next_action": "Choose one fictional process and state it consistently: actual qualification versus eligibility under a documentation rule. Keep the added process facts from independently revealing the revised target question."
+    },
+    {
+      "id": "s000285-L003-TD-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-listening-003"
+      ],
+      "evidence": "payload.questions[0].options/target_dependent; grammar_exceptions[0].explanation: Only B repeats 纪念价值 from the selected noun phrase; A concerns recent photographs and C concerns prettiest colours. A learner can match the distinctive supported noun phrase without resolving 具有. The pre-practice scaffold additionally says the noun is the bearer of the named property, providing the possession relation that this item claims to assess. This confirms the Phase A target-dependence concern.",
+      "next_action": "Retain commemorative photographs but use plausible alternatives sharing 纪念价值 and contrasting possession, lack, or uncertainty. Teach relative-clause order with an unrelated non-target predicate, without saying this assessed head noun bears the named property. Scaffold any added distractor language and re-review the exact revision."
+    },
+    {
+      "id": "s000285-L003-GRAM-01",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000501-listening-003"
+      ],
+      "evidence": "grammar_exceptions[1].explanation: Calling 得 in 拍得清楚 a result description risks conflating the 得 complement describing clarity/how the photograph was taken with the resultative construction 拍清楚. The passage itself is understandable.",
+      "next_action": "Describe 得 here as introducing a complement describing how clearly a photograph was taken, and avoid equating it with a resultative verb complement."
+    },
+    {
+      "id": "s000285-R001-TD-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-reading-001"
+      ],
+      "evidence": "payload.questions[0].options/target_dependent: C is the only option containing 法律效力; A is more colours and B display-only. Thus matching the signed document to its distinctive predicate complement identifies C even without understanding 具有. The wall-sample display contrast further removes B. The exact key and quotation are correct, but this does not establish target-meaning dependence.",
+      "next_action": "Give all three options the same legal-effect content with different present possession statuses, such as established legal effect, absent legal effect, or undetermined legal effect, and ensure the fictional surrounding context does not independently establish which status applies. Supply necessary non-target support and revise bilingual explanations/evidence consistently."
+    },
+    {
+      "id": "s000285-R001-REG-01",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000501-reading-001"
+      ],
+      "evidence": "text; grammar_exceptions[0].explanation: 本故事中的俱乐部规定 is comprehensible and makes the legal assertion fictional, but external story narration inside a 会员通知 sounds artificial. The revision-2 中 + 的 segmentation is appropriate and is not the problem.",
+      "next_action": "Put the fictional-story frame in the bilingual scenario or an external learner caption, then let the notice use natural in-world wording such as 本俱乐部规定. Preserve the explicit fictional limitation outside the notice and reannotate changed text."
+    },
+    {
+      "id": "s000285-R002-TD-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-reading-002"
+      ],
+      "evidence": "text; grammar_exceptions[0].explanation; payload.questions[0].options/target_dependent: The pre-practice scaffold explicitly states that 不 negates possession of the feature, translating the assessed semantic relation despite its claim that the complete clause is not translated. The hours of construction machines and the instruction that visitors seeking quiet should switch routes independently imply the route is not quiet. A is the sole option with this negative status, while B says quietness returned and C says it stayed quiet. Multiple pre-answer routes therefore yield A without resolving 不具有这个特点.",
+      "next_action": "Remove the target-specific possession explanation from pre-answer support; teach general negation and demonstrative reference with unrelated language. Replace the machine/noise detail with a neutral administrative schedule and the quiet-based route diversion with an unrelated reason for choosing the lakeside route. Update q2/q3 as needed so q1 alone establishes the possession status, and re-review the full exact options."
+    },
+    {
+      "id": "s000285-R003-TD-01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000501-reading-003"
+      ],
+      "evidence": "payload.questions[0].options/target_dependent; grammar_exceptions[0].explanation: Only B repeats 历史价值 from the survey noun phrase; A is newly completed and C selling many goods. Noun matching identifies B while the explicit exclusion of new shops further eliminates A. The pre-practice scaffold also states that the noun is the bearer of the property, effectively supplying the 具有 relation. These are target-dependence shortcuts, despite a correct key and realized relative clause.",
+      "next_action": "Keep the town survey family but make all alternatives refer to historical value with distinct possession, absence, or uncertain-status relations; remove any independent exclusion that resolves the revised question. Teach relative-clause order using an unrelated non-target predicate without supplying property-bearing semantics for the assessed clause. Scaffold all newly introduced option language."
+    }
+  ],
+  "next_step": "Coordinator/author repairs the specific major target-dependence issues and minor language findings, increments each changed asset revision and hash, rebuilds annotations/evidence, and routes exact revised learner projections to a fresh independent blinded review before key reveal. Human review remains pending; no acceptance or publication claim."
+}

@@ -1,0 +1,66 @@
+{
+  "job_id": "ESC-ANNOTATION-001",
+  "batch_id": "ESC-ANNOTATION-001",
+  "role": "editorial_tooling_adjudication",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/annotate.py": "fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "staging/ESC-ANNOTATION-001/inputs.json": "f4d390704bfc0f737db57e8c5218116c2c4b9cbb98bda314409461073aec9280"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "adjudication.json": 1,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/ESC-ANNOTATION-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/ESC-ANNOTATION-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/ESC-ANNOTATION-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/ESC-ANNOTATION-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Adjudicate systemic contextual annotation leakage. Read current annotate.py and immutable packet observations. Annotator currently loads globally persisted scaffold-glosses then writes used per-asset author editorial glosses back to global surface keys; later assets inherit wrong context e.g 一张=onecard across unrelated pictures, 很大=loud for wind. Pinned CEDICT fallback also keeps first row per simplified form, potentially surname-only 景. Determine minimal evidence-preserving correction, distinguish source homograph candidates from selected contextual meanings, ensure no global split/gloss can authorize semantics/review. Root needs a bounded implementation decision for Terra, meaningful regression tests and migration policy that preserves old reviewed records/hashes rather than rerunning all canonical assets. No unsupported pronunciation/meaning claims or licensing changes. May inspect exact source row(s) for these handful forms in pinned gzip; do not read full dictionary into context. No canonical edits or agents; write own adjudication.json/handoff with exact findings, source excerpts if used, bounded next action and unresolved questions.",
+  "worker_identity": "/root/esc_annotation_001",
+  "reserved_id_fields": []
+}

@@ -1,0 +1,2453 @@
+{
+  "version": "1.1",
+  "assignment_id": "range-e000506-e000510",
+  "author_identity": "5dbb03946b9e6cf573bd845b257d938b/lead-checkpoint-coordinator",
+  "ownership": {
+    "release_id": "mandarin-parallel-20261105-v2",
+    "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+    "claim_release_id": "mandarin-parallel-20261105-v2",
+    "claim_commit": "c1e4daf3b58be2fc3ed30c3d3fbaad066adbc671",
+    "run_id": "5dbb03946b9e6cf573bd845b257d938b",
+    "token_sha256": "76e46f79442ad1237fe560f910ec736d76adb0a0855a33b5318a7ee44fa4b87c"
+  },
+  "dependencies": {
+    "content/production/parallel/release.json": "bbc7eeff91d7b1ef91999a2cba285fe637aa93313792fe52039c21202411f23f",
+    "content/production/parallel/migration.json": "b8c3471aad70a4ca6ec06a3870ed838429e8e8953be07e854ab46b54b71634b5",
+    "content/production/parallel/assignments.json": "c5735347b1ee0bbf52b2432cba629bf394e751c352a2673456e4eae18097596b",
+    "content/production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "content/production/parallel/frozen/range-e000506-e000510.json": "7fa3655211b5d93d6e7bb498cb42b6ba276aa8e571c47903cffc28c7193468ab",
+    "content/production/parallel/inputs/range-e000506-e000510.json": "5bafd33b00cdf0e031792ac54bf8005b47f2e6ebebbb300191f6c09047f39b9b",
+    "content/production/parallel/delivery.schema.json": "d725b91072b45618b4b2d62d1a8df32e72b6a496402083936f277d03e52d8dcf",
+    "content/production/parallel/delivery.py": "67844039b9cc862c1d6931f18fb56283b42284c26e65f3874897469d3f275ea8",
+    "content/production/parallel/release_compat.py": "acc2ad6acada850b46d4fa9e7318a5edf12f5f8a0872a8e9028c4b7fd6a2aa90",
+    "content/production/parallel/production_packets.py": "c2705ccd8dc0b25d767ce109150d7b5db63bd9875afc7f7bed2387b420fb5e8e",
+    "content/production/parallel/FORMAT.md": "3cae930b751f5bd14cffc481b449bf0cb6592186d018d2e66db4ff4bf2c5f1dc",
+    "content/production/parallel/PACKETS.md": "f6db8a1f6c25e9c3f70e5fb64120b6b6612d51136ca48dbc93b988ed1b7e5ad0",
+    "content/production/parallel/releases/mandarin-parallel-20261105-v1/release.json": "1c8524c806b3b226f0e334ad70a2feb9b6caf8bac37ae3ada372844f8d50d259",
+    "content/tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "content/schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "content/manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "content/schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "content/research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "content/research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "content/production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "content/production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "content/tools/production_queue.py": "bf23bb4bbba1be197afa117406a5e35a931b99d57c6d111de588ff04b7143dc7",
+    "content/data/lexicon.jsonl": "b82534e2c89c8a15cd2a09b320d4306d0f8aded5219068d09611010cd6354d07",
+    "content/manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "content/data/support-lexicon.jsonl": "ec5c61a7dcaad0537588d724f24bd9a6891f04717faec5df1a91a6c658432936"
+  },
+  "status": "incomplete",
+  "files": [
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/assignment.json",
+      "sha256": "7117a5b58a24916af738da24dd45f052aed8f0d4dde34d77c4451f9f86b08fbf",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/evidence.json",
+      "sha256": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/freeze-proposal.json",
+      "sha256": "c0a95d9e49192be8f88d8acc29eba6b9d161ad748c6d108f01053347b2a57095",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/lexicon.jsonl",
+      "sha256": "ef5b15e8e1047e8e336f389e30c9c4dacffce2c92918b79d904b76f3ca95b74b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/pronunciations.jsonl",
+      "sha256": "c778c96fc127dea34f3fc5e2925a90969fd74afbc505e6715cfbc3bd5e3b9d6a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/senses.jsonl",
+      "sha256": "a96d16b2ce9fdf41f2d7d0d28eb759b052b32ba71de1e2254dab2242b5055df6",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/assignment.json",
+      "sha256": "a1d8e05cfa2c0af36be36093b2a782eecbea86557b8135c50407a3b0a3ee2055",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/evidence.json",
+      "sha256": "2cf9c0bc506dac39a5d85fbd291e65c7fa9880a250ffad281c289133e679aa0e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/freeze-proposal.json",
+      "sha256": "02671ec33be1f8f73a990926c94bc4a65f8c303e056acfa8459ac79edc99a1f9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/inputs.json",
+      "sha256": "164571a208803c1a39bd1d9d780c3f7a71dcffda7dd691fdd861ee301ad1828c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/lexicon.jsonl",
+      "sha256": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/patterns.jsonl",
+      "sha256": "30800196dede2f95ab42b56499a6a7521366f7f69c9fde74d76fc00762a83ec1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/pronunciations.jsonl",
+      "sha256": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-507-5dbb0394/senses.jsonl",
+      "sha256": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-506-508-5dbb0394/review.json",
+      "sha256": "8845c449031b6ee238b7d2562f5c4034f5a8069c3a5055d0e92d746b17403ed5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/RECHECK-LEX-507-5dbb0394/review.json",
+      "sha256": "e5a798544ebb74279c5dec4e8e109424c0e3ee6d3a64ad8bdcb8f8da4e450fbc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-506-508-5dbb0394/assignment.json",
+      "sha256": "8812322453d11a6b62f14468695a501ecb8114785f09a351e2ecbee08591e228",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-506-508-5dbb0394/patterns.jsonl",
+      "sha256": "14464bd5eba83456af4c26e291b477bb82d5521e7dff2352b445e16bb5503f22",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/assignment.json",
+      "sha256": "d88be5374c394f93598bb9ae942b96b73ecfef5ca55343e717894815e887789a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/evidence.json",
+      "sha256": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/freeze-proposal.json",
+      "sha256": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/patterns.jsonl",
+      "sha256": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-507-5dbb0394/repair-report.json",
+      "sha256": "5ebab2c82bc32d909c1e63dfec77bc7937a0eb477f3fdc898ab7e4eb2a9451e2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json",
+      "sha256": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd",
+      "kind": "lineage"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "64fdb6e839504595efda130d9c9070b1ec7c644a6f6a687522f0695630d1e579",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/mechanical.json",
+      "sha256": "63b50c680e619f2914525c121c5264c0e5ead3d3e6b053e04780d1d78f439063",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assets.jsonl",
+      "sha256": "e8fab82aa11dd3c4bfc49b4cd9ea733354e1dc4d7c7d5c207059f68323487e5b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+      "sha256": "29cdbf398e1237e5dcfb8a172cfaa30b7a127eed8a33b7b621a776698a35ae8a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/handoff.json",
+      "sha256": "fc7ba99eac32bf7cb3877640713d6c201c95ffb6a07652223efcde1b5c5b0177",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/inputs.json",
+      "sha256": "ca21d0ac27200cbedc10b62fb56a0a56f1342b8047965e1c2b2db312d948c869",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "8c6b85bf1416e5ab6082b6c5be3d878aaf514c79046bf2536fc536524731c581",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "sha256": "b809e946614f02325cecae7feab1269e2904ec151f797ab5b78e43ffeb6ba94b",
+      "kind": "lineage"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "7a87e193faccb6be900ea290a883627dde2e9a34d39137dcd1d6fe43288f971c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/mechanical.json",
+      "sha256": "58038a03e342c39b282553afd73a142ca79e45111ad081102dbdba9595ce6ba9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assets.jsonl",
+      "sha256": "93114aab66c85a1534f659d657be9475c6c40a212433bcaaab24817580e8c02e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json",
+      "sha256": "f7e7a0a7c4393efa50d0bf1d7961f2b0813f2e61a1a94517958a470cc2fad37a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/handoff.json",
+      "sha256": "fd616c73a6915d8e7917c1702bbcd6f6fbe20cab0450e9c380c15ce6c120a48e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/inputs.json",
+      "sha256": "eebd174207712029d5466cdf05c8ec4fbc046070bd04e8fb90ab7b0852963c7b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "fdda9ad2c4dc27b8d14d711b6c3f289fc653d322a9f9bb6e2cf6c0311438b988",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl",
+      "sha256": "e0591159fe7370c14ca9874ccddd35aed771f1e7b115092d17e39de891b9a08a",
+      "kind": "lineage"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "bea1f10a70a8bddae91e2366d2a1b021cb57dba81cfd4dc06b7b24ac0e11b8d6",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/mechanical.json",
+      "sha256": "23353fdc83b874c83d9b41b9921d2e1bf9b12c3e452869a7fc9310b0d6418770",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assets.jsonl",
+      "sha256": "f47a234e21a37be5eec6a4d2caf867740439c5f41925a8183089a8ca906a56ea",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assignment.json",
+      "sha256": "c3ce957dcea14bc13cb8cadad0d203ab0b071a8001d4507b8e087008c0f510a1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/handoff.json",
+      "sha256": "7be28a9794c7e5bb6924d071cdca793bb25b91f0fadbfeb79dca073f017aaf06",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/inputs.json",
+      "sha256": "048e4aaecfcc5d036de95e15749923f35e4347368c3571bc65c4ade6cca711d5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "fe3c1bd9af969b999bc6b9eda6c68f6b11b73034718c77b7ecd7dc8bc6e5c660",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876",
+      "kind": "lineage"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "c4afb40f70f1e484e03c2812399426cca3f7da069e36742156bdd118e80b0198",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/mechanical.json",
+      "sha256": "f61737306688f96847ac7fb6c4bf7fa900ccfe96fe4ed53c596243046843cdd9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assets.jsonl",
+      "sha256": "6eba42c709e7a1ba97a21c17142eda413bd1a1448b136ced04233c369a087ba9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/handoff.json",
+      "sha256": "d7100c06fe158c173462cb88eb9e5c4e140afb465424ed51725b90a61e18670e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/inputs.json",
+      "sha256": "30452752bccf5d543045977c6e83179a7d532359eb0341e608a96f9f1bc31b2e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "f7f2d663f33dc11dbf621048745b34c7b53704e8c68e1d64d9a6a4e003fee9ab",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "sha256": "5828f34c9194e1cf1fa8f9e4e8977b568f3f20fa25a1130b3ac924d2a740eb55",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "f65c13c3477d631d4d78846c6ec76a2fec98d848c0d1f2712f092be95105fd02",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/mechanical.json",
+      "sha256": "2a449430c89b127417893ef11873fc84b18b84ab53bd9b2aac7dd81dbb0baccc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assets.jsonl",
+      "sha256": "abe19b812bdc841d18fa40ba485f32b613d9b3a9831eadcf1be859e735f60391",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assignment.json",
+      "sha256": "04b6eab4380af3449f321cc009920fc8c4ac57ded68b4369c33557b923e8c086",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/handoff.json",
+      "sha256": "5d14ee1a269a48dcce468b6c30da468b5254f67e09cb7f59d66b59b81a0514df",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/inputs.json",
+      "sha256": "5328ff4f4c7e0851325235664aeda13c8cf6e9120220b9510102e3fe2034f5f2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "0387fae86ac763cf7c39e5f838a3a25697894aa989ced3f44312eb79bc4ff56a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl",
+      "sha256": "a79e32c1d513add05d054be6a10983aed82c46185fb2cfc2e70883c023b199a9",
+      "kind": "lineage"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "92aaf65765ca306afc28bfb2a8005fccdd798e5d77e98ece4981ba3ca9ea279d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/mechanical.json",
+      "sha256": "da1e0f7086b4f9a150585b24b674c445a9c16dfd60c614f5b2d94b541a9bcf1f",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assets.jsonl",
+      "sha256": "24e49c0a84918527c5a9903e2e56c6e05d916a918777afb11d7917597848bd47",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assignment.json",
+      "sha256": "005aace87b23e3417de6cf87d0a3da8b752284a078cf783717dfd0375a8de819",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/handoff.json",
+      "sha256": "76912b73f1c30992fddcb64618301030db33ac4aaaa2d2e9f153ecffb559036b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/inputs.json",
+      "sha256": "dd9435ecdce19c9f81ab2cb415667aedd6deafac3275d317d71d86844bb3b8ca",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "f3c26117fc67a0797c589c2f25548063fc0d810b05e1eb415e727a9e8d1d695c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "sha256": "cd372ab53ff191e4e61a9de33cb8c0c0af9f9de7d327cec07560de8305326eca",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "9d5a79b9aa73178b58f87ee6f076d7baf4c6524e1d9839bfb2c8af75e76ebe9b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/mechanical.json",
+      "sha256": "82e682c76c56eeca02d5c112b1631fee1dafa197a75b7ea0127bb06df5a3bf83",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assets.jsonl",
+      "sha256": "3a2aa963075313d22584e1c4c7f03ea527395b7445f093a2a299aba75bcb1743",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "sha256": "c02ab66fa9922aa4c3cfca7655b7c32277d974abe682f0854c5a3b31430cfbd7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/handoff.json",
+      "sha256": "6717c239093e466bb257c8bc9379925aab7dbf8c4bc30850eea1849024d90272",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/inputs.json",
+      "sha256": "4c707ebce3f6271686d28ed137cb1b56e043efe083bbacfff8c6dabb687807cb",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "f97ea1feaa47759d326b025f000e7e647a9adb459a7a7fbd455b5ad7e87bd88a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "sha256": "8ed912ed4ff4a9b5838b981372c311fb5f1a3b21eb81ced29ed80b3cece5a102",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "0757a9679318a7653f53081bc6afcce9bb4c0a7231b3920a54a514f206499a03",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/mechanical.json",
+      "sha256": "54c3f54800545ecce04e7755801063b797b78e7409a5dc3dcd111d40858a5948",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assets.jsonl",
+      "sha256": "422de3032c769c58fc8942d603b290ab80429f50264dc59e1410654f7501700e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+      "sha256": "fb64aee5d6e8a160c2bf009a291fdb85e83259524df960f92554acd234090d57",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/handoff.json",
+      "sha256": "607f03941e79db201edc9b738840284c283fb9d62c9feabc67df630ad88de03b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/inputs.json",
+      "sha256": "0bd7f99454719102e915793b06322e6f67ba2f4c6b1a055ec47d9fa0ba2aade1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "29b9ed105aeaf4271fb42fa79aeee6f285f7039a89a378098fc673d83724e539",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/assets.jsonl",
+      "sha256": "73674edf0226cfcb4501de5b84be433456c024878e2813253b1954563871e330",
+      "kind": "lineage"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "21666ab8783c1ccb4767b14162c382ac8ba4fdc1ad6fad366fdc8e4743dcb32d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/mechanical.json",
+      "sha256": "bbec970a33287db44db8331e8ae309e7e0bbc2ce148a9245f337d50994a1ef97",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assets.jsonl",
+      "sha256": "583c06bab9e0bb12335a064b975594288bbd59a55a1cae49f90235441f670d5e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assignment.json",
+      "sha256": "406cd62130563af3ac603904f7cc72f78917b82c9e575ef30f3c4d0d38050d7c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/handoff.json",
+      "sha256": "9ed85744b5618ec2a13d79779c13653155cd7e3497321425e8534046868db397",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/inputs.json",
+      "sha256": "28eb48921ebcad0941caaa2a3e16ef3ee9b681476442899714ea3f2709a287d5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/STOP-HANDOFF.md",
+      "sha256": "00b1c6b214ac50fb6d829d42eb895382e719530c4f8f91ee02d2d9e5e34d5381",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/compatibility-observation-005.json",
+      "sha256": "f297b50ca0a404bdf2317fe13bf4632fd6c605edaeb8597a044e2896c3d0c3d7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/e508-source-recheck-001.json",
+      "sha256": "931dbacfb2d0f14f1d5fec967e043a45a94f24c87bf2dbdc1b1bd3d1f429a0aa",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/overlay-lexicon-reconstruction-001.json",
+      "sha256": "d090de04aea980e7bde4efd6ebf1c97c3600bf2ee8e7df8eb79c9f2cb373e062",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/overlay-setup.json",
+      "sha256": "21c90fc96dfd0b439a7f023061ccf49dffef718ef3c4b97bf6909af47405396d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/release-verification.json",
+      "sha256": "655823ac7f996b259837b1279f4757264aac1ab82808d9b562c06a9f640f36af",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/review-format-bindings-001.json",
+      "sha256": "e2e91df9df0f6dbca4c285de2df32b5ba61552f161e370c6ab709b8b1285bcc3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/stop-request.json",
+      "sha256": "dba9f3f4de3f576a2056c2f3c7c2edcd7beeff8b3b1cdfb8e9f7e94b8c4ca731",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/assets.jsonl",
+      "sha256": "fdb1639f0dd5c8b23ca5e7eecfb557f4e67a532fe1b3938d013eafdec613bc4b",
+      "kind": "asset"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/checkpoint.json",
+      "sha256": "8aa6708595d964c711a83b39d37092f5088ac1e48403d220c75e68a28a2067ac",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/families-full-reserve.json",
+      "sha256": "aa4d9db7b36dde5d5164f52a90e866d0988793e1077aae5658209605fc143f7c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/families-initial-primary.json",
+      "sha256": "0ec8440ad7b4ebc58e25e60b16706cfc3a859692e0b619df09028dda213a5794",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/family-links.json",
+      "sha256": "432a840a570e233d4c528accce60f5c609cd1c2fb99744037c002ef251b7bf7f",
+      "kind": "family"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/lexicon.jsonl",
+      "sha256": "132b66e3d5dbaed0aa6d93d009c036931cca9cb1fd6c5608569da2d498d2b74f",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/mechanical-raw.json",
+      "sha256": "580ba3baaa0e97b852915eb42cdde154c0139ab28c0cef6e753e376b0986b557",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/mechanical-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/mechanical.json",
+      "sha256": "d53bb32db1b6a9bdbfde38bf0baad7d4c48c13fc92424fc75e328a433d9f921b",
+      "kind": "mechanical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/patterns.jsonl",
+      "sha256": "13f183e796f0ca1e275a26c2e23b97f3782d4adc3d6a4d58735365d81d4b4d29",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/pronunciations.jsonl",
+      "sha256": "fda5f01f5e1cf4d43a5ea3267a203f8c30ca1f8f49e961167607b6b1aa9b131d",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/senses.jsonl",
+      "sha256": "df1ac774ec800821a4d4cf1c5e565fea3824f87397e251f879faa5c3041b14a3",
+      "kind": "lexical"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000385.json",
+      "sha256": "ad6b87484269a3d1edf18e18a8e9dd61866e65a1a7c6eca48291e8948d738619",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json",
+      "sha256": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000406.json",
+      "sha256": "720e75d68cf7decbc7fcf99c5eb69f3558df9e2bdaa47022c70a5611f401b5a2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/assignment.json",
+      "sha256": "12391c3fcfbda2f015d5a543d4f07dcf0483219ed39979fef2a593b014dc1e2a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/evidence.json",
+      "sha256": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/freeze-proposal.json",
+      "sha256": "c0a95d9e49192be8f88d8acc29eba6b9d161ad748c6d108f01053347b2a57095",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/inputs.json",
+      "sha256": "4ecc19aa93315dcce4d8ca6c7f3fa13d12f4e12a4ec7a49d508664fe05edf72d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/lexicon.jsonl",
+      "sha256": "ef5b15e8e1047e8e336f389e30c9c4dacffce2c92918b79d904b76f3ca95b74b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/patterns.jsonl",
+      "sha256": "14464bd5eba83456af4c26e291b477bb82d5521e7dff2352b445e16bb5503f22",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/pronunciations.jsonl",
+      "sha256": "c778c96fc127dea34f3fc5e2925a90969fd74afbc505e6715cfbc3bd5e3b9d6a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/senses.jsonl",
+      "sha256": "a96d16b2ce9fdf41f2d7d0d28eb759b052b32ba71de1e2254dab2242b5055df6",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/assignment.json",
+      "sha256": "3c23de3a62aa5c57fad916166c4c6b21111bd256c848ba456e331ea8488f7f83",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/evidence.json",
+      "sha256": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/freeze-proposal.json",
+      "sha256": "3e62009e34476a7c0b0e873a65bc16be988a73bb9369d13bf8e4689c70185fcd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/inputs.json",
+      "sha256": "85caf3685d2c015dfc226fbd20d269dd7e204dcabaa8e6f9ef66ebb9b5948585",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/lexicon.jsonl",
+      "sha256": "7d92e56773bb515ea6b710918348911f26bd60f6347ac36a6a5510f198d4bbca",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/patterns.jsonl",
+      "sha256": "725bf3003565c252fdf752833b26366490b826e5aa2d5161d9c410208ea33790",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/pronunciations.jsonl",
+      "sha256": "bf289c377ba1f994bee5b3f7e14b6220ce218d14fc502fa8214606335ffc6296",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/senses.jsonl",
+      "sha256": "a27d14dc2c273774cab22eb5cbbc21cc284064d4d32d9bd5b188bcc3eaab8ff9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-PROPOSAL-RECHECK-5dbb0394/FINDING.md",
+      "sha256": "a0529ff6027bf41b23efdacb02a8cd93a27ee6d7443c437e4ec93246573fab35",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-PROPOSAL-RECHECK-5dbb0394/regression.py",
+      "sha256": "50877f91b50a812170e32558c2b8d0df214494fb9f271d47d8a829d57e974e8e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-PROPOSAL-RECHECK-5dbb0394/result.json",
+      "sha256": "e3c0b05c8a0f04da3aa4dd98280ac323c5fb20e1ed37b9ab808764b8c35b7bd5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "6dc48400695443804598775bfb362a0c604573af97a06e37317f0d5391132f6d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assembled/assets.jsonl",
+      "sha256": "93f6d64747fcaa5cf7d092e86ddde5309834883aef847d0f2752e0e9a0064df3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "c091c4ba391f0d52a9d786b92eb2fa3a9dd1c51526acaab2110a759f88267adc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assembled/mechanical.json",
+      "sha256": "25af1d8c8b67c17898532374e68abe0f74c2932f98d146816391c403e88cb12c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assets.jsonl",
+      "sha256": "0a68805caeefe528d3d01f13cfffd3b111dcf2ec9392a85a394a93f5c49046ca",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assignment.json",
+      "sha256": "953951f417284cbb3d40cba948a1ef57836c31cba35dbfa5a9de978db35f1b9a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/handoff.json",
+      "sha256": "95c140ef05f7a0a83c6701d25de40f7e544ee623f5454571a535e7477f701ec2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/inputs.json",
+      "sha256": "66a29385b4aa65194f87b8360fc7842a3f812af55cb43a77fcd96b2366535933",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "d8d0f9b6509ac4be85fd0cafb083dd6aa391487feb2c351b7033f57ac3e3dd71",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "sha256": "65fd54346e7fe29fd3181cd665ce5fdc8a0a2b350df6985df2e7fcdd37c0d762",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "94416c94c0c4faa414926eb72c1e884b24fa4a996e5484d1051a16cf797c9966",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assembled/mechanical.json",
+      "sha256": "45ecf1f5dc5c20ee9c633402527c1f24d516b660689ee94221ff448b54a3726e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assets.jsonl",
+      "sha256": "2385189a69025af57d108db6313a0d2828603bacf940a866890cf77860630973",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assignment.json",
+      "sha256": "04ad6e2e3e5407954885573bb244f9ae0db279ec84d454d533a0d84e1591c5b9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/handoff.json",
+      "sha256": "87e3e606984ea1854e14994abc4d18c4391d1c4a3d8c4da9b8ca924fc2ba0d50",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/inputs.json",
+      "sha256": "af0fdecc83d29100df4f13b25d5b2822d32a6d5ed6ea7ece25ab4eb806682a07",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "2092cee8b7a436c779ebc58892f4f6d1fd16be920a785b11db9a8e23cb229c0b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591",
+      "kind": "lineage"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "8733bd823599cb50feddb487d40740f37683e86706bcb14bbd0be9a824450ff1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/mechanical.json",
+      "sha256": "b7fd74eeb3243623c28a0d2a9027e179766cf9c104fb3b9f23ea22f1888c3eaa",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assets.jsonl",
+      "sha256": "e0c66bc4004c8be05cb8a031d32018bec80d3eed77361adb270462768e614d9e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "sha256": "97b02533379e1a1e110a205a94d8caf17b1653163238f5adddc3163b821f77f9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/handoff.json",
+      "sha256": "bf33f08d274b124c2cb75b7455bcde96bb8275c4f3833fc8b7d962e54d583634",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/inputs.json",
+      "sha256": "b8f0172adcb2f80b7d4ed3f798edc50d035f4e023da0d59eb48cc13810b447dc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "16ac963b68a5d9d5ce024ee5ffb86fb4633e46e3e47ad693a1a90abe1ac7b031",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "sha256": "87760711913a161f7f57273a00f1d9132a0914eaa280ec724ac0a75e27e57a64",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "210795ea2d2cf92bb37fcba198c90e018ea2f023e4e5baaffe9418a4dd876b17",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/mechanical.json",
+      "sha256": "824489f5544c24ffddff8a155c66c6eddcdc7b940b4f2032b8edb08b9e9cd7da",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assets.jsonl",
+      "sha256": "2f2d21899f3dd6e449a5ec64002b435fb44da855d8ec420405902adbd9f267ce",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "sha256": "d4ef6dd94937a9114d9eeac7a34da8e11fe8d8eca45d9fd928ce5761f65905d0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/handoff.json",
+      "sha256": "c0faa339d506c64d424e3e055c1f59415a0f5463735d025b8eae289a12fb4beb",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/inputs.json",
+      "sha256": "d423dc0334bbc61c63f6822cb2786412a464f2a7c00067197b384811a3836b50",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assembled/annotation-retention.json",
+      "sha256": "241e85dd6842bb95564ed92ab76378bc169ccc5e4915c16e118451d3491a48de",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "45ce3bd0e78572127f6b70d1bb6c44e479817ceddcaf490764c204221a6bcedc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assembled/assets.jsonl",
+      "sha256": "db83d13f82835d3517a2678f4562e76ac061461b086a26f0cdff83b6bc2969e9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "754f053cead65e50615c21749390fd5b5a069fd4296e6e3630ac46cfed661c8c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assembled/mechanical.json",
+      "sha256": "3b419a918526dbd77b89bc76b6d931c2f163889a601602653f448a95bd76771a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assets.jsonl",
+      "sha256": "db83d13f82835d3517a2678f4562e76ac061461b086a26f0cdff83b6bc2969e9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assignment.json",
+      "sha256": "2c3c37f34341a642bec1b1285c7dd5214e2d441f6610882fcc03c0503b83f628",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/handoff.json",
+      "sha256": "6a03cd78f46d2ac4aebdc097b8d8aff2e57636f0e450d581dd39471e6726d95e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/inputs.json",
+      "sha256": "53475f6c68ef06529eb34d9137573c3027741b142aaddd0279ca725e50eb40e2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assembled/assembly-provenance.json",
+      "sha256": "b628fa9ff583bfd3c47aa11d2f8c0b3cd0130d9f6f96ffc88b770c412408033a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assembled/assets.jsonl",
+      "sha256": "e6d3f6b854aab13ee4a76103f5b4bef3cfb2f196a98da684650ba4cd28cc98e4",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assembled/mechanical-raw.json",
+      "sha256": "08db7ac4d4cfa1a80fddd026dccf78c066e5e37760d73262d11bcd2f2c6c7e81",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assembled/mechanical.json",
+      "sha256": "d88132aded2fbfb55f86874a0e3041263551728bb4f7b12be7c47be11bf45644",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assets.jsonl",
+      "sha256": "d5763c3f976ddcce59c9c0d81d1d0ddbc95f8b79f32fa8588cec796ffda61287",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assignment.json",
+      "sha256": "a2951dc22d291d8b62e794ebeec9153b44aa3850172b29a5924e32a823c939f0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/handoff.json",
+      "sha256": "aca170c0fcf6dadffd320c370c61ad9a30710f7b5f2aaefb5f709b04fdddcf0f",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/inputs.json",
+      "sha256": "728ecba1fe1811b39f7f40edb98b47f608d6bf0b35bed11c1356545c63a93b70",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/answers_A.json",
+      "sha256": "fda40a89badc3e9d5f4c3da4fc585010747787a8b88bdc791b6c803f2996a85d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/assignment.json",
+      "sha256": "a51b4380b231e566f82e265c7e80a5761a9cb8b2e8e6dd32f19bfe40adfcaedd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/inputs.json",
+      "sha256": "b2c50e113e8d40ced22af22c975bd75ea4a10f66b65532e94114b2116d498a55",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/keys_B.json",
+      "sha256": "d720cabeb6a7696685e8f4b2651a9c9a19899fa73ed9b611e7572c4adcdd8c9d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/phase-B-assignment.json",
+      "sha256": "6e4091a868774f9b7c6312b1f30a410f500436389e1937cb9e41afc6f0a76c66",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/phase-B-inputs.json",
+      "sha256": "ebc8a580cf43c9226d91d8b1072fc494c559449bd6fdd4ebc4a7065b1df29869",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/review.json",
+      "sha256": "3c286744267a29b955dfa43c1f6dd93a89f5a43a45d123369aef39234c2df743",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394/assignment.json",
+      "sha256": "d9bfe2638e21b9b6a7ecfc1a70cfab61b7dcd53a6f15897726c5da257385ec47",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394/inputs.json",
+      "sha256": "b3d733f3838c43602233c48b62b9d194d248876ab6101b3f13d68a784a5ab2fa",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394/review.json",
+      "sha256": "8abde5f964772e93ebce09f5962fea539cd3748c82d34ec9d90834e209dc5d43",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/answers_A.json",
+      "sha256": "f779b3e30322f5fd059a893f4f129e179b8f0d52eac05a0e2345410a1de56440",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/assignment.json",
+      "sha256": "a44ccf665aeec8cb589c3d5685093a434d7fcb581c9e2e950940b4fb30462584",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/inputs.json",
+      "sha256": "9028150d254978f7055b179aa36732788910d2df0545d3d1427fd12535522626",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/keys_B.json",
+      "sha256": "842ead651f045a5c85ff95ccc71b300d92b60468816ecc6740a25ad652e258a1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/phase-B-assignment.json",
+      "sha256": "9f70fc2779d87dda0a2798d219f92e43e80b6915efacedea1a2bd6730884c732",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/phase-B-inputs.json",
+      "sha256": "75627172b38c83acfa4d331095540205260f93fa759d3478eead0741ede6b992",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/review.json",
+      "sha256": "19842704512cbe1d1222d548e8e6f6b8e06cbb63df277c7a2ad0121d8db8fa84",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/answers_A.json",
+      "sha256": "406610b7cb8fe46792ff2049b93aef9eb874d000a2fe0b3a5eb5b56e05873e58",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "sha256": "da1947c70f5dde447f6aa3c417b5c6c0dfce4ae44d40960401f3248981466814",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/handoff-recheck-1.json",
+      "sha256": "e4a41aa00a04545d237c681a323c9004d82a0f9876d198e0e967db24bdea7639",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/handoff.json",
+      "sha256": "5251152f4c47b5f4f1207135c4377ef91d77ebedcf304b134bc19fedb946d5ca",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/inputs.json",
+      "sha256": "966a3d67ea30748f7445a77e16da6b25565b4dc6b60db06b987fce069dd001e0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/keys_B.json",
+      "sha256": "5f12b545f4b5dad07781590bfc2833a8faa621e429f5f89adde72d33a976f5f7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/phase-B-assignment.json",
+      "sha256": "cb77af85c12d661d0baa099e08b5a89c92594df59433aa006bb292605bcf1bae",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/phase-B-inputs.json",
+      "sha256": "4a92798ebfe7516ff7ef7e55d19161e00497301df0d1082bbcc5dc56c61ec896",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/recheck-1-assignment.json",
+      "sha256": "51b467ddcefe69881315c8b2dd2ce8c7563ac47e4d63a3025114826152be31eb",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/recheck-1-inputs.json",
+      "sha256": "886a77fa7526dc103cc535953c3137d5255fccc3ddfa7ec20e0b5c67f56e029d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/recheck-1.json",
+      "sha256": "d5655d9ed445762cbb08a00de7ac2adc906790e3c85ab827b1a1628e30b02c5c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/review.json",
+      "sha256": "6137944607be6882179feec617f38692c334477434d947440f2160bc0c07cd21",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/reviewer-model-envelope.json",
+      "sha256": "da441d801dd81c9eecec02563b41d6dd648a578f7fa066dae49f978d7b3c26b1",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-SPEAK-INTRO-5dbb0394/assignment.json",
+      "sha256": "be13e2d9c68ac1dd174c2973bde45603413dcf2f88e55664ececde61ad25b126",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-SPEAK-INTRO-5dbb0394/delivery-format-envelope.json",
+      "sha256": "c586154133e4b4c7d2e40e30f876afea52f70188c61019e3ac31b6f6947fbe0c",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-SPEAK-INTRO-5dbb0394/inputs.json",
+      "sha256": "b92ae902a597285f8d296af667864faa8c623011269f5ca3f0d5518f09b1229e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-SPEAK-INTRO-5dbb0394/review.json",
+      "sha256": "db51d08de33444775524e65f90c50fd5330391c9e8a0dfbe2df50de344d54443",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/assignment.json",
+      "sha256": "24d9a5a98e62c94f25aeec59912908e7018e129a71c21d54092632330184d218",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/delivery-format-envelope.json",
+      "sha256": "0ce98c8d5c56159a73cc887e3b5f7936b31c825a2dc7fb69a946a26393f24e32",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/inputs.json",
+      "sha256": "cb4c91473963353b81d543959b8114accd4476b08eb8b76de9fb48b154a00107",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/review.json",
+      "sha256": "bfb1d3cf3814cac21e5948c0691bc6f44583c2e7484ada59cca6d52454eb91aa",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/answers_A.json",
+      "sha256": "9766e0f17c4740a9d82602b54a2b72e97a463549bd8eaa143ae29532ebe0346d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "sha256": "edc170ef123d8181a5e05ae61bffda688c3877253839605c55634ec55ba86de2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/inputs.json",
+      "sha256": "8e6ad9448d0e0c55ea18c69341fc918fe56b870368dc9364539db40b5a5029bb",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/keys_B.json",
+      "sha256": "af8960de60d4e216d47a8fee63de62836ef67bb8072faeb8f67d48d90f218544",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/phase-B-assignment.json",
+      "sha256": "f150bbcf5215110fbc05eb17dc5f9eeadbacb25e0bc56cbffccef02e61d328ad",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/phase-B-inputs.json",
+      "sha256": "b0d06568640d0255ed176136d988b65d829a0c38cdeb6b17747f93defc07f072",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/review.json",
+      "sha256": "19f8c743ee55eb7bca0cc36e2c9e13ed5822979cc926fd9b974f94b7f41741f5",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/answers_A.json",
+      "sha256": "1bff26a39b42eea681c357ba6d9fd34572b1e538f11c7debe76be0f4b71ef922",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "sha256": "23fd4183c46f306173c79b9f30fb1faa48e333321e97b2da6f5cc3887608055e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/inputs.json",
+      "sha256": "da6782f66d938914b514f92d51dfa46852d438d3986c799b4769060cebd9610e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/keys_B.json",
+      "sha256": "e8aab4c94767aecf0b241818f5d0fa060653a3c8118546dcd607a30f9b63634b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/phase-B-assignment.json",
+      "sha256": "bf295ef144ae2c99dbaa4cc916729e8af3baf740115958196116fb072ea4e9ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/phase-B-inputs.json",
+      "sha256": "6dfc699fe7e363e0ab3a1b4d96412e9438072416c638694fa68222dd7adbb6f0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/review.json",
+      "sha256": "21c35fb179bb250b8c04b2ff4593f48ead980bb15f1f3af5e2e210580f2ee1cd",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/assignment.json",
+      "sha256": "a3456e53f8caf9d5c0608444ed700f6372bbd0d1ede4090a6c303a369b58425b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/inputs.json",
+      "sha256": "521f7c2f33b88aa465f5b0643637200c96a6db0ba4a7af8a95fd7286afbaea11",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/review.json",
+      "sha256": "3186f2bc42765e28b798c25635a35d72e5fe7db2331952434a8260d3f1cee78f",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/assignment.json",
+      "sha256": "4ade219eff4c3d6d7d5b13de8de2e503aaa480a5a4e485d9f50f023da3e964c1",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/delivery-review-v2.json",
+      "sha256": "c56c059429af3f386497d0af52d49fb0356fdf6d25932d04e32d05e1e007b552",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/delivery-review.json",
+      "sha256": "92094fcaecb400f3da1a325650cae7dfc114505f5af3cf2921fe9a268a5e2965",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/handoff.json",
+      "sha256": "9a9c12fccd8eca749a62335ad057bab1ea234ca02cdb9d5147ef0372dde4ddbb",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/inputs.json",
+      "sha256": "7360b6c7c7148a6194efa91742546cacdabe96d89645c9161c90dbf3a127d635",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/recheck-1-assignment.json",
+      "sha256": "a14fc2686567305448b25328f8b8ee6fb7c690946bbeb799cffc541c7ce91e32",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/recheck-1-inputs.json",
+      "sha256": "25f5afe01ae6e074133c07435521642f7500e4c5073a88c0c34381298159967b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/recheck-1.json",
+      "sha256": "d7d6b9d3e113c102b1ffb65d9410e28567fc2d8a95e2fc3bdfa8816cce68f749",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/review.json",
+      "sha256": "64a139cde3331c543ef5e660f67039278fd136d6b3c5311b7478274dc1b872a3",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/answers_A-original.json",
+      "sha256": "a418a499a86672392751520b1e988dc98cf1d43da10908cfdd0e749f6195721f",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/answers_A.json",
+      "sha256": "2ec6a9d0d17122092ee47f16faf98e976665c507cdfbb6b5e5df303de31b8bc5",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "sha256": "b601c64a5d840fdb74dd7e11a833571934edc62c8e2528f253c50aeadbfd6c48",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/delivery-review-v2.json",
+      "sha256": "250fe4c910747b6f76043b59ea7d5437cb805c9e163190d6a3ed93d51cc2e0fa",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/inputs.json",
+      "sha256": "5b56f1ffb4daef666a8f5fbac7a4e006b5e5162fca6228537fbb5322b6a5c56a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/keys_B.json",
+      "sha256": "bdbaf12420c3fd9390a4e4d52d6313ac9fb3e3e5041ac449fd5cddaaabb3329a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/phase-B-assignment.json",
+      "sha256": "8b1995c6517861a1da0ec732573edcc2e9101cd07232494dc505b5a5721f0530",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/phase-B-inputs.json",
+      "sha256": "cee9e1756ea319781d77a149b42a83ef703191b42c5c634d4f427796da93aadf",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/review.json",
+      "sha256": "a42f27f070cd707bf2de145c9cb3d3ceb8d9f63c984f510a374a08b72c9e44f2",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+      "sha256": "046d91d1a711e09122f20f9d74ec45d8bc5157435ddef7fd5c5f557d87477cdb",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/inputs.json",
+      "sha256": "59e8376c594ab49d0bd10e0cb5b53c077e495b96f8c5ab5b099ac3cf3f0c7a0e",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/review.json",
+      "sha256": "74c2e1967bd24cdbd1afd0244b1f49094cc499db47fc73e4d28493da2958a213",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/assignment.json",
+      "sha256": "5aa045642748be2f44215e8184f6fb0af79533a35fd8e8cc838030527f1b239b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/handoff.json",
+      "sha256": "b5a73475df47997f53016c67f2353413298c628d1ca25e8be888f89975bfeca7",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/inputs.json",
+      "sha256": "feaa43973dd6fc823d94fe6966c29e6b7d8ac2ad0b40f4a778f92b1302458311",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/recheck-1-assignment.json",
+      "sha256": "72c5a29eaec1a7a782296b3af4eedc03a409cf41ca00bf2126f702068c24b71c",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/recheck-1-inputs.json",
+      "sha256": "e4d6662a36dfc169d4cf60b50b94d8e6c5a9ff11c1dfbb38fca13bfed62adfcc",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/recheck-1.json",
+      "sha256": "84a46b7ba0041ff649eaa94d9073577f86e815033ce2b8eb13d1eac649c8fa06",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/review.json",
+      "sha256": "badc051cf900f9896c674ce7cf2832892abe1ce9d7a43577941cf42775c4c879",
+      "kind": "review"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-CONTROL-MAN-5dbb0394/assignment.json",
+      "sha256": "54e639cfabc62d5789e09cedd4c4a3a729afed981094cc673b46a003a2ffcc1f",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-CONTROL-MAN-5dbb0394/inputs.json",
+      "sha256": "9f15acd9e80874bfe1eb988cfe9db38bb9caadf1da54d8c34ff37b32cd68f25d",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-CONTROL-MAN-5dbb0394/review.json",
+      "sha256": "5c5656591dd961512c6923b3c065196fd9e72a21aa226347b36171950fc0e7a9",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/assignment.json",
+      "sha256": "93ad2e1cf4ceac81139baaadba027999276a7225f86bcbb3bd54fee1ad95eb8a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/inputs.json",
+      "sha256": "c6cd4a5770ca3f21d34c422600861291e1d30f278c3b9074c72831a1af2d770b",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/review.json",
+      "sha256": "f230970f29ff7ca5df9917460718ac107ed958d3c40d648627468d54e129c8e0",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000385.json",
+      "sha256": "16afe7e673d84132a0e239b719a1b0675594c74bdd37e494ca80dd47f6cf06ab",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json",
+      "sha256": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000406.json",
+      "sha256": "6e057d17fa1126146900dcc78d526288235543138dde7f4285f3d37df243399a",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-COORD-5dbb0394/STOP-HANDOFF-007.md",
+      "sha256": "2b7befd618b730c2cb47a63fd978db8433522a9ef7e57ba62c12a374184b44cd",
+      "kind": "evidence"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-007-5dbb0394/checkpoint.json",
+      "sha256": "3bf0b0bdeea551cbd8f996e69ff6bd402fbad8e3a39867a5179c75d91cba3f09",
+      "kind": "evidence"
+    }
+  ],
+  "lexical_deltas": {
+    "lexicon": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/lexicon.jsonl",
+    "senses": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/senses.jsonl",
+    "patterns": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/patterns.jsonl",
+    "pronunciations": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/pronunciations.jsonl"
+  },
+  "assets": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/assets.jsonl",
+  "annotations": [],
+  "family_links": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/family-links.json",
+  "reviews": [
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-SPEAK-INTRO-5dbb0394/delivery-format-envelope.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-WRITING-5dbb0394/delivery-format-envelope.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-R1-5dbb0394/reviewer-model-envelope.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-PRODUCTIVE-R1-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-L2-R3-BLIND-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-SPEAK-INTRO-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/delivery-review-v2.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-WRITING-5dbb0394/recheck-1.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-R1-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-RECEPTIVE-5dbb0394/delivery-review-v2.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-SPEAK-INTRO-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/review.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000406-WRITING-5dbb0394/recheck-1.json"
+  ],
+  "lineage": [
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/assets.jsonl",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl"
+  ],
+  "mechanical_checks": [
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-DELIVERY-006-5dbb0394/mechanical.json"
+  ],
+  "frozen_author_assignments": [
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+    "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assignment.json"
+  ],
+  "canonical_coverage": 0,
+  "asset_provenance": [
+    {
+      "asset_id": "a-000506-introduction-001",
+      "revision": 1,
+      "content_sha256": "cf10297ea32ee48539633590d179f9cdcdf2736fecb7e34c86cacc19e07c88bc",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "f7e7a0a7c4393efa50d0bf1d7961f2b0813f2e61a1a94517958a470cc2fad37a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "b809e946614f02325cecae7feab1269e2904ec151f797ab5b78e43ffeb6ba94b"
+    },
+    {
+      "asset_id": "a-000506-listening-001",
+      "revision": 1,
+      "content_sha256": "52867f4f5c80768780d1e70a1883f2134be09c538f9550b39bb1a1cacf10586e",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "29cdbf398e1237e5dcfb8a172cfaa30b7a127eed8a33b7b621a776698a35ae8a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd"
+    },
+    {
+      "asset_id": "a-000506-listening-001",
+      "revision": 2,
+      "content_sha256": "3ee99164eadc623b9ccd49e4fbf87d2a9082673ba32d24d196e2d3857ceac099",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "97b02533379e1a1e110a205a94d8caf17b1653163238f5adddc3163b821f77f9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591"
+    },
+    {
+      "asset_id": "a-000506-listening-002",
+      "revision": 1,
+      "content_sha256": "2bb42c3eff842d74287c328dbb5a33784c7611fa22f8253f7d9f7d853d280708",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "29cdbf398e1237e5dcfb8a172cfaa30b7a127eed8a33b7b621a776698a35ae8a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd"
+    },
+    {
+      "asset_id": "a-000506-listening-002",
+      "revision": 2,
+      "content_sha256": "eb2a9452066fbb9060d72e051e2b46454eb269894756eb17e69899e121e62cf3",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "97b02533379e1a1e110a205a94d8caf17b1653163238f5adddc3163b821f77f9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591"
+    },
+    {
+      "asset_id": "a-000506-listening-002",
+      "revision": 3,
+      "content_sha256": "0bc0bce03eca2de1d2cfe66d94001c9258f603d7396e0df828285da121b23360",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assignment.json",
+      "assignment_sha256": "953951f417284cbb3d40cba948a1ef57836c31cba35dbfa5a9de978db35f1b9a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-L2-R2-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "93f6d64747fcaa5cf7d092e86ddde5309834883aef847d0f2752e0e9a0064df3"
+    },
+    {
+      "asset_id": "a-000506-listening-003",
+      "revision": 1,
+      "content_sha256": "803e1b344ca3a33afff8ef7d3ecfa42c0da77b1ab34565416fb051d3fd00a8a5",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "29cdbf398e1237e5dcfb8a172cfaa30b7a127eed8a33b7b621a776698a35ae8a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd"
+    },
+    {
+      "asset_id": "a-000506-listening-003",
+      "revision": 2,
+      "content_sha256": "cf61f9ac2ab5bc6456edfa2b4e717969ca397ebc678ccfa6362f74cc97f0a607",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "97b02533379e1a1e110a205a94d8caf17b1653163238f5adddc3163b821f77f9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591"
+    },
+    {
+      "asset_id": "a-000506-reading-001",
+      "revision": 1,
+      "content_sha256": "6cd07a88149a1ea997a6ef0f4d2bb93aea8adcd045b666d3462cf8f64c89ecae",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "29cdbf398e1237e5dcfb8a172cfaa30b7a127eed8a33b7b621a776698a35ae8a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd"
+    },
+    {
+      "asset_id": "a-000506-reading-001",
+      "revision": 2,
+      "content_sha256": "6da104c34d16c98febdbca2903be241a8b1bee09476a459e1df47815219a54f1",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "97b02533379e1a1e110a205a94d8caf17b1653163238f5adddc3163b821f77f9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591"
+    },
+    {
+      "asset_id": "a-000506-reading-002",
+      "revision": 1,
+      "content_sha256": "50500d9237231443690299fc95429512e243c12f267965d42027dc3168f3f8b2",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "29cdbf398e1237e5dcfb8a172cfaa30b7a127eed8a33b7b621a776698a35ae8a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd"
+    },
+    {
+      "asset_id": "a-000506-reading-002",
+      "revision": 2,
+      "content_sha256": "cf994258b21b9bfa3f5693a965017f9f08bfebf23c5930f4b90f787d14acae7e",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "97b02533379e1a1e110a205a94d8caf17b1653163238f5adddc3163b821f77f9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591"
+    },
+    {
+      "asset_id": "a-000506-reading-003",
+      "revision": 1,
+      "content_sha256": "f002fd135f2dccf55d8542f15f085c48e0eab61fc1367521ac478db78738ea5b",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "29cdbf398e1237e5dcfb8a172cfaa30b7a127eed8a33b7b621a776698a35ae8a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd"
+    },
+    {
+      "asset_id": "a-000506-reading-003",
+      "revision": 2,
+      "content_sha256": "bc04252048a79005581e96a132ab26672acbbce73a35fbd9631dc4ebf0cf8b08",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "97b02533379e1a1e110a205a94d8caf17b1653163238f5adddc3163b821f77f9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "63b35899d9a46c1c8cd1c24a6fb563d2637c1e7dfd9622cc9bb19f19904d9591"
+    },
+    {
+      "asset_id": "a-000506-speaking-001",
+      "revision": 1,
+      "content_sha256": "96622de880c9c5b951bc24a604c53698601a6df38e40acdcb10341cd12e3a3e1",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "f7e7a0a7c4393efa50d0bf1d7961f2b0813f2e61a1a94517958a470cc2fad37a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "b809e946614f02325cecae7feab1269e2904ec151f797ab5b78e43ffeb6ba94b"
+    },
+    {
+      "asset_id": "a-000506-speaking-002",
+      "revision": 1,
+      "content_sha256": "aa41ad1ed2821d88e1f68e7b3c12a811aabda17ea1c66b8f8de17027650f6c3f",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "f7e7a0a7c4393efa50d0bf1d7961f2b0813f2e61a1a94517958a470cc2fad37a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "b809e946614f02325cecae7feab1269e2904ec151f797ab5b78e43ffeb6ba94b"
+    },
+    {
+      "asset_id": "a-000506-speaking-002",
+      "revision": 2,
+      "content_sha256": "27f63b5e9d6251e0a4ca52fc9ef75d39bba8e61e8eaa194f0a63795a3a969ddb",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "04ad6e2e3e5407954885573bb244f9ae0db279ec84d454d533a0d84e1591c5b9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "65fd54346e7fe29fd3181cd665ce5fdc8a0a2b350df6985df2e7fcdd37c0d762"
+    },
+    {
+      "asset_id": "a-000506-speaking-003",
+      "revision": 1,
+      "content_sha256": "90926a2347ce095852441cd4b8b9b1e1436699a17a865baf5d973e922685f8f0",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "f7e7a0a7c4393efa50d0bf1d7961f2b0813f2e61a1a94517958a470cc2fad37a",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "b809e946614f02325cecae7feab1269e2904ec151f797ab5b78e43ffeb6ba94b"
+    },
+    {
+      "asset_id": "a-000506-writing-001",
+      "revision": 1,
+      "content_sha256": "f3305110298033247b0af53f71b4c29783a712a2e9ac7bb0771b6a813f39e5a9",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "c3ce957dcea14bc13cb8cadad0d203ab0b071a8001d4507b8e087008c0f510a1",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "e0591159fe7370c14ca9874ccddd35aed771f1e7b115092d17e39de891b9a08a"
+    },
+    {
+      "asset_id": "a-000506-writing-002",
+      "revision": 1,
+      "content_sha256": "0382af3afb1db7103b2bb9548c03aacc754318a4526beb06de3c8ef85aa0882e",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "c3ce957dcea14bc13cb8cadad0d203ab0b071a8001d4507b8e087008c0f510a1",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "e0591159fe7370c14ca9874ccddd35aed771f1e7b115092d17e39de891b9a08a"
+    },
+    {
+      "asset_id": "a-000506-writing-003",
+      "revision": 1,
+      "content_sha256": "c73d91852daa23b506641e0472aae0b3039bf62a618132f70ca5758e9c233ce8",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "c3ce957dcea14bc13cb8cadad0d203ab0b071a8001d4507b8e087008c0f510a1",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "e0591159fe7370c14ca9874ccddd35aed771f1e7b115092d17e39de891b9a08a"
+    },
+    {
+      "asset_id": "a-000506-writing-003",
+      "revision": 2,
+      "content_sha256": "5519d69438a3df2bdb9a2db903ae6fb40a368428b700182ffd65d1b5bc009076",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "04ad6e2e3e5407954885573bb244f9ae0db279ec84d454d533a0d84e1591c5b9",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-506-PRODUCTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "65fd54346e7fe29fd3181cd665ce5fdc8a0a2b350df6985df2e7fcdd37c0d762"
+    },
+    {
+      "asset_id": "a-000507-introduction-001",
+      "revision": 1,
+      "content_sha256": "516270d07de768b1644b7e2c4ed173f3dfc189f5ac4a803719feb9668eba27f5",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "04b6eab4380af3449f321cc009920fc8c4ac57ded68b4369c33557b923e8c086",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "5828f34c9194e1cf1fa8f9e4e8977b568f3f20fa25a1130b3ac924d2a740eb55"
+    },
+    {
+      "asset_id": "a-000507-introduction-002",
+      "revision": 1,
+      "content_sha256": "96f4ef122586584d29e86bd803b82ab5a1edd9863c9bf28ef17f9502fd4426f1",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "fb64aee5d6e8a160c2bf009a291fdb85e83259524df960f92554acd234090d57",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "8ed912ed4ff4a9b5838b981372c311fb5f1a3b21eb81ced29ed80b3cece5a102"
+    },
+    {
+      "asset_id": "a-000507-listening-001",
+      "revision": 1,
+      "content_sha256": "0ccdba9978d0b110bf8ce7d35a8d4e132b4ba9ab204cb0a8c74ac9b80d862c12",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876"
+    },
+    {
+      "asset_id": "a-000507-listening-001",
+      "revision": 2,
+      "content_sha256": "e52e83df449b8312b4e92df945f66ba3f5459ddcaf018b59e26b81e7d5122b5b",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "d4ef6dd94937a9114d9eeac7a34da8e11fe8d8eca45d9fd928ce5761f65905d0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "87760711913a161f7f57273a00f1d9132a0914eaa280ec724ac0a75e27e57a64"
+    },
+    {
+      "asset_id": "a-000507-listening-002",
+      "revision": 1,
+      "content_sha256": "e5c7163876fc9c4e39a3f74f8218a96c8cfa60ace1a5805fb4b2d436bd3f29b5",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876"
+    },
+    {
+      "asset_id": "a-000507-listening-002",
+      "revision": 2,
+      "content_sha256": "0d3ab40efae24ab507ecbef7f88eb6c8346e21f2394aa98c91b7a02f6eaa70cb",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "d4ef6dd94937a9114d9eeac7a34da8e11fe8d8eca45d9fd928ce5761f65905d0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "87760711913a161f7f57273a00f1d9132a0914eaa280ec724ac0a75e27e57a64"
+    },
+    {
+      "asset_id": "a-000507-listening-003",
+      "revision": 1,
+      "content_sha256": "033b5dca7d7edfc3303c7ad1a23d8ff843999222dff24265a79908d8d855af43",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876"
+    },
+    {
+      "asset_id": "a-000507-listening-003",
+      "revision": 2,
+      "content_sha256": "e2e804650550f39194ce2ec2e5f8589986680557a480c450da92c07968d6a953",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "d4ef6dd94937a9114d9eeac7a34da8e11fe8d8eca45d9fd928ce5761f65905d0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "87760711913a161f7f57273a00f1d9132a0914eaa280ec724ac0a75e27e57a64"
+    },
+    {
+      "asset_id": "a-000507-listening-006",
+      "revision": 1,
+      "content_sha256": "412d426b964e749f2258d29b23c732a0dcf7186b4d28ea8ea47ed12d903c1e23",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "c02ab66fa9922aa4c3cfca7655b7c32277d974abe682f0854c5a3b31430cfbd7",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "cd372ab53ff191e4e61a9de33cb8c0c0af9f9de7d327cec07560de8305326eca"
+    },
+    {
+      "asset_id": "a-000507-listening-007",
+      "revision": 1,
+      "content_sha256": "89aa0183be2778ba4c6300848ef87f31ef9fc34418999897345c88dabe068e3c",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "c02ab66fa9922aa4c3cfca7655b7c32277d974abe682f0854c5a3b31430cfbd7",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "cd372ab53ff191e4e61a9de33cb8c0c0af9f9de7d327cec07560de8305326eca"
+    },
+    {
+      "asset_id": "a-000507-listening-008",
+      "revision": 1,
+      "content_sha256": "e89be1951ba5674480278767b4e578ef03c5c21f7632a4169f60714d3e2f059f",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "c02ab66fa9922aa4c3cfca7655b7c32277d974abe682f0854c5a3b31430cfbd7",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "cd372ab53ff191e4e61a9de33cb8c0c0af9f9de7d327cec07560de8305326eca"
+    },
+    {
+      "asset_id": "a-000507-reading-001",
+      "revision": 1,
+      "content_sha256": "f7a851e6b464a8216b1aaa789bf7e79896e0afe80c2cf12a030d850858ece6d8",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876"
+    },
+    {
+      "asset_id": "a-000507-reading-001",
+      "revision": 2,
+      "content_sha256": "472025884fde443908225f03eb2ce92dfe7e1d6cdaae5a19a02bf6059909fbce",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "d4ef6dd94937a9114d9eeac7a34da8e11fe8d8eca45d9fd928ce5761f65905d0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "87760711913a161f7f57273a00f1d9132a0914eaa280ec724ac0a75e27e57a64"
+    },
+    {
+      "asset_id": "a-000507-reading-002",
+      "revision": 1,
+      "content_sha256": "671bff1e67214aa4ea4edc4036df840a2242dfc060d5a769c2ae505d4ad4b97e",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876"
+    },
+    {
+      "asset_id": "a-000507-reading-002",
+      "revision": 2,
+      "content_sha256": "05defd220a16fa74c42fdd24f49d73b56a81d96ee635732c5e2482777ce91ed8",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "d4ef6dd94937a9114d9eeac7a34da8e11fe8d8eca45d9fd928ce5761f65905d0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "87760711913a161f7f57273a00f1d9132a0914eaa280ec724ac0a75e27e57a64"
+    },
+    {
+      "asset_id": "a-000507-reading-003",
+      "revision": 1,
+      "content_sha256": "bcfb913b2e175dae873242b6505ebcedc2ae9955f18452057d4ab595a6e09ef7",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "aa3962b891290f55249e79a66efb691ab92ce66f6155249b64aabbee6f8156de",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876"
+    },
+    {
+      "asset_id": "a-000507-reading-003",
+      "revision": 2,
+      "content_sha256": "4649378defb77bd09b06fcb6a2bfdbeb65bfe274296157045695a02cdb938946",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "d4ef6dd94937a9114d9eeac7a34da8e11fe8d8eca45d9fd928ce5761f65905d0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-000405-RECEPTIVE-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "87760711913a161f7f57273a00f1d9132a0914eaa280ec724ac0a75e27e57a64"
+    },
+    {
+      "asset_id": "a-000507-reading-006",
+      "revision": 1,
+      "content_sha256": "ba0a59c836422af2f52f689bd4c42799a3051f34d8cf8b236e2cf54302ea48ac",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "c02ab66fa9922aa4c3cfca7655b7c32277d974abe682f0854c5a3b31430cfbd7",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "cd372ab53ff191e4e61a9de33cb8c0c0af9f9de7d327cec07560de8305326eca"
+    },
+    {
+      "asset_id": "a-000507-reading-007",
+      "revision": 1,
+      "content_sha256": "3e36d28af19246472df165259915e221c2abcf9c59df2f7804de00c4753c0417",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "c02ab66fa9922aa4c3cfca7655b7c32277d974abe682f0854c5a3b31430cfbd7",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "cd372ab53ff191e4e61a9de33cb8c0c0af9f9de7d327cec07560de8305326eca"
+    },
+    {
+      "asset_id": "a-000507-reading-008",
+      "revision": 1,
+      "content_sha256": "6d1f385c0e6ed6dc3df7271c9bd1cf0f8c6abdac0abc36d9dc4bd37e5b54f1bd",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assignment.json",
+      "assignment_sha256": "c02ab66fa9922aa4c3cfca7655b7c32277d974abe682f0854c5a3b31430cfbd7",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "cd372ab53ff191e4e61a9de33cb8c0c0af9f9de7d327cec07560de8305326eca"
+    },
+    {
+      "asset_id": "a-000507-speaking-001",
+      "revision": 1,
+      "content_sha256": "487ca43d960097464d50cf4844a02adc6e509a2cd26e6e16f577e43372778fc1",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "04b6eab4380af3449f321cc009920fc8c4ac57ded68b4369c33557b923e8c086",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "5828f34c9194e1cf1fa8f9e4e8977b568f3f20fa25a1130b3ac924d2a740eb55"
+    },
+    {
+      "asset_id": "a-000507-speaking-002",
+      "revision": 1,
+      "content_sha256": "a6f3ac293eb88d376ac450cf6bf6d418e9780bf2705ea6aff73c7e049b00f435",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "04b6eab4380af3449f321cc009920fc8c4ac57ded68b4369c33557b923e8c086",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "5828f34c9194e1cf1fa8f9e4e8977b568f3f20fa25a1130b3ac924d2a740eb55"
+    },
+    {
+      "asset_id": "a-000507-speaking-003",
+      "revision": 1,
+      "content_sha256": "e5607792cbcfc332af7bf2c6248403c69dba4134a1691671fa3c5172f3189838",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "04b6eab4380af3449f321cc009920fc8c4ac57ded68b4369c33557b923e8c086",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "5828f34c9194e1cf1fa8f9e4e8977b568f3f20fa25a1130b3ac924d2a740eb55"
+    },
+    {
+      "asset_id": "a-000507-speaking-004",
+      "revision": 1,
+      "content_sha256": "3ec6ac35f49fcb51caebde7cbb9d8f42e2822c032e3a1d1071ec6ff9c273af03",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "fb64aee5d6e8a160c2bf009a291fdb85e83259524df960f92554acd234090d57",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "8ed912ed4ff4a9b5838b981372c311fb5f1a3b21eb81ced29ed80b3cece5a102"
+    },
+    {
+      "asset_id": "a-000507-speaking-005",
+      "revision": 1,
+      "content_sha256": "8ceed22edbdfa2646f6745541768fc513c30ff22cd9c2ec3c1e4e5f0bf3aefd2",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "fb64aee5d6e8a160c2bf009a291fdb85e83259524df960f92554acd234090d57",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "8ed912ed4ff4a9b5838b981372c311fb5f1a3b21eb81ced29ed80b3cece5a102"
+    },
+    {
+      "asset_id": "a-000507-speaking-006",
+      "revision": 1,
+      "content_sha256": "521c19a42d2622d6541ecc939a41d9c270db09a531e1e80b08cfce490ec31041",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assignment.json",
+      "assignment_sha256": "fb64aee5d6e8a160c2bf009a291fdb85e83259524df960f92554acd234090d57",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-SPEAK-INTRO-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "8ed912ed4ff4a9b5838b981372c311fb5f1a3b21eb81ced29ed80b3cece5a102"
+    },
+    {
+      "asset_id": "a-000507-writing-001",
+      "revision": 1,
+      "content_sha256": "d31c0fb3dd85437cbacbe8dfc811dbfd131344f58d11c0ecab7534b14b7c5c59",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "005aace87b23e3417de6cf87d0a3da8b752284a078cf783717dfd0375a8de819",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "a79e32c1d513add05d054be6a10983aed82c46185fb2cfc2e70883c023b199a9"
+    },
+    {
+      "asset_id": "a-000507-writing-002",
+      "revision": 1,
+      "content_sha256": "ddcdf92a242511f39534d7b5f12e22e23abe8ec2de47802f838b61c977fa2450",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "005aace87b23e3417de6cf87d0a3da8b752284a078cf783717dfd0375a8de819",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "a79e32c1d513add05d054be6a10983aed82c46185fb2cfc2e70883c023b199a9"
+    },
+    {
+      "asset_id": "a-000507-writing-002",
+      "revision": 2,
+      "content_sha256": "366e955f6cba5c040126134db6cf3123276ed6086f08917c8d97cf111132599e",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "2c3c37f34341a642bec1b1285c7dd5214e2d441f6610882fcc03c0503b83f628",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W2-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "db83d13f82835d3517a2678f4562e76ac061461b086a26f0cdff83b6bc2969e9"
+    },
+    {
+      "asset_id": "a-000507-writing-003",
+      "revision": 1,
+      "content_sha256": "4725b1c5ef95b66b648eb909f075dd7305e8ee646e5c7d8205c1c63ccdca3256",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "005aace87b23e3417de6cf87d0a3da8b752284a078cf783717dfd0375a8de819",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "a79e32c1d513add05d054be6a10983aed82c46185fb2cfc2e70883c023b199a9"
+    },
+    {
+      "asset_id": "a-000507-writing-004",
+      "revision": 1,
+      "content_sha256": "5c08c25a2271d7874f161d547f6238e03e8d46dfa5eeb5f83eb3720099382c8e",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "406cd62130563af3ac603904f7cc72f78917b82c9e575ef30f3c4d0d38050d7c",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "73674edf0226cfcb4501de5b84be433456c024878e2813253b1954563871e330"
+    },
+    {
+      "asset_id": "a-000507-writing-004",
+      "revision": 2,
+      "content_sha256": "3c09e6fdbde82e1684be182f0169dbcdecf59613f168e83ef875e8879dc107d9",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "a2951dc22d291d8b62e794ebeec9153b44aa3850172b29a5924e32a823c939f0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "e6d3f6b854aab13ee4a76103f5b4bef3cfb2f196a98da684650ba4cd28cc98e4"
+    },
+    {
+      "asset_id": "a-000507-writing-005",
+      "revision": 1,
+      "content_sha256": "16ae98480d42b0f196b21841a671929c84cbbb5e096aa1f1790d3b62d5c8bcaa",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "406cd62130563af3ac603904f7cc72f78917b82c9e575ef30f3c4d0d38050d7c",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "73674edf0226cfcb4501de5b84be433456c024878e2813253b1954563871e330"
+    },
+    {
+      "asset_id": "a-000507-writing-006",
+      "revision": 1,
+      "content_sha256": "81827b49e80cbc35f807394c9446df2350e558af24ec67b7cc05996259c7b845",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assignment.json",
+      "assignment_sha256": "406cd62130563af3ac603904f7cc72f78917b82c9e575ef30f3c4d0d38050d7c",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000406-WRITING-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "73674edf0226cfcb4501de5b84be433456c024878e2813253b1954563871e330"
+    },
+    {
+      "asset_id": "a-000507-writing-006",
+      "revision": 2,
+      "content_sha256": "adf2dec1c548bfbba2429d8de71054615d1b269cffaf2c1e5164e30a907d4910",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assignment.json",
+      "assignment_sha256": "a2951dc22d291d8b62e794ebeec9153b44aa3850172b29a5924e32a823c939f0",
+      "source_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REPAIR-507-W4-W6-R1-5dbb0394/assembled/assets.jsonl",
+      "source_sha256": "e6d3f6b854aab13ee4a76103f5b4bef3cfb2f196a98da684650ba4cd28cc98e4"
+    }
+  ],
+  "lexical_provenance": [
+    {
+      "review_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-CONTROL-MAN-5dbb0394/review.json",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/assignment.json",
+      "assignment_sha256": "12391c3fcfbda2f015d5a543d4f07dcf0483219ed39979fef2a593b014dc1e2a"
+    },
+    {
+      "review_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/review.json",
+      "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/assignment.json",
+      "assignment_sha256": "3c23de3a62aa5c57fad916166c4c6b21111bd256c848ba456e331ea8488f7f83"
+    }
+  ],
+  "quantities": [
+    {
+      "entry_id": "e000506",
+      "sense_id": "s000385",
+      "type": "listening",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000506",
+      "sense_id": "s000385",
+      "type": "reading",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000506",
+      "sense_id": "s000385",
+      "type": "speaking",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000506",
+      "sense_id": "s000385",
+      "type": "writing",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000506",
+      "sense_id": "s000385",
+      "type": "introduction",
+      "required": 1,
+      "authored": 1,
+      "mechanically_valid": 1,
+      "model_reviewed": 1,
+      "accepted_draft": 1,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000405",
+      "type": "listening",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000405",
+      "type": "reading",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000405",
+      "type": "speaking",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000405",
+      "type": "writing",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000405",
+      "type": "introduction",
+      "required": 1,
+      "authored": 1,
+      "mechanically_valid": 1,
+      "model_reviewed": 1,
+      "accepted_draft": 1,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000406",
+      "type": "listening",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000406",
+      "type": "reading",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000406",
+      "type": "speaking",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000406",
+      "type": "writing",
+      "required": 3,
+      "authored": 3,
+      "mechanically_valid": 3,
+      "model_reviewed": 3,
+      "accepted_draft": 3,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000406",
+      "type": "introduction",
+      "required": 1,
+      "authored": 1,
+      "mechanically_valid": 1,
+      "model_reviewed": 1,
+      "accepted_draft": 1,
+      "remaining": 0
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000407",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000407",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000407",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000407",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000507",
+      "sense_id": "s000407",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    },
+    {
+      "entry_id": "e000508",
+      "sense_id": "s000425",
+      "type": "listening",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000508",
+      "sense_id": "s000425",
+      "type": "reading",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000508",
+      "sense_id": "s000425",
+      "type": "speaking",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000508",
+      "sense_id": "s000425",
+      "type": "writing",
+      "required": 3,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 3
+    },
+    {
+      "entry_id": "e000508",
+      "sense_id": "s000425",
+      "type": "introduction",
+      "required": 1,
+      "authored": 0,
+      "mechanically_valid": 0,
+      "model_reviewed": 0,
+      "accepted_draft": 0,
+      "remaining": 1
+    }
+  ],
+  "blocked": [
+    {
+      "id": "e000508",
+      "severity": "blocking",
+      "finding": "The pinned source supports man/men nan2 ren2 only. The possible contemporary husband sense and nan2 ren5 distribution remain essential unresolved inventory candidates; no evidence of nonexistence or rarity is claimed.",
+      "next_action": "Integration owner supplies centrally versioned permitted evidence; independently research/review the husband/reading candidate without editing shared sources locally. Continue adult-man objective meanwhile."
+    },
+    {
+      "id": "e000509",
+      "severity": "blocking",
+      "finding": "结束 has an unresearched and unfinalized whole-entry inventory. This blocks claiming entry/assignment completeness; it is paused at the user's request, not an unavailable source or execution dependency. No taught-sense count or quota is invented.",
+      "next_action": "After explicit resumption, complete the remaining frozen first-cohort objectives, then research this entry using its central reserved IDs, independently review/freeze all supported common senses and patterns, and author the resulting full initial scope."
+    },
+    {
+      "id": "e000510",
+      "severity": "blocking",
+      "finding": "非 has an unresearched and unfinalized whole-entry inventory. This blocks claiming entry/assignment completeness; it is paused at the user's request, not an unavailable source or execution dependency. No taught-sense count or quota is invented.",
+      "next_action": "After explicit resumption, complete the remaining frozen first-cohort objectives, then research this entry using its central reserved IDs, independently review/freeze all supported common senses and patterns, and author the resulting full initial scope."
+    }
+  ],
+  "remaining": [
+    "Execution stops after the current noun-sense round at the user's explicit request. This is an incomplete assignment checkpoint, not a claim that the five-entry scope is finished.",
+    "Known frozen initial scope: 65 assets. The final quantities table records exact accepted and missing counts. Root adjective/noun and control objectives are covered by this checkpoint; emphatic-adverb s000407 and adult-man s000425 each still require 3 listening,3 reading,3 speaking,3 writing,1 introduction (26 total).",
+    "e000507: s000407 p000803/p000804 remains unproduced. V2-AUTH-507-000407-RECEPTIVE-5dbb0394 was prepared but never dispatched (attempts0, lease not_started). No outputs or review are claimed for it.",
+    "e000508: adult-man s000425/p000841/p000842 remains unproduced; possible husband sense/neutral-tone distribution also remains blocked on centrally versioned evidence. Whole-entry inventory is not finalized.",
+    "e000509 结束 and e000510 非 remain lexically unresearched/unreviewed; no supported sense count or final quota is inferred. Research with their existing central reservations, independently review, freeze, then author all selected objectives.",
+    "No replacement receptive assets beyond initial3 per modality are produced. Full reserve, human approval, application adaptation, audio and publication remain separate later gates."
+  ],
+  "restart": [
+    "Only after a new explicit request to resume: inspect current-state.json, ledger.jsonl, allocations-v2.json, STOP-HANDOFF-007.md and the final delivery. No worker remains running.",
+    "Read current remote ownership with /tmp/mandarin-506-venv/bin/python /workspace/mandarin-release-v2-506/content/production/parallel/claims.py --repo /workspace/mandarin-release-v2-506 snapshot. Preserve run/token/initial claim; never take over another owner.",
+    "For this same active delivered owner, run the exact delivered-to-working CAS sequence documented in V2-COORD-5dbb0394/STOP-HANDOFF-007.md. It takes a fresh snapshot and verifies owner/scope before clearing the delivered hash. If ownership differs or is released/integrated, stop and follow the release recovery/migration procedure.",
+    "Validate the checkpoint with /tmp/mandarin-506-venv/bin/python /workspace/mandarin-release-v2-506/content/production/parallel/delivery.py /workspace/mandarin-e000506-e000510/content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/package-v2-007 --repo /workspace/mandarin-release-v2-506. Use this exact detached release, not a moving branch.",
+    "Next unblocked prepared job is V2-AUTH-507-000407-RECEPTIVE-5dbb0394 with assignment SHA256 3c537ccc7ca1bd8feabdf777bb38c66d76fa981229e57dfda32a606a9789f80c; dispatch one fresh gpt-6.1-sol/high author, fork_turns none, and later a different fresh high reviewer. Complete s000407 then s000425 before opening later authoring."
+  ],
+  "sense_inventory": [
+    {
+      "entry_id": "e000506",
+      "supported_sense_ids": [
+        "s000385"
+      ],
+      "taught_sense_ids": [
+        "s000385"
+      ],
+      "deferred_senses": [],
+      "finalized": true,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/evidence.json",
+          "sha256": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-CONTROL-MAN-5dbb0394/review.json",
+          "sha256": "5c5656591dd961512c6923b3c065196fd9e72a21aa226347b36171950fc0e7a9"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000507",
+      "supported_sense_ids": [
+        "s000405",
+        "s000406",
+        "s000407"
+      ],
+      "taught_sense_ids": [
+        "s000405",
+        "s000406",
+        "s000407"
+      ],
+      "deferred_senses": [],
+      "finalized": true,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-ROOT-5dbb0394/evidence.json",
+          "sha256": "d499853488b1c4faf2e01ea0bfe1481914111d68566119a9581c02e7a50d97f1"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-ROOT-5dbb0394/review.json",
+          "sha256": "f230970f29ff7ca5df9917460718ac107ed958d3c40d648627468d54e129c8e0"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000508",
+      "supported_sense_ids": [
+        "s000425"
+      ],
+      "taught_sense_ids": [
+        "s000425"
+      ],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-LEX-CONTROL-MAN-5dbb0394/evidence.json",
+          "sha256": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e"
+        }
+      ],
+      "review_evidence": [
+        {
+          "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-LEX-CONTROL-MAN-5dbb0394/review.json",
+          "sha256": "5c5656591dd961512c6923b3c065196fd9e72a21aa226347b36171950fc0e7a9"
+        }
+      ]
+    },
+    {
+      "entry_id": "e000509",
+      "supported_sense_ids": [],
+      "taught_sense_ids": [],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/production/parallel/inputs/range-e000506-e000510.json",
+          "sha256": "5bafd33b00cdf0e031792ac54bf8005b47f2e6ebebbb300191f6c09047f39b9b"
+        }
+      ],
+      "review_evidence": []
+    },
+    {
+      "entry_id": "e000510",
+      "supported_sense_ids": [],
+      "taught_sense_ids": [],
+      "deferred_senses": [],
+      "finalized": false,
+      "source_evidence": [
+        {
+          "path": "content/production/parallel/inputs/range-e000506-e000510.json",
+          "sha256": "5bafd33b00cdf0e031792ac54bf8005b47f2e6ebebbb300191f6c09047f39b9b"
+        }
+      ],
+      "review_evidence": []
+    }
+  ],
+  "family_readiness": {
+    "initial_primary": {
+      "structurally_ready": false,
+      "ready": false
+    },
+    "full_reserve": {
+      "structurally_ready": false,
+      "ready": false
+    }
+  },
+  "progress": {
+    "required": 65,
+    "authored": 39,
+    "mechanically_valid": 39,
+    "model_reviewed": 39,
+    "accepted_draft": 39,
+    "initial_primary_ready": false,
+    "full_reserve_ready": false
+  }
+}

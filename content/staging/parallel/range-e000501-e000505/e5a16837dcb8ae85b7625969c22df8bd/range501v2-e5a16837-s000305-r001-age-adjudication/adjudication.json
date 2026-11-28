@@ -1,0 +1,91 @@
+{
+  "job_id": "range501v2-e5a16837-s000305-r001-age-adjudication",
+  "created_at": "2026-11-05T07:31:13.191713+00:00",
+  "attribution": {
+    "worker_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-r001-age-adjudication",
+    "runtime_agent": "/root/v2_adjudicate305_r001",
+    "role": "editorial_contextual_gloss_adjudication_and_repair",
+    "requested_model": "gpt-6-astra",
+    "requested_reasoning_effort": "high",
+    "actual_model": null,
+    "actual_model_note": "The actual runtime model identifier is not exposed; requested assignment metadata is not a runtime attestation."
+  },
+  "asset_id": "a-000502-reading-001",
+  "input_revision": 2,
+  "output_revision": 3,
+  "role_boundary": "New semantic repair author; this finding and repair are not independent review, acceptance, human approval, or publication approval.",
+  "finding_id": "s000305-fresh-r001-resident-tenure-gloss",
+  "adjudication": "supported_contextual_gloss_finding_repaired_pending_independent_recheck",
+  "independent_review": {
+    "path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-receptive-duration-fresh-review/review-v2.json",
+    "sha256": "ce311ac58aab24dbe782a1bef9edefa0bc7ff50e3e56d83134963d7ee253fee6",
+    "reviewer_identity": "e5a16837dcb8ae85b7625969c22df8bd-range501v2-e5a16837-s000305-receptive-duration-fresh-review",
+    "runtime_agent": "/root/v2_review305_blindfresh",
+    "finding": {
+      "id": "s000305-fresh-r001-resident-tenure-gloss",
+      "severity": "major",
+      "field": "payload.author_support_glosses[surface=老住户].gloss; tokens[surface=老住户].gloss; glossed_exceptions[surface=老住户].gloss; corresponding field_annotations for q1 options A/B and q1 explanation",
+      "reason": "The selected contextual gloss says \"longtime resident; an older resident here\". 老住户 identifies a longstanding resident in this passage. The passage does not establish chronological age. The additional older-resident assertion teaches an unsupported contextual meaning and is not equivalent to the correctly translated longtime resident in the bilingual options. The question key remains unambiguous.",
+      "proposed_repair": "Select \"longtime resident\" for every 老住户 glossary/token/exception occurrence in this asset. Preserve the Chinese text, questions and key; regenerate derived annotations and exact content hash, then obtain a targeted independent recheck. No age inference is needed for the learning-from-source interpretation."
+    }
+  },
+  "evidence": {
+    "passage": "我在河边的老街做志愿者。每个周日早上，我跟这里的一位老住户学本地历史。我们在他的院子里见面。我带一张旧地图，他带以前的照片。今天下雨，见面的地方改成了街口的茶馆。",
+    "exact_clause": "我跟这里的一位老住户学本地历史。",
+    "existing_option_A_en": "They teach local history to the longtime resident.",
+    "existing_option_B_en": "They learn local history from the longtime resident.",
+    "frozen_source": {
+      "source_id": "cedict-20261103",
+      "line_number_1_based": 31739,
+      "line_text": "學 学 [xue2] /to learn/to study/to imitate/science/-ology/",
+      "line_sha256_utf8_without_newline": "1ecd7b1b8a8033a1ce42190698482eda31bf5220faa983cc5f6b32e204101a86",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f"
+    },
+    "source_line_hash_verified": true,
+    "raw_dictionary_artifact_revalidated": false
+  },
+  "analysis": {
+    "claim_type": "editorial_contextual_analysis",
+    "residence_tenure": "Here 老 modifies 住户 to identify a longstanding resident. Long residence is consistent with being a local-history information source.",
+    "age": "Neither 老住户 in this context nor the map, old photographs, courtyard, weekly meetings, or local-history learning establishes chronological age. An older resident is possible, but is not entailed and must not be asserted by the selected contextual gloss.",
+    "source_supports_age": false,
+    "retrieved_fact_boundary": "The frozen CC-CEDICT row explicitly supplies learn/study for 学. It supplies no fact about the fictional resident and no quoted 老住户 example. The corrected contextual gloss is editorial interpretation of the actual passage, not a retrieved dictionary quotation.",
+    "family_metadata_boundary": "The historical family plan and payload.family_description use older resident as authoring intent. They are preserved exactly under this repair scope; they are not learner passage evidence and cannot license the additional selected glossary meaning.",
+    "target_relation": "学本地历史 and 跟这里的一位老住户学 preserve p000601 and p000603: learning local history from a person. That relation needs no age inference; q1 remains B.",
+    "mechanical_clearance": "The pinned prior mechanical preflight passed structural checks and explicitly disclaimed semantic correctness and English/Chinese equivalence. Correct offsets, available glosses, and valid question structure do not establish that an added age meaning is entailed.",
+    "shared_tool_defect": {
+      "established": false,
+      "assessment": "No actual shared-tool defect is established. The unsupported addition already exists in the author_support_glosses input and is faithfully repeated in selected derived tokens/exceptions, each marked pending/context review. This is a local editorial gloss correction; no shared-tool edit is justified."
+    }
+  },
+  "repair": {
+    "field": "payload.author_support_glosses[surface=老住户].gloss",
+    "before": "longtime resident; an older resident here",
+    "after": "longtime resident",
+    "removed_derived_top_level_fields": [
+      "tokens",
+      "glossed_exceptions",
+      "field_annotations",
+      "supporting_entry_ids",
+      "required_known_vocabulary",
+      "frequency_support_exceptions",
+      "difficulty"
+    ],
+    "removed_derived_question_fields": [
+      "evidence_span"
+    ],
+    "preserved": "Every other semantic field, all learner strings, questions, options, keys, explanations, evidence quotes, scenario, pattern IDs, family data, support visibility, grammar support and three prior annotation overrides.",
+    "required_regenerated_occurrences": [
+      "text",
+      "payload.questions[0].options[0].text.zh",
+      "payload.questions[0].options[1].text.zh",
+      "payload.questions[0].explanation.zh"
+    ],
+    "historical_source_and_review_files_unchanged": true
+  },
+  "approval": {
+    "independent_review": "pending",
+    "human_approved": false,
+    "publication_approved": false
+  }
+}

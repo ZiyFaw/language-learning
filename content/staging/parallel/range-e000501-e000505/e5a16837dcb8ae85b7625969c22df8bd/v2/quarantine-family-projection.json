@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-11-05T08:12:12.416636+00:00",
+  "original_family_file": "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/v2/family-links.json",
+  "original_sha256": "4809a8c5ac7d0da4e8dac04d88930f6b8a3a6197abd63e63d699c505d0e699dd",
+  "quarantined_asset_ids": [
+    "a-000502-speaking-001",
+    "a-000502-speaking-002",
+    "a-000502-speaking-003",
+    "a-000502-writing-002",
+    "a-000502-writing-003"
+  ],
+  "retained_projected_edge": {
+    "id": "range501v2-e5a16837-family-edge-004",
+    "equivalence_id": "f-000502-speaking-100",
+    "asset_ids": [
+      "a-000502-writing-001",
+      "a-000502-introduction-001"
+    ],
+    "relationship": "transitive_conservative_exposure_exclusion",
+    "reason": "Deterministic projection of existing reviewed equivalence group f-000502-speaking-100 after speaking-001 is quarantined. Original edges 001 and 002 connect writing-001 and introduction-001 through speaking-001. Preserve this transitive exposure exclusion; no new direct story similarity is asserted and no new semantic review is claimed.",
+    "evidence": [
+      {
+        "path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-writing-intro-family-review/review.json",
+        "sha256": "5156f684cce3da86fd6655ecac9af3aca15ee93c70990c95591fce5f6daf8cbf",
+        "review_id": "range501v2-e5a16837-s000305-writing-intro-family-review",
+        "finding_id": "family-finding-305-01"
+      },
+      {
+        "path": "content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/range501v2-e5a16837-s000305-writing-intro-family-review/review.json",
+        "sha256": "5156f684cce3da86fd6655ecac9af3aca15ee93c70990c95591fce5f6daf8cbf",
+        "review_id": "range501v2-e5a16837-s000305-writing-intro-family-review",
+        "finding_id": "family-finding-305-02"
+      }
+    ],
+    "review_status": "model_identified_requires_human_adjudication"
+  },
+  "method": "Exact connected-component projection, no new independent semantic finding. Do not drop an existing transitive exposure relationship just because the middle asset is withheld.",
+  "superseded_package": "/workspace/mandarin-e000501-e000505/content/staging/parallel/range-e000501-e000505/e5a16837dcb8ae85b7625969c22df8bd/delivery-v2-user-stop-s000305-quarantine",
+  "supersession_reason": "That package passed structural delivery validation but omitted the existing indirect intro-to-writing exposure link when filtering quarantined endpoints. It is not final delivery."
+}

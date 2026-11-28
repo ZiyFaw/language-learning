@@ -1,0 +1,149 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-010",
+  "phase": "A_blind_solve",
+  "worker_identity": "/root/review_auth_e000012_reading_010",
+  "blind_input_path": "staging/REVIEW-AUTH-e000012-reading-010/inputs.json",
+  "blind_input_sha256": "e0c3070c50c059126bda314ecd26abb9f1d850340e9f8ada3fde6436205d33ce",
+  "independence": {
+    "sources_read": [
+      "production/jobs/REVIEW-AUTH-e000012-reading-010.json",
+      "staging/REVIEW-AUTH-e000012-reading-010/inputs.json"
+    ],
+    "author_assets_keys_explanations_and_heldout_material_read": false,
+    "approval_claim": false
+  },
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-010",
+      "input_revision": 1,
+      "input_content_sha256": "997cd91bbe56db5d724888833baf524a677a8f94cbfd1256f8ead2d3e8a97af1",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The initially immersed candidates are Xiaozhou, Xiaolin, and a cage holding two ducks. 两个人 identifies the two human candidates as rescued; 小船还在水里 preserves the boat's water location. B is the best available option. A substitutes the ducks for people; C contradicts the boat clause.",
+          "confidence": "high_best_option_with_wording_caveat",
+          "target_dependence": "Substantive: 人 distinguishes the people from the ducks. Both A and B retain the correct boat location, so the second clause alone does not choose B."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "雨衣都湿了 directly states that all the raincoats are wet, explaining the plan to dry them.",
+          "confidence": "high",
+          "target_dependence": "None: answers a supporting detail without using 人."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "她查完记录，再发到群里 states that Xiaoqiu sends the log to the group after checking it.",
+          "confidence": "high",
+          "target_dependence": "None: answers the closing action without using 人."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A010-01",
+          "severity": "minor",
+          "affected_ids": ["a-000012-reading-010:q1"],
+          "category": "ambiguity_precision",
+          "evidence": "The stem asks what is explicitly reported. The passage says 救生队救上来了两个人, whereas every human-rescue option describes 已经上岸 / are ashore.",
+          "reasoning": "救上来 reports bringing people up out of the water; it can also describe rescue onto a vessel or platform. Ashore is a plausible contextual inference, but the destination is not literally specified. This does not produce an equally good distractor, but makes the 'explicitly' wording stronger than the passage supports.",
+          "next_action": "Prefer options saying the two people were rescued out of the water, or explicitly state 救上岸 in the passage."
+        },
+        {
+          "id": "A010-02",
+          "severity": "minor",
+          "affected_ids": ["a-000012-reading-010:q3"],
+          "category": "distractor_quality",
+          "evidence": "The two incorrect actions are putting the log back in the duck cage and sticking it onto the boat.",
+          "reasoning": "Both distractors reuse passage nouns but are contextually weak. A learner could favor the group-chat action from ordinary plausibility even without fully parsing the sentence.",
+          "next_action": "If stronger detail discrimination is required, use plausible alternative log-handling actions."
+        }
+      ],
+      "naturalness_and_equivalence": "Passage and prompts are generally natural. English and Chinese choices correspond; both versions share the ashore inference. The boat is introduced only when its status is reported, which is intelligible. No additional substantive bilingual mismatch observed."
+    },
+    {
+      "asset_id": "a-000012-reading-011",
+      "input_revision": 1,
+      "input_content_sha256": "79010a7b5cf37c6ea329330475ed958a505bf775df16b008f1ee00f7a95504f0",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "The available recordings are Xiaoye, a cat, and flowing water. Selecting 人的声音 identifies Xiaoye as the human recording; 以前用的是流水声 explicitly identifies the prior water recording. C preserves both facts.",
+          "confidence": "high",
+          "target_dependence": "Substantive: after matching the former water recording, A and C remain, and 人 differentiates Xiaoye from the cat."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "明早六点会响 states six o'clock tomorrow morning.",
+          "confidence": "high",
+          "target_dependence": "None: a directly stated time detail."
+        },
+        {
+          "question_id": "q3",
+          "answer": "B",
+          "reasoning": "音量别调高，那时隔壁还在睡觉 directly links keeping the volume low with the next-door occupant still sleeping at that time.",
+          "confidence": "high",
+          "target_dependence": "None: a supporting causal detail."
+        }
+      ],
+      "concerns": [],
+      "naturalness_and_equivalence": "The note is understandable and natural enough for a programmable alarm. Xiaoye's recording naturally means a recording of Xiaoye's voice in this sound-source list. English water recording is slightly less specific than Chinese 流水的录音 (flowing-water recording), but no answer changes. The singular English someone next door reasonably makes explicit the human occupant implicit in 隔壁还在睡觉. No meaningful ambiguity or bilingual answer divergence observed."
+    },
+    {
+      "asset_id": "a-000012-reading-012",
+      "input_revision": 1,
+      "input_content_sha256": "05c7c88b95db326420f5dfdb517b268ff45893f5452694c8deb5088b982f56b0",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "Among the two photo subjects, Xiaodong is the person and the kitten is not. 蛋糕上只画人 selects Xiaodong; 底色用黄色，别用蓝色 selects yellow. Only C satisfies both instructions.",
+          "confidence": "high",
+          "target_dependence": "Substantive: the yellow-background instruction leaves B and C; 人 is needed to choose the human photo subject."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "盒子请先放在店里，不要送到家里 explicitly asks that the box remain in the shop before collection.",
+          "confidence": "high",
+          "target_dependence": "None: a location detail."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "边上写“生日快乐” directly gives the requested inscription, Happy birthday.",
+          "confidence": "high",
+          "target_dependence": "None: a quoted inscription detail."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A012-01",
+          "severity": "minor",
+          "affected_ids": ["a-000012-reading-012:q2"],
+          "category": "distractor_specificity",
+          "evidence": "C says 桌子下面 / Under the table, whereas the text requests 店里 / In the shop.",
+          "reasoning": "Under a table could physically be inside the shop, so it is unsupported rather than contradicted. B is still uniquely text-supported and the correct best answer.",
+          "next_action": "No blocking change needed; an alternative location outside the shop would make the contrast explicit if desired."
+        }
+      ],
+      "naturalness_and_equivalence": "The message is natural overall. 一张是小冬 / 一张是小猫 uses ordinary photo-subject ellipsis. English around the edge is a slightly more specific interpretation of 边上 but fits a cake inscription and does not affect the answer. English kitten is a reasonable reading of 小猫, which can also mean little cat. No material bilingual mismatch observed."
+    }
+  ],
+  "phase_A_summary": {
+    "asset_count": 3,
+    "question_count": 9,
+    "answers_in_asset_order": ["BCA", "CAB", "CBA"],
+    "equally_supported_alternative_answers": [],
+    "target_dependent_questions": [
+      "a-000012-reading-010:q1",
+      "a-000012-reading-011:q1",
+      "a-000012-reading-012:q1"
+    ],
+    "support_detail_questions": 6,
+    "limitation": "Only passage, instructions, scenario, questions and options were reviewed. Pre-answer scaffolds, authored keys, explanations and exact target annotations were unavailable and have not been assessed."
+  }
+}

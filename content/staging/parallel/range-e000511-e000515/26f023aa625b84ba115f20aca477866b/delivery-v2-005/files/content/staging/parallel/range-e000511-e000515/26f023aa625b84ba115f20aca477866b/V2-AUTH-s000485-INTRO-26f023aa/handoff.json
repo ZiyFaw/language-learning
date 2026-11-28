@@ -1,0 +1,130 @@
+{
+  "job_id": "V2-AUTH-s000485-INTRO-26f023aa",
+  "worker_identity": "v2-auth-s000485-intro-26f023aa-gpt-6.1-sol",
+  "worker_model": "gpt-6.1-sol",
+  "assignment_sha256": "524fd8d2ca22fdccbea1fe1c890cbe76678e0713b75070e28cf4d8574db46b7e",
+  "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "input_hashes": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000485.json": "fe879730877dae9150aa9e5bc91ec5e67c2e42607acd4f701ea47c92dc8244c5",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000485.json": "6e52db2f641fba88255242fa7ee207f8d80ffe6d3496d14942d279b91bf2386b",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/inputs.json": "bd97c231571359781542adf7ffe6d0db865bc8021d65d394f1bcffee4a0f6c03",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000485-INTRO-26f023aa/development-examples.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4"
+  },
+  "produced_asset_ids": [
+    "a-000511-introduction-001"
+  ],
+  "produced_family_ids": [
+    "f-000511-introduction-001"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54510,
+      "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+      "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 24721,
+      "line_text": "圖書 图书 [tu2 shu1] /books (in a library or bookstore)/CL:本[ben3],冊|册[ce4],部[bu4]/",
+      "line_sha256_utf8_without_newline": "ffd520cad8fe77892e4c3807cf3c27fcb59e56c8b156917d72daa0ea37340d9d"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 50895,
+      "line_text": "教科書 教科书 [jiao4 ke1 shu1] /textbook/CL:本[ben3]/",
+      "line_sha256_utf8_without_newline": "261889064298abac7eaeaaf185167f00e29d5819d3cda6eb4b3df9a76c21144a"
+    }
+  ],
+  "output_sha256s": {
+    "assets.jsonl": "adbd76a59d8209df892f43e817078618a4e1f01de7ba6b1d5c3e805e0ae209d0"
+  },
+  "scenario_summaries": [
+    {
+      "asset_id": "a-000511-introduction-001",
+      "family_id": "f-000511-introduction-001",
+      "summary": "A speaker identifies a book as their own and states that they read books. No decision, problem, gift, library, repair, moving, or skill-learning plot.",
+      "scenario_plan_deviation": null,
+      "relationship_to_other_families": "No translation or adaptation claimed. Matches reserved introduction exclusion; independent cross-modal overlap review remains coordinator-owned."
+    }
+  ],
+  "pattern_realization": {
+    "p000961": "我的书 supplies possessive modifier; 我看书 supplies object use.",
+    "p000963": "看书 in the literal everyday reading example, taught as a whole expression.",
+    "p000962": "Not claimed; no counting example or classifier selection task."
+  },
+  "checks": [
+    {
+      "check": "Assignment SHA-256 equals parent pin",
+      "result": "passed"
+    },
+    {
+      "check": "All 12 envelope input SHA-256 pins match",
+      "result": "passed"
+    },
+    {
+      "check": "Immutable release HEAD matches frozen release",
+      "result": "passed"
+    },
+    {
+      "check": "Exactly allocated asset and family only",
+      "result": "passed"
+    },
+    {
+      "check": "Semantic schema projection passes, coordinator-derived required fields omitted",
+      "result": "passed"
+    },
+    {
+      "check": "Canonical text equals example Chinese and includes target",
+      "result": "passed"
+    },
+    {
+      "check": "Instruction and example bilingual strings present",
+      "result": "passed"
+    },
+    {
+      "check": "Claims restricted to realized ownership/object and reading-expression patterns",
+      "result": "passed"
+    },
+    {
+      "check": "No derived annotations/counts or acceptance/audio claims inserted",
+      "result": "passed"
+    },
+    {
+      "check": "Scoped override exact surface: text",
+      "result": "passed"
+    },
+    {
+      "check": "Scoped override exact surface: payload.example.zh",
+      "result": "passed"
+    },
+    {
+      "check": "Context glosses are nonempty and actual Chinese forms occur in semantic material",
+      "result": "passed"
+    },
+    {
+      "check": "python -m json.tool handoff.json and assets digest verification",
+      "result": "passed"
+    }
+  ],
+  "authoring_completed_at": "2026-11-05T05:52:01.259216+00:00",
+  "handoff_at": "2026-11-05T05:52:01.267309+00:00",
+  "unresolved_issues": [],
+  "pending_dependencies": [
+    "Coordinator assembly of deterministic annotations, support links, counts and difficulty metadata; no global validator or annotator was run.",
+    "Fresh independent review of meaning, bilingual equivalence, contextual glosses, segmentation proposals and cross-modal family distinction.",
+    "Citation pronunciation only; contextual realization/prosody unreviewed, audio not produced, human review and publication pending."
+  ],
+  "next_action": "Coordinator assembles this one semantic introduction, applies scoped segmentation proposals only after inspection, runs mechanical checks, and submits it for fresh independent review. Exposure is not mastery; no self-review or acceptance is claimed."
+}

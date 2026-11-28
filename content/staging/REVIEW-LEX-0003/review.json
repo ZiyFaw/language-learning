@@ -1,0 +1,595 @@
+{
+  "job_id": "REVIEW-LEX-0003",
+  "author_job": "LEX-0003",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "review_kind": "independent_lexical_review",
+  "reviewer_identity": "/root/review_lex_0003",
+  "overall_decision": "partial_frozen_for_draft",
+  "required_changes_to_approved_scope": [],
+  "summary": "Freeze the two bounded de objectives s000016/s000017 and patterns p000029–p000033 for draft. Preserve s000018/p000034 as grammar-blocked, s000019–s000021 as deferred source-supported candidates with authoring blocked, and pr000015/pr000016 as restricted nondefault pronunciation candidates. No complete inventory, measured sense commonness, independent-word status of bound forms, or publication approval is asserted.",
+  "procedural_independence": {
+    "reviewed_other_worker_outputs": true,
+    "author_conversation": false,
+    "additional_agents": false,
+    "held_out_material_read": false,
+    "canonical_edits": false,
+    "external_writes": false,
+    "blind_receptive_solve": "not_applicable_lexical_review",
+    "human_approval_claimed": false,
+    "human_review": "pending",
+    "model_review": "completed_independent_review",
+    "approval_scope": "bounded_source_supported_lexical_draft_only"
+  },
+  "reviewed_output_hashes": {
+    "staging/LEX-0003/lexicon.jsonl": "11cbc9a602c2fea2670c4c181f63c6669c9db76b805ed2cbf2fa65b76e482943",
+    "staging/LEX-0003/senses.jsonl": "422ab8eaad441a3549c0e93eaca82c02aebe2b89136980b8ac666ec009021109",
+    "staging/LEX-0003/patterns.jsonl": "cdd182ab14329f2e2b1ac753acfc9ae19574104daded7c7698ff750f6ce480cd",
+    "staging/LEX-0003/pronunciations.jsonl": "adf18fc1a17ca7271270b187d5605c2fa175fe8914f71430a361eafcfadedfe3",
+    "staging/LEX-0003/freeze-proposal.json": "08f4126fca5f12d84fc40de48560398b314a6cf37871624bbc2b02c463d8f363"
+  },
+  "pinned_input_verification": [
+    {
+      "path": "manifests/sources.json",
+      "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matches": true
+    },
+    {
+      "path": "schemas/contract.md",
+      "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0003/lexicon.jsonl",
+      "expected_sha256": "11cbc9a602c2fea2670c4c181f63c6669c9db76b805ed2cbf2fa65b76e482943",
+      "actual_sha256": "11cbc9a602c2fea2670c4c181f63c6669c9db76b805ed2cbf2fa65b76e482943",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0003/senses.jsonl",
+      "expected_sha256": "422ab8eaad441a3549c0e93eaca82c02aebe2b89136980b8ac666ec009021109",
+      "actual_sha256": "422ab8eaad441a3549c0e93eaca82c02aebe2b89136980b8ac666ec009021109",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0003/patterns.jsonl",
+      "expected_sha256": "cdd182ab14329f2e2b1ac753acfc9ae19574104daded7c7698ff750f6ce480cd",
+      "actual_sha256": "cdd182ab14329f2e2b1ac753acfc9ae19574104daded7c7698ff750f6ce480cd",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0003/pronunciations.jsonl",
+      "expected_sha256": "adf18fc1a17ca7271270b187d5605c2fa175fe8914f71430a361eafcfadedfe3",
+      "actual_sha256": "adf18fc1a17ca7271270b187d5605c2fa175fe8914f71430a361eafcfadedfe3",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0003/freeze-proposal.json",
+      "expected_sha256": "08f4126fca5f12d84fc40de48560398b314a6cf37871624bbc2b02c463d8f363",
+      "actual_sha256": "08f4126fca5f12d84fc40de48560398b314a6cf37871624bbc2b02c463d8f363",
+      "matches": true
+    },
+    {
+      "path": "staging/REVIEW-LEX-0003/inputs.json",
+      "expected_sha256": "6d90e74024966d0774ffed54c43ab6d7c4116dbc797d4c74c5e55d3b72584c33",
+      "actual_sha256": "6d90e74024966d0774ffed54c43ab6d7c4116dbc797d4c74c5e55d3b72584c33",
+      "matches": true
+    }
+  ],
+  "source_verification": {
+    "artifact_path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "matches_source_manifest": true,
+    "row_hash_method": "SHA-256 of exact UTF-8 row without newline",
+    "rows": [
+      {
+        "source_line": 77212,
+        "line_text": "的 的 [de5] /of; ~'s (possessive particle)/(used after an attribute when it modifies a noun)/(used at the end of a declarative sentence for emphasis)/(used after a noun, verb or adjective to form a nominal expression, as in 皮革的[pi2 ge2 de5] \"one made of leather\" or 跑堂兒的|跑堂儿的[pao3 tang2 r5 de5] \"a waiter (literally, one who runs back and forth in a restaurant)\" or 新的[xin1 de5] \"new one\")/also pr. [di4] or [di5] in poetry and songs/",
+        "row_sha256": "47b3ad43eeef212db2d6896f37bb51b6b64bd5723072f8af96512f98a29b8177",
+        "matches_proposal": true,
+        "review_scope": "primary"
+      },
+      {
+        "source_line": 77213,
+        "line_text": "的 的 [di1] /(bound form) a taxi; a cab (abbr. for 的士[di1 shi4])/",
+        "row_sha256": "fe25801b28c55d2bbca96dd7fa6da4d4531a6e768e3cacac0716f2493ada05e2",
+        "matches_proposal": true,
+        "review_scope": "primary"
+      },
+      {
+        "source_line": 77214,
+        "line_text": "的 的 [di2] /really and truly/",
+        "row_sha256": "d89d4fa03cb0952970c2e31747f92dfdaea6b4a46e9ee12954098543a9d92e97",
+        "matches_proposal": true,
+        "review_scope": "primary"
+      },
+      {
+        "source_line": 77215,
+        "line_text": "的 的 [di4] /(bound form) bull's-eye; target/",
+        "row_sha256": "7a836f53b6d192e45461d11345a28d4262ae07c6a0c329cb42647bf4ed5d2512",
+        "matches_proposal": true,
+        "review_scope": "primary"
+      },
+      {
+        "source_line": 7064,
+        "line_text": "似的 似的 [shi4 de5] /seems as if/rather like/Taiwan pr. [si4 de5]/",
+        "row_sha256": "f1d0415919383bb9935d44dcba8a4f5414006c73ff10b7d8e5a92cd934604bdf",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 44878,
+        "line_text": "打的 打的 [da3 di1] /(coll.) to take a taxi/to go by taxi/",
+        "row_sha256": "4dbbc79d5b6cf99b748769780ab09382ae4a4dcbc1082ced773ac5f80facde3b",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 53468,
+        "line_text": "是的 是的 [shi4 de5] /yes, that's right/variant of 似的[shi4 de5]/",
+        "row_sha256": "370ae9cb3f96777d31b9bb0d1f8243eb8b186bceddd706af5ac51433ff9b82d0",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 55182,
+        "line_text": "有的 有的 [you3 de5] /(there are) some (who are...)/some (exist)/",
+        "row_sha256": "676394b15dd248ae69aaee6592cb48f9206411e3a1937a89f50751278bbf9a44",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 59257,
+        "line_text": "標的 标的 [biao1 di4] /target/aim/objective/what one hopes to gain/",
+        "row_sha256": "aafc43a0d8f2cd0fe33159ca70c8d200af12dab35b35ec000debc413e9ecb81c",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 77217,
+        "line_text": "的士 的士 [di1 shi4] /taxi (loanword)/",
+        "row_sha256": "99589ed0b2c9b97c4c5cf0941e6ecf0c8cc133f19d6549b31e7c184b24f0e10e",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 77222,
+        "line_text": "的確 的确 [di2 que4] /really/indeed/",
+        "row_sha256": "0b09e681f8110d0f72e81924fb8a02b5930cf3b41ae04391afb0de1c2e32bec2",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 77224,
+        "line_text": "的話 的话 [de5 hua4] /if (coming after a conditional clause)/",
+        "row_sha256": "cf465f88778756e6db813de220822b1358f6cabf3d064c3a68bd327e9b1d0a9d",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 77846,
+        "line_text": "目的 目的 [mu4 di4] /purpose; aim; goal; target; objective/",
+        "row_sha256": "c662dede8abf60a452868387c262180369c6ae54699adb88982420da175f7abb",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 78487,
+        "line_text": "真的 真的 [zhen1 de5] /really; truly; indeed/real; true; genuine/(math.) proper/",
+        "row_sha256": "02c0d20070e5f866f39dc9b4cdefd55d2eb6f582cba3fe7fc821c12c35900263",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      }
+    ],
+    "all_embedded_source_evidence_matches_original_rows": true
+  },
+  "entry_decisions": [
+    {
+      "entry_id": "e000005",
+      "decision": "frozen_for_draft",
+      "scope": "partial_bounded_particle_objectives_only",
+      "frozen_sense_ids": [
+        "s000016",
+        "s000017"
+      ],
+      "frozen_pattern_ids": [
+        "p000029",
+        "p000030",
+        "p000031",
+        "p000032",
+        "p000033"
+      ],
+      "frozen_citation_pronunciation_ids": [
+        "pr000011"
+      ],
+      "inventory_completeness": "unresolved",
+      "homograph_identity": "unresolved_preserved_reading_sense_groups",
+      "reason": "Canonical Hans/Hant 的 identity and four dictionary rows are verified. One orthographic entry is an inventory container, not evidence of a single lexeme across de/di1/di2/di4. All source gloss fields have explicit dispositions.",
+      "frequency_review": "Written-token wordfreq rank/value remain aggregate data as stated in the reviewed packet. No reading or sense commonness follows; dictionary order supplies none. No HSK level is inferred.",
+      "supplemental_boundary_review": "All ten cited supplemental rows verified. They are whole lexical headwords, used only to preserve compound/construction boundaries. None is promoted to an extra 的 sense or counted as coverage."
+    }
+  ],
+  "sense_decisions": [
+    {
+      "sense_id": "s000016",
+      "decision": "frozen_for_draft",
+      "disposition": "taught_draft",
+      "pattern_ids": [
+        "p000029",
+        "p000030"
+      ],
+      "evidence": "cedict-20261103:77212 glosses 1–2",
+      "reason": "Possession and general attribution reasonably share one learner relation objective; these are not two meanings solely because of slash separation. The overt following noun separates this teaching scope from nominal-reference s000017.",
+      "constraints": [
+        "Freeze only the overt possessor/attribute + 的 + noun scope.",
+        "No universal adjective rule, omission rule, kinship exception, or complex relative-clause claim is approved.",
+        "Use pr000011 de5 as the citation reading; explicitly scaffold g-possessive-de."
+      ]
+    },
+    {
+      "sense_id": "s000017",
+      "decision": "frozen_for_draft",
+      "disposition": "taught_draft",
+      "pattern_ids": [
+        "p000031",
+        "p000032",
+        "p000033"
+      ],
+      "evidence": "cedict-20261103:77212 gloss 4, including 新的, 皮革的, 跑堂儿的",
+      "reason": "One nominal-reference objective with three base patterns follows the explicit noun/verb/adjective source description. Person/thing reference is evidenced by waiter/new-one/material-one examples. This is a pedagogical distinction from the overt-noun pattern, not a claim resolving all ellipsis/nominalization analyses.",
+      "constraints": [
+        "Require an explicit contextual referent and explicit nominal-expression instruction.",
+        "Noun-base scope remains evidenced material/type interpretation; verbal bases do not automatically denote people or professions.",
+        "No unrestricted productivity, universal head-recovery rule, or extra sense count for the three base classes is approved."
+      ]
+    },
+    {
+      "sense_id": "s000018",
+      "decision": "blocked",
+      "disposition": "blocked_pending_grammar_evidence",
+      "retained_as_source_supported_candidate": true,
+      "pattern_ids": [
+        "p000034"
+      ],
+      "evidence": "cedict-20261103:77212 gloss 3",
+      "reason": "Meaning is evidenced; broad declarative-final construction lacks disambiguated grammar and discourse constraints. Author correctly blocks authoring.",
+      "repair_issue_ids": [
+        "REVIEW-LEX-0003-I01"
+      ]
+    },
+    {
+      "sense_id": "s000019",
+      "decision": "blocked",
+      "disposition": "deferred_source_supported",
+      "retained_as_source_supported_candidate": true,
+      "pattern_ids": [],
+      "evidence": "cedict-20261103:77213; compound boundary rows :44878, :77217",
+      "reason": "Taxi/cab are one bound-form gloss group. Deferred for identity/eligibility; no independent noun objective is approved.",
+      "repair_issue_ids": [
+        "REVIEW-LEX-0003-I02"
+      ]
+    },
+    {
+      "sense_id": "s000020",
+      "decision": "blocked",
+      "disposition": "deferred_source_supported",
+      "retained_as_source_supported_candidate": true,
+      "pattern_ids": [],
+      "evidence": "cedict-20261103:77214; separate 的确 row :77222",
+      "reason": "Really/truly is one retained reading-meaning candidate. Neither free adverb distribution nor boundness is established by this row; deferral preserves that uncertainty.",
+      "repair_issue_ids": [
+        "REVIEW-LEX-0003-I02"
+      ]
+    },
+    {
+      "sense_id": "s000021",
+      "decision": "blocked",
+      "disposition": "deferred_source_supported",
+      "retained_as_source_supported_candidate": true,
+      "pattern_ids": [],
+      "evidence": "cedict-20261103:77215; separate 标的/目的 rows :59257/:77846",
+      "reason": "Bull’s-eye/target are one bound lexical candidate, distinct from poetic particle dì. Whole-compound aim/purpose glosses do not automatically create an abstract single-character sense.",
+      "repair_issue_ids": [
+        "REVIEW-LEX-0003-I02"
+      ]
+    }
+  ],
+  "pattern_decisions": [
+    {
+      "pattern_id": "p000029",
+      "decision": "frozen_for_draft",
+      "scope": "existing_construction_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000030",
+      "decision": "frozen_for_draft",
+      "scope": "existing_construction_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000031",
+      "decision": "frozen_for_draft",
+      "scope": "existing_construction_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000032",
+      "decision": "frozen_for_draft",
+      "scope": "existing_construction_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000033",
+      "decision": "frozen_for_draft",
+      "scope": "existing_construction_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000034",
+      "decision": "blocked",
+      "issue_ids": [
+        "REVIEW-LEX-0003-I01"
+      ]
+    }
+  ],
+  "pronunciation_decisions": [
+    {
+      "pronunciation_id": "pr000011",
+      "decision": "frozen_for_draft",
+      "scope": "de5 citation reading for frozen de objectives; contextual realization remains unresolved"
+    },
+    {
+      "pronunciation_id": "pr000012",
+      "decision": "retained_source_supported_deferred",
+      "scope": "citation reading preserved; not a taught independent-word objective"
+    },
+    {
+      "pronunciation_id": "pr000013",
+      "decision": "retained_source_supported_deferred",
+      "scope": "citation reading preserved; not a taught independent-word objective"
+    },
+    {
+      "pronunciation_id": "pr000014",
+      "decision": "retained_source_supported_deferred",
+      "scope": "citation reading preserved; not a taught independent-word objective"
+    },
+    {
+      "pronunciation_id": "pr000015",
+      "decision": "retained_source_supported_restricted",
+      "scope": "poetry/song candidate only; per-function applicability and contextual audio not frozen"
+    },
+    {
+      "pronunciation_id": "pr000016",
+      "decision": "retained_source_supported_restricted",
+      "scope": "poetry/song candidate only; per-function applicability and contextual audio not frozen"
+    }
+  ],
+  "source_row_dispositions_verified": [
+    {
+      "source_line": 77212,
+      "row_sha256": "47b3ad43eeef212db2d6896f37bb51b6b64bd5723072f8af96512f98a29b8177",
+      "gloss_dispositions": [
+        {
+          "gloss_indices_1_based": [
+            1,
+            2
+          ],
+          "sense_ids": [
+            "s000016"
+          ],
+          "pattern_ids": [
+            "p000029",
+            "p000030"
+          ],
+          "disposition": "grouped_attributive_relation",
+          "reason": "Possession is a specific attributive relation; do not split two slash fields mechanically."
+        },
+        {
+          "gloss_indices_1_based": [
+            3
+          ],
+          "sense_ids": [
+            "s000018"
+          ],
+          "pattern_ids": [
+            "p000034"
+          ],
+          "disposition": "meaning_retained_authoring_blocked",
+          "reason": "Sentence-final emphasis is explicit but exact grammar/pragmatics are insufficient."
+        },
+        {
+          "gloss_indices_1_based": [
+            4
+          ],
+          "sense_ids": [
+            "s000017"
+          ],
+          "pattern_ids": [
+            "p000031",
+            "p000032",
+            "p000033"
+          ],
+          "disposition": "one_nominal_referent_objective_three_base_patterns",
+          "reason": "Noun, verb and adjective bases realize the same nominal-expression function; not three meanings."
+        },
+        {
+          "gloss_indices_1_based": [
+            5
+          ],
+          "pronunciation_ids": [
+            "pr000015",
+            "pr000016"
+          ],
+          "disposition": "restricted_pronunciation_variants_not_senses",
+          "reason": "Both variants belong to the de5 row; di4 is not equated with the target reading."
+        }
+      ]
+    },
+    {
+      "source_line": 77213,
+      "row_sha256": "fe25801b28c55d2bbca96dd7fa6da4d4531a6e768e3cacac0716f2493ada05e2",
+      "gloss_dispositions": [
+        {
+          "gloss_indices_1_based": [
+            1
+          ],
+          "sense_ids": [
+            "s000019"
+          ],
+          "pronunciation_ids": [
+            "pr000012"
+          ],
+          "disposition": "retained_deferred_candidate_not_taught",
+          "reason": "Taxi/cab are gloss alternatives of one explicitly bound form."
+        }
+      ]
+    },
+    {
+      "source_line": 77214,
+      "row_sha256": "d89d4fa03cb0952970c2e31747f92dfdaea6b4a46e9ee12954098543a9d92e97",
+      "gloss_dispositions": [
+        {
+          "gloss_indices_1_based": [
+            1
+          ],
+          "sense_ids": [
+            "s000020"
+          ],
+          "pronunciation_ids": [
+            "pr000013"
+          ],
+          "disposition": "retained_deferred_candidate_not_taught",
+          "reason": "Really and truly form one gloss; standalone distribution remains unresolved."
+        }
+      ]
+    },
+    {
+      "source_line": 77215,
+      "row_sha256": "7a836f53b6d192e45461d11345a28d4262ae07c6a0c329cb42647bf4ed5d2512",
+      "gloss_dispositions": [
+        {
+          "gloss_indices_1_based": [
+            1
+          ],
+          "sense_ids": [
+            "s000021"
+          ],
+          "pronunciation_ids": [
+            "pr000014"
+          ],
+          "disposition": "retained_deferred_candidate_not_taught",
+          "reason": "Bull's-eye and target form one retained bound objective; no abstract expansion is asserted."
+        }
+      ]
+    }
+  ],
+  "reserved_id_disposition": {
+    "unused_ids": {
+      "sense_ids": [
+        "s000022",
+        "s000023",
+        "s000024",
+        "s000025",
+        "s000026",
+        "s000027",
+        "s000028",
+        "s000029",
+        "s000030"
+      ],
+      "pattern_ids": [
+        "p000035",
+        "p000036",
+        "p000037",
+        "p000038",
+        "p000039",
+        "p000040",
+        "p000041",
+        "p000042",
+        "p000043",
+        "p000044",
+        "p000045",
+        "p000046",
+        "p000047",
+        "p000048",
+        "p000049",
+        "p000050",
+        "p000051",
+        "p000052",
+        "p000053",
+        "p000054",
+        "p000055",
+        "p000056",
+        "p000057",
+        "p000058",
+        "p000059",
+        "p000060"
+      ],
+      "pronunciation_ids": [
+        "pr000017"
+      ]
+    },
+    "decision": "remain_unallocated_no_content_or_coverage_credit"
+  },
+  "findings": [
+    {
+      "id": "REVIEW-LEX-0003-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000018",
+        "p000034"
+      ],
+      "blocks_scope": "sentence_final_objective_only",
+      "evidence": "cedict-20261103:77212 gloss 3 says only \"(used at the end of a declarative sentence for emphasis)\"; :53468 is the separate 是的 headword, not a productive 是…的 grammar reference.",
+      "finding": "Retaining this broad meaning is justified. Productive sentence-final exercise authoring is unsupported without contexts that distinguish emphatic final 的, nominal expressions and 是…的 focus. The author already blocks this scope.",
+      "next_action": "Keep s000018/p000034 authoring blocked. Before promotion, attach an inspected grammar reference with exact section and contextual examples, specify discourse restrictions, and document exclusions for nominalized predicates and 是…的 focus."
+    },
+    {
+      "id": "REVIEW-LEX-0003-I02",
+      "severity": "major",
+      "affected_ids": [
+        "s000019",
+        "s000020",
+        "s000021"
+      ],
+      "blocks_scope": "promotion_of_deferred_candidates_only",
+      "evidence": "cedict-20261103:77213 marks di1 taxi/cab bound; :77214 lists di2 really/truly without independent-word distribution; :77215 marks di4 target bound. Separate compound rows :44878, :77217, :77222, :59257 and :77846 verified.",
+      "finding": "These are retained source-supported candidates, deferred for lexical identity and curriculum eligibility. They are not unsupported dictionary meanings. Their blocked authoring status is separate from their deferred curriculum disposition.",
+      "next_action": "Preserve deferred_source_supported and empty pattern inventories. Before teaching, adjudicate each bound-form or compound identity using distributional evidence; do not derive free-standing word objectives or commonness from the compounds or aggregate 的 frequency."
+    },
+    {
+      "id": "REVIEW-LEX-0003-I03",
+      "severity": "major",
+      "affected_ids": [
+        "pr000015",
+        "pr000016"
+      ],
+      "blocks_scope": "restricted_variant_teaching_and_audio_only",
+      "evidence": "cedict-20261103:77212 gloss 5: \"also pr. [di4] or [di5] in poetry and songs\".",
+      "finding": "Both readings are source-supported restricted candidates. Their association with all three de objectives is explicitly provisional; the source does not establish applicability to each function. Lexical target dì pr000014 remains distinct.",
+      "next_action": "Retain restricted_candidate_not_default. Before contextual teaching/audio, cite a poetry/song example and identify the function attested there; do not infer unrestricted interchangeability from sense_ids."
+    },
+    {
+      "id": "REVIEW-LEX-0003-I04",
+      "severity": "minor",
+      "affected_ids": [
+        "p000029",
+        "p000030",
+        "p000031",
+        "p000032",
+        "p000033"
+      ],
+      "blocks_scope": "unsupported_asset_expansion_only",
+      "evidence": "cedict-20261103:77212 supports possession, attribution, and noun/verb/adjective nominal expressions; schemas/contract.md and manifests/foundation.json require explicit scaffold support.",
+      "finding": "The five bounded structural patterns can freeze for draft. Their explicit restrictions prevent claims about arbitrary modifiers, unrestricted nominalization, omission, or assumed prerequisite mastery. Unknown context-specific grammar is an asset-authoring constraint, not a reason to reject these lexical objectives.",
+      "next_action": "When drafting assets, resolve each selected context and referent, supply explicit grammar and vocabulary support, and obtain additional evidence for any expansion beyond the frozen pattern constraints. No human signoff is required for this bounded lexical draft freeze."
+    }
+  ],
+  "freeze_constraints": [
+    "Draft freeze applies only to the exact reviewed hashes and explicit scopes above.",
+    "Keep inventory completeness unresolved and preserve all deferred/blocked candidates and restricted readings.",
+    "No additional commonness, HSK, regional attestation, bound-form independence, or contextual audio claim is approved.",
+    "Asset drafting must resolve context-specific syntax, support and intended referents; source examples are evidence, not authored assessments.",
+    "Human review remains pending; supported draft lexical freeze does not require human signoff and does not authorize publication."
+  ],
+  "next_action": "Coordinator may consume this review to freeze s000016/s000017 and p000029–p000033 under the stated constraints. Carry all other dispositions forward; open separate evidence work before promoting blocked/deferred scopes. No author repair is required to accept the bounded draft scope."
+}

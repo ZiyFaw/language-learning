@@ -1,0 +1,60 @@
+{
+  "job_id": "REVIEW-WE-READING-002",
+  "worker_identity": "/root/review_we_reading_002",
+  "phase": "B_complete",
+  "review_path": "staging/REVIEW-WE-READING-002/review.json",
+  "review_sha256": "770ebefa04f32a890b578baa45dfd3d63bb19ba8a1da6a4317bc1f98bc65eb1b",
+  "phase_A_sha256": "1e4e65a4dc785961c823481f183f8b0b7380a927b2d90f381cf43f23429f68dd",
+  "phase_A_unchanged": true,
+  "counts": {
+    "reviewed_assets": 3,
+    "questions": 9,
+    "matching_blind_answers": 9,
+    "accepted_draft": 2,
+    "changes_required": 1,
+    "required_minor_findings": 1,
+    "optional_minor_advisories": 2
+  },
+  "decisions": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "revision": 2,
+      "content_sha256": "f98d1c9a39b2a5baf05a05edbafeb5ac57a6f851bcd202785363c8bd83a8c8ec",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "revision": 2,
+      "content_sha256": "ac96e87a97b5dc45681de734f66f36554dbcf49ce38220327bfc83ae6ba9c1a4",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "revision": 2,
+      "content_sha256": "d334840bca13d765f5d5088cab862a30a7072c6a5425d8177097a645c4b647b9",
+      "decision": "changes_required"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "WE-R003-M01",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000027-reading-003"
+      ],
+      "evidence": "text[61:62] 看/e000068 lacks a local contextual meaning scaffold in the exact reviewed revision.",
+      "next_action": "Add contextual look at/inspect-room support, create a new revision/hash, regenerate annotation metadata as needed and obtain targeted independent recheck."
+    }
+  ],
+  "checks": {
+    "hash_pins_and_content_hashes_match": true,
+    "blind_reveal_projection_matches": true,
+    "full_source_bindings_and_offsets_verified": true,
+    "evidence_spans_verified": true,
+    "no_canonical_asset_edits": true
+  },
+  "diagnostic_adjudication": "安/安排 is a harmless name-substring overlap; retain lexical 安排/e001161.",
+  "next_action": "Repair the single required local 看 scaffold gap; preserve accepted exact drafts, complete coordinator family checks and keep human/publication approval false.",
+  "human_approved": false,
+  "publication_approved": false
+}

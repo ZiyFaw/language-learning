@@ -1,0 +1,125 @@
+{
+  "job_id": "V2-AUTH-507-000405-WRITING-5dbb0394",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394",
+  "role": "productive_author",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_note": "The runtime model identity is not exposed to this worker; requested model is not asserted as actual.",
+  "authoring_completed_at": "2026-11-05T06:46:44.230045+00:00",
+  "revision": 1,
+  "repair_round": 0,
+  "state": "authored_pending_coordinator_assembly_and_fresh_review",
+  "release_root": "/workspace/mandarin-release-v2-506",
+  "release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "assignment_sha256": "005aace87b23e3417de6cf87d0a3da8b752284a078cf783717dfd0375a8de819",
+  "inputs_sha256": "dd9435ecdce19c9f81ab2cb415667aedd6deafac3275d317d71d86844bb3b8ca",
+  "verified_input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "production/components/receptive-directions-v1.json": "1d6e7413c14112bd23f4ec238b1a59c7108889232dc0d2592c0bbf41c586bdb4",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json": "31d300e6772c073ea9ec6958afe888dd70e9a03b1c066984c3a4deb96d5fe253",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000405.json": "4e42fa3338af89c6f3778846cf3aec19085c0bca422d024619dcb251ec1af30d",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/inputs.json": "dd9435ecdce19c9f81ab2cb415667aedd6deafac3275d317d71d86844bb3b8ca"
+  },
+  "input_verification": "Exact assignment SHA256, immutable release HEAD and every listed input hash verified before authoring. Shared dependencies read from immutable release; owned/shared staged frozen objective, family plan and inputs read from working repository.",
+  "produced_ids": [
+    "a-000507-writing-001",
+    "a-000507-writing-002",
+    "a-000507-writing-003"
+  ],
+  "outputs": [
+    {
+      "path": "/workspace/mandarin-e000506-e000510/content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-WRITING-5dbb0394/assets.jsonl",
+      "sha256": "24e49c0a84918527c5a9903e2e56c6e05d916a918777afb11d7917597848bd47",
+      "records": 3,
+      "kind": "raw_semantic_assets"
+    }
+  ],
+  "family_descriptions": [
+    {
+      "asset_id": "a-000507-writing-001",
+      "family_id": "f-000507-writing-001",
+      "situation": "A music practice room has poor sound insulation; the writer explains its fundamental importance through the neighbors’ inability to rest.",
+      "causal_structure": "Property of the room undermines acceptable use by disturbing neighboring occupants."
+    },
+    {
+      "asset_id": "a-000507-writing-002",
+      "family_id": "f-000507-writing-002",
+      "situation": "A daily two-hour one-way bus commute can be replaced by working at home with company permission; the writer justifies a fundamental change to the arrangement.",
+      "causal_structure": "A different permitted work location eliminates or reduces required journeys."
+    },
+    {
+      "asset_id": "a-000507-writing-003",
+      "family_id": "f-000507-writing-003",
+      "situation": "Three misdelivered parcels have incorrect written addresses; the courier follows those addresses and the boxes are undamaged. The writer identifies and explains the most fundamental problem.",
+      "causal_structure": "Incorrect destination data propagates through an accurately followed delivery procedure."
+    }
+  ],
+  "family_relatedness": "English and Chinese task versions, mirrored instructions and canonical/reference models are adaptations within each allocated family. Family distinctness is provisional and requires cross-modal review of completed assets against the pinned plan; separate IDs alone do not establish it.",
+  "local_checks": [
+    {
+      "check": "exact_quantity_and_ids",
+      "result": "passed",
+      "detail": "Exactly the three allocated writing IDs, in order, with the allocated family IDs."
+    },
+    {
+      "check": "identity_revision_scope",
+      "result": "passed",
+      "detail": "Frozen adjective objective and only the realized p000801 retained in every record."
+    },
+    {
+      "check": "bilingual_fields",
+      "result": "passed",
+      "detail": "Instructions mirror task facts; both task and expectations have equivalent English and Chinese fields."
+    },
+    {
+      "check": "hidden_reference_mirrors",
+      "result": "passed",
+      "detail": "Canonical models, reference explanations, variations, failures and assessment guidance are designated post-submission only."
+    },
+    {
+      "check": "two_dimensions_and_reason_requirement",
+      "result": "passed",
+      "detail": "Separate content and target-use maps. Missing reason is content 0; thin reason can be 1; fact errors affect content independently."
+    },
+    {
+      "check": "requested_target_forms_realized",
+      "result": "passed",
+      "detail": "The references realize compact 根本问题, explicit 根本的改变 and 最根本的问题 respectively."
+    },
+    {
+      "check": "scaffold_and_segmentation_inventory",
+      "result": "passed",
+      "detail": "All Han surfaces in canonical text, instructions, task, expectations and target-construction fields passed the local explicit-gloss inventory coverage check; segmentation notes point to exact existing field occurrences. This is inventory coverage, not resolved tokenization or mastery."
+    },
+    {
+      "check": "raw_semantic_boundary",
+      "result": "passed",
+      "detail": "No generated tokens, offsets, final annotation hashes or durations. No annotation or global validator executed."
+    },
+    {
+      "check": "semantic_schema_projection",
+      "result": "passed",
+      "detail": "Passed pinned schema in memory with only coordinator-owned tokens, supporting_entry_ids, glossed_exceptions and difficulty removed from root required list. No schema file edited."
+    },
+    {
+      "check": "pending_status_and_lineage",
+      "result": "passed",
+      "detail": "Author checks do not assert mechanical acceptance or independent review."
+    }
+  ],
+  "annotation_handoff": {
+    "contextual_glosses": "Each payload.author_support_glosses is asset-local and includes instruction vocabulary as well as model vocabulary. No rank or foundation mastery is presumed.",
+    "grammar": "Each payload.grammar_exceptions states construction, explanation and explicit scaffold status. Prerequisite IDs are from the pinned permitted list.",
+    "segmentation": "Field-scoped editorial requests are in payload.author_segmentation_notes. Resolve them during deterministic assembly; no global substring replacement. Canonical/reference mirrors should not get duplicate manual overrides.",
+    "pronunciation": "All payload.author_pronunciation_notes retain contextual status unresolved; citation source only, no audio.",
+    "visibility": "Reference models, explanations, variations, common failures and scoring guidance are explicitly post-submission only."
+  },
+  "unresolved_issues": [],
+  "next_step": "Coordinator deterministically assembles metadata and annotations from these three raw records, applies the field-scoped contextual decisions, then runs required mechanical checks and sends a key-free projection to a fresh independent reviewer before revealing reference models or assessment feedback. Human review and publication remain pending."
+}

@@ -1,0 +1,149 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-007",
+  "reviewer_identity": "/root/review_auth_e000012_reading_007",
+  "review_type": "independent_linguistic_model_review",
+  "reviewed_at": "2026-11-04T14:31:08Z",
+  "review_method": "nonblinded_repair_recheck",
+  "repair_round": 1,
+  "decision": "accepted_draft",
+  "inputs": {
+    "compact_path": "staging/REVIEW-AUTH-e000012-reading-007/recheck-1-inputs.json",
+    "compact_sha256": "934e2321ee29b6a5aba61919ce9bd3866a61bdf4a3005398245453f86207c4de",
+    "full_asset_path": "staging/REPAIR-e000012-reading-007/assets.jsonl",
+    "full_asset_sha256": "c7294affa1a7ac551d67b9a19273afc9f86e5bab58ecbab33e840c98bb8ebed9",
+    "hash_convention": "tools/validate.py:content_hash, excluding only top-level status and review_refs from sorted compact UTF-8 JSON. Hashes below were independently computed from the full annotated source records."
+  },
+  "preserved_previous_artifacts": {
+    "answers_A_sha256": "1ae64541f9b278be53d35219d649ad594fd25d7784f8e1a6b56af13554a1087b",
+    "review_json_sha256": "20f76415c3eb3b5d0d472c8a289e3a1bb94df4e223b71195064aba1503ba4ab8",
+    "handoff_json_sha256": "ca89d17159888341193fd782f48e34cb6e19f01acd060353139091344064a23d",
+    "unchanged": true,
+    "new_blinded_solve_claimed": false
+  },
+  "actual_checks": {
+    "semantic_review": "Read all three revised passages, scenarios, instructions, all nine questions and their 27 bilingual options, keys, bilingual explanations and post-answer translations. Compared current contextual author glosses, every actual passage/field token binding and every current tokenization against its local context. Checked target sense/constructions, permissible pre-answer help, masking, grammar, evidence, distractors, register, difficulty and families.",
+    "full_records_read": true,
+    "token_and_evidence_offsets": "Independently checked every contiguous UTF-16 token span against its exact field and verified complete coverage. Every evidence quote occurs once and its evidence span extracts it exactly. Every token with an entry ID matches an actual lexical form in the supplied local lexicon/support lexicon. Entry identity was also considered semantically in context rather than treating matching forms as sufficient.",
+    "field_coverage": {
+      "command": "python tools/field_coverage.py --batch staging/REPAIR-e000012-reading-007/assets.jsonl --report staging/REVIEW-AUTH-e000012-reading-007/recheck-1-field-coverage.json",
+      "exit_code": 0,
+      "report_path": "staging/REVIEW-AUTH-e000012-reading-007/recheck-1-field-coverage.json",
+      "issues": []
+    },
+    "base_mechanical_status": "Current records declare mechanical passed and the coordinator reports a passing base check. I did not rerun the base validator because its default writes reports/mechanical.json outside this review's owned directory. Independent exact-span, identity/hash and field-coverage checks were run as described above.",
+    "cache_fix_scope": "Reviewed the newly assembled records actually supplied here. This report does not claim an independent audit of the global cache-fix implementation or acceptance of older assembled records."
+  },
+  "assets": [
+    {
+      "asset_id": "a-000012-reading-007",
+      "revision": 2,
+      "content_sha256": "bd1be02725135b97c5a73a0f3fbd1bd06915340c3f0e3f621c0d1b248229e0b6",
+      "reviewer_identity": "/root/review_auth_e000012_reading_007",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:31:08Z",
+      "review_method": "nonblinded_repair_recheck",
+      "decision": "accepted_draft",
+      "resolved_findings": [
+        {
+          "id": "B-R007-01",
+          "resolution": "Current text tokenization is 一 + 张 + 图. 一 resolves to e000051, 张 to e000807, and the explicit contextual 张 gloss is classifier for flat objects, including pictures and photographs. No one-card gloss remains in current passage or field annotations. The numeral/classifier grammar exception makes the phrase's composition explicit."
+        },
+        {
+          "id": "B-R007-02",
+          "resolution": "Current 风很大 is tokenized 风 + 很 + 大, with 大=e000058 and the contextual author gloss strong when describing wind; large when describing size. No sound/loud gloss remains. This correctly preserves the wind cause used by q2."
+        },
+        {
+          "id": "B-R007-03",
+          "resolution": "The passage now adds 其他跟着太阳走, and 其他 is explicitly supported as anything outside the categories named separately. With 人 opaque, Xiaolin might belong either to the unknown moon category or to the catch-all sun category; both A and B remain available while the suitcase still follows the star. Only interpreting 人 as the human category establishes B. The former two-participant/two-route elimination is no longer sufficient."
+        },
+        {
+          "id": "B-R007-04",
+          "resolution": "Generic exceptions now explicitly teach progressive 在 + action and A让B + action. The current 在 word support distinguishes action-in-progress from location, and the explanation's progressive occurrence is also correctly tokenized. The help describes constructions without instantiating the wind/diagram answer."
+        }
+      ],
+      "recheck_assessment": {
+        "answers_and_bilingual_fields": "B/C/A remain the supported answers. Prompts, all options and explanations align in Chinese and English. The English passage translation includes the new catch-all route accurately and is post-answer only. The routing rules use compact diagram language; 其他 as the residual category is understandable in that register. The traveler/luggage scene remains stylized but has no unresolved semantic defect.",
+        "target_and_help": "Bare 人 remains correctly bound to e000012 under s000006/p000009. Neither token support nor field-specific author glosses directly translates the target. Generic construction help and the new catch-all gloss preserve the two masked route interpretations. Keys, explanations, evidence and translation are explicitly post-answer; override reasons/references explicitly remain editorial.",
+        "annotations_and_regressions": "Reviewed all current bindings and segmentations, including the added 其他=e000153, classifier 张=e000807, 大's wind-strength meaning, progressive 在, locative 放在 and fictional name. Current unresolved old glosses were not inherited in these annotations. No new incorrect contextual binding or segmentation was found.",
+        "grammar_difficulty_distractors": "Relevant original generic scaffolds plus the new classifier, progressive and causative support cover the repaired constructions. 81 Han characters remain within the scaffolded reading range. q2/q3 are easy factual controls and remain explicitly non-target-dependent; their simple distractors do not create ambiguity or target-credit claims.",
+        "evidence": "All three unique evidence quotes and spans are exact after the eight-character route insertion. q1's expanded quote includes the catch-all rule; q2/q3 offsets were shifted appropriately."
+      },
+      "blocking_findings": [],
+      "unresolved_semantic_or_assessment_issues": []
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "revision": 2,
+      "content_sha256": "8afd8b48d6fe3ec99379c72fff8bc41430aefaae8f8f54a2607efa2bda7ba335",
+      "reviewer_identity": "/root/review_auth_e000012_reading_007",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:31:08Z",
+      "review_method": "nonblinded_repair_recheck",
+      "decision": "accepted_draft",
+      "resolved_findings": [
+        {
+          "id": "B-R008-01",
+          "resolution": "The street-photograph phrase now has separate 一 and 张 tokens with the correct IDs and contextual numeral/classifier support. No one-card gloss remains, and a generic numeral + classifier + noun exception explains the composition."
+        }
+      ],
+      "recheck_assessment": {
+        "answers_and_bilingual_fields": "C/A/A remain the best supported answers. All bilingual prompts, nine options, explanations and the post-answer passage translation were rechecked. The realistic-size question consistently compares people with a bus; no repaired field introduces a competing key.",
+        "target_and_help": "三 + 个 + 人 correctly identifies a literal counted noun phrase and realizes p000009/p000010. With 人 masked, an unknown group taller than a bus need not be unrealistic, so ordinary people/bus size knowledge no longer establishes a correction. Interpreting 人 supplies the relevant anomaly. No direct target gloss is served; explanation-only words and editorial override reasons are now explicitly gated by field and post-answer visibility.",
+        "annotations_and_regressions": "Reviewed every current binding and segmentation, not only 一张: 三/个/人, nominal and verbal 画, the comparison, 同一排, 路边, 街景, 真的, degree 得, 哪种 and explanation-only 中的 are consistent with their contexts. Explicit local 哪种 and 中的 support is accurate. No new wrong contextual gloss or target-compound merge was found.",
+        "grammar_difficulty_distractors": "Comparison, the omitted continued subject, counted nouns, 把, degree/result 得, recipient 给 and sequencing remain declared and generically scaffolded. 74 Han characters fit the length range. C is a best improvement among the offered changes, rather than a specified final scale; ordinary size knowledge is a reasonable inference premise. The simple q2/q3 detail controls remain valid and do not establish target mastery.",
+        "evidence": "All three evidence quotes remain unique exact substrings, and all evidence spans extract those quotes. All current field token offsets also cover their exact text."
+      },
+      "blocking_findings": [],
+      "unresolved_semantic_or_assessment_issues": []
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "revision": 2,
+      "content_sha256": "602fc8f7f46009d3e869678e285dabbc3bd2a8164281c35f9983fbbf9e613536",
+      "reviewer_identity": "/root/review_auth_e000012_reading_007",
+      "review_type": "independent_linguistic_model_review",
+      "reviewed_at": "2026-11-04T14:31:08Z",
+      "review_method": "nonblinded_repair_recheck",
+      "decision": "accepted_draft",
+      "resolved_findings": [
+        {
+          "id": "B-R009-01",
+          "resolution": "Both the passage and q2 explanation now split 一 + 张 with correct numeral/classifier support. No one-card gloss remains in either location or their exceptions."
+        },
+        {
+          "id": "B-R009-02",
+          "resolution": "The scenario now tokenizes 山景 as a contextual compound with the explicit gloss mountain scenery. It no longer splits off 景 as a surname, and the new local author support agrees with the actual annotation."
+        },
+        {
+          "id": "B-R009-03",
+          "resolution": "q3 A now reads 每条路都很短, aligning with Every route is very short. 短 is correctly resolved to e001697 with contextual short-in-length support. The key remains B."
+        },
+        {
+          "id": "B-R009-04",
+          "resolution": "q2's prompt is simplified to 小月最想拍什么, removing unsupported result 到 while preserving its meaning and key. g-aspect-le is now declared, completed-action 了 has an explicit generic exception, and its word gloss distinguishes completion from changed-state uses."
+        }
+      ],
+      "recheck_assessment": {
+        "answers_and_bilingual_fields": "A/C/B remain the supported answers. The shortened q2 Chinese prompt still aligns with its English photo-content question. The repaired q3 distractor now has equivalent route-length meanings. All other bilingual fields, explanations and the post-answer translation remain coherent.",
+        "target_and_help": "有 + 人 remains correctly segmented as existential 有 plus the free target noun, consistent with p000009. With 人 opaque, the sign's unidentified contents do not select human visitors over other photographic obstacles; interpreting the noun supplies q1's supported concern. No pre-answer help directly glosses 人 or paraphrases that answer. Explicit field-specific gloss serving and post-answer gating prevent explanation-only help or editorial override reasons from leaking the inference.",
+        "annotations_and_regressions": "Reviewed all current bindings and tokenizations, including 山景, the two classifier phrases, 云 as cloud, 只有 restriction, existential 有/人, 纸牌 as a paper sign in context, 向西, 来得及, the repaired 短 and completed-action 了. Contextual author glosses agree with the intended uses. No new incorrect selected binding or leftover surname/card annotation was found.",
+        "grammar_difficulty_distractors": "The original restriction/existence, 着/完, negation, sequence and 坐下来/来得及 support is retained. The new numeral/classifier and completed-action support addresses the actual current fields. 68 Han characters fit the range. The sign is a stylized but understandable device in the scenario; landscape distractors and the easy detail controls retain one supported answer each.",
+        "evidence": "All three evidence quotes are unique with exact UTF-16 spans. q1 combines the quoted sign with the earlier stated photo goal, which is present in the passage. The changed q2 prompt and q3 distractor have complete correct field token offsets."
+      },
+      "blocking_findings": [],
+      "unresolved_semantic_or_assessment_issues": []
+    }
+  ],
+  "cross_asset_checks": {
+    "family_diversity": "Distinct families remain justified by route/category mapping, realistic depicted size comparison and avoiding visitors in scenery photography. The shared photo motif does not make these translations or paraphrases. No held-out material was accessed.",
+    "answer_positions": "q1 keys B/C/A are balanced. All nine keys remain B,C,A,C,A,A,A,C,B, without a fixed answer-position shortcut.",
+    "source_scope": "The frozen person/people lexical sense and classifier constraints support the target uses; source attribution remains lexical only. The generated scenarios, English paraphrases and grammar notes are editorial.",
+    "support_serving_conditions": "Accepted as explicitly scaffolded drafts. Prerequisites and contextual word/construction support must actually be taught, shown where permitted, or checked against learner knowledge before practice. Static frequency/foundation ratios do not establish individual familiarity, and post-answer material/editorial reasons must remain gated. These are the records' declared serving conditions, not new approval claims."
+  },
+  "unresolved_issues": [],
+  "canonical_edits": false,
+  "human_approval_claimed": false,
+  "audio_review_claimed": false,
+  "publication_approval_claimed": false,
+  "decision_scope": "Independent model acceptance of the three exact revision-2 scaffolded draft contents identified above; no human, release, or publication approval."
+}

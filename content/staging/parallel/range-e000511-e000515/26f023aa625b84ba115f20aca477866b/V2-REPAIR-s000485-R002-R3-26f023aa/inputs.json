@@ -1,0 +1,21 @@
+{
+  "job_id": "V2-REPAIR-s000485-R002-R3-26f023aa",
+  "exact_asset_id": "a-000511-reading-002",
+  "prior_revision": 2,
+  "new_revision": 3,
+  "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+  "predecessor_source_sha256": "9c0f6db2ce969c16f707e8d7cff9b63bdff7095d04375e09041fcbb77f6eb57f",
+  "predecessor_content_sha256": "0e54cc6aa34778aef963502a929c4d109e33c87919ba45c05eff499262816fe5",
+  "review_report": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000485-REC-R2-26f023aa/review.json",
+  "review_sha256": "a3110ac4e325266d5d325b2425fe10f690aa9a548d1e63c89192f018898a2233",
+  "findings": [
+    {
+      "id": "R2-R002-English-question-reveals-target",
+      "severity": "major",
+      "field": "payload.questions[1].prompt.en; payload.questions[0].target_dependent",
+      "explanation": "The revised pre-response English question says Where are the books about cooking placed? This directly identifies the shelf items as books, supplying the correct Books answer to q1 (What did the neighbors donate?) without requiring the learner to interpret the target 书. All three questions are learner-facing in the blind packet, and no rule hides q2 until q1 is answered. The noun makes the English referent clearer than revision 1, but introduces an explicit cross-question answer shortcut. The three keys remain unique; key agreement does not establish target-dependent validity.",
+      "proposed_repair": "Use Where is the cooking section? (or similarly refer to the cooking-related section without naming books), retain the current Chinese question and left-side key, then review the exact new revision for bilingual clarity and absence of pre-response target-answer leakage."
+    }
+  ],
+  "repair_scope": "Narrow q2 English referent correction to avoid giving q1 Books answer. All other semantic content retained; status and lineage regenerated. No passage premise change."
+}

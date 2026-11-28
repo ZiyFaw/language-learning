@@ -1,0 +1,26 @@
+{
+  "job_id": "TOOL-BATCH-PREFLIGHT-001",
+  "state": "proposed_for_coordinator_inspection",
+  "outputs": {
+    "batch_check.py": "05ad22c72857ff01347b80df2cc6daef46e3ef1cf78160297f8575d38e26b84b",
+    "test_batch_check.py": "758cf7a9e4ad31a840483cfc492e8a20e62707ba6194e771fdb9424c1cf3e7f8",
+    "test_context_regressions.py": "52d78d9610f89191a9ab53b96c6b3e2bdc005cb66433036cc3d74431ade3822d",
+    "README.md": "efacac40be51ce8a2903d6c60663fddd4443d677f0ca5f3a508259593493f95b"
+  },
+  "checks": [
+    {
+      "command": "python -m unittest discover -s staging/TOOL-BATCH-PREFLIGHT-001 -p 'test_*.py'",
+      "result": "11 tests passed; reported 1.097 seconds"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "tool-review-001",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "README.md and batch_check.py",
+      "next_action": "Coordinator inspect proposal, particularly input root trust and report output constraints, before installation."
+    }
+  ],
+  "next_step": "Coordinator inspect and decide whether to install; no asset or approval changes made."
+}

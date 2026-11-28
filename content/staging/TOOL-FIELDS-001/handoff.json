@@ -1,0 +1,11 @@
+{
+  "job_id": "TOOL-FIELDS-001",
+  "status": "proposed_not_installed",
+  "files": ["field_coverage.py", "annotate.py", "test_field_coverage.py", "README.md"],
+  "validation": "Seven unittest cases pass; baseline counts and usage are in README.md. No canonical files changed.",
+  "unresolved_issues": [
+    {"id": "FIELD-001", "severity": "major", "affected_ids": ["productive-0001"], "evidence": "133 baseline assets: 15 affected; 24 mixed_model_text and 46 field_path_missing issues", "next_action": "Inspect and separately repair legacy mixed content and missing annotations; rerun strict checks."},
+    {"id": "FIELD-002", "severity": "major", "affected_ids": ["REPAIR-e000012-speaking-001"], "evidence": "Three staged speaking assets: 5 mixed_model_text and 11 field_path_missing issues", "next_action": "Recheck fresh separated speaking assets after integrating proposed tools."},
+    {"id": "FIELD-003", "severity": "minor", "affected_ids": [], "evidence": "Mixed-model detection uses Han plus ASCII Latin characters; annotations are mechanical and provisional.", "next_action": "Review mixed models and linguistic quality independently before acceptance."}
+  ]
+}

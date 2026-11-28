@@ -1,0 +1,173 @@
+{
+  "review_id": "REVIEW-LEX-001",
+  "review_type": "independent_model_review",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "reviewed_at": "2026-11-04",
+  "reviewer_task": "/root/frequency_research",
+  "review_scope": {
+    "full_linguistic_review_entries": [
+      "e000001",
+      "e000002",
+      "e000003",
+      "e000004"
+    ],
+    "full_linguistic_review_senses": [
+      "s000001",
+      "s000002",
+      "s000003",
+      "s000004",
+      "s000005"
+    ],
+    "full_linguistic_review_patterns": [
+      "p000001",
+      "p000002",
+      "p000003",
+      "p000004",
+      "p000005",
+      "p000006",
+      "p000007",
+      "p000008"
+    ],
+    "full_pronunciation_review_records": [
+      "pr000001",
+      "pr000002",
+      "pr000003",
+      "pr000004"
+    ],
+    "mechanical_row_and_frequency_checks": 3000,
+    "import_edge_case_sample_forms": [
+      "的",
+      "是",
+      "了",
+      "干",
+      "发",
+      "行",
+      "长",
+      "还",
+      "重",
+      "中",
+      "中国",
+      "美国",
+      "北京",
+      "香港",
+      "台湾",
+      "日本",
+      "上海",
+      "李",
+      "王",
+      "张",
+      "伦敦",
+      "英国"
+    ],
+    "not_reviewed": "The remaining 2996 entries have not received full lexical/sense/usage editorial review. No exercises, questions, or held-out evaluation material reviewed in this assignment."
+  },
+  "checks": {
+    "source_sha256_matches_pin": true,
+    "all_3000_candidate_rows_and_hashes_match_snapshot": true,
+    "all_3000_source_ranks_and_values_match_package": true,
+    "teaching_ranks_contiguous": true,
+    "entry_ids_unique": true,
+    "curated_exact_source_rows_match": true,
+    "curated_references_valid": true,
+    "curated_source_pinyin_and_diacritics_reviewed": true,
+    "curated_five_sense_boundaries_reviewed": true,
+    "no_human_approval_claim": true,
+    "repaired_alternate_candidates_bound_to_pinyin_and_source_row": true
+  },
+  "findings": [
+    {
+      "id": "LEX-R1",
+      "severity": "major",
+      "status": "repaired_and_rechecked",
+      "affected_ids": [
+        "e000008",
+        "e000347",
+        "e000350"
+      ],
+      "scope": "imported alternate_forms",
+      "explanation": "Importer unions all distinct traditional columns into unqualified alternate_forms. For 了, 瞭 belongs to separate liao3/liao4 candidate records, not particle le5. For 发, 發/fa1 and 髮/fa4 cannot be interchangeable spellings. 干 includes archaic variants and distinct readings. Source candidate rows preserve evidence, but the flattened field loses those constraints.",
+      "proposed_correction": "Keep public alternate_forms empty until adjudicated, or replace imported union with explicitly unreviewed alternate_form_candidates bound to candidate row hash, pronunciation and variant relation. Do not label all as accepted alternatives.",
+      "publication_blocker": false,
+      "resolution": "Coordinator removed uncurated alternate_forms projection and added unreviewed alternate_form_candidates bound to pinyin and source-row hash. Rechecked all three affected IDs."
+    },
+    {
+      "id": "LEX-R2",
+      "severity": "moderate",
+      "status": "resolved_by_policy_clarification",
+      "affected_ids": [
+        "e000032",
+        "e000070",
+        "e000189",
+        "e001970"
+      ],
+      "scope": "eligibility policy wording",
+      "explanation": "Actual exclusion regex filters all-surname/crossreference rows, not all clearly proper-name-only forms. 中国, 美国, 北京 and 伦敦 remain eligible as place names. These may be sensible teaching entries, but policy must state this instead of claiming all name-only records were removed.",
+      "proposed_correction": "Document that useful geographic names remain eligible and narrowly identify excluded surname/crossreference-only rows; alternatively revise eligibility in a new dataset version and preserve ID/rank lineage. Do not silently rerank.",
+      "publication_blocker": false,
+      "resolution": "Coordinator documented actual surname/crossreference-only exclusion and explicitly allows geographic names. Frozen ranking unchanged; candidates remain provisional."
+    },
+    {
+      "id": "LEX-R3",
+      "severity": "moderate",
+      "status": "open",
+      "affected_ids": [
+        "e000001",
+        "e000002",
+        "e000003",
+        "e000004"
+      ],
+      "scope": "HSK framework references",
+      "explanation": "Curated nested hsk_mappings uses edition 2010-six-level-syllabus and GF0025-2021, while global data/hsk-mappings.jsonl uses framework_id hsk-2010-six-level and gf0025-2021-proficiency-standard, plus current-edition unresolved. No false levels are claimed, but competing identifiers can diverge in an adapter.",
+      "proposed_correction": "Use canonical framework IDs or declare a versioned alias map and one authoritative HSK mapping table. Preserve unresolved status and do not infer levels.",
+      "publication_blocker": false
+    },
+    {
+      "id": "LEX-R4",
+      "severity": "minor",
+      "status": "editorial_suggestion",
+      "affected_ids": [
+        "s000002"
+      ],
+      "scope": "Chinese learner explanation",
+      "explanation": "正在和你说话的人所称的对方 is indirect and repeats 你 within its own definition; this can obscure who speaks versus who is addressed. Core English definition and source gloss are correct.",
+      "proposed_correction": "Consider 指说话人正在对话的那个人。 as simpler editorial wording; retain human-review status.",
+      "publication_blocker": false
+    },
+    {
+      "id": "LEX-R5",
+      "severity": "moderate",
+      "status": "known_unresolved",
+      "affected_ids": [
+        "p000001",
+        "p000002",
+        "p000003",
+        "p000004",
+        "p000005",
+        "p000006",
+        "p000007",
+        "p000008",
+        "pr000001",
+        "pr000002",
+        "pr000003",
+        "pr000004"
+      ],
+      "scope": "construction and contextual pronunciation evidence",
+      "explanation": "CC-CEDICT rows support core glosses and citation pronunciation, not the full construction, pronoun-possessive omission, broad-period discourse or connected-speech notes. Records honestly mark these as editorial interpretation. Model finds them plausible within the stated narrow scope; this is not a source-verification pass for those claims.",
+      "proposed_correction": "Retain unresolved flags, obtain a grammar/pronunciation source or qualified editorial adjudication before production approval. Do not count model plausibility as external evidence.",
+      "publication_blocker": true
+    }
+  ],
+  "decision": "curated core meanings acceptable as draft; unsafe alternate-form projection repaired; publication remains blocked by unresolved editorial claims and absent human approval",
+  "human_editorial_approval": "not_obtained",
+  "reviewed_file_sha256": {
+    "tools/import_lexicon.py": "33aedded1f8315f1d4b1f2cf4bf5d066a410137c84f2b5649e815e62340b93b6",
+    "data/lexicon.jsonl": "7799dbaece67f4b16e2f1383b2e0110f5e8c17be259c216a3caad63434455577",
+    "data/senses.jsonl": "0851a9d9b56e831cfba74333301139e9775be52192db3e782f0bd73766ae525c",
+    "data/patterns.jsonl": "b6d1656cfbec340b77c8bd0c25c5a53a89ac4b71fe0cd5ce31bed79bc169eeee",
+    "data/pronunciations.jsonl": "2ce18b6a78eb6913e859905fcf1d86ca4927f4b2107ce78238472b8405c63fdc"
+  },
+  "post_repair_file_sha256": {
+    "tools/import_lexicon.py": "33aedded1f8315f1d4b1f2cf4bf5d066a410137c84f2b5649e815e62340b93b6",
+    "data/lexicon.jsonl": "7799dbaece67f4b16e2f1383b2e0110f5e8c17be259c216a3caad63434455577"
+  }
+}

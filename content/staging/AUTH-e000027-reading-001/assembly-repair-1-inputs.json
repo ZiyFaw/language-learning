@@ -1,0 +1,88 @@
+{
+  "findings": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "path": [
+        "text"
+      ],
+      "text": "安，我是梅。今天高和我值班，你下午接待客人。我们上午检查打印机。机器声音很大，请先用旁边的小机器。样纸放在蓝色盒子里，高下午来拿盒子。",
+      "unresolved": [
+        "高下",
+        "午"
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-001",
+      "path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "阅读短文，选择每题的正确答案。",
+      "unresolved": [
+        "短文"
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "阅读短文，选择每题的正确答案。",
+      "unresolved": [
+        "短文"
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "path": [
+        "payload",
+        "questions",
+        0,
+        "explanation",
+        "zh"
+      ],
+      "text": "宇写消息，对林说“你和我”。“采访我们”中的对象包括宇和林。",
+      "unresolved": [
+        "中的"
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "path": [
+        "text"
+      ],
+      "text": "芳，我是乔。你和我住二楼，导游住三楼。我们的行李在前台，导游的地图在桌上。二楼的房间漏水，老板准备换房间。请先拿行李，晚上再看新房间。",
+      "unresolved": [
+        "在前",
+        "新房"
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "path": [
+        "instructions",
+        "zh"
+      ],
+      "text": "阅读短文，选择每题的正确答案。",
+      "unresolved": [
+        "短文"
+      ]
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "path": [
+        "payload",
+        "scenario",
+        "zh"
+      ],
+      "text": "旅行消息：旅店换房间和行李安排。",
+      "unresolved": [
+        "旅店"
+      ]
+    }
+  ],
+  "source": "staging/AUTH-e000027-reading-001/assets.jsonl",
+  "mechanical_report": "staging/AUTH-e000027-reading-001/mechanical.json",
+  "instructions": "Resolve exact unknown glossary/boundary choices with local semantic decisions. Apparent 高下/午, 在前/新房, 新安/作主 may be false longest matches; inspect actual field. Scope overrides to exact field and occurrence. Add neutral support for genuine terms. Preserve assessed prose/questions unless indispensable. Root will rerun annotation. Keep revision1 because initial assembly has not been reviewed; retain backup. Never mutate original inputs.json or job envelope. Write updated assets and assembly-repair-1-checks.json and handoff. Derived arrays can remain for root rebuild; no fabricated checks."
+}

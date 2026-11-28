@@ -1,0 +1,61 @@
+{
+  "job_id": "TOOL-INTEGRATION-001",
+  "batch_id": "TOOL-INTEGRATION-001",
+  "role": "tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/production_queue.py": "77e33afb98b7b3f9dee8562ceac8cb2e70dea368276d03b5c966429d04c97ac5",
+    "production/README.md": "3d1a3be5b3bb1c78d56e61c29b60f058b78aab59c7d8bf7bc99b06f61e9942d8",
+    "staging/TOOL-INTEGRATION-001/inputs.json": "457d631571b356b704337531398e454268175d27774646fc51effd9bd9b543f7"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "tooling_files": 3,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/TOOL-INTEGRATION-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-INTEGRATION-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-INTEGRATION-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-INTEGRATION-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Build a small deterministic accepted-draft integration tool for ROOT invocation only, delivered under owned staging. Read /workspace/integrate_accepted.py as prototype, production_queue.py hash/input rules, checkpoint.py exact acceptance ledger format, and only 2-3 representative review reports. Proposed tools/integrate_drafts.py accepts report, one or more source files, explicit destination; supports review reports with assets, records, reviews array or single top-level asset_id. Requires explicit independent actual reviewer identity and accepted_draft exact revision/content hash; verify report/frozen assignment input hashes, full mechanical checks, canonical target refs. Reject stale input, missing/ambiguous duplicate IDs, same ID differing canonical hash or revisions without explicit migration (initial scope append-only), forged mechanical-only acceptance, empty decision silently succeeding. Must preserve earlier files; source never mutated. Write accepted asset statuses only from real matching decision, human pending/publication draft. Output matching model-acceptance records per current contract, atomically refuse unsafe partial integration; rerun exact same input idempotent. CLI --dry-run and --write, report validation/error messages. Add meaningful temp-dir fixture tests for exact accepted insertion, wrong hash/revision, stale input, source duplicate/destination collision, missing reviewer/review type, singular report handling and idempotency. Do not modify canonical manifests, schemas, ledger, assets or tools; root reviews and installs. No agents, no external network.",
+  "worker_identity": "/root/tool_integration_001",
+  "reserved_id_fields": []
+}

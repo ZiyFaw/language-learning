@@ -1,0 +1,159 @@
+{
+  "job_id": "LEX-0003",
+  "status": "completed_partial_inventory_with_explicit_blockers",
+  "owned_output_directory": "staging/LEX-0003",
+  "quantities": {
+    "entries": 1,
+    "sense_records": 6,
+    "proposed_particle_objectives": 3,
+    "draft_ready_senses": 2,
+    "blocked_particle_objectives": 1,
+    "deferred_other_reading_senses": 3,
+    "patterns": 6,
+    "draft_ready_patterns": 5,
+    "blocked_patterns": 1,
+    "pronunciations": 6,
+    "primary_source_rows": 4,
+    "supplemental_source_rows": 10,
+    "assets": 0,
+    "audio": 0,
+    "unused_sense_ids": 9,
+    "unused_pattern_ids": 26,
+    "unused_pronunciation_ids": 1
+  },
+  "outputs": [
+    {
+      "path": "staging/LEX-0003/lexicon.jsonl",
+      "sha256": "11cbc9a602c2fea2670c4c181f63c6669c9db76b805ed2cbf2fa65b76e482943",
+      "bytes": 7365
+    },
+    {
+      "path": "staging/LEX-0003/senses.jsonl",
+      "sha256": "422ab8eaad441a3549c0e93eaca82c02aebe2b89136980b8ac666ec009021109",
+      "bytes": 17879
+    },
+    {
+      "path": "staging/LEX-0003/patterns.jsonl",
+      "sha256": "cdd182ab14329f2e2b1ac753acfc9ae19574104daded7c7698ff750f6ce480cd",
+      "bytes": 12291
+    },
+    {
+      "path": "staging/LEX-0003/pronunciations.jsonl",
+      "sha256": "adf18fc1a17ca7271270b187d5605c2fa175fe8914f71430a361eafcfadedfe3",
+      "bytes": 11318
+    },
+    {
+      "path": "staging/LEX-0003/freeze-proposal.json",
+      "sha256": "08f4126fca5f12d84fc40de48560398b314a6cf37871624bbc2b02c463d8f363",
+      "bytes": 12052
+    },
+    {
+      "path": "staging/LEX-0003/source-verification.json",
+      "sha256": "d6d15d2ca939110b5100cf258dea9f75ee4e362cd4f035f284c3bb779e8fa003",
+      "bytes": 7976
+    },
+    {
+      "path": "staging/LEX-0003/checks.json",
+      "sha256": "062ec4c8ef51e873a7120435bf59edf53522a819ea7f849ea71ccb2de1f61d37",
+      "bytes": 685
+    },
+    {
+      "path": "staging/LEX-0003/build.py",
+      "sha256": "c2506bb58807bf99028a03814ab959506d2c416c886c5535821090e60f3f9403",
+      "bytes": 27600
+    }
+  ],
+  "checks": [
+    {
+      "command": "python tools/test_validation.py",
+      "result": "passed; 26 tests",
+      "scope": "Validator development suite, not lexical content approval."
+    },
+    {
+      "command": "python staging/LEX-0003/build.py",
+      "result": "passed",
+      "scope": "Exact source/input hashes, JSON parsing, reserved IDs, record links, readiness partition and review statuses."
+    },
+    {
+      "command": "python -m json.tool staging/LEX-0003/handoff.json",
+      "result": "passed",
+      "scope": "Handoff JSON syntax."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "LEX-0003-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000018",
+        "p000034"
+      ],
+      "evidence": "cedict-20261103:77212 says only \"(used at the end of a declarative sentence for emphasis)\"; :53468 是的 also cross-references 似的, rather than documenting a productive 是…的 construction.",
+      "next_action": "Obtain an inspected grammar reference and Mandarin editorial judgment distinguishing sentence-final assertion from nominalized predicates and 是…的 focus; select explicit contexts and exclusions before authoring this objective."
+    },
+    {
+      "id": "LEX-0003-I02",
+      "severity": "major",
+      "affected_ids": [
+        "e000005",
+        "s000019",
+        "s000020",
+        "s000021"
+      ],
+      "evidence": "cedict-20261103:77213–77215 list di1/di2/di4; :44878/:77217/:77222/:59257/:77846 supply compounds, while wordfreq rank 1 is only a written-form aggregate.",
+      "next_action": "Adjudicate bound-form/compound identity and curriculum eligibility separately for each reading; retain the rows and readings but do not infer commonness or an independent word objective."
+    },
+    {
+      "id": "LEX-0003-I03",
+      "severity": "major",
+      "affected_ids": [
+        "pr000015",
+        "pr000016"
+      ],
+      "evidence": "cedict-20261103:77212: \"also pr. [di4] or [di5] in poetry and songs\".",
+      "next_action": "Keep both restricted pronunciation candidates linked only to the de functions; obtain context-specific evidence before teaching or producing audio, and do not merge poetic di4 with target di4."
+    },
+    {
+      "id": "LEX-0003-I04",
+      "severity": "major",
+      "affected_ids": [
+        "e000005",
+        "s000016",
+        "s000017"
+      ],
+      "evidence": "cedict-20261103:77212 gives attribute and nominal-expression functions, but does not specify omission, relative-clause syntax, head recovery, nominalization boundaries, or 是…的.",
+      "next_action": "Have a qualified Mandarin editor review the two proposed functional sense boundaries and five bounded patterns; supplement grammar evidence for any expansion and keep inventory completeness unresolved."
+    },
+    {
+      "id": "LEX-0003-I05",
+      "severity": "major",
+      "affected_ids": [
+        "e000005"
+      ],
+      "evidence": "cedict-20261103:7064 似的; :55182 有的; :77224 的话; :78487 真的 and :53468 是的 are separate source headwords.",
+      "next_action": "Adjudicate lexicalized phrases versus productive de constructions in a separate lexical job; do not promote their whole-phrase glosses into additional senses of 的 or count them as independent coverage here."
+    },
+    {
+      "id": "LEX-0003-I06",
+      "severity": "minor",
+      "affected_ids": [
+        "p000029",
+        "p000030",
+        "p000031",
+        "p000032",
+        "p000033",
+        "p000034"
+      ],
+      "evidence": "manifests/foundation.json includes only g-possessive-de as a de-related scaffold; it is scaffolded and not assumed mastered.",
+      "next_action": "Before assets, provide explicit instruction/support for known prerequisite g-possessive-de and resolve non-foundation grammar declarations per pattern; never create an unreserved grammar ID."
+    }
+  ],
+  "input_preservation": "Envelope and inputs.json only read; all six input hashes matched pinned values. No canonical files, manifests, schemas or assets edited.",
+  "review_status": {
+    "independent_model_review": "pending",
+    "human_review": "pending",
+    "publication": "blocked"
+  },
+  "exact_next_action": "Review and accept or revise the two bounded de objectives s000016/s000017 and five source-backed patterns; keep all remaining objectives blocked/deferred, obtain grammar evidence for s000018 and lexical identity decisions before expanding or claiming a complete inventory. Coordinator alone may merge accepted staging records.",
+  "handoff_hash_policy": "SHA-256 values cover listed output bytes. handoff.json is excluded from its own output hash list to avoid a self-reference."
+}

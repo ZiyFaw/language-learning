@@ -1,0 +1,731 @@
+{
+  "phase": "blind_solve",
+  "assets": [
+    {
+      "asset_id": "a-000506-listening-001",
+      "input_revision": 1,
+      "input_content_sha256": "52867f4f5c80768780d1e70a1883f2134be09c538f9550b39bb1a1cacf10586e",
+      "type": "listening",
+      "text": "今晚谁负责幕布？\n我在后面的操作间控制幕布。原来是你给信号，对吗？\n对，可是开场时我要上台。今天请演员给信号。\n好，我等演员举手。",
+      "instructions": {
+        "en": "Listen to the recording and answer the three questions.",
+        "zh": "听录音，回答三个问题。"
+      },
+      "scenario": {
+        "en": "Dividing tasks before a performance.",
+        "zh": "演出前的分工。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "What does the operator do with the curtain?",
+            "zh": "操作员对幕布做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Checks its color",
+                "zh": "检查幕布的颜色"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Operates its movement",
+                "zh": "操纵幕布的动作"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Repairs its holes",
+                "zh": "修补幕布的破洞"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "Who gives the cue today?",
+            "zh": "今天谁给信号？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The actor",
+                "zh": "演员"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The operator",
+                "zh": "操作员"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "The manager speaking",
+                "zh": "说话的负责人"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "Why is a different person giving the cue?",
+            "zh": "为什么换人给信号？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The manager must go onstage at the start",
+                "zh": "负责人开场时要上台"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "There is nobody in the booth",
+                "zh": "操作间没有人"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "The actor is leaving the theater",
+                "zh": "演员要离开剧场"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "stage_manager",
+          "role": "Stage manager arranging cues, who must go onstage at the start."
+        },
+        {
+          "id": "operator",
+          "role": "Curtain operator in a booth at the rear."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "stage_manager",
+          "text": "今晚谁负责幕布？"
+        },
+        {
+          "speaker": "operator",
+          "text": "我在后面的操作间控制幕布。原来是你给信号，对吗？"
+        },
+        {
+          "speaker": "stage_manager",
+          "text": "对，可是开场时我要上台。今天请演员给信号。"
+        },
+        {
+          "speaker": "operator",
+          "text": "好，我等演员举手。"
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-listening-002",
+      "input_revision": 1,
+      "input_content_sha256": "2bb42c3eff842d74287c328dbb5a33784c7611fa22f8253f7d9f7d853d280708",
+      "type": "listening",
+      "text": "棋下完了，你怎么不说话？\n我输了，心里很生气。我先控制情绪。\n那我先收棋子。你想喝水吗？\n好，水在桌上。等一会儿，我再和你谈刚才那步棋。",
+      "instructions": {
+        "en": "Listen to the recording and answer the three questions.",
+        "zh": "听录音，回答三个问题。"
+      },
+      "scenario": {
+        "en": "A conversation after a board game.",
+        "zh": "下棋后的交谈。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "How does the player first deal with their emotions?",
+            "zh": "下棋的人先怎样对待情绪？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Vents them at the friend",
+                "zh": "向朋友发泄"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Pretends to have no emotions",
+                "zh": "假装没有情绪"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Keeps their own emotions in check",
+                "zh": "约束自己的情绪"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "What does the friend do first?",
+            "zh": "朋友先做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Plays another game",
+                "zh": "再下一局棋"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Puts away the game pieces",
+                "zh": "收棋子"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Goes to buy water",
+                "zh": "去买水"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "What will they discuss shortly?",
+            "zh": "两人稍后谈什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The price of the table",
+                "zh": "桌子的价格"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Tomorrow’s match",
+                "zh": "明天的比赛"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "A move from the game",
+                "zh": "刚才的一步棋"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "friend",
+          "role": "Friend who has just finished the game and offers water."
+        },
+        {
+          "id": "player",
+          "role": "Player who lost and is angry, speaking in the first person; no real person is named."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "friend",
+          "text": "棋下完了，你怎么不说话？"
+        },
+        {
+          "speaker": "player",
+          "text": "我输了，心里很生气。我先控制情绪。"
+        },
+        {
+          "speaker": "friend",
+          "text": "那我先收棋子。你想喝水吗？"
+        },
+        {
+          "speaker": "player",
+          "text": "好，水在桌上。等一会儿，我再和你谈刚才那步棋。"
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-listening-003",
+      "input_revision": 1,
+      "input_content_sha256": "803e1b344ca3a33afff8ef7d3ecfa42c0da77b1ab34565416fb051d3fd00a8a5",
+      "type": "listening",
+      "text": "明天步行游览，我的包重五公斤。还带这本大书吗？\n我把每个包的重量控制在四公斤以内。这本书先留在旅馆。\n好。明天在哪里集合？\n早上八点，在旅馆门口。",
+      "instructions": {
+        "en": "Listen to the recording and answer the three questions.",
+        "zh": "听录音，回答三个问题。"
+      },
+      "scenario": {
+        "en": "Packing before a walking tour.",
+        "zh": "步行游览前整理行李。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "What does the leader do about each bag’s weight?",
+            "zh": "领队对每个包的重量做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Keeps it within a specified upper limit",
+                "zh": "使重量保持在规定上限内"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Only records it",
+                "zh": "只记录重量"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Only guesses it",
+                "zh": "只猜测重量"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "Where will the large book stay?",
+            "zh": "大书放在哪里？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "In the hotel",
+                "zh": "旅馆里"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "In the leader’s bag",
+                "zh": "领队的包里"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "At the hotel entrance",
+                "zh": "旅馆门口"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "At what time do they meet tomorrow?",
+            "zh": "明天几点集合？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Seven in the morning",
+                "zh": "早上七点"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Eight in the morning",
+                "zh": "早上八点"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Eight in the evening",
+                "zh": "晚上八点"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "walker",
+          "role": "Walking-tour participant whose packed bag weighs five kilograms."
+        },
+        {
+          "id": "leader",
+          "role": "Tour leader speaking as 我, setting a four-kilogram upper limit for each bag."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "walker",
+          "text": "明天步行游览，我的包重五公斤。还带这本大书吗？"
+        },
+        {
+          "speaker": "leader",
+          "text": "我把每个包的重量控制在四公斤以内。这本书先留在旅馆。"
+        },
+        {
+          "speaker": "walker",
+          "text": "好。明天在哪里集合？"
+        },
+        {
+          "speaker": "leader",
+          "text": "早上八点，在旅馆门口。"
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-reading-001",
+      "input_revision": 1,
+      "input_content_sha256": "6cd07a88149a1ea997a6ef0f4d2bb93aea8adcd045b666d3462cf8f64c89ecae",
+      "type": "reading",
+      "text": "今天的缝纫课上，我用一块薄布做围巾。我控制缝纫机的速度，脚轻轻地踩踏板。布太薄，机器快了容易破。老师让我先在旧布上练习。十分钟以后，我再做围巾，布没有破。",
+      "instructions": {
+        "en": "Read the passage and choose the best answers.",
+        "zh": "读短文，选择最合适的答案。"
+      },
+      "scenario": {
+        "en": "A learner’s sewing-class record.",
+        "zh": "缝纫课上的练习记录。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "What does the writer do with the machine’s speed?",
+            "zh": "“我”对机器的速度做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Only observes it",
+                "zh": "只观察速度"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Regulates it",
+                "zh": "调节速度"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Measures it",
+                "zh": "测量速度"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "What does the teacher have the writer practice on first?",
+            "zh": "老师让“我”先用什么练习？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "A new scarf",
+                "zh": "新围巾"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Old fabric",
+                "zh": "旧布"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Paper",
+                "zh": "纸"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "What happens to the fabric when the learner makes the scarf ten minutes later?",
+            "zh": "十分钟以后做围巾，布怎么样？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "It tears",
+                "zh": "破了"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "It disappears",
+                "zh": "不见了"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "It does not tear",
+                "zh": "没有破"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-reading-002",
+      "input_revision": 1,
+      "input_content_sha256": "50500d9237231443690299fc95429512e243c12f267965d42027dc3168f3f8b2",
+      "type": "reading",
+      "text": "今天我拍一张正式的照片。摄影师要我表情严肃，可是旁边的小狗一直追尾巴，我很想笑。我控制自己。摄影师没有催我，先去关门。我看着墙上的日历，等他回来拍照。",
+      "instructions": {
+        "en": "Read the passage and choose the best answers.",
+        "zh": "读短文，选择最合适的答案。"
+      },
+      "scenario": {
+        "en": "A distraction during a formal portrait session.",
+        "zh": "拍正式照片时的小插曲。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "In 我控制自己, what does the writer do?",
+            "zh": "“我控制自己”中，“我”做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Restricts the dog’s movements",
+                "zh": "限制小狗的动作"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Directs the photographer",
+                "zh": "指挥摄影师"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Restrains their own reaction",
+                "zh": "约束自己的反应"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "What makes the writer want to laugh?",
+            "zh": "什么让“我”想笑？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The photographer’s expression",
+                "zh": "摄影师的表情"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The calendar on the wall",
+                "zh": "墙上的日历"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "The dog chasing its tail",
+                "zh": "小狗追尾巴"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "What does the photographer go to do first?",
+            "zh": "摄影师先去做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Fetch the calendar",
+                "zh": "拿日历"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Close the door",
+                "zh": "关门"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Walk the dog",
+                "zh": "带小狗散步"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000506-reading-003",
+      "input_revision": 1,
+      "input_content_sha256": "f002fd135f2dccf55d8542f15f085c48e0eab61fc1367521ac478db78738ea5b",
+      "type": "reading",
+      "text": "花园里有十盆新种的小花。上次浇水以后，盆底一直流水，土太湿。今天志愿者把每盆花的用水量控制在两百毫升以内。他用量杯浇水，先浇窗边的三盆。剩下的花下午再浇。",
+      "instructions": {
+        "en": "Read the passage and choose the best answers.",
+        "zh": "读短文，选择最合适的答案。"
+      },
+      "scenario": {
+        "en": "A garden volunteer’s watering plan.",
+        "zh": "花园志愿者的浇水安排。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "How does the volunteer handle the water quantity for each pot?",
+            "zh": "志愿者怎样处理每盆花的用水量？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Only estimates it",
+                "zh": "只估计用水量"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Only writes it down",
+                "zh": "只记下用水量"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Keeps it within the stated upper limit",
+                "zh": "使它保持在所说的上限内"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "What was the soil like after the previous watering?",
+            "zh": "上次浇水以后，土怎么样？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Too wet",
+                "zh": "太湿"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Too dry",
+                "zh": "太干"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Too cold",
+                "zh": "太冷"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "Which pots are watered first today?",
+            "zh": "今天先浇哪几盆花？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The three beside the window",
+                "zh": "窗边的三盆"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The three beside the door",
+                "zh": "门边的三盆"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "All ten pots",
+                "zh": "所有十盆"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

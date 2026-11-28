@@ -1,0 +1,32 @@
+{
+  "job_id": "TOOL-BATCH-PREFLIGHT-001",
+  "iteration": 2,
+  "state": "proposed_for_coordinator_inspection",
+  "outputs": {
+    "batch_check.py": "349a33b6410e135c309ea63b5fc1f9d7a7d77a60fa1ce797932b0837054a0e5d",
+    "test_batch_check.py": "94c83aaf32f3831d0db947deb2f3e253f3cbb772d1151ddfee1ce612825c13af",
+    "test_context_regressions.py": "669b4cada2d30b225984b3262edaa86bb7c7e1d72c7df89db8e99f2c105757d6",
+    "README.md": "2cc7bf99975280d7b7b6236381dc90b9f00a4bb1b5300532cd92f8445fc0b3e8"
+  },
+  "prior_proposal": "revision-v1/",
+  "checks": [
+    {
+      "command": "python -m unittest discover -s staging/TOOL-BATCH-PREFLIGHT-001 -p 'test_*.py'",
+      "result": "13 tests passed; reported 1.149 seconds"
+    },
+    {
+      "command": "sha256sum tools/validate.py tools/annotate.py",
+      "result": "Both match the iteration-2 assignment input pins."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "tool-review-002",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "README.md installation note; batch_check.py CONTENT",
+      "next_action": "Coordinator inspect proposal and adapt CONTENT when installing under tools, then rerun tests."
+    }
+  ],
+  "next_step": "Coordinator inspect and decide whether to install; no linguistic or workflow approvals created."
+}

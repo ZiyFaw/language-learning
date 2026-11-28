@@ -1,0 +1,32 @@
+{
+  "job_id": "TOOL-PACKETS-001",
+  "batch_id": "TOOL-PACKETS-001",
+  "worker_identity": "/root/tool_packets_001",
+  "round": 1,
+  "output_sha256": {
+    "staging/TOOL-PACKETS-001/production_packets.py": "4184e860b74b8313cebc9d3ed1d7e478033221424d18fe0f09c5135cc19b90f3",
+    "staging/TOOL-PACKETS-001/test_production_packets.py": "2c6df63cd06fe1db93d34f382692e7848c352c82a57a12065ce9660dbf676351",
+    "staging/TOOL-PACKETS-001/README.md": "27ffb3e79b14dd6ccd9a7d5a7d5f5a084c70fb9ab9ff7d0c4945342012b60c0e"
+  },
+  "validation": [
+    "Six unittest cases passed; real speaking and reading source projections and path-bound annotations verified without source writes.",
+    "Real asset compact serialized bytes: productive speaking 51276 of source 306508; reading Phase B 48201 of source 221218; reading recheck 53665 of source 230047. Three assets each."
+  ],
+  "unresolved_issues": [
+    {
+      "id": "PACKETS-001",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "Measured byte sizes in README; no tokenizer or token budget guarantee",
+      "next_action": "Coordinator assess model context size and split review jobs if needed."
+    },
+    {
+      "id": "PACKETS-002",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "README: multi-file writes are not crash-atomic",
+      "next_action": "Serialize calls and resolve partial outputs after interrupted writes."
+    }
+  ],
+  "next_step": "Coordinator review, validate and install if suitable. Round zero proposal preserved under history/round0."
+}

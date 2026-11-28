@@ -1,0 +1,1085 @@
+{
+  "frozen": {
+    "freeze_ref": "production/frozen/e000012-v1.json",
+    "entry_id": "e000012",
+    "sense_id": "s000006",
+    "definition": "person/people human noun; unrelated compounds do not assess this free noun",
+    "pinyin": "ren2 / rén",
+    "patterns": {
+      "p000009": "person/people noun",
+      "p000010": "numeral + 个 + 人 only; explicit scaffold; 位/名 distribution deferred"
+    },
+    "evidence": [
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 5664,
+        "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+        "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+      }
+    ],
+    "human_approved": false
+  },
+  "assets": [
+    {
+      "id": "a-000012-reading-001",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "reading",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009"
+      ],
+      "content_family_id": "f-000012-reading-001",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "我打开教室的门。里面没有人，只有桌子和椅子。窗边的外套很像坐着的人，我走近一看，椅子上只有外套。我把书放在桌上，关好窗户，去门外等老师。",
+      "instructions": {
+        "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+        "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "检查空教室。",
+          "en": "Checking an empty classroom."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "教室里有什么？",
+              "en": "What is in the classroom?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "桌椅和外套，没有人。",
+                  "en": "Furniture and a coat, with no people."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "有人坐在窗边。",
+                  "en": "A person is sitting by the window."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "老师在桌边。",
+                  "en": "The teacher is beside the desk."
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "“没有人”说明没有人在里面，桌椅是物品。",
+              "en": "没有人 says no human is inside; the furniture consists of objects."
+            },
+            "evidence_quote": "里面没有人，只有桌子和椅子。",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 8,
+              "end": 22
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "窗边像人的是什么？",
+              "en": "What looks like a person by the window?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "书。",
+                  "en": "A book."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "桌子。",
+                  "en": "A desk."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "外套。",
+                  "en": "A coat."
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "外套看起来像坐着的人。",
+              "en": "The coat looks like a seated human."
+            },
+            "evidence_quote": "窗边的外套很像坐着的人",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 22,
+              "end": 33
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "我最后在哪里等老师？",
+              "en": "Where do I wait for the teacher at the end?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "窗边。",
+                  "en": "By the window."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "门外。",
+                  "en": "Outside the door."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "桌边。",
+                  "en": "Beside the desk."
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "我去门外等老师。",
+              "en": "I go outside the door to wait for the teacher."
+            },
+            "evidence_quote": "去门外等老师。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 61,
+              "end": 68
+            }
+          }
+        ],
+        "author_support_glosses": [
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "打开",
+            "gloss": "open"
+          },
+          {
+            "surface": "教室",
+            "gloss": "classroom"
+          },
+          {
+            "surface": "门",
+            "gloss": "door"
+          },
+          {
+            "surface": "里面",
+            "gloss": "inside"
+          },
+          {
+            "surface": "没有",
+            "gloss": "there is no / there are no"
+          },
+          {
+            "surface": "只有",
+            "gloss": "there is/are only"
+          },
+          {
+            "surface": "桌子",
+            "gloss": "desk"
+          },
+          {
+            "surface": "和",
+            "gloss": "and"
+          },
+          {
+            "surface": "椅子",
+            "gloss": "chair"
+          },
+          {
+            "surface": "窗边",
+            "gloss": "by the window"
+          },
+          {
+            "surface": "外套",
+            "gloss": "coat"
+          },
+          {
+            "surface": "很像",
+            "gloss": "looks very much like"
+          },
+          {
+            "surface": "坐着",
+            "gloss": "sitting"
+          },
+          {
+            "surface": "走近",
+            "gloss": "walk closer"
+          },
+          {
+            "surface": "一看",
+            "gloss": "take a look"
+          },
+          {
+            "surface": "上",
+            "gloss": "on"
+          },
+          {
+            "surface": "把",
+            "gloss": "marks the object being handled"
+          },
+          {
+            "surface": "书",
+            "gloss": "book"
+          },
+          {
+            "surface": "放在",
+            "gloss": "put on / place at"
+          },
+          {
+            "surface": "桌上",
+            "gloss": "on the desk"
+          },
+          {
+            "surface": "关好",
+            "gloss": "close securely"
+          },
+          {
+            "surface": "窗户",
+            "gloss": "window"
+          },
+          {
+            "surface": "去",
+            "gloss": "go"
+          },
+          {
+            "surface": "门外",
+            "gloss": "outside the door"
+          },
+          {
+            "surface": "等",
+            "gloss": "wait for"
+          },
+          {
+            "surface": "老师",
+            "gloss": "teacher"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_declared": "scaffolded beginner; all contextual vocabulary and extra grammar supported",
+        "target_dependence_rationale": {
+          "q1": "Requires interpreting 人 as a human referent in this context. 没有人 says no human is inside; the furniture consists of objects.",
+          "q2": "Requires interpreting 人 as a human referent in this context. The coat looks like a seated human."
+        },
+        "support_policy": "Provide contextual glosses for all non-target language, including question and option language; coordinator resolves any remaining lexical units. Foundation membership does not imply mastery."
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "没有 / 只有",
+          "explanation": "没有人 means there are no people; 只有 introduces the only things present.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "的 / location phrases",
+          "explanation": "的 connects a place or description to a noun; 窗边 and 门外 mean by the window and outside the door.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "坐着 / 走近一看",
+          "explanation": "着 marks a continuing posture; 走近一看 means walk closer and take a look.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "把书放在桌上 / 关好",
+          "explanation": "把 introduces the handled object; 放在 gives its destination; 好 marks completion to the desired state.",
+          "scaffold_status": "explicitly_scaffolded"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    },
+    {
+      "id": "a-000012-reading-002",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "reading",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009"
+      ],
+      "content_family_id": "f-000012-reading-002",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "商店门口的人在排队。门前放着箱子，路很窄。店主请前面的人往后站，让门口空出来。大家慢慢后退，谁也不推。送货的车到了，箱子很快搬进店里。",
+      "instructions": {
+        "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+        "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "为送货留出安全通道。",
+          "en": "Making a safe passage for a delivery."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "店主请什么往后站？",
+              "en": "Whom or what does the shopkeeper ask to stand farther back?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "门前的箱子。",
+                  "en": "The boxes in front of the door."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "前面的人。",
+                  "en": "The people at the front."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "送货的车。",
+                  "en": "The delivery vehicle."
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "人指排队的人，他们能听请求并往后站。",
+              "en": "人 refers to the humans in the queue who can respond by standing farther back."
+            },
+            "evidence_quote": "店主请前面的人往后站",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 21,
+              "end": 31
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "为什么门前的路很窄？",
+              "en": "Why is the passage in front of the door narrow?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "车停在门前。",
+                  "en": "A vehicle is parked in front of it."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "大家在搬桌子。",
+                  "en": "Everyone is moving desks."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "门前放着箱子。",
+                  "en": "Boxes are placed in front of it."
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "箱子占着门前的空间。",
+              "en": "The boxes occupy space in front of the door."
+            },
+            "evidence_quote": "门前放着箱子，路很窄。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 10,
+              "end": 21
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "大家怎样后退？",
+              "en": "How does everyone move back?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "慢慢后退，不推。",
+                  "en": "Slowly, without pushing."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "一边推一边走。",
+                  "en": "Walking while pushing."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "跑进商店。",
+                  "en": "Running into the shop."
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "大家慢慢移动，也没有推挤。",
+              "en": "Everyone moves slowly and no one pushes."
+            },
+            "evidence_quote": "大家慢慢后退，谁也不推。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 39,
+              "end": 51
+            }
+          }
+        ],
+        "author_support_glosses": [
+          {
+            "surface": "商店",
+            "gloss": "shop"
+          },
+          {
+            "surface": "门口",
+            "gloss": "entrance"
+          },
+          {
+            "surface": "在排队",
+            "gloss": "are queuing"
+          },
+          {
+            "surface": "门前",
+            "gloss": "in front of the door"
+          },
+          {
+            "surface": "放着",
+            "gloss": "are placed"
+          },
+          {
+            "surface": "箱子",
+            "gloss": "box"
+          },
+          {
+            "surface": "路",
+            "gloss": "passage / path"
+          },
+          {
+            "surface": "很窄",
+            "gloss": "very narrow"
+          },
+          {
+            "surface": "店主",
+            "gloss": "shopkeeper"
+          },
+          {
+            "surface": "请",
+            "gloss": "ask / request"
+          },
+          {
+            "surface": "前面",
+            "gloss": "at the front"
+          },
+          {
+            "surface": "往后站",
+            "gloss": "stand farther back"
+          },
+          {
+            "surface": "让",
+            "gloss": "let / make"
+          },
+          {
+            "surface": "空出来",
+            "gloss": "become clear of obstructions"
+          },
+          {
+            "surface": "大家",
+            "gloss": "everyone"
+          },
+          {
+            "surface": "慢慢",
+            "gloss": "slowly"
+          },
+          {
+            "surface": "后退",
+            "gloss": "move backward"
+          },
+          {
+            "surface": "谁也不推",
+            "gloss": "no one pushes"
+          },
+          {
+            "surface": "送货",
+            "gloss": "deliver goods"
+          },
+          {
+            "surface": "车",
+            "gloss": "vehicle"
+          },
+          {
+            "surface": "到了",
+            "gloss": "has arrived"
+          },
+          {
+            "surface": "很快",
+            "gloss": "quickly"
+          },
+          {
+            "surface": "搬进",
+            "gloss": "move into"
+          },
+          {
+            "surface": "店里",
+            "gloss": "inside the shop"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_declared": "scaffolded beginner; all contextual vocabulary and extra grammar supported",
+        "target_dependence_rationale": {
+          "q1": "Requires interpreting 人 as a human referent in this context. 人 refers to the humans in the queue who can respond by standing farther back."
+        },
+        "support_policy": "Provide contextual glosses for all non-target language, including question and option language; coordinator resolves any remaining lexical units. Foundation membership does not imply mastery."
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "的 / 在 + verb / 放着",
+          "explanation": "的 marks a modifier; 在排队 marks an ongoing action; 放着 describes objects remaining in position.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "请…往后站 / 让…空出来",
+          "explanation": "请 introduces a request; 往后 gives backward direction; 让 introduces the desired result of clearing the entrance.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "谁也不… / 到了 / 搬进",
+          "explanation": "谁也不 means no one does the action; 了 marks arrival as completed; 进 marks movement inward.",
+          "scaffold_status": "explicitly_scaffolded"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    },
+    {
+      "id": "a-000012-reading-003",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "reading",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009",
+        "p000010"
+      ],
+      "content_family_id": "f-000012-reading-003",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "这张照片里有三个人：中间的人抱着猫，左边的人拿着书，右边的人扶着自行车。猫看着镜头，车靠着墙。我想把照片送给中间的人，谢谢他帮我照顾猫。",
+      "instructions": {
+        "zh": "阅读短文，选择答案。可查看词语和语法提示。",
+        "en": "Read the passage and choose an answer. Vocabulary and grammar help are available."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "用照片辨认收照片的人。",
+          "en": "Identifying a photograph recipient from a description."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "照片里的“三个人”包括猫吗？",
+              "en": "Does 三个人 in the photo include the cat?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "包括猫和自行车。",
+                  "en": "It includes the cat and bicycle."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "只包括猫。",
+                  "en": "It includes only the cat."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "不包括猫，只指三个人。",
+                  "en": "No; it refers to three humans."
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "三个人只计数人，不包括猫或自行车。",
+              "en": "The count 三个人 is a count of humans; neither the cat nor the bicycle is included."
+            },
+            "evidence_quote": "这张照片里有三个人",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 9
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "谁会收到照片？",
+              "en": "Who is intended to receive the photo?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "抱着猫的人。",
+                  "en": "The person holding the cat."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "拿着书的人。",
+                  "en": "The person holding a book."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "扶着车的人。",
+                  "en": "The person steadying a bicycle."
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "中间的人抱着猫，也是收照片的人。",
+              "en": "The person in the middle is holding the cat and is the intended recipient."
+            },
+            "evidence_quote": "我想把照片送给中间的人",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 47,
+              "end": 58
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "为什么要送照片？",
+              "en": "Why give the photo?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "谢谢借书。",
+                  "en": "To thank someone for lending a book."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "谢谢帮忙照顾猫。",
+                  "en": "To thank someone for helping care for the cat."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "谢谢修自行车。",
+                  "en": "To thank someone for repairing a bicycle."
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "送照片是为了感谢照顾猫的帮助。",
+              "en": "The photo expresses thanks for help caring for the cat."
+            },
+            "evidence_quote": "谢谢他帮我照顾猫。",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 59,
+              "end": 68
+            }
+          }
+        ],
+        "author_support_glosses": [
+          {
+            "surface": "这张照片",
+            "gloss": "this photograph (张 is a flat-object classifier)"
+          },
+          {
+            "surface": "里有",
+            "gloss": "there is/are in"
+          },
+          {
+            "surface": "三",
+            "gloss": "three"
+          },
+          {
+            "surface": "个",
+            "gloss": "classifier used here for counting people"
+          },
+          {
+            "surface": "中间",
+            "gloss": "in the middle"
+          },
+          {
+            "surface": "抱着",
+            "gloss": "holding in the arms"
+          },
+          {
+            "surface": "猫",
+            "gloss": "cat"
+          },
+          {
+            "surface": "左边",
+            "gloss": "on the left"
+          },
+          {
+            "surface": "拿着",
+            "gloss": "holding"
+          },
+          {
+            "surface": "书",
+            "gloss": "book"
+          },
+          {
+            "surface": "右边",
+            "gloss": "on the right"
+          },
+          {
+            "surface": "扶着",
+            "gloss": "steadying / supporting"
+          },
+          {
+            "surface": "自行车",
+            "gloss": "bicycle"
+          },
+          {
+            "surface": "看着",
+            "gloss": "looking at"
+          },
+          {
+            "surface": "镜头",
+            "gloss": "camera lens"
+          },
+          {
+            "surface": "车",
+            "gloss": "vehicle; here the bicycle"
+          },
+          {
+            "surface": "靠着",
+            "gloss": "leaning against"
+          },
+          {
+            "surface": "墙",
+            "gloss": "wall"
+          },
+          {
+            "surface": "我想",
+            "gloss": "I would like to"
+          },
+          {
+            "surface": "把",
+            "gloss": "marks the object being handled"
+          },
+          {
+            "surface": "送给",
+            "gloss": "give to"
+          },
+          {
+            "surface": "谢谢",
+            "gloss": "thank"
+          },
+          {
+            "surface": "他",
+            "gloss": "he / him"
+          },
+          {
+            "surface": "帮我",
+            "gloss": "help me"
+          },
+          {
+            "surface": "照顾",
+            "gloss": "care for"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_declared": "scaffolded beginner; all contextual vocabulary and extra grammar supported",
+        "target_dependence_rationale": {
+          "q1": "Requires interpreting 人 as a human referent in this context. The count 三个人 is a count of humans; neither the cat nor the bicycle is included.",
+          "q2": "Requires interpreting 人 as a human referent in this context. The person in the middle is holding the cat and is the intended recipient."
+        },
+        "support_policy": "Provide contextual glosses for all non-target language, including question and option language; coordinator resolves any remaining lexical units. Foundation membership does not imply mastery."
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "三 + 个 + 人",
+          "explanation": "三 means three; 个 is the classifier in this counted-human phrase. The cat and bicycle are outside the human count.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "这张照片 / 的 / 里有",
+          "explanation": "这张 identifies this flat item; 的 connects position to a noun; 里有 introduces the contents of the photo.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "verb + 着",
+          "explanation": "着 presents a maintained action or position: holding, looking, steadying, or leaning.",
+          "scaffold_status": "explicitly_scaffolded"
+        },
+        {
+          "construction": "想把…送给… / 谢谢他帮我…",
+          "explanation": "想 expresses intention; 把 marks the photo being given; 给 introduces its recipient; the final clause states the help being thanked for.",
+          "scaffold_status": "explicitly_scaffolded"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    }
+  ],
+  "review_findings": [
+    {
+      "asset_id": "a-000012-reading-001",
+      "findings": [
+        {
+          "id": "R001-target",
+          "severity": "major",
+          "path": "payload.questions[q1,q2].target_dependent",
+          "evidence": "q1=true; q2=true; q2 options 书 / 桌子 / 外套",
+          "finding": "q2 is an object-identification item: a learner can match 窗边的外套很像... to the window question and choose 外套 without understanding 人. q1 also has a coat-only statement that eliminates the apparent seated person independently of the target; its rationale does not demonstrate a shortcut-free target requirement.",
+          "next_action": "Mark q2 false. Rework at least one question so distinguishing the human referent is necessary after non-target language is scaffolded; test that masking 人 leaves multiple plausible answers. Re-evaluate q1 rather than claiming target dependence from lexical presence.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R001-coherence",
+          "severity": "minor",
+          "path": "text; payload.questions[0].prompt; payload.questions[0].evidence_quote",
+          "evidence": "里面没有人，只有桌子和椅子。 / 椅子上只有外套。 / 教室里有什么？",
+          "finding": "The initial exhaustive 只有 list omits the later coat. The question also leaves unclear whether no people refers to before or after the narrator enters. The saved q1 evidence supports absence and furniture but omits the coat included in answer A.",
+          "next_action": "Make the initial inventory consistent with the coat and anchor q1 to the initial inspection or use no other people. Choose a unique evidence quote including all facts needed by A.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R001-someone",
+          "severity": "major",
+          "path": "field_annotations[path=payload.questions.0.options.1.text.zh].tokens",
+          "evidence": "有人坐在窗边。: 有人[0,2) -> e000305",
+          "finding": "Existential 有 + free noun 人 is swallowed by a whole-candidate match. This hides the target occurrence and treats a contextual construction as independently mastered supporting vocabulary.",
+          "next_action": "Split 有[0,1) and 人[1,2), with target 人 -> e000012 and 有 -> e000010, then regenerate supporting vocabulary and difficulty metadata. If retaining a larger span, explicitly represent its compositional target analysis and resolve the candidate ambiguity.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R001-slang",
+          "severity": "major",
+          "path": "field_annotations[path=payload.questions.2.explanation.zh].tokens; corresponding glossed_exceptions",
+          "evidence": "我去门外等老师。: 我去[0,2) gloss=(slang) what the ...!; oh my god!; that's insane!",
+          "finding": "我去 is ordinary subject + motion verb in this explanation, not the slang exclamation selected by longest match.",
+          "next_action": "Replace with 我[0,1) -> e000001 and 去[1,2) -> e000067; remove the slang gloss/evidence exception and regenerate dependent metadata.",
+          "blocks_acceptance": true
+        }
+      ],
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-002",
+      "findings": [
+        {
+          "id": "R002-human",
+          "severity": "major",
+          "path": "payload.questions[0].prompt/options/target_dependent",
+          "evidence": "店主请什么往后站？ / boxes vs people vs delivery vehicle",
+          "finding": "The Chinese 什么 question is unnatural for the explicit human request. Standing back in response to a request is possible only for the human option, so the answer can be selected through verb semantics and world knowledge without decoding 人. The explanation explicitly endorses that shortcut.",
+          "next_action": "Use natural 谁/which-group wording with plausible participants and revise the passage/alternatives so human-reference interpretation is necessary. Recheck target dependence rather than only changing 什么 to 谁.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R002-arrival",
+          "severity": "major",
+          "path": "glossed_exceptions[surface=到了].source_evidence",
+          "evidence": "到了 gloss=has arrived; cited source_row=到了 [dao4 liao3] /at last/finally/in the end/",
+          "finding": "The editorial gloss is correct here, but the attached dictionary row describes another segmentation/pronunciation and does not support arrival plus aspect 了.",
+          "next_action": "Segment 到 + aspect 了, or retain a contextual construction gloss without attaching this unrelated 到了 row as support. Keep the existing correct completion explanation and update annotations/support metadata.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R002-grammar",
+          "severity": "major",
+          "path": "grammar_prerequisites; grammar_exceptions; payload.questions[2].options[1].text.zh",
+          "evidence": "grammar_prerequisites=[g-svo]; 一边推一边走。",
+          "finding": "The payload uses the simultaneous-action 一边...一边... construction without a declared scaffold; the passage grammar list does not cover it.",
+          "next_action": "Add an explicit contextual 一边...一边... scaffold or replace the distractor with supported language; check the revised entire Chinese payload for undeclared constructions.",
+          "blocks_acceptance": true
+        }
+      ],
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-reading-003",
+      "findings": [
+        {
+          "id": "R003-countseg",
+          "severity": "major",
+          "path": "tokens; field_annotations for q1 prompt/option C/explanation",
+          "evidence": "text 三个人: 三[6,7) + 个人[7,9)->e000342; same 个人 token in q1 fields",
+          "finding": "This is numeral + 个 + free 人, not the independent lexical word 个人. The annotation masks the required p000010 realization and introduces the wrong supporting entry.",
+          "next_action": "Segment 三 + 个 + 人 in text and every quoted/repeated occurrence; map 个 to its classifier support and 人 to e000012. Remove e000342 where it results only from these false matches and recompute coverage/difficulty.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R003-target",
+          "severity": "major",
+          "path": "payload.questions[0:2].target_dependent; grammar_exceptions[0]",
+          "evidence": "q1 cat/bicycle versus three humans; q2 intended recipient=cat holder; grammar help: The cat and bicycle are outside the human count.",
+          "finding": "q1 has implausible category distractors and its grammar help explicitly supplies the tested exclusion. q2 tests matching middle position to the cat holder; removing 人 does not prevent that match. Neither true annotation establishes a necessary target distinction.",
+          "next_action": "Mark q2 false; remove answer-specific cat/bicycle exclusion from pre-answer grammar help; design a natural counting/reference check with plausible competitors requiring the human noun/construction rather than numerical or verb cues alone.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R003-equivalence",
+          "severity": "minor",
+          "path": "payload.questions[1].prompt.zh; payload.questions[2].options[0].text.zh",
+          "evidence": "谁会收到照片？ vs Who is intended to receive the photo?; 谢谢借书。 vs lending a book",
+          "finding": "The Chinese future wording is stronger than the narrator's intention, and bare 借书 does not specify the lending direction expressed in English.",
+          "next_action": "Use 我想把照片送给谁？ and explicit lending wording such as 谢谢他把书借给我 if that distractor is retained; regenerate affected field support.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R003-evidence",
+          "severity": "minor",
+          "path": "payload.questions[1].evidence_quote",
+          "evidence": "我想把照片送给中间的人",
+          "finding": "The quoted clause establishes the middle person as recipient but does not establish that the middle person holds the cat, which is required for answer A.",
+          "next_action": "Use the permitted evidence representation to include both necessary facts or rewrite passage/question so a unique exact contiguous quote contains the full inference. Preserve exact offsets.",
+          "blocks_acceptance": true
+        }
+      ],
+      "decision": "changes_required"
+    }
+  ],
+  "shared_findings": [
+    {
+      "id": "COMMON-answer-order",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-001",
+        "a-000012-reading-002",
+        "a-000012-reading-003",
+        "a-000012-reading-004",
+        "a-000012-reading-005",
+        "a-000012-reading-006"
+      ],
+      "evidence": "q1/q2/q3 key triples: ACB, BCA, CAB, BCA, ABC, CAB. Every passage uses A/B/C exactly once.",
+      "finding": "The six passages expose a repeated within-passage answer permutation constraint: once two answers are known the third can be guessed without reading it.",
+      "next_action": "Remove the exactly-one-of-each position constraint; permute choices independently and review the revised collection for answer-position shortcuts.",
+      "blocks_acceptance": true
+    },
+    {
+      "id": "COMMON-question-support",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-reading-001",
+        "a-000012-reading-002",
+        "a-000012-reading-003",
+        "a-000012-reading-004",
+        "a-000012-reading-005",
+        "a-000012-reading-006"
+      ],
+      "evidence": "Every asset grammar_prerequisites=[g-svo]. All have wh questions; 003/005 also use 吗. Supplied grammar_exceptions do not explain question-word or 吗 formation.",
+      "finding": "Grammar support is mainly for passage constructions while Chinese questions/options/explanations introduce additional patterns. The requirement to support all Chinese payload language has not been met.",
+      "next_action": "Audit every Chinese field, declare the applicable g-question-word/g-question-ma and other realized prerequisites or explicit contextual exceptions, and provide learner-facing support without revealing the assessed answer.",
+      "blocks_acceptance": true
+    },
+    {
+      "id": "COMMON-gloss-selection",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-reading-001",
+        "a-000012-reading-002",
+        "a-000012-reading-003",
+        "a-000012-reading-004",
+        "a-000012-reading-005",
+        "a-000012-reading-006"
+      ],
+      "evidence": "instructions/zh field 语法 gloss=grammar; (computing) syntax; 提示 gloss=to point out; to remind ... suggestion; tip; reminder; notice. Additional raw candidates include 桌 classifier-for-banquet-tables and 挤 find time in a busy schedule.",
+      "finding": "Several annotations retain full unrelated dictionary sense lists instead of selecting the contextual learner gloss. Pending/raw candidates are understandable pipeline output but are not reviewed beginner support.",
+      "next_action": "Select concise contextual glosses throughout passage and payload, remove unrelated senses, and mark reviewed contextual decisions explicitly before acceptance.",
+      "blocks_acceptance": true
+    }
+  ],
+  "review_path": "staging/REVIEW-AUTH-e000012-reading-001/review.json"
+}

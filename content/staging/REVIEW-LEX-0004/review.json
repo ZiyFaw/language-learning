@@ -1,0 +1,555 @@
+{
+  "job_id": "REVIEW-LEX-0004",
+  "author_job": "LEX-0004",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "review_kind": "independent_lexical_review",
+  "reviewer_identity": "/root/review_lex_0004",
+  "overall_decision": "partial_frozen_for_draft",
+  "summary": "Freeze one copular objective s000031 with identity, classification, negation and 吗 question patterns p000061–p000064 for scaffolded drafts. Keep p000065 A-not-A blocked and correctness, command acknowledgment and emphatic assertion s000032–s000034 deferred with blocked authoring. Repair proposal batch metadata before integration. No complete sense inventory or measured sense commonness is asserted.",
+  "required_changes_to_approved_lexical_scope": [],
+  "required_metadata_repairs_before_integration": [
+    "REVIEW-LEX-0004-I07"
+  ],
+  "procedural_independence": {
+    "reviewed_other_worker_outputs": true,
+    "author_conversation": false,
+    "additional_agents": false,
+    "held_out_material_read": false,
+    "canonical_edits": false,
+    "external_writes": false,
+    "blind_receptive_solve": "not_applicable_lexical_review",
+    "human_approval_claimed": false,
+    "human_review": "pending",
+    "model_review": "completed_independent_review",
+    "approval_scope": "bounded_source_supported_lexical_draft_only",
+    "additional_context_read": [
+      "staging/REVIEW-LEX-0003/review.json",
+      "staging/REVIEW-LEX-0003/handoff.json"
+    ],
+    "additional_context_explanation": "Read prior unrelated 的 review as output-format context before the bounded-file restriction was fully applied. No author conversation was read. All 是 decisions below derive from this pinned packet, contract, foundation and original source rows; this procedural exception is disclosed rather than claiming exclusively bounded reads."
+  },
+  "reviewed_output_hashes": {
+    "staging/LEX-0004/lexicon.jsonl": "c25ad1b55abe4e8c1b04c0ae9403cfb89e2d8baf7ab83d0ee21eab68f6e5069f",
+    "staging/LEX-0004/senses.jsonl": "5e92cc4d06c396578b1f458d5afe727ab20ae4b4bdc721fccc42cd31b3c6f12c",
+    "staging/LEX-0004/patterns.jsonl": "7ff1740a7d6efbc3b51c1b89f11add8b2843f53c8b4068a1f5bde7b9944b8a2d",
+    "staging/LEX-0004/pronunciations.jsonl": "24a1984367940fb0c54522ba5365850c66cb2028261ddb0e0fcd5456d4b1ff08",
+    "staging/LEX-0004/freeze-proposal.json": "7f963c8ee7aef36aed26ec80ec50c030bee5d17f83edd3769da6523bd086dc00"
+  },
+  "pinned_input_verification": [
+    {
+      "path": "manifests/sources.json",
+      "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matches": true
+    },
+    {
+      "path": "schemas/contract.md",
+      "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0004/lexicon.jsonl",
+      "expected_sha256": "c25ad1b55abe4e8c1b04c0ae9403cfb89e2d8baf7ab83d0ee21eab68f6e5069f",
+      "actual_sha256": "c25ad1b55abe4e8c1b04c0ae9403cfb89e2d8baf7ab83d0ee21eab68f6e5069f",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0004/senses.jsonl",
+      "expected_sha256": "5e92cc4d06c396578b1f458d5afe727ab20ae4b4bdc721fccc42cd31b3c6f12c",
+      "actual_sha256": "5e92cc4d06c396578b1f458d5afe727ab20ae4b4bdc721fccc42cd31b3c6f12c",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0004/patterns.jsonl",
+      "expected_sha256": "7ff1740a7d6efbc3b51c1b89f11add8b2843f53c8b4068a1f5bde7b9944b8a2d",
+      "actual_sha256": "7ff1740a7d6efbc3b51c1b89f11add8b2843f53c8b4068a1f5bde7b9944b8a2d",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0004/pronunciations.jsonl",
+      "expected_sha256": "24a1984367940fb0c54522ba5365850c66cb2028261ddb0e0fcd5456d4b1ff08",
+      "actual_sha256": "24a1984367940fb0c54522ba5365850c66cb2028261ddb0e0fcd5456d4b1ff08",
+      "matches": true
+    },
+    {
+      "path": "staging/LEX-0004/freeze-proposal.json",
+      "expected_sha256": "7f963c8ee7aef36aed26ec80ec50c030bee5d17f83edd3769da6523bd086dc00",
+      "actual_sha256": "7f963c8ee7aef36aed26ec80ec50c030bee5d17f83edd3769da6523bd086dc00",
+      "matches": true
+    },
+    {
+      "path": "staging/REVIEW-LEX-0004/inputs.json",
+      "expected_sha256": "1ba26d4330aee784d06af042fa00e33ea9505fe02315ae4019272b32f50da39e",
+      "actual_sha256": "1ba26d4330aee784d06af042fa00e33ea9505fe02315ae4019272b32f50da39e",
+      "matches": true
+    }
+  ],
+  "source_verification": {
+    "artifact_path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+    "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+    "matches_source_manifest": true,
+    "row_hash_method": "SHA-256 of exact UTF-8 row without newline",
+    "rows": [
+      {
+        "source_line": 2598,
+        "line_text": "不是 不是 [bu4 shi4] /no/is not/not/",
+        "row_sha256": "c2b64fe2d32eee6827077033d3e5ac61cd73116361e6346ceb81beb48ab7d8c5",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 2599,
+        "line_text": "不是 不是 [bu4 shi5] /fault; blame/",
+        "row_sha256": "2feef6823f956e13a8fe59b4f6fae8ab4f93e3e246493b7c1a30678cb8dedd8e",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 8688,
+        "line_text": "倒是 倒是 [dao4 shi5] /contrary to what one might expect/actually/contrariwise/why don't you/",
+        "row_sha256": "c826528687a144ed82f7a12c700fb6a7bbf4e7158151a69201cb896b4d46e471",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 12988,
+        "line_text": "凡是 凡是 [fan2 shi4] /each and every; every; all; any/",
+        "row_sha256": "69677d7fdf7d24b4b420517a0a4ccbf949ac3b9136841e61364fda58872daadd",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 19089,
+        "line_text": "只是 只是 [zhi3 shi4] /merely; only; just; nothing but/simply/but; however/",
+        "row_sha256": "bfa647a0b29d2fdef8f49a83d5c5184681d48558bcc0284a53f74835ac7c2103",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 33429,
+        "line_text": "實事求是 实事求是 [shi2 shi4 qiu2 shi4] /lit. to seek truth from facts (idiom)/fig. to be practical and realistic/",
+        "row_sha256": "13971afa7a9b5227961b1d05a3faa97b4fb2149798eb7684f31903708bbeb1c4",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 35107,
+        "line_text": "就是 就是 [jiu4 shi4] /exactly; precisely/only; simply; just/(used correlatively with 也[ye3]) even; even if/",
+        "row_sha256": "787834772bd4f89886a44cd5e523bafa067e66ae73fc8927d1fa0b4fabfe50e4",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 53457,
+        "line_text": "是 是 [shi4] /to be (followed by substantives only)/correct; right; true/(respectful acknowledgement of a command) very well/(adverb for emphatic assertion)/",
+        "row_sha256": "02eaa75edf57e9457a9938e46526aace035f95780a85fb1c883067a0e1aedac0",
+        "matches_proposal": true,
+        "review_scope": "primary"
+      },
+      {
+        "source_line": 53458,
+        "line_text": "是不是 是不是 [shi4 bu5 shi4] /is or is not (used to form yes-no questions)/",
+        "row_sha256": "3d8555ec1ea3974eea290b63a1514d3b32b9997f327c38d5345fb50b19fcf8ea",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 53468,
+        "line_text": "是的 是的 [shi4 de5] /yes, that's right/variant of 似的[shi4 de5]/",
+        "row_sha256": "370ae9cb3f96777d31b9bb0d1f8243eb8b186bceddd706af5ac51433ff9b82d0",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 53471,
+        "line_text": "是非 是非 [shi4 fei1] /right and wrong/quarrel; dispute/",
+        "row_sha256": "790a35211f73061330feb02b5cf74421e304f840a411cd8f2e702c99421fb734",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      },
+      {
+        "source_line": 53480,
+        "line_text": "昰 是 [shi4] /variant of 是[shi4]/",
+        "row_sha256": "ac830a338dd4eb6bb193b6ecdf520176af9d12d0ebd76b9fdf44a79181271778",
+        "matches_proposal": true,
+        "review_scope": "primary"
+      },
+      {
+        "source_line": 109594,
+        "line_text": "還是 还是 [hai2 shi5] /still (as before)/had better/unexpectedly/or/",
+        "row_sha256": "fae81bfc7cd92356f9fe8f272440e3e8509c16199552fa6d11bcb870dd3fcbd3",
+        "matches_proposal": true,
+        "review_scope": "supplemental_boundary_evidence"
+      }
+    ],
+    "unique_row_count": 13,
+    "embedded_evidence_occurrences_verified": 31,
+    "all_embedded_source_evidence_matches_original_rows": true,
+    "complete_exact_simplified_headword_scan": [
+      {
+        "source_line": 53457,
+        "line_text": "是 是 [shi4] /to be (followed by substantives only)/correct; right; true/(respectful acknowledgement of a command) very well/(adverb for emphatic assertion)/"
+      },
+      {
+        "source_line": 53480,
+        "line_text": "昰 是 [shi4] /variant of 是[shi4]/"
+      }
+    ]
+  },
+  "entry_decisions": [
+    {
+      "entry_id": "e000006",
+      "decision": "frozen_for_draft",
+      "scope": "partial_bounded_copular_objective_only",
+      "frozen_sense_ids": [
+        "s000031"
+      ],
+      "frozen_pattern_ids": [
+        "p000061",
+        "p000062",
+        "p000063",
+        "p000064"
+      ],
+      "frozen_citation_pronunciation_ids": [
+        "pr000018"
+      ],
+      "inventory_completeness": "unresolved",
+      "reason": "Canonical 是 is identical in Hans/Hant. The two exact simplified-headword source rows are fully accounted for. A spelling inventory and its aggregate token rank do not collapse constructions, independent words, bound occurrences or meanings into one taught objective.",
+      "frequency_review": "Rank/value are preserved packet metadata, not independently recomputed here. Aggregate wordfreq token frequency establishes neither per-function commonness nor contemporary spoken frequency. Copular curriculum priority is an editorial choice; no HSK level is inferred.",
+      "supplemental_boundary_review": "All eleven supplemental rows verify as whole headwords. 不是 bu4 shi4 supports bounded negation; its bu4 shi5 noun row remains distinct. 是不是 supplies a blocked question-function candidate. Other phrases do not create standalone 是 meanings or coverage credit."
+    }
+  ],
+  "sense_decisions": [
+    {
+      "sense_id": "s000031",
+      "decision": "frozen_for_draft",
+      "disposition": "taught_draft",
+      "pattern_ids": [
+        "p000061",
+        "p000062",
+        "p000063",
+        "p000064"
+      ],
+      "blocked_pattern_ids": [
+        "p000065"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 1; negation boundary :2598; scaffold contract g-shi/g-negation-bu/g-question-ma",
+      "reason": "Identity and category membership share one nominal-complement copular relation. Negation and questions change polarity/interrogative form rather than creating meanings. This bounded grouping is an explicit editorial interpretation anchored to the substantive-complement gloss.",
+      "constraints": [
+        "Approve only the four stated frames with clear intended referents or category membership.",
+        "Explicitly teach or scaffold all realized non-target vocabulary, noun-phrase grammar and listed prerequisites.",
+        "No automatic English be coverage, universal yes response, arbitrary adjective predicate, location, existence, focus or ellipsis claim.",
+        "A-not-A p000065 remains blocked independently of the sense-level freeze."
+      ]
+    },
+    {
+      "sense_id": "s000032",
+      "decision": "blocked",
+      "disposition": "deferred_source_supported",
+      "retained_as_source_supported_candidate": true,
+      "pattern_ids": [
+        "p000066"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 2",
+      "reason": "Correct/right/true are alternatives of one correctness group. Contemporary independent versus bound distribution and productive eligibility remain unresolved.",
+      "repair_issue_ids": [
+        "REVIEW-LEX-0004-I02"
+      ]
+    },
+    {
+      "sense_id": "s000033",
+      "decision": "blocked",
+      "disposition": "deferred_source_supported",
+      "retained_as_source_supported_candidate": true,
+      "pattern_ids": [
+        "p000067"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 3",
+      "reason": "Source explicitly supports respectful command acknowledgment; register/context/intonation remain unresolved. Not universal yes or proposition confirmation.",
+      "repair_issue_ids": [
+        "REVIEW-LEX-0004-I03"
+      ]
+    },
+    {
+      "sense_id": "s000034",
+      "decision": "blocked",
+      "disposition": "deferred_source_supported",
+      "retained_as_source_supported_candidate": true,
+      "pattern_ids": [
+        "p000068"
+      ],
+      "evidence": "cedict-20261103:53457 gloss 4",
+      "reason": "Broad emphatic assertion is source-supported; source label does not establish productive predicate distribution or a complete construction inventory.",
+      "repair_issue_ids": [
+        "REVIEW-LEX-0004-I04"
+      ]
+    }
+  ],
+  "pattern_decisions": [
+    {
+      "pattern_id": "p000061",
+      "decision": "frozen_for_draft",
+      "scope": "existing_bounded_frame_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000062",
+      "decision": "frozen_for_draft",
+      "scope": "existing_bounded_frame_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000063",
+      "decision": "frozen_for_draft",
+      "scope": "existing_bounded_frame_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000064",
+      "decision": "frozen_for_draft",
+      "scope": "existing_bounded_frame_and_explicit_constraints_only"
+    },
+    {
+      "pattern_id": "p000065",
+      "decision": "blocked",
+      "issue_ids": [
+        "REVIEW-LEX-0004-I01"
+      ]
+    },
+    {
+      "pattern_id": "p000066",
+      "decision": "blocked",
+      "issue_ids": [
+        "REVIEW-LEX-0004-I02"
+      ]
+    },
+    {
+      "pattern_id": "p000067",
+      "decision": "blocked",
+      "issue_ids": [
+        "REVIEW-LEX-0004-I03"
+      ]
+    },
+    {
+      "pattern_id": "p000068",
+      "decision": "blocked",
+      "issue_ids": [
+        "REVIEW-LEX-0004-I04"
+      ]
+    }
+  ],
+  "pronunciation_decisions": [
+    {
+      "pronunciation_id": "pr000018",
+      "decision": "frozen_for_draft",
+      "scope": "canonical 是 shi4/shì citation reading for s000031 only; deferred-function reading retained as source fact, contextual speech and variant orthographic teaching not frozen"
+    }
+  ],
+  "source_row_dispositions_verified": [
+    {
+      "source_line": 53457,
+      "row_sha256": "02eaa75edf57e9457a9938e46526aace035f95780a85fb1c883067a0e1aedac0",
+      "gloss_dispositions": [
+        {
+          "gloss_indices_1_based": [
+            1
+          ],
+          "sense_ids": [
+            "s000031"
+          ],
+          "disposition": "proposed_copular_core",
+          "reason": "Identity and category membership are two patterns within one copular function, not separate English-gloss senses."
+        },
+        {
+          "gloss_indices_1_based": [
+            2
+          ],
+          "sense_ids": [
+            "s000032"
+          ],
+          "disposition": "retained_function_deferred_for_authoring",
+          "reason": "Correct/right/true are gloss alternatives for one correctness function, not three senses."
+        },
+        {
+          "gloss_indices_1_based": [
+            3
+          ],
+          "sense_ids": [
+            "s000033"
+          ],
+          "disposition": "retained_function_deferred_for_authoring",
+          "reason": "The source restricts this function to acknowledgment of a command. Contemporary register frequency is not provided."
+        },
+        {
+          "gloss_indices_1_based": [
+            4
+          ],
+          "sense_ids": [
+            "s000034"
+          ],
+          "disposition": "retained_function_deferred_for_authoring",
+          "reason": "The source explicitly uses the label adverb; the complete POS analysis and functional boundary remain editorial."
+        }
+      ]
+    },
+    {
+      "source_line": 53480,
+      "row_sha256": "ac830a338dd4eb6bb193b6ecdf520176af9d12d0ebd76b9fdf44a79181271778",
+      "disposition": "entry_variant_and_same_reading_preserved_no_new_sense",
+      "reason": "Variant is explicit; contemporary orthographic and sense-specific eligibility unresolved."
+    }
+  ],
+  "reserved_id_disposition": {
+    "unused_ids": {
+      "sense_ids": [
+        "s000035",
+        "s000036",
+        "s000037",
+        "s000038",
+        "s000039",
+        "s000040",
+        "s000041",
+        "s000042",
+        "s000043",
+        "s000044",
+        "s000045"
+      ],
+      "pattern_ids": [
+        "p000069",
+        "p000070",
+        "p000071",
+        "p000072",
+        "p000073",
+        "p000074",
+        "p000075",
+        "p000076",
+        "p000077",
+        "p000078",
+        "p000079",
+        "p000080"
+      ],
+      "pronunciation_ids": [
+        "pr000019",
+        "pr000020",
+        "pr000021",
+        "pr000022",
+        "pr000023",
+        "pr000024"
+      ]
+    },
+    "decision": "remain_unallocated_no_content_or_coverage_credit"
+  },
+  "deferred_construction_candidates": {
+    "status": "deferred_candidate_no_sense_id_allocated",
+    "scope": "是…的 focus, concessive 是…但是, affirmative copular ellipsis, 是的 response, alternative 是…还是 and other specialized/literary uses.",
+    "reason": "Core-row emphatic assertion does not specify these grammar/discourse boundaries. Separate source headwords are contextual boundary evidence, not automatic new senses of 是."
+  },
+  "findings": [
+    {
+      "id": "REVIEW-LEX-0004-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "p000065"
+      ],
+      "blocks_scope": "A_not_A_pattern_only",
+      "evidence": "cedict-20261103:53458 是不是 [shi4 bu5 shi4] /is or is not (used to form yes-no questions)/; manifests/foundation.json defines g-shi and g-question-ma but no A-not-A grammar.",
+      "finding": "The interrogative function is directly supported. Productive placement, restrictions, and its lexical-headword versus copular-construction mapping remain unresolved. The existing authoring block is appropriate and does not block the copular meaning or the separate 吗 pattern.",
+      "next_action": "Retain p000065 as a blocked source-supported construction candidate. Before authoring, attach an inspected construction reference and explicit scaffold for the bounded direct copular question. Do not extend to arbitrary verbs, tags, embedded questions, or mechanical combination with 吗."
+    },
+    {
+      "id": "REVIEW-LEX-0004-I02",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000032",
+        "p000066"
+      ],
+      "blocks_scope": "correctness_objective_authoring_only",
+      "evidence": "cedict-20261103:53457 gloss 2 correct; right; true; :53471 是非 and :33429 实事求是 are complete headwords.",
+      "finding": "One correctness meaning group is supported. Neither independent-word distribution nor productive modern syntax follows from the gloss or whole compounds. Deferred curriculum status and blocked authoring are appropriate.",
+      "next_action": "Preserve this source-supported deferred function and placeholder. Before promotion, inspect contextual evidence for independent versus bound usage and register; do not teach compound meanings as standalone 是."
+    },
+    {
+      "id": "REVIEW-LEX-0004-I03",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000033",
+        "p000067"
+      ],
+      "blocks_scope": "command_acknowledgment_authoring_only",
+      "evidence": "cedict-20261103:53457 gloss 3 (respectful acknowledgement of a command) very well.",
+      "finding": "The respectful command-response function is supported and distinct from confirming a proposition. No claim of universal yes, everyday politeness, institutional frequency or specific prosody is warranted.",
+      "next_action": "Preserve source-supported deferred status. Before promotion, inspect contemporary command-response contexts and document register, roles and delivery; keep general affirmative confirmation outside this objective."
+    },
+    {
+      "id": "REVIEW-LEX-0004-I04",
+      "severity": "blocking",
+      "affected_ids": [
+        "s000034",
+        "p000068"
+      ],
+      "blocks_scope": "emphatic_assertion_authoring_only",
+      "evidence": "cedict-20261103:53457 gloss 4 (adverb for emphatic assertion); :53468 是的 is a separate headword, including a variant cross-reference to 似的.",
+      "finding": "The broad emphatic function is supported. The arbitrary predicate slot, discourse licensing, stress, focus/concession constructions and confirmation ellipsis are not established by this label. The substantive-only gloss of the copular function must not be imposed on every emphatic use.",
+      "next_action": "Retain the deferred function and blocked pattern. Obtain exact construction evidence with contexts before authoring; adjudicate 是…的, 是…但是 and elliptical confirmation separately rather than generating unlicensed frames."
+    },
+    {
+      "id": "REVIEW-LEX-0004-I05",
+      "severity": "major",
+      "affected_ids": [
+        "e000006",
+        "pr000018"
+      ],
+      "blocks_scope": "variant_production_only",
+      "evidence": "cedict-20261103:53480 昰 是 [shi4] /variant of 是[shi4]/; :53457 has canonical Hant/Hans 是.",
+      "finding": "The alternate form and same reading are supported. The source does not establish standard traditional-counterpart status, contemporary register, regional eligibility or per-sense mapping. The author preserves this uncertainty correctly.",
+      "next_action": "Retain 昰 as a dictionary variant without learner-production eligibility or new sense credit. Obtain orthographic/register evidence before promotion; canonical Hans/Hant remains 是."
+    },
+    {
+      "id": "REVIEW-LEX-0004-I06",
+      "severity": "minor",
+      "affected_ids": [
+        "pr000018",
+        "p000063",
+        "p000065"
+      ],
+      "blocks_scope": "unsupported_contextual_pronunciation_claims_only",
+      "evidence": "cedict-20261103:53457/:53480 supply shi4; :2598 supplies dictionary bu4 shi4 and :53458 supplies shi4 bu5 shi4.",
+      "finding": "Citation shì is supported. Contextual 不 sandhi, unaccented reduction, emphatic stress and phonetic timing are separate teaching/audio matters; the bu4 shi5 fault/blame row does not license neutral-tone standalone 是. cmn-CN is treated as a curriculum locale, not a source-proven regional contrast.",
+      "next_action": "Freeze pr000018 only as citation shi4 for the copular draft scope. Review and scaffold contextual pronunciation before any relevant audio or pronunciation assessment; retain audio_status not_produced."
+    },
+    {
+      "id": "REVIEW-LEX-0004-I07",
+      "severity": "minor",
+      "affected_ids": [
+        "e000006"
+      ],
+      "blocks_scope": "proposal_metadata_consumption_before_merge",
+      "evidence": "staging/LEX-0004/freeze-proposal.json: job_id is LEX-0004 but batch_id is LEX-0003.",
+      "finding": "The proposal has a batch identifier copied from another batch. Entry and content IDs consistently identify this 是 proposal; the metadata error does not undermine its bounded lexical meanings.",
+      "next_action": "Coordinator or owning author should correct batch_id to LEX-0004 before consuming the proposal for integration and record the replacement file hash. Preserve this review as attesting the original exact hash; do not silently rewrite its provenance."
+    },
+    {
+      "id": "REVIEW-LEX-0004-I08",
+      "severity": "minor",
+      "affected_ids": [
+        "s000031",
+        "p000061",
+        "p000062",
+        "p000063",
+        "p000064"
+      ],
+      "blocks_scope": "unsupported_asset_expansion_only",
+      "evidence": "cedict-20261103:53457 gloss 1 to be (followed by substantives only); :2598 is not; schemas/contract.md foundation IDs g-shi, g-negation-bu, g-question-ma.",
+      "finding": "Identity/classification form one bounded copular objective; negation and 吗 questions are realizations of it. These editorial structural decisions are suitable for scaffolded drafts. Nominal complements do not license all English be uses or all internal noun-phrase grammar, and scaffold allowances are not learner mastery or measured linguistic evidence.",
+      "next_action": "Draft only the four approved frames with clear nominal referents/categories and explicit vocabulary/grammar support. Keep property-adjective, locative, existential, focus and free yes-response extensions outside scope unless separately evidenced. No human signoff is required for this draft lexical freeze."
+    }
+  ],
+  "freeze_constraints": [
+    "Applies only to the exact reviewed hashes and stated scopes. Metadata repair changes its proposal hash and must be recorded by the integrator.",
+    "Retain unresolved complete inventory, all three deferred source-supported functions, four blocked patterns, variant restrictions and deferred construction candidates.",
+    "No sense commonness, HSK, regional attestation, independent bound-form eligibility or acoustic claim is approved.",
+    "No human approval is claimed or required for this bounded draft freeze; human review remains pending and publication is not authorized by lexical review."
+  ],
+  "next_action": "Coordinator may freeze s000031, p000061–p000064 and citation pr000018 for scaffolded drafts. Correct proposal batch_id to LEX-0004 with a recorded new hash before integration. Preserve all blocked/deferred scopes and restrictions; no lexical-scope author repair or human signoff is required."
+}

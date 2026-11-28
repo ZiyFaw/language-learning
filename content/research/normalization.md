@@ -1,0 +1,13 @@
+# Normalization and eligibility v1
+
+Ranking source: wordfreq 3.1.1 `large_zh.msgpack.gz`, read directly through `get_frequency_dict('zh','large')` in source order. Original rank includes every source item, including numeric placeholders. Within equal frequency bins, retain source order. No new source blending, sense-frequency inference, or retokenization is performed. Raw counts are unavailable; floating values are estimates from quantized source bins.
+
+Eligibility is deliberately reproducible: retain only basic/Extension-A Han-only strings that exactly match a CC-CEDICT simplified headword; reject entries whose every gloss in every source row is surname-only or a variant/see cross-reference. This is NOT a claim that every proper name is removed: common country and place names remain eligible. Preserve every skipped source form and reason through the 10,000th retained item. Editorial eligibility revisions require a new dataset version.
+
+Store the first 3,000 retained forms in the current draft inventory and a 10,000-entry expansion index. Frequency source forms are not automatically finalized lexical identities: unresolved homographs and multiple pronunciations retain every dictionary row separately. Their frequency is aggregate form-level evidence, not a measurement per reading or sense. Required future splits must preserve old IDs as aliases/parent mappings and create new IDs centrally; never silently collapse distinctions.
+
+IDs e000001–e000004 were reserved for the initial research batch (我, 你, 今天, 明天); all later IDs allocated once in the registry, independently of rank. Never regenerate identity from a new spelling or source ranking. Source rank and teaching-order rank remain separate. The teaching-order field is filtered ranking, not a claim that every entry is pedagogically ready.
+
+Uncurated traditional forms are `alternate_form_candidates` linked to the exact row/pronunciation, not interchangeable alternate forms. For example 了/瞭, 发/發/髮 and 干/乾/幹 require sense and reading adjudication. Exact source glosses remain retrieved evidence; POS, sense grouping, commonness, grammar, usage constraints and generated sentences are separate editorial work. No slash-splitting rule fabricates a final sense inventory.
+
+Current draft only has four researched lexical entries and five proposed taught senses. The other 2,996 records are source-backed candidates requiring lexical research. All three HSK/proficiency framework fields remain explicitly unresolved: 2010 six-level HSK, GF0025-2021 proficiency standard, and current HSK exam edition. These are not interchangeable and “unresolved” does not mean “not listed.”

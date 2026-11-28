@@ -1,0 +1,711 @@
+{
+  "job_id": "REVIEW-FAMILY-e000012-001",
+  "review_type": "independent_semantic_family_audit",
+  "reviewer_identity": "/root/review_family_e000012_001",
+  "reviewed_at": "2026-11-04T15:09:50.232924+00:00",
+  "source_path": "batches/production-e000012/assets.jsonl",
+  "source_sha256_before": "77011d2341494b1043670eefa52e2db93efa895c1f5598d69dd458d1e37009a7",
+  "source_sha256_after": "77011d2341494b1043670eefa52e2db93efa895c1f5598d69dd458d1e37009a7",
+  "source_unchanged": true,
+  "input_projection_sha256": "1832ad905749336b7ccc28b20aa88d564f35f8c1bb630afba412ed0340e62d86",
+  "contract_hash_function": "tools/validate.py:content_hash (all fields except status and review_refs; exact revision included)",
+  "scope": {
+    "assets_reviewed": 31,
+    "by_modality": {
+      "introduction": 1,
+      "listening": 12,
+      "reading": 12,
+      "speaking": 3,
+      "writing": 3
+    },
+    "sense_id": "s000006",
+    "entry_id": "e000012",
+    "external_or_heldout_material_read": false,
+    "canonical_edits": false,
+    "human_approval": false
+  },
+  "method": "Inspected every compact semantic summary including all receptive question/answer summaries; checked exact canonical source for all inventory identities and hashes, full introduction payload, all three speaking cards/reserves/accepted responses, and targeted near-match passages/questions. This is a family and exposure audit, not a fresh blinded question review. Distinct IDs, names or props alone do not establish independence; shared target meaning, counting construction or exercise format alone do not establish a family.",
+  "decision": "specific_family_relationships_identified",
+  "proposed_relationship_edges": [
+    {
+      "finding_id": "FAM-01",
+      "asset_ids": [
+        "a-000012-listening-001",
+        "a-000012-speaking-001"
+      ],
+      "relationship": "conservative_exposure_exclusion",
+      "severity": "major",
+      "reason": "Both use an observer-to-colleague visual information gap to report exactly two people at the doorway/gate. The full listening target clause is an accepted speaking answer for the matching gate/count card. This is a specific scenario and response overlap, beyond 人 or numeral + 个 + 人 alone.",
+      "exposure": "Listening text or its answer can supply the full gate-count speaking response; speaking feedback can pre-expose the listening target event. Other turns differ, so this is conservative exclusion rather than a claim of verbatim story identity.",
+      "evidence": [
+        {
+          "asset_id": "a-000012-listening-001",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "text",
+          "quote": "门外的画面有点暗，你能看清吗？\n能，门口有两个人，离门很近。"
+        },
+        {
+          "asset_id": "a-000012-speaking-001",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "payload.opening.zh",
+          "quote": "我看不见窗外。你看见什么？"
+        },
+        {
+          "asset_id": "a-000012-speaking-001",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "payload.opportunities[1].situation_card.zh",
+          "quote": "地点：门口；人数：2。"
+        },
+        {
+          "asset_id": "a-000012-speaking-001",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "payload.acceptable_patterns[1]",
+          "quote": "门口有两个人。"
+        }
+      ],
+      "assets": [
+        {
+          "asset_id": "a-000012-listening-001",
+          "revision": 2,
+          "content_sha256": "6aada5fa76c68b176b7cd8e6f19cb4786a0c1d6c8d03b7472583264171992cac",
+          "content_family_id": "f-000012-listening-001"
+        },
+        {
+          "asset_id": "a-000012-speaking-001",
+          "revision": 4,
+          "content_sha256": "abbc4a45c5837e5d4b82f333e474862e662b0ee4d745a0bb5ec811f477811c6f",
+          "content_family_id": "f-000012-speaking-001"
+        }
+      ]
+    },
+    {
+      "finding_id": "FAM-02",
+      "asset_ids": [
+        "a-000012-reading-003",
+        "a-000012-reading-005"
+      ],
+      "relationship": "conservative_exposure_exclusion",
+      "severity": "major",
+      "reason": "Both start from an event record containing six people and three groups and require one physical item per participant. The target-dependent first question maps the same human total to six cards/chairs, with three as the competing group count. Replacing cards with chairs and the event setting leaves this decision structure and numerical answer intact.",
+      "exposure": "The six-person versus three-group record and one-per-person allocation can transfer the first answer across the two readings. Secondary plots differ; group them for freshness rather than treating different props as independence.",
+      "evidence": [
+        {
+          "asset_id": "a-000012-reading-003",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "text",
+          "quote": "合影记录写着“六个人，三组，两个家庭”。我准备给每个来宾一张纪念卡"
+        },
+        {
+          "asset_id": "a-000012-reading-003",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "payload.questions[0].options[2].text.zh",
+          "quote": "六张。"
+        },
+        {
+          "asset_id": "a-000012-reading-005",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "text",
+          "quote": "读书会的报名表上写着“组：三；人：六”。门口有两个人等候，其他的还没到。管理员要给每个参加者准备一把椅子。"
+        },
+        {
+          "asset_id": "a-000012-reading-005",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "payload.questions[0].options[0].text.zh",
+          "quote": "六把。"
+        }
+      ],
+      "assets": [
+        {
+          "asset_id": "a-000012-reading-003",
+          "revision": 3,
+          "content_sha256": "35bbfc24a5d7c76e059707cf11b5b7272a125199ad07b84afa7c80974f201254",
+          "content_family_id": "f-000012-reading-003"
+        },
+        {
+          "asset_id": "a-000012-reading-005",
+          "revision": 3,
+          "content_sha256": "0aad85d0ebe29dc2440671dfe8b8315cd4669d4c213f28597ed868910f2dcf0e",
+          "content_family_id": "f-000012-reading-005"
+        }
+      ]
+    },
+    {
+      "finding_id": "FAM-03",
+      "asset_ids": [
+        "a-000012-listening-002",
+        "a-000012-reading-001"
+      ],
+      "relationship": "conservative_exposure_exclusion",
+      "severity": "major",
+      "reason": "Both ask the learner to resolve an unclear view of a desired usable place from 有人, establish that the resource is occupied, and therefore use an alternative or wait until available. A seat versus classroom and a spoken report versus sign change the props and medium while preserving the occupied-resource access scenario.",
+      "exposure": "Familiarity with 有人 as the decisive occupied-resource cue can carry into the other module. Full answer wording and subsequent actions are not identical; conservative family exclusion is appropriate.",
+      "evidence": [
+        {
+          "asset_id": "a-000012-listening-002",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "text",
+          "quote": "请问，对面的座位现在是什么情况？我看不清。\n那边有人。你可以坐这边。"
+        },
+        {
+          "asset_id": "a-000012-reading-001",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "text",
+          "quote": "我想借教室拍照。门上挂着“有人”的牌子。窗边有桌子、椅子和外套，看不清里面的情况。我先在门外等。"
+        },
+        {
+          "asset_id": "a-000012-reading-001",
+          "source_path": "batches/production-e000012/assets.jsonl",
+          "field": "text",
+          "quote": "后来牌子换成“空闲”，我才打开门，把书放在桌上。"
+        }
+      ],
+      "assets": [
+        {
+          "asset_id": "a-000012-listening-002",
+          "revision": 3,
+          "content_sha256": "aac20cebd8d19455a25ed6f6b49a69983685767aa788aaa9b83acf22f9d5b24f",
+          "content_family_id": "f-000012-listening-002"
+        },
+        {
+          "asset_id": "a-000012-reading-001",
+          "revision": 3,
+          "content_sha256": "2d79dcecda1353a36eb7eaebebb8a027a9c298e5062aaf2a6c28c8d7f223349e",
+          "content_family_id": "f-000012-reading-001"
+        }
+      ]
+    }
+  ],
+  "near_matches_without_additional_relationship": [
+    {
+      "asset_ids": [
+        "a-000012-speaking-001",
+        "a-000012-speaking-002",
+        "a-000012-speaking-003"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "The shared identify-people / count-two-groups card format is an elicitation template. Window observation, coordinating rest-area supplies, and allocating activity space have different practical goals, referents, and event facts. Reused short counted fragments alone are not reused stories."
+    },
+    {
+      "asset_ids": [
+        "a-000012-reading-005",
+        "a-000012-speaking-003"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "Both concern activity organization and people counts, but the reading resolves six people versus three groups in a register into one chair per attendee; the speaking task reports separate painting/singing groups of four/three for space planning. No repeated register, six-person event, one-per-person decision, or full contextual answer."
+    },
+    {
+      "asset_ids": [
+        "a-000012-reading-005",
+        "a-000012-speaking-002"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "Chairs and headcounts overlap, but the reading derives a total of six from a register with a competing group count; speaking receives a distinct two-person chair request and three-person water request. Resource counting alone is too general for another edge."
+    },
+    {
+      "asset_ids": [
+        "a-000012-reading-003",
+        "a-000012-reading-004",
+        "a-000012-reading-005"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "Reading-004 also has one-per-person distribution, but two named library users take maps from a stock of three and then ask an exit direction. It lacks the six-people/three-groups event record specifically linking reading-003 and reading-005. The abstract one-per-person calculation is insufficient by itself to merge it."
+    },
+    {
+      "asset_ids": [
+        "a-000012-reading-004",
+        "a-000012-writing-002"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "Maps and shared tables overlap. Reading takes one map per library user and returns them after asking the exit; writing recommends seating four route planners around a single shared map. Different sharing constraints, actions, and reasons; no repeated map-allocation or seating decision."
+    },
+    {
+      "asset_ids": [
+        "a-000012-reading-011",
+        "a-000012-reading-012"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "Both select a named human representation against a cat alternative, but alarm-sound choice over time and considerate volume control differ from commissioning a birthday-cake picture/background and arranging collection. Human-versus-cat reference discrimination alone is not a repeated story."
+    },
+    {
+      "asset_ids": [
+        "a-000012-listening-010",
+        "a-000012-reading-012"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "A human picture and specified colour occur in both, but identifying a missing jigsaw piece and searching a box differs from choosing a cake subject/background from photos, adding text, and arranging collection. No common missing-object or commission plot and no same contextual answer."
+    },
+    {
+      "asset_ids": [
+        "a-000012-listening-004",
+        "a-000012-writing-003"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "A repair shop short of staff postpones service; a park requires a human helper because a fixed notice cannot answer changing route questions. Need for people alone does not equate staffing delay with responsive human help."
+    },
+    {
+      "asset_ids": [
+        "a-000012-listening-008",
+        "a-000012-writing-001",
+        "a-000012-reading-007"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "Boxes and human locations occur across these assets. Selecting a box beside a person to move, clearing a walkway by wall placement, and following separate symbol-marked routes are different spatial decisions and consequences."
+    },
+    {
+      "asset_ids": [
+        "a-000012-listening-006",
+        "a-000012-reading-001",
+        "a-000012-listening-002"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "Closing a building with people still upstairs causes delayed locking and a window/lighting checklist. It does not reuse the desired-seat/classroom occupancy-and-access scenario specifically linking listening-002 and reading-001."
+    },
+    {
+      "asset_ids": [
+        "a-000012-introduction-001",
+        "a-000012-speaking-002",
+        "a-000012-speaking-003",
+        "a-000012-listening-005"
+      ],
+      "relationship": "no_specific_relation_established",
+      "reason": "The introduction teaches 三个人 through planting flowers. Other three-person phrases refer to supply recipients, a singing group, or arriving passengers. No gardening event, planting action, or introduction example is reused."
+    }
+  ],
+  "introduction_exposure": {
+    "asset": {
+      "asset_id": "a-000012-introduction-001",
+      "revision": 2,
+      "content_sha256": "80cce7da3cbe8e060fa31d88cbff45ea0918f05cdcf39f0727a445ec9ec3392f",
+      "content_family_id": "f-000012-introduction-001"
+    },
+    "exposed_content": "三个人种花。 / Three people are planting flowers; person/people explanation and numeral + 个 + 人 counting support.",
+    "other_assets_in_same_story_family_identified": [],
+    "exclude_introduction_family_from_practice": true,
+    "reason": "No other asset repeats or adapts the planting-flowers garden event. Shared 人 meaning or 三个人 construction is intended lexical exposure and does not merge every practice story. Introduction exposure is not evidence of mastery."
+  },
+  "inventory": [
+    {
+      "asset_id": "a-000012-introduction-001",
+      "revision": 2,
+      "content_sha256": "80cce7da3cbe8e060fa31d88cbff45ea0918f05cdcf39f0727a445ec9ec3392f",
+      "content_family_id": "f-000012-introduction-001",
+      "type": "introduction",
+      "semantic_summary_reviewed": {
+        "zh": "三个人种花。",
+        "pinyin": "Sān ge rén zhòng huā.",
+        "en": "Three people are planting flowers."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-001",
+      "revision": 2,
+      "content_sha256": "6aada5fa76c68b176b7cd8e6f19cb4786a0c1d6c8d03b7472583264171992cac",
+      "content_family_id": "f-000012-listening-001",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "查看门外的画面",
+        "en": "Checking the image from outside the door"
+      },
+      "family_findings": [
+        "FAM-01"
+      ],
+      "audit_result": "specific_related_scenario_identified"
+    },
+    {
+      "asset_id": "a-000012-listening-002",
+      "revision": 3,
+      "content_sha256": "aac20cebd8d19455a25ed6f6b49a69983685767aa788aaa9b83acf22f9d5b24f",
+      "content_family_id": "f-000012-listening-002",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "询问对面的座位",
+        "en": "Asking about the opposite seat"
+      },
+      "family_findings": [
+        "FAM-03"
+      ],
+      "audit_result": "specific_related_scenario_identified"
+    },
+    {
+      "asset_id": "a-000012-listening-003",
+      "revision": 2,
+      "content_sha256": "2d87a1decebf69ceb602fb26fc0d6574474cc795ff32a31be79ce1ab7d111f6d",
+      "content_family_id": "f-000012-listening-003",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "院子里的轻响",
+        "en": "A quiet sound in the yard"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-004",
+      "revision": 3,
+      "content_sha256": "6875c2308f1d099b44fbb00e42044e316e5241c02b2ebe967e1d0fed73995deb",
+      "content_family_id": "f-000012-listening-004",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "电话咨询修车",
+        "en": "Calling about a car repair"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-005",
+      "revision": 3,
+      "content_sha256": "7d65d75b1163a57c080303ede359941004428bccba941c7ab1fd882d6a0b5008",
+      "content_family_id": "f-000012-listening-005",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "车辆到达后的核对",
+        "en": "Checking a vehicle arrival"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-006",
+      "revision": 3,
+      "content_sha256": "beb3ac32c5ee00bc493f7d4f1b74fb0a18a2603d13a59977e66a5f26e0076708",
+      "content_family_id": "f-000012-listening-006",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "下班前检查",
+        "en": "Checks before closing"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-007",
+      "revision": 2,
+      "content_sha256": "15d4c52ce48ede4cce2a96289501f03ae9d14c2e7e76147af50026c596ffd85a",
+      "content_family_id": "f-000012-listening-007",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "排练时的一段对话。",
+        "en": "A conversation during a rehearsal."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-008",
+      "revision": 2,
+      "content_sha256": "a1c6e8fc8c83c1191d1c0940ddd7dab4e20550d54ce4be2d311a173228bd99b9",
+      "content_family_id": "f-000012-listening-008",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "搬箱子前的一段对话。",
+        "en": "A conversation before moving boxes."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-009",
+      "revision": 2,
+      "content_sha256": "cde73b0ed3bfd49c93a979f851d6fa6677b76029a53f118cd5acda9fcf7e0f19",
+      "content_family_id": "f-000012-listening-009",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "分放两盒饼干时的一段对话。",
+        "en": "A conversation while sorting two boxes of biscuits."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-010",
+      "revision": 2,
+      "content_sha256": "f99a5a469f1962a11d1d30f53bb9c526019f54fb85874702f1ca6ec3e62d53f5",
+      "content_family_id": "f-000012-listening-010",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "一段关于拼图的语音。",
+        "en": "A voice note about a jigsaw puzzle."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "revision": 2,
+      "content_sha256": "4e3a1fd1bee918e1475796b815180c88ff4934318bd9a6f446a520fe54799edc",
+      "content_family_id": "f-000012-listening-011",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "家中关于扫地机的一段对话。",
+        "en": "A household conversation about a robot vacuum cleaner."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "revision": 2,
+      "content_sha256": "2226327c48ccc410f4d667ed131b0a3d1c403d42cb3b2c5f66777284ff987601",
+      "content_family_id": "f-000012-listening-012",
+      "type": "listening",
+      "semantic_summary_reviewed": {
+        "zh": "一段关于展厅多用途秤的对话。",
+        "en": "A conversation about a multipurpose scale in an exhibition hall."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-001",
+      "revision": 3,
+      "content_sha256": "2d79dcecda1353a36eb7eaebebb8a027a9c298e5062aaf2a6c28c8d7f223349e",
+      "content_family_id": "f-000012-reading-001",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "查看教室的使用标记。",
+        "en": "Checking a classroom occupancy sign."
+      },
+      "family_findings": [
+        "FAM-03"
+      ],
+      "audit_result": "specific_related_scenario_identified"
+    },
+    {
+      "asset_id": "a-000012-reading-002",
+      "revision": 3,
+      "content_sha256": "8a7c964d335338b5340ac87843b51bf9a803ea256510ae7a088ede5f150e02fd",
+      "content_family_id": "f-000012-reading-002",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "为商店整理门前的照片。",
+        "en": "Sorting entrance photos for a shop."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-003",
+      "revision": 3,
+      "content_sha256": "35bbfc24a5d7c76e059707cf11b5b7272a125199ad07b84afa7c80974f201254",
+      "content_family_id": "f-000012-reading-003",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "按来宾准备纪念卡并寄送合影。",
+        "en": "Preparing a card for each guest and sending a group photo."
+      },
+      "family_findings": [
+        "FAM-02"
+      ],
+      "audit_result": "specific_related_scenario_identified"
+    },
+    {
+      "asset_id": "a-000012-reading-004",
+      "revision": 3,
+      "content_sha256": "84e7f299b6f5aa15aadf11cc54f32bd14a639cf939bd02910507dd27d5ae7ee4",
+      "content_family_id": "f-000012-reading-004",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "在图书馆按纸条拿地图，再问出口。",
+        "en": "Taking maps according to a library notice, then asking about the exit."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-005",
+      "revision": 3,
+      "content_sha256": "0aad85d0ebe29dc2440671dfe8b8315cd4669d4c213f28597ed868910f2dcf0e",
+      "content_family_id": "f-000012-reading-005",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "按读书会的报名表准备座位。",
+        "en": "Preparing seats from a reading club registration form."
+      },
+      "family_findings": [
+        "FAM-02"
+      ],
+      "audit_result": "specific_related_scenario_identified"
+    },
+    {
+      "asset_id": "a-000012-reading-006",
+      "revision": 3,
+      "content_sha256": "61b3428e91e413d89989a56a507be20fe7f751f9d27f6d294899089c52aae8cd",
+      "content_family_id": "f-000012-reading-006",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "在动物医院等候区安静地看杂志。",
+        "en": "Reading a magazine quietly in a veterinary hospital waiting area."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-007",
+      "revision": 2,
+      "content_sha256": "bd1be02725135b97c5a73a0f3fbd1bd06915340c3f0e3f621c0d1b248229e0b6",
+      "content_family_id": "f-000012-reading-007",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "码头入口的图",
+        "en": "A diagram at the ferry entrance."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-008",
+      "revision": 2,
+      "content_sha256": "8afd8b48d6fe3ec99379c72fff8bc41430aefaae8f8f54a2607efa2bda7ba335",
+      "content_family_id": "f-000012-reading-008",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "修改一幅街景画",
+        "en": "Revising a drawing of a street."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-009",
+      "revision": 2,
+      "content_sha256": "602fc8f7f46009d3e869678e285dabbc3bd2a8164281c35f9983fbbf9e613536",
+      "content_family_id": "f-000012-reading-009",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "选择拍山景的小路",
+        "en": "Choosing a path for landscape photography."
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-010",
+      "revision": 2,
+      "content_sha256": "438eac3f29268a8584246b242fe48f150b9ec895238ef2ed7d4f4a25ec3ef281",
+      "content_family_id": "f-000012-reading-010",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "检查救援记录",
+        "en": "Checking a rescue log"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-011",
+      "revision": 1,
+      "content_sha256": "79010a7b5cf37c6ea329330475ed958a505bf775df16b008f1ee00f7a95504f0",
+      "content_family_id": "f-000012-reading-011",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "闹钟留言",
+        "en": "A note about the alarm"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-reading-012",
+      "revision": 1,
+      "content_sha256": "05c7c88b95db326420f5dfdb517b268ff45893f5452694c8deb5088b982f56b0",
+      "content_family_id": "f-000012-reading-012",
+      "type": "reading",
+      "semantic_summary_reviewed": {
+        "zh": "蛋糕装饰留言",
+        "en": "A cake-decoration message"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-speaking-001",
+      "revision": 4,
+      "content_sha256": "abbc4a45c5837e5d4b82f333e474862e662b0ee4d745a0bb5ec811f477811c6f",
+      "content_family_id": "f-000012-speaking-001",
+      "type": "speaking",
+      "semantic_summary_reviewed": {
+        "en": "You stand at a window while your colleague cannot see outside. Use separate bilingual text situation cards to report visible people; no picture is required.",
+        "zh": "你在窗边，同事看不见窗外。你看中英对照的文字卡片，告诉同事窗外的情况。"
+      },
+      "family_findings": [
+        "FAM-01"
+      ],
+      "audit_result": "specific_related_scenario_identified"
+    },
+    {
+      "asset_id": "a-000012-speaking-002",
+      "revision": 4,
+      "content_sha256": "31b927a51c8fba39067222006afbb7a2972e16487ddbb90da665bea368f7dee8",
+      "content_family_id": "f-000012-speaking-002",
+      "type": "speaking",
+      "semantic_summary_reviewed": {
+        "en": "You are a volunteer at a community rest area, telling a supply coordinator who needs practical help. This is not a medical emergency. Each bilingual text card supplies a separate new request.",
+        "zh": "你在社区休息区帮忙，告诉负责拿东西的同事谁需要帮助。这不是急救。每张中英对照的文字卡片都有新的需求。"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-speaking-003",
+      "revision": 3,
+      "content_sha256": "2fe1baea554770d858d614d2e064b6a929103104a208da0e1f283067a20c2048",
+      "content_family_id": "f-000012-speaking-003",
+      "type": "speaking",
+      "semantic_summary_reviewed": {
+        "en": "You and a colleague are planning a small weekend activity. First report what is in the activity room, then give separate head counts for painting and singing so your colleague can prepare space.",
+        "zh": "你和同事安排周末活动。先告诉同事活动室里有什么，再说画画和唱歌每组的人数，让同事安排地方。"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-writing-001",
+      "revision": 2,
+      "content_sha256": "dbcab754edf17543691e70457cafc8c873b67657ba2b34a3eac2d84a182976db",
+      "content_family_id": "f-000012-writing-001",
+      "type": "writing",
+      "semantic_summary_reviewed": {
+        "en": "A shared craft room has boxes in the middle, where people enter and leave. There is room for the boxes along the wall. Write a short rule explaining where the boxes belong and where people should walk. Explain why the rule helps. Use 人 to refer to the people using the room.",
+        "zh": "共用手工室的箱子在中间，人要从这里进出。墙边可以放箱子。请写规则，说明箱子放哪里、人从哪里走，并说明理由。用“人”说使用房间的人。"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-writing-002",
+      "revision": 1,
+      "content_sha256": "ac4fb5e54ac06644c65c6d619b1e228e3ea2bf151bd759b1655f5aa18c60ce01",
+      "content_family_id": "f-000012-writing-002",
+      "type": "writing",
+      "semantic_summary_reviewed": {
+        "en": "Four people are planning a walking route. They must share a paper map. They can sit together or spread out around the room. Recommend a seating arrangement and explain why it helps their work. State the number of people with 四个人 and use 人 for human participants.",
+        "zh": "四个人要计划步行路线，大家要一起看纸地图。他们可以坐在一起，也可以分开坐。请建议怎么坐，并说明理由。用“四个人”说参加的人数。"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    },
+    {
+      "asset_id": "a-000012-writing-003",
+      "revision": 3,
+      "content_sha256": "a80934d0f069f5af8b77bfdd892fdf3bc90a023d236b06b0000b06720f0ddc97",
+      "content_family_id": "f-000012-writing-003",
+      "type": "writing",
+      "semantic_summary_reviewed": {
+        "en": "At a park entrance, an automatic notice repeats the opening hours. After rain, visitors ask new questions about which paths are usable. The notice cannot take questions. Write a message explaining why a human helper is needed here. Compare what people need with what the fixed notice can do, and use 人 meaning a human helper.",
+        "zh": "公园入口的自动通知重复开放时间。下雨以后，来这里的人会问哪些路可以走。通知不能回答问题。请写留言，说明这里为什么需要人帮忙，并比较大家需要什么、通知能做什么。"
+      },
+      "family_findings": [],
+      "audit_result": "no_specific_related_story_identified_in_this_31_asset_set"
+    }
+  ],
+  "quota_observation": {
+    "source_inventory": "12 listening, 12 reading, 3 speaking, 3 writing, 1 introduction; one declared primary sense. No source count or extra-primary-sense concern found against this bounded max(12,5*S) receptive target.",
+    "family_caution": "Source asset counts do not establish fresh-family capacity: proposed edges must resolve before any sequence reservation. In particular reading-003 and reading-005 cannot count as two independent reading families.",
+    "responsibility": "Root owns edge/equivalence IDs, manifest integration, exact quota computation and all 15 modality-combination reservation checks. No combination pass claimed here."
+  },
+  "limitations": "These are independent model findings for exact accepted-draft revisions. Conservative exposure exclusion is not human adjudication, a claim of translation identity, proof of runtime enforcement, or an exhaustive guarantee that no unobserved relation exists. No new translation or verbatim full-story duplicate was identified.",
+  "next_action": "Root assigns and versions relationship IDs, applies supported links, and reruns all 15 family-aware reservations before reporting fresh-family capacity."
+}

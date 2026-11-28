@@ -1,0 +1,86 @@
+{
+  "job_id": "AUTH-e000027-writing-001",
+  "batch_id": "AUTH-e000027-reading-001",
+  "role": "writing_author",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "production/author-policy-0.3.md": "4069a1e2dbac549f5b2ff415218e21bfb78cfdac07b54359fda9740b2c9a879d",
+    "staging/AUTH-e000027-writing-001/inputs.json": "d2ae5673ec96fc94388914a9d0e43ec77301799aeeeb8e4c2667273fef72c6ca"
+  },
+  "entry_ids": [
+    "e000027"
+  ],
+  "sense_ids": [
+    "s000009"
+  ],
+  "pattern_ids": [
+    "p000015",
+    "p000016",
+    "p000017"
+  ],
+  "pronunciation_ids": [
+    "pr000007"
+  ],
+  "allocated_asset_ids": [
+    "a-000027-writing-001",
+    "a-000027-writing-002",
+    "a-000027-writing-003"
+  ],
+  "required_outputs": {
+    "writing": 3,
+    "questions": 0,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/AUTH-e000027-writing-001/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 43946,
+      "line_text": "我們 我们 [wo3 men5] /we; us; ourselves/",
+      "line_sha256_utf8_without_newline": "6f2eeee196ef63fa47919cb4ec41fb0e01c70d2604e92708a90c1f61cdfd051c"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json and explicit asset-local contextual support; never historicalglosscache",
+  "grammar_prerequisites": [
+    "g-svo"
+  ],
+  "scaffold_rules": "Explicit local vocabulary/grammar, no presumed mastery. Context establishes group membership; neither inclusive nor exclusive listener membership is automatic. Only frozen patterns. New annotation has no global gloss cache.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/AUTH-e000027-writing-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/AUTH-e000027-reading-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/AUTH-e000027-writing-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Author three writing tasks for 我们 s9 using subject/object/explicit的 ownership across genuinely different purposes. Each requires a reason/explanation/comparison/justification, exact2 content/usage dimensions0–2; no requiredreason→content0, thinreason→1; unrelatedgrammar notthirdscore. Hidden reference response/explanation, acceptablevariations/failures and independentmodule support. Do not equate groupmembership with automaticlistener inclusion; no reflexiveourselves oromitted的 expansion. Read author-policy-0.3.md and pertinent contract/schema. Own semantic assets.jsonl,author-checks.json,handoff.json; root supplies derivedannotation. No agents/canonicalwrites/audio/approvalclaims.",
+  "worker_identity": "/root/auth_e000027_writing_001"
+}

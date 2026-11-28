@@ -1,0 +1,844 @@
+{
+  "job_id": "V2-REVIEW-506-RECEPTIVE-5dbb0394",
+  "reviewer_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/assignment.json",
+  "assignment_sha256": "a44ccf665aeec8cb589c3d5685093a434d7fcb581c9e2e950940b4fb30462584",
+  "phase_A_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/answers_A.json",
+  "phase_A_sha256": "f779b3e30322f5fd059a893f4f129e179b8f0d52eac05a0e2345410a1de56440",
+  "keys_B_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/keys_B.json",
+  "keys_B_sha256": "842ead651f045a5c85ff95ccc71b300d92b60468816ecc6740a25ad652e258a1",
+  "phase_A_unchanged": true,
+  "phase_B_assignment_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/phase-B-assignment.json",
+  "phase_B_assignment_sha256": "9f70fc2779d87dda0a2798d219f92e43e80b6915efacedea1a2bd6730884c732",
+  "phase_B_inputs_path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/phase-B-inputs.json",
+  "phase_B_inputs_sha256": "75627172b38c83acfa4d331095540205260f93fa759d3478eead0741ede6b992",
+  "review_inputs": [
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/assignment.json",
+      "sha256": "a44ccf665aeec8cb589c3d5685093a434d7fcb581c9e2e950940b4fb30462584"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/inputs.json",
+      "sha256": "9028150d254978f7055b179aa36732788910d2df0545d3d1427fd12535522626"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/answers_A.json",
+      "sha256": "f779b3e30322f5fd059a893f4f129e179b8f0d52eac05a0e2345410a1de56440"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/phase-B-assignment.json",
+      "sha256": "9f70fc2779d87dda0a2798d219f92e43e80b6915efacedea1a2bd6730884c732"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/phase-B-inputs.json",
+      "sha256": "75627172b38c83acfa4d331095540205260f93fa759d3478eead0741ede6b992"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/keys_B.json",
+      "sha256": "842ead651f045a5c85ff95ccc71b300d92b60468816ecc6740a25ad652e258a1"
+    },
+    {
+      "path": "content/staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+      "sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd"
+    }
+  ],
+  "contract_hash_method": "SHA-256 of complete asset excluding status only; sorted JSON keys, ensure_ascii false, compact comma/colon separators. Every hash matches both phases.",
+  "independence": {
+    "phase_A_blinding_breach": false,
+    "phase_A_access": "Authorized assignment and blind inputs only, with answers persisted before reveal. Unrelated development examples were part of the authorized assignment.",
+    "phase_B_access": "Owned packet files plus exact pinned assembled assets; no author conversations or other files.",
+    "distinct_from_semantic_author": true,
+    "distinct_from_lead_annotation_contributor": true,
+    "lead_annotation_contributor": "5dbb03946b9e6cf573bd845b257d938b/lead",
+    "basis": "Separate independent reviewer job/context, with contributor separation confirmed by coordinator."
+  },
+  "overall_decision": "changes_required",
+  "summary": {
+    "assets_reviewed": 6,
+    "questions_compared": 18,
+    "answers_matching_keys": 18,
+    "exact_evidence_spans_verified": 18,
+    "assets_accepted_with_minor_recommendations": 1,
+    "assets_requiring_changes": 5,
+    "blocking_findings": 5,
+    "minor_findings": 4,
+    "explanation": "All six target usages are coherent and keys agree. Five assessments fail the supplied strict target-dependence requirement; mechanical correctness is insufficient."
+  },
+  "family_diversity_review": {
+    "six_actual_plots_reviewed": true,
+    "independent_situations": true,
+    "notes": "Theater and sewing, game anger and portrait laughter, and packing and watering have separate plots despite sharing paired pattern frames. Actual passage content, not family labels, establishes this judgment."
+  },
+  "assets": [
+    {
+      "asset_id": "a-000506-listening-001",
+      "revision": 1,
+      "input_revision": 1,
+      "contract_content_sha256": "52867f4f5c80768780d1e70a1883f2134be09c538f9550b39bb1a1cacf10586e",
+      "input_content_sha256": "52867f4f5c80768780d1e70a1883f2134be09c538f9550b39bb1a1cacf10586e",
+      "decision": "accept_with_minor_recommendations",
+      "findings": [
+        {
+          "id": "L1-01",
+          "severity": "minor",
+          "field": "/payload/questions/0/options",
+          "explanation": "The booth, curtain responsibility and hand cue make operating the curtain more plausible than checking its color or patching it. This is weak distractor design, rather than decisive evidence of answer leakage: masking 控制 does not leave a separate assertion of what the person does to the curtain. Internal speaker metadata is excluded from learner display by the revealed support_visibility rule. The q1 distinction remains a defensible direct verb-meaning distinction.",
+          "proposed_repair": "Consider closer alternatives concerning the same curtain and preserve a meaning distinction that requires 控制. Keep speaker-role metadata internal.",
+          "evidence": "我在后面的操作间控制幕布; 我等演员举手; alternatives 检查幕布的颜色 and 修补幕布的破洞"
+        },
+        {
+          "id": "L1-02",
+          "severity": "minor",
+          "field": "/payload/questions/0/options/1/text/zh",
+          "explanation": "操纵幕布的动作 is understandable but awkward; 幕布 is the ordinary object of 操纵, while the intended reference is its movement. Chinese and English still select the same best answer.",
+          "proposed_repair": "Use a more idiomatic formulation for operating the curtain or its movement, with a matching explanation.",
+          "evidence": "操纵幕布的动作 / Operates its movement"
+        }
+      ],
+      "sense_review": {
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000761"
+        ],
+        "contextually_valid": true,
+        "interpretation": "transitive operation/control of a stage curtain"
+      },
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "independent_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "我在后面的操作间控制幕布。",
+          "evidence_span": {
+            "start": 9,
+            "end": 22
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": true,
+          "reviewed_target_dependent": true
+        },
+        {
+          "question_id": "q2",
+          "independent_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "今天请演员给信号。",
+          "evidence_span": {
+            "start": 46,
+            "end": 55
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "independent_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "可是开场时我要上台。",
+          "evidence_span": {
+            "start": 36,
+            "end": 46
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        }
+      ],
+      "contextual_bindings_review": {
+        "all_18_annotated_fields_reviewed": true,
+        "offsets_and_surface_coverage_verified": true,
+        "notes": [
+          "在 / 后面 / 的 correctly marks a rear location and attribution, rather than lexical 面的.",
+          "我 / 等 is subject plus wait, rather than archaic plural 我等.",
+          "三 / 个 separates numeral and classifier."
+        ],
+        "basis": "Actual token boundaries, override reasons, editorial author_support_glosses, grammar supports and sentence context; dictionary candidates and automatic status do not prove correctness."
+      },
+      "support_review": {
+        "local_glosses_contextually_suitable": true,
+        "full_author_support_glosses_reviewed": true,
+        "uncovered_han_tokens": 0,
+        "required_non_target_gate_ids": 44,
+        "knowledge_gate_status": "Required-known IDs are delivery prerequisites rather than evidence of mastery. Non-target local scaffolds and context-specific knowledge checks must actually be provided before serving. No mastery is presumed from rank or foundation membership.",
+        "short_passage_gloss_present": true,
+        "pre_answer_target_leakage": "not established; minor distractor concern only"
+      },
+      "bilingual_and_naturalness_review": {
+        "directions_fit_context": true,
+        "all_Chinese_and_English_semantic_fields_reviewed": true,
+        "prompts_and_options_same_best_answer": true,
+        "notes": "Wording and explanatory asymmetry are separately itemized. No alternative correct key identified."
+      },
+      "family_review": {
+        "content_family_id": "f-000506-listening-001",
+        "actual_plot": "A theater manager must go onstage, changing who cues a rear-booth curtain operator.",
+        "distinct_situation": true
+      },
+      "length_and_delivery": {
+        "han_characters_verified": 53,
+        "required_range": [
+          45,
+          90
+        ],
+        "in_range": true,
+        "rate_han_per_minute": 180,
+        "estimated_seconds": 17.67,
+        "estimate_only": true,
+        "audio_produced": false
+      },
+      "pronunciation_review": {
+        "target_citation": "kòngzhì / kong4 zhi4",
+        "contextually_valid": true,
+        "audio_or_acoustic_validation_performed": false,
+        "notes": "Both target syllables are fourth tone. Other local readings are assessed in contextual notes; no measured pitch, timing or audio claim."
+      },
+      "phase_A_concern_disposition": "Retained as a minor weak-distractor recommendation: the cue context suggests but does not assert the action, and speaker roles are internal."
+    },
+    {
+      "asset_id": "a-000506-listening-002",
+      "revision": 1,
+      "input_revision": 1,
+      "contract_content_sha256": "2bb42c3eff842d74287c328dbb5a33784c7611fa22f8253f7d9f7d853d280708",
+      "input_content_sha256": "2bb42c3eff842d74287c328dbb5a33784c7611fa22f8253f7d9f7d853d280708",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "L2-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "This sole declared target question can be solved by cue-only elimination: initial silence and postponement of discussion indicate restraint, venting at the friend conflicts with not speaking, and pretending to have no emotions conflicts with the explicit admission of anger. More decisively, the required prepractice grammar scaffold explicitly calls 我 the controlling subject, supplying the target relation before answering. With the actual support included, the item does not require understanding 控制.",
+          "proposed_repair": "Redesign the target question and supports so all alternatives remain plausible about the same player and emotion with 控制 masked. Remove pre-answer paraphrases of the assessed controlling relation while retaining necessary non-target support; obtain fresh independent review of the revised content hash.",
+          "evidence": "你怎么不说话; 我输了，心里很生气; 等一会儿，我再和你谈刚才那步棋; /payload/grammar_exceptions/0/explanation: 我 is the explicit controlling subject"
+        }
+      ],
+      "sense_review": {
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000762"
+        ],
+        "contextually_valid": true,
+        "interpretation": "restraint of the speaker’s own emotions"
+      },
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "independent_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "我先控制情绪。",
+          "evidence_span": {
+            "start": 23,
+            "end": 30
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": true,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "independent_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "那我先收棋子。",
+          "evidence_span": {
+            "start": 31,
+            "end": 38
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "independent_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "我再和你谈刚才那步棋。",
+          "evidence_span": {
+            "start": 57,
+            "end": 68
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        }
+      ],
+      "contextual_bindings_review": {
+        "all_18_annotated_fields_reviewed": true,
+        "offsets_and_surface_coverage_verified": true,
+        "notes": [
+          "棋 / 下 / 完 / 了 is playing a game plus completion and aspect, not downward motion; grammar and author_support_glosses supply this interpretation.",
+          "等 / 一会儿 and 桌 / 上 are wait plus duration and table plus locative.",
+          "那 / 步 / 棋 and 一 / 局 / 棋 correctly separate demonstrative/numeral, classifier and game noun; the whole move phrase is scaffolded."
+        ],
+        "basis": "Actual token boundaries, override reasons, editorial author_support_glosses, grammar supports and sentence context; dictionary candidates and automatic status do not prove correctness."
+      },
+      "support_review": {
+        "local_glosses_contextually_suitable": true,
+        "full_author_support_glosses_reviewed": true,
+        "uncovered_han_tokens": 0,
+        "required_non_target_gate_ids": 60,
+        "knowledge_gate_status": "Required-known IDs are delivery prerequisites rather than evidence of mastery. Non-target local scaffolds and context-specific knowledge checks must actually be provided before serving. No mastery is presumed from rank or foundation membership.",
+        "short_passage_gloss_present": true,
+        "pre_answer_target_leakage": "blocking, as itemized"
+      },
+      "bilingual_and_naturalness_review": {
+        "directions_fit_context": true,
+        "all_Chinese_and_English_semantic_fields_reviewed": true,
+        "prompts_and_options_same_best_answer": true,
+        "notes": "Wording and explanatory asymmetry are separately itemized. No alternative correct key identified."
+      },
+      "family_review": {
+        "content_family_id": "f-000506-listening-002",
+        "actual_plot": "An angry player postpones discussing a lost game while a friend puts away pieces and offers water.",
+        "distinct_situation": true
+      },
+      "length_and_delivery": {
+        "han_characters_verified": 54,
+        "required_range": [
+          45,
+          90
+        ],
+        "in_range": true,
+        "rate_han_per_minute": 180,
+        "estimated_seconds": 18.0,
+        "estimate_only": true,
+        "audio_produced": false
+      },
+      "pronunciation_review": {
+        "target_citation": "kòngzhì / kong4 zhi4",
+        "contextually_valid": true,
+        "audio_or_acoustic_validation_performed": false,
+        "notes": "Both target syllables are fourth tone. Other local readings are assessed in contextual notes; no measured pitch, timing or audio claim."
+      },
+      "phase_A_concern_disposition": "Confirmed as a blocking assessment defect after reviewing the actual delivered supports."
+    },
+    {
+      "asset_id": "a-000506-listening-003",
+      "revision": 1,
+      "input_revision": 1,
+      "contract_content_sha256": "803e1b344ca3a33afff8ef7d3ecfa42c0da77b1ab34565416fb051d3fd00a8a5",
+      "input_content_sha256": "803e1b344ca3a33afff8ef7d3ecfa42c0da77b1ab34565416fb051d3fd00a8a5",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "L3-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "在四公斤以内 and the local 以内 gloss supply the upper-limit relation that singles out A. The prepractice grammar scaffold further states maintained bounds, closely paraphrasing the answer. Leaving the heavy book behind reinforces the inference. Only records and only guesses cannot express this independently supplied relation. This is a blocking target-meaning bypass, not merely weak distractors.",
+          "proposed_repair": "Use a contrast whose alternatives all concern the same bag weight and stated bound, but differ in the target action. Remove pre-answer paraphrases of maintaining/controlling the bound and independently review the revised exact hash with 控制 masked.",
+          "evidence": "我把每个包的重量控制在四公斤以内; 以内 = within the stated upper limit, including the limit; /payload/grammar_exceptions/0/explanation: The expression after 在 states maintained bounds"
+        }
+      ],
+      "sense_review": {
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000763"
+        ],
+        "contextually_valid": true,
+        "interpretation": "regulation of bag weight within a stated bound"
+      },
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "independent_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "我把每个包的重量控制在四公斤以内。",
+          "evidence_span": {
+            "start": 24,
+            "end": 41
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": true,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "independent_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "这本书先留在旅馆。",
+          "evidence_span": {
+            "start": 41,
+            "end": 50
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "independent_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "早上八点，在旅馆门口。",
+          "evidence_span": {
+            "start": 62,
+            "end": 73
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        }
+      ],
+      "contextual_bindings_review": {
+        "all_18_annotated_fields_reviewed": true,
+        "offsets_and_surface_coverage_verified": true,
+        "notes": [
+          "重 / 五 is weighs five, 重 zhòng, not the festival word 重五. The author support explicitly says 重 = weigh; be heavy.",
+          "每 / 个 / 包 and 大 / 书 respect classifier and adjective boundaries. 八 / 点 / 集合 is eight o’clock plus meet, not a mathematical 点集合.",
+          "The affirmative 把 + quantity + 控制在 + bound construction is coherent. 以内 includes the stated maximum here; its pre-answer meaning scaffold leaks the answer, separately recorded."
+        ],
+        "basis": "Actual token boundaries, override reasons, editorial author_support_glosses, grammar supports and sentence context; dictionary candidates and automatic status do not prove correctness."
+      },
+      "support_review": {
+        "local_glosses_contextually_suitable": true,
+        "full_author_support_glosses_reviewed": true,
+        "uncovered_han_tokens": 0,
+        "required_non_target_gate_ids": 51,
+        "knowledge_gate_status": "Required-known IDs are delivery prerequisites rather than evidence of mastery. Non-target local scaffolds and context-specific knowledge checks must actually be provided before serving. No mastery is presumed from rank or foundation membership.",
+        "short_passage_gloss_present": true,
+        "pre_answer_target_leakage": "blocking, as itemized"
+      },
+      "bilingual_and_naturalness_review": {
+        "directions_fit_context": true,
+        "all_Chinese_and_English_semantic_fields_reviewed": true,
+        "prompts_and_options_same_best_answer": true,
+        "notes": "Wording and explanatory asymmetry are separately itemized. No alternative correct key identified."
+      },
+      "family_review": {
+        "content_family_id": "f-000506-listening-003",
+        "actual_plot": "A walker has an overweight bag; the leader sets a four-kilogram maximum, leaves a book at the hotel and gives a meeting time.",
+        "distinct_situation": true
+      },
+      "length_and_delivery": {
+        "han_characters_verified": 61,
+        "required_range": [
+          45,
+          90
+        ],
+        "in_range": true,
+        "rate_han_per_minute": 180,
+        "estimated_seconds": 20.33,
+        "estimate_only": true,
+        "audio_produced": false
+      },
+      "pronunciation_review": {
+        "target_citation": "kòngzhì / kong4 zhi4",
+        "contextually_valid": true,
+        "audio_or_acoustic_validation_performed": false,
+        "notes": "Both target syllables are fourth tone. Other local readings are assessed in contextual notes; no measured pitch, timing or audio claim."
+      },
+      "phase_A_concern_disposition": "Confirmed as a blocking assessment defect after reviewing the actual delivered supports."
+    },
+    {
+      "asset_id": "a-000506-reading-001",
+      "revision": 1,
+      "input_revision": 1,
+      "contract_content_sha256": "6cd07a88149a1ea997a6ef0f4d2bb93aea8adcd045b666d3462cf8f64c89ecae",
+      "input_content_sha256": "6cd07a88149a1ea997a6ef0f4d2bb93aea8adcd045b666d3462cf8f64c89ecae",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "R1-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "脚轻轻地踩踏板 and the fabric/speed consequence independently cue regulating speed. The prepractice grammar scaffold expressly calls light pedal pressure the concrete adjustment, which directly supports regulates it against only observes it and measures it. The claimed absence of a separate paraphrase is therefore not sustained by the actual delivered support. This sole target question can be solved without 控制.",
+          "proposed_repair": "Revise the contextual detail, target question and support so concrete adjustment/regulation is not separately given before answering; keep all options viable when the target is masked. Preserve necessary non-target vocabulary and grammar support and require new independent review.",
+          "evidence": "脚轻轻地踩踏板; 布太薄，机器快了容易破; /payload/grammar_exceptions/0/explanation: the concrete adjustment is light pressure on the pedal"
+        },
+        {
+          "id": "R1-02",
+          "severity": "minor",
+          "field": "/text",
+          "explanation": "In 布太薄，机器快了容易破, fabric is recoverable as the thing that tears, as the scaffold explains. The intervening subject 机器 nevertheless makes 容易破 temporarily read as machine breakage. It does not produce an alternative answer to q3.",
+          "proposed_repair": "Make fabric explicit as the subject of the tearing clause in a future authored revision and update dependent evidence and annotations.",
+          "evidence": "布太薄，机器快了容易破"
+        }
+      ],
+      "sense_review": {
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000761"
+        ],
+        "contextually_valid": true,
+        "interpretation": "regulation of sewing-machine speed"
+      },
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "independent_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "我控制缝纫机的速度，脚轻轻地踩踏板。",
+          "evidence_span": {
+            "start": 18,
+            "end": 36
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": true,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "independent_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "老师让我先在旧布上练习。",
+          "evidence_span": {
+            "start": 48,
+            "end": 60
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "independent_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "十分钟以后，我再做围巾，布没有破。",
+          "evidence_span": {
+            "start": 60,
+            "end": 77
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        }
+      ],
+      "contextual_bindings_review": {
+        "all_18_annotated_fields_reviewed": true,
+        "offsets_and_surface_coverage_verified": true,
+        "notes": [
+          "踩 / 踏板 is press with the foot plus pedal, not 踩踏 / 板. Both local glosses fit.",
+          "十 / 分钟 is ten minutes, not 十分 / 钟, in both passage and q3 prompt.",
+          "一 / 块 / 薄 / 布 separates numeral, classifier, thin and fabric; 薄 is báo here. 旧 / 布 is adjective plus noun."
+        ],
+        "basis": "Actual token boundaries, override reasons, editorial author_support_glosses, grammar supports and sentence context; dictionary candidates and automatic status do not prove correctness."
+      },
+      "support_review": {
+        "local_glosses_contextually_suitable": true,
+        "full_author_support_glosses_reviewed": true,
+        "uncovered_han_tokens": 0,
+        "required_non_target_gate_ids": 49,
+        "knowledge_gate_status": "Required-known IDs are delivery prerequisites rather than evidence of mastery. Non-target local scaffolds and context-specific knowledge checks must actually be provided before serving. No mastery is presumed from rank or foundation membership.",
+        "short_passage_gloss_present": true,
+        "pre_answer_target_leakage": "blocking, as itemized"
+      },
+      "bilingual_and_naturalness_review": {
+        "directions_fit_context": true,
+        "all_Chinese_and_English_semantic_fields_reviewed": true,
+        "prompts_and_options_same_best_answer": true,
+        "notes": "Wording and explanatory asymmetry are separately itemized. No alternative correct key identified."
+      },
+      "family_review": {
+        "content_family_id": "f-000506-reading-001",
+        "actual_plot": "A sewing learner adjusts pedal pressure, practices on old fabric and later makes a scarf without tearing thin fabric.",
+        "distinct_situation": true
+      },
+      "length_and_delivery": {
+        "han_characters_verified": 67,
+        "required_range": [
+          50,
+          110
+        ],
+        "in_range": true,
+        "rate_han_per_minute": null,
+        "estimated_seconds": null,
+        "estimate_only": false,
+        "audio_produced": false
+      },
+      "pronunciation_review": {
+        "target_citation": "kòngzhì / kong4 zhi4",
+        "contextually_valid": true,
+        "audio_or_acoustic_validation_performed": false,
+        "notes": "Both target syllables are fourth tone. Other local readings are assessed in contextual notes; no measured pitch, timing or audio claim."
+      },
+      "phase_A_concern_disposition": "Confirmed as a blocking assessment defect after reviewing the actual delivered supports."
+    },
+    {
+      "asset_id": "a-000506-reading-002",
+      "revision": 1,
+      "input_revision": 1,
+      "contract_content_sha256": "50500d9237231443690299fc95429512e243c12f267965d42027dc3168f3f8b2",
+      "input_content_sha256": "50500d9237231443690299fc95429512e243c12f267965d42027dc3168f3f8b2",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "R2-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "自己 alone identifies the writer as the affected person. C is the sole option about the writer; A concerns the dog and B the photographer. The local reflexive scaffold directly reinforces this elimination, and the explanation primarily teaches reference. Thus q1 tests the object/reference relation without requiring the control/restrain meaning. The other questions are explicitly nontarget.",
+          "proposed_repair": "Replace the target options with alternatives all concerning the writer and the same reaction, differing in the action meaning. Ensure 自己 and the serious-photo context do not independently select the answer, and review the revised exact hash independently.",
+          "evidence": "A 限制小狗的动作; B 指挥摄影师; C 约束自己的反应; /payload/grammar_exceptions/0: 自己 refers to that same writer, not the photographer or dog"
+        },
+        {
+          "id": "R2-02",
+          "severity": "minor",
+          "field": "/payload/questions/0/explanation",
+          "explanation": "The Chinese explanation only establishes that 自己 refers to 我, while the English also states that the writer restrains themself. Both statements are true, but the Chinese omits the actual verb-meaning explanation.",
+          "proposed_repair": "Align the two post-answer explanations in the revised item, explaining the restrained reaction as well as any relevant reflexive reference.",
+          "evidence": "zh: 这句只有一个明确的主语“我”，“自己”指同一个人。 English adds: the writer restrains themself."
+        }
+      ],
+      "sense_review": {
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000762"
+        ],
+        "contextually_valid": true,
+        "interpretation": "self-restraint of a laugh reaction, with a local reflexive"
+      },
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "independent_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "我控制自己。",
+          "evidence_span": {
+            "start": 40,
+            "end": 46
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": true,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "independent_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "旁边的小狗一直追尾巴，我很想笑。",
+          "evidence_span": {
+            "start": 24,
+            "end": 40
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "independent_answer": "B",
+          "revealed_key": "B",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "摄影师没有催我，先去关门。",
+          "evidence_span": {
+            "start": 46,
+            "end": 59
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        }
+      ],
+      "contextual_bindings_review": {
+        "all_18_annotated_fields_reviewed": true,
+        "offsets_and_surface_coverage_verified": true,
+        "notes": [
+          "追 / 尾巴 is chase a tail, not the collision word 追尾 plus 巴; passage, q2 option and explanation agree. The author support explicitly glosses 追 = chase.",
+          "看 / 着 uses continued-state particle zhe; 墙 / 上 is wall plus locative.",
+          "同 / 一 / 个 / 人 correctly realizes same person. 自己 has the single local antecedent 我, without long-distance reflexive ambiguity."
+        ],
+        "basis": "Actual token boundaries, override reasons, editorial author_support_glosses, grammar supports and sentence context; dictionary candidates and automatic status do not prove correctness."
+      },
+      "support_review": {
+        "local_glosses_contextually_suitable": true,
+        "full_author_support_glosses_reviewed": true,
+        "uncovered_han_tokens": 0,
+        "required_non_target_gate_ids": 57,
+        "knowledge_gate_status": "Required-known IDs are delivery prerequisites rather than evidence of mastery. Non-target local scaffolds and context-specific knowledge checks must actually be provided before serving. No mastery is presumed from rank or foundation membership.",
+        "short_passage_gloss_present": true,
+        "pre_answer_target_leakage": "blocking, as itemized"
+      },
+      "bilingual_and_naturalness_review": {
+        "directions_fit_context": true,
+        "all_Chinese_and_English_semantic_fields_reviewed": true,
+        "prompts_and_options_same_best_answer": true,
+        "notes": "Wording and explanatory asymmetry are separately itemized. No alternative correct key identified."
+      },
+      "family_review": {
+        "content_family_id": "f-000506-reading-002",
+        "actual_plot": "A portrait sitter restrains laughter at a dog chasing its tail while the photographer closes the door.",
+        "distinct_situation": true
+      },
+      "length_and_delivery": {
+        "han_characters_verified": 66,
+        "required_range": [
+          50,
+          110
+        ],
+        "in_range": true,
+        "rate_han_per_minute": null,
+        "estimated_seconds": null,
+        "estimate_only": false,
+        "audio_produced": false
+      },
+      "pronunciation_review": {
+        "target_citation": "kòngzhì / kong4 zhi4",
+        "contextually_valid": true,
+        "audio_or_acoustic_validation_performed": false,
+        "notes": "Both target syllables are fourth tone. Other local readings are assessed in contextual notes; no measured pitch, timing or audio claim."
+      },
+      "phase_A_concern_disposition": "Confirmed as a blocking assessment defect after reviewing the actual delivered supports."
+    },
+    {
+      "asset_id": "a-000506-reading-003",
+      "revision": 1,
+      "input_revision": 1,
+      "contract_content_sha256": "f002fd135f2dccf55d8542f15f085c48e0eab61fc1367521ac478db78738ea5b",
+      "input_content_sha256": "f002fd135f2dccf55d8542f15f085c48e0eab61fc1367521ac478db78738ea5b",
+      "decision": "changes_required",
+      "findings": [
+        {
+          "id": "R3-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "在两百毫升以内 plus the 以内 gloss independently supplies the upper-limit relation that singles out C. The prepractice grammar scaffold adds maintained bounds; the measuring cup and previous overwatering further support limiting. Only estimating and only writing down can be eliminated without the target meaning, leaving no qualifying target-dependent question.",
+          "proposed_repair": "Redesign the meaning contrast with parallel options about the same quantity and bound. Recognition of 以内 and pre-answer supports must not independently supply the assessed action; obtain fresh independent review of the revised exact hash.",
+          "evidence": "把每盆花的用水量控制在两百毫升以内; 他用量杯浇水; 以内 gloss; /payload/grammar_exceptions/0: The expression after 在 is maintained bounds"
+        }
+      ],
+      "sense_review": {
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000763"
+        ],
+        "contextually_valid": true,
+        "interpretation": "regulation of water quantity per pot within a stated bound"
+      },
+      "question_comparison": [
+        {
+          "question_id": "q1",
+          "independent_answer": "C",
+          "revealed_key": "C",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "今天志愿者把每盆花的用水量控制在两百毫升以内。",
+          "evidence_span": {
+            "start": 30,
+            "end": 53
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": true,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q2",
+          "independent_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "上次浇水以后，盆底一直流水，土太湿。",
+          "evidence_span": {
+            "start": 12,
+            "end": 30
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        },
+        {
+          "question_id": "q3",
+          "independent_answer": "A",
+          "revealed_key": "A",
+          "match": true,
+          "unique_best_answer": true,
+          "evidence_quote": "他用量杯浇水，先浇窗边的三盆。",
+          "evidence_span": {
+            "start": 53,
+            "end": 68
+          },
+          "exact_evidence_verified": true,
+          "declared_target_dependent": false,
+          "reviewed_target_dependent": false
+        }
+      ],
+      "contextual_bindings_review": {
+        "all_18_annotated_fields_reviewed": true,
+        "offsets_and_surface_coverage_verified": true,
+        "notes": [
+          "新 / 种 / 的 is newly planted; 种 is zhòng, not classifier/kind zhǒng. Author support explicitly glosses 种 = plant; grow.",
+          "盆 / 底 is pot plus bottom; 流 / 水 is flow plus water, not a financial 流水 noun; 他 / 用 is subject plus use.",
+          "说 / 上次 / 浇水 / 后 / 土 in q2 explanation is says, previous occasion, watering, after, soil, not lexical 说上 or 后土.",
+          "两 / 百 is two hundred, 盆 / 花 separates pot classifier and plant noun, 太 / 干 reads dry gān, and 太 / 冷 means too cold."
+        ],
+        "basis": "Actual token boundaries, override reasons, editorial author_support_glosses, grammar supports and sentence context; dictionary candidates and automatic status do not prove correctness."
+      },
+      "support_review": {
+        "local_glosses_contextually_suitable": true,
+        "full_author_support_glosses_reviewed": true,
+        "uncovered_han_tokens": 0,
+        "required_non_target_gate_ids": 50,
+        "knowledge_gate_status": "Required-known IDs are delivery prerequisites rather than evidence of mastery. Non-target local scaffolds and context-specific knowledge checks must actually be provided before serving. No mastery is presumed from rank or foundation membership.",
+        "short_passage_gloss_present": true,
+        "pre_answer_target_leakage": "blocking, as itemized"
+      },
+      "bilingual_and_naturalness_review": {
+        "directions_fit_context": true,
+        "all_Chinese_and_English_semantic_fields_reviewed": true,
+        "prompts_and_options_same_best_answer": true,
+        "notes": "Wording and explanatory asymmetry are separately itemized. No alternative correct key identified."
+      },
+      "family_review": {
+        "content_family_id": "f-000506-reading-003",
+        "actual_plot": "After overwatering, a volunteer limits water per pot, uses a measuring cup, and divides watering between window-side pots and the afternoon.",
+        "distinct_situation": true
+      },
+      "length_and_delivery": {
+        "han_characters_verified": 69,
+        "required_range": [
+          50,
+          110
+        ],
+        "in_range": true,
+        "rate_han_per_minute": null,
+        "estimated_seconds": null,
+        "estimate_only": false,
+        "audio_produced": false
+      },
+      "pronunciation_review": {
+        "target_citation": "kòngzhì / kong4 zhi4",
+        "contextually_valid": true,
+        "audio_or_acoustic_validation_performed": false,
+        "notes": "Both target syllables are fourth tone. Other local readings are assessed in contextual notes; no measured pitch, timing or audio claim."
+      },
+      "phase_A_concern_disposition": "Confirmed as a blocking assessment defect after reviewing the actual delivered supports."
+    }
+  ],
+  "human_approval": false,
+  "human_review": "pending",
+  "publication": false,
+  "approval_claim": false,
+  "next_action": "Return five blocking items to the author for assessment/support revision and independently review each revised exact content hash. Listening-001 has only minor recommendations. No publication or human approval is claimed."
+}

@@ -1,0 +1,85 @@
+{
+  "job_id": "AUTH-e000027-speaking-001",
+  "worker_identity": "/root/auth_e000027_speaking_001",
+  "produced_ids": [
+    "a-000027-speaking-001",
+    "a-000027-speaking-002",
+    "a-000027-speaking-003"
+  ],
+  "produced_family_ids": [
+    "f-000027-speaking-001",
+    "f-000027-speaking-002",
+    "f-000027-speaking-003"
+  ],
+  "outputs": [
+    "assets.jsonl",
+    "author-checks.json",
+    "assembly-repair-1-checks.json",
+    "handoff.json"
+  ],
+  "output_sha256s": {
+    "staging/AUTH-e000027-speaking-001/assets.jsonl": "9ac8a4e3e8ef71aca57c7ffb825b695bdbb52fb1fca46425cb531b32383e159a",
+    "staging/AUTH-e000027-speaking-001/author-checks.json": "a948fdf1b5fbbcb6f5108db34664f420ab6b6a82dcd0c047bf02132f84e043ef",
+    "staging/AUTH-e000027-speaking-001/assembly-repair-1-checks.json": "200f560ff9b3eb75bc2763b6669e82fe1f18e6f35e6660693289f6f83f347ec2"
+  },
+  "handoff_self_hash": "Not embedded to avoid circular hashing; coordinator may hash the finalized handoff externally.",
+  "checks_reference": "staging/AUTH-e000027-speaking-001/assembly-repair-1-checks.json",
+  "check_results": [
+    {
+      "check": "frozen_source_hash_and_backup",
+      "result": "passed"
+    },
+    {
+      "check": "exact_allocated_records",
+      "result": "passed"
+    },
+    {
+      "check": "six_local_boundary_proposals",
+      "result": "passed"
+    },
+    {
+      "check": "all_other_fields_unchanged",
+      "result": "passed"
+    },
+    {
+      "check": "revision_one_and_pending_review",
+      "result": "passed"
+    },
+    {
+      "check": "all_scoped_overrides_resolve_without_overlap",
+      "result": "passed"
+    },
+    {
+      "check": "neutral_component_support_present",
+      "result": "passed"
+    },
+    {
+      "check": "protected_inputs_and_backup_unchanged",
+      "result": "passed"
+    }
+  ],
+  "source_and_teaching_boundary": "cedict-20261103 line 43946 supports the frozen pronoun gloss/pronunciation only. All situations, prompts, models, error examples, local glosses and segmentation proposals are original editorial teaching material.",
+  "family_summaries": [
+    {
+      "asset_id": "a-000027-speaking-001",
+      "family_id": "f-000027-speaking-001",
+      "summary": "School hobby club: two members coordinate drawing, reading and chess on different days. New shared-plan facts, not workplace scheduling, neighborhood activity reporting, travel, or cooking."
+    },
+    {
+      "asset_id": "a-000027-speaking-002",
+      "family_id": "f-000027-speaking-002",
+      "summary": "School performance rehearsal: two performers request instruction, practical prop assistance and waiting from a nonperforming teacher. Distinct request causes, not a travel problem or reading update."
+    },
+    {
+      "asset_id": "a-000027-speaking-003",
+      "family_id": "f-000027-speaking-003",
+      "summary": "Tournament equipment check: two teammates jointly own a ball, bag and umbrella, and explain ownership to a nonowner staff member. Different physical objects, task and causal purpose from reading plots and household cooking."
+    }
+  ],
+  "annotation_handoff": "All original prose, models and cards remain unchanged. Six new field-scoped overrides split literal 一＋句＋话, 另＋一＋位, 一个＋新＋安排 and 作＋主语. All components already have local glosses. Existing cached annotation arrays are stale until root reannotates; author did not run annotate.py or validate.py. Revision 1 and pending reviews are preserved.",
+  "application_contract": "Application owns independent-use eligibility, counts, termination and closing. Full models, corrections, prompted completions and immediate repetitions are assisted. Three primary and one reserve fresh card are supplied per brief; no success threshold is prescribed.",
+  "unresolved_issues": [],
+  "next_step": "Root reannotates all Chinese fields using the six new local boundary decisions, reruns mechanical validation, and routes the first independent review.",
+  "phase": "same-batch pre-review assembly correction 1",
+  "prior_author_checks_reference": "staging/AUTH-e000027-speaking-001/author-checks.json"
+}

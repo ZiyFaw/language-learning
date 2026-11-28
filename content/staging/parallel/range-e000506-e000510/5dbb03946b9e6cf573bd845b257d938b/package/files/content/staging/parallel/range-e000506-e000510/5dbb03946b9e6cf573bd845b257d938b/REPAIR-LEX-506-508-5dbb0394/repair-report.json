@@ -1,0 +1,445 @@
+{
+  "job_id": "REPAIR-LEX-506-508-5dbb0394",
+  "batch_id": "REPAIR-LEX-506-508-5dbb0394",
+  "role": "lexical_repair",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "high",
+  "actual_runtime_model": null,
+  "runtime_identity_limit": "Exact runtime model and effort are not exposed; frozen configuration is recorded without claiming runtime attestation.",
+  "assignment_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-506-508-5dbb0394/assignment.json",
+  "assignment_sha256": "8812322453d11a6b62f14468695a501ecb8114785f09a351e2ecbee08591e228",
+  "repair_round": 1,
+  "status": "repair_proposed_pending_independent_recheck",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/reservations.json": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/inputs.json": "1d4a1977a064407bc6b93b95c56478c64a2bf526fb7faa25a6b22830ec376226",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/assignment.json": "7117a5b58a24916af738da24dd45f052aed8f0d4dde34d77c4451f9f86b08fbf",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REPAIR-LEX-506-508-5dbb0394/inputs.json": "a8b742f4b8d0fbbc4692d70807355111d78d67394edc457ad42b95a631098a91",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/lexicon.jsonl": "ef5b15e8e1047e8e336f389e30c9c4dacffce2c92918b79d904b76f3ca95b74b",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/senses.jsonl": "a96d16b2ce9fdf41f2d7d0d28eb759b052b32ba71de1e2254dab2242b5055df6",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/pronunciations.jsonl": "c778c96fc127dea34f3fc5e2925a90969fd74afbc505e6715cfbc3bd5e3b9d6a",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/evidence.json": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/freeze-proposal.json": "c0a95d9e49192be8f88d8acc29eba6b9d161ad748c6d108f01053347b2a57095"
+  },
+  "predecessor_patterns_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl",
+  "predecessor_patterns_sha256": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+  "repaired_patterns_sha256": "14464bd5eba83456af4c26e291b477bb82d5521e7dff2352b445e16bb5503f22",
+  "record_hash_convention": "SHA-256 over each exact UTF-8 JSONL record without its terminating LF; unchanged byte identity also includes the LF.",
+  "changes": [
+    {
+      "id": "p000761",
+      "changed": false,
+      "revision": 1,
+      "predecessor_line_1_based": 1,
+      "predecessor_record_sha256_utf8_without_newline": "35a2dee242123bb77f292d355feac408a731031fbe4e9a1472bf0439c5a3766c",
+      "output_record_sha256_utf8_without_newline": "35a2dee242123bb77f292d355feac408a731031fbe4e9a1472bf0439c5a3766c",
+      "preserved_byte_for_byte_including_newline": true
+    },
+    {
+      "id": "p000762",
+      "changed": true,
+      "old_revision": 1,
+      "new_revision": 2,
+      "predecessor_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl",
+      "predecessor_file_sha256": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+      "predecessor_line_1_based": 2,
+      "predecessor_record_sha256_utf8_without_newline": "2eefbf29c67e37650a59d56106e564e77f6d0e0022bb6d90200aaa6d3f82fc0f",
+      "output_record_sha256_utf8_without_newline": "a92fb1455c97a89e043378850ca0e2cacfe2aa6668b0bbc4bc1531e83d62210e",
+      "changed_fields": {
+        "constraints": {
+          "old": [
+            "The intended interpretation is keeping oneself or an emotion within limits.",
+            "自己 and 情绪 are non-target vocabulary requiring explicit support; do not teach this as a separate quoted source sense."
+          ],
+          "new": [
+            "The intended interpretation is keeping oneself or an emotion within limits.",
+            "自己 and 情绪 are non-target vocabulary requiring explicit support; do not teach this as a separate quoted source sense.",
+            "Within the restricted simple 自己 clause, 自己 refers to its one explicit subject; embedded and long-distance readings are excluded from this local proposal."
+          ]
+        },
+        "lineage": {
+          "old": {
+            "supersedes": null,
+            "generator": "ChatGPT",
+            "prompt_version": "production-envelope-0.2.0",
+            "job_id": "LEX-506-508-5dbb0394"
+          },
+          "new": {
+            "supersedes": {
+              "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl",
+              "file_sha256": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+              "record_id": "p000762",
+              "revision": 1,
+              "line_number_1_based": 2,
+              "record_sha256_utf8_without_newline": "2eefbf29c67e37650a59d56106e564e77f6d0e0022bb6d90200aaa6d3f82fc0f"
+            },
+            "generator": "ChatGPT",
+            "prompt_version": "production-envelope-0.2.0",
+            "job_id": "REPAIR-LEX-506-508-5dbb0394",
+            "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+            "repair_round": 1,
+            "review_dependency": {
+              "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json",
+              "sha256": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46"
+            }
+          }
+        },
+        "revision": {
+          "old": 1,
+          "new": 2
+        },
+        "scaffold_rules": {
+          "old": {
+            "mastery_presumed": false,
+            "support_policy": "Explicitly teach or contextually gloss every realized non-target word, including foundation vocabulary. Resolve entry IDs at asset authoring; no learner mastery is inferred here.",
+            "grammar_policy": "Teach or scaffold every construction before practice. Listed grammar is a requirement, not a claim of prior mastery; unresolved grammar must be resolved before authoring that pattern."
+          },
+          "new": {
+            "mastery_presumed": false,
+            "support_policy": "Explicitly teach or contextually gloss every realized non-target word, including foundation vocabulary. Resolve entry IDs at asset authoring; no learner mastery is inferred here.",
+            "grammar_policy": "Before any future practice, present the explicit local explanation and apply its vocabulary and scope rules below. Existing prerequisite IDs still require teaching or scaffolding and never imply mastery. This local exception is a proposal pending independent review; it allocates no grammar ID and authorizes no lesson assets.",
+            "local_grammar_exception": {
+              "status": "proposed_pending_independent_review",
+              "claim_type": "editorial_interpretation",
+              "source_support_boundary": "Dictionary evidence remains unchanged. This explanation, syntax and construction interpretation are editorial judgments; no additional retrieved grammar evidence is claimed.",
+              "new_grammar_ids": [],
+              "scope": "Only a simple single clause with one explicit person subject and the object 自己, or the ordinary noun object 情绪. Embedded clauses, long-distance reference and ambiguous omitted subjects are outside this exception.",
+              "explanation_en": "In subject + 控制 + 自己, 自己 means that same subject: the person who does the controlling is also the person being restrained. In subject + 控制 + 情绪, 情绪 means emotions and is an ordinary noun object; it is not the reflexive pronoun.",
+              "word_order": "one explicit subject + 控制 + 自己; alternatively, one explicit subject + 控制 + 情绪",
+              "construction_interpretation": "For the 自己 branch, identify the single subject and connect 自己 back to that subject. The intended meaning is that this person restrains themself; it is not a second person being controlled.",
+              "required_vocabulary_support": [
+                {
+                  "form": "自己",
+                  "gloss_en": "oneself; in this restricted clause, the same person as the subject"
+                },
+                {
+                  "form": "情绪",
+                  "gloss_en": "emotions"
+                }
+              ],
+              "application_rules": [
+                "Use one overt, unambiguous subject in any later realized 自己 clause and explicitly identify that person as the referent of 自己 before practice.",
+                "Present the word order and the same-person relation explicitly; do not infer reflexive knowledge from g-svo.",
+                "Teach or gloss the subject word and all other realized non-target words. Do not generalize this local rule to reported speech, embedded clauses or long-distance reflexives."
+              ]
+            }
+          }
+        },
+        "unresolved_grammar": {
+          "old": [
+            "The reference of 自己 must be explicitly explained in the realized sentence; no reflexive-grammar prerequisite is allocated in the assignment."
+          ],
+          "new": []
+        }
+      }
+    },
+    {
+      "id": "p000763",
+      "changed": true,
+      "old_revision": 1,
+      "new_revision": 2,
+      "predecessor_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl",
+      "predecessor_file_sha256": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+      "predecessor_line_1_based": 3,
+      "predecessor_record_sha256_utf8_without_newline": "b0f9ca879c4b942078b01259b4a62bebc377502f401a4822a87ac26716c479e4",
+      "output_record_sha256_utf8_without_newline": "e17ee8b0499d759e19058e37b7c67ceadc058b10db8f54948f2e49c1808d64f3",
+      "changed_fields": {
+        "constraints": {
+          "old": [
+            "A concrete range or limit must be stated; 在 is part of the proposed limit construction here.",
+            "Use the same lexical control sense; the construction adds the result or limit.",
+            "Do not infer that any location expression after 在 gives this meaning."
+          ],
+          "new": [
+            "A concrete range or limit must be stated; 在 is part of the proposed limit construction here.",
+            "Use the same lexical control sense; the construction adds the result or limit.",
+            "Do not infer that any location expression after 在 gives this meaning.",
+            "把 precedes the identifiable affected object, which is placed before 控制在; the following expression states maintained bounds, not a physical location."
+          ]
+        },
+        "evidence_scope": {
+          "old": "The source gives only to control. Word order, range-complement syntax and use constraints are editorial proposals; this pattern is not ready for asset authoring until its unresolved grammar is resolved.",
+          "new": "The source gives only to control. Word order, 把 syntax, range-complement interpretation, local scaffolding and use constraints are editorial proposals pending independent recheck; no new source-backed grammar claim or authoring approval is made."
+        },
+        "lineage": {
+          "old": {
+            "supersedes": null,
+            "generator": "ChatGPT",
+            "prompt_version": "production-envelope-0.2.0",
+            "job_id": "LEX-506-508-5dbb0394"
+          },
+          "new": {
+            "supersedes": {
+              "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl",
+              "file_sha256": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+              "record_id": "p000763",
+              "revision": 1,
+              "line_number_1_based": 3,
+              "record_sha256_utf8_without_newline": "b0f9ca879c4b942078b01259b4a62bebc377502f401a4822a87ac26716c479e4"
+            },
+            "generator": "ChatGPT",
+            "prompt_version": "production-envelope-0.2.0",
+            "job_id": "REPAIR-LEX-506-508-5dbb0394",
+            "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+            "repair_round": 1,
+            "review_dependency": {
+              "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json",
+              "sha256": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46"
+            }
+          }
+        },
+        "revision": {
+          "old": 1,
+          "new": 2
+        },
+        "scaffold_rules": {
+          "old": {
+            "mastery_presumed": false,
+            "support_policy": "Explicitly teach or contextually gloss every realized non-target word, including foundation vocabulary. Resolve entry IDs at asset authoring; no learner mastery is inferred here.",
+            "grammar_policy": "Teach or scaffold every construction before practice. Listed grammar is a requirement, not a claim of prior mastery; unresolved grammar must be resolved before authoring that pattern."
+          },
+          "new": {
+            "mastery_presumed": false,
+            "support_policy": "Explicitly teach or contextually gloss every realized non-target word, including foundation vocabulary. Resolve entry IDs at asset authoring; no learner mastery is inferred here.",
+            "grammar_policy": "Before any future practice, present the explicit local explanation and apply its vocabulary and scope rules below. Existing prerequisite IDs still require teaching or scaffolding and never imply mastery. This local exception is a proposal pending independent review; it allocates no grammar ID and authorizes no lesson assets.",
+            "local_grammar_exception": {
+              "status": "proposed_pending_independent_review",
+              "claim_type": "editorial_interpretation",
+              "source_support_boundary": "Dictionary evidence remains unchanged. This explanation, syntax and construction interpretation are editorial judgments; no additional retrieved grammar evidence is claimed.",
+              "new_grammar_ids": [],
+              "scope": "Only the affirmative frame subject + 把 + an identifiable object + 控制在 + an explicitly stated allowed range or upper limit. General 把 constructions, negation/modal placement and spatial 在 interpretations are outside this exception.",
+              "explanation_en": "把 places the affected object before the verb: say who acts, then 把 and the identifiable thing being controlled, then 控制在 and the range or limit. In this frame, the expression after 在 gives the range or limit in which that object is kept. It does not give a physical location.",
+              "word_order": "subject + 把 + identifiable controlled object + 控制在 + stated range or limit",
+              "construction_interpretation": "The subject keeps the object within the stated bounds. 把 marks the following noun phrase as the affected object; 在 connects 控制 to the maintained bounds rather than to a place.",
+              "required_vocabulary_support": [
+                {
+                  "form": "把",
+                  "gloss_en": "marker placing the affected object before 控制 in this restricted frame"
+                },
+                {
+                  "form": "控制在",
+                  "gloss_en": "keep within the following range or limit"
+                },
+                {
+                  "form": "quantity + 以内",
+                  "gloss_en": "within the stated quantity limit; the quantity and its unit must be given explicitly"
+                }
+              ],
+              "application_rules": [
+                "Make the controlled object identifiable from the immediate context and show the position of that object between 把 and 控制在 before practice.",
+                "For an initial realized clause, use a single concrete quantity-and-unit upper limit followed by 以内. Explain 以内 as within that stated limit, and explicitly gloss the number, unit, object noun and all other non-target words.",
+                "Use a range only when its endpoints and any comparison expression are explicitly explained. Broader comparison constructions require separate grammar review; ordinary g-svo or locative 在 alone is insufficient.",
+                "Do not omit the stated bounds or replace them with a place name under this exception."
+              ]
+            }
+          }
+        },
+        "unresolved_grammar": {
+          "old": [
+            "The 把 disposal construction and 控制在 + range complement require reviewed grammar explanations; ordinary SVO and location 在 alone do not establish them."
+          ],
+          "new": []
+        }
+      }
+    },
+    {
+      "id": "p000841",
+      "changed": true,
+      "old_revision": 1,
+      "new_revision": 2,
+      "predecessor_path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl",
+      "predecessor_file_sha256": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+      "predecessor_line_1_based": 4,
+      "predecessor_record_sha256_utf8_without_newline": "77addf177f565c809b2086bd2d5b3fd9671ee6da10dcace6db97d4539a535083",
+      "output_record_sha256_utf8_without_newline": "d3bb0f387a97b025f87b177de14b4d18be211a863909a8cf791a2ecc888e930d",
+      "changed_fields": {
+        "constraints": {
+          "old": [
+            "The source explicitly names 个 as a classifier for 男人.",
+            "The numeral specifies how many people; scaffold the numeral, classifier function and word order.",
+            "ge4 is the source classifier citation reading; this field does not settle its contextual tone."
+          ],
+          "new": [
+            "The source explicitly names 个 as a classifier for 男人.",
+            "The numeral specifies how many people; scaffold the numeral, classifier function and word order.",
+            "ge4 is the source classifier citation reading; this field does not settle its contextual tone.",
+            "个 links the numeral with the counted 男人 noun: numeral + 个 + 男人 denotes that number of men, with 男人 unchanged for number. This local grammatical explanation is editorial."
+          ]
+        },
+        "lineage": {
+          "old": {
+            "supersedes": null,
+            "generator": "ChatGPT",
+            "prompt_version": "production-envelope-0.2.0",
+            "job_id": "LEX-506-508-5dbb0394"
+          },
+          "new": {
+            "supersedes": {
+              "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/patterns.jsonl",
+              "file_sha256": "80a70bb79873fff57e7550eb753a98e11d0985afea6f450765e3bfe984acf7b6",
+              "record_id": "p000841",
+              "revision": 1,
+              "line_number_1_based": 4,
+              "record_sha256_utf8_without_newline": "77addf177f565c809b2086bd2d5b3fd9671ee6da10dcace6db97d4539a535083"
+            },
+            "generator": "ChatGPT",
+            "prompt_version": "production-envelope-0.2.0",
+            "job_id": "REPAIR-LEX-506-508-5dbb0394",
+            "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+            "repair_round": 1,
+            "review_dependency": {
+              "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json",
+              "sha256": "3b07e3ba151e12da2ca46c20b8714532829b9d34ced4859d506d1a8a053bde46"
+            }
+          }
+        },
+        "revision": {
+          "old": 1,
+          "new": 2
+        },
+        "scaffold_rules": {
+          "old": {
+            "mastery_presumed": false,
+            "support_policy": "Explicitly teach or contextually gloss every realized non-target word, including foundation vocabulary. Resolve entry IDs at asset authoring; no learner mastery is inferred here.",
+            "grammar_policy": "Teach or scaffold every construction before practice. Listed grammar is a requirement, not a claim of prior mastery; unresolved grammar must be resolved before authoring that pattern."
+          },
+          "new": {
+            "mastery_presumed": false,
+            "support_policy": "Explicitly teach or contextually gloss every realized non-target word, including foundation vocabulary. Resolve entry IDs at asset authoring; no learner mastery is inferred here.",
+            "grammar_policy": "Before any future practice, present the explicit local explanation and apply its vocabulary and scope rules below. Existing prerequisite IDs still require teaching or scaffolding and never imply mastery. This local exception is a proposal pending independent review; it allocates no grammar ID and authorizes no lesson assets.",
+            "local_grammar_exception": {
+              "status": "proposed_pending_independent_review",
+              "claim_type": "editorial_interpretation",
+              "source_support_boundary": "Dictionary evidence remains unchanged. This explanation, syntax and construction interpretation are editorial judgments; no additional retrieved grammar evidence is claimed.",
+              "new_grammar_ids": [],
+              "scope": "Only a directly counted 男人 noun phrase in numeral + 个 + 男人 order; broader classifier choice, omission, collective expressions and plural morphology are outside this exception.",
+              "explanation_en": "个 is the counting word, or classifier, placed between a numeral and 男人. Put the number first, 个 next and 男人 last. The whole phrase means that number of men; 男人 keeps the same written form when the number changes.",
+              "word_order": "numeral + 个 + 男人",
+              "construction_interpretation": "The numeral tells how many people, 个 links that number to the counted noun, and 男人 identifies the people as men. 个 is not an additional man, a plural ending, or a word meaning husband.",
+              "required_vocabulary_support": [
+                {
+                  "form": "个",
+                  "gloss_en": "classifier used between a numeral and the counted noun 男人"
+                },
+                {
+                  "form": "一",
+                  "gloss_en": "one; the numeral in the existing proposed collocation 一个男人"
+                }
+              ],
+              "application_rules": [
+                "Present the numeral–classifier–noun order and the classifier function explicitly before counting practice; do not assume knowledge of classifiers.",
+                "Explain the existing collocation 一个男人 as one man, identifying 一 as one, 个 as the classifier and 男人 as man. This is an editorial interpretation, not a source-quoted example sentence.",
+                "Gloss every numeral actually used and all other realized non-target words; do not infer number-word mastery from frequency or foundation membership.",
+                "Keep source citation ge4 and target citation nan2 ren2 unchanged. Their contextual tones, including any neutral-tone realization, remain unresolved; this scaffold adds no pronunciation rule or husband objective."
+              ]
+            }
+          }
+        },
+        "unresolved_grammar": {
+          "old": [
+            "Numeral–classifier–noun order requires explicit teaching; no classifier grammar ID is allocated in the assignment."
+          ],
+          "new": []
+        }
+      }
+    },
+    {
+      "id": "p000842",
+      "changed": false,
+      "revision": 1,
+      "predecessor_line_1_based": 5,
+      "predecessor_record_sha256_utf8_without_newline": "474f696b21ee299c0c73d5b055f53f0f5048942935917a8adc7321ec565079ba",
+      "output_record_sha256_utf8_without_newline": "474f696b21ee299c0c73d5b055f53f0f5048942935917a8adc7321ec565079ba",
+      "preserved_byte_for_byte_including_newline": true
+    }
+  ],
+  "unchanged_dependency_hashes": {
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/lexicon.jsonl": "ef5b15e8e1047e8e336f389e30c9c4dacffce2c92918b79d904b76f3ca95b74b",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/senses.jsonl": "a96d16b2ce9fdf41f2d7d0d28eb759b052b32ba71de1e2254dab2242b5055df6",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/pronunciations.jsonl": "c778c96fc127dea34f3fc5e2925a90969fd74afbc505e6715cfbc3bd5e3b9d6a",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/evidence.json": "90e55c4c4bbdef584669457589d193fda85f611b6362d398eaef78667c20308e",
+    "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/freeze-proposal.json": "c0a95d9e49192be8f88d8acc29eba6b9d161ad748c6d108f01053347b2a57095"
+  },
+  "checks": {
+    "python_version": "3.12.14",
+    "all_16_pinned_inputs_match_before_and_after": true,
+    "original_patterns_file_unchanged": true,
+    "unchanged_rows_byte_identical_including_newline": [
+      "p000761",
+      "p000842"
+    ],
+    "changed_revisions": {
+      "p000762": [
+        1,
+        2
+      ],
+      "p000763": [
+        1,
+        2
+      ],
+      "p000841": [
+        1,
+        2
+      ]
+    },
+    "all_five_original_ids_and_order_preserved": true,
+    "source_citations_and_grammar_ids_unchanged": true,
+    "exact_predecessor_hashes_bound": true,
+    "pattern_jsonl_parses": true,
+    "self_review_or_freeze_claimed": false
+  },
+  "unresolved_issues": [
+    {
+      "id": "REPAIR-LEX-506-508-I01",
+      "severity": "major",
+      "affected_ids": [
+        "p000762",
+        "p000763",
+        "p000841"
+      ],
+      "evidence": "Each repaired row contains scaffold_rules.local_grammar_exception with status proposed_pending_independent_review. This author repair cannot supply independent acceptance.",
+      "next_action": "Lead must freeze a new independent recheck packet bound to the exact repaired file hash; obtain reviewer judgment on these three rows before any use."
+    },
+    {
+      "id": "REPAIR-LEX-506-508-I02",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000508"
+      ],
+      "evidence": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/REVIEW-LEX-506-508-5dbb0394/review.json: husband/neutral-tone concern remains unresolved for whole-entry completion; current objective is man with nan2 ren2 only.",
+      "next_action": "Preserve the unresolved whole-entry dependency; add no husband or nan2 ren5 claims without separately permitted evidence and any necessary centrally allocated IDs."
+    },
+    {
+      "id": "REPAIR-LEX-506-508-I03",
+      "severity": "minor",
+      "affected_ids": [
+        "p000841",
+        "pr000197",
+        "pr000217"
+      ],
+      "evidence": "Pinned pronunciation records and p000841 citation-tone constraint are unchanged; numeric pinyin does not settle contextual phonetics or audio.",
+      "next_action": "Keep contextual pronunciation unresolved for separate review; do not infer neutral-tone changes from this grammar repair."
+    }
+  ],
+  "boundaries": {
+    "lexical_sense_boundaries_changed": false,
+    "new_grammar_ids": [],
+    "lesson_assets_authored": false,
+    "human_review": "pending",
+    "independent_review_performed_by_author": false,
+    "delivery_identity_defect": "Lead reports a pinned delivery-identity defect; not investigated or repaired in this narrow assignment. This is research handoff work and gives no lesson-authoring authorization."
+  }
+}

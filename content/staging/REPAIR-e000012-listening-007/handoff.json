@@ -1,0 +1,51 @@
+{
+  "job_id": "REPAIR-e000012-listening-007",
+  "worker_identity": "/root/repair_e000012_listening_007",
+  "status": "semantic_repair_complete_pending_coordinator_assembly_and_fresh_independent_review",
+  "produced_ids": [
+    "a-000012-listening-007",
+    "a-000012-listening-008",
+    "a-000012-listening-009"
+  ],
+  "revision": 2,
+  "output_sha256": {
+    "assets.jsonl": "10440a9f51beeccb855ae2a943e9e36f66cfcb2ff074621c51fcc0721d50afe9",
+    "repair-checks.json": "ec04da8e833cfd95f23b31ee0753856e4bde5553a66b1d7a37e80920a03ef107"
+  },
+  "checks": "repair-checks.json records completed bounded author checks; no approval or independent model review claimed.",
+  "review_basis": "staging/REVIEW-AUTH-e000012-listening-007/review.json revision 1 exact issues in immutable inputs.json; old review does not endorse revision 2",
+  "families": [
+    {
+      "asset_id": "a-000012-listening-007",
+      "content_family_id": "f-000012-listening-007",
+      "scenario": "A conversation during a rehearsal.",
+      "primary_target_role": "Human agent of manually pushing cardboard during rehearsal."
+    },
+    {
+      "asset_id": "a-000012-listening-008",
+      "content_family_id": "f-000012-listening-008",
+      "scenario": "A conversation before moving boxes.",
+      "primary_target_role": "Human spatial anchor for selecting a box before carrying and sealing boxes."
+    },
+    {
+      "asset_id": "a-000012-listening-009",
+      "content_family_id": "f-000012-listening-009",
+      "scenario": "A conversation while sorting two boxes of biscuits.",
+      "primary_target_role": "Human-only consumption restriction while distinguishing biscuit boxes."
+    }
+  ],
+  "unresolved_issues": [],
+  "next_step": "Coordinator must regenerate tokens, field annotations, glossed exceptions, support/frequency metadata, exact UTF-16 evidence spans and duration. Confirm local selections override cached editorial meanings, then obtain fresh key-free independent review of revision 2 and the newly computed hash. All lexical context claims remain editorial pending that review.",
+  "prohibitions_observed": [
+    "No canonical edits",
+    "No annotate.py or validate.py CLI execution",
+    "No additional agents",
+    "No remote writes or audio",
+    "No fabricated approvals"
+  ],
+  "source_preservation": {
+    "source_assets_unchanged": true,
+    "old_review_unchanged": true,
+    "input_envelope_and_inputs_unchanged": true
+  }
+}

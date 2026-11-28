@@ -1,0 +1,149 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-010",
+  "reviewer_identity": "/root/review_auth_e000012_listening_010",
+  "review_type": "independent_linguistic_model_review",
+  "reviewed_at": "2026-11-04T14:37:24.101107+00:00",
+  "state": "independent_review_complete_changes_required",
+  "phase_A_preserved_sha256": "a76e65691890d67bb6f57235e29a312b6fb022e217732ef12d353c6c73b4fa52",
+  "outputs": [
+    "answers_A.json",
+    "review.json",
+    "phase_B_mechanical_checks.json",
+    "handoff.json"
+  ],
+  "decisions": [
+    {
+      "asset_id": "a-000012-listening-010",
+      "revision": 1,
+      "content_sha256": "c9f212de737f58c80a5778b1a6f9a41753dc472213c8364fddacb425438da3ac",
+      "decision": "changes_required",
+      "issue_ids": [
+        "L010-B1",
+        "L010-B2",
+        "L010-B3",
+        "L010-B4"
+      ]
+    },
+    {
+      "asset_id": "a-000012-listening-011",
+      "revision": 1,
+      "content_sha256": "03638b970b155613beaad14a871c4e5ccfef5c349729d309601d9e0929e63b5f",
+      "decision": "changes_required",
+      "issue_ids": [
+        "L011-B1",
+        "L011-B2",
+        "L011-B3"
+      ]
+    },
+    {
+      "asset_id": "a-000012-listening-012",
+      "revision": 1,
+      "content_sha256": "4c12749c6bb686d73552efe451e2a24c215cbcc66c6f3d2e35cf44238cfa54a0",
+      "decision": "changes_required",
+      "issue_ids": [
+        "L012-B1",
+        "L012-B2",
+        "L012-B3"
+      ]
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "L010-B1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-listening-010"
+      ],
+      "evidence": "缺的那块上面画着人 → A portrait / 肖像; 缺块上画着人，所以是肖像类图案。",
+      "next_action": "Replace the genre classification with a broader category entailed by a human depiction, using parallel plausible nonhuman categories and a revised explanation. For example ask whether the depicted subject is living or nonliving, with properly parallel options. Preserve a meaning-sensitive target question; regenerate annotation/hash and blind-review the revision."
+    },
+    {
+      "id": "L010-B2",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-010"
+      ],
+      "evidence": "你先找一下桌上的小盒子; Where should the listener look first?; check the small box",
+      "next_action": "If the box is a search location, revise to 你先在桌上的小盒子里找一下 and align both explanations. If the task is finding the box itself, ask what should be found first and preserve the direct object reading. Regenerate spans and annotations."
+    },
+    {
+      "id": "L010-B3",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-010"
+      ],
+      "evidence": "拼图 → jigsaw puzzle in 我现在在客厅拼图",
+      "next_action": "Give the text occurrence the contextual gloss do a jigsaw puzzle; retain jigsaw puzzle for the scenario noun. Record occurrence-specific local editorial choices without a global cache promotion."
+    },
+    {
+      "id": "L010-B4",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-010"
+      ],
+      "evidence": "一块 at [11,13), entry_id e002367, gloss null; 还差一块",
+      "next_action": "Prefer an explicit local split 一 / 块 with glosses one / piece classifier, and declare numeral + piece classifier + omitted shared noun. Alternatively document the exact one-piece contextual sense for the retained token. Recompute dependent support/difficulty metadata."
+    },
+    {
+      "id": "L011-B1",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-011"
+      ],
+      "evidence": "那先不开吧; 那 → that",
+      "next_action": "Use then; in that case for the text occurrence and identify the local inference connective in a neutral scaffold. Keep the choice local to this occurrence."
+    },
+    {
+      "id": "L011-B2",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-011"
+      ],
+      "evidence": "A 不足 / Insufficient; B 已经耗尽 / Already depleted; C 够用 / Sufficient for use",
+      "next_action": "Replace the overlapping states with parallel distinct alternatives, such as depleted / charging / sufficient, and update bilingual annotations."
+    },
+    {
+      "id": "L011-B3",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-011"
+      ],
+      "evidence": "机器前方的障碍属于哪一类？; 电量是什么状态？",
+      "next_action": "Declare and scaffold the relevant 的 and 是 constructions for the question payload, or explicitly point to a neutral verified scaffold. No prior learner mastery may be assumed."
+    },
+    {
+      "id": "L012-B1",
+      "severity": "major",
+      "affected_ids": [
+        "a-000012-listening-012"
+      ],
+      "evidence": "测试的 → being tested; 刚才测试的是哪一种重量？; 测试的是体重",
+      "next_action": "Split 测试 / 的 for transparent annotation, use an appropriate test/measure verb gloss, and explicitly scaffold verb phrase + 的 as a nominal expression with unrelated examples. Alternatively simplify the question in both languages while preserving human/body-weight meaning dependence. Add g-shi for both q1/q2 and explanations."
+    },
+    {
+      "id": "L012-B2",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-012"
+      ],
+      "evidence": "Household new scale; sixty kilograms; floor placement; q1 body weight versus parcel/ingredient weight",
+      "next_action": "Reduce the shortcut in the next revision: use a neutral multipurpose scale context and object/parcel alternatives plausible at the stated reading, and recheck q1 with the target masked. Keep the target meaning necessary to resolve the item confidently."
+    },
+    {
+      "id": "L012-B3",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000012-listening-012"
+      ],
+      "evidence": "刚才秤上有一个人; 哪一种重量 / Which kind of weight",
+      "next_action": "Use a more natural event description, such as 刚才有一个人站在秤上, and a direct measurement-purpose question with bilingual options; declare any added construction and regenerate exact annotations. Avoid an extra body-weight synonym in the script that bypasses 人."
+    }
+  ],
+  "next_action": "Coordinator prepares revised exact content, reannotates and hashes it, then requests review of the changed revision. Do not treat key agreement or mechanical checks as independent acceptance.",
+  "claims": {
+    "canonical_changes": false,
+    "human_approval": false,
+    "audio_produced": false,
+    "publication_approval": false
+  }
+}

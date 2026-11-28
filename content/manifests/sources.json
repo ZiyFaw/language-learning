@@ -1,0 +1,288 @@
+{
+  "version": "sources-0.1.0",
+  "retrieval_date": "2026-11-04",
+  "sources": [
+    {
+      "source_id": "wordfreq-3.1.1",
+      "publisher": "Robyn Speer; rspeer/wordfreq",
+      "status": "selected",
+      "url": "https://pypi.org/project/wordfreq/3.1.1/",
+      "documentation_url": "https://github.com/rspeer/wordfreq",
+      "version": "3.1.1",
+      "publication_date": "2023-11-21",
+      "retrieved_at": "2026-11-04",
+      "artifact": {
+        "package_member": "wordfreq/data/large_zh.msgpack.gz",
+        "sha256": "e079d7aaff1cfb92874850cb3ffbc7b611af939d9d671c1cbda932d968467cdd",
+        "bytes": 1773909,
+        "redistribution_strategy": "Reproduce from pinned package; do not require temporary local installation paths."
+      },
+      "corpus_domains": [
+        "Wikipedia",
+        "OPUS OpenSubtitles 2018 and SUBTLEX",
+        "NewsCrawl 2014 and GlobalVoices",
+        "Google Books Ngrams 2012",
+        "OSCAR web",
+        "Twitter",
+        "Jieba dictionary frequencies"
+      ],
+      "observation_period": "Heterogeneous source periods; current upstream README describes overall snapshot through about 2021. No single observation interval or exact Chinese sampling-date table established.",
+      "language": "zh; primarily Mandarin vocabulary",
+      "scripts": [
+        "Simplified Chinese",
+        "Traditional Chinese, normalized by source"
+      ],
+      "geographic_scope": "Mixed source origins; no balanced geographic sampling claim.",
+      "tokenization": "Chinese corpus segmentation uses jieba. Exact upstream build-time jieba version is not established by the wheel metadata; retrieval reads fixed frequency bins without retokenizing.",
+      "normalization": "Source converts traditional characters to simplified character equivalents even where inappropriate in context (upstream calls this Oversimplified Chinese). Canonical lexical forms must be checked independently.",
+      "combination_method": "Upstream figure-skating metric: discard highest and lowest source frequency for each word, average remaining frequencies, rescale to sum to one. Downstream curriculum does not recombine sources.",
+      "frequency_measure": "Estimated token frequency stored in centibel bins; not observed raw counts or sense frequencies. Zipf=log10(frequency)+9. Ties follow source within-bin Unicode order.",
+      "licenses": {
+        "code": "Apache-2.0",
+        "data": "CC-BY-SA-4.0"
+      },
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": [
+        "Robyn Speer; wordfreq 3.1.1; https://github.com/rspeer/wordfreq",
+        "Preserve complete bundled METADATA License/Citations sections, including upstream contributors.",
+        "OpenSubtitles: https://www.opensubtitles.org/",
+        "Qing Cai and Marc Brysbaert (2010), SUBTLEX-CH, https://doi.org/10.1371/journal.pone.0010729; SUBTLEX is freely available data."
+      ],
+      "permitted_use": "Distribution and adaptation under stated licenses, including commercial use with attribution and ShareAlike requirements for derived data. Package author reports permission for SUBTLEX any-purpose inclusion through wordfreq.",
+      "unresolved_restrictions": [
+        "Current upstream README explicitly discourages CSV conversion, including external attribution; retain full attribution/provenance and executable package dependency. Confirm final redistribution format before learner-facing publication.",
+        "Jieba frequency wordlist provenance is explicitly unknown to upstream. This does not establish independent clearance of every underlying corpus."
+      ],
+      "limitations": [
+        "Mixed text-domain ranking, not spontaneous spoken Mandarin frequency.",
+        "Snapshot is not current 2026 language frequency.",
+        "Canonical spellings cannot be taken uncritically from normalized keys.",
+        "Word segmentation and normalization can collapse distinctions; dictionary senses and contextual pronunciations must remain separate.",
+        "All Mandarin learners do not know the same supporting vocabulary at a given rank."
+      ],
+      "evidence": [
+        {
+          "path": "evidence/wordfreq-3.1.1-METADATA",
+          "sha256": "fab1698966706a4b5fbfc9e50f7b4eafd96d78b21f75d491235b477bc26081e1"
+        },
+        {
+          "path": "evidence/wordfreq-3.1.1-LICENSE.txt",
+          "sha256": "262b51ebd3e7e29d3e5b82cb1fceefcf0a0db5627f119d4ad85157adfb6e16fe"
+        }
+      ],
+      "id": "wordfreq-3.1.1",
+      "license": {
+        "code": "Apache-2.0",
+        "data": "CC-BY-SA-4.0"
+      },
+      "selected": true
+    },
+    {
+      "source_id": "subtlex-ch-2010",
+      "publisher": "Qing Cai and Marc Brysbaert, Ghent University",
+      "status": "candidate_not_selected",
+      "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/overview.htm",
+      "article_url": "https://doi.org/10.1371/journal.pone.0010729",
+      "version": "2010 publication; direct WF ZIP snapshot if retrieved",
+      "publication_date": "2010-06-02",
+      "retrieved_at": "2026-11-04",
+      "artifact_url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/subtlexchwf.zip",
+      "corpus_domains": [
+        "film subtitles",
+        "television subtitles"
+      ],
+      "observation_period": "Collected before 2010 publication; exact media-year range unresolved.",
+      "language": "Mandarin Chinese",
+      "script": "Simplified Chinese",
+      "geographic_scope": "Subtitle websites in mainland China; content includes translations.",
+      "tokenization": "ICTCLAS 2009Share, PKU POS tag set; deduplicated subtitle contexts, non-Chinese cleaning described in primary paper.",
+      "normalization": "Text SRT subtitles; word and character counts are separate datasets.",
+      "measure": "Word counts, per-million frequency, contextual diversity; 99,121 word forms in paper, 33.5 million word tokens, 6,243 contexts.",
+      "license": "Article CC Attribution; direct dataset commercial redistribution status not independently cleared.",
+      "attribution": "Cai Q, Brysbaert M (2010). SUBTLEX-CH: Chinese Word and Character Frequencies Based on Film Subtitles. PLoS ONE 5(6):e10729.",
+      "permitted_use": "Primary site explicitly invites research use; broader rights for wordfreq inclusion documented separately in wordfreq METADATA.",
+      "unresolved_restrictions": [
+        "Do not assume article license or third-party CC BY claims alone clear standalone table commercial redistribution."
+      ],
+      "limitations": [
+        "Scripted/translated screen dialogue is not spontaneous conversation.",
+        "Topic and media selection bias.",
+        "Segmentation/POS ambiguity; frequency is not sense frequency."
+      ],
+      "evidence_status": "Primary site/article methods read; direct WF ZIP inspected. GB18030-compatible table has 99,121 rows plus three header rows; total word count 33,546,516. See evidence/subtlex-inspection.json.",
+      "artifact": {
+        "path": "snapshots/SUBTLEX-CH-WF.zip",
+        "sha256": "72d4b18a53488da97dd63becef429fd626f9be3f1940e5463b9cd692c2ff15f5",
+        "bytes": 4365407
+      },
+      "id": "subtlex-ch-2010",
+      "selected": false
+    },
+    {
+      "source_id": "leipzig-chinese-unpinned",
+      "publisher": "Leipzig University, Leipzig Corpora Collection",
+      "status": "candidate_not_selected",
+      "url": "https://wortschatz.uni-leipzig.de/en/download",
+      "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+      "version": null,
+      "retrieved_at": "2026-11-04",
+      "artifact": null,
+      "corpus_domains": "Candidate news/web corpora; exact Chinese artifact not verified.",
+      "observation_period": null,
+      "language": "Chinese candidate",
+      "script": null,
+      "geographic_scope": null,
+      "tokenization": null,
+      "normalization": null,
+      "license": "unresolved",
+      "attribution": "Leipzig Corpora Collection, Leipzig University; exact required citation pending artifact selection.",
+      "permitted_use": "None established for this project; not imported.",
+      "unresolved_restrictions": [
+        "Both primary terms and download pages returned Anubis challenge. Third-party license summaries conflict (CC BY versus CC BY-NC); no clearance inferred."
+      ],
+      "limitations": [
+        "Artifact contents, exact Chinese years, tokenizer and commercial rights not inspected. This is an access-blocked candidate, not a validated comparison corpus."
+      ],
+      "evidence_status": "Attempted primary pages returned access challenge; no bypass attempted.",
+      "id": "leipzig-chinese-unpinned",
+      "selected": false
+    },
+    {
+      "source_id": "cedict-20261103",
+      "publisher": "MDBG; CC-CEDICT community and editors",
+      "title": "CC-CEDICT 1.0 traditional/simplified UTF-8 export",
+      "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+      "landing_url": "https://www.mdbg.net/chinese/dictionary?page=cedict",
+      "documentation_url": "https://cc-cedict.org/wiki/",
+      "version": "1.0 snapshot 2026-11-03T00:50:19Z",
+      "retrieved_at": "2026-11-04",
+      "artifact_location": "research/lexical/snapshots/cedict-20261103.txt.gz",
+      "sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1",
+      "bytes": 3983195,
+      "entry_count": 125360,
+      "corpus_domain": "Community-maintained lexical dictionary, not a frequency corpus",
+      "observation_period": "Not a corpus observation window; evolving project since 1997, snapshot timestamp above",
+      "language": "Mandarin Chinese with English definitions",
+      "script": "traditional and simplified forms in separate columns",
+      "geographic_scope": "Includes mainland/Taiwan and regional or historical usage when marked; not uniformly regionalized",
+      "tokenization_normalization": "Each non-comment line is one traditional spelling, simplified spelling, bracketed numeric-tone pinyin and slash-delimited gloss fields. Do not assume slash fields are independently verified senses or collapse homographs/polyphones. No case/script normalization applied to snapshot.",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "required_attribution": "Credit CC-CEDICT contributors and MDBG, link source and license, preserve attribution/license notices, identify modifications; derived dictionary adaptations distributed under same/compatible license.",
+      "permitted_use": "MDBG primary download page explicitly permits commercial and noncommercial use with attribution and ShareAlike. Immutable downloaded dictionary snapshot retained under stated license.",
+      "restrictions_unresolved": [
+        "License compatibility and adaptation boundary for compiled lexical layers versus independent authored exercises require release review. Do not assert whole app must be open sourced.",
+        "MDBG website footer prohibits automated/scripted access; use the explicit downloadable export, avoid dictionary-page scraping."
+      ],
+      "limitations": [
+        "Not a sense frequency source",
+        "No exhaustive POS field",
+        "Slash-separated definitions may be gloss alternatives, labels, cross-references or senses",
+        "Pinyin citation readings do not establish context-specific sandhi or all pronunciation variation",
+        "Lexical claims beyond glosses require supplemental evidence or editorial/unresolved labels",
+        "Entries include proper names, rare/historical/specialized meanings and variants; eligibility must be explicit"
+      ],
+      "evidence_type": "retrieved artifact and primary source documentation",
+      "approval_status": "source-selected-for-draft; publication-rights-review-pending",
+      "id": "cedict-20261103",
+      "selected": true,
+      "status": "selected"
+    },
+    {
+      "source_id": "gf0025-2021",
+      "publisher": "PRC Ministry of Education and State Language Commission",
+      "title": "国际中文教育中文水平等级标准 GF0025-2021",
+      "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/202111/t20211118_580755.html",
+      "version": "GF0025-2021",
+      "publication_date": "2021-03-31",
+      "implementation_date": "2021-07-01",
+      "retrieved_at": "2026-11-04",
+      "artifact_location": null,
+      "sha256": null,
+      "corpus_domain": "Proficiency grading standard, not measured usage frequency",
+      "observation_period": null,
+      "language": "Chinese",
+      "script": "simplified",
+      "geographic_scope": "International Chinese education standard issued in PRC",
+      "tokenization_normalization": "Unresolved: primary inventory artifact not inspected",
+      "license": "unresolved",
+      "required_attribution": "Cite issuing authorities and exact standard edition if later verified",
+      "permitted_use": "No bulk redistribution/adaptation right established",
+      "restrictions_unresolved": [
+        "Official primary landing page discovered via search, but actual vocabulary appendix not inspected; no word-level mapping authorized by this research",
+        "GF0025-2021 standard is distinct from the later HSK exam syllabus"
+      ],
+      "limitations": [
+        "Discovery metadata is not sufficient inventory evidence"
+      ],
+      "evidence_type": "discovery-only; not mapping evidence",
+      "mapping_status": "unresolved",
+      "id": "gf0025-2021",
+      "selected": false,
+      "status": "candidate_not_selected"
+    },
+    {
+      "source_id": "hsk-syllabus-2025-11",
+      "publisher": "Center for Language Education and Cooperation / Chinese Testing International",
+      "title": "HSK 考试大纲 / Syllabus for the Chinese Proficiency Test",
+      "url": "https://www.chinesetest.cn/syllabus",
+      "version": "2025-11 publication / 2026-07 implementation as discovered; not artifact-verified",
+      "retrieved_at": "2026-11-04",
+      "artifact_location": null,
+      "sha256": null,
+      "corpus_domain": "Exam syllabus, not frequency corpus",
+      "observation_period": null,
+      "language": "Chinese",
+      "script": "simplified",
+      "geographic_scope": "HSK international examination",
+      "tokenization_normalization": "Unresolved; no official inventory parsed",
+      "license": "unresolved",
+      "required_attribution": "Exact publisher and edition required after artifact verification",
+      "permitted_use": "No bulk redistribution/adaptation right established",
+      "restrictions_unresolved": [
+        "Coordinator reports official https://www.chinesetest.cn/HSK?lang=en returned HTTP403",
+        "Syllabus landing URL discovered, but official PDF not inspected; publication/implementation dates remain candidate metadata"
+      ],
+      "limitations": [
+        "No HSK level may be inferred from this discovery or from frequency",
+        "Do not conflate 2021 framework with current exam list"
+      ],
+      "evidence_type": "discovery-only; not mapping evidence",
+      "mapping_status": "unresolved",
+      "id": "hsk-syllabus-2025-11",
+      "selected": false,
+      "status": "candidate_not_selected"
+    },
+    {
+      "source_id": "hsk-legacy-2010",
+      "publisher": "Hanban / Chinese Testing International (edition attribution to verify)",
+      "title": "Legacy six-level HSK vocabulary inventory",
+      "url": "https://www.chinesetest.cn/",
+      "version": "2010-era edition candidate; exact artifact not retrieved",
+      "retrieved_at": "2026-11-04",
+      "artifact_location": null,
+      "sha256": null,
+      "corpus_domain": "Exam classification",
+      "observation_period": null,
+      "language": "Chinese",
+      "script": "simplified",
+      "geographic_scope": "HSK international examination",
+      "tokenization_normalization": "Unresolved",
+      "license": "unresolved",
+      "required_attribution": "Verify original publisher and edition before mapping",
+      "permitted_use": "Unresolved",
+      "restrictions_unresolved": [
+        "No authoritative full inventory inspected"
+      ],
+      "limitations": [
+        "Not-listed status cannot be assigned without exhaustive inventory"
+      ],
+      "evidence_type": "unresolved candidate",
+      "mapping_status": "unresolved",
+      "id": "hsk-legacy-2010",
+      "selected": false,
+      "status": "candidate_not_selected"
+    }
+  ]
+}

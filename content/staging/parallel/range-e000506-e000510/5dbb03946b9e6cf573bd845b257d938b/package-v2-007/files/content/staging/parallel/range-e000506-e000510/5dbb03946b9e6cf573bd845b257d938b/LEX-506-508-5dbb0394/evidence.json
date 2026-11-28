@@ -1,0 +1,505 @@
+{
+  "job_id": "LEX-506-508-5dbb0394",
+  "batch_id": "LEX-506-508-5dbb0394",
+  "role": "lexical_research",
+  "worker_identity": "5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "high",
+  "actual_model": null,
+  "actual_model_status": "Exact runtime model identifier not exposed; developer identifies Codex as GPT-6 based. Assignment configuration is not independent runtime verification.",
+  "role_boundary": "Lexical author only; no independent review, freeze, acceptance, or publication claimed.",
+  "verified_input_hashes": [
+    {
+      "path": "manifests/sources.json",
+      "expected_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual_sha256": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "matched": true
+    },
+    {
+      "path": "schemas/contract.md",
+      "expected_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual_sha256": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "matched": true
+    },
+    {
+      "path": "tools/validate.py",
+      "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "matched": true
+    },
+    {
+      "path": "research/normalization.md",
+      "expected_sha256": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+      "actual_sha256": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+      "matched": true
+    },
+    {
+      "path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+      "expected_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "actual_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "matched": true
+    },
+    {
+      "path": "production/parallel/reservations.json",
+      "expected_sha256": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+      "actual_sha256": "0249931a6541a720502bddb73659c906616c96a9b4cd20ee2b5142f2e472c0a8",
+      "matched": true
+    },
+    {
+      "path": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/LEX-506-508-5dbb0394/inputs.json",
+      "expected_sha256": "1d4a1977a064407bc6b93b95c56478c64a2bf526fb7faa25a6b22830ec376226",
+      "actual_sha256": "1d4a1977a064407bc6b93b95c56478c64a2bf526fb7faa25a6b22830ec376226",
+      "matched": true
+    }
+  ],
+  "snapshot": {
+    "path": "research/lexical/snapshots/cedict-20261103.txt.gz",
+    "sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "decompressed_sha256": "13d0d4cdf42e4a8ca840a376ede5df75bf4fdfa0e991a7d7653d45e65c2080b1"
+  },
+  "exact_target_rows": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 48042,
+      "line_text": "控制 控制 [kong4 zhi4] /to control/",
+      "line_sha256_utf8_without_newline": "8df0098548675da22cdb80de4dd3982f29d6ba193b84f97de45e4bf17e98223b"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75046,
+      "line_text": "男人 男人 [nan2 ren2] /a man/a male/men/CL:個|个[ge4]/",
+      "line_sha256_utf8_without_newline": "641c108dcf93e56509efa74db9e2e8d6cd244f8846cbac9765196b1eda977d51"
+    }
+  ],
+  "search_method": "Python 3.12 gzip UTF-8 decompression; complete scan of non-comment rows, exact second-column headwords and literal searches; line hashes exclude newline.",
+  "searches": [
+    {
+      "query": "exact simplified headword 控制",
+      "match_count": 1,
+      "line_numbers": [
+        48042
+      ]
+    },
+    {
+      "query": "exact simplified headword 男人 (all readings)",
+      "match_count": 1,
+      "line_numbers": [
+        75046
+      ]
+    },
+    {
+      "query": "literal 男人 anywhere in non-comment rows, including gloss cross-references",
+      "match_count": 7,
+      "line_numbers": [
+        28273,
+        28274,
+        75046,
+        75047,
+        75048,
+        75049,
+        75050
+      ]
+    },
+    {
+      "query": "literal [nan2 ren5] anywhere in non-comment rows",
+      "match_count": 0
+    },
+    {
+      "query": "target-bearing 男人 rows with English husband in row",
+      "match_count": 0
+    }
+  ],
+  "substring_evidence_rows": {
+    "控制": [
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 6167,
+        "line_text": "介質訪問控制 介质访问控制 [jie4 zhi4 fang3 wen4 kong4 zhi4] /Medium Access Control/MAC/",
+        "line_sha256_utf8_without_newline": "4954eeb074ff42aa2630e72a7e09baaa041d6a9b176d614d478ad6502d4536ea"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 6168,
+        "line_text": "介質訪問控制層 介质访问控制层 [jie4 zhi4 fang3 wen4 kong4 zhi4 ceng2] /(computing) media access control layer (MAC layer)/",
+        "line_sha256_utf8_without_newline": "264df894ffb9b113c1dddacb5195f9cb079c50391514f67d813f826e6f3534d9"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 9827,
+        "line_text": "傳輸控制 传输控制 [chuan2 shu1 kong4 zhi4] /transmission control/",
+        "line_sha256_utf8_without_newline": "5a90a63ecbb9e9de52b26c179e9840ba03a05e6f36d8c9d3e0ef3a10dfa15ab8"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 9828,
+        "line_text": "傳輸控制協定 传输控制协定 [chuan2 shu1 kong4 zhi4 xie2 ding4] /transmission control protocol/TCP/",
+        "line_sha256_utf8_without_newline": "610c87cbe32f2bab509317ba86bf7935c0351fa0386c0f0e08ab6eea5fe53d58"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 13461,
+        "line_text": "分佈控制 分布控制 [fen1 bu4 kong4 zhi4] /distributed control/",
+        "line_sha256_utf8_without_newline": "f7636e5b39950f0d76e80deb16da36e49e4af133560d742b899c0b4a691110f8"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 21565,
+        "line_text": "品控 品控 [pin3 kong4] /quality control (QC), abbr. for 品質控制|品质控制/",
+        "line_sha256_utf8_without_newline": "70f93eeb2800d2b119b8910837d470730a8fe3a2ccb51c40437c1af95eb0f8cf"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 23630,
+        "line_text": "嚴控 严控 [yan2 kong4] /to strictly control (abbr. for 嚴格控制|严格控制[yan2 ge2 kong4 zhi4])/",
+        "line_sha256_utf8_without_newline": "755570f85192dc645674b60b4138ebc2f616c2037c392768b5cd0686c849627e"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 25253,
+        "line_text": "地面控制 地面控制 [di4 mian4 kong4 zhi4] /ground control (of airborne or space operation)/",
+        "line_sha256_utf8_without_newline": "3655bdad58da7524a39378cb72687a636360d97357d48a17f18b1d12b0a16aa3"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 31003,
+        "line_text": "媒體訪問控制 媒体访问控制 [mei2 ti3 fang3 wen4 kong4 zhi4] /Media Access Control/MAC/",
+        "line_sha256_utf8_without_newline": "02b521997c6364ec9ce0aa5345b0e1aeb98c07d00827dba1f45e4de0294bad1e"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 33462,
+        "line_text": "實控人 实控人 [shi2 kong4 ren2] /(corporations law) actual controller (abbr. for 實際控制人|实际控制人[shi2 ji4 kong4 zhi4 ren2])/",
+        "line_sha256_utf8_without_newline": "e0a6327a68289d88da7db14ce4987596e03609f0a4819182de3de94dda20e78e"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 33528,
+        "line_text": "實際控制人 实际控制人 [shi2 ji4 kong4 zhi4 ren2] /(corporations law) actual controller/",
+        "line_sha256_utf8_without_newline": "aef68669a5fce7aeaafda862a6ce94b16d2ec902377043f170436c4d844571c2"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 33529,
+        "line_text": "實際控制線 实际控制线 [Shi2 ji4 Kong4 zhi4 xian4] /Line of Actual Control (LAC), separating Indian-controlled territory from Chinese-controlled territory/",
+        "line_sha256_utf8_without_newline": "fa9814ea4b333d6146625a9b6710badd86bd4fcadc3c34154c38af6afa72eccc"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 40601,
+        "line_text": "微控制器 微控制器 [wei1 kong4 zhi4 qi4] /microcontroller unit (MCU)/",
+        "line_sha256_utf8_without_newline": "059b252347a733e4d5a265e048ce19575c70d272614ebc127a396eaa5ae622b0"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48042,
+        "line_text": "控制 控制 [kong4 zhi4] /to control/",
+        "line_sha256_utf8_without_newline": "8df0098548675da22cdb80de4dd3982f29d6ba193b84f97de45e4bf17e98223b"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48043,
+        "line_text": "控制室 控制室 [kong4 zhi4 shi4] /control room/",
+        "line_sha256_utf8_without_newline": "b4eec41f4ac000c1bc765f86d84f68d0facd1592e25309e5bd70053001413d5c"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48044,
+        "line_text": "控制桿 控制杆 [kong4 zhi4 gan3] /control lever; joystick/",
+        "line_sha256_utf8_without_newline": "aeb7ea059d21d8a41b7a64fb0e9f307bd31f6329328bbea7cd07e63b50b314f0"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48045,
+        "line_text": "控制棒 控制棒 [kong4 zhi4 bang4] /control rods/",
+        "line_sha256_utf8_without_newline": "c00c1de5d72468c6144a0e482efc8551071d951e56f2cff64f28844ba28497d8"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48046,
+        "line_text": "控制權 控制权 [kong4 zhi4 quan2] /control (as in \"to win control\")/",
+        "line_sha256_utf8_without_newline": "697303cb247af00453c52937148ab785e1964ae1fa6578e7e7da1eb33dea901d"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48047,
+        "line_text": "控制狂 控制狂 [kong4 zhi4 kuang2] /control freak/",
+        "line_sha256_utf8_without_newline": "e99cd20e9b90adb3cf2a2f8317f874522998c7ca00a69e8710540d64c8179ea0"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48048,
+        "line_text": "控制臺 控制台 [kong4 zhi4 tai2] /control desk/console/",
+        "line_sha256_utf8_without_newline": "7ce27bd586106b4f96ce215c62b74ee5922cbdcac4ddca45bf5ea89a6c24b0ab"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 48049,
+        "line_text": "控制論 控制论 [kong4 zhi4 lun4] /cybernetics/",
+        "line_sha256_utf8_without_newline": "712985d51205dbf53ee726f43d8b1685c645db104c279121aee7226eb2b4af60"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 57465,
+        "line_text": "核出口控制 核出口控制 [he2 chu1 kou3 kong4 zhi4] /nuclear export control/",
+        "line_sha256_utf8_without_newline": "718ee4ab7b6898c8b1dd85b37e8945054904929ad47fa453b5b1f0b604fc51ec"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 62059,
+        "line_text": "氣動控制 气动控制 [qi4 dong4 kong4 zhi4] /pneumatic control/",
+        "line_sha256_utf8_without_newline": "f9fdc070deece6e8b1f750d5275fa1a0c95be1b1bc37b7eb34cf17373ca6c219"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 75816,
+        "line_text": "疾控中心 疾控中心 [ji2 kong4 zhong1 xin1] /Centers for Disease Control and Prevention (CDC)/abbr. for 疾病預防控製中心|疾病预防控制中心[ji2 bing4 yu4 fang2 kong4 zhi4 zhong1 xin1]/",
+        "line_sha256_utf8_without_newline": "ccb1946046176e48c32db806e8e2d521f7848740f30eded72c38e76779fd6cfe"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 91854,
+        "line_text": "自動控制 自动控制 [zi4 dong4 kong4 zhi4] /automatic control/",
+        "line_sha256_utf8_without_newline": "afd3da47ac8c9fde77250bac95422489e617b0149c5320e479bdce16589d4e16"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 109640,
+        "line_text": "邊控 边控 [bian1 kong4] /border control (abbr. for 邊境控制|边境控制[bian1 jing4 kong4 zhi4])/to place sb on a border control list (a list of people to be detained if they attempt to enter or leave the country)/",
+        "line_sha256_utf8_without_newline": "3081616bb2136b475e0c24adae3157779678b55a76505add2b2aae49d7166553"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 109695,
+        "line_text": "邏輯鏈路控制 逻辑链路控制 [luo2 ji5 lian4 lu4 kong4 zhi4] /logical link control/LLC/",
+        "line_sha256_utf8_without_newline": "79d14b2337805b6167c0f8cf738acfce4f621593ecfbd0ce6b5f20afb9f4f66c"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 119613,
+        "line_text": "風控 风控 [feng1 kong4] /risk control (abbr. for 風險控制|风险控制[feng1 xian3 kong4 zhi4])/",
+        "line_sha256_utf8_without_newline": "03223b4dce4eaba615e3f08d4fcc229a90ba6041b36f1d6c4774836f8c2b822b"
+      }
+    ],
+    "男人": [
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 28273,
+        "line_text": "大男人 大男人 [da4 nan2 ren2] /very masculine guy/a real man/(used ironically) a grown man/",
+        "line_sha256_utf8_without_newline": "00e3a34ffaf2d3b34c41e16a6ee30b501b950a3fdd8580001130652c8acda7c2"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 28274,
+        "line_text": "大男人主義 大男人主义 [da4 nan2 ren2 zhu3 yi4] /male chauvinism/",
+        "line_sha256_utf8_without_newline": "d4cf47b77192d23249c560ce5ffb3ace6dbd7c2a15ee418cac7bcaa76067f835"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 75046,
+        "line_text": "男人 男人 [nan2 ren2] /a man/a male/men/CL:個|个[ge4]/",
+        "line_sha256_utf8_without_newline": "641c108dcf93e56509efa74db9e2e8d6cd244f8846cbac9765196b1eda977d51"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 75047,
+        "line_text": "男人不壞，女人不愛 男人不坏，女人不爱 [nan2 ren2 bu4 huai4 , nu:3 ren2 bu4 ai4] /women love bad guys/",
+        "line_sha256_utf8_without_newline": "3cbe74d9edbc294b6ff398e2409a1e4b051616ac45e891bbd5088cfc95fa2f54"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 75048,
+        "line_text": "男人婆 男人婆 [nan2 ren2 po2] /tomboy/",
+        "line_sha256_utf8_without_newline": "ac4c60154d5fba569faa3242e45fc93f378350437b76d1fc3f07f747a1c3c14a"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 75049,
+        "line_text": "男人家 男人家 [nan2 ren2 jia5] /a man (rather than a woman)/",
+        "line_sha256_utf8_without_newline": "43d8f8cf0bb0a1d9aebdd20549236e02aed40326905b28076ec6a4614a8a6b1e"
+      },
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 75050,
+        "line_text": "男人膝下有黃金 男人膝下有黄金 [nan2 ren2 xi1 xia4 you3 huang2 jin1] /lit. the man has gold under his knees; fig. a man who does not easily kneel in front of others (owing to pride or moral integrity)/",
+        "line_sha256_utf8_without_newline": "cf656319f7d8669c24c59ae319af3ce84425bc1174e69b8133dd35868bef1895"
+      }
+    ]
+  },
+  "negative_evidence_limit": "No relevant husband or neutral-tone row was found. Dictionary absence is not proof of nonexistence, rarity, regional restriction, or exhaustive inventory completeness.",
+  "gloss_dispositions": [
+    {
+      "entry_id": "e000506",
+      "source_line": 48042,
+      "gloss": "to control",
+      "disposition": "proposed_taught",
+      "sense_id": "s000385",
+      "rationale": "One broad lexical meaning; direction/governing, regulation and restraint are editorially grouped subuses. No slash-based split or frequency inference."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "a man",
+      "disposition": "proposed_taught",
+      "sense_id": "s000425",
+      "rationale": "Primary English person gloss for the proposed noun sense."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "a male",
+      "disposition": "grouped_with_same_sense",
+      "sense_id": "s000425",
+      "rationale": "Proposed human-reference paraphrase; not evidence that 男人 applies to every species or every English adjective male."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "men",
+      "disposition": "grouped_with_same_sense",
+      "sense_id": "s000425",
+      "rationale": "English plural counterpart, not an independently demonstrated lexical meaning."
+    },
+    {
+      "entry_id": "e000508",
+      "source_line": 75046,
+      "gloss": "CL:個|个[ge4]",
+      "disposition": "construction_metadata",
+      "pattern_id": "p000841",
+      "rationale": "Classifier metadata, not a sense, pronunciation of 男人, or alternate form. Preserve source-qualified traditional/simplified classifier and citation reading."
+    }
+  ],
+  "entry_decisions": [
+    {
+      "entry_id": "e000506",
+      "proposed_sense_ids": [
+        "s000385"
+      ],
+      "proposed_pronunciation_ids": [
+        "pr000197"
+      ],
+      "whole_entry_status": "proposed_pending_independent_review",
+      "all_source_glosses_accounted": true,
+      "common_sense_inventory_claim": "One control sense proposed; commonness and grouping are editorial, not measured or independently approved.",
+      "subuses": [
+        {
+          "label": "direct/govern",
+          "disposition": "grouped_with_s000385",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "label": "regulate an operation or amount",
+          "disposition": "grouped_with_s000385",
+          "claim_type": "editorial_interpretation"
+        },
+        {
+          "label": "restrain oneself or an emotion",
+          "disposition": "grouped_with_s000385",
+          "claim_type": "editorial_interpretation"
+        }
+      ],
+      "word_vs_construction": "Bare verb 控制 is the lexical target. Range complements and self-reference are constructions; compounds such as 控制权 are not imported as bare-word noun senses.",
+      "deferred_or_unresolved": [],
+      "additional_ids_required_now": {
+        "sense": 0,
+        "pronunciation": 0
+      }
+    },
+    {
+      "entry_id": "e000508",
+      "proposed_sense_ids": [
+        "s000425"
+      ],
+      "proposed_pronunciation_ids": [
+        "pr000217"
+      ],
+      "whole_entry_status": "unresolved_husband_and_reading_concern",
+      "all_source_glosses_accounted": true,
+      "common_sense_inventory_claim": "Source-backed man/male/men grouped; exhaustive common contemporary inventory cannot yet be claimed.",
+      "word_vs_construction": "男人 is the noun target; classifier 个 and 是 identification are constructions. Husband cannot be inferred mechanically from a possessive construction.",
+      "deferred_or_unresolved": [
+        {
+          "candidate": "husband",
+          "reading_candidate": "nan2 ren5",
+          "status": "not_attested_in_permitted_snapshot; not rejected as nonexistent",
+          "issue_id": "LEX-506-508-I01"
+        }
+      ],
+      "additional_ids_required_now": {
+        "sense": 0,
+        "pronunciation": 0
+      },
+      "conditional_additional_id_request": {
+        "sense": 1,
+        "pronunciation": 1,
+        "condition": "Only if independent adjudication accepts husband as an additional sense and nan2 ren5 as an additional reading; lead must allocate IDs first. Do not reuse current IDs or assert source support."
+      }
+    }
+  ],
+  "attribution": "CC-CEDICT contributors and MDBG; pinned CC-CEDICT snapshot, CC-BY-SA-4.0. https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz ; https://creativecommons.org/licenses/by-sa/4.0/ . Learner wording, grouping and patterns are editorial adaptations, not dictionary quotations.",
+  "unresolved_issues": [
+    {
+      "id": "LEX-506-508-I01",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000508",
+        "s000425",
+        "pr000217"
+      ],
+      "evidence": "cedict-20261103 line 75046 and exhaustive exact-headword/substrings searches in the pinned artifact; only nan2 ren2 and man/male/men are supplied. Absence does not disprove a contemporary husband sense or neutral-tone variant.",
+      "next_action": "Lead and independent lexical reviewer must explicitly adjudicate the husband/neutral-tone concern. If permitted evidence remains insufficient, keep whole-entry inventory unresolved and obtain authorization for additional lexical evidence before claiming completeness. If an additional sense or reading is accepted, allocate fresh IDs centrally before authoring it."
+    },
+    {
+      "id": "LEX-506-508-I02",
+      "severity": "major",
+      "affected_ids": [
+        "p000762",
+        "p000763",
+        "p000841"
+      ],
+      "evidence": "These editorial patterns require reflexive reference, a range complement, or numeral–classifier order not covered by an allocated grammar prerequisite in the assignment.",
+      "next_action": "Independent reviewer should approve and supply explicit grammar scaffolding before these patterns are used in assets; narrow or omit a pattern if this support is unavailable."
+    }
+  ]
+}

@@ -25,5 +25,22 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests", "services", "packages", "evals", "content"]
+# The curriculum checkpoint uses its own unittest suites and pinned dependencies.
+addopts = [
+    "--ignore=content/batches",
+    "--ignore=content/production",
+    "--ignore=content/research",
+    "--ignore=content/staging",
+    "--ignore=content/tools",
+]
+
 [tool.ruff]
 line-length = 110
+# Keep archived authoring code and release inputs byte-for-byte reproducible.
+extend-exclude = [
+    "content/batches",
+    "content/production",
+    "content/research",
+    "content/staging",
+    "content/tools",
+]

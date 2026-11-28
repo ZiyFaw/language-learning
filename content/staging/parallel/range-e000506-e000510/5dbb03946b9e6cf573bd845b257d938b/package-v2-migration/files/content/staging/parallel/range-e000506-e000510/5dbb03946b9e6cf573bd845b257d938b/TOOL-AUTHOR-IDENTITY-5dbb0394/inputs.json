@@ -1,0 +1,12 @@
+{
+  "finding_candidate": "single author identity vs actual bounded multi-author workflow",
+  "task": "Investigate whether pinned delivery v1 can honestly deliver multiple bounded author workers under one assignment. delivery.py line 157 requires every frozen author job worker_identity == single manifest author_identity. User requires new independent worker per unrelated batch and actual author/reviewer identities, and one complete assignment delivery. Do not assume defect: inspect schema, validator, integrate.py and tests for supported alternatives. Reproduce exact behavior with isolated synthetic fixtures, never production acceptance. If confirmed, write isolated proposal with precise regression case and suggested integration-owner change (patch text allowed only inside owned proposal directory); do not modify/copy a changed validator for production validation. Identify affected fields and safe checkpoint behavior. No content authoring, source changes, paid APIs, agents, Git writes, or global file mutations. This is identity tooling, not authorization to change standards.",
+  "affected_entry_ids": [
+    "e000506",
+    "e000507",
+    "e000508",
+    "e000509",
+    "e000510"
+  ],
+  "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8"
+}

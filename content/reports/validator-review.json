@@ -1,0 +1,165 @@
+{
+  "review_id": "QA-TOOLS-001",
+  "review_type": "independent_model_code_review",
+  "reviewer": "reusable_practice agent, reviewing spec_review-owned validation tooling",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "reviewed_files": {
+    "tools/validate.py": "ed090e57d3990e3f6bf5a28e72fa8ad432c3d19d98116238f422cef4d2ff5af2",
+    "tools/test_validation.py": "eb0db769c3a4660ea55629f8811e11d663e0fca65b6bd3c998434fcf1cfe6081"
+  },
+  "checks_run": [
+    {
+      "command": "python -m unittest discover -s tools -p test_validation.py -v",
+      "result": "12 tests passed"
+    },
+    {
+      "probe": "Complete synthetic one-entry inventory passed to coverage_report, scope.reusable includes 33 missing items",
+      "observed": "authored_scope_complete true"
+    },
+    {
+      "probe": "Add pattern p2 for taught s1 with no asset associations",
+      "observed": "authored_scope_complete true; p2 covered_modalities empty"
+    },
+    {
+      "probe": "No lexicon; entry_count_required 3000",
+      "observed": "required_is_lower_bound false and required/missing maps empty"
+    },
+    {
+      "probe": "Set all approval enums on a valid structural reading fixture, without any review evidence record",
+      "observed": "validate_assets publication mode returns no issues"
+    },
+    {
+      "probe": "Set payload.questions to null",
+      "observed": "TypeError: object of type NoneType has no len()"
+    },
+    {
+      "probe": "Set unresolved token gloss to UNRESOLVED after first review message",
+      "observed": "Now rejected as unresolved_annotation; initial finding fixed during concurrent implementation"
+    }
+  ],
+  "findings": [
+    {
+      "id": "QA-T01",
+      "severity": "high",
+      "status": "open_at_reviewed_snapshot",
+      "location": "tools/validate.py:coverage_report/run",
+      "defect": "Completeness ignores all scope.reusable requirements.",
+      "impact": "An entry corpus can be labeled authored-scope-complete despite missing required free-conversation plans, correction guides, feedback templates and rubric examples.",
+      "repair": "Load and validate reusable inventory separately, report required/generated/validated/reviewed/missing by category, and include missing required reusable records in overall completion. Do not count reusable records toward lexical quotas.",
+      "regression": "Complete lexical inventory plus no reusable file must be incomplete."
+    },
+    {
+      "id": "QA-T02",
+      "severity": "high",
+      "status": "open_at_reviewed_snapshot",
+      "location": "tools/validate.py:coverage_report",
+      "defect": "Usage patterns have no declared quota and uncovered required patterns do not block completeness.",
+      "impact": "All modality counts can pass while an important construction is never assessed.",
+      "repair": "Require explicit pattern coverage requirements in scope or per-pattern inventory; evaluate target associations against those requirements and report missing patterns. Editorially deferred patterns must be distinguished.",
+      "regression": "Add a taught required pattern without asset associations and assert incomplete."
+    },
+    {
+      "id": "QA-T03",
+      "severity": "medium",
+      "status": "open_at_reviewed_snapshot",
+      "location": "tools/validate.py:coverage_report",
+      "defect": "Scope entries absent from the catalog do not contribute lower-bound required/missing quantities; required_is_lower_bound can be false for an empty catalog.",
+      "impact": "Reports understate remaining work before all entries or senses are imported.",
+      "repair": "Use scope entry inventory where available and explicitly include unallocated entries. At minimum report 12 receptive assets, 3 speaking, 3 writing, 1 introduction per missing entry as a provisional one-sense floor and mark lower_bound true.",
+      "regression": "Empty catalog with 3000-entry scope reports at least 36000 listening and reading required, and incomplete inventory."
+    },
+    {
+      "id": "QA-T04",
+      "severity": "high",
+      "status": "open_at_reviewed_snapshot",
+      "location": "tools/validate.py:validate_assets publication branch",
+      "defect": "Approval checks trust self-asserted status strings without reviewer identity, reviewed asset revision/hash, review result or qualified-human evidence record.",
+      "impact": "The tool can pass a publication request after changing enums alone, contradicting the requirement to distinguish generation, model review and qualified human approval.",
+      "repair": "Require referenced review records bound to exact immutable asset revision/hash; enforce human reviewer identity/qualification and recorded decision. Until implemented, make publication fail closed with a clear unimplemented-approval-evidence reason.",
+      "regression": "Setting all approval enums without review evidence must still fail publication."
+    },
+    {
+      "id": "QA-T05",
+      "severity": "medium",
+      "status": "open_at_reviewed_snapshot",
+      "location": "tools/validate.py:validate_assets",
+      "defect": "After collecting schema errors, code assumes expected container types. questions=null raises TypeError and prevents a complete report.",
+      "impact": "Malformed generated records can crash batch validation rather than be quarantined with diagnostics.",
+      "repair": "Stop semantic/mechanical traversal of a schema-invalid record or safely guard every container and scalar before use. Preserve schema issues and continue to other records.",
+      "regression": "Mutate questions, tokens, pattern_ids, source_refs and payload to invalid types; validation must return errors, not throw."
+    },
+    {
+      "id": "QA-T06",
+      "severity": "medium",
+      "status": "open_at_reviewed_snapshot",
+      "location": "tools/validate.py:token annotations and source consistency",
+      "defect": "Token entry IDs are checked for existence, but the token surface is not checked against the entry's canonical or reviewed alternate forms; source/frequency consistency also depends on optional fields.",
+      "impact": "An existing but unrelated entry can be attached to a token and create incorrect supporting-vocabulary metadata. Missing pinned expected frequency version cannot establish consistency.",
+      "repair": "Check approved form relationships and explicit ambiguous candidates. Require expected frequency source/version in manifest and validate imported entries against it; keep unresolved mappings explicit.",
+      "regression": "Assign a token to an existing entry with a different form; require error or an explicit reviewed contextual mapping."
+    },
+    {
+      "id": "QA-T07",
+      "severity": "medium",
+      "status": "coordination_required",
+      "location": "tools/annotate.py and tools/validate.py:run token coverage",
+      "defect": "Annotation skips punctuation while validation at the reviewed snapshot requires annotation for every non-whitespace character.",
+      "impact": "Ordinary authored Chinese passages fail token coverage despite lexical tokens being covered.",
+      "repair": "Choose and document one convention: annotate punctuation too, or allow punctuation gaps consistently. Keep exact Unicode offset rules and tests.",
+      "regression": "An ordinarily punctuated Chinese passage produced by annotate.py must satisfy the same coverage convention."
+    },
+    {
+      "id": "QA-T08",
+      "severity": "resolved_during_review",
+      "status": "fixed_observed",
+      "location": "tools/validate.py:unresolved_annotation",
+      "defect": "Earlier code accepted UNRESOLVED as a nonempty gloss.",
+      "impact": "Unresolved annotations could count as mechanically valid.",
+      "repair": "The owner added explicit UNRESOLVED rejection; retain a mutation test and extend the rule to unresolved annotation metadata where relevant.",
+      "regression": "Current probe returns unresolved_annotation."
+    }
+  ],
+  "positive_findings": [
+    "UTF-16 helper rejects surrogate-pair splits, negative/out-of-range offsets and invalid ordering; test suite exercises an emoji boundary.",
+    "Question evidence must be a unique exact substring and reproduce declared offsets.",
+    "Source references, entry/sense/pattern relations, duplicate IDs and answer-option IDs have concrete checks.",
+    "Reports explicitly state that Mandarin naturalness and semantic bilingual equivalence are not proven mechanically.",
+    "Draft publication is rejected and actual audio is not claimed produced by script-duration estimation."
+  ],
+  "approval": "not_production_approved",
+  "human_approval": "not_obtained",
+  "limitations": "This is a snapshot review during concurrent development. Owners may repair findings after these hashes; verify the final files and record repair evidence. Reusable content authored by this reviewer was not independently reviewed here.",
+  "followup": {
+    "review_type": "independent_model_code_recheck",
+    "reviewed_hashes": {
+      "tools/validate.py": "4e5c25aa982a7f5b902abfaf0f5d827b38a27ce23c916e6c1dc074c59a49dbf7",
+      "tools/test_validation.py": "a9e76fdb48122da84f6c3f05a0819b930a892b9c79f9a4d38bcee4c2abfa4ebc"
+    },
+    "command": "python -m unittest discover -s tools -p test_validation.py -v",
+    "result": "23 tests passed",
+    "findings_status": {
+      "QA-T01": "repair observed; relevant code inspected and regression suite passed",
+      "QA-T02": "repair observed; relevant code inspected and regression suite passed",
+      "QA-T03": "repair observed; relevant code inspected and regression suite passed",
+      "QA-T04": "repair observed; relevant code inspected and regression suite passed",
+      "QA-T05": "repair observed; relevant code inspected and regression suite passed",
+      "QA-T06": "repair observed; relevant code inspected and regression suite passed",
+      "QA-T07": "repair observed; relevant code inspected and regression suite passed",
+      "QA-T08": "repair observed; relevant code inspected and regression suite passed"
+    },
+    "details": [
+      "Reusable quantities and validation now gate completion separately.",
+      "Required pattern modalities now gate completion.",
+      "Unallocated entries contribute one-sense minimum quantities and mark lower-bound reporting.",
+      "Publication requires a qualified-human approval record bound to exact revision and content hash; no approval record was supplied or invented.",
+      "Malformed container mutations fail schema validation without raising.",
+      "Token surfaces are checked against canonical/alternate forms; expected frequency pin and per-entry frequency records are required.",
+      "Annotator now includes punctuation; both sides use non-whitespace coverage.",
+      "UNRESOLVED gloss rejection is retained."
+    ],
+    "remaining_limits": [
+      "Review-record existence is a mechanical check, not independent verification of a human identity or qualification. Publication operators must authenticate and retain the attestation.",
+      "Mandarin quality, semantic equivalence, complete grammar/support annotation and actual human approval remain separate requirements."
+    ]
+  }
+}

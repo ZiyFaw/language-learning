@@ -1,0 +1,44 @@
+{
+  "job_id": "TOOL-REPORT-001",
+  "status": "proposed",
+  "files": [
+    {
+      "path": "staging/TOOL-REPORT-001/checkpoint.py",
+      "sha256": "3fd624a5d5b6bd28fabb97d2a9db6a64974401015a54433a0c0b24aeb5778cd6"
+    },
+    {
+      "path": "staging/TOOL-REPORT-001/validate_sequences.py",
+      "sha256": "0823ac04ae8a7f45cea96c5ff788381d312cb4abc8121710ddb867d3bde22559"
+    },
+    {
+      "path": "staging/TOOL-REPORT-001/test_reporting.py",
+      "sha256": "06bc91ccc64892316d4ab41dc8c94bc3f2ce500835ea07ddec2b329d2b288a8c"
+    },
+    {
+      "path": "staging/TOOL-REPORT-001/README.md",
+      "sha256": "0d564d0e36f922d74ad620cafd5bfe6b53bce6c31e69bc535f9af321f524d5c8"
+    }
+  ],
+  "validation": [
+    {
+      "command": "python staging/TOOL-REPORT-001/test_reporting.py",
+      "result": "passed; 3 tests, including two isolated checkpoint runs"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "REPORT-001",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "tools/validate.py coverage_report uses status fields and bool(sids) as sense inventory resolved; reports/mechanical.json preserves validator behavior",
+      "next_action": "Use checkpoint.json evidence counts and conservative unresolved inventory count; align canonical finalization vocabulary and validator in a separate reviewed change."
+    },
+    {
+      "id": "REPORT-002",
+      "severity": "minor",
+      "affected_ids": [],
+      "evidence": "Per-asset mechanical counts use asset-specific validator errors; corpus-wide errors have no asset_id.",
+      "next_action": "Consult mechanical and publication reports for corpus-wide failures."
+    }
+  ]
+}

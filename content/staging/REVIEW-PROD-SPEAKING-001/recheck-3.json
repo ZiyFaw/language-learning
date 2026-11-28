@@ -1,0 +1,90 @@
+{
+  "job_id": "REVIEW-PROD-SPEAKING-001",
+  "reviewer_identity": "/root/review_prod_speaking_001",
+  "reviewer_kind": "model",
+  "review_type": "independent_linguistic_model_recheck",
+  "method": "nonblinded_repair_recheck",
+  "reviewed_at": "2026-11-04T14:07:46.437663+00:00",
+  "repair_round": 2,
+  "assignment_path": "staging/REVIEW-PROD-SPEAKING-001/recheck-3-assignment.json",
+  "packet_path": "staging/REVIEW-PROD-SPEAKING-001/recheck-3-inputs.json",
+  "source_path": "staging/COORD-SPEAKING-REPAIR2-001/assets.jsonl",
+  "input_verification": {
+    "all_verified": true,
+    "content_hash_function": "tools/validate.py:content_hash",
+    "inputs": [
+      {
+        "path": "staging/REVIEW-PROD-SPEAKING-001/recheck-3-inputs.json",
+        "expected_sha256": "8a83a03a1da2dcc69e64ad08cf84a87e58f59ee07a1ca767b46ad1c4e1367279",
+        "actual_sha256": "8a83a03a1da2dcc69e64ad08cf84a87e58f59ee07a1ca767b46ad1c4e1367279",
+        "matched": true
+      },
+      {
+        "path": "staging/COORD-SPEAKING-REPAIR2-001/assets.jsonl",
+        "expected_sha256": "a5d239344020e370ba22c307296c24187c6ee2228033338fbfdf302ed09d195b",
+        "actual_sha256": "a5d239344020e370ba22c307296c24187c6ee2228033338fbfdf302ed09d195b",
+        "matched": true
+      },
+      {
+        "path": "tools/validate.py",
+        "expected_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "actual_sha256": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+        "matched": true
+      }
+    ]
+  },
+  "findings": [],
+  "resolved_findings": [
+    {
+      "id": "SPK-R3-01",
+      "status": "resolved",
+      "asset_id": "a-000012-speaking-001",
+      "basis": "Exact scenario override yields 看 / 中英 / 对照. 看 is the ordinary look-at verb; 中英 has explicit Chinese and English support; 对照 includes the contextually correct side-by-side comparison of parallel texts. No preference-verb 看中 or isolated 英 remains."
+    },
+    {
+      "id": "SPK-R3-02",
+      "status": "resolved",
+      "asset_id": "a-000012-speaking-002",
+      "basis": "Exact scenario override yields 这 / 不 / 是 in 这不是急救. Demonstrative, ordinary negation and copula are preserved; the irrelevant as-a-matter-of-fact 这不 gloss is gone."
+    }
+  ],
+  "verification": [
+    "All three assignment input hashes and both exact revision4 content hashes match. The compact changed-field records equal the full-source scenario annotations.",
+    "Compared both full revision4 records with the previously reviewed revision3 source: only the scenario annotation field changes; instructions, scenario prose, cards, models, visibility, grammar and counting/termination policies are unchanged. The only added payload support item is 中英 = Chinese and English for 001.",
+    "All 66 current Chinese field annotations preserve complete token surface coverage and valid UTF-16 slices. Only the two intended scenario fields differ from their reviewed revision3 equivalents.",
+    "Changed-field supporting_entry_ids match their token bindings. In 001, field support adds ordinary 看 and removes isolated 英; overall support and required-known-vocabulary summaries remove e001953 and its frequency support exception. In 002, field support adds ordinary 不 and 这; overall support and required-known-vocabulary summaries add e000016 and its frequency support exception, while 不 was already supported elsewhere.",
+    "The obsolete 看中 and 这不 field gloss exceptions are removed. Relevant valid contextual gloss exceptions and previous human-noun/counting boundary repairs remain intact.",
+    "The scoped overrides reference the prior independent recheck; supersedes values identify the immediately preceding revision3 records. No new semantic, bilingual-equivalence or application-policy regression was found.",
+    "This is a final nonblinded repair recheck of two exact changed assets, not a new blind solve. 003 retains its prior exact revision3 accepted_draft decision in recheck-2.json and was not modified or newly approved here."
+  ],
+  "assets": [
+    {
+      "id": "a-000012-speaking-001",
+      "asset_id": "a-000012-speaking-001",
+      "revision": 4,
+      "content_sha256": "abbc4a45c5837e5d4b82f333e474862e662b0ee4d745a0bb5ec811f477811c6f",
+      "decision": "accepted_draft",
+      "severity": null,
+      "finding_ids": [],
+      "rationale": "The previously reported contextual segmentation/gloss defect is repaired, dependent support metadata is consistent, and previously reviewed prose/product policy has no regression. Acceptance applies only to this exact model-reviewed draft."
+    },
+    {
+      "id": "a-000012-speaking-002",
+      "asset_id": "a-000012-speaking-002",
+      "revision": 4,
+      "content_sha256": "31b927a51c8fba39067222006afbb7a2972e16487ddbb90da665bea368f7dee8",
+      "decision": "accepted_draft",
+      "severity": null,
+      "finding_ids": [],
+      "rationale": "The previously reported contextual segmentation/gloss defect is repaired, dependent support metadata is consistent, and previously reviewed prose/product policy has no regression. Acceptance applies only to this exact model-reviewed draft."
+    }
+  ],
+  "external_pending": {
+    "human_editorial_review": "pending; no human approval asserted",
+    "source_rights": "not adjudicated by this linguistic recheck",
+    "audio": "not produced or assessed",
+    "publication": "draft; no publication approval asserted"
+  },
+  "canonical_changes": false,
+  "prior_reports_preserved": true
+}

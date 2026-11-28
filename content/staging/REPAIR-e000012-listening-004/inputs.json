@@ -1,0 +1,1292 @@
+{
+  "frozen": {
+    "freeze_ref": "production/frozen/e000012-v1.json",
+    "entry_id": "e000012",
+    "sense_id": "s000006",
+    "definition": "person/people human noun; unrelated compounds do not assess this free noun",
+    "pinyin": "ren2 / rén",
+    "patterns": {
+      "p000009": "person/people noun",
+      "p000010": "numeral + 个 + 人 only; explicit scaffold; 位/名 distribution deferred"
+    },
+    "evidence": [
+      {
+        "source_id": "cedict-20261103",
+        "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+        "line_number_1_based": 5664,
+        "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+        "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+      }
+    ],
+    "human_approved": false
+  },
+  "assets": [
+    {
+      "id": "a-000012-listening-004",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009"
+      ],
+      "content_family_id": "f-000012-listening-004",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "你好，我的车打不开。你们那里有人能帮忙吗？\n有人能帮忙，不过他现在不在店里。\n那我过一会儿再打电话，可以吗？\n可以，半小时后再打吧，我请他接电话。",
+      "instructions": {
+        "zh": "先学习词语和句式提示，再听对话并回答三个问题。",
+        "en": "Study the vocabulary and construction support, then listen to the dialogue and answer three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "电话询问帮助",
+          "en": "Calling to find someone who can assist"
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "店里是否有能提供帮助的人？",
+              "en": "Does the shop have a person who can help?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "有，但此刻不在店里",
+                  "en": "Yes, but he is away from the shop now"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "没有，只有机器",
+                  "en": "No, only a machine"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "有，而且正在接电话",
+                  "en": "Yes, and he is answering this call"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "有能帮忙的人，只是他现在不在店里。",
+              "en": "There is a human helper, but he is currently away."
+            },
+            "evidence_quote": "有人能帮忙，不过他现在不在店里",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 22,
+              "end": 37
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "打电话的人遇到什么问题？",
+              "en": "What problem does the caller have?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "找不到店",
+                  "en": "Cannot find the shop"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "车打不开",
+                  "en": "Cannot open the car"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "电话没电",
+                  "en": "The phone battery is dead"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "来电者说车打不开。",
+              "en": "The caller says the car cannot be opened."
+            },
+            "evidence_quote": "我的车打不开",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 3,
+              "end": 9
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "店里的人建议什么时候再打？",
+              "en": "When does the shop worker suggest calling again?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "明天早上",
+                  "en": "Tomorrow morning"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "马上",
+                  "en": "Immediately"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "半小时后",
+                  "en": "In half an hour"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "店里的人建议半小时后再打。",
+              "en": "The worker suggests calling again in half an hour."
+            },
+            "evidence_quote": "半小时后再打吧",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 58,
+              "end": 65
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "speaker_a",
+            "role": "Caller"
+          },
+          {
+            "id": "speaker_b",
+            "role": "Shop worker"
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "speaker_a",
+            "text": "你好，我的车打不开。你们那里有人能帮忙吗？"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "有人能帮忙，不过他现在不在店里。"
+          },
+          {
+            "speaker": "speaker_a",
+            "text": "那我过一会儿再打电话，可以吗？"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "可以，半小时后再打吧，我请他接电话。"
+          }
+        ],
+        "delivery_notes": [
+          "Two distinct adult voices; calm conversational delivery. Short pauses between turns. Do not reveal answers through exaggerated stress.",
+          "Rate is an authoring assumption, not a measured recording duration."
+        ],
+        "pronunciation_notes": [
+          "Target 人 is rén (ren2), citation second tone. Connected-speech realization requires audio review.",
+          "Natural Mandarin phrase grouping; pronunciation guidance is editorial and unverified."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "author_support_glosses": [
+          {
+            "surface": "你好",
+            "gloss": "hello"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "的",
+            "gloss": "possessive linker"
+          },
+          {
+            "surface": "车",
+            "gloss": "car"
+          },
+          {
+            "surface": "打不开",
+            "gloss": "cannot open"
+          },
+          {
+            "surface": "你们",
+            "gloss": "you plural"
+          },
+          {
+            "surface": "那里",
+            "gloss": "there"
+          },
+          {
+            "surface": "有",
+            "gloss": "there is/are"
+          },
+          {
+            "surface": "能",
+            "gloss": "can"
+          },
+          {
+            "surface": "帮忙",
+            "gloss": "help"
+          },
+          {
+            "surface": "吗",
+            "gloss": "question particle"
+          },
+          {
+            "surface": "不过",
+            "gloss": "however"
+          },
+          {
+            "surface": "他",
+            "gloss": "he"
+          },
+          {
+            "surface": "现在",
+            "gloss": "now"
+          },
+          {
+            "surface": "不在",
+            "gloss": "not at"
+          },
+          {
+            "surface": "店里",
+            "gloss": "in the shop"
+          },
+          {
+            "surface": "那",
+            "gloss": "then"
+          },
+          {
+            "surface": "过一会儿",
+            "gloss": "after a little while"
+          },
+          {
+            "surface": "再",
+            "gloss": "again"
+          },
+          {
+            "surface": "打电话",
+            "gloss": "make a phone call"
+          },
+          {
+            "surface": "可以",
+            "gloss": "may/can"
+          },
+          {
+            "surface": "半小时后",
+            "gloss": "in half an hour"
+          },
+          {
+            "surface": "打",
+            "gloss": "call"
+          },
+          {
+            "surface": "吧",
+            "gloss": "suggestion particle"
+          },
+          {
+            "surface": "请",
+            "gloss": "ask"
+          },
+          {
+            "surface": "接电话",
+            "gloss": "answer the phone"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_description": "Scaffolded listening; no vocabulary or grammar presumed known.",
+        "estimated_seconds": 20.0
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "Existential 有/没有/没人; location phrases; questions and negation",
+          "explanation": "Explicitly scaffold existence, absence, location and question/negative forms before listening. Foundation membership does not establish mastery.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "Aspect and conversational sequencing, modality and modification",
+          "explanation": "Explain contextual 了/着/在, requests, ability/possibility, modifier 的 and sequencing expressions appearing in this script using the supplied phrase glosses.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "打不开 result/potential complement",
+          "explanation": "Teach 打不开 as cannot open, plus 不过 contrast and 半小时后 time phrase.",
+          "scaffold_status": "explicit_scaffold_required"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    },
+    {
+      "id": "a-000012-listening-005",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009",
+        "p000010"
+      ],
+      "content_family_id": "f-000012-listening-005",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "车到了吗？我去门口接大家。\n车到了，车里没有人。三个人已经下车，在树下等。\n好，我带他们去教室。雨伞呢？\n在我这里。外面下雨，我给你送过去。",
+      "instructions": {
+        "zh": "先学习词语和句式提示，再听对话并回答三个问题。",
+        "en": "Study the vocabulary and construction support, then listen to the dialogue and answer three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "到达情况报告",
+          "en": "Reporting who has arrived"
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "车里现在有什么情况？",
+              "en": "What is the situation inside the car now?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "三个人还在里面",
+                  "en": "Three people are still inside"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "没有人",
+                  "en": "There are no people inside"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "有人在等伞",
+                  "en": "A person is waiting for an umbrella"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "车里现在没有人；人已经下车。",
+              "en": "There are no human occupants now; they have got out."
+            },
+            "evidence_quote": "车里没有人",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 18,
+              "end": 23
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "下车后大家在哪里等？",
+              "en": "Where are the arrivals waiting after getting out?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "教室里",
+                  "en": "In the classroom"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "车里",
+                  "en": "Inside the car"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "树下",
+                  "en": "Under a tree"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "他们在树下等。",
+              "en": "They are waiting under a tree."
+            },
+            "evidence_quote": "在树下等",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 32,
+              "end": 36
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "组织者要带大家去哪里？",
+              "en": "Where will the organizer take the arrivals?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "教室",
+                  "en": "The classroom"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "商店",
+                  "en": "The shop"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "停车场",
+                  "en": "The car park"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "组织者要带他们去教室。",
+              "en": "The organizer will take them to the classroom."
+            },
+            "evidence_quote": "我带他们去教室",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 40,
+              "end": 47
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "speaker_a",
+            "role": "Event organizer"
+          },
+          {
+            "id": "speaker_b",
+            "role": "Door greeter"
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "speaker_a",
+            "text": "车到了吗？我去门口接大家。"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "车到了，车里没有人。三个人已经下车，在树下等。"
+          },
+          {
+            "speaker": "speaker_a",
+            "text": "好，我带他们去教室。雨伞呢？"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "在我这里。外面下雨，我给你送过去。"
+          }
+        ],
+        "delivery_notes": [
+          "Two distinct adult voices; calm conversational delivery. Short pauses between turns. Do not reveal answers through exaggerated stress.",
+          "Rate is an authoring assumption, not a measured recording duration."
+        ],
+        "pronunciation_notes": [
+          "Target 人 is rén (ren2), citation second tone. Connected-speech realization requires audio review.",
+          "Natural Mandarin phrase grouping; pronunciation guidance is editorial and unverified."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "author_support_glosses": [
+          {
+            "surface": "车",
+            "gloss": "car"
+          },
+          {
+            "surface": "到",
+            "gloss": "arrive"
+          },
+          {
+            "surface": "了",
+            "gloss": "completion/change particle"
+          },
+          {
+            "surface": "吗",
+            "gloss": "question particle"
+          },
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "去",
+            "gloss": "go"
+          },
+          {
+            "surface": "门口",
+            "gloss": "entrance"
+          },
+          {
+            "surface": "接",
+            "gloss": "meet/pick up"
+          },
+          {
+            "surface": "大家",
+            "gloss": "everyone"
+          },
+          {
+            "surface": "车里",
+            "gloss": "inside the car"
+          },
+          {
+            "surface": "没有",
+            "gloss": "there is/are no"
+          },
+          {
+            "surface": "三",
+            "gloss": "three"
+          },
+          {
+            "surface": "个",
+            "gloss": "counting classifier"
+          },
+          {
+            "surface": "已经",
+            "gloss": "already"
+          },
+          {
+            "surface": "下车",
+            "gloss": "get out of a vehicle"
+          },
+          {
+            "surface": "在",
+            "gloss": "at"
+          },
+          {
+            "surface": "树下",
+            "gloss": "under a tree"
+          },
+          {
+            "surface": "等",
+            "gloss": "wait"
+          },
+          {
+            "surface": "好",
+            "gloss": "okay"
+          },
+          {
+            "surface": "带",
+            "gloss": "take/lead"
+          },
+          {
+            "surface": "他们",
+            "gloss": "they"
+          },
+          {
+            "surface": "教室",
+            "gloss": "classroom"
+          },
+          {
+            "surface": "雨伞",
+            "gloss": "umbrella"
+          },
+          {
+            "surface": "呢",
+            "gloss": "what about"
+          },
+          {
+            "surface": "这里",
+            "gloss": "here"
+          },
+          {
+            "surface": "外面",
+            "gloss": "outside"
+          },
+          {
+            "surface": "下雨",
+            "gloss": "rain"
+          },
+          {
+            "surface": "给",
+            "gloss": "for/to"
+          },
+          {
+            "surface": "你",
+            "gloss": "you"
+          },
+          {
+            "surface": "送过去",
+            "gloss": "bring over"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_description": "Scaffolded listening; no vocabulary or grammar presumed known.",
+        "estimated_seconds": 18.33
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "Existential 有/没有/没人; location phrases; questions and negation",
+          "explanation": "Explicitly scaffold existence, absence, location and question/negative forms before listening. Foundation membership does not establish mastery.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "Aspect and conversational sequencing, modality and modification",
+          "explanation": "Explain contextual 了/着/在, requests, ability/possibility, modifier 的 and sequencing expressions appearing in this script using the supplied phrase glosses.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "numeral + 个 + 人",
+          "explanation": "Teach 两/三 as the realized numeral and 个 as the classifier before 人. These are literal counts, never an alone/by-oneself reading. 位/名 distributions are deferred.",
+          "scaffold_status": "explicit_scaffold_required"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    },
+    {
+      "id": "a-000012-listening-006",
+      "revision": 1,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "listening",
+      "entry_id": "e000012",
+      "sense_id": "s000006",
+      "pattern_ids": [
+        "p000009"
+      ],
+      "content_family_id": "f-000012-listening-006",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "我要下班了。机器还在响，别关。\n好。楼上还有人吗？我等会儿要锁门。\n楼上没人了，但厨房有人洗杯子。先别锁门。\n明白，我等厨房的人出来，再锁门。",
+      "instructions": {
+        "zh": "先学习词语和句式提示，再听对话并回答三个问题。",
+        "en": "Study the vocabulary and construction support, then listen to the dialogue and answer three questions."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "交班时的安排",
+          "en": "A staff handover"
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "为什么还不能锁门？",
+              "en": "Why must the door remain unlocked for now?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "机器没有声音",
+                  "en": "The machine is silent"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "楼上有人睡觉",
+                  "en": "Someone upstairs is sleeping"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "厨房还有人",
+                  "en": "A person is still in the kitchen"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "厨房还有人在洗杯子，所以先别锁门。",
+              "en": "A human is still washing cups in the kitchen, so they must wait."
+            },
+            "evidence_quote": "但厨房有人洗杯子",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 40,
+              "end": 48
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "交班时机器是什么状态？",
+              "en": "What is the machine doing during the handover?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "还在响",
+                  "en": "It is still making noise"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "已经关了",
+                  "en": "It is already off"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "刚搬到楼上",
+                  "en": "It has just been moved upstairs"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "机器还在响，交班的人说别关。",
+              "en": "The machine is still making noise; the departing worker says to leave it on."
+            },
+            "evidence_quote": "机器还在响",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 6,
+              "end": 11
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "接班的人会等到什么时候再锁门？",
+              "en": "When will the incoming worker lock the door?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "杯子送到楼上后",
+                  "en": "After the cups go upstairs"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "厨房的人出来后",
+                  "en": "After the person leaves the kitchen"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "机器停止响后",
+                  "en": "After the machine stops making noise"
+                }
+              }
+            ],
+            "answer": "B",
+            "explanation": {
+              "zh": "接班的人等厨房的人出来后再锁门。",
+              "en": "The incoming worker will wait for the person to come out of the kitchen."
+            },
+            "evidence_quote": "我等厨房的人出来，再锁门",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 58,
+              "end": 70
+            }
+          }
+        ],
+        "speakers": [
+          {
+            "id": "speaker_a",
+            "role": "Departing worker"
+          },
+          {
+            "id": "speaker_b",
+            "role": "Incoming worker"
+          }
+        ],
+        "turns": [
+          {
+            "speaker": "speaker_a",
+            "text": "我要下班了。机器还在响，别关。"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "好。楼上还有人吗？我等会儿要锁门。"
+          },
+          {
+            "speaker": "speaker_a",
+            "text": "楼上没人了，但厨房有人洗杯子。先别锁门。"
+          },
+          {
+            "speaker": "speaker_b",
+            "text": "明白，我等厨房的人出来，再锁门。"
+          }
+        ],
+        "delivery_notes": [
+          "Two distinct adult voices; calm conversational delivery. Short pauses between turns. Do not reveal answers through exaggerated stress.",
+          "Rate is an authoring assumption, not a measured recording duration."
+        ],
+        "pronunciation_notes": [
+          "Target 人 is rén (ren2), citation second tone. Connected-speech realization requires audio review.",
+          "Natural Mandarin phrase grouping; pronunciation guidance is editorial and unverified."
+        ],
+        "rate_han_per_minute": 180,
+        "audio_status": "not_produced",
+        "author_support_glosses": [
+          {
+            "surface": "我",
+            "gloss": "I"
+          },
+          {
+            "surface": "要",
+            "gloss": "will"
+          },
+          {
+            "surface": "下班",
+            "gloss": "finish work"
+          },
+          {
+            "surface": "了",
+            "gloss": "change/completion particle"
+          },
+          {
+            "surface": "机器",
+            "gloss": "machine"
+          },
+          {
+            "surface": "还",
+            "gloss": "still"
+          },
+          {
+            "surface": "在",
+            "gloss": "ongoing marker"
+          },
+          {
+            "surface": "响",
+            "gloss": "make noise"
+          },
+          {
+            "surface": "别",
+            "gloss": "do not"
+          },
+          {
+            "surface": "关",
+            "gloss": "turn off"
+          },
+          {
+            "surface": "好",
+            "gloss": "okay"
+          },
+          {
+            "surface": "楼上",
+            "gloss": "upstairs"
+          },
+          {
+            "surface": "有",
+            "gloss": "there is/are"
+          },
+          {
+            "surface": "吗",
+            "gloss": "question particle"
+          },
+          {
+            "surface": "等会儿",
+            "gloss": "in a moment"
+          },
+          {
+            "surface": "锁门",
+            "gloss": "lock the door"
+          },
+          {
+            "surface": "没",
+            "gloss": "no/not"
+          },
+          {
+            "surface": "但",
+            "gloss": "but"
+          },
+          {
+            "surface": "厨房",
+            "gloss": "kitchen"
+          },
+          {
+            "surface": "洗",
+            "gloss": "wash"
+          },
+          {
+            "surface": "杯子",
+            "gloss": "cups"
+          },
+          {
+            "surface": "先",
+            "gloss": "first/for now"
+          },
+          {
+            "surface": "明白",
+            "gloss": "understood"
+          },
+          {
+            "surface": "等",
+            "gloss": "wait for"
+          },
+          {
+            "surface": "的",
+            "gloss": "modifier linker"
+          },
+          {
+            "surface": "出来",
+            "gloss": "come out"
+          },
+          {
+            "surface": "再",
+            "gloss": "then"
+          }
+        ],
+        "named_entities": [],
+        "difficulty_description": "Scaffolded listening; no vocabulary or grammar presumed known.",
+        "estimated_seconds": 18.67
+      },
+      "grammar_prerequisites": [
+        "g-svo"
+      ],
+      "grammar_exceptions": [
+        {
+          "construction": "Existential 有/没有/没人; location phrases; questions and negation",
+          "explanation": "Explicitly scaffold existence, absence, location and question/negative forms before listening. Foundation membership does not establish mastery.",
+          "scaffold_status": "explicit_scaffold_required"
+        },
+        {
+          "construction": "Aspect and conversational sequencing, modality and modification",
+          "explanation": "Explain contextual 了/着/在, requests, ability/possibility, modifier 的 and sequencing expressions appearing in this script using the supplied phrase glosses.",
+          "scaffold_status": "explicit_scaffold_required"
+        }
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "passed",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": null,
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0"
+      }
+    }
+  ],
+  "review_findings": [
+    {
+      "asset_id": "a-000012-listening-004",
+      "findings": [
+        {
+          "id": "L004-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "The contrast A versus C is decided by 他现在不在店里, not by 人. The later 请他接电话 independently proves there is a human helper; No, only a machine is an implausible straw distractor."
+          },
+          "next_action": "Replace q1 and/or its script proposition with a genuine human-reference contrast, remove redundant 他/接电话 evidence that independently establishes the person answer, and use plausible alternatives rather than only-a-machine. Merely changing the flag leaves no qualifying target question. Re-blind-solve after repair."
+        },
+        {
+          "id": "L004-WORD",
+          "severity": "major",
+          "category": "question_scope",
+          "evidence": {
+            "path": "payload.questions[0].prompt",
+            "zh": "店里是否有能提供帮助的人？",
+            "en": "Does the shop have a person who can help?",
+            "conflict": "Chinese 店里有 has a physical in-the-shop reading, but answer A immediately says the helper is not in the shop. English shop-have is more naturally a staffing relation."
+          },
+          "next_action": "If retaining the staffing meaning, use 这家店有没有能帮忙的人？ and Does this shop have someone who can help?; keep the absent-now fact in an independently worded question. Coordinate this repair with the target-dependence redesign."
+        },
+        {
+          "id": "L004-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 14,
+                "end": 16,
+                "surface": "有人",
+                "entry_id": "e000305"
+              },
+              {
+                "start": 22,
+                "end": 24,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ],
+            "impact": "The assessed passage currently has zero e000012 target tokens."
+          },
+          "next_action": "Annotate compositional 有+人 separately as e000010 + e000012, maintaining the ordinary 人 noun sense. Rebuild support lists/difficulty and preserve unique evidence spans or regenerate after rewrite."
+        }
+      ],
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-listening-005",
+      "findings": [
+        {
+          "id": "L005-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "三个人已经下车，在树下等 and q2 saying the arrivals have got out independently support an empty car. q1 is mainly negation/location tracking; q1 A is explicitly contradicted by 下车 and C has no inside-car support."
+          },
+          "next_action": "Create a target question for which the human category is the necessary distinction, with plausible alternatives and no already-got-out paraphrase that yields the answer. If retaining a vehicle inventory, introduce a neutral context that could equally contain people or other entities and ask the category. Ensure both target sense and any counted 人 claim remain genuine, then re-blind-solve."
+        },
+        {
+          "id": "L005-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 1,
+                "end": 3,
+                "surface": "到了",
+                "gloss": "at last; finally; in the end"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "surface": "我去",
+                "gloss": "(slang) what the ...!; oh my god!; that's insane!"
+              },
+              {
+                "start": 15,
+                "end": 17,
+                "surface": "到了",
+                "gloss": "at last; finally; in the end"
+              },
+              {
+                "start": 25,
+                "end": 27,
+                "surface": "个人",
+                "entry_id": "e000342"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[0].text.zh",
+                "start": 1,
+                "end": 3,
+                "surface": "个人"
+              },
+              {
+                "path": "payload.questions[0].options[2].text.zh",
+                "start": 0,
+                "end": 2,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[2].prompt.zh",
+                "start": 4,
+                "end": 6,
+                "surface": "带大",
+                "gloss": "to raise (a child or animal) to adulthood; to bring up"
+              },
+              {
+                "path": "payload.questions[2].prompt.zh",
+                "start": 6,
+                "end": 8,
+                "surface": "家去",
+                "gloss": "(dialect) to go home; to return home"
+              }
+            ]
+          },
+          "next_action": "Split 到+了 at both arrival occurrences (arrive + completed/change-state particle, not dào liǎo finally); 我+去; 三+个+人 in passage and option; 有+人 in q1 C. Segment 组织者+要+带+大家+去+哪里, never 带大+家去. Remove all wrong gloss exceptions and recalculate supporting metadata and difficulty."
+        }
+      ],
+      "decision": "changes_required"
+    },
+    {
+      "asset_id": "a-000012-listening-006",
+      "findings": [
+        {
+          "id": "L006-TD",
+          "severity": "major",
+          "category": "target_dependence",
+          "evidence": {
+            "path": "payload.questions[0]",
+            "claim": "target_dependent=true",
+            "shortcut": "厨房…洗杯子 and 我等厨房的…出来，再锁门 establish the kitchen worker without knowing 人. A contradicts 机器还在响 and gives no plausible reason not to lock a door; B adds unsupported sleeping upstairs."
+          },
+          "next_action": "Replace the target proposition and distractors so the reason genuinely distinguishes human presence from plausible nonhuman or empty alternatives using 人, with no washing/coming-out paraphrase independently identifying the person. Keep sequencing as a separate general-comprehension question and re-blind-solve."
+        },
+        {
+          "id": "L006-ANN",
+          "severity": "major",
+          "category": "contextual_annotation",
+          "evidence": {
+            "text_spans": [
+              {
+                "start": 25,
+                "end": 27,
+                "surface": "我等",
+                "gloss": "we; us (archaic)"
+              },
+              {
+                "start": 58,
+                "end": 60,
+                "surface": "我等",
+                "gloss": "we; us (archaic)"
+              },
+              {
+                "start": 43,
+                "end": 45,
+                "surface": "有人",
+                "entry_id": "e000305"
+              }
+            ],
+            "field_spans": [
+              {
+                "path": "payload.questions[0].options[1].text.zh",
+                "start": 2,
+                "end": 4,
+                "surface": "有人"
+              },
+              {
+                "path": "payload.questions[1].prompt.zh",
+                "start": 2,
+                "end": 4,
+                "surface": "时机",
+                "gloss": "opportunity; opportune moment"
+              }
+            ]
+          },
+          "next_action": "Segment 我+等会儿 at text[25:29] for I/in a moment, and 我+等 at text[58:60] for I/wait for. Remove archaic-we glosses. Split 有+人. Segment 交班+时+机器+是+什么+状态; 时机 is not a word in this sentence. Regenerate support lists, difficulty and offsets."
+        },
+        {
+          "id": "L006-ZH",
+          "severity": "minor",
+          "category": "naturalness",
+          "evidence": {
+            "path": "payload.questions[2].options[2].text.zh",
+            "text": "机器停止响后"
+          },
+          "next_action": "Prefer 机器不响了以后 for the noise-stops meaning, with After the machine stops making noise. For q3 option A use After the cups are taken upstairs to align the implicit delivery action in 杯子送到楼上后."
+        }
+      ],
+      "decision": "changes_required"
+    }
+  ],
+  "shared_findings": [
+    {
+      "id": "LB-KEY-PATTERN",
+      "severity": "major",
+      "category": "answer_pattern",
+      "evidence": {
+        "keys_by_asset": {
+          "a-000012-listening-001": [
+            "A",
+            "C",
+            "B"
+          ],
+          "a-000012-listening-002": [
+            "C",
+            "A",
+            "B"
+          ],
+          "a-000012-listening-003": [
+            "B",
+            "A",
+            "C"
+          ],
+          "a-000012-listening-004": [
+            "A",
+            "B",
+            "C"
+          ],
+          "a-000012-listening-005": [
+            "B",
+            "C",
+            "A"
+          ],
+          "a-000012-listening-006": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "observation": "Every one of the six assets uses A, B and C exactly once. The batch therefore supplies a predictable within-asset one-of-each constraint despite varying the permutations."
+      },
+      "next_action": "After semantic repair, independently assign option positions without a mandatory within-asset A/B/C permutation. Permit repeated keys within some assets while keeping plausible parallel choices and avoiding a new fixed cycle. Recheck every key and evidence span."
+    },
+    {
+      "id": "LB-SUPPORT",
+      "severity": "minor",
+      "category": "contextual_scaffold",
+      "evidence": {
+        "examples": [
+          "Shared instruction 词语/句式/提示 keeps broad dictionary gloss candidates.",
+          "来访者 includes an irrelevant psychological-counseling client sense.",
+          "接班 includes irrelevant leadership-succession senses."
+        ],
+        "observation": "The assembled metadata labels these as candidates requiring context review, so it must not be represented as a fully selected learner scaffold."
+      },
+      "next_action": "Select concise contextual glosses for learner-facing exceptions, including visitor and take over the next shift. Keep unrevealed candidates explicitly unresolved until selected; do not bulk-change all automatic annotation statuses to reviewed merely because token offsets pass."
+    }
+  ],
+  "review_path": "staging/REVIEW-AUTH-e000012-listening-001/review.json"
+}

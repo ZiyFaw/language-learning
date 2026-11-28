@@ -1,0 +1,67 @@
+{
+  "job_id": "REVIEW-WE-LISTENING-002",
+  "reviewer_identity": "/root/review_we_listening_002",
+  "reviewer_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "f6e4442837e305ebec972b8be583e9fca0d1a0ab535a3d33ed606ac09d8ddadc",
+  "review_type": "independent_linguistic_review",
+  "reviewed_at": "2026-11-04T16:11:27.908079Z",
+  "source_hashes": {
+    "staging/AUTH-e000027-listening-001/assets.jsonl": "13625b05ea9000f009ef86c13bae5c38e483b606f8cbcbfca8de71bd2cc58c95",
+    "staging/REVIEW-WE-LISTENING-002/inputs.json": "d47b01a6463a5f93196951204653f8f614d5ac4729882466c584895cd487aa08",
+    "staging/REVIEW-WE-LISTENING-002/phase-B-inputs.json": "8632437ab46b3a0a07226496df31b9d6a041a90559cd63c13fb7218d565f94d6",
+    "staging/REVIEW-WE-LISTENING-002/keys_B.json": "e74293a716865bab0333e6e1bd21a46b68a270d5357104733a814930b381da1a",
+    "production/frozen/e000027-v1.json": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "tools/production_queue.py": "77e33afb98b7b3f9dee8562ceac8cb2e70dea368276d03b5c966429d04c97ac5"
+  },
+  "phase_A_sha256": "7050e3ad054086d501999c5a87c8f4e3043be8596f28d1d1b6ff5dd2f1787edd",
+  "assets": [
+    {
+      "asset_id": "a-000027-listening-001",
+      "revision": 1,
+      "content_sha256": "651ff40186fa204162d51d4de6f0b125a92a989d95d01fb83baeb4f68c293ddf",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000027-listening-002",
+      "revision": 1,
+      "content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+      "decision": "accepted_draft"
+    },
+    {
+      "asset_id": "a-000027-listening-003",
+      "revision": 1,
+      "content_sha256": "18fe1ac2d5b27f5f4b88180f54b557a3cdce6128456e84b5e5c26b6fc752c07f",
+      "decision": "changes_required"
+    }
+  ],
+  "output_hashes": {
+    "staging/REVIEW-WE-LISTENING-002/answers_A.json": "7050e3ad054086d501999c5a87c8f4e3043be8596f28d1d1b6ff5dd2f1787edd",
+    "staging/REVIEW-WE-LISTENING-002/review.json": "5c7f0a687a5e58a80cf34fcb7f535c4354a2eb8738ace49176bd0e4f68fa1b0e"
+  },
+  "checks_run": [
+    "Pinned source/input hashes",
+    "Contract content hashes and revisions",
+    "9 persisted answers vs revealed keys",
+    "All 54 compact fields vs full token bindings and offsets",
+    "Evidence spans and turn joins",
+    "Mandarin, bilingual questions/options/explanations, target dependence, distractors and local supports",
+    "Han counts and estimated Han/3 durations",
+    "Output JSON parsing and unchanged Phase A hash"
+  ],
+  "unresolved_issues": [
+    {
+      "id": "WE-LISTENING-002-F01",
+      "severity": "major",
+      "affected_ids": [
+        "a-000027-listening-003"
+      ],
+      "evidence": "review.json /assets/2/findings/0; source /tokens/36: 先进/e001105 at [53,55) in 孩子先进教室",
+      "next_action": "Repair 先进 to 先 + 进 with contextual bindings/support, rebuild derived metadata, and review the new revision/hash."
+    }
+  ],
+  "human_approved": false,
+  "publication_approved": false
+}

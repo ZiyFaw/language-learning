@@ -1,0 +1,82 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-listening-001",
+  "batch_id": "REVIEW-AUTH-e000012-listening-001",
+  "role": "independent_linguistic_review",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "production/frozen/e000012-v1.json": "3ad3e7ae370af38abc9c71acbeba203a3ae9a3defdd8b5fb253c7547fbc47420",
+    "staging/REVIEW-AUTH-e000012-listening-001/inputs.json": "8aeabf2e7b800e270e00e5587928cf3b3f165cbaecea00190c59634b563698e0"
+  },
+  "entry_ids": [
+    "e000012"
+  ],
+  "sense_ids": [
+    "s000006"
+  ],
+  "pattern_ids": [
+    "p000009",
+    "p000010"
+  ],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [
+    "a-000012-listening-001",
+    "a-000012-listening-002",
+    "a-000012-listening-003",
+    "a-000012-listening-004",
+    "a-000012-listening-005",
+    "a-000012-listening-006"
+  ],
+  "required_outputs": {
+    "phase_A_answers": 6,
+    "review.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/REVIEW-AUTH-e000012-listening-001/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 5664,
+      "line_text": "人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/",
+      "line_sha256_utf8_without_newline": "8aaf06451a0f958cc5a5eb64f02b7859153e352cf70ef636411514677aa96b17"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Read production/author-policy.md. Only 个+人 counting; scaffold numeral/classifier explicitly. No assumed known vocabulary. Annotate source-listed 位/名 only as deferred, never interchangeable choices.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/REVIEW-AUTH-e000012-listening-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/REVIEW-AUTH-e000012-listening-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/REVIEW-AUTH-e000012-listening-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Phase A only: independently solve three questions for each of these six receptive assets from passage/script, questions and options. Keys/explanations/evidence are intentionally withheld. Write answers_A.json with per-asset answers, rationale and ambiguity/naturalness/bilingual-equivalence/target-dependence concerns. DO NOT open any author output or canonical batches, read a key or follow sibling paths. Read only this job inputs.json, envelope, frozen lexical packet and relevant contract. Stop and hand off Phase A; root will provide keys for Phase B after answers are persisted. Then assess target-dependence/distractors/Chinese and English/register/difficulty/families and exact annotations. No approval claims at Phase A.",
+  "worker_identity": "/root/review_auth_e000012_listening_001",
+  "state": "independent_review"
+}

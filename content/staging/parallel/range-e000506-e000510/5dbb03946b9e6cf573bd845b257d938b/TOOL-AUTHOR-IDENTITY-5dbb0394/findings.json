@@ -1,0 +1,24 @@
+{
+  "job_id": "TOOL-AUTHOR-IDENTITY-5dbb0394",
+  "release_commit": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "requested_model": "gpt-6.1-terra",
+  "requested_reasoning_effort": "high",
+  "actual_model": "not exposed to worker",
+  "pinned_inputs": "all nine SHA-256 values verified against assignment.json",
+  "issues": [
+    {
+      "id": "IDENTITY-001",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000506",
+        "e000507",
+        "e000508",
+        "e000509",
+        "e000510"
+      ],
+      "evidence": "production/parallel/delivery.schema.json:39; production/parallel/delivery.py:153-158,175,241-245,291,395; production/parallel/integrate.py:171,389; regression.log",
+      "next_action": "Stop dependent multi-author dispatch; integration owner design and release a versioned author/job binding and independence contract, then verify against newly pinned standards."
+    }
+  ],
+  "limitations": "Synthetic identity-gate and incomplete-checkpoint validation only; no production acceptance, content authoring or modified validator."
+}

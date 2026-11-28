@@ -1,0 +1,65 @@
+{
+  "job_id": "TOOL-BATCH-PREFLIGHT-001",
+  "batch_id": "TOOL-BATCH-PREFLIGHT-001",
+  "role": "batch_validation_tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/annotate.py": "198b83647fa8b2655bf0ea40da85ecde7e9b6c1d750ec75032793ff4463778e8",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "tools/test_annotation.py": "641c906ef874468ea35a39a33c6e827a2e30ef4e53ef66595f24a8888bbdd882",
+    "tools/test_context_glosses.py": "2c038d866b9f5bf1456fa8beb48fcbb11941aac566bf00db9bf6a1bc43a511d5",
+    "production/author-policy-0.4.md": "8bcc9b40306c9c8dc8b112b0e416fd9d22520970a4053dffa98aba204f3bb98e",
+    "staging/TOOL-BATCH-PREFLIGHT-001/inputs.json": "b0b7721c32657f04475dec66e57f892578ebd5a8aa1d567c37b968cdf504bc63"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "batch_check.py": 1,
+    "test_batch_check.py": 1,
+    "test_context_regressions.py": 1,
+    "README.md": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/TOOL-BATCH-PREFLIGHT-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "Only exact provided regression decisions; no new linguistic interpretations",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "Ambiguity remains explicit; global replacements forbidden. Reuse actual validator, not a weaker fast-path.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-BATCH-PREFLIGHT-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-BATCH-PREFLIGHT-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-BATCH-PREFLIGHT-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Propose efficient non-mutating batch validation/preflight helper, preserving current tools/validate.py bytes and all validation semantics. Call the real validator in a temporary read-through root with input dirs symlinked/read-only use and an isolated reports dir (or equally safe approach); no global monkeypatch of pathlib writes, no duplicated subsetvalidator, no whole corpus filecopy. Combine strict field_coverage, produce compact local report only when explicit --output under selectedstaging job; include actual asset revisions/contenthashes/inputtool/sourcehashes and all findings. Never alter assets/statuses/reviewledgers or canonical reports. Default read-only. Before annotation, preflight can diagnose malformed/stale/unknown overrides with concise exactfieldcontext, distinguishing mirrored evidence/turn fields and Englishmetadata from actualChineselearnerfields; do not silently discard or auto-inventsemantic splits. Afterannotation surface UNRESOLVED and declared-name collisions (rankedlexical binding despite exactnamedentity declaration) as contextual-review findings. No automatic name meaning, dictionarysense or globalreplacement selection. Regression tests for explicitly scoped 我去→我/去, 三个人→三/个/人, 说一说→说/一/说, plus another occurrence/lexicalized form left untouched; reuseexisting scopedoverride API. These test declared contextual recipes, not automaticproof ofMandarin semantics. Tests must prove unchanged canonical reports/assets, strictmissingChinese field detection, no fakepassedstatus/approval, pinnedvalidatorunchanged, unknownoverride diagnostic. Use real existing fixtures andtemp roots, no fakeproductionreviewrecords. Own staging only; rootinstalls afterinspection. No agents.",
+  "worker_identity": "/root/tool_batch_preflight_001",
+  "reserved_id_fields": [],
+  "state": "authoring"
+}

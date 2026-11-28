@@ -1,0 +1,1426 @@
+{
+  "task": "Semantic repair round 1; six exact predecessors preserved. Five blocking target-dependence repairs and one bounded minor wording/distractor repair. New fresh blinded review required.",
+  "predecessor_source": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+  "predecessor_source_sha256": "88fa84635edb1b3091d443b410efb8951f1aabc66c5b26ecadb9802d5fcd53bd",
+  "original_author_assignment": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394/assignment.json",
+  "original_author_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-506-RECEPTIVE-5dbb0394",
+  "original_reviewer_report": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-506-RECEPTIVE-5dbb0394/review.json",
+  "original_review_sha256": "19842704512cbe1d1222d548e8e6f6b8e06cbb63df277c7a2ad0121d8db8fa84",
+  "frozen_objective": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000385.json",
+  "family_plan": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-FAMILY-s000385.json",
+  "records": [
+    {
+      "asset": {
+        "id": "a-000506-listening-001",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "listening",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000761"
+        ],
+        "content_family_id": "f-000506-listening-001",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "今晚谁负责幕布？\n我在后面的操作间控制幕布。原来是你给信号，对吗？\n对，可是开场时我要上台。今天请演员给信号。\n好，我等演员举手。",
+        "instructions": {
+          "zh": "听录音，回答三个问题。",
+          "en": "Listen to the recording and answer the three questions."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "演出前的分工。",
+            "en": "Dividing tasks before a performance."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "操作员对幕布做什么？",
+                "en": "What does the operator do with the curtain?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "检查幕布的颜色",
+                    "en": "Checks its color"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "操纵幕布的动作",
+                    "en": "Operates its movement"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "修补幕布的破洞",
+                    "en": "Repairs its holes"
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "“控制幕布”表示操纵幕布的动作。",
+                "en": "Here 控制 means operating the curtain, rather than inspecting or repairing it."
+              },
+              "evidence_quote": "我在后面的操作间控制幕布。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 9,
+                "end": 22
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "今天谁给信号？",
+                "en": "Who gives the cue today?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "演员",
+                    "en": "The actor"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "操作员",
+                    "en": "The operator"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "说话的负责人",
+                    "en": "The manager speaking"
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "负责人今天请演员给信号。",
+                "en": "The manager asks the actor to give the cue today."
+              },
+              "evidence_quote": "今天请演员给信号。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 46,
+                "end": 55
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "为什么换人给信号？",
+                "en": "Why is a different person giving the cue?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "负责人开场时要上台",
+                    "en": "The manager must go onstage at the start"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "操作间没有人",
+                    "en": "There is nobody in the booth"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "演员要离开剧场",
+                    "en": "The actor is leaving the theater"
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "负责人开场时要上台。",
+                "en": "The manager must go onstage when the performance begins."
+              },
+              "evidence_quote": "可是开场时我要上台。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 36,
+                "end": 46
+              }
+            }
+          ],
+          "named_entities": [],
+          "grammar_exceptions": [
+            {
+              "construction": "负责 + noun; 是 + person + verb; modal 要; 请 + person + verb; 等 + person + verb",
+              "explanation": "负责幕布 means be responsible for the curtain. 是你给信号 identifies the person giving the cue. 要上台 states a scheduled need; 请演员给信号 requests that the actor give it; 等演员举手 means wait for the actor to raise a hand.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            },
+            {
+              "construction": "对吗 confirmation; 可是 contrast; 开场时 temporal phrase",
+              "explanation": "对吗 asks for confirmation; 可是 introduces the conflicting duty; 开场时 means when the performance starts.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            }
+          ],
+          "family_description": "A theatre operator controls a stage curtain from the rear booth; a timing issue changes who gives the cue. Use transitive p000761.",
+          "authoring_provenance": {
+            "target_evidence": "CC-CEDICT cedict-20261103 line 48042 supports only the lexical core to control and citation kong4 zhi4. Fictional text, collocations, construction interpretation and scaffolds are editorial development content.",
+            "target_dependency": "q1 assesses the action or relationship expressed by 控制, rather than merely its object. No separate clause paraphrases that action. Keys, explanations and evidence are post-answer/internal.",
+            "support_visibility": "Provide non-target local vocabulary and grammar scaffolds before practice. Do not display keys, evidence, passage translation or metadata as pre-answer hints. No mastery is presumed from rank or foundation membership."
+          },
+          "speakers": [
+            {
+              "id": "stage_manager",
+              "role": "Stage manager arranging cues, who must go onstage at the start."
+            },
+            {
+              "id": "operator",
+              "role": "Curtain operator in a booth at the rear."
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "stage_manager",
+              "text": "今晚谁负责幕布？"
+            },
+            {
+              "speaker": "operator",
+              "text": "我在后面的操作间控制幕布。原来是你给信号，对吗？"
+            },
+            {
+              "speaker": "stage_manager",
+              "text": "对，可是开场时我要上台。今天请演员给信号。"
+            },
+            {
+              "speaker": "operator",
+              "text": "好，我等演员举手。"
+            }
+          ],
+          "delivery_notes": [
+            "Use distinct natural voices for the two speakers.",
+            "Use natural sentence and turn pauses at an editorial target rate of 180 Han characters per minute. Coordinator derives the estimate; no audio or measured duration exists.",
+            "Read only the Chinese turns; do not speak explanations, translations, keys or extra paraphrases."
+          ],
+          "pronunciation_notes": [
+            "控制 has citation kòngzhì / kong4 zhi4, both fourth tones.",
+            "Read connected speech naturally; contextual pitch and timing remain editorial pending review."
+          ],
+          "rate_han_per_minute": 180,
+          "audio_status": "not_produced",
+          "estimated_seconds": 17.67
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-shi",
+          "g-time-before-verb",
+          "g-location-zai",
+          "g-possessive-de",
+          "g-question-word",
+          "g-question-ma"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-RECEPTIVE-5dbb0394",
+          "assigned_model": "gpt-6.1-sol",
+          "assigned_reasoning_effort": "medium",
+          "actual_model_identifier": null
+        }
+      },
+      "predecessor_content_sha256": "52867f4f5c80768780d1e70a1883f2134be09c538f9550b39bb1a1cacf10586e",
+      "findings": [
+        {
+          "id": "L1-01",
+          "severity": "minor",
+          "field": "/payload/questions/0/options",
+          "explanation": "The booth, curtain responsibility and hand cue make operating the curtain more plausible than checking its color or patching it. This is weak distractor design, rather than decisive evidence of answer leakage: masking 控制 does not leave a separate assertion of what the person does to the curtain. Internal speaker metadata is excluded from learner display by the revealed support_visibility rule. The q1 distinction remains a defensible direct verb-meaning distinction.",
+          "proposed_repair": "Consider closer alternatives concerning the same curtain and preserve a meaning distinction that requires 控制. Keep speaker-role metadata internal.",
+          "evidence": "我在后面的操作间控制幕布; 我等演员举手; alternatives 检查幕布的颜色 and 修补幕布的破洞"
+        },
+        {
+          "id": "L1-02",
+          "severity": "minor",
+          "field": "/payload/questions/0/options/1/text/zh",
+          "explanation": "操纵幕布的动作 is understandable but awkward; 幕布 is the ordinary object of 操纵, while the intended reference is its movement. Chinese and English still select the same best answer.",
+          "proposed_repair": "Use a more idiomatic formulation for operating the curtain or its movement, with a matching explanation.",
+          "evidence": "操纵幕布的动作 / Operates its movement"
+        }
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000506-listening-002",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "listening",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000762"
+        ],
+        "content_family_id": "f-000506-listening-002",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "棋下完了，你怎么不说话？\n我输了，心里很生气。我先控制情绪。\n那我先收棋子。你想喝水吗？\n好，水在桌上。等一会儿，我再和你谈刚才那步棋。",
+        "instructions": {
+          "zh": "听录音，回答三个问题。",
+          "en": "Listen to the recording and answer the three questions."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "下棋后的交谈。",
+            "en": "A conversation after a board game."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "下棋的人先怎样对待情绪？",
+                "en": "How does the player first deal with their emotions?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "向朋友发泄",
+                    "en": "Vents them at the friend"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "假装没有情绪",
+                    "en": "Pretends to have no emotions"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "约束自己的情绪",
+                    "en": "Keeps their own emotions in check"
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "“控制情绪”表示约束情绪，不让情绪任意发展。",
+                "en": "控制情绪 means keeping emotions in check; neither venting nor pretending is stated."
+              },
+              "evidence_quote": "我先控制情绪。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 23,
+                "end": 30
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "朋友先做什么？",
+                "en": "What does the friend do first?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "再下一局棋",
+                    "en": "Plays another game"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "收棋子",
+                    "en": "Puts away the game pieces"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "去买水",
+                    "en": "Goes to buy water"
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "朋友说先收棋子。",
+                "en": "The friend says they will put away the pieces first."
+              },
+              "evidence_quote": "那我先收棋子。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 31,
+                "end": 38
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "两人稍后谈什么？",
+                "en": "What will they discuss shortly?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "桌子的价格",
+                    "en": "The price of the table"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "明天的比赛",
+                    "en": "Tomorrow’s match"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "刚才的一步棋",
+                    "en": "A move from the game"
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "下棋的人说稍后谈刚才那步棋。",
+                "en": "The player says they will discuss that earlier move."
+              },
+              "evidence_quote": "我再和你谈刚才那步棋。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 57,
+                "end": 68
+              }
+            }
+          ],
+          "named_entities": [],
+          "grammar_exceptions": [
+            {
+              "construction": "控制 + 情绪: ordinary object, not reflexive 自己",
+              "explanation": "In 我先控制情绪, 我 is the explicit controlling subject and 情绪 is the ordinary noun object meaning emotions. This is the restricted emotion branch of p000762; no embedded or long-distance reflexive is taught.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            },
+            {
+              "construction": "verb + 完 + 了; degree adjective; 先 … 再 …; 等一会儿",
+              "explanation": "下完了 marks completion of playing; 输了 states the loss. 很生气 describes being angry. 先 marks the first action, 再 the later action; 等一会儿 asks for a short wait. 你想喝水吗 is a yes/no question about wanting water.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            }
+          ],
+          "family_description": "After losing a board game, a player controls their anger before speaking to a friend. Use restraint p000762; no named real people.",
+          "authoring_provenance": {
+            "target_evidence": "CC-CEDICT cedict-20261103 line 48042 supports only the lexical core to control and citation kong4 zhi4. Fictional text, collocations, construction interpretation and scaffolds are editorial development content.",
+            "target_dependency": "q1 assesses the action or relationship expressed by 控制, rather than merely its object. No separate clause paraphrases that action. Keys, explanations and evidence are post-answer/internal.",
+            "support_visibility": "Provide non-target local vocabulary and grammar scaffolds before practice. Do not display keys, evidence, passage translation or metadata as pre-answer hints. No mastery is presumed from rank or foundation membership."
+          },
+          "speakers": [
+            {
+              "id": "friend",
+              "role": "Friend who has just finished the game and offers water."
+            },
+            {
+              "id": "player",
+              "role": "Player who lost and is angry, speaking in the first person; no real person is named."
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "friend",
+              "text": "棋下完了，你怎么不说话？"
+            },
+            {
+              "speaker": "player",
+              "text": "我输了，心里很生气。我先控制情绪。"
+            },
+            {
+              "speaker": "friend",
+              "text": "那我先收棋子。你想喝水吗？"
+            },
+            {
+              "speaker": "player",
+              "text": "好，水在桌上。等一会儿，我再和你谈刚才那步棋。"
+            }
+          ],
+          "delivery_notes": [
+            "Use distinct natural voices for the two speakers.",
+            "Use natural sentence and turn pauses at an editorial target rate of 180 Han characters per minute. Coordinator derives the estimate; no audio or measured duration exists.",
+            "Read only the Chinese turns; do not speak explanations, translations, keys or extra paraphrases."
+          ],
+          "pronunciation_notes": [
+            "控制 has citation kòngzhì / kong4 zhi4, both fourth tones.",
+            "Read connected speech naturally; contextual pitch and timing remain editorial pending review."
+          ],
+          "rate_han_per_minute": 180,
+          "audio_status": "not_produced",
+          "estimated_seconds": 18.0
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-time-before-verb",
+          "g-negation-bu",
+          "g-location-zai",
+          "g-question-word",
+          "g-question-ma",
+          "g-aspect-le",
+          "g-possessive-de"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-RECEPTIVE-5dbb0394",
+          "assigned_model": "gpt-6.1-sol",
+          "assigned_reasoning_effort": "medium",
+          "actual_model_identifier": null
+        }
+      },
+      "predecessor_content_sha256": "2bb42c3eff842d74287c328dbb5a33784c7611fa22f8253f7d9f7d853d280708",
+      "findings": [
+        {
+          "id": "L2-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "This sole declared target question can be solved by cue-only elimination: initial silence and postponement of discussion indicate restraint, venting at the friend conflicts with not speaking, and pretending to have no emotions conflicts with the explicit admission of anger. More decisively, the required prepractice grammar scaffold explicitly calls 我 the controlling subject, supplying the target relation before answering. With the actual support included, the item does not require understanding 控制.",
+          "proposed_repair": "Redesign the target question and supports so all alternatives remain plausible about the same player and emotion with 控制 masked. Remove pre-answer paraphrases of the assessed controlling relation while retaining necessary non-target support; obtain fresh independent review of the revised content hash.",
+          "evidence": "你怎么不说话; 我输了，心里很生气; 等一会儿，我再和你谈刚才那步棋; /payload/grammar_exceptions/0/explanation: 我 is the explicit controlling subject"
+        }
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000506-listening-003",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "listening",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000763"
+        ],
+        "content_family_id": "f-000506-listening-003",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "明天步行游览，我的包重五公斤。还带这本大书吗？\n我把每个包的重量控制在四公斤以内。这本书先留在旅馆。\n好。明天在哪里集合？\n早上八点，在旅馆门口。",
+        "instructions": {
+          "zh": "听录音，回答三个问题。",
+          "en": "Listen to the recording and answer the three questions."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "步行游览前整理行李。",
+            "en": "Packing before a walking tour."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "领队对每个包的重量做什么？",
+                "en": "What does the leader do about each bag’s weight?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "使重量保持在规定上限内",
+                    "en": "Keeps it within a specified upper limit"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "只记录重量",
+                    "en": "Only records it"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "只猜测重量",
+                    "en": "Only guesses it"
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "“把……控制在……”表示使重量保持在所说的界限内。",
+                "en": "The construction says the leader keeps the weight within the stated bound, rather than merely recording or guessing it."
+              },
+              "evidence_quote": "我把每个包的重量控制在四公斤以内。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 24,
+                "end": 41
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "大书放在哪里？",
+                "en": "Where will the large book stay?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "旅馆里",
+                    "en": "In the hotel"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "领队的包里",
+                    "en": "In the leader’s bag"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "旅馆门口",
+                    "en": "At the hotel entrance"
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "领队说这本书先留在旅馆。",
+                "en": "The leader says the book will stay at the hotel for now."
+              },
+              "evidence_quote": "这本书先留在旅馆。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 41,
+                "end": 50
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "明天几点集合？",
+                "en": "At what time do they meet tomorrow?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "早上七点",
+                    "en": "Seven in the morning"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "早上八点",
+                    "en": "Eight in the morning"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "晚上八点",
+                    "en": "Eight in the evening"
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "领队说早上八点集合。",
+                "en": "The leader specifies eight in the morning."
+              },
+              "evidence_quote": "早上八点，在旅馆门口。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 62,
+                "end": 73
+              }
+            }
+          ],
+          "named_entities": [],
+          "grammar_exceptions": [
+            {
+              "construction": "affirmative subject + 把 + identifiable object + 控制在 + quantity-unit + 以内",
+              "explanation": "我 is the leader. 把 places 每个包的重量, the already discussed bags’ weight, before 控制在. 四 means four and 公斤 means kilograms; 四公斤以内 includes four kilograms and smaller weights. The expression after 在 states maintained bounds, not a physical place. This local frame covers only affirmative order; it does not teach general 把, modal/negative placement or spatial 在. The 控制在 construction is editorial interpretation of the frozen control meaning.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            },
+            {
+              "construction": "每 + classifier + noun; numeral + classifier; modal 还; topic + location",
+              "explanation": "每个包 means each bag, 个 is the general classifier. 这本大书 uses 本 for a book; 五公斤 is five kilograms. 还带 asks whether to bring it as well. 这本书先留在旅馆 states where the book stays for now. 早上八点 is eight in the morning.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            }
+          ],
+          "family_description": "A walking-tour group must keep each bag within a concrete weight limit; explain why one object stays behind. Use p000763 with explicit 把/range scaffolding.",
+          "authoring_provenance": {
+            "target_evidence": "CC-CEDICT cedict-20261103 line 48042 supports only the lexical core to control and citation kong4 zhi4. Fictional text, collocations, construction interpretation and scaffolds are editorial development content.",
+            "target_dependency": "q1 assesses the action or relationship expressed by 控制, rather than merely its object. No separate clause paraphrases that action. Keys, explanations and evidence are post-answer/internal.",
+            "support_visibility": "Provide non-target local vocabulary and grammar scaffolds before practice. Do not display keys, evidence, passage translation or metadata as pre-answer hints. No mastery is presumed from rank or foundation membership."
+          },
+          "speakers": [
+            {
+              "id": "walker",
+              "role": "Walking-tour participant whose packed bag weighs five kilograms."
+            },
+            {
+              "id": "leader",
+              "role": "Tour leader speaking as 我, setting a four-kilogram upper limit for each bag."
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "walker",
+              "text": "明天步行游览，我的包重五公斤。还带这本大书吗？"
+            },
+            {
+              "speaker": "leader",
+              "text": "我把每个包的重量控制在四公斤以内。这本书先留在旅馆。"
+            },
+            {
+              "speaker": "walker",
+              "text": "好。明天在哪里集合？"
+            },
+            {
+              "speaker": "leader",
+              "text": "早上八点，在旅馆门口。"
+            }
+          ],
+          "delivery_notes": [
+            "Use distinct natural voices for the two speakers.",
+            "Use natural sentence and turn pauses at an editorial target rate of 180 Han characters per minute. Coordinator derives the estimate; no audio or measured duration exists.",
+            "Read only the Chinese turns; do not speak explanations, translations, keys or extra paraphrases."
+          ],
+          "pronunciation_notes": [
+            "控制 has citation kòngzhì / kong4 zhi4, both fourth tones.",
+            "Read connected speech naturally; contextual pitch and timing remain editorial pending review."
+          ],
+          "rate_han_per_minute": 180,
+          "audio_status": "not_produced",
+          "estimated_seconds": 20.33
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-time-before-verb",
+          "g-location-zai",
+          "g-possessive-de",
+          "g-question-word",
+          "g-question-ma"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-RECEPTIVE-5dbb0394",
+          "assigned_model": "gpt-6.1-sol",
+          "assigned_reasoning_effort": "medium",
+          "actual_model_identifier": null
+        }
+      },
+      "predecessor_content_sha256": "803e1b344ca3a33afff8ef7d3ecfa42c0da77b1ab34565416fb051d3fd00a8a5",
+      "findings": [
+        {
+          "id": "L3-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "在四公斤以内 and the local 以内 gloss supply the upper-limit relation that singles out A. The prepractice grammar scaffold further states maintained bounds, closely paraphrasing the answer. Leaving the heavy book behind reinforces the inference. Only records and only guesses cannot express this independently supplied relation. This is a blocking target-meaning bypass, not merely weak distractors.",
+          "proposed_repair": "Use a contrast whose alternatives all concern the same bag weight and stated bound, but differ in the target action. Remove pre-answer paraphrases of maintaining/controlling the bound and independently review the revised exact hash with 控制 masked.",
+          "evidence": "我把每个包的重量控制在四公斤以内; 以内 = within the stated upper limit, including the limit; /payload/grammar_exceptions/0/explanation: The expression after 在 states maintained bounds"
+        }
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000506-reading-001",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000761"
+        ],
+        "content_family_id": "f-000506-reading-001",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "今天的缝纫课上，我用一块薄布做围巾。我控制缝纫机的速度，脚轻轻地踩踏板。布太薄，机器快了容易破。老师让我先在旧布上练习。十分钟以后，我再做围巾，布没有破。",
+        "instructions": {
+          "zh": "读短文，选择最合适的答案。",
+          "en": "Read the passage and choose the best answers."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "缝纫课上的练习记录。",
+            "en": "A learner’s sewing-class record."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "“我”对机器的速度做什么？",
+                "en": "What does the writer do with the machine’s speed?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "只观察速度",
+                    "en": "Only observes it"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "调节速度",
+                    "en": "Regulates it"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "测量速度",
+                    "en": "Measures it"
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "“控制速度”表示调节速度。",
+                "en": "控制 here expresses regulating the speed, not merely observing or measuring it."
+              },
+              "evidence_quote": "我控制缝纫机的速度，脚轻轻地踩踏板。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 18,
+                "end": 36
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "老师让“我”先用什么练习？",
+                "en": "What does the teacher have the writer practice on first?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "新围巾",
+                    "en": "A new scarf"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "旧布",
+                    "en": "Old fabric"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "纸",
+                    "en": "Paper"
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "老师让“我”先在旧布上练习。",
+                "en": "The teacher has the learner practice on old fabric first."
+              },
+              "evidence_quote": "老师让我先在旧布上练习。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 48,
+                "end": 60
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "十分钟以后做围巾，布怎么样？",
+                "en": "What happens to the fabric when the learner makes the scarf ten minutes later?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "破了",
+                    "en": "It tears"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "不见了",
+                    "en": "It disappears"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "没有破",
+                    "en": "It does not tear"
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "最后一句说明布没有破。",
+                "en": "The final clause states that the fabric does not tear."
+              },
+              "evidence_quote": "十分钟以后，我再做围巾，布没有破。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 60,
+                "end": 77
+              }
+            }
+          ],
+          "named_entities": [],
+          "grammar_exceptions": [
+            {
+              "construction": "adverb + 地 + verb; 太 + adjective; adjective + 了; 容易 + verb",
+              "explanation": "轻轻地踩 means press gently: the concrete adjustment is light pressure on the pedal. 太薄 means too thin; 快了 means becoming too fast in this conditional description. 机器快了容易破 means the fabric can tear if the machine runs fast, with 布 carried over as the understood thing that tears.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            },
+            {
+              "construction": "让 + person + action; numeral + unit + 以后; 先 … 再 …",
+              "explanation": "老师让我… means the teacher has me do the following action. 一块薄布 is one piece of thin fabric; 十分钟以后 means ten minutes later. 先 and 再 order practice before making the scarf.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            }
+          ],
+          "family_description": "A sewing learner controls machine speed to protect thin fabric, with a concrete adjustment and consequence. Use p000761.",
+          "authoring_provenance": {
+            "target_evidence": "CC-CEDICT cedict-20261103 line 48042 supports only the lexical core to control and citation kong4 zhi4. Fictional text, collocations, construction interpretation and scaffolds are editorial development content.",
+            "target_dependency": "q1 assesses the action or relationship expressed by 控制, rather than merely its object. No separate clause paraphrases that action. Keys, explanations and evidence are post-answer/internal.",
+            "support_visibility": "Provide non-target local vocabulary and grammar scaffolds before practice. Do not display keys, evidence, passage translation or metadata as pre-answer hints. No mastery is presumed from rank or foundation membership."
+          }
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-time-before-verb",
+          "g-location-zai",
+          "g-negation-mei",
+          "g-possessive-de",
+          "g-question-word",
+          "g-aspect-le"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-RECEPTIVE-5dbb0394",
+          "assigned_model": "gpt-6.1-sol",
+          "assigned_reasoning_effort": "medium",
+          "actual_model_identifier": null
+        }
+      },
+      "predecessor_content_sha256": "6cd07a88149a1ea997a6ef0f4d2bb93aea8adcd045b666d3462cf8f64c89ecae",
+      "findings": [
+        {
+          "id": "R1-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "脚轻轻地踩踏板 and the fabric/speed consequence independently cue regulating speed. The prepractice grammar scaffold expressly calls light pedal pressure the concrete adjustment, which directly supports regulates it against only observes it and measures it. The claimed absence of a separate paraphrase is therefore not sustained by the actual delivered support. This sole target question can be solved without 控制.",
+          "proposed_repair": "Revise the contextual detail, target question and support so concrete adjustment/regulation is not separately given before answering; keep all options viable when the target is masked. Preserve necessary non-target vocabulary and grammar support and require new independent review.",
+          "evidence": "脚轻轻地踩踏板; 布太薄，机器快了容易破; /payload/grammar_exceptions/0/explanation: the concrete adjustment is light pressure on the pedal"
+        },
+        {
+          "id": "R1-02",
+          "severity": "minor",
+          "field": "/text",
+          "explanation": "In 布太薄，机器快了容易破, fabric is recoverable as the thing that tears, as the scaffold explains. The intervening subject 机器 nevertheless makes 容易破 temporarily read as machine breakage. It does not produce an alternative answer to q3.",
+          "proposed_repair": "Make fabric explicit as the subject of the tearing clause in a future authored revision and update dependent evidence and annotations.",
+          "evidence": "布太薄，机器快了容易破"
+        }
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000506-reading-002",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000762"
+        ],
+        "content_family_id": "f-000506-reading-002",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "今天我拍一张正式的照片。摄影师要我表情严肃，可是旁边的小狗一直追尾巴，我很想笑。我控制自己。摄影师没有催我，先去关门。我看着墙上的日历，等他回来拍照。",
+        "instructions": {
+          "zh": "读短文，选择最合适的答案。",
+          "en": "Read the passage and choose the best answers."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "拍正式照片时的小插曲。",
+            "en": "A distraction during a formal portrait session."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "“我控制自己”中，“我”做什么？",
+                "en": "In 我控制自己, what does the writer do?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "限制小狗的动作",
+                    "en": "Restricts the dog’s movements"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "指挥摄影师",
+                    "en": "Directs the photographer"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "约束自己的反应",
+                    "en": "Restrains their own reaction"
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "这句只有一个明确的主语“我”，“自己”指同一个人。",
+                "en": "The one explicit subject is 我 and 自己 refers back to that same person; the writer restrains themself."
+              },
+              "evidence_quote": "我控制自己。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 40,
+                "end": 46
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "什么让“我”想笑？",
+                "en": "What makes the writer want to laugh?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "摄影师的表情",
+                    "en": "The photographer’s expression"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "墙上的日历",
+                    "en": "The calendar on the wall"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "小狗追尾巴",
+                    "en": "The dog chasing its tail"
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "小狗一直追尾巴，“我”因此想笑。",
+                "en": "The dog keeps chasing its tail, making the writer want to laugh."
+              },
+              "evidence_quote": "旁边的小狗一直追尾巴，我很想笑。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 24,
+                "end": 40
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "摄影师先去做什么？",
+                "en": "What does the photographer go to do first?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "拿日历",
+                    "en": "Fetch the calendar"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "关门",
+                    "en": "Close the door"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "带小狗散步",
+                    "en": "Walk the dog"
+                  }
+                }
+              ],
+              "answer": "B",
+              "explanation": {
+                "zh": "摄影师没有催促，而是先去关门。",
+                "en": "The photographer first goes to close the door, without rushing the sitter."
+              },
+              "evidence_quote": "摄影师没有催我，先去关门。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 46,
+                "end": 59
+              }
+            }
+          ],
+          "named_entities": [],
+          "grammar_exceptions": [
+            {
+              "construction": "one explicit subject + 控制 + 自己",
+              "explanation": "In 我控制自己, 我 is the sole explicit person subject, and 自己 refers to that same writer. The word order is subject, then 控制, then 自己: the person acts on themself. This restricted single-clause explanation does not cover reported speech, embedded clauses or long-distance reflexives; 自己 is not the photographer or the dog.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            },
+            {
+              "construction": "要 + person + adjective predicate; 一直 + verb; 想 + verb; verb + 着; 等 + person + action",
+              "explanation": "摄影师要我表情严肃 requests a serious expression. 一直追 means keeps chasing; 想笑 means wants to laugh. 看着 marks continued looking. 等他回来拍照 means wait for him to return and take the photograph. 墙上的日历 is the calendar on the wall; 一张照片 is one photo.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            }
+          ],
+          "family_description": "A portrait sitter controls laughter while a photographer needs a serious expression; a specific distraction explains the difficulty. Use p000762.",
+          "authoring_provenance": {
+            "target_evidence": "CC-CEDICT cedict-20261103 line 48042 supports only the lexical core to control and citation kong4 zhi4. Fictional text, collocations, construction interpretation and scaffolds are editorial development content.",
+            "target_dependency": "q1 assesses the action or relationship expressed by 控制, rather than merely its object. No separate clause paraphrases that action. Keys, explanations and evidence are post-answer/internal.",
+            "support_visibility": "Provide non-target local vocabulary and grammar scaffolds before practice. Do not display keys, evidence, passage translation or metadata as pre-answer hints. No mastery is presumed from rank or foundation membership."
+          }
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-time-before-verb",
+          "g-negation-mei",
+          "g-location-zai",
+          "g-possessive-de",
+          "g-question-word"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-RECEPTIVE-5dbb0394",
+          "assigned_model": "gpt-6.1-sol",
+          "assigned_reasoning_effort": "medium",
+          "actual_model_identifier": null
+        }
+      },
+      "predecessor_content_sha256": "50500d9237231443690299fc95429512e243c12f267965d42027dc3168f3f8b2",
+      "findings": [
+        {
+          "id": "R2-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "自己 alone identifies the writer as the affected person. C is the sole option about the writer; A concerns the dog and B the photographer. The local reflexive scaffold directly reinforces this elimination, and the explanation primarily teaches reference. Thus q1 tests the object/reference relation without requiring the control/restrain meaning. The other questions are explicitly nontarget.",
+          "proposed_repair": "Replace the target options with alternatives all concerning the writer and the same reaction, differing in the action meaning. Ensure 自己 and the serious-photo context do not independently select the answer, and review the revised exact hash independently.",
+          "evidence": "A 限制小狗的动作; B 指挥摄影师; C 约束自己的反应; /payload/grammar_exceptions/0: 自己 refers to that same writer, not the photographer or dog"
+        },
+        {
+          "id": "R2-02",
+          "severity": "minor",
+          "field": "/payload/questions/0/explanation",
+          "explanation": "The Chinese explanation only establishes that 自己 refers to 我, while the English also states that the writer restrains themself. Both statements are true, but the Chinese omits the actual verb-meaning explanation.",
+          "proposed_repair": "Align the two post-answer explanations in the revised item, explaining the restrained reaction as well as any relevant reflexive reference.",
+          "evidence": "zh: 这句只有一个明确的主语“我”，“自己”指同一个人。 English adds: the writer restrains themself."
+        }
+      ]
+    },
+    {
+      "asset": {
+        "id": "a-000506-reading-003",
+        "revision": 1,
+        "dataset_version": "zh-Hans-en-3000-0.1.0",
+        "type": "reading",
+        "entry_id": "e000506",
+        "sense_id": "s000385",
+        "pattern_ids": [
+          "p000763"
+        ],
+        "content_family_id": "f-000506-reading-003",
+        "source_refs": [
+          "cedict-20261103"
+        ],
+        "text": "花园里有十盆新种的小花。上次浇水以后，盆底一直流水，土太湿。今天志愿者把每盆花的用水量控制在两百毫升以内。他用量杯浇水，先浇窗边的三盆。剩下的花下午再浇。",
+        "instructions": {
+          "zh": "读短文，选择最合适的答案。",
+          "en": "Read the passage and choose the best answers."
+        },
+        "payload": {
+          "scenario": {
+            "zh": "花园志愿者的浇水安排。",
+            "en": "A garden volunteer’s watering plan."
+          },
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": {
+                "zh": "志愿者怎样处理每盆花的用水量？",
+                "en": "How does the volunteer handle the water quantity for each pot?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "只估计用水量",
+                    "en": "Only estimates it"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "只记下用水量",
+                    "en": "Only writes it down"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "使它保持在所说的上限内",
+                    "en": "Keeps it within the stated upper limit"
+                  }
+                }
+              ],
+              "answer": "C",
+              "explanation": {
+                "zh": "“把……控制在……”表示使每盆花的用水量保持在两百毫升以内。",
+                "en": "The construction expresses maintaining the water quantity within the stated upper bound, not merely estimating or recording it."
+              },
+              "evidence_quote": "今天志愿者把每盆花的用水量控制在两百毫升以内。",
+              "target_dependent": true,
+              "evidence_span": {
+                "start": 30,
+                "end": 53
+              }
+            },
+            {
+              "id": "q2",
+              "prompt": {
+                "zh": "上次浇水以后，土怎么样？",
+                "en": "What was the soil like after the previous watering?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "太湿",
+                    "en": "Too wet"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "太干",
+                    "en": "Too dry"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "太冷",
+                    "en": "Too cold"
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "短文说上次浇水后土太湿。",
+                "en": "The passage states that the soil was too wet after the previous watering."
+              },
+              "evidence_quote": "上次浇水以后，盆底一直流水，土太湿。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 12,
+                "end": 30
+              }
+            },
+            {
+              "id": "q3",
+              "prompt": {
+                "zh": "今天先浇哪几盆花？",
+                "en": "Which pots are watered first today?"
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "text": {
+                    "zh": "窗边的三盆",
+                    "en": "The three beside the window"
+                  }
+                },
+                {
+                  "id": "B",
+                  "text": {
+                    "zh": "门边的三盆",
+                    "en": "The three beside the door"
+                  }
+                },
+                {
+                  "id": "C",
+                  "text": {
+                    "zh": "所有十盆",
+                    "en": "All ten pots"
+                  }
+                }
+              ],
+              "answer": "A",
+              "explanation": {
+                "zh": "志愿者先浇窗边的三盆。",
+                "en": "The volunteer waters the three pots beside the window first."
+              },
+              "evidence_quote": "他用量杯浇水，先浇窗边的三盆。",
+              "target_dependent": false,
+              "evidence_span": {
+                "start": 53,
+                "end": 68
+              }
+            }
+          ],
+          "named_entities": [],
+          "grammar_exceptions": [
+            {
+              "construction": "affirmative subject + 把 + identifiable object + 控制在 + quantity-unit + 以内",
+              "explanation": "志愿者 is the explicit subject; 把 moves the affected identifiable noun phrase 每盆花的用水量 before 控制在. 两百 is two hundred, 毫升 is milliliters, and 两百毫升以内 includes 200 ml and smaller quantities. The expression after 在 is maintained bounds, not a physical location. This is only the frozen affirmative frame, not general 把, negation/modal placement or a spatial 在 rule; construction semantics are editorial.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            },
+            {
+              "construction": "number + classifier; 每 + classifier; modifier + 的 + noun; temporal 以后; result 剩下",
+              "explanation": "十盆 counts ten potted plants; 每盆花 refers to each pot’s plant. 新种的小花 means newly planted flowers. 上次浇水以后 means after the previous watering. 窗边的三盆 means the three pots beside the window; 剩下的花 means the remaining plants. 太湿 means too wet; 先 and 再 mark the order of watering.",
+              "scaffold_status": "explicit asset-local scaffold before practice; editorial pending independent review"
+            }
+          ],
+          "family_description": "A garden volunteer keeps each plant’s water within a stated quantity limit after an earlier overwatering problem. Use p000763.",
+          "authoring_provenance": {
+            "target_evidence": "CC-CEDICT cedict-20261103 line 48042 supports only the lexical core to control and citation kong4 zhi4. Fictional text, collocations, construction interpretation and scaffolds are editorial development content.",
+            "target_dependency": "q1 assesses the action or relationship expressed by 控制, rather than merely its object. No separate clause paraphrases that action. Keys, explanations and evidence are post-answer/internal.",
+            "support_visibility": "Provide non-target local vocabulary and grammar scaffolds before practice. Do not display keys, evidence, passage translation or metadata as pre-answer hints. No mastery is presumed from rank or foundation membership."
+          }
+        },
+        "grammar_prerequisites": [
+          "g-svo",
+          "g-you",
+          "g-time-before-verb",
+          "g-location-zai",
+          "g-possessive-de",
+          "g-question-word"
+        ],
+        "status": {
+          "generation": "authored",
+          "mechanical": "pending",
+          "model_review": "pending",
+          "human_review": "pending",
+          "publication": "draft"
+        },
+        "lineage": {
+          "supersedes": null,
+          "generator": "ChatGPT",
+          "prompt_version": "production-envelope-0.2.0",
+          "job_id": "V2-AUTH-506-RECEPTIVE-5dbb0394",
+          "assigned_model": "gpt-6.1-sol",
+          "assigned_reasoning_effort": "medium",
+          "actual_model_identifier": null
+        }
+      },
+      "predecessor_content_sha256": "f002fd135f2dccf55d8542f15f085c48e0eab61fc1367521ac478db78738ea5b",
+      "findings": [
+        {
+          "id": "R3-01",
+          "severity": "blocking",
+          "field": "/payload/questions/0",
+          "explanation": "在两百毫升以内 plus the 以内 gloss independently supplies the upper-limit relation that singles out C. The prepractice grammar scaffold adds maintained bounds; the measuring cup and previous overwatering further support limiting. Only estimating and only writing down can be eliminated without the target meaning, leaving no qualifying target-dependent question.",
+          "proposed_repair": "Redesign the meaning contrast with parallel options about the same quantity and bound. Recognition of 以内 and pre-answer supports must not independently supply the assessed action; obtain fresh independent review of the revised exact hash.",
+          "evidence": "把每盆花的用水量控制在两百毫升以内; 他用量杯浇水; 以内 gloss; /payload/grammar_exceptions/0: The expression after 在 is maintained bounds"
+        }
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "id": "directions-reading-001",
+      "revision": 1,
+      "value": {
+        "zh": "读短文，选择最合适的答案。",
+        "en": "Read the passage and choose the best answers."
+      },
+      "component_sha256": "db0c5665c992fcd2bf96ba95d203dc24b64f7073c933872a5b38b4a42257da58",
+      "reuse_boundary": "Reuse verbatim only for this modality and three-question format. Context fit still reviewed with each asset. This component does not approve passages/questions or imply learner mastery."
+    },
+    {
+      "id": "directions-listening-001",
+      "revision": 1,
+      "value": {
+        "zh": "听录音，回答三个问题。",
+        "en": "Listen to the recording and answer the three questions."
+      },
+      "component_sha256": "29cd2ed12bd0db8055931d504481a021cee00bd17da0d80e910f7dea761117ea",
+      "reuse_boundary": "Reuse verbatim only for this modality and three-question format. Context fit still reviewed with each asset. This component does not approve passages/questions or imply learner mastery."
+    }
+  ],
+  "scaffold_boundary": "Support the non-target words and generic syntax without separately giving the answer-bearing relation or target paraphrase before an attempt. Use all alternatives about the same person/object/bound so reference clues alone do not distinguish them. Necessary bound/classifier/reflexive support must remain; redesign assessment if that support otherwise supplies the key. Source dictionaries support meanings, not fictional passages."
+}

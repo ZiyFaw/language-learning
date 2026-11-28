@@ -1,0 +1,140 @@
+{
+  "phase": "blind_solve",
+  "assets": [
+    {
+      "asset_id": "a-000027-listening-002",
+      "input_revision": 2,
+      "input_content_sha256": "5bc8d143be397f84f100a2540ad573033558718d106e1d4c88e1c0cdaff6e31c",
+      "type": "listening",
+      "text": "船现在开了吗？\n还没有。船员先教我们穿救生衣。\n救生衣怎么穿？\n请先穿上，再扣好带子。开船以后，也不要脱下救生衣。",
+      "instructions": {
+        "en": "Listen to the recording and answer the three questions.",
+        "zh": "听录音，回答三个问题。"
+      },
+      "scenario": {
+        "en": "On board a boat: life-jacket instruction before departure.",
+        "zh": "船上，开船前的救生衣教学。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "Who does the crew member teach to put on a life jacket?",
+            "zh": "船员教谁穿救生衣？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Only the person answering",
+                "zh": "只有回答的人"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The person answering and at least one other person",
+                "zh": "回答的人和至少另一个人"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Only the person asking the questions",
+                "zh": "只有问问题的人"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "Has the boat set off now?",
+            "zh": "船现在开了吗？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "It has already set off",
+                "zh": "已经开了"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "It is not known",
+                "zh": "不知道"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "It has not set off yet",
+                "zh": "还没有开"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "What comes next after putting on the life jacket?",
+            "zh": "穿上救生衣以后，再做什么？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Fasten the straps securely",
+                "zh": "扣好带子"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Take off the life jacket",
+                "zh": "脱下救生衣"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Set off in the boat",
+                "zh": "开船"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "questioner",
+          "role": "A passenger asking about departure and how to put on a life jacket."
+        },
+        {
+          "id": "responder",
+          "role": "A passenger answering; the crew member is referred to but does not speak in this recording."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "questioner",
+          "text": "船现在开了吗？"
+        },
+        {
+          "speaker": "responder",
+          "text": "还没有。船员先教我们穿救生衣。"
+        },
+        {
+          "speaker": "questioner",
+          "text": "救生衣怎么穿？"
+        },
+        {
+          "speaker": "responder",
+          "text": "请先穿上，再扣好带子。开船以后，也不要脱下救生衣。"
+        }
+      ]
+    }
+  ]
+}

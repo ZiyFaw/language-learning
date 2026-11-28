@@ -1,0 +1,33 @@
+{
+  "job_id": "REVIEW-AUTH-e000012-reading-007",
+  "worker_identity": "/root/review_auth_e000012_reading_007",
+  "review_type": "independent_linguistic_model_review",
+  "reviewed_at": "2026-11-04T14:08:46Z",
+  "state": "completed_changes_required",
+  "outputs": {
+    "phase_A_answers": "staging/REVIEW-AUTH-e000012-reading-007/answers_A.json",
+    "review": "staging/REVIEW-AUTH-e000012-reading-007/review.json"
+  },
+  "phase_A_preserved_sha256": "1ae64541f9b278be53d35219d649ad594fd25d7784f8e1a6b56af13554a1087b",
+  "blind_key_agreement": "9/9",
+  "decisions": [
+    {"asset_id": "a-000012-reading-007", "revision": 1, "content_sha256": "b41e0d5bc77cbf784a00b9a74640fa2c214ed86d41da67af2277ee03ece16cd0", "decision": "changes_required", "finding_ids": ["B-R007-01", "B-R007-02", "B-R007-03", "B-R007-04"]},
+    {"asset_id": "a-000012-reading-008", "revision": 1, "content_sha256": "d975beef5cd2382a9b57c13551911f1129d9d6786cba032d638d00d2a69031bc", "decision": "changes_required", "finding_ids": ["B-R008-01"]},
+    {"asset_id": "a-000012-reading-009", "revision": 1, "content_sha256": "6afce9c648d2dcef4bd86052aa7365c66bc2eeed381bfa91b2ec9e55f9256325", "decision": "changes_required", "finding_ids": ["B-R009-01", "B-R009-02", "B-R009-03", "B-R009-04"]}
+  ],
+  "next_action": "Repair all nine precisely located findings in review.json, regenerate dependent annotations/support metadata, increment revisions as required by coordinator workflow, and obtain a fresh independent review bound to the resulting exact content hashes. Preserve original correct Chinese where only generated annotations are defective.",
+  "unresolved_issues": [
+    {"id": "B-R007-01", "severity": "major", "affected_ids": ["a-000012-reading-007"], "evidence": "一张图 annotated one card", "next_action": "Repair numeral/classifier segmentation and derived exceptions."},
+    {"id": "B-R007-02", "severity": "major", "affected_ids": ["a-000012-reading-007"], "evidence": "风很大 annotated loud, describing a sound", "next_action": "Repair contextual wind-strength support."},
+    {"id": "B-R007-03", "severity": "major", "affected_ids": ["a-000012-reading-007"], "evidence": "q1 remains solvable by two-route/two-participant role matching with 人 masked", "next_action": "Redesign routing inference and test full help under target masking."},
+    {"id": "B-R007-04", "severity": "major", "affected_ids": ["a-000012-reading-007"], "evidence": "Progressive 在 and causative 让 omitted from grammar support", "next_action": "Add generic accurate construction help."},
+    {"id": "B-R008-01", "severity": "major", "affected_ids": ["a-000012-reading-008"], "evidence": "一张街景照片 annotated one card", "next_action": "Repair numeral/classifier segmentation and derived exceptions."},
+    {"id": "B-R009-01", "severity": "major", "affected_ids": ["a-000012-reading-009"], "evidence": "Passage and q2 explanation 一张...照片 annotated one card", "next_action": "Repair both numeral/classifier occurrences and exceptions."},
+    {"id": "B-R009-02", "severity": "major", "affected_ids": ["a-000012-reading-009"], "evidence": "Scenario 山景 split with 景=surname Jing", "next_action": "Annotate mountain scenery and replace surname fallback."},
+    {"id": "B-R009-03", "severity": "minor", "affected_ids": ["a-000012-reading-009"], "evidence": "q3 A 每条路都很近 vs Every route is very short", "next_action": "Align Chinese route length to 很短 and regenerate field support."},
+    {"id": "B-R009-04", "severity": "major", "affected_ids": ["a-000012-reading-009"], "evidence": "q2 prompt 拍到 has motion 到 gloss only; q3 C completed-action 了 lacks declared grammar prerequisite", "next_action": "Support result 到 or simplify prompt, and declare completed-action 了 support."}
+  ],
+  "canonical_edits": false,
+  "human_approval_claimed": false,
+  "publication_approval_claimed": false
+}

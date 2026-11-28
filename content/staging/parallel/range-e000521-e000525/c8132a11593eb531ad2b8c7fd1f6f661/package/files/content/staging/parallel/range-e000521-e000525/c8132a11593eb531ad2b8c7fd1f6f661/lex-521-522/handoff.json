@@ -1,0 +1,163 @@
+{
+  "job_id": "P521-c8132a-LEX-521-522",
+  "worker_identity": "c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522",
+  "status": "lexical_proposal_complete_fresh_review_pending",
+  "owned_directory": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522",
+  "entry_ids": [
+    "e000521",
+    "e000522"
+  ],
+  "output_hashes": {
+    "lexicon.jsonl": "15a6da2bec8ff4f03df6329e0d13f3db1178430f40fd39cfa52f3e2cf88b18c9",
+    "senses.jsonl": "4128b22462f75142bf28641a51938fc18c60dacfa788633be55ad99881d48ae6",
+    "patterns.jsonl": "a3a48d3cb51459f46ebdc2412e54de445b2be348659af03b61a957e525cee669",
+    "pronunciations.jsonl": "ff3078c0dd984b404a4f21e4d8f88a94120c03c82d73b183562e5c3a553265d5",
+    "freeze-proposal.json": "4dcdde847601e0899683b07c9d66ce57a25d6b909d327951ed7c58feafe3fc58",
+    "evidence-checks.json": "f2a411b1effd79b0d4aef6d4a6e93a03ba6c9b245d6fa63d3eda6edd5665b19b"
+  },
+  "hash_note": "This manifest hashes the six payload files. Its own SHA-256 is reported separately to the coordinator to avoid a self-referential digest.",
+  "record_counts": {
+    "lexicon.jsonl": 2,
+    "senses.jsonl": 7,
+    "patterns.jsonl": 10,
+    "pronunciations.jsonl": 2
+  },
+  "used_ids_by_entry": {
+    "e000521": {
+      "sense_ids": [
+        "s000685",
+        "s000686",
+        "s000687"
+      ],
+      "pattern_ids": [
+        "p001361",
+        "p001362",
+        "p001363"
+      ],
+      "pronunciation_ids": [
+        "pr000347"
+      ]
+    },
+    "e000522": {
+      "sense_ids": [
+        "s000705",
+        "s000706",
+        "s000707",
+        "s000708"
+      ],
+      "pattern_ids": [
+        "p001401",
+        "p001402",
+        "p001403",
+        "p001404",
+        "p001405",
+        "p001406",
+        "p001407"
+      ],
+      "pronunciation_ids": [
+        "pr000357"
+      ]
+    }
+  },
+  "unused_ids_policy": "All unused per-entry IDs remain reserved; none were repurposed or derived globally.",
+  "selected_inventory_sense_ids": [
+    "s000685",
+    "s000686",
+    "s000705",
+    "s000706",
+    "s000707",
+    "s000708"
+  ],
+  "proposed_authoring_sense_ids": [
+    "s000685",
+    "s000705",
+    "s000706",
+    "s000707",
+    "s000708"
+  ],
+  "unselected_for_authoring": [
+    {
+      "sense_id": "s000686",
+      "reason": "Supported email-header label; domain-specific teaching deferred."
+    },
+    {
+      "sense_id": "s000687",
+      "reason": "Essential non-geographical origin candidate blocked for pinned evidence and grouping decision."
+    }
+  ],
+  "findings": [
+    "Every exact pinned gloss is disposed; English alternatives do not automatically define senses.",
+    "来自 geography and email-label uses are supported. Non-geographical origin is an essential unresolved decision, not an omitted minor meaning.",
+    "经过 spatial passage, undergoing experience/process, event-course noun and process/time adverbial framing are represented. Verb versus preposition/coverb is explicitly an editorial functional distinction.",
+    "No separate universal English after, through, process or course equivalence is inferred. No guarantee of every rare or specialized use is made."
+  ],
+  "unresolved_issues": [
+    {
+      "id": "LEX521-ORIGIN-EVIDENCE",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000521",
+        "s000685",
+        "s000687"
+      ],
+      "evidence": "cedict-20261103 line 7723 explicitly says to come from (a place); no pinned non-geographical source/origin evidence was supplied.",
+      "next_action": "Coordinator to arrange a central source amendment with pinned non-geographical origin evidence, then obtain fresh review of whether to extend s000685 or retain s000687. Do not freeze the entry as complete."
+    },
+    {
+      "id": "LEX521522-EDITORIAL-REVIEW",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000521",
+        "e000522",
+        "s000685",
+        "s000686",
+        "s000687",
+        "s000705",
+        "s000706",
+        "s000707",
+        "s000708",
+        "p001361",
+        "p001362",
+        "p001363",
+        "p001401",
+        "p001402",
+        "p001403",
+        "p001404",
+        "p001405",
+        "p001406",
+        "p001407"
+      ],
+      "evidence": "Pinned CC-CEDICT rows contain glosses and citation readings, not POS tags, sense boundaries or grammar examples. All proposals remain editorial_requires_review.",
+      "next_action": "Fresh lexical reviewer to evaluate each sense grouping, POS and pattern, especially s000708 and p001406/p001407; no lesson authoring before coordinator freeze."
+    },
+    {
+      "id": "LEX521522-CONTEXTUAL-PRONUNCIATION",
+      "severity": "major",
+      "affected_ids": [
+        "pr000347",
+        "pr000357"
+      ],
+      "evidence": "Source rows 7723 and 86199 supply lai2 zi4 and jing1 guo4 citation readings only.",
+      "next_action": "Keep contextual pronunciation unresolved and obtain reviewed contextual/audio evidence in the later audio workflow; citation-only lexical proposals may still be reviewed."
+    },
+    {
+      "id": "LEX522-CLASSIFIER",
+      "severity": "minor",
+      "affected_ids": [
+        "s000707"
+      ],
+      "evidence": "cedict-20261103 line 86199 classifier annotation CL:個|个[ge4].",
+      "next_action": "Preserve classifier metadata and review noun quantification before authoring a classifier construction; no such construction is selected now."
+    }
+  ],
+  "checks_performed": [
+    "Seven envelope-pinned input hashes match.",
+    "Both source-line contents and row hashes match.",
+    "All seven source gloss fields have exact dispositions.",
+    "Every used stable ID is in its exact per-entry reservation.",
+    "Sense/pattern backlinks and unique output IDs checked.",
+    "All output JSON/JSONL parse; lexical counts checked."
+  ],
+  "approval_state": "Fresh lexical review pending; no human or independent approval claimed.",
+  "next_action": "Fresh lexical review of this proposal; central supplemental-evidence amendment for 来自 non-geographical origin; coordinator decides whether either entry can be frozen before authoring."
+}

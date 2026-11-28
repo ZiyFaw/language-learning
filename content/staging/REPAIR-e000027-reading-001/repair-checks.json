@@ -1,0 +1,231 @@
+{
+  "job_id": "REPAIR-e000027-reading-001",
+  "check_scope": "Author local development checks, not independent review or acceptance. No annotate.py or validate.py CLI was run.",
+  "command": "python staging/REPAIR-e000027-reading-001/check-repair.py",
+  "result": "passed",
+  "mechanical_assertions": [
+    "exact allocated IDs and three records/nine questions",
+    "revision 2 and exact predecessor hashes verified against immutable original source",
+    "all pinned input hashes unchanged",
+    "all bilingual question/option/explanation structures and A/B/C keys valid",
+    "all nine quotations unique exact substrings; no derived spans retained",
+    "all passages 50–110 Han characters and frozen patterns realized",
+    "target atomic boundary declarations and every override field/occurrence/piece/nonoverlap checked",
+    "every provided contextual gloss/name appears in a Chinese field; no target gloss provided",
+    "annotation and review status remain pending"
+  ],
+  "input_pins": {
+    "manifests/sources.json": {
+      "expected": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+      "actual": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d"
+    },
+    "schemas/asset.schema.json": {
+      "expected": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+      "actual": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368"
+    },
+    "schemas/contract.md": {
+      "expected": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+      "actual": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf"
+    },
+    "manifests/foundation.json": {
+      "expected": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+      "actual": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2"
+    },
+    "tools/validate.py": {
+      "expected": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+      "actual": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f"
+    },
+    "production/frozen/e000027-v1.json": {
+      "expected": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9",
+      "actual": "21b8590c64264322d430481cd47f747ce3dc29bf83e1d058d4d7984b848ad8e9"
+    },
+    "production/author-policy-0.3.md": {
+      "expected": "4069a1e2dbac549f5b2ff415218e21bfb78cfdac07b54359fda9740b2c9a879d",
+      "actual": "4069a1e2dbac549f5b2ff415218e21bfb78cfdac07b54359fda9740b2c9a879d"
+    },
+    "staging/AUTH-e000027-reading-001/assets.jsonl": {
+      "expected": "618c66b2cbe91463f93c3ca3f27a30ab6dda931b27cce82a5dc5bfc951baffe8",
+      "actual": "618c66b2cbe91463f93c3ca3f27a30ab6dda931b27cce82a5dc5bfc951baffe8"
+    },
+    "staging/REVIEW-AUTH-e000027-reading-001/review.json": {
+      "expected": "eb10ec680800316c8e231b8e4c7b6204b9cad5f3905b71fff98061a05bd4ff62",
+      "actual": "eb10ec680800316c8e231b8e4c7b6204b9cad5f3905b71fff98061a05bd4ff62"
+    },
+    "staging/REPAIR-e000027-reading-001/inputs.json": {
+      "expected": "a2a6c280035368454c1d654040f584ed228a3b3f7a7c4580664fa9b0748a222b",
+      "actual": "a2a6c280035368454c1d654040f584ed228a3b3f7a7c4580664fa9b0748a222b"
+    }
+  },
+  "assets": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "revision": 2,
+      "semantic_content_sha256": "2d5f6880fd5fc28e6f3033a2bbb3e7a76cd57b385b55a8e328b49340301ddef0",
+      "predecessor_content_sha256": "cf479a8129d2d7c14344620fd501c4bdde95b9a169e51962071f21fe79525084",
+      "han_characters": 50,
+      "questions": [
+        {
+          "id": "q1",
+          "answer": "B",
+          "unique_exact_quote": true
+        },
+        {
+          "id": "q2",
+          "answer": "A",
+          "unique_exact_quote": true
+        },
+        {
+          "id": "q3",
+          "answer": "C",
+          "unique_exact_quote": true
+        }
+      ],
+      "field_scoped_boundary_decisions": 20,
+      "derived_annotations_absent": true,
+      "status_pending_preserved": true
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "revision": 2,
+      "semantic_content_sha256": "38cb348cbba7e3d3ea266e6560a0be34a669a4e51facc44c5f23230d9d6165f3",
+      "predecessor_content_sha256": "d81eee3bd377389b3a1cb9b04dcd84938dc2abe150d85590b10ba0270d0fcf99",
+      "han_characters": 66,
+      "questions": [
+        {
+          "id": "q1",
+          "answer": "C",
+          "unique_exact_quote": true
+        },
+        {
+          "id": "q2",
+          "answer": "B",
+          "unique_exact_quote": true
+        },
+        {
+          "id": "q3",
+          "answer": "A",
+          "unique_exact_quote": true
+        }
+      ],
+      "field_scoped_boundary_decisions": 13,
+      "derived_annotations_absent": true,
+      "status_pending_preserved": true
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "revision": 2,
+      "semantic_content_sha256": "7e311a2c748c70efed776cfaf25a9cd8fdec1271b114a02db7e2650c0a56ee67",
+      "predecessor_content_sha256": "c234c43ac0f4edd4dd666e9dff3975a19646fe463584ac2434b00573b5cd5ee2",
+      "han_characters": 57,
+      "questions": [
+        {
+          "id": "q1",
+          "answer": "B",
+          "unique_exact_quote": true
+        },
+        {
+          "id": "q2",
+          "answer": "C",
+          "unique_exact_quote": true
+        },
+        {
+          "id": "q3",
+          "answer": "A",
+          "unique_exact_quote": true
+        }
+      ],
+      "field_scoped_boundary_decisions": 27,
+      "derived_annotations_absent": true,
+      "status_pending_preserved": true
+    }
+  ],
+  "findings_addressed": [
+    {
+      "finding_id": "R001-1",
+      "repair": "Removed sole named duty pair and its role contrast. q1 tests Mei with at least one other / Mei alone / a group excluding Mei; the checking sentence is the only actor evidence.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R001-2",
+      "repair": "Removed both headless 的...是 explanations. New explanation has two simple clauses and no headless nominalization.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R002-1",
+      "repair": "Removed 你和我 group cue. Interviewees are not assigned another shared role; q1 tests writer-inclusive plurality, singularity and exclusion in the direct-object construction.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R002-2",
+      "repair": "q2 English now asks where Chen handles registration. 登记 local gloss leaves the object unspecified.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R002-3",
+      "repair": "Replaced 放在公告栏 with 照片贴在公告栏上; question, explanation, quote and local support agree.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R002-4",
+      "repair": "Removed 对林说 from explanation. New two-clause explanation needs no 对 speech-addressee construction.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R002-5",
+      "repair": "Replaced seeds/bag with schedule/map distractors. Passage places both plausible display items on the table, distinguishing them from noticeboard photos.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R003-1",
+      "repair": "Removed 你和我 shared-floor pair. q1 tests Qiao plus at least one other / Qiao alone / a group excluding Qiao. Explicit 我们 + 的 + 行李 retained.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R003-2",
+      "repair": "Removed both 没有 distractors. Replacements describe a noisy third-floor room and small second-floor room; local adjective, degree and floor support is explicit.",
+      "independent_recheck": "pending"
+    },
+    {
+      "finding_id": "R003-3",
+      "repair": "老板准备给客人换房间 explicitly marks guests as beneficiaries. q2, explanation and quote align; 给 beneficiary scaffold and gloss included.",
+      "independent_recheck": "pending"
+    }
+  ],
+  "author_counterfactual_analysis": [
+    {
+      "asset_id": "a-000027-reading-001",
+      "masked_passage": "安，我是梅。今天办公室里很忙。□□上午检查打印机。机器声音很大，请先用旁边的小机器。样纸放在蓝色盒子里，下午请来拿。",
+      "conclusion": "Without the masked pronoun, the text identifies the writer but supplies neither the actor/interviewee/owner group nor its size. The three q1 alternatives remain compatible with non-target scene facts.",
+      "singular_substitution": "安，我是梅。今天办公室里很忙。我上午检查打印机。机器声音很大，请先用旁边的小机器。样纸放在蓝色盒子里，下午请来拿。",
+      "third_person_substitution": "安，我是梅。今天办公室里很忙。他们上午检查打印机。机器声音很大，请先用旁边的小机器。样纸放在蓝色盒子里，下午请来拿。",
+      "expected_q1_singular_answer": "A",
+      "expected_q1_third_person_answer": "C",
+      "limitation": "Author analysis only; root must obtain an independent blind/masking recheck."
+    },
+    {
+      "asset_id": "a-000027-reading-002",
+      "masked_passage": "林，我是宇。今天社区举办种子交换活动。陈在门口登记。记者下午采访□□。活动结束后，照片贴在公告栏上，时间表和地图放在桌上。请明天带一个空袋子来装种子。",
+      "conclusion": "Without the masked pronoun, the text identifies the writer but supplies neither the actor/interviewee/owner group nor its size. The three q1 alternatives remain compatible with non-target scene facts.",
+      "singular_substitution": "林，我是宇。今天社区举办种子交换活动。陈在门口登记。记者下午采访我。活动结束后，照片贴在公告栏上，时间表和地图放在桌上。请明天带一个空袋子来装种子。",
+      "third_person_substitution": "林，我是宇。今天社区举办种子交换活动。陈在门口登记。记者下午采访他们。活动结束后，照片贴在公告栏上，时间表和地图放在桌上。请明天带一个空袋子来装种子。",
+      "expected_q1_singular_answer": "A",
+      "expected_q1_third_person_answer": "B",
+      "limitation": "Author analysis only; root must obtain an independent blind/masking recheck."
+    },
+    {
+      "asset_id": "a-000027-reading-003",
+      "masked_passage": "芳，我是乔。今天旅馆客人很多。□□的行李在前台，导游的地图在桌上。二楼的房间漏水，老板准备给客人换房间。请先拿行李，晚上再看新房间。",
+      "conclusion": "Without the masked pronoun, the text identifies the writer but supplies neither the actor/interviewee/owner group nor its size. The three q1 alternatives remain compatible with non-target scene facts.",
+      "singular_substitution": "芳，我是乔。今天旅馆客人很多。我的行李在前台，导游的地图在桌上。二楼的房间漏水，老板准备给客人换房间。请先拿行李，晚上再看新房间。",
+      "third_person_substitution": "芳，我是乔。今天旅馆客人很多。他们的行李在前台，导游的地图在桌上。二楼的房间漏水，老板准备给客人换房间。请先拿行李，晚上再看新房间。",
+      "expected_q1_singular_answer": "C",
+      "expected_q1_third_person_answer": "A",
+      "limitation": "Author analysis only; root must obtain an independent blind/masking recheck."
+    }
+  ],
+  "pending": [
+    "coordinator annotation, contextual token-binding review and validator run",
+    "same independent reviewer recheck after key-free answer commitment; no fresh-gold or approval claim",
+    "human review remains pending"
+  ]
+}

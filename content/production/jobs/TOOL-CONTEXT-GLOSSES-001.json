@@ -1,0 +1,63 @@
+{
+  "job_id": "TOOL-CONTEXT-GLOSSES-001",
+  "batch_id": "TOOL-CONTEXT-GLOSSES-001",
+  "role": "tooling",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "tools/annotate.py": "fad9aa05a13d9d1d87686c9a963ac329f018025aabac7ed0635417d9463e5683",
+    "tools/field_coverage.py": "2618b7c03e2a1e380e542fba57fffac9e117c8c22e510e4d42cbc0b7735d7883",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "tools/test_annotation.py": "641c906ef874468ea35a39a33c6e827a2e30ef4e53ef66595f24a8888bbdd882",
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "staging/ESC-ANNOTATION-001/adjudication.json": "8a5f575e6f98de6d5075bb9245edfdd34a579a73785a8e46b48262488e9e3bea",
+    "staging/TOOL-CONTEXT-GLOSSES-001/inputs.json": "33df41de426b0131e09845df22e76a6cf07a9339fd8306f28e6968cee0367adc"
+  },
+  "entry_ids": [],
+  "sense_ids": [],
+  "pattern_ids": [],
+  "pronunciation_ids": [],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "annotate.py": 1,
+    "test_context_glosses.py": 1,
+    "README.md": 1,
+    "handoff": 1
+  },
+  "lexical_packet": "staging/TOOL-CONTEXT-GLOSSES-001/inputs.json",
+  "evidence_excerpts": [],
+  "allowed_vocabulary_reference": "manifests/foundation.json; observed glosses in manifests/scaffold-glosses.json; actual knowledge never presumed",
+  "grammar_prerequisites": [],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [],
+  "owned_paths": [
+    "staging/TOOL-CONTEXT-GLOSSES-001/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/TOOL-CONTEXT-GLOSSES-001/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/TOOL-CONTEXT-GLOSSES-001/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Implement precisely the Astra adjudication in referenced packet. Proposed replacement annotate.py and substantive tests under staging only. Ignore legacy scaffold-glosses manifest for both segmentation and selected glosses and never write it. Source candidates come from exact pinned CEDICT artifact with complete row aggregation, not first row; no implicit contextual selection, UNRESOLVED until asset-local editorial gloss/named entity selection. Preserve exact source rows, pinyin/case/homograph distinctions and reviewpending; original names never manufacture model_checked status. Keep per-field overrides and strict discovery from field_coverage intact. Require --batch (file or directory as documented) to prevent accidental whole-corpus regeneration. Main validates pinned artifact; pure parse helper enables small fixtures. No source/ranking/schema/validator/canonical edits. Deliver8 requested acceptance-test groups from adjudication; run existing annotation6 +field7 tests through proposedmodule in isolated fixtures where feasible. Include minimal real unaccepted batch copy smoke in temp root, report unresolved surfaces counts (not mark passed). Preserve all existing reviewed asset bytes. Sourcecandidate gloss must be clearly unselected and unavailable to learner until editorial selection; no fabricated HSK/duration/review. No agents/network.",
+  "worker_identity": "/root/tool_context_glosses_001",
+  "reserved_id_fields": []
+}

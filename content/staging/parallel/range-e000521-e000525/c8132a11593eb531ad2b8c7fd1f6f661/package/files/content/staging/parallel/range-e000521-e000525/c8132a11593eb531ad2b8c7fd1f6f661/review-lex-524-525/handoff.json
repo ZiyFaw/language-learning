@@ -1,0 +1,100 @@
+{
+  "job_id": "P521-c8132a-REVIEW-LEX-524-525",
+  "worker_identity": "c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525",
+  "author_identity": "c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525",
+  "base_release": "4b74a99aa07b5ddd8ff6ea357b440bb352835ad8",
+  "assignment_path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/assignment.json",
+  "assignment_sha256": "5874b3e8372c669ced8000791a5c394f8c51af774049222065dd77a99595c2eb",
+  "inputs_path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/inputs.json",
+  "inputs_sha256": "34d7a1eccb1cee25564fa99e4975a329174031987066453c1e69852364561229",
+  "result": "independent_lexical_review_complete_with_one_entry_requiring_revision",
+  "job_state_mutated": false,
+  "outputs": [
+    {
+      "path": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/review.json",
+      "sha256": "b90855cbad68a4bebc0bbf710a3270396a8609552b018c91e70290b44d5abbee"
+    }
+  ],
+  "handoff_hash_policy": "This file cannot include its own final hash recursively; final SHA-256 is reported separately to the lead.",
+  "reviewed_output_hashes": {
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/lexicon.jsonl": "5394966b26100f3f979135a522ada06971b795754891e20b4afc33bd11655c44",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/senses.jsonl": "4367f404bb116aee1695e4ca8eb99a703c4644c9f9a39720ea22aca1dbfa5d7d",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/patterns.jsonl": "3371606a6ac3190a937b3b6a3051fd55b733ee6248f865340e45c7f59cec220f",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/pronunciations.jsonl": "a2ac2a429fb02324a5825165cb728aee164df19c8d648ae07b7510e4bb9f786c",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/freeze-proposal.json": "f8489921733dcf596441855b1d811ffdf796ec732882a6110d9a8cf2cedf6c05",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/evidence-checks.json": "dff10f67a9b4d04ba056658f13ba35e3809e630c2845d5de4eb861424b66a5b9",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/assignment.json": "cbba7b15c507cf9517612bc90c78de482a035a9208a6efe306102395f061b0fd",
+    "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-524-525/handoff.json": "2a0904f49efa2426438e45b1cd9a21b43bcc9ed2acda71c89c7dab224c9b8c75"
+  },
+  "all_reviewed_output_hashes_match_envelope": true,
+  "entry_decisions": [
+    {
+      "entry_id": "e000524",
+      "decision": "frozen_for_draft",
+      "taught_sense_ids": [
+        "s000745"
+      ],
+      "frozen_sense_ids": [
+        "s000745"
+      ],
+      "inventory_finalized": true,
+      "accepted_pattern_ids": [
+        "p001481",
+        "p001482",
+        "p001483",
+        "p001484",
+        "p001485"
+      ],
+      "blocking_finding_ids": [],
+      "rationale": "One election action/event meaning preserves both elect and election without a POS-only sense split. Person/office object, person-as-office role, holding/participating in an election, source-listed classifiers and election-type modification retain the important verb and noun uses. Direct/indirect/presidential election and rights/elector compounds do not require extra bare-word senses. The interpretation concerns selecting an office holder through an election; it does not equate the word with nomination, voting alone, or choosing arbitrary objects. No common additional independent meaning was identified in this review. Freeze applies to the lexical inventory for draft only."
+    },
+    {
+      "entry_id": "e000525",
+      "decision": "requires_revision",
+      "taught_sense_ids": [
+        "s000765",
+        "s000766"
+      ],
+      "frozen_sense_ids": [],
+      "inventory_finalized": false,
+      "accepted_pattern_ids": [
+        "p001521",
+        "p001522",
+        "p001523",
+        "p001524"
+      ],
+      "blocking_finding_ids": [
+        "R525-LOCATIVE-COVERAGE"
+      ],
+      "rationale": "Amount and ordered rank/grade thresholds are reasonably grouped, and following discourse information is appropriately separate. Existing following-noun and 以下是 patterns are valid editorial proposals. However, spatial-reference coverage is absent, so a complete inventory cannot be frozen solely from complete headword-gloss mapping. Existing senses are retained for repair; accepted pattern IDs mean their present local interpretations pass, not that the overall construction inventory is complete."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "R525-LOCATIVE-COVERAGE",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000525",
+        "s000765",
+        "p001521",
+        "p001522"
+      ],
+      "evidence": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/review-lex-524-525/review.json findings[0]; pinned cedict-20261103 line 6443; author s000765 and p001522",
+      "next_action": "Represent spatial reference-point + 以下 explicitly, with a reviewed construction and clear English/Chinese wording. Either broaden s000765 to cover the positional relation as well as ordered numeric/rank applications, or justify a separate sense using an unused e000525-reserved ID. Mark the spatial paraphrase and reviewer-created diagnostic phrases as editorial interpretations informed by the pinned level-or-lower gloss; do not label them dictionary quotations or corpus attestations. Review the corresponding postposed textual-reference application (for example, reviewer-created 第三段以下的内容) when defining positional scope, and retain s000766 for following information. Update source-gloss disposition rationale and completeness claims consistently. Preserve scoped endpoint guidance; physical reference-point coverage must not become a universal endpoint-inclusion rule. Submit exact repaired files for independent re-review; do not add sources or change manifests."
+    }
+  ],
+  "verification": {
+    "all_input_hashes": "match",
+    "source_rows": "all exact",
+    "json_and_internal_links": "pass",
+    "reserved_ids": "pass",
+    "citation_pronunciation": "accepted for lexical draft",
+    "contextual_pronunciation_status": "unresolved",
+    "author_or_shared_files_modified": false,
+    "remote_calls": false,
+    "audio_or_paid_apis": false,
+    "lessons_created": false,
+    "human_or_publication_approval": false
+  },
+  "next_action": "Lead may accept the e000524 draft inventory decision and allocate an e000525 repair for R525-LOCATIVE-COVERAGE, followed by independent exact-file re-review. No author/shared/canonical edits or ledger transition by this reviewer."
+}

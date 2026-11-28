@@ -1,0 +1,995 @@
+{
+  "task": "Semantic repair round1 of six root adjective receptive assets after actual independent rejection. Fresh blinded review required after assembly.",
+  "predecessor_source": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assembled/assets.jsonl",
+  "predecessor_source_sha256": "7b30f27e5fc72c04d12e29425cb4446547fc19a43b42cda145cf496b315fe876",
+  "original_author_assignment": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394/assignment.json",
+  "original_author_identity": "5dbb03946b9e6cf573bd845b257d938b/V2-AUTH-507-000405-RECEPTIVE-5dbb0394",
+  "original_reviewer_report": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/V2-REVIEW-507-000405-RECEPTIVE-5dbb0394/review.json",
+  "original_review_sha256": "19f8c743ee55eb7bca0cc36e2c9e13ed5822979cc926fd9b974f94b7f41741f5",
+  "frozen_objective": "staging/parallel/range-e000506-e000510/5dbb03946b9e6cf573bd845b257d938b/frozen/V2-s000405.json",
+  "records": [
+    {
+      "asset_id": "a-000507-listening-001",
+      "revision": 1,
+      "next_revision": 2,
+      "predecessor_content_sha256": "0ccdba9978d0b110bf8ce7d35a8d4e132b4ba9ab204cb0a8c74ac9b80d862c12",
+      "type": "listening",
+      "content_family_id": "f-000507-listening-001",
+      "text": "楼道地上又有水，今天怎么办？\n先擦地吧。水管上有裂口，这是根本问题。\n修理师傅什么时候来？\n下午两点来。请在楼门口等他，我在一楼等你。",
+      "instructions": {
+        "zh": "听录音，回答三个问题。",
+        "en": "Listen to the recording and answer the three questions."
+      },
+      "scenario": {
+        "zh": "楼道里的对话。",
+        "en": "A conversation in an apartment corridor."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "管理员评价水管裂口时，强调问题的哪一方面？",
+            "en": "What aspect of the problem does the caretaker emphasize when discussing the crack in the pipe?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "修理所需的费用",
+                "en": "The cost required to repair it"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "与漏水主要原因的关系",
+                "en": "Its connection to the main cause of the leak"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "裂口出现的时间",
+                "en": "When the crack appeared"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "“根本问题”指关系到主要原因的问题；这里评价的是水管裂口。",
+            "en": "根本问题 characterizes an issue as fundamental, bearing on the underlying cause. Here the issue is the crack in the pipe."
+          },
+          "evidence_quote": "水管上有裂口，这是根本问题。",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 20,
+            "end": 34
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "修理师傅几点来？",
+            "en": "At what time will the repair worker arrive?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "上午两点",
+                "en": "Two in the morning"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "下午三点",
+                "en": "Three in the afternoon"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "下午两点",
+                "en": "Two in the afternoon"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "管理员说“下午两点来”。",
+            "en": "The caretaker says the worker will come at two in the afternoon."
+          },
+          "evidence_quote": "下午两点来。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 46,
+            "end": 52
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "管理员在哪里等住户？",
+            "en": "Where will the caretaker wait for the resident?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "一楼",
+                "en": "On the first floor"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "二楼",
+                "en": "On the second floor"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "楼外",
+                "en": "Outside the building"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "管理员说“我在一楼等你”。",
+            "en": "The caretaker says, “I will wait for you on the first floor.”"
+          },
+          "evidence_quote": "我在一楼等你。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 60,
+            "end": 67
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "L1-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "After masking 根本, the repeated water on the floor and the explicitly cracked water pipe still make the leak-source relationship the obvious choice. q1 B is that relationship; repair cost and crack-onset date in A/C are absent. The causal scene and elimination therefore recover B without knowing the adjective. q2/q3 are only time/location facts. The asset has no genuinely target-dependent question despite q1.target_dependent=true.",
+          "proposed_repair": "Preserve the scoped adjective construction but redesign q1 and its scene together. Use a neutral issue whose underlying status cannot be inferred from a physically obvious cause; make rival interpretations plausible for the same issue rather than unmentioned cost/onset facts. If cost/date appear as rivals, supply them as balanced background without paraphrasing 根本. Verify with a fresh masked-target solve that scene facts and elimination do not uniquely select the key.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "L1-TIME-WORDING",
+          "severity": "minor",
+          "field": "payload.questions[1].options[0].text.zh",
+          "explanation": "上午两点 is not idiomatic standard Mandarin for 2 a.m.; 上午 normally denotes the later morning. The English says Two in the morning. The correct key remains C, but this avoidable flaw also weakens an already easy distractor.",
+          "proposed_repair": "Use 凌晨两点 with the corresponding English, or choose a plausible contrasting hour in the stated afternoon. Update its local support/annotations if the form changes.",
+          "blocks_acceptance": false
+        },
+        {
+          "id": "L1-CAUSE-SCOPE",
+          "severity": "minor",
+          "field": "payload.questions[0].explanation.zh/en",
+          "explanation": "The explanation defines 根本问题 in terms of the main cause. That is a reasonable contextual interpretation here, but the frozen adjective means fundamental/basic/underlying and does not universally encode causal origin. The current first clause can overteach a narrower equivalence.",
+          "proposed_repair": "State the fundamental/underlying property first and mark the causal connection explicitly as an interpretation of this particular context. Do not present main cause as an exhaustive lexical definition.",
+          "blocks_acceptance": false
+        }
+      ],
+      "source_lookup": "Full exact predecessor source contains every additional payload field, gloss and annotation. Read relevant fields before writing repair; do not reuse stale contextual choices."
+    },
+    {
+      "asset_id": "a-000507-listening-002",
+      "revision": 1,
+      "next_revision": 2,
+      "predecessor_content_sha256": "e5c7163876fc9c4e39a3f74f8218a96c8cfa60ace1a5805fb4b2d436bd3f29b5",
+      "type": "listening",
+      "content_family_id": "f-000507-listening-002",
+      "text": "今天排练先谈什么？\n衣服颜色和换气配合都要谈。换气配合是最根本的问题。\n下次还在礼堂练吗？\n下次去音乐教室，周四晚上七点开始。请带上乐谱。",
+      "instructions": {
+        "zh": "听录音，回答三个问题。",
+        "en": "Listen to the recording and answer the three questions."
+      },
+      "scenario": {
+        "zh": "合唱排练前的对话。",
+        "en": "A conversation before choir rehearsal."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "指挥怎样评价换气配合？",
+            "en": "How does the conductor evaluate breathing coordination?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "换气配合对合唱的基础最重要",
+                "en": "Breathing coordination matters most to the foundations of the choir’s singing"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "换气配合的练习时间最长",
+                "en": "Practicing breathing coordination takes the longest time"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "换气配合的练习费用最高",
+                "en": "Practicing breathing coordination has the highest cost"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "“最根本的”说明它在基础方面最重要，不是在比较练习时间或费用。",
+            "en": "最根本的 marks what is most fundamental. It ranks breathing coordination by its underlying importance, rather than by practice time or cost."
+          },
+          "evidence_quote": "换气配合是最根本的问题。",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 23,
+            "end": 35
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "下次在哪里排练？",
+            "en": "Where will the next rehearsal take place?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "礼堂",
+                "en": "In the auditorium"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "音乐教室",
+                "en": "In the music classroom"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "操场",
+                "en": "On the sports field"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "指挥说“下次去音乐教室”。",
+            "en": "The conductor says they will go to the music classroom next time."
+          },
+          "evidence_quote": "下次去音乐教室",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 46,
+            "end": 53
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "指挥请大家带什么？",
+            "en": "What does the conductor ask everyone to bring?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "水杯",
+                "en": "A drinking cup"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "乐谱",
+                "en": "Sheet music"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "服装",
+                "en": "Costumes"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "指挥请大家带上乐谱。",
+            "en": "The conductor asks everyone to bring their sheet music."
+          },
+          "evidence_quote": "请带上乐谱。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 63,
+            "end": 69
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "L2-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "Even without 根本, the explicit clothing-color versus breathing-coordination pair in a choir setting makes the foundational-importance option A available through common sense. B/C assert longest practice duration and highest cost, with no supporting facts. 最 supplies a general superlative but does not force knowledge of 根本. The only other questions ask the venue and what to bring. This named issue pair plus elimination defeats the sole claimed target-dependent question.",
+          "proposed_repair": "Remove the obvious costume-versus-breathing hierarchy or replace it with equally plausible, neutrally described rehearsal issues. Preserve 最根本的 + noun and its comparison scope. Build q1 alternatives about the same referent with comparable contextual plausibility, so the criterion expressed by the target is decisive; avoid absent-time/absent-cost foils and retest with the target masked.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "L2-OPTION-NATURALNESS",
+          "severity": "minor",
+          "field": "payload.questions[0].options[0].text.zh",
+          "explanation": "换气配合对合唱的基础最重要 is understandable but awkward: 对合唱的基础最重要 treats the foundation as the beneficiary of importance. The English foundational-importance interpretation is defensible, but the Chinese reads like a literal paraphrase.",
+          "proposed_repair": "Use an idiomatic formulation such as 对合唱来说，换气配合是最基础的问题, then align the English and redo the option as part of the target-dependence repair.",
+          "blocks_acceptance": false
+        },
+        {
+          "id": "L2-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "field_annotations at payload.questions[0].options[2].text.zh; payload.segmentation_concerns",
+          "explanation": "The actual option is tokenized 换气|配合|的|练习|费用|最高, whereas the field-specific author concern requests 最|高. 最高 as highest is a real contextual dictionary reading, so the existing token is not semantically false. However, the intended local degree construction and assembled lexical treatment were not reconciled; the local gloss list supplies 最 and 高 rather than a selected whole-token gloss.",
+          "proposed_repair": "Adjudicate this exact occurrence: split 最|高 to match the declared degree analysis, or explicitly retain the whole unit with the contextual meaning highest in cost and document that decision. Do not use a global substring rule or duplicate evidence/turn overrides.",
+          "blocks_acceptance": false
+        }
+      ],
+      "source_lookup": "Full exact predecessor source contains every additional payload field, gloss and annotation. Read relevant fields before writing repair; do not reuse stale contextual choices."
+    },
+    {
+      "asset_id": "a-000507-listening-003",
+      "revision": 1,
+      "next_revision": 2,
+      "predecessor_content_sha256": "033b5dca7d7edfc3303c7ad1a23d8ff843999222dff24265a79908d8d855af43",
+      "type": "listening",
+      "content_family_id": "f-000507-listening-003",
+      "text": "食堂下月有根本的改变：午餐从统一配餐改成每人提前点菜。\n怎么点菜？\n在手机上点，前一天晚上八点截止。下周一先试一次，十二点到窗口取餐。",
+      "instructions": {
+        "zh": "听录音，回答三个问题。",
+        "en": "Listen to the recording and answer the three questions."
+      },
+      "scenario": {
+        "zh": "食堂通知。",
+        "en": "A school canteen announcement."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "食堂负责人怎样评价午餐安排的改变？",
+            "en": "How does the canteen manager characterize the change to the lunch arrangements?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "改变的费用很低",
+                "en": "The change costs very little"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "改变完成得很快",
+                "en": "The change is completed very quickly"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "改变涉及供餐方式的基础",
+                "en": "The change affects the foundations of how meals are provided"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "“根本的改变”说明改变触及供餐方式的基础；这个词不说明费用或完成速度。",
+            "en": "根本的改变 describes change at an underlying level of meal provision. The target does not specify cost or speed of completion."
+          },
+          "evidence_quote": "食堂下月有根本的改变：",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 11
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "点菜什么时候截止？",
+            "en": "When is the deadline for ordering?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "前一天晚上八点",
+                "en": "Eight in the evening on the previous day"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "当天上午八点",
+                "en": "Eight in the morning on the same day"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "前一天中午十二点",
+                "en": "Twelve noon on the previous day"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "点菜在前一天晚上八点截止。",
+            "en": "Ordering closes at eight in the evening on the previous day."
+          },
+          "evidence_quote": "前一天晚上八点截止。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 40,
+            "end": 50
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "哪天先试一次？",
+            "en": "On which day will they first try it out?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "下周五",
+                "en": "Next Friday"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "下周四",
+                "en": "Next Thursday"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "下周一",
+                "en": "Next Monday"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "通知说下周一先试一次。",
+            "en": "The notice says they will first try it next Monday."
+          },
+          "evidence_quote": "下周一先试一次",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 50,
+            "end": 57
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "L3-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "The explicit switch from uniform meal provision to individual advance orders already describes an operating-model change, so C can be inferred with 根本 masked. A/B claim cheapness or fast completion, neither mentioned. The colon supplies a redundant concrete route to the foundational answer. q2/q3 ask the ordering deadline and trial day and do not depend on the target.",
+          "proposed_repair": "Keep 根本的改变 but remove the explicit diagnostic before/after system contrast from the assessed scene, or otherwise make it insufficient to decide the target characterization. Redesign q1 with plausible competing interpretations of the same neutral change; balance any cost/speed background instead of leaving both foils unsupported. Do not add a synonymous underlying-change paraphrase. Obtain a new blind masked-target check.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "L3-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "tokens at text 试一次 and 前一天; matching actual question fields; payload.segmentation_concerns",
+          "explanation": "The actual annotation keeps 一次 as e000330 and 前一天 as a whole glossed phrase, although the author explicitly requests 试|一|次 and 前|一|天 in the named fields. Once and the previous day are valid contextual meanings, so this is an unresolved local representation choice, not proof that either whole phrase is linguistically impossible. e000330 also has unrelated first/linear candidates that must not become selected meanings.",
+          "proposed_repair": "For the declared literal action-count construction, implement field/occurrence-specific 试|一|次 and the intended relative-day analysis, or record an explicit reviewed decision to retain the phrases with once/the previous day. Cover actual prompt/explanation occurrences separately; do not add mirror overrides for turns/evidence.",
+          "blocks_acceptance": false
+        }
+      ],
+      "source_lookup": "Full exact predecessor source contains every additional payload field, gloss and annotation. Read relevant fields before writing repair; do not reuse stale contextual choices."
+    },
+    {
+      "asset_id": "a-000507-reading-001",
+      "revision": 1,
+      "next_revision": 2,
+      "predecessor_content_sha256": "f7a851e6b464a8216b1aaa789bf7e79896e0afe80c2cf12a030d850858ece6d8",
+      "type": "reading",
+      "content_family_id": "f-000507-reading-001",
+      "text": "村图书馆只在工作日白天开放，村民那时都在上班。馆长在会上说，开放时间是根本问题。会议在周六上午举行，借书证的样本放在门边桌上，大家可以带走一张。",
+      "instructions": {
+        "zh": "读短文，选择最合适的答案。",
+        "en": "Read the passage and choose the best answers."
+      },
+      "scenario": {
+        "zh": "图书馆会议记录。",
+        "en": "Notes from a library meeting."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "馆长怎样评价开放时间这个问题？",
+            "en": "How does the director characterize the issue of the opening hours?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "调整费用很高的问题",
+                "en": "An issue that is very costly to adjust"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "出现时间很早的问题",
+                "en": "An issue that arose very early"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "关系到服务基础的问题",
+                "en": "An issue that concerns the foundations of the service"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "“根本问题”指涉及服务基础的问题；它本身不说明费用或出现时间。",
+            "en": "根本问题 describes an issue at the underlying level of the service. It does not itself say how costly or how early the issue is."
+          },
+          "evidence_quote": "开放时间是根本问题。",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 30,
+            "end": 40
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "会议在什么时候举行？",
+            "en": "When is the meeting held?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "周五上午",
+                "en": "Friday morning"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "周六上午",
+                "en": "Saturday morning"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "周六下午",
+                "en": "Saturday afternoon"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "会议安排在周六上午。",
+            "en": "The meeting is scheduled for Saturday morning."
+          },
+          "evidence_quote": "会议在周六上午举行",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 40,
+            "end": 49
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "借书证样本放在哪里？",
+            "en": "Where are the sample library cards placed?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "门边桌上",
+                "en": "On the table by the door"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "窗边桌上",
+                "en": "On the table by the window"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "门边地上",
+                "en": "On the floor by the door"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "借书证的样本放在门边桌上。",
+            "en": "The sample library cards are on the table by the door."
+          },
+          "evidence_quote": "借书证的样本放在门边桌上",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 50,
+            "end": 62
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "R1-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "The passage explicitly says the library opens only while villagers are working. That clash independently identifies an underlying access/service problem, selecting C with 根本 masked. A/B about high adjustment cost and early onset have no evidence. q2/q3 concern meeting time and card-sample location, so no other item repairs target dependence.",
+          "proposed_repair": "Retain the compact 根本问题 phrase in a less diagnostically causal context. Remove the separately stated access-barrier explanation or replace it with balanced facts that do not establish the key. Make competing q1 evaluations plausible for the same opening-hours issue and require the target meaning to distinguish them. Recheck both languages and the full masked scene/options.",
+          "blocks_acceptance": true
+        }
+      ],
+      "source_lookup": "Full exact predecessor source contains every additional payload field, gloss and annotation. Read relevant fields before writing repair; do not reuse stale contextual choices."
+    },
+    {
+      "asset_id": "a-000507-reading-002",
+      "revision": 1,
+      "next_revision": 2,
+      "predecessor_content_sha256": "671bff1e67214aa4ea4edc4036df840a2242dfc060d5a769c2ae505d4ad4b97e",
+      "type": "reading",
+      "content_family_id": "f-000507-reading-002",
+      "text": "车间这周停电三次，机器停下来后，工人只能等。负责人提出根本的改变：为车间建立独立供电系统。讨论会安排在星期二下午，技术员带图纸来。讨论后，大家在白板上写意见，不用写姓名。",
+      "instructions": {
+        "zh": "读短文，选择最合适的答案。",
+        "en": "Read the passage and choose the best answers."
+      },
+      "scenario": {
+        "zh": "车间工作记录。",
+        "en": "A workshop work log."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "负责人怎样评价供电安排的改变？",
+            "en": "How does the manager characterize the change to the power-supply arrangements?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "供电改变的速度很快",
+                "en": "The power-supply change happens very quickly"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "供电改变涉及基础层面",
+                "en": "The power-supply change reaches the underlying level"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "供电改变的费用很低",
+                "en": "The power-supply change costs very little"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "“根本的”强调改变涉及供电的基础层面，不说明速度或费用。",
+            "en": "根本的 emphasizes change at the underlying level of the power supply. It does not specify speed or cost."
+          },
+          "evidence_quote": "负责人提出根本的改变：",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 22,
+            "end": 33
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "技术员带什么来？",
+            "en": "What will the technician bring?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "图纸",
+                "en": "Technical drawings"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "机器",
+                "en": "A machine"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "姓名表",
+                "en": "A list of names"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "技术员带图纸来参加讨论。",
+            "en": "The technician will bring technical drawings to the discussion."
+          },
+          "evidence_quote": "技术员带图纸来。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 57,
+            "end": 65
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "写意见时，对姓名有什么要求？",
+            "en": "What is required about names when people write their comments?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "写全名",
+                "en": "Write their full names"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "只写姓",
+                "en": "Write only their surnames"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "不用写姓名",
+                "en": "They do not need to write their names"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "记录说“不用写姓名”。",
+            "en": "The notes say people do not need to write their names."
+          },
+          "evidence_quote": "不用写姓名。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 79,
+            "end": 85
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "R2-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "Repeated outages followed by a proposed independent supply system already make the underlying-system answer B inferable without 根本. A/C introduce speed and cheapness without evidence. The independent-system proposal after the colon duplicates the conceptual work of the adjective. q2/q3 ask drawings and name requirements and are target-independent.",
+          "proposed_repair": "Preserve 根本的改变 but use a neutral proposal or remove the detailed outage-to-independent-system causal solution from what determines q1. Supply balanced non-diagnostic context and plausible rival readings of the same proposal, without a synonymous foundational paraphrase. Retest the complete passage/options with the target masked.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R2-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "tokens text 只能/不用; field_annotations at payload.questions[2].options[2].text.zh; payload.segmentation_concerns",
+          "explanation": "The assembled text keeps 只能 and 不用 as lexical units and the option keeps 不用, while the author requests 只|能 and 不|用 for specific constructions. Their dictionary meanings can only/need not are correct in context, and the grammar support correctly distinguishes need not from prohibition. The field-specific intended analysis remains unreconciled.",
+          "proposed_repair": "Adjudicate those exact occurrences: either apply the declared pieces and contextual need/can support, or explicitly retain the lexical units and attach can only/need not as the selected local readings. Preserve the no-prohibition distinction and avoid blanket replacement.",
+          "blocks_acceptance": false
+        }
+      ],
+      "source_lookup": "Full exact predecessor source contains every additional payload field, gloss and annotation. Read relevant fields before writing repair; do not reuse stale contextual choices."
+    },
+    {
+      "asset_id": "a-000507-reading-003",
+      "revision": 1,
+      "next_revision": 2,
+      "predecessor_content_sha256": "bcfb913b2e175dae873242b6505ebcedc2ae9955f18452057d4ab595a6e09ef7",
+      "type": "reading",
+      "content_family_id": "f-000507-reading-003",
+      "text": "以前做数学作业，我常常照抄答案。这个月我的学习习惯有根本的改变：每次先找错在哪里，再说明出错的原因。新本子是绿色的，错题写在左页，右页留给老师写建议。星期五我把本子交给老师。",
+      "instructions": {
+        "zh": "读短文，选择最合适的答案。",
+        "en": "Read the passage and choose the best answers."
+      },
+      "scenario": {
+        "zh": "学生的学习日记。",
+        "en": "A student’s study diary."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "zh": "作者怎样评价学习习惯的改变？",
+            "en": "How does the writer characterize the change in study habits?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "改变发生的速度很快",
+                "en": "The change happens very quickly"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "改变持续的时间很长",
+                "en": "The change lasts a long time"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "改变触及学习方法的基础",
+                "en": "The change reaches the foundations of the study method"
+              }
+            }
+          ],
+          "answer": "C",
+          "explanation": {
+            "zh": "“根本的”说明改变触及学习方法的基础层次，而不是改变的速度或持续时间。",
+            "en": "根本的 characterizes the change as reaching the underlying level of the study method, rather than describing its speed or duration."
+          },
+          "evidence_quote": "这个月我的学习习惯有根本的改变：",
+          "target_dependent": true,
+          "evidence_span": {
+            "start": 16,
+            "end": 32
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "zh": "错题写在哪里？",
+            "en": "Where are the incorrectly answered problems written?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "左页",
+                "en": "On the left-hand page"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "右页",
+                "en": "On the right-hand page"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "封面",
+                "en": "On the cover"
+              }
+            }
+          ],
+          "answer": "A",
+          "explanation": {
+            "zh": "错题写在左页，右页留给老师。",
+            "en": "The incorrectly answered problems go on the left-hand page; the right-hand page is reserved for the teacher."
+          },
+          "evidence_quote": "错题写在左页",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 58,
+            "end": 64
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "zh": "作者星期几交本子？",
+            "en": "On which weekday does the writer hand in the notebook?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "星期四",
+                "en": "Thursday"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "星期五",
+                "en": "Friday"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "星期一",
+                "en": "Monday"
+              }
+            }
+          ],
+          "answer": "B",
+          "explanation": {
+            "zh": "作者在星期五把本子交给老师。",
+            "en": "The writer hands the notebook to the teacher on Friday."
+          },
+          "evidence_quote": "星期五我把本子交给老师。",
+          "target_dependent": false,
+          "evidence_span": {
+            "start": 75,
+            "end": 87
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "R3-TARGET",
+          "severity": "major",
+          "field": "payload.questions[0]; text; payload.questions[0].target_dependent",
+          "explanation": "The explicit change from copying answers to locating and explaining errors independently establishes a deep change of learning method, selecting C with 根本 masked. A/B concern rapid onset or long duration without evidence. 这个月 does not establish either rival. q2/q3 ask page side and weekday. Thus q1 is answerable through the before/after pair and elimination, leaving no genuinely target-dependent question.",
+          "proposed_repair": "Retain 根本的改变 but remove the independently diagnostic copying-versus-analysis contrast from the assessed inference, or use neutral habit details that do not establish depth. Build plausible alternatives whose selection requires the target meaning rather than unsupported temporal claims. Keep supports symmetrical and run a fresh masked-target blind solve.",
+          "blocks_acceptance": true
+        },
+        {
+          "id": "R3-SEGMENTATION-CONSISTENCY",
+          "severity": "minor",
+          "field": "tokens text 每次; payload.segmentation_concerns",
+          "explanation": "The actual text has 每次 as e001011, while the author explicitly asks for 每|次 and states that a lexicalized every-time unit is not assumed. Each time is a defensible contextual unit, and the grammar support explains the sequence, but the intended constituent scaffold and actual token boundary were not reconciled.",
+          "proposed_repair": "Choose this exact occurrence explicitly: split 每|次 as declared, or retain 每次 with an asset-local each time gloss and a reviewed contextual decision. Do not infer mastery from the dictionary/rank entry.",
+          "blocks_acceptance": false
+        },
+        {
+          "id": "R3-FINAL-DE-SUPPORT",
+          "severity": "minor",
+          "field": "text 新本子是绿色的; payload.grammar_exceptions; payload.author_support_glosses 的",
+          "explanation": "The local 的 gloss only describes linking a modifier to its noun. In 新本子是绿色的, sentence-final 的 has no overt following noun; this color-description/nominalized-property use is not the same surface construction as 根本的改变. The grammar exceptions do not explain it, despite the no-presumed-mastery policy. The sentence itself is natural.",
+          "proposed_repair": "Add concise asset-local support for the color-description pattern 是 + color expression + 的, explicitly explaining that this final 的 does not introduce an overt following noun. Keep it separate from the target adjective-linker construction. The existing natural sentence can be retained.",
+          "blocks_acceptance": false
+        }
+      ],
+      "source_lookup": "Full exact predecessor source contains every additional payload field, gloss and annotation. Read relevant fields before writing repair; do not reuse stale contextual choices."
+    }
+  ],
+  "repair_guidance": "Mask 根本 in the entire actual scene/options and ensure no unique correct option remains. Do not rely on removing it mechanically from 根本的 causing ungrammatical cues. Remove obvious cause, named pair and before/after paraphrases, retaining neutral cohesive scene details for q2/q3. Use plausible interpretations of the same issue/change; foundational versus superficial/secondary/limited may work only if actual context does not independently distinguish them. Cost/time foils that alone are unsupported are inadequate. Preserve selected adjective scope; 根本问题 is contextually foundational, not universally a synonym of main cause. Address actual minor findings too, including precise Mandarin time wording and declared local constituent choices. Do not claim the author masking check is independent review."
+}

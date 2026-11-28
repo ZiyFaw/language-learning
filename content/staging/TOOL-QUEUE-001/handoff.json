@@ -1,0 +1,38 @@
+{
+  "job_id": "TOOL-QUEUE-001",
+  "status": "proposed",
+  "outputs": {
+    "staging/TOOL-QUEUE-001/production_queue.py": "0a7a96ac3d144986213b38ead762ab5ff677296bbb99698dc8ff0f3130c1cc51",
+    "staging/TOOL-QUEUE-001/test_production_queue.py": "24d10e5347a8067721b5d86bc114cb01a7ece4d51a894daefd6ca9b5fd270ce5",
+    "staging/TOOL-QUEUE-001/README.md": "cd149747741df98f9ee94e31df483d529c225541ec1d31b523347182b856c950"
+  },
+  "validation": [
+    {
+      "command": "python staging/TOOL-QUEUE-001/test_production_queue.py",
+      "result": "passed: 7 tests"
+    },
+    {
+      "command": "python tools/test_validation.py",
+      "result": "passed: 26 tests"
+    },
+    {
+      "command": "python staging/TOOL-QUEUE-001/production_queue.py validate production/jobs/*.json --verify-inputs",
+      "result": "passed: 6 envelopes"
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "TOOL-QUEUE-001-2",
+      "severity": "major",
+      "affected_ids": [],
+      "evidence": "production/jobs/TOOL-QUEUE-001.json input_hashes pins source/schema/foundation/validator/packet but no frozen authoring entry/sense snapshots",
+      "next_action": "Bind frozen relevant entry/sense snapshots in future authoring envelopes before integration."
+    }
+  ],
+  "notes": [
+    "Staging proposal only; no canonical transitions or approvals were made.",
+    "Queue status records are declarations and do not authenticate a reviewer.",
+    "Asset acceptance records are checked against emitted assets at ready and integrated transitions; job and asset review identities remain declarations to be verified by the coordinator.",
+    "Repair 1: accepted_draft requires mechanical and independent model review, not human review; lexical freeze requires bound independent review or adjudication; read-only review IDs do not reserve IDs."
+  ]
+}

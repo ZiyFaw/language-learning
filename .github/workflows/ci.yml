@@ -33,6 +33,9 @@ jobs:
       UV_CACHE_DIR: /tmp/uv-cache
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          # The curriculum verifier reads the application contract at a pinned commit.
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12.14'
@@ -63,6 +66,17 @@ jobs:
         run: |
           uv run pytest -q --junitxml=artifacts/python-tests.xml
           uv run python scripts/ops/verify_junit.py artifacts/python-tests.xml
+      - name: Verify Mandarin curriculum checkpoint
+        if: ${{ hashFiles('content/production/starter/release.json') != '' }}
+        run: |
+          uv run --no-project --with-requirements content/requirements.txt bash -e <<'CHECKPOINT'
+          (cd content && python tools/materialize.py)
+          python content/production/parallel/verify_release.py
+          python content/production/starter/verify_release.py
+          (cd content && python -m unittest discover -s tools -p 'test_*.py' -q)
+          python -m unittest discover -s content/production/parallel -p 'test_*.py' -q
+          python -m unittest discover -s content/production/starter -p 'test_*.py' -q
+          CHECKPOINT
       - name: Upload test evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

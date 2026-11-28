@@ -1,0 +1,394 @@
+{
+  "phase": "blind_solve",
+  "assets": [
+    {
+      "asset_id": "a-000027-listening-001",
+      "input_revision": 1,
+      "input_content_sha256": "651ff40186fa204162d51d4de6f0b125a92a989d95d01fb83baeb4f68c293ddf",
+      "type": "listening",
+      "text": "您好，电钻声音很大，今天可以修吗？\n今天师傅不在店里。明天上午送来吧。\n好，我们明天九点送电钻过去。店门口能停车吗？\n可以，车停在右边。",
+      "instructions": {
+        "en": "Listen and choose the correct answer for each question.",
+        "zh": "请听对话，选择每题的正确答案。"
+      },
+      "scenario": {
+        "en": "A phone call about repairing an electric drill.",
+        "zh": "电钻维修电话。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "Who will bring the drill tomorrow?",
+            "zh": "谁明天送电钻？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Only the caller",
+                "zh": "只有打电话的人"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The caller and at least one other person",
+                "zh": "打电话的人和至少另一个人"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Only the receptionist",
+                "zh": "只有接电话的人"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "At what time will the drill be brought?",
+            "zh": "几点送电钻？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Nine in the morning",
+                "zh": "上午九点"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Two in the afternoon",
+                "zh": "下午两点"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ten in the morning",
+                "zh": "上午十点"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "Where can the car be parked?",
+            "zh": "车停在哪里？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "On the left of the shop entrance",
+                "zh": "店门口左边"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Inside the shop",
+                "zh": "店里"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "On the right",
+                "zh": "右边"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "caller",
+          "role": "Caller asking about a drill repair; no named co-owner or sole pair is specified."
+        },
+        {
+          "id": "repair_desk",
+          "role": "Repair-shop receptionist answering the call."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "caller",
+          "text": "您好，电钻声音很大，今天可以修吗？"
+        },
+        {
+          "speaker": "repair_desk",
+          "text": "今天师傅不在店里。明天上午送来吧。"
+        },
+        {
+          "speaker": "caller",
+          "text": "好，我们明天九点送电钻过去。店门口能停车吗？"
+        },
+        {
+          "speaker": "repair_desk",
+          "text": "可以，车停在右边。"
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000027-listening-002",
+      "input_revision": 1,
+      "input_content_sha256": "6ff4b82b2bc68725212e023314ac107a6255653948e0d1bb7012e95f43490489",
+      "type": "listening",
+      "text": "明天的社区节目几点录音？\n下午两点。记者在门口等我们，请先去一楼。\n好，我带照片。录音以后，照片放在哪里？\n放在桌上，节目明天晚上播出。",
+      "instructions": {
+        "en": "Listen and choose the correct answer for each question.",
+        "zh": "请听对话，选择每题的正确答案。"
+      },
+      "scenario": {
+        "en": "Arranging a recording for a community radio program.",
+        "zh": "社区电台录音安排。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "Who is the reporter waiting for?",
+            "zh": "记者等谁？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Only the reporter",
+                "zh": "只有记者"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Only the person answering",
+                "zh": "只有回答问题的人"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "The person answering and at least one other person",
+                "zh": "回答问题的人和至少另一个人"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "What time does recording begin?",
+            "zh": "录音几点开始？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ten in the morning",
+                "zh": "上午十点"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Two in the afternoon",
+                "zh": "下午两点"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Nine in the evening",
+                "zh": "晚上九点"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "Where should the photos go after recording?",
+            "zh": "录音以后，照片放在哪里？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "On the table",
+                "zh": "桌上"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "At the entrance on the first floor",
+                "zh": "一楼门口"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "In a blue box",
+                "zh": "蓝色箱子里"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "participant",
+          "role": "A participant asking about tomorrow’s recording."
+        },
+        {
+          "id": "organizer",
+          "role": "A recording organizer answering; other group members are not named."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "participant",
+          "text": "明天的社区节目几点录音？"
+        },
+        {
+          "speaker": "organizer",
+          "text": "下午两点。记者在门口等我们，请先去一楼。"
+        },
+        {
+          "speaker": "participant",
+          "text": "好，我带照片。录音以后，照片放在哪里？"
+        },
+        {
+          "speaker": "organizer",
+          "text": "放在桌上，节目明天晚上播出。"
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000027-listening-003",
+      "input_revision": 1,
+      "input_content_sha256": "18fe1ac2d5b27f5f4b88180f54b557a3cdce6128456e84b5e5c26b6fc752c07f",
+      "type": "listening",
+      "text": "各位好，陶艺活动十点开始。我们的工具放在蓝色箱子里，请先不要拿。老师九点半检查工具。家长可以在门口等，孩子先进教室。明天可以取杯子。",
+      "instructions": {
+        "en": "Listen and choose the correct answer for each question.",
+        "zh": "请听广播，选择每题的正确答案。"
+      },
+      "scenario": {
+        "en": "A short museum announcement about a pottery workshop.",
+        "zh": "博物馆陶艺活动广播。"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "en": "Whose tools are in the blue box?",
+            "zh": "蓝色箱子里的工具是谁的？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Tools belonging only to parents",
+                "zh": "只有家长的工具"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Tools belonging to the announcer and at least one other person",
+                "zh": "说话人和至少另一个人的工具"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Tools belonging only to the announcer",
+                "zh": "只有说话人的工具"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "en": "When does the teacher check the tools?",
+            "zh": "老师几点检查工具？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ten o’clock",
+                "zh": "十点"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Two o’clock",
+                "zh": "两点"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Half past nine",
+                "zh": "九点半"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "en": "When can the cups be collected?",
+            "zh": "什么时候可以取杯子？"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Tomorrow",
+                "zh": "明天"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Today at half past nine",
+                "zh": "今天九点半"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "This evening",
+                "zh": "今天晚上"
+              }
+            }
+          ]
+        }
+      ],
+      "speakers": [
+        {
+          "id": "announcer",
+          "role": "A workshop announcer; no exact ownership group is separately listed."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "announcer",
+          "text": "各位好，陶艺活动十点开始。我们的工具放在蓝色箱子里，请先不要拿。老师九点半检查工具。家长可以在门口等，孩子先进教室。明天可以取杯子。"
+        }
+      ]
+    }
+  ]
+}
