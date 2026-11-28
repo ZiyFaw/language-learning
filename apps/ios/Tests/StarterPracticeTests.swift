@@ -1,0 +1,30 @@
+#if DEBUG
+import XCTest
+@testable import LanguageLearning
+
+final class StarterPracticeTests:XCTestCase {
+    func testMediaPathAcceptsOnlyDeliveredEntryIDs() throws {
+        XCTAssertEqual(try StarterPresentation.path("e000601"),"/v1/dev/starter/e000601")
+        XCTAssertEqual(try StarterPresentation.path("e000650"),"/v1/dev/starter/e000650")
+        for invalid in ["e000600","e000651","../e000601","e000601?x=1","e０００６０１"] {
+            XCTAssertThrowsError(try StarterPresentation.path(invalid))
+        }
+    }
+    func testRevisedExerciseCannotRestoreOldReferenceOrDraft() throws {
+        let first:JSON = .object(["id":.string("e000601"),"writing":.object(["id":.string("writing-601"),"revision":.number(1)])])
+        let revised:JSON = .object(["id":.string("e000601"),"writing":.object(["id":.string("writing-601"),"revision":.number(2)])])
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let store=try LocalStore(directory:root);store.useAccount("starter-test-one")
+        let originalKey=StarterPresentation.cacheKey(entry:first,skill:.writing)
+        let revisedKey=StarterPresentation.cacheKey(entry:revised,skill:.writing)
+        try store.saveDraft(id:originalKey,text:"My response")
+        try store.put(JSON.object(["reference":.string("Old example")]),for:originalKey+":result")
+        XCTAssertEqual(try store.draft(id:revisedKey),"")
+        XCTAssertNil(try store.get(JSON.self,for:revisedKey+":result"))
+        store.useAccount("starter-test-two")
+        XCTAssertEqual(try store.draft(id:originalKey),"")
+        XCTAssertNil(try store.get(JSON.self,for:originalKey+":result"))
+    }
+}
+#endif

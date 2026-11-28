@@ -1,0 +1,103 @@
+name: Free iPhone test build
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: Windows Wi-Fi API URL, such as http://192.168.1.20:8000
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: iphone-free-test
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      API_BASE_URL: ${{ inputs.api_base_url }}
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node.js 24
+
+      - name: Require successful project CI for this commit
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion,status,url > "$RUNNER_TEMP/iphone-free-ci.json"
+          python3 - <<'PY'
+          import json, os, sys
+          with open(os.path.join(os.environ['RUNNER_TEMP'], 'iphone-free-ci.json')) as source:
+              runs = json.load(source)
+          if any(run['conclusion'] == 'success' for run in runs):
+              sys.exit(0)
+          for run in runs:
+              print(f"Project CI: {run['conclusion'] or run['status']} — {run['url']}", flush=True)
+          if not runs:
+              sys.exit('::error::No project CI run exists for this commit. Run the CI workflow on this branch, then rerun this build.')
+          if any(run['status'] != 'completed' for run in runs):
+              sys.exit('::error::Project CI is still running. Wait for it to succeed, then rerun this build.')
+          sys.exit('::error::Project CI did not succeed. Open the CI run above, fix or rerun its failing jobs, then rerun this build.')
+          PY
+
+      - name: Prepare native toolchain
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+          curl --fail --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
+          echo "a760b4bf97460341316a2c00d8c87b2946c6c2729eb57e9a72abb3ef7bc0ef82  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          sudo bash "$RUNNER_TEMP/xcodegen/xcodegen/install.sh" /usr/local
+
+      - name: Build unsigned iPhone Debug app
+        run: |
+          python3 - <<'PY'
+          import ipaddress, os
+          from urllib.parse import urlsplit
+          url = urlsplit(os.environ['API_BASE_URL'])
+          ip = ipaddress.IPv4Address(url.hostname or '')
+          networks = ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16')
+          assert any(ip in ipaddress.IPv4Network(n) for n in networks), 'Use your Windows private Wi-Fi IPv4'
+          assert url.scheme == 'http' and url.port == 8000, 'Use http://PRIVATE_IPV4:8000'
+          assert not url.username and not url.password and not url.query and not url.fragment
+          assert url.path in ('', '/')
+          PY
+
+          xcodegen generate --spec apps/ios/project.yml
+
+          python3 - <<'PY'
+          import os, plistlib
+          from pathlib import Path
+          path = Path('apps/ios/Info.plist')
+          p = plistlib.loads(path.read_bytes())
+          p['NSLocalNetworkUsageDescription'] = 'Connect to your Windows PC for private app testing.'
+          p['NSAppTransportSecurity'] = {'NSAllowsArbitraryLoads': True, 'NSAllowsLocalNetworking': True}
+          p['CFBundleVersion'] = os.environ['GITHUB_RUN_NUMBER']
+          path.write_bytes(plistlib.dumps(p))
+          PY
+
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
+            -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/iphone-free-build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            API_BASE_URL="$API_BASE_URL" build
+
+      - name: Package for signing on Windows
+        run: |
+          test -d "$RUNNER_TEMP/iphone-free-build/Build/Products/Debug-iphoneos/LanguageLearning.app"
+          mkdir -p "$RUNNER_TEMP/iphone-free-package/Payload" "$GITHUB_WORKSPACE/artifacts/iphone-free"
+          ditto "$RUNNER_TEMP/iphone-free-build/Build/Products/Debug-iphoneos/LanguageLearning.app" "$RUNNER_TEMP/iphone-free-package/Payload/LanguageLearning.app"
+          cd "$RUNNER_TEMP/iphone-free-package"
+          ditto -c -k --keepParent Payload "$GITHUB_WORKSPACE/artifacts/iphone-free/LanguageLearning-unsigned.ipa"
+
+      - name: Upload unsigned app
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node.js 24
+        with:
+          name: iphone-free-test-${{ github.run_number }}
+          path: artifacts/iphone-free/LanguageLearning-unsigned.ipa
+          retention-days: 3

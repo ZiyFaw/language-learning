@@ -1,0 +1,49 @@
+name: language-learning
+services:
+  postgres:
+    image: postgres:16.8
+    environment:
+      POSTGRES_USER: learner
+      POSTGRES_PASSWORD: local-development-only
+      POSTGRES_DB: language_learning
+    ports: ["127.0.0.1:${POSTGRES_PORT:-55432}:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learner -d language_learning"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  localstack:
+    image: localstack/localstack:4.3.0
+    environment:
+      SERVICES: s3,sqs
+      PERSISTENCE: 1
+    ports: ["127.0.0.1:${LOCALSTACK_PORT:-4566}:4566"]
+    volumes:
+      - localstack:/var/lib/localstack
+      - ./scripts/ops/localstack-init.sh:/etc/localstack/init/ready.d/init.sh:ro
+  api:
+    build:
+      context: .
+      secrets: [proxy_ca]
+    profiles: [application]
+    environment:
+      APP_ENV: development
+      AUTH_MODE: development
+      DATABASE_URL: postgresql+psycopg://learner:local-development-only@postgres:5432/language_learning
+      DEMO_CONTENT: 'true'
+      DEV_STARTER_CONTENT: 'true'
+      AWS_ENDPOINT_URL: http://localstack:4566
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres:
+  localstack:
+secrets:
+  proxy_ca:
+    file: ${CODEX_PROXY_CERT:-/etc/ssl/certs/ca-certificates.crt}

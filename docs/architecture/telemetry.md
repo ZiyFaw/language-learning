@@ -1,0 +1,13 @@
+# Redacted operational telemetry
+
+`services.api.app.telemetry.Metrics` is an executable, thread-safe process-local Prometheus registry. The API composition root constructs it with trusted router path templates, adds `TelemetryMiddleware` and exposes `render_prometheus()` only behind an authenticated operations role or a private health listener. The module does not create a public endpoint, configure a logger, export data or make network calls.
+
+HTTP counters and histograms use only the static route template, a fixed method set and status class. Buckets include the provisional 300ms API and 500ms cached-response thresholds; full-response duration includes streaming, so AI/media routes must be excluded from ordinary API latency dashboards. Use histogram quantiles over aggregated bucket rates to measure p95; this code does not claim an SLO has passed. Request-correlation counters record supplied versus generated presence; identifier values are never retained.
+
+Explicit hooks `record_provider(capability,outcome)` and `record_job(kind,state)` count fixed enumerations. Provider exceptions, submitted text and job IDs must never be supplied as labels; even unexpected hook strings collapse to `other`. Job transition counts are **not** queue depth or an age gauge. The queue owner must query authoritative pending/running records to measure backlog age. This distinction prevents transition history from being misreported as workload.
+
+At most128 router templates are admitted. Request series are bounded at1024 with at most48 fixed overflow combinations. Unknown paths become `__unmatched__`; method/status/capability/state vocabularies are bounded. The ASGI middleware never reads request bodies, query strings or header values. No token, learner text, raw resource ID or correlation value is accepted by the registry. Scrape authorization remains the backend composition owner's responsibility.
+
+Tests directly exercise FastAPI through ASGI without network or a running server, verifying success, unmatched routes, exceptions, exact histogram counts, concurrent updates, cardinality limits and absence of private text/headers/IDs. Instrumentation tests do not stand in for staging load tests, availability monitoring or recovery drills.
+
+Each worker process has its own registry. A deployment must scrape each process or configure an approved collector/exporter and aggregate counters; in-memory API metrics do not automatically include separate worker processes. External monitoring credentials, collector deployment, retention and alert delivery require configured infrastructure. Do not enable automatic unredacted HTTP tracing as a shortcut.

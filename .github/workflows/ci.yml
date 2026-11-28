@@ -1,0 +1,171 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.8
+        env:
+          POSTGRES_USER: learner
+          POSTGRES_PASSWORD: local-development-only
+          POSTGRES_DB: backend_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      APP_ENV: test
+      AUTH_MODE: development
+      DEMO_CONTENT: 'true'
+      DATABASE_URL: postgresql+psycopg://learner:local-development-only@localhost:5432/backend_test
+      SYSTEM_DATABASE_URL: postgresql+psycopg://learner:local-development-only@localhost:5432/backend_test
+      TEST_DATABASE_URL: postgresql+psycopg://learner:local-development-only@localhost:5432/backend_test
+      UV_CACHE_DIR: /tmp/uv-cache
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.14'
+      - run: python -m pip install uv==0.7.8
+      - run: uv sync --frozen
+      - name: Audit pinned dependencies
+        run: |
+          python -m pip install pip-audit==2.9.0
+          mkdir -p artifacts
+          pip-audit --path .venv/lib/python3.12/site-packages --format json --output artifacts/dependency-audit.json
+      - name: Static checks
+        run: |
+          uv run ruff check packages services tests content evals scripts
+          uv run ruff format --check packages services tests content evals scripts
+          uv run mypy packages/contracts/models.py --follow-imports=silent
+          uv run python scripts/ops/secret_scan.py
+          sha256sum --check scripts/ops/certificates/SHA256SUMS
+      - name: Compile and validate contracts
+        run: |
+          uv run python -m compileall -q packages services
+          uv run python scripts/generate_contracts.py
+          git diff --exit-code -- contracts apps/ios/Generated
+      - name: Migrate fresh database
+        run: uv run alembic -c services/api/alembic.ini upgrade head
+      - name: Verify migration upgrade repeat
+        run: uv run alembic -c services/api/alembic.ini upgrade head
+      - name: Python suites including PostgreSQL
+        run: |
+          uv run pytest -q --junitxml=artifacts/python-tests.xml
+          uv run python scripts/ops/verify_junit.py artifacts/python-tests.xml
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: python-test-results
+          path: artifacts/
+  ios:
+    runs-on: macos-15
+    env:
+      APP_ENV: test
+      AUTH_MODE: development
+      DEMO_CONTENT: 'true'
+      AI_PROVIDER: mock
+      DATABASE_URL: postgresql+psycopg://learner@127.0.0.1:55433/language_learning
+      UV_CACHE_DIR: /tmp/uv-cache-ios
+      LL_UI_BACKEND: '1'
+      ENABLE_STRUCTURAL_AUDIO: 'true'
+      DEV_STARTER_CONTENT: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - run: python -m pip install uv==0.7.8
+      - name: Start isolated PostgreSQL and mock-provider backend
+        run: bash scripts/ops/start_ui_backend.sh
+      - name: Select Xcode 16.4
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+      - name: Record native toolchain and simulator inventory
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcrun simctl list runtimes
+          xcrun simctl list devices available
+      - name: Install XcodeGen 2.42.0
+        run: |
+          curl --fail --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o /tmp/xcodegen.zip
+          echo "a760b4bf97460341316a2c00d8c87b2946c6c2729eb57e9a72abb3ef7bc0ef82  /tmp/xcodegen.zip" | shasum -a 256 --check
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+          sudo bash /tmp/xcodegen/xcodegen/install.sh /usr/local
+          xcodegen --version
+      - name: Generate project
+        run: xcodegen generate --spec apps/ios/project.yml
+      - name: Build unsigned iPhone Debug app
+        run: |
+          # Keep SwiftPM's compilation conditions; a global override breaks GRDB.
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning \
+            -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath /tmp/language-learning-iphone-derived \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' build
+      - name: Build and test simulator
+        run: |
+          destination=$(python3 scripts/ops/ios_destination.py)
+          xcodebuild -project apps/ios/LanguageLearning.xcodeproj -scheme LanguageLearning -destination "$destination" -derivedDataPath /tmp/language-learning-derived -resultBundlePath /tmp/LanguageLearning.xcresult CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES DEVELOPMENT_TEAM='' test
+      - name: Print native test result summary
+        if: always()
+        run: |
+          if [ -d /tmp/LanguageLearning.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path /tmp/LanguageLearning.xcresult
+          fi
+      - name: Stop isolated UI test services
+        if: always()
+        run: bash scripts/ops/stop_ui_backend.sh
+      - name: Upload Xcode evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ios-test-results
+          path: /tmp/LanguageLearning.xcresult
+  admin:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.15.0'
+      - run: npm ci && npm test && npm run build
+        working-directory: apps/admin
+  infrastructure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install hash-verified Terraform 1.10.5
+        run: |
+          curl --fail --location --retry 3 https://releases.hashicorp.com/terraform/1.10.5/terraform_1.10.5_linux_amd64.zip -o /tmp/terraform.zip
+          echo "0566a24f5332098b15716ebc394be503f4094acba5ba529bf5eb0698ed5e2a90  /tmp/terraform.zip" | sha256sum --check
+          unzip -q /tmp/terraform.zip -d /tmp/terraform-bin
+          echo /tmp/terraform-bin >> "$GITHUB_PATH"
+      - name: Formatting and offline-backend validation
+        run: |
+          terraform fmt -check -recursive infra
+          terraform -chdir=infra/terraform init -backend=false -lockfile=readonly
+          terraform -chdir=infra/terraform validate
+          terraform -chdir=infra/bootstrap init -backend=false -lockfile=readonly
+          terraform -chdir=infra/bootstrap validate
+      - name: Mock-provider private infrastructure assertions
+        run: terraform -chdir=infra/terraform test
+  ci-gate:
+    if: always()
+    needs: [python, ios, admin, infrastructure]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every applicable job
+        env:
+          RESULTS: ${{ join(needs.*.result, ',') }}
+        run: test "$RESULTS" = 'success,success,success,success'
