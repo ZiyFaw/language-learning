@@ -139,7 +139,7 @@ import XCTest
         let poll=app.buttons["Check assessment"];try require(poll.waitForExistence(timeout:10))
         for _ in 0..<15 {
             if app.staticTexts["Content and reasoning"].exists { break }
-            if poll.isHittable { poll.tap() }
+            if poll.exists { try tapPracticeControl(poll) }
             try await Task.sleep(for:.seconds(1))
         }
         try require(app.staticTexts["Content and reasoning"].exists)
@@ -240,14 +240,63 @@ import XCTest
         for _ in 0..<12 where !element.isHittable { if up { app.swipeUp() } else { app.swipeDown() } }
         try require(element.isHittable);element.tap()
     }
+
+    func tapPracticeControl(
+        _ element: XCUIElement,
+        above footer: XCUIElement? = nil,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) throws {
+        let navigationBar = app.navigationBars.firstMatch
+        let tabBar = app.tabBars.firstMatch
+        for _ in 0..<12 {
+            let top = navigationBar.exists ? navigationBar.frame.maxY : app.frame.minY
+            let bottom = tabBar.exists ? tabBar.frame.minY : app.frame.maxY
+            let lowerEdge: CGFloat
+            if let footer, footer.exists {
+                lowerEdge = min(bottom, footer.frame.minY)
+            } else {
+                lowerEdge = bottom
+            }
+            var scrollUp = true
+            if element.exists {
+                let center = element.frame.midY
+                // A hittable row can still have its tap point under a fixed action.
+                if element.isEnabled && element.isHittable && center > top + 12 && center < lowerEdge - 12 {
+                    element.tap()
+                    return
+                }
+                scrollUp = center >= top + 12
+            }
+            // Small drags also bring lazily loaded Form rows into the hierarchy.
+            let upper = app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.35))
+            let lower = app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.61))
+            let start = scrollUp ? lower : upper
+            let end = scrollUp ? upper : lower
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        try require(false, "Practice control could not be reached: \(element)", file: file, line: line)
+    }
+
     func finishReceptive(listening:Bool) async throws {
         for item in 0..<3 {
+            let position = app.staticTexts["item-position"]
+            let nextItem = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", "Item \(item + 1) of 3"),
+                object: position
+            )
+            try require(await XCTWaiter.fulfillment(of: [nextItem], timeout: 15) == .completed)
             if listening {
                 try tapVisible(app.buttons["Play audio"],up:false)
                 try require(app.buttons["answer-0-0"].waitForExistence(timeout:15))
             }
-            for question in 0..<3 { try tapVisible(app.buttons["answer-\(question)-0"]) }
-            try tapVisible(app.buttons["Submit answers"])
+            let submit = app.buttons["Submit answers"]
+            for question in 0..<3 {
+                let answer = app.buttons["answer-\(question)-0"]
+                try tapPracticeControl(answer, above: submit)
+                try require(answer.isSelected, "Answer \(question + 1) must be selected before submission")
+            }
+            try tapVisible(submit)
             let next=app.buttons[item<2 ? "Next item" : "Complete module"]
             try tapVisible(next)
             if item==2 {
@@ -280,7 +329,7 @@ import XCTest
         for _ in 0..<20 {
             if app.staticTexts["Content and reasoning"].exists { break }
             let poll=app.buttons["Check assessment"]
-            if poll.waitForExistence(timeout:2) { try tapVisible(poll) }
+            if poll.waitForExistence(timeout:2) { try tapPracticeControl(poll) }
             try await Task.sleep(for:.seconds(1))
         }
         try require(app.staticTexts["Content and reasoning"].exists)
@@ -306,7 +355,7 @@ import XCTest
         try require(app.staticTexts["starter-reading-passage"].waitForExistence(timeout:10))
         try require(app.staticTexts.matching(identifier:"starter-question").count==1)
         try tapVisible(app.buttons["starter-answer-0"])
-        try tapVisible(app.buttons["starter-check-answer"])
+        try tapPracticeControl(app.buttons["starter-check-answer"])
         try require(app.staticTexts["starter-answer-result"].waitForExistence(timeout:10))
         XCTAssertEqual(app.staticTexts["starter-answer-result"].label,"Correct")
         app.navigationBars.buttons.firstMatch.tap()
@@ -340,7 +389,7 @@ import XCTest
         let played=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS 'Replay listening audio'"),object:play)
         try require(await XCTWaiter.fulfillment(of:[played],timeout:15) == .completed,"Starter MP3 must download and start playing")
         try tapVisible(app.buttons["starter-answer-0"])
-        try tapVisible(app.buttons["starter-check-answer"])
+        try tapPracticeControl(app.buttons["starter-check-answer"])
         try require(app.staticTexts["starter-answer-result"].waitForExistence(timeout:10))
         XCTAssertEqual(app.staticTexts["starter-answer-result"].label,"Correct")
         let after=try await api("GET","/v1/progress") as! [String:Any]
