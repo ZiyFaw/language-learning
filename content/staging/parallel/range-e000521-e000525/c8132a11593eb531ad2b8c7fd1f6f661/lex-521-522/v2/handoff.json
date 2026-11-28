@@ -1,0 +1,206 @@
+{
+  "job_id": "P521-c8132a-REPAIR-LEX-521-522-1",
+  "batch_id": "P521-c8132a-LEX-521-522",
+  "worker_identity": "c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522",
+  "status": "focused_repair_complete_exact_output_recheck_pending",
+  "owned_directory": "staging/parallel/range-e000521-e000525/c8132a11593eb531ad2b8c7fd1f6f661/lex-521-522/v2",
+  "entry_ids": [
+    "e000521",
+    "e000522"
+  ],
+  "output_hashes": {
+    "lexicon.jsonl": "758ff769fd66360e18b29165a7a9553afe107908cb930ae7fb58356aa1c3e8b2",
+    "senses.jsonl": "195345c29e48b352136112a32e5e8933430e3c42b874dd671a19ae5339ec4593",
+    "patterns.jsonl": "6e836a83065dee870ea13a684a7fa8460af3a8cf7601ae7482bc6dba35b1e92e",
+    "pronunciations.jsonl": "ecece49e55d624317eadbc8aab15d9d6bb7cdef583c04f413889d534e4af3f74",
+    "freeze-proposal.json": "6ce37e2f98296427237e34b754735acc5901f8e523d9919ea84c37d1f7f6b20c",
+    "evidence-checks.json": "5bda07134b4712ab55a00f24e83991d2293370c6bb854f3f4ec4be33d831e0bf",
+    "revision-history.json": "d925044aad77b62fca1b3a5ababc377882644da081cfb836374cb0ec91ceaf12"
+  },
+  "hash_note": "The seven payload/revision files are hashed here. The handoff digest is reported separately to avoid self-reference.",
+  "record_counts": {
+    "lexicon.jsonl": 2,
+    "senses.jsonl": 6,
+    "patterns.jsonl": 10,
+    "pronunciations.jsonl": 2
+  },
+  "used_ids_by_entry": {
+    "e000521": {
+      "sense_ids": [
+        "s000685",
+        "s000686",
+        "s000687"
+      ],
+      "pattern_ids": [
+        "p001361",
+        "p001362",
+        "p001363"
+      ],
+      "pronunciation_ids": [
+        "pr000347"
+      ]
+    },
+    "e000522": {
+      "sense_ids": [
+        "s000705",
+        "s000706",
+        "s000707"
+      ],
+      "pattern_ids": [
+        "p001401",
+        "p001402",
+        "p001403",
+        "p001404",
+        "p001405",
+        "p001406",
+        "p001407"
+      ],
+      "pronunciation_ids": [
+        "pr000357"
+      ]
+    }
+  },
+  "retired_ids": [
+    {
+      "id": "s000708",
+      "entry_id": "e000522",
+      "status": "retired_before_freeze",
+      "mapped_to": "s000706",
+      "reuse_prohibited": true
+    }
+  ],
+  "new_ids": [],
+  "unused_ids_policy": "Unused IDs remain reserved. Retired s000708 is never reusable. No new ID allocated.",
+  "selected_inventory_sense_ids": [
+    "s000685",
+    "s000686",
+    "s000705",
+    "s000706",
+    "s000707"
+  ],
+  "proposed_authoring_sense_ids": [
+    "s000685",
+    "s000686",
+    "s000705",
+    "s000706",
+    "s000707"
+  ],
+  "unselected_for_authoring": [
+    {
+      "sense_id": "s000687",
+      "reason": "Essential non-geographical origin-extension candidate needs pinned evidence; not established as a distinct meaning."
+    }
+  ],
+  "retained_construction_obligations": {
+    "s000706": [
+      "p001403",
+      "p001406",
+      "p001407"
+    ],
+    "s000686": [
+      "p001363"
+    ]
+  },
+  "findings": [
+    "All seven exact pinned gloss fields retain explicit dispositions; English alternatives do not automatically define senses.",
+    "Both source-supported 来自 meanings, origin within the directly evidenced geographical scope and the email-header label, are selected for taught objectives. No rarity disposition is inferred.",
+    "The essential non-geographical source/origin extension remains blocked for direct pinned evidence. The default editorial expectation is to broaden s000685, not assert an independent sense from the evidence gap.",
+    "经过 now has three semantic groups: spatial passage s000705, undergoing/process-time s000706, and event-course noun s000707. Process framing and elapsed duration remain distinct taught construction obligations under s000706.",
+    "The change in main-predicate versus preposition/coverb function is represented in patterns p001403/p001406/p001407. The full-construction after interpretation is not a new retrieved gloss or fourth meaning.",
+    "Classifier 个 metadata is preserved. Citation readings, contextual pronunciation, alternate-form adjudication and unresolved proficiency frameworks retain their stated boundaries."
+  ],
+  "unresolved_issues": [
+    {
+      "id": "LEX521-ORIGIN-EVIDENCE",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000521",
+        "s000685",
+        "s000687"
+      ],
+      "evidence": "cedict-20261103 line 7723 directly supports place-origin but supplies no non-geographical attestation; the parenthesized place is not a prohibition. Pinned review R521-ORIGIN-INVENTORY retains this essential extension gap.",
+      "next_action": "Coordinator supplies minimal pinned non-geographical source evidence through the authorized central process. Then broaden s000685 as one origin/source meaning and merge the unresolved candidate lineage unless evidence establishes a genuine semantic distinction. Keep the full entry inventory unfinalized."
+    },
+    {
+      "id": "LEX521522-EDITORIAL-REVIEW",
+      "severity": "blocking",
+      "affected_ids": [
+        "e000521",
+        "e000522",
+        "s000685",
+        "s000686",
+        "s000687",
+        "s000705",
+        "s000706",
+        "s000707",
+        "p001361",
+        "p001362",
+        "p001363",
+        "p001401",
+        "p001402",
+        "p001403",
+        "p001404",
+        "p001405",
+        "p001406",
+        "p001407"
+      ],
+      "evidence": "The original hash-bound review requested email-label selection and merging constructional framing. This v2 proposal implements those repairs; exact revised bytes have not yet received the focused recheck.",
+      "next_action": "Fresh reviewer rechecks these exact v2 hashes, taught email label, merged s000706, both retained process/time patterns, retirement lineage and unchanged source boundaries before coordinator freeze."
+    },
+    {
+      "id": "LEX521522-CONTEXTUAL-PRONUNCIATION",
+      "severity": "major",
+      "affected_ids": [
+        "pr000347",
+        "pr000357"
+      ],
+      "evidence": "Source rows 7723 and 86199 supply lai2 zi4 and jing1 guo4 citation readings only.",
+      "next_action": "Keep contextual pronunciation unresolved and obtain reviewed contextual/audio evidence in the later audio workflow; citation-only lexical proposals may still be reviewed."
+    },
+    {
+      "id": "LEX522-CLASSIFIER",
+      "severity": "minor",
+      "affected_ids": [
+        "s000707"
+      ],
+      "evidence": "cedict-20261103 line 86199 classifier annotation CL:個|个[ge4].",
+      "next_action": "Preserve classifier metadata and review noun quantification before authoring a classifier construction; no such construction is selected now."
+    }
+  ],
+  "repair_finding_dispositions": [
+    {
+      "finding_id": "R521-EMAIL-DEFERRAL",
+      "status": "implemented_pending_exact_output_recheck",
+      "changes": "s000686 and p001363 included in taught/authoring coverage; unsupported deferral removed without a prevalence claim."
+    },
+    {
+      "finding_id": "R522-CONSTRUCTION-AS-SENSE",
+      "status": "implemented_pending_exact_output_recheck",
+      "changes": "Merged constructional framing into expanded s000706; relinked p001406/p001407; removed s000708 from all active mappings and permanently retired it before freeze."
+    },
+    {
+      "finding_id": "R521-ORIGIN-INVENTORY",
+      "status": "essential_evidence_block_retained_scope_clarified",
+      "changes": "Geographical teaching scope is an evidence boundary, not a lexical ban. Non-geographical source use is an unresolved extension of origin, not proof of a second origin meaning."
+    },
+    {
+      "finding_id": "COORDINATOR-CONTEXTUAL-STARTING-STATUS",
+      "status": "implemented_pending_exact_output_recheck",
+      "changes": "Set contextual_pronunciation.status to unresolved in both pr000347 and pr000357. This is a nonsemantic starting-status correction; source citation forms are unchanged. No contextual/audio work performed."
+    }
+  ],
+  "checks_performed": [
+    "All 15 envelope pins and the review hash match.",
+    "Both exact decompressed source-row hashes match.",
+    "All seven source gloss fields retain explicit dispositions.",
+    "Every active ID remains in its exact per-entry reservation; no new IDs allocated.",
+    "Sense/pattern backlinks, pronunciation links and alternate-form mappings checked.",
+    "Changed rows increment revision; unchanged rows preserve their revision.",
+    "Retired s000708 is excluded from active records and mappings; p001406/p001407 remain present under s000706.",
+    "Original files and input envelopes are unchanged.",
+    "Complete current JSONL and JSON outputs parse and match manifest hashes.",
+    "Both contextual pronunciation starting statuses are explicitly unresolved; citation readings unchanged."
+  ],
+  "approval_state": "Original review requested changes; these author repairs await a fresh exact-output recheck. No approval claimed.",
+  "next_action": "Fresh hash-bound v2 recheck; central minimal evidence amendment for the 来自 general-origin extension; then coordinator adjudication. No lesson authoring in this repair."
+}
