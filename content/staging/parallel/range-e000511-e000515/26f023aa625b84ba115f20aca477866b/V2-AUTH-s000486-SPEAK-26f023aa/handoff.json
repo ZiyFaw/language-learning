@@ -1,0 +1,110 @@
+{
+  "job_id": "V2-AUTH-s000486-SPEAK-26f023aa",
+  "worker_identity": "v2-auth-s000486-speak-26f023aa-gpt-6.1-sol",
+  "author_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "assignment_sha256": "1ed3ccef17b5a62ed9cf4b91dad45df6f3073f8a078749f9fed9742e9a1aeacd",
+  "target_release_commit": "ab5620589f0480211f6684fb8f068981c5f4a1d6",
+  "input_pin_checks": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/frozen/v2-s000486.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/objectives/family-s000486.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/inputs.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-SPEAK-26f023aa/development-examples.json": true,
+    "schemas/contract.md": true,
+    "schemas/asset.schema.json": true,
+    "production/author-policy-0.4.md": true,
+    "manifests/foundation.json": true,
+    "manifests/sources.json": true,
+    "tools/validate.py": true,
+    "production/components/receptive-directions-v1.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/family-designs-remaining-v2.json": true,
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json": true
+  },
+  "produced_ids": [
+    "a-000511-speaking-004",
+    "a-000511-speaking-005",
+    "a-000511-speaking-006"
+  ],
+  "scenario_summaries": [
+    {
+      "asset_id": "a-000511-speaking-004",
+      "family_id": "f-000511-speaking-004",
+      "summary": "Oral family-history interview: work-and-meal question, non-disclosing relationship question, and house-move/childcare focus; no exhibition or public display.",
+      "family_plan_departure": false
+    },
+    {
+      "asset_id": "a-000511-speaking-005",
+      "family_id": "f-000511-speaking-005",
+      "summary": "Present-day advice to a friend: storing former-partner correspondence, consent before sharing a cousin’s letters in a group chat, and returning deliberately borrowed family letters after homework; no accidental delivery or exhibition.",
+      "family_plan_departure": false
+    },
+    {
+      "asset_id": "a-000511-speaking-006",
+      "family_id": "f-000511-speaking-006",
+      "summary": "Three-part community talk: cooking-tip correspondence as an opening example, anniversary affection in the middle, and a rereadable medium for an older relative in the ending; no outage, literary-club comparison, or display.",
+      "family_plan_departure": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "assignment and all 14 input pins plus release HEAD",
+      "result": "passed; exact SHA256 values verified against envelope; HEAD ab5620589f0480211f6684fb8f068981c5f4a1d6"
+    },
+    {
+      "name": "allocated quantity and IDs/families",
+      "result": "passed; exactly 3 records using only allocated IDs and families"
+    },
+    {
+      "name": "authored semantic schema",
+      "result": "passed using Draft202012Validator after omitting only coordinator-owned root required fields tokens/supporting_entry_ids/glossed_exceptions/difficulty; no global validator or annotator executed"
+    },
+    {
+      "name": "productive payload and bilingual structure",
+      "result": "passed; 3 bilingual opportunities per brief, bilingual scenario/roles/goal/opening, Chinese-only acceptable_patterns, Chinese mistake/correction strings, hidden models and application-owned counts/termination"
+    },
+    {
+      "name": "contextual local support coverage",
+      "result": "passed local editorial longest-form coverage audit across actual Chinese learner fields/models/corrections; this does not establish canonical segmentation or contextual review acceptance"
+    },
+    {
+      "name": "frozen lexical boundary",
+      "result": "passed local textual check: every Chinese learner-field 书 belongs to 书信 or 情书; only s000486/p000964 attributed"
+    },
+    {
+      "name": "exact occurrence proposals",
+      "result": "passed; field paths exist, occurrences exist, pieces rejoin surfaces. Instructions 的话 → 的+话 and 再说明 → 再+说明 only; no sequential 再说 occurs. All actual whole-word 书信/情书 occurrences proposed intact with no invented IDs."
+    },
+    {
+      "name": "status and exclusions",
+      "result": "passed; review/mechanical/human pending; no global annotation/validator/audio/publication/self-review performed"
+    }
+  ],
+  "output_sha256": {
+    "assets.jsonl": "f3cfb18d5f24602b8334ad3d8e0ec868624c41c6772ee6204aa51a1c52f0761f"
+  },
+  "support_assessment_caveats": [
+    "Whole-word contextual English glosses for 书信 and 情书 provide instruction only. They do not supply a full desired response, and recalling/copying a gloss or word is never independent performance. A self-composed appropriate contextual decision and reason are required.",
+    "All models, mistakes and corrections are hidden until after the initial attempt. Immediate corrections, repetitions, word-only responses and incidental occurrences receive no independent credit; application owns counts and termination.",
+    "No token entry_id is assigned to whole-word forms 书信 or 情书 because no canonical whole-word IDs exist. Coordinator must preserve their lexical identity with null IDs and contextual support as appropriate, without false splitting or assigning the entire form to e000511. Asset-level s000486/p000964 attribution concerns the bounded established-word objective only.",
+    "Existing speaking text may be empty. Chinese learner fields, Chinese models and mistake/correction strings all require coordinator field annotation. Do not mistake an absence of a standalone canonical target token for a license to falsify lexical identity.",
+    "Receptive whole-word annotation/target-dependence gating does not automatically block productive word choice. No demonstrated productive semantic impossibility is asserted. G2 annotation and G5 independent elicitation remain unaccepted until actual integration/review.",
+    "Source evidence is lexical only; no contextual speech/audio, isolated morpheme mastery, broad compound productivity, HSK level, human or publication approval is claimed."
+  ],
+  "unresolved_issues": [
+    {
+      "id": "S486-SPEAK-G2-INTEGRATION",
+      "severity": "minor",
+      "affected_ids": [
+        "a-000511-speaking-004",
+        "a-000511-speaking-005",
+        "a-000511-speaking-006"
+      ],
+      "evidence": "Actual payload Chinese fields contain whole lexical 书信/情书. They have no canonical whole-word IDs; empty canonical speaking text is allowed. annotation_overrides proposes intact occurrences; payload.author_support_glosses provides instructional whole-word English support.",
+      "next_action": "Coordinator must verify the existing field annotation/support representation preserves whole words with null IDs and truthful asset-level s000486/p000964 attribution. If deterministic acceptance requires a target token with entry_id e000511, report that exact validator dependency; do not split or relabel to satisfy it. This is an integration gate pending, not a demonstrated impossibility or approval."
+    }
+  ],
+  "next_action": "Coordinator assembles annotations for actual Chinese fields, preserves whole-word lexical identities, applies only exact occurrence proposals after review, and runs mechanical/global validation plus independent speaking/family review. Do not award coverage before G2/G5/G6 acceptance.",
+  "authored_at_utc": "2026-11-05T06:13:54.053890+00:00",
+  "local_checks_at_utc": "2026-11-05T06:14:50.315389+00:00"
+}

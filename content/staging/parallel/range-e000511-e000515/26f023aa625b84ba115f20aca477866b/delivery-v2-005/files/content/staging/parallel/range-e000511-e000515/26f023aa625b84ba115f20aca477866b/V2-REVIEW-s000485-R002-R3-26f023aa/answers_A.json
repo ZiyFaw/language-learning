@@ -1,0 +1,42 @@
+{
+  "job_id": "V2-REVIEW-s000485-R002-R3-26f023aa",
+  "worker_identity": "v2-review-s000485-r002-r3-26f023aa-sol-high",
+  "blind_input_sha256": "09dfa029b11877c600116f0c85a4cbf753a9fdeee16bebc7463287f72941a0f5",
+  "assets": [
+    {
+      "asset_id": "a-000511-reading-002",
+      "input_revision": 3,
+      "input_content_sha256": "eb9740cdee7dd117736eb8944c93990d15f6b63820eb172070419deccc7dbdcd",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "邻居送来的书都放在这里 directly identifies the objects brought by the neighbors as 书 (books). 做饭的 and 养花的 subsequently describe subjects of those books; neither food nor flowers is said to have been brought. C is the unique best answer."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "The narrator explicitly says 做饭的放左边，养花的放右边: the cooking-related books go on the left, while the flower-growing books go on the right. Thus the cooking section is on the left, A; the floor is never mentioned."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "Each side has a little sign, and 新来的人可以按牌子找，不用一本一本地翻 explains its purpose: newcomers can use the signs to locate the desired items instead of looking through them one at a time. This supports A. The passage gives no opening hours or list of neighbors."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "A-bilingual-q1-verb",
+          "severity": "minor",
+          "affected_ids": [
+            "a-000511-reading-002",
+            "q1"
+          ],
+          "evidence": "questions[q1].prompt.en: What did the neighbors donate?; questions[q1].prompt.zh: 邻居送来的是什么？; text: 邻居送来的书都放在这里。",
+          "explanation": "Donate adds a gift/ownership-transfer implication that 送来 by itself does not require; the Chinese says the neighbors brought or sent the books. A community circulation shelf makes donation plausible, and this difference does not change the unique answer.",
+          "next_action": "For closer bilingual equivalence, consider What did the neighbors bring? without changing the Chinese prompt or answer options."
+        }
+      ]
+    }
+  ]
+}

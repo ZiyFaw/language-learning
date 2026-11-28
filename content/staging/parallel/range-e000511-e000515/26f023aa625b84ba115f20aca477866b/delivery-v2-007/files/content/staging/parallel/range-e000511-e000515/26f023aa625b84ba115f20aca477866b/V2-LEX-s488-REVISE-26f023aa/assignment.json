@@ -1,0 +1,167 @@
+{
+  "job_id": "V2-LEX-s488-REVISE-26f023aa",
+  "batch_id": "V2-LEX-s488-REVISE-26f023aa",
+  "role": "lexical_semantic_scope_revision",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "input_hashes": {
+    "manifests/sources.json": "9f2fac1468a5d90b71d14c9b6cf8ab7192ace0e9262ba79a5d04735b3b28144d",
+    "schemas/asset.schema.json": "43bed35f97ff3f933a11c9e0c6978d5f8daf4976e83818ce941dbf3f52455368",
+    "schemas/contract.md": "906bc83282318059f7c739d7922667c357373ac7f6b0271cb8659364af58fcdf",
+    "manifests/foundation.json": "6b9e53cadfee145e45b4bc84a60035ce6287d97397a312fc0083bb48bfec86b2",
+    "tools/validate.py": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+    "research/normalization.md": "a2e0396a92ca8aa7175312e68c055a01b8e04347645d56900c3c5d89658e57b1",
+    "research/lexical/snapshots/cedict-20261103.txt.gz": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+    "production/parallel/frozen/range-e000511-e000515.json": "92d29a1f2b4d4f8744f2ce18cad48fbecb9ec9fabb2f9c5e80cecf3924a33e77",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/inputs.json": "926880bb4dc18a0d2000c7c638e3fdddc5d5445f6f918f08a09a4d6ae34e9f1b",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/development-examples.json": "e329879c8c653ab87cce02cad1ed7d9411882507bb3f70c72ed80d055e4021fe",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/source-excerpts.json": "28c62cf6d69769b18ea5eb368d3b3d35049e3bdce374dc2cebcc12756f621fe3",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/inputs.json": "65cb81cd29ab9a566df2d5e0d6ae7776f3aa93328029ecc36b73ec16ac4bb7d8",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-LEX-511-512-26f023aa/review.json": "71d99f4872ca2b88ab665b188e63cf63dedf97cf5b246c4c5ac3539ac3bab260",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-511-26f023aa/adjudication.json": "57179118ba594426d8a624530c37b209a0a2578d672cd5b816425b39790b0d0c",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/assignment.json": "e39509ac2ad7f07df2e0026001d5ae71a1550c20607c00cf5d679a50b9b0a6fd",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/lexicon.jsonl": "f8332262575aff23085a060f76c7b8c959f266eb33c967817562cee084b8ee0e",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/pronunciations.jsonl": "a941716b1ccc0de001cb1ead08dcf5a5f8f9246e7090f125f8e430f7ba162251",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/senses.jsonl": "2bd7157b8b667fe40bc2dd96b1715a2a10513db8cd9166a4a727a61fb416b2a6",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl": "22548a4b25e5efd835a4968823b472d9688530def27413f815c8089cda7cabcf",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/evidence-checks.json": "1db9d5ad61bb594986fe6536dab0885fe576b7f32cc95a1b5db55c22f7e7cdd7",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/freeze-proposal.json": "de291324abd11d6feb5b27f45dc10e21191dca1a8ac28a803417b8f98913c4fd",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/handoff.json": "99467de65ab2006a6afad1dd14cf9c7e1ab6f6b82dfa89e1a8fbe8b08f2d1f8a",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/inputs.json": "d1d0d631de579c4936e9ce2c0eac258117b930a4c138c0e8c7b1dd35de2e8655",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/assignment.json": "a79102e7ea9794f02f875006c8f18ee2b3f0438bfb20c389619cc9862ea67abc",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/proposal.json": "2dfa1513c7c99b909b1859bbbbf776cca4feabfa5e2da11980f06ed03b8ab8c5",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/evidence-checks.json": "b11b3d47ce93b3ef02c6db6f2d22f8040cc4b988d2753d5b51dbd324778438b4",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/handoff.json": "962fce5d7e39b7b1fd0ed1c2982f627caffb4081ff0d7d4d1583b371b953b02b"
+  },
+  "entry_ids": [
+    "e000511"
+  ],
+  "sense_ids": [
+    "s000485",
+    "s000486",
+    "s000487",
+    "s000488",
+    "s000489"
+  ],
+  "pattern_ids": [
+    "p000961",
+    "p000962",
+    "p000963",
+    "p000964",
+    "p000965",
+    "p000966",
+    "p000967"
+  ],
+  "pronunciation_ids": [
+    "pr000247",
+    "pr000248"
+  ],
+  "allocated_asset_ids": [],
+  "required_outputs": {
+    "lexicon.jsonl": 1,
+    "senses.jsonl": 5,
+    "patterns.jsonl": 7,
+    "pronunciations.jsonl": 2,
+    "freeze-proposal.json": 1,
+    "evidence-checks.json": 1,
+    "handoff.json": 1
+  },
+  "lexical_packet": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/inputs.json",
+  "evidence_excerpts": [
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 6354,
+      "line_text": "代書 代书 [dai4 shu1] /to write on sb's behalf/a scrivener (who writes legal documents or letters for others)/",
+      "line_sha256_utf8_without_newline": "68189ea10f3aed571deca18ed484e55cf74ae7b4291eb5f790b520d402bce6cf"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 44486,
+      "line_text": "手書 手书 [shou3 shu1] /to write personally/personal letter/",
+      "line_sha256_utf8_without_newline": "382e48c087e02a6eda978808c2b03018b66f34595c1293a83b4610a9968fe6a7"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54509,
+      "line_text": "書 书 [Shu1] /abbr. for 書經|书经[Shu1 jing1]/",
+      "line_sha256_utf8_without_newline": "fac5e322d3bcd24436877e7f86d1553196ce3f325d430647b9cf36728df38e1e"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54510,
+      "line_text": "書 书 [shu1] /book/letter/document/CL:本[ben3],冊|册[ce4],部[bu4]/to write/",
+      "line_sha256_utf8_without_newline": "dffa6e8e0803c40356c13770836123fa19eaf3ff92e25b5f973befb70ef466a2"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 54528,
+      "line_text": "書寫 书写 [shu1 xie3] /to write/",
+      "line_sha256_utf8_without_newline": "3dd2abb49f4b8ec23bb7d749abe1ea99c5d68378d4aa34df3633d300b7d38931"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75814,
+      "line_text": "疾 疾 [ji2] /(bound form) disease; ailment/(bound form) swift/(literary) to hate; to abhor/",
+      "line_sha256_utf8_without_newline": "c9137cc3344100673e1f573f6676eb8fe2b5aa88445de136a436bd9ef617acc7"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 75817,
+      "line_text": "疾書 疾书 [ji2 shu1] /to scribble rapidly/",
+      "line_sha256_utf8_without_newline": "a78712b522c0337ebc8cd16b39c4591a522ab40b5dc3ca7ecd6b9ac9b5f53eda"
+    },
+    {
+      "source_id": "cedict-20261103",
+      "artifact_sha256": "2ec9a065cee371c2ee6a75adda056deef979ee336a7ae45b3d25f2ef2e6d427f",
+      "line_number_1_based": 77959,
+      "line_text": "直書 直书 [zhi2 shu1] /to record faithfully/",
+      "line_sha256_utf8_without_newline": "23ac0936d79cb425feb16c481e1083aa1ca5a2d571e5853c04e24ed1084034a1"
+    }
+  ],
+  "allowed_vocabulary_reference": "manifests/foundation.json; do not infer learner knowledge or use historical scaffold cache as lexical authority",
+  "grammar_prerequisites": [
+    "g-svo"
+  ],
+  "scaffold_rules": "No implicit mastery; explicit support glosses and unresolved grammar declarations. No HSK inference. Citation readings distinguished from contextual speech.",
+  "development_examples": [
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/LEX-511-512-26f023aa/patterns.jsonl"
+  ],
+  "owned_paths": [
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/"
+  ],
+  "validation_commands": [
+    "python -m json.tool staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/handoff.json"
+  ],
+  "explicit_exclusions": [
+    "No canonical registry/schema/source/coverage edits",
+    "No audio, paid APIs, publication, merges, application edits, or remote writes",
+    "No additional agents",
+    "No fabricated human or model approvals",
+    "Do not read held-out evaluation material",
+    "Do not overwrite input envelope/inputs.json"
+  ],
+  "handoff_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-REVISE-26f023aa/handoff.json",
+  "unresolved_issue_format": {
+    "id": "job-local ID",
+    "severity": "blocking|major|minor",
+    "affected_ids": [],
+    "evidence": "exact reference",
+    "next_action": "specific action"
+  },
+  "task": "Continue your s488 lexical proposal as one bounded semantic scope revision for the book entry. The delivery freeze requires a sense and its selected patterns to be jointly reviewed as exact output rows; a new p967 file alone cannot support authoring. Create a coherent new e511-only candidate with original lexicon row, all five original book senses, all six original book patterns plus your proposed p967, and both original pronunciations. Preserve every original input byte, and copy every unchanged record exactly into newownedoutputs. Only s488 becomes revision2: associate p966+p967, add precisely relevant pinned evidence/qualified scope notes if needed, while preserving common书写 and its existing definition and important-pattern coverage. p966 remains byte-equivalent tooriginal; p967 is exactlyyour original proposed row atrevision1 unless a new substantive issue is documented. Do not modify any earlier current accepted book/letter/document objective row. Record old/new s488 hashes, actual originating authors and original-review ancestry in freeze-proposal/handoff; originalsemantic authorship must not be erased by copying. Use all exact originalreview outputpins nowexplicitlyincluded. Treat 疾书 formal/literary/register syntax as qualifiededitorial; no frequencyHSKclaim, freebare书, quota/sense reduction or broad objectproductivity. Independentreviewmustapprove all changed associations and scope beforefreeze. No lessonassets orshared/canonical/source changes, no newIDs beyond alreadyproposedreservedp967, no otherworkers/audio/publication/selfapproval. Output exactly the seven declared files innewjob. Deterministic copying/hashverification isappropriate; use semantic judgment only for coherent s488 scope/evidence.",
+  "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+  "state": "lexical_pending"
+}

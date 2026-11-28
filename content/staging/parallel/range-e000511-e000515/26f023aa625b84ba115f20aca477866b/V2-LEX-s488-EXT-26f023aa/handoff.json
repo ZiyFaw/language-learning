@@ -1,0 +1,66 @@
+{
+  "job_id": "V2-LEX-s488-EXT-26f023aa",
+  "worker_identity": "26f023aa-v2-lex-s488-extension-sol-high",
+  "dataset_version": "zh-Hans-en-3000-0.1.0",
+  "source_manifest_version": "sources-0.1.0",
+  "schema_version": "0.1.0",
+  "prompt_version": "production-envelope-0.2.0",
+  "validator_version": "53e7e5b6d14839510268e970e014d0f1e67edc0c0e86f44bc845ee3513a9079f",
+  "assignment_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/assignment.json",
+  "assignment_sha256": "a79102e7ea9794f02f875006c8f18ee2b3f0438bfb20c389619cc9862ea67abc",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "model_route_provenance": {
+    "accepted_requested_route": "gpt-6.1-sol/high",
+    "actual_backend_telemetry_independently_exposed": false,
+    "claim_limit": "Records the assigned route and actual worker assignment; no independently verified hidden backend telemetry is claimed."
+  },
+  "status": "research_complete_pending_independent_lexical_review",
+  "produced_ids": [
+    "p000967"
+  ],
+  "produced_assets": [],
+  "output_sha256s": {
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl": "c8289ff7c431b6621bb3efa2ef56b3e7230e54ad2c1123737eb0d1c216422f83",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/proposal.json": "2dfa1513c7c99b909b1859bbbbf776cca4feabfa5e2da11980f06ed03b8ab8c5",
+    "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/evidence-checks.json": "b11b3d47ce93b3ef02c6db6f2d22f8040cc4b988d2753d5b51dbd324778438b4"
+  },
+  "checks_run": [
+    "Verified assignment SHA256 against parent-supplied pin.",
+    "Verified every assignment input hash, all eight exact gzip excerpts and line hashes.",
+    "Checked one p967 row against original pattern field contract, allocation, entry/sense links and selected source.",
+    "Rechecked all input hashes after authoring; original core and historical pinned bytes unchanged.",
+    "Parsed all JSON/JSONL outputs locally; required python -m json.tool handoff command is the final local check."
+  ],
+  "validation_results": {
+    "assignment_input_pins": 20,
+    "matching_pins": 20,
+    "exact_pinned_source_rows": 8,
+    "patterns_jsonl_rows": 1,
+    "required_output_files": 4,
+    "all_json_parse": true,
+    "independent_semantic_review": "pending",
+    "canonical_validator": "not_run; no assembled assets"
+  },
+  "coverage": {
+    "assets_authored": 0,
+    "assets_accepted": 0,
+    "canonical_coverage": 0,
+    "s000488_initial_required": 13,
+    "core_p000966_still_required": true,
+    "no_new_sense_or_additional_quota": true
+  },
+  "unresolved_issues": [
+    {
+      "id": "S488EXT-INDEPENDENT-LEXICAL-REVIEW",
+      "severity": "blocking",
+      "affected_ids": [
+        "p000967"
+      ],
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/patterns.jsonl; staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-LEX-s488-EXT-26f023aa/proposal.json",
+      "next_action": "Obtain a distinct-worker lexical report binding exact output hashes before any supplemental freeze or author objective."
+    }
+  ],
+  "next_action": "Commission independent lexical review of p000967, proposal and evidence-checks using actual author assignment provenance and exact output hashes. Only after approval may coordinator supplement the immutable freeze/objective plan while preserving s488 core p966 and quotas. Then actual assets require G1–G6; this handoff grants no authoring, asset or publication approval.",
+  "completed_at_utc": "2026-11-05T07:19:10.146772+00:00"
+}

@@ -1,0 +1,111 @@
+{
+  "job_id": "V2-REVIEW-s000487-REC-R2-26f023aa",
+  "worker_identity": "v2-review-s000487-rec-r2-26f023aa-sol-high",
+  "blind_input_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REVIEW-s000487-REC-R2-26f023aa/inputs.json",
+  "blind_input_sha256": "4a30feb4a2f0ab7378fa3b7ae0d56a9016df0b8f78e722dc8dc6c668735d3983",
+  "key_free_support_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-COORDINATOR-26f023aa/blind-support-V2-REVIEW-s000487-REC-R2-26f023aa.json",
+  "key_free_support_sha256": "4d273cc1eb8fd2f2baf99b70180fcaf9b842994e69c2c7e272ec17824360262f",
+  "phase": "A_blind_solve",
+  "input_scope": "Read assignment.json, its key-free inputs.json, and only the exact key-free support file authorized in product_policy. No source assets, answer keys, lexical packet, author raws, repair reports, sibling review results or other pinned input files were opened. All actual non-target supports in the permitted support file were retained while solving.",
+  "assets": [
+    {
+      "asset_id": "a-000511-listening-007",
+      "input_revision": 2,
+      "input_content_sha256": "46695c685948c696387497a46cbea812b0f74eb65f81c0307f33b7f6878c432c",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "The organizer explicitly asks for 申请书. With 申请 supported only as apply/request permission, the established word identifies a written application, so formal written text is the best choice. Neither an oral request nor an audio recording meets that stated requirement. Keeping the supplied support for 申请 while withholding the document-bearing contribution of 书 leaves the medium undecided; the remaining time, location and companion details do not identify a medium."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "明天下午三点 explicitly gives three tomorrow afternoon. 上午我不在 reinforces the exclusion of a morning visit."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "The visitor says 我和姐姐一起去, explicitly planning to go together with an older sister."
+        }
+      ],
+      "concerns": []
+    },
+    {
+      "asset_id": "a-000511-listening-009",
+      "input_revision": 2,
+      "input_content_sha256": "1f9dc8111f33c7081eacec30272e2621a1ae36bd12cc7d16329ce79843c2620d",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "The learners ask when they will collect 证书 after finishing their course. A certificate is a written document confirming completion, making C the unique best answer. The supplied non-target support for 证 is proof/confirmation without a medium; retaining that support and removing the document-bearing contribution of 书 does not distinguish audio, video or written evidence. Course completion and collection alone do not logically fix the medium."
+        },
+        {
+          "question_id": "q2",
+          "answer": "A",
+          "reasoning": "The instructor gives 周五上午十点, ten on Friday morning, followed by the instruction to see the teacher at the service desk."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "The learner says 我妹妹也上完课了 and asks 她能一起去吗, referring to the younger sister."
+        }
+      ],
+      "concerns": []
+    },
+    {
+      "asset_id": "a-000511-reading-007",
+      "input_revision": 2,
+      "input_content_sha256": "7e24063ebc4d569d569992b9fc339957e3e93aa1e208a2bf546f27838fbe897a",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "B",
+          "reasoning": "Xiao Zhou requires 协议书 before handing over the key. This established word denotes a written agreement, so an agreement set out in formal writing is the best answer. The supplied support for 协议 is agreement/pact without a medium; retaining it while withholding the document-bearing contribution of 书 leaves the medium unresolved. Sharing the workshop, payment and the later meeting do not select audio, writing or video."
+        },
+        {
+          "question_id": "q2",
+          "answer": "C",
+          "reasoning": "每人每月付三百元 explicitly states that each person pays three hundred yuan per month."
+        },
+        {
+          "question_id": "q3",
+          "answer": "A",
+          "reasoning": "他们约好周日下午再见面 explicitly sets the next meeting for Sunday afternoon. The following sentence explains why the morning is unavailable."
+        }
+      ],
+      "concerns": [
+        {
+          "id": "phase-a-r007-option-a-recording-medium",
+          "field": "questions[q1].options[A].text.zh",
+          "severity": "minor",
+          "explanation": "录下来的约定 does not by itself uniquely specify audio rather than video. The permitted exact support explicitly glosses 录下来的 as recorded as audio, so it disambiguates this option during the supported blind solve. This does not create a competing correct answer because the target requires writing; inspect contextual naturalness and bilingual fidelity after reveal."
+        }
+      ]
+    },
+    {
+      "asset_id": "a-000511-reading-009",
+      "input_revision": 2,
+      "input_content_sha256": "9d80e72e858fc497437fc08497177b173eb856dc490a0f1e114c9ff0618674d2",
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "C",
+          "reasoning": "The community has prepared 证书 for the recognized volunteers. Certificates supply proof in written form, so C is the unique best answer. The exact non-target support for 证 supplies proof/confirmation but expressly no medium. Retaining it while withholding the document-bearing contribution of 书 leaves audio, video and written form open; praise and event arrangements alone do not establish a medium."
+        },
+        {
+          "question_id": "q2",
+          "answer": "B",
+          "reasoning": "九点开始 explicitly gives a nine o’clock start. The separate early-arrival plan does not change the start time."
+        },
+        {
+          "question_id": "q3",
+          "answer": "C",
+          "reasoning": "小吴打算提前半小时到 explicitly says Xiao Wu plans to arrive half an hour early."
+        }
+      ],
+      "concerns": []
+    }
+  ]
+}

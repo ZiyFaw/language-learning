@@ -1,0 +1,2656 @@
+{
+  "assets": [
+    {
+      "id": "a-000511-reading-002",
+      "revision": 3,
+      "dataset_version": "zh-Hans-en-3000-0.1.0",
+      "type": "reading",
+      "entry_id": "e000511",
+      "sense_id": "s000485",
+      "pattern_ids": [
+        "p000961"
+      ],
+      "content_family_id": "f-000511-reading-002",
+      "source_refs": [
+        "cedict-20261103"
+      ],
+      "text": "小区门口有一个新架子。邻居送来的书都放在这里。今天我来整理：做饭的放左边，养花的放右边。每边都有小牌子。新来的人可以按牌子找，不用一本一本地翻。拿走以后，读完再送回来。",
+      "instructions": {
+        "zh": "读短文，选择最合适的答案。",
+        "en": "Read the passage and choose the best answers."
+      },
+      "payload": {
+        "scenario": {
+          "zh": "整理门口的架子。",
+          "en": "Organizing a shelf near the entrance."
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": {
+              "zh": "邻居送来的是什么？",
+              "en": "What did the neighbors donate?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "花",
+                  "en": "Flowers"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "饭",
+                  "en": "Food"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "书",
+                  "en": "Books"
+                }
+              }
+            ],
+            "answer": "C",
+            "explanation": {
+              "zh": "邻居送来的书放在架子上。",
+              "en": "The donated items on the shelf are books."
+            },
+            "evidence_quote": "邻居送来的书都放在这里。",
+            "target_dependent": true,
+            "evidence_span": {
+              "start": 11,
+              "end": 23
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": {
+              "zh": "做饭的放在哪里？",
+              "en": "Where is the cooking section?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "左边",
+                  "en": "On the left"
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "右边",
+                  "en": "On the right"
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "地上",
+                  "en": "On the floor"
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "做饭的放左边。",
+              "en": "The cooking section is on the left."
+            },
+            "evidence_quote": "做饭的放左边",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 30,
+              "end": 36
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": {
+              "zh": "小牌子有什么用？",
+              "en": "What are the little signs for?"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": {
+                  "zh": "帮助新来的人找东西。",
+                  "en": "Helping newcomers find items."
+                }
+              },
+              {
+                "id": "B",
+                "text": {
+                  "zh": "告诉大家几点开门。",
+                  "en": "Telling everyone the opening time."
+                }
+              },
+              {
+                "id": "C",
+                "text": {
+                  "zh": "写邻居的名字。",
+                  "en": "Listing neighbors’ names."
+                }
+              }
+            ],
+            "answer": "A",
+            "explanation": {
+              "zh": "新来的人可以按牌子找。",
+              "en": "Newcomers can find items by following the signs."
+            },
+            "evidence_quote": "新来的人可以按牌子找",
+            "target_dependent": false,
+            "evidence_span": {
+              "start": 52,
+              "end": 62
+            }
+          }
+        ],
+        "named_entities": [],
+        "grammar_exceptions": [
+          {
+            "construction": "numeral + classifier + noun",
+            "explanation": "Put a numeral before a counting unit and then the noun. 本 is a counting unit for bound items here; its support does not identify the target noun. 个 is a general counting unit. No mastery is presumed.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "adjective predicate; modal + verb; location or direction after a verb",
+            "explanation": "An adjective may describe its subject without 是. A modal such as 要 or 可以 precedes an action. 在 plus a place gives location; 里 and 上 mean inside and on. Complements such as 来 and 进去 indicate direction. All forms receive local support.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "的 modifier clauses and omitted head nouns",
+            "explanation": "Before 的, a description identifies the following noun. Where the noun is omitted, recover the previously mentioned item, as with thin/thick ones or the customer’s item. This does not supply the identity of the target noun.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          },
+          {
+            "construction": "repeated numeral–classifier plus 地; verb + 完",
+            "explanation": "Repeating a numeral and counting unit before 地 expresses one at a time. 完 after a verb means finish that action; 再 introduces what comes next.",
+            "scaffold_status": "explicit asset-local scaffold before practice"
+          }
+        ],
+        "authoring_provenance": {
+          "scope": "Original fictional teaching material; source references support lexical meaning only.",
+          "support_visibility": "Contextual vocabulary and grammar supports before practice; answers and explanations only after response. Never preteach the target translation in this assessment.",
+          "target_unit": "Every standalone 书 denotes a readable book; no document, letter, writing verb, or schooling sense is assessed.",
+          "difficulty": "Scaffolded beginner; actual learner vocabulary is not presumed."
+        },
+        "author_support_glosses": [
+          {
+            "surface": "我",
+            "gloss": "I; the speaker"
+          },
+          {
+            "surface": "的",
+            "gloss": "links a modifier or possessor to a noun"
+          },
+          {
+            "surface": "今天",
+            "gloss": "today"
+          },
+          {
+            "surface": "来",
+            "gloss": "come"
+          },
+          {
+            "surface": "小",
+            "gloss": "little; small"
+          },
+          {
+            "surface": "一个",
+            "gloss": "one; numeral plus general counting unit"
+          },
+          {
+            "surface": "放",
+            "gloss": "put; place"
+          },
+          {
+            "surface": "不",
+            "gloss": "not"
+          },
+          {
+            "surface": "不用",
+            "gloss": "need not"
+          },
+          {
+            "surface": "可以",
+            "gloss": "can; may"
+          },
+          {
+            "surface": "里",
+            "gloss": "inside"
+          },
+          {
+            "surface": "人",
+            "gloss": "person"
+          },
+          {
+            "surface": "什么",
+            "gloss": "what"
+          },
+          {
+            "surface": "大",
+            "gloss": "large"
+          },
+          {
+            "surface": "门",
+            "gloss": "door"
+          },
+          {
+            "surface": "开",
+            "gloss": "open"
+          },
+          {
+            "surface": "拿",
+            "gloss": "take; fetch"
+          },
+          {
+            "surface": "东西",
+            "gloss": "item; things"
+          },
+          {
+            "surface": "是",
+            "gloss": "be"
+          },
+          {
+            "surface": "一",
+            "gloss": "one"
+          },
+          {
+            "surface": "本",
+            "gloss": "counting unit for a bound item; used after a number and before a noun"
+          },
+          {
+            "surface": "在",
+            "gloss": "at; located in"
+          },
+          {
+            "surface": "在哪里",
+            "gloss": "where"
+          },
+          {
+            "surface": "点",
+            "gloss": "o’clock"
+          },
+          {
+            "surface": "做",
+            "gloss": "do"
+          },
+          {
+            "surface": "以后",
+            "gloss": "after"
+          },
+          {
+            "surface": "用",
+            "gloss": "use"
+          },
+          {
+            "surface": "有",
+            "gloss": "have; there is"
+          },
+          {
+            "surface": "饭",
+            "gloss": "food; a meal"
+          },
+          {
+            "surface": "个",
+            "gloss": "general counting unit"
+          },
+          {
+            "surface": "后",
+            "gloss": "after"
+          },
+          {
+            "surface": "家",
+            "gloss": "home"
+          },
+          {
+            "surface": "回来",
+            "gloss": "return; come back"
+          },
+          {
+            "surface": "再",
+            "gloss": "then; later"
+          },
+          {
+            "surface": "小区",
+            "gloss": "residential community"
+          },
+          {
+            "surface": "门口",
+            "gloss": "entrance"
+          },
+          {
+            "surface": "新",
+            "gloss": "new"
+          },
+          {
+            "surface": "架子",
+            "gloss": "shelf; shelving unit"
+          },
+          {
+            "surface": "邻居",
+            "gloss": "neighbor"
+          },
+          {
+            "surface": "送来",
+            "gloss": "bring; donate here"
+          },
+          {
+            "surface": "都",
+            "gloss": "all"
+          },
+          {
+            "surface": "这里",
+            "gloss": "here"
+          },
+          {
+            "surface": "整理",
+            "gloss": "sort; organize"
+          },
+          {
+            "surface": "做饭",
+            "gloss": "cook meals"
+          },
+          {
+            "surface": "左边",
+            "gloss": "left side"
+          },
+          {
+            "surface": "养花",
+            "gloss": "grow flowers"
+          },
+          {
+            "surface": "右边",
+            "gloss": "right side"
+          },
+          {
+            "surface": "每",
+            "gloss": "each"
+          },
+          {
+            "surface": "边",
+            "gloss": "side"
+          },
+          {
+            "surface": "小牌子",
+            "gloss": "little sign; label"
+          },
+          {
+            "surface": "新来",
+            "gloss": "newly arrived"
+          },
+          {
+            "surface": "按",
+            "gloss": "according to; following"
+          },
+          {
+            "surface": "找",
+            "gloss": "find; look for"
+          },
+          {
+            "surface": "地",
+            "gloss": "links a manner expression to an action"
+          },
+          {
+            "surface": "翻",
+            "gloss": "flip through"
+          },
+          {
+            "surface": "拿走",
+            "gloss": "take away"
+          },
+          {
+            "surface": "读",
+            "gloss": "read"
+          },
+          {
+            "surface": "完",
+            "gloss": "finish; completion after a verb"
+          },
+          {
+            "surface": "送回来",
+            "gloss": "bring back"
+          },
+          {
+            "surface": "花",
+            "gloss": "flowers"
+          },
+          {
+            "surface": "放在",
+            "gloss": "put at; place on"
+          },
+          {
+            "surface": "上",
+            "gloss": "on"
+          },
+          {
+            "surface": "地上",
+            "gloss": "on the floor"
+          },
+          {
+            "surface": "牌子",
+            "gloss": "sign; label"
+          },
+          {
+            "surface": "有什么用",
+            "gloss": "what purpose does it serve"
+          },
+          {
+            "surface": "帮助",
+            "gloss": "help"
+          },
+          {
+            "surface": "告诉",
+            "gloss": "tell"
+          },
+          {
+            "surface": "大家",
+            "gloss": "everyone"
+          },
+          {
+            "surface": "几点",
+            "gloss": "what time"
+          },
+          {
+            "surface": "开门",
+            "gloss": "open for visitors"
+          },
+          {
+            "surface": "名字",
+            "gloss": "name"
+          },
+          {
+            "surface": "字",
+            "gloss": "printed character; lettering"
+          },
+          {
+            "surface": "选",
+            "gloss": "choose"
+          },
+          {
+            "surface": "短文",
+            "gloss": "short passage"
+          },
+          {
+            "surface": "选择",
+            "gloss": "choose"
+          },
+          {
+            "surface": "最",
+            "gloss": "most; -est"
+          },
+          {
+            "surface": "合适",
+            "gloss": "suitable"
+          },
+          {
+            "surface": "答案",
+            "gloss": "answer"
+          },
+          {
+            "surface": "写",
+            "gloss": "write"
+          },
+          {
+            "surface": "哪",
+            "gloss": "which"
+          }
+        ],
+        "segmentation_notes": [
+          {
+            "scope": "text",
+            "construction": "numeral + 本 + noun, including elliptical noun omission",
+            "decision": "Segment numerals and counting 本 separately. Do not treat 一本, 两本 or numeral+本+书 as a separately glossed lexical target.",
+            "support": "The numeral–classifier construction is explicitly scaffolded above."
+          }
+        ]
+      },
+      "grammar_prerequisites": [
+        "g-svo",
+        "g-possessive-de",
+        "g-time-before-verb",
+        "g-negation-bu",
+        "g-negation-mei",
+        "g-you",
+        "g-shi",
+        "g-location-zai",
+        "g-question-word",
+        "g-question-ma",
+        "g-aspect-le",
+        "g-reason-yinwei"
+      ],
+      "status": {
+        "generation": "authored",
+        "mechanical": "pending",
+        "model_review": "pending",
+        "human_review": "pending",
+        "publication": "draft"
+      },
+      "lineage": {
+        "supersedes": "a-000511-reading-002@2",
+        "generator": "gpt-6.1-sol",
+        "prompt_version": "production-envelope-0.2.0",
+        "predecessor_source": "content/staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-REPAIR-s000485-REC-R2-26f023aa/assembled/assets.jsonl",
+        "predecessor_content_sha256": "0e54cc6aa34778aef963502a929c4d109e33c87919ba45c05eff499262816fe5",
+        "repair_job_id": "V2-REPAIR-s000485-R002-R3-26f023aa"
+      },
+      "annotation_overrides": [
+        {
+          "field_path": [
+            "text"
+          ],
+          "surface": "本地",
+          "occurrence": 1,
+          "pieces": [
+            "本",
+            "地"
+          ],
+          "reason": "In 一本一本地翻, the second 本 is the repeated counting unit and 地 is the manner particle; 本地 does not mean local here.",
+          "review_reference": "B-R002-literal-classifier-de; revision 2 repair pending independent exact-revision review"
+        }
+      ],
+      "tokens": [
+        {
+          "id": "a-000511-reading-002-t1",
+          "surface": "小区",
+          "start": 0,
+          "end": 2,
+          "entry_id": null,
+          "gloss": "residential community",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t2",
+          "surface": "门口",
+          "start": 2,
+          "end": 4,
+          "entry_id": "e003190",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t3",
+          "surface": "有",
+          "start": 4,
+          "end": 5,
+          "entry_id": "e000010",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t4",
+          "surface": "一个",
+          "start": 5,
+          "end": 7,
+          "entry_id": "e000023",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t5",
+          "surface": "新",
+          "start": 7,
+          "end": 8,
+          "entry_id": "e000078",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t6",
+          "surface": "架子",
+          "start": 8,
+          "end": 10,
+          "entry_id": null,
+          "gloss": "shelf; shelving unit",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t7",
+          "surface": "。",
+          "start": 10,
+          "end": 11,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t8",
+          "surface": "邻居",
+          "start": 11,
+          "end": 13,
+          "entry_id": "e003311",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t9",
+          "surface": "送来",
+          "start": 13,
+          "end": 15,
+          "entry_id": null,
+          "gloss": "bring; donate here",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t10",
+          "surface": "的",
+          "start": 15,
+          "end": 16,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t11",
+          "surface": "书",
+          "start": 16,
+          "end": 17,
+          "entry_id": "e000511",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t12",
+          "surface": "都",
+          "start": 17,
+          "end": 18,
+          "entry_id": "e000022",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t13",
+          "surface": "放在",
+          "start": 18,
+          "end": 20,
+          "entry_id": null,
+          "gloss": "put at; place on",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t14",
+          "surface": "这里",
+          "start": 20,
+          "end": 22,
+          "entry_id": "e000232",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t15",
+          "surface": "。",
+          "start": 22,
+          "end": 23,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t16",
+          "surface": "今天",
+          "start": 23,
+          "end": 25,
+          "entry_id": "e000003",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t17",
+          "surface": "我",
+          "start": 25,
+          "end": 26,
+          "entry_id": "e000001",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t18",
+          "surface": "来",
+          "start": 26,
+          "end": 27,
+          "entry_id": "e000031",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t19",
+          "surface": "整理",
+          "start": 27,
+          "end": 29,
+          "entry_id": "e002482",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t20",
+          "surface": "：",
+          "start": 29,
+          "end": 30,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t21",
+          "surface": "做饭",
+          "start": 30,
+          "end": 32,
+          "entry_id": "e007287",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t22",
+          "surface": "的",
+          "start": 32,
+          "end": 33,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t23",
+          "surface": "放",
+          "start": 33,
+          "end": 34,
+          "entry_id": "e000759",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t24",
+          "surface": "左边",
+          "start": 34,
+          "end": 36,
+          "entry_id": "e006740",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t25",
+          "surface": "，",
+          "start": 36,
+          "end": 37,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t26",
+          "surface": "养花",
+          "start": 37,
+          "end": 39,
+          "entry_id": null,
+          "gloss": "grow flowers",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t27",
+          "surface": "的",
+          "start": 39,
+          "end": 40,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t28",
+          "surface": "放",
+          "start": 40,
+          "end": 41,
+          "entry_id": "e000759",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t29",
+          "surface": "右边",
+          "start": 41,
+          "end": 43,
+          "entry_id": "e006835",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t30",
+          "surface": "。",
+          "start": 43,
+          "end": 44,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t31",
+          "surface": "每",
+          "start": 44,
+          "end": 45,
+          "entry_id": "e000391",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t32",
+          "surface": "边",
+          "start": 45,
+          "end": 46,
+          "entry_id": "e001993",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t33",
+          "surface": "都",
+          "start": 46,
+          "end": 47,
+          "entry_id": "e000022",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t34",
+          "surface": "有",
+          "start": 47,
+          "end": 48,
+          "entry_id": "e000010",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t35",
+          "surface": "小牌子",
+          "start": 48,
+          "end": 51,
+          "entry_id": null,
+          "gloss": "little sign; label",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t36",
+          "surface": "。",
+          "start": 51,
+          "end": 52,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t37",
+          "surface": "新来",
+          "start": 52,
+          "end": 54,
+          "entry_id": null,
+          "gloss": "newly arrived",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t38",
+          "surface": "的",
+          "start": 54,
+          "end": 55,
+          "entry_id": "e000005",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t39",
+          "surface": "人",
+          "start": 55,
+          "end": 56,
+          "entry_id": "e000012",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t40",
+          "surface": "可以",
+          "start": 56,
+          "end": 58,
+          "entry_id": "e000040",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t41",
+          "surface": "按",
+          "start": 58,
+          "end": 59,
+          "entry_id": "e000705",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t42",
+          "surface": "牌子",
+          "start": 59,
+          "end": 61,
+          "entry_id": null,
+          "gloss": "sign; label",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t43",
+          "surface": "找",
+          "start": 61,
+          "end": 62,
+          "entry_id": "e000357",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t44",
+          "surface": "，",
+          "start": 62,
+          "end": 63,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t45",
+          "surface": "不用",
+          "start": 63,
+          "end": 65,
+          "entry_id": "e001055",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t46",
+          "surface": "一",
+          "start": 65,
+          "end": 66,
+          "entry_id": "e000051",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t47",
+          "surface": "本",
+          "start": 66,
+          "end": 67,
+          "entry_id": "e000351",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t48",
+          "surface": "一",
+          "start": 67,
+          "end": 68,
+          "entry_id": "e000051",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t49",
+          "surface": "本",
+          "start": 68,
+          "end": 69,
+          "entry_id": "e000351",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t50",
+          "surface": "地",
+          "start": 69,
+          "end": 70,
+          "entry_id": "e000082",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t51",
+          "surface": "翻",
+          "start": 70,
+          "end": 71,
+          "entry_id": null,
+          "gloss": "flip through",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t52",
+          "surface": "。",
+          "start": 71,
+          "end": 72,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t53",
+          "surface": "拿走",
+          "start": 72,
+          "end": 74,
+          "entry_id": "e006756",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t54",
+          "surface": "以后",
+          "start": 74,
+          "end": 76,
+          "entry_id": "e000408",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t55",
+          "surface": "，",
+          "start": 76,
+          "end": 77,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t56",
+          "surface": "读",
+          "start": 77,
+          "end": 78,
+          "entry_id": "e001132",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t57",
+          "surface": "完",
+          "start": 78,
+          "end": 79,
+          "entry_id": "e000770",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t58",
+          "surface": "再",
+          "start": 79,
+          "end": 80,
+          "entry_id": "e000127",
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t59",
+          "surface": "送回来",
+          "start": 80,
+          "end": 83,
+          "entry_id": null,
+          "gloss": "bring back",
+          "annotation_status": "automatic_requires_context_review"
+        },
+        {
+          "id": "a-000511-reading-002-t60",
+          "surface": "。",
+          "start": 83,
+          "end": 84,
+          "entry_id": null,
+          "gloss": null,
+          "annotation_status": "automatic_requires_context_review"
+        }
+      ],
+      "glossed_exceptions": [
+        {
+          "surface": "小区",
+          "gloss": "residential community",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 34473,
+              "source_row": "小區 小区 [xiao3 qu1] /housing estate; community; neighborhood/(telecommunications) cell/",
+              "row_sha256": "ba2c45ed996b23cafa3cc5557afd336e9ea745de16f6385aedcf4ac1706e8778",
+              "traditional": "小區",
+              "simplified": "小区",
+              "pinyin_numbered": "xiao3 qu1",
+              "glosses": [
+                "housing estate; community; neighborhood",
+                "(telecommunications) cell"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "架子",
+          "gloss": "shelf; shelving unit",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 56964,
+              "source_row": "架子 架子 [jia4 zi5] /shelf/frame/stand/framework/airs/arrogance/",
+              "row_sha256": "88d48400cfefc4eca91ebecba0803cb365fc25f3dfce1fcb5d804fdd79dda177",
+              "traditional": "架子",
+              "simplified": "架子",
+              "pinyin_numbered": "jia4 zi5",
+              "glosses": [
+                "shelf",
+                "frame",
+                "stand",
+                "framework",
+                "airs",
+                "arrogance"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "送来",
+          "gloss": "bring; donate here",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        },
+        {
+          "surface": "放在",
+          "gloss": "put at; place on",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        },
+        {
+          "surface": "养花",
+          "gloss": "grow flowers",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 120211,
+              "source_row": "養花 养花 [yang3 hua1] /growing flowers/",
+              "row_sha256": "92ee1d9946ed67c2375a3ef949282bffd555f887710c1b469fe38a9d104b1d04",
+              "traditional": "養花",
+              "simplified": "养花",
+              "pinyin_numbered": "yang3 hua1",
+              "glosses": [
+                "growing flowers"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "小牌子",
+          "gloss": "little sign; label",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        },
+        {
+          "surface": "新来",
+          "gloss": "newly arrived",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        },
+        {
+          "surface": "牌子",
+          "gloss": "sign; label",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 71598,
+              "source_row": "牌子 牌子 [pai2 zi5] /sign/trademark/brand/",
+              "row_sha256": "71ba0b022e789abe98743280aee8a4cf638eb931eaf224a8948e9b6b053942a0",
+              "traditional": "牌子",
+              "simplified": "牌子",
+              "pinyin_numbered": "pai2 zi5",
+              "glosses": [
+                "sign",
+                "trademark",
+                "brand"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "翻",
+          "gloss": "flip through",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": [],
+          "lexical_candidates": [
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 88546,
+              "source_row": "翻 翻 [fan1] /to turn over/to flip over/to overturn/to rummage through/to translate/to decode/to double/to climb over or into/to cross/",
+              "row_sha256": "13a9159e9e0243354311835fc094001c449edb1b6b0ccc037d4083f30603290f",
+              "traditional": "翻",
+              "simplified": "翻",
+              "pinyin_numbered": "fan1",
+              "glosses": [
+                "to turn over",
+                "to flip over",
+                "to overturn",
+                "to rummage through",
+                "to translate",
+                "to decode",
+                "to double",
+                "to climb over or into",
+                "to cross"
+              ]
+            },
+            {
+              "source_id": "cedict-20261103",
+              "line_number": 119928,
+              "source_row": "飜 翻 [fan1] /variant of 翻[fan1]/",
+              "row_sha256": "289935f956efe3afc48eec43a2b820f51fe89b4298800709728a356f5d3bffa6",
+              "traditional": "飜",
+              "simplified": "翻",
+              "pinyin_numbered": "fan1",
+              "glosses": [
+                "variant of 翻[fan1]"
+              ]
+            }
+          ]
+        },
+        {
+          "surface": "送回来",
+          "gloss": "bring back",
+          "reason": "Author contextual scaffold for this asset; all occurrences require review",
+          "review": "pending",
+          "claim_type": "editorial_gloss",
+          "source_evidence": []
+        }
+      ],
+      "field_annotations": [
+        {
+          "path": [
+            "instructions",
+            "zh"
+          ],
+          "text": "读短文，选择最合适的答案。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field0-t1",
+              "surface": "读",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e001132",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t2",
+              "surface": "短文",
+              "start": 1,
+              "end": 3,
+              "entry_id": null,
+              "gloss": "short passage",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t3",
+              "surface": "，",
+              "start": 3,
+              "end": 4,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t4",
+              "surface": "选择",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e000327",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t5",
+              "surface": "最",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000096",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t6",
+              "surface": "合适",
+              "start": 7,
+              "end": 9,
+              "entry_id": "e002461",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t7",
+              "surface": "的",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t8",
+              "surface": "答案",
+              "start": 10,
+              "end": 12,
+              "entry_id": "e001866",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field0-t9",
+              "surface": "。",
+              "start": 12,
+              "end": 13,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000096",
+            "e000327",
+            "e001132",
+            "e001866",
+            "e002461"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "短文",
+              "gloss": "short passage",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 79169,
+                  "source_row": "短文 短文 [duan3 wen2] /short piece; article; short essay/",
+                  "row_sha256": "4e32919039b2b19ec61a3c5b1aa46b0e587cf2003d063c9ef3a06b84935827c2",
+                  "traditional": "短文",
+                  "simplified": "短文",
+                  "pinyin_numbered": "duan3 wen2",
+                  "glosses": [
+                    "short piece; article; short essay"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "scenario",
+            "zh"
+          ],
+          "text": "整理门口的架子。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field1-t1",
+              "surface": "整理",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e002482",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field1-t2",
+              "surface": "门口",
+              "start": 2,
+              "end": 4,
+              "entry_id": "e003190",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field1-t3",
+              "surface": "的",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field1-t4",
+              "surface": "架子",
+              "start": 5,
+              "end": 7,
+              "entry_id": null,
+              "gloss": "shelf; shelving unit",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field1-t5",
+              "surface": "。",
+              "start": 7,
+              "end": 8,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e002482",
+            "e003190"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "架子",
+              "gloss": "shelf; shelving unit",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 56964,
+                  "source_row": "架子 架子 [jia4 zi5] /shelf/frame/stand/framework/airs/arrogance/",
+                  "row_sha256": "88d48400cfefc4eca91ebecba0803cb365fc25f3dfce1fcb5d804fdd79dda177",
+                  "traditional": "架子",
+                  "simplified": "架子",
+                  "pinyin_numbered": "jia4 zi5",
+                  "glosses": [
+                    "shelf",
+                    "frame",
+                    "stand",
+                    "framework",
+                    "airs",
+                    "arrogance"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "prompt",
+            "zh"
+          ],
+          "text": "邻居送来的是什么？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field2-t1",
+              "surface": "邻居",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e003311",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field2-t2",
+              "surface": "送来",
+              "start": 2,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "bring; donate here",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field2-t3",
+              "surface": "的",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field2-t4",
+              "surface": "是",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000006",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field2-t5",
+              "surface": "什么",
+              "start": 6,
+              "end": 8,
+              "entry_id": "e000045",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field2-t6",
+              "surface": "？",
+              "start": 8,
+              "end": 9,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000006",
+            "e000045",
+            "e003311"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "送来",
+              "gloss": "bring; donate here",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "花",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field3-t1",
+              "surface": "花",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000868",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000868"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "饭",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field4-t1",
+              "surface": "饭",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e002319",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e002319"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "书",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field5-t1",
+              "surface": "书",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000511",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            0,
+            "explanation",
+            "zh"
+          ],
+          "text": "邻居送来的书放在架子上。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field6-t1",
+              "surface": "邻居",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e003311",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field6-t2",
+              "surface": "送来",
+              "start": 2,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "bring; donate here",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field6-t3",
+              "surface": "的",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field6-t4",
+              "surface": "书",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000511",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field6-t5",
+              "surface": "放在",
+              "start": 6,
+              "end": 8,
+              "entry_id": null,
+              "gloss": "put at; place on",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field6-t6",
+              "surface": "架子",
+              "start": 8,
+              "end": 10,
+              "entry_id": null,
+              "gloss": "shelf; shelving unit",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field6-t7",
+              "surface": "上",
+              "start": 10,
+              "end": 11,
+              "entry_id": "e000024",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field6-t8",
+              "surface": "。",
+              "start": 11,
+              "end": 12,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000024",
+            "e003311"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "送来",
+              "gloss": "bring; donate here",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            },
+            {
+              "surface": "放在",
+              "gloss": "put at; place on",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            },
+            {
+              "surface": "架子",
+              "gloss": "shelf; shelving unit",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 56964,
+                  "source_row": "架子 架子 [jia4 zi5] /shelf/frame/stand/framework/airs/arrogance/",
+                  "row_sha256": "88d48400cfefc4eca91ebecba0803cb365fc25f3dfce1fcb5d804fdd79dda177",
+                  "traditional": "架子",
+                  "simplified": "架子",
+                  "pinyin_numbered": "jia4 zi5",
+                  "glosses": [
+                    "shelf",
+                    "frame",
+                    "stand",
+                    "framework",
+                    "airs",
+                    "arrogance"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "prompt",
+            "zh"
+          ],
+          "text": "做饭的放在哪里？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field7-t1",
+              "surface": "做饭",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e007287",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field7-t2",
+              "surface": "的",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field7-t3",
+              "surface": "放在",
+              "start": 3,
+              "end": 5,
+              "entry_id": null,
+              "gloss": "put at; place on",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field7-t4",
+              "surface": "哪里",
+              "start": 5,
+              "end": 7,
+              "entry_id": "e000381",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field7-t5",
+              "surface": "？",
+              "start": 7,
+              "end": 8,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000381",
+            "e007287"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "放在",
+              "gloss": "put at; place on",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "左边",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field8-t1",
+              "surface": "左边",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e006740",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e006740"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "右边",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field9-t1",
+              "surface": "右边",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e006835",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e006835"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "地上",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field10-t1",
+              "surface": "地上",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e002619",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e002619"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            1,
+            "explanation",
+            "zh"
+          ],
+          "text": "做饭的放左边。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field11-t1",
+              "surface": "做饭",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e007287",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field11-t2",
+              "surface": "的",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field11-t3",
+              "surface": "放",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000759",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field11-t4",
+              "surface": "左边",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e006740",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field11-t5",
+              "surface": "。",
+              "start": 6,
+              "end": 7,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000759",
+            "e006740",
+            "e007287"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "prompt",
+            "zh"
+          ],
+          "text": "小牌子有什么用？",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field12-t1",
+              "surface": "小牌子",
+              "start": 0,
+              "end": 3,
+              "entry_id": null,
+              "gloss": "little sign; label",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field12-t2",
+              "surface": "有什么用",
+              "start": 3,
+              "end": 7,
+              "entry_id": null,
+              "gloss": "what purpose does it serve",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field12-t3",
+              "surface": "？",
+              "start": 7,
+              "end": 8,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [],
+          "glossed_exceptions": [
+            {
+              "surface": "小牌子",
+              "gloss": "little sign; label",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            },
+            {
+              "surface": "有什么用",
+              "gloss": "what purpose does it serve",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            0,
+            "text",
+            "zh"
+          ],
+          "text": "帮助新来的人找东西。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field13-t1",
+              "surface": "帮助",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000483",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field13-t2",
+              "surface": "新来",
+              "start": 2,
+              "end": 4,
+              "entry_id": null,
+              "gloss": "newly arrived",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field13-t3",
+              "surface": "的",
+              "start": 4,
+              "end": 5,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field13-t4",
+              "surface": "人",
+              "start": 5,
+              "end": 6,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field13-t5",
+              "surface": "找",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000357",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field13-t6",
+              "surface": "东西",
+              "start": 7,
+              "end": 9,
+              "entry_id": "e000263",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field13-t7",
+              "surface": "。",
+              "start": 9,
+              "end": 10,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000012",
+            "e000263",
+            "e000357",
+            "e000483"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "新来",
+              "gloss": "newly arrived",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            1,
+            "text",
+            "zh"
+          ],
+          "text": "告诉大家几点开门。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field14-t1",
+              "surface": "告诉",
+              "start": 0,
+              "end": 2,
+              "entry_id": "e000466",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field14-t2",
+              "surface": "大家",
+              "start": 2,
+              "end": 4,
+              "entry_id": "e000290",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field14-t3",
+              "surface": "几点",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e006003",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field14-t4",
+              "surface": "开门",
+              "start": 6,
+              "end": 8,
+              "entry_id": "e005029",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field14-t5",
+              "surface": "。",
+              "start": 8,
+              "end": 9,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000290",
+            "e000466",
+            "e005029",
+            "e006003"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "options",
+            2,
+            "text",
+            "zh"
+          ],
+          "text": "写邻居的名字。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field15-t1",
+              "surface": "写",
+              "start": 0,
+              "end": 1,
+              "entry_id": "e000285",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field15-t2",
+              "surface": "邻居",
+              "start": 1,
+              "end": 3,
+              "entry_id": "e003311",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field15-t3",
+              "surface": "的",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field15-t4",
+              "surface": "名字",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e000738",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field15-t5",
+              "surface": "。",
+              "start": 6,
+              "end": 7,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000285",
+            "e000738",
+            "e003311"
+          ],
+          "glossed_exceptions": []
+        },
+        {
+          "path": [
+            "payload",
+            "questions",
+            2,
+            "explanation",
+            "zh"
+          ],
+          "text": "新来的人可以按牌子找。",
+          "offset_convention": "UTF-16-half-open",
+          "tokens": [
+            {
+              "id": "a-000511-reading-002-field16-t1",
+              "surface": "新来",
+              "start": 0,
+              "end": 2,
+              "entry_id": null,
+              "gloss": "newly arrived",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field16-t2",
+              "surface": "的",
+              "start": 2,
+              "end": 3,
+              "entry_id": "e000005",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field16-t3",
+              "surface": "人",
+              "start": 3,
+              "end": 4,
+              "entry_id": "e000012",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field16-t4",
+              "surface": "可以",
+              "start": 4,
+              "end": 6,
+              "entry_id": "e000040",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field16-t5",
+              "surface": "按",
+              "start": 6,
+              "end": 7,
+              "entry_id": "e000705",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field16-t6",
+              "surface": "牌子",
+              "start": 7,
+              "end": 9,
+              "entry_id": null,
+              "gloss": "sign; label",
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field16-t7",
+              "surface": "找",
+              "start": 9,
+              "end": 10,
+              "entry_id": "e000357",
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            },
+            {
+              "id": "a-000511-reading-002-field16-t8",
+              "surface": "。",
+              "start": 10,
+              "end": 11,
+              "entry_id": null,
+              "gloss": null,
+              "annotation_status": "automatic_requires_context_review"
+            }
+          ],
+          "supporting_entry_ids": [
+            "e000005",
+            "e000012",
+            "e000040",
+            "e000357",
+            "e000705"
+          ],
+          "glossed_exceptions": [
+            {
+              "surface": "新来",
+              "gloss": "newly arrived",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": []
+            },
+            {
+              "surface": "牌子",
+              "gloss": "sign; label",
+              "reason": "Author contextual scaffold for this asset; all occurrences require review",
+              "review": "pending",
+              "claim_type": "editorial_gloss",
+              "source_evidence": [],
+              "lexical_candidates": [
+                {
+                  "source_id": "cedict-20261103",
+                  "line_number": 71598,
+                  "source_row": "牌子 牌子 [pai2 zi5] /sign/trademark/brand/",
+                  "row_sha256": "71ba0b022e789abe98743280aee8a4cf638eb931eaf224a8948e9b6b053942a0",
+                  "traditional": "牌子",
+                  "simplified": "牌子",
+                  "pinyin_numbered": "pai2 zi5",
+                  "glosses": [
+                    "sign",
+                    "trademark",
+                    "brand"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supporting_entry_ids": [
+        "e000001",
+        "e000003",
+        "e000005",
+        "e000006",
+        "e000010",
+        "e000012",
+        "e000022",
+        "e000023",
+        "e000024",
+        "e000031",
+        "e000040",
+        "e000045",
+        "e000051",
+        "e000078",
+        "e000082",
+        "e000096",
+        "e000127",
+        "e000232",
+        "e000263",
+        "e000285",
+        "e000290",
+        "e000327",
+        "e000351",
+        "e000357",
+        "e000381",
+        "e000391",
+        "e000408",
+        "e000466",
+        "e000483",
+        "e000705",
+        "e000738",
+        "e000759",
+        "e000770",
+        "e000868",
+        "e001055",
+        "e001132",
+        "e001866",
+        "e001993",
+        "e002319",
+        "e002461",
+        "e002482",
+        "e002619",
+        "e003190",
+        "e003311",
+        "e005029",
+        "e006003",
+        "e006740",
+        "e006756",
+        "e006835",
+        "e007287"
+      ],
+      "required_known_vocabulary": [
+        "e000001",
+        "e000003",
+        "e000005",
+        "e000006",
+        "e000010",
+        "e000012",
+        "e000022",
+        "e000023",
+        "e000024",
+        "e000031",
+        "e000040",
+        "e000045",
+        "e000051",
+        "e000078",
+        "e000082",
+        "e000096",
+        "e000127",
+        "e000232",
+        "e000263",
+        "e000285",
+        "e000290",
+        "e000327",
+        "e000351",
+        "e000357",
+        "e000381",
+        "e000391",
+        "e000408",
+        "e000466",
+        "e000483",
+        "e000705",
+        "e000738",
+        "e000759",
+        "e000770",
+        "e000868",
+        "e001055",
+        "e001132",
+        "e001866",
+        "e001993",
+        "e002319",
+        "e002461",
+        "e002482",
+        "e002619",
+        "e003190",
+        "e003311",
+        "e005029",
+        "e006003",
+        "e006740",
+        "e006756",
+        "e006835",
+        "e007287"
+      ],
+      "frequency_support_exceptions": [
+        {
+          "entry_id": "e000705",
+          "teaching_order_rank": 704,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000738",
+          "teaching_order_rank": 737,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000759",
+          "teaching_order_rank": 758,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000770",
+          "teaching_order_rank": 769,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e000868",
+          "teaching_order_rank": 867,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001055",
+          "teaching_order_rank": 1055,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001132",
+          "teaching_order_rank": 1132,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001866",
+          "teaching_order_rank": 1866,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e001993",
+          "teaching_order_rank": 1993,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e002319",
+          "teaching_order_rank": 2319,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e002461",
+          "teaching_order_rank": 2461,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e002482",
+          "teaching_order_rank": 2482,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e002619",
+          "teaching_order_rank": 2619,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e003190",
+          "teaching_order_rank": 3190,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e003311",
+          "teaching_order_rank": 3311,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e005029",
+          "teaching_order_rank": 5029,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e006003",
+          "teaching_order_rank": 6003,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e006740",
+          "teaching_order_rank": 6740,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e006756",
+          "teaching_order_rank": 6756,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e006835",
+          "teaching_order_rank": 6835,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        },
+        {
+          "entry_id": "e007287",
+          "teaching_order_rank": 7287,
+          "reason": "Scaffolded draft; must teach/gloss or verify learner knowledge before serving"
+        }
+      ],
+      "difficulty": {
+        "reference_profile_id": "foundation-scaffolded-v1",
+        "mode": "scaffolded",
+        "han_characters": 74,
+        "estimated_seconds": null,
+        "reference_non_target_familiar_ratio": 0.2653,
+        "assumptions": [
+          "180 Han/minute; pauses and actual audio unverified",
+          "Dictionary longest-match is provisional; ambiguous senses/names require editorial review",
+          "Familiarity ratio assumes foundation entries known for reference profile only, not actual learners",
+          "Chinese prompts/questions have independent field annotations; gloss candidates must be selected and taught before serving"
+        ],
+        "annotation_status": "automatic_requires_context_review"
+      }
+    }
+  ]
+}

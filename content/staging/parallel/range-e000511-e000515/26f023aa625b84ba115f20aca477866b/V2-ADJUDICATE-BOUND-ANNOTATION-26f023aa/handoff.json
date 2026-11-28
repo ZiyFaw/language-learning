@@ -1,0 +1,101 @@
+{
+  "job_id": "V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa",
+  "worker_identity": "26f023aa-v2-bound-annotation-adjudicator-astra-high",
+  "completed_at": "2026-11-05T06:30:16.370758+00:00",
+  "assignment_path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/assignment.json",
+  "assignment_sha256": "f9a65b888a01886e2b067973b51222edda13bf7e1ccb320761f0a0276cbdf364",
+  "produced_files": [
+    {
+      "path": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-ADJUDICATE-BOUND-ANNOTATION-26f023aa/adjudication.json",
+      "sha256": "10ecf7caf0fd9ad337eec8309117b643b212aca4e5be4a9d60d9d3b83c8a78fd"
+    }
+  ],
+  "produced_asset_ids": [],
+  "assets_accepted": 0,
+  "decision": "truthful_declared_morphemic_annotation_permitted_for_these_established_words_under_existing_contract; actual_assets_require_repair_and_fresh_review",
+  "checks": {
+    "all_input_pins_match": true,
+    "input_pin_count": 32,
+    "release_head_verified": true,
+    "four_diagnostic_rechecks_match_stored": true,
+    "original_semantic_and_target_metadata_inspected": true,
+    "input_and_historical_files_preserved": true,
+    "adjudication_json_parse_passed": true,
+    "blind_review_performed": false
+  },
+  "unresolved_issues": [
+    {
+      "id": "BA-02-UNCHANGED-SOURCE",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "status": "current_assets_remain_unaccepted",
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-AUTH-s000486-REC-26f023aa/mechanical-full-2.json; each canonical target occurrence and q1 explanation Chinese occurrence.",
+      "finding": "The actual six drafts have 18 validator errors, all unresolved whole 情书/书信 token/exception or field-gloss errors, and 24 context findings for those same words. Both whole forms are absent from canonical/support lexicons. Source candidates are not selected contextual glosses. No current production bytes were repaired by the diagnostic.",
+      "next_action": "Create bounded new repair output with truthful annotation/support; retain historical source and failure reports. Do not count any of these six as mechanically or independently accepted."
+    },
+    {
+      "id": "BA-03-NO-ANSWER-GLOSS-OR-FALSE-ID",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-listening-004"
+      ],
+      "status": "diagnostic_alternatives_rejected_as_assessment_repair",
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/answer_gloss/assets.jsonl payload.author_support_glosses; staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/false_whole_word_id/assets.jsonl tokens a-000511-listening-004-t20.",
+      "finding": "Adding love letter resolves mechanics but supplies the written-message category that selects q1 B. Assigning whole 情书 to e000511 is an identity error: its surface is not 书 and correctly fails token_form_mismatch. Neither is an acceptable resolution.",
+      "next_action": "Do not promote either fixture or move an answer-bearing gloss to an invented hidden stage. Preserve explicit non-target support and prove target dependence in the actual assessment projection."
+    },
+    {
+      "id": "BA-04-METADATA-AND-SUPPORT",
+      "severity": "major",
+      "affected_ids": [
+        "a-000511-listening-004",
+        "a-000511-listening-005",
+        "a-000511-listening-006",
+        "a-000511-reading-004",
+        "a-000511-reading-005",
+        "a-000511-reading-006"
+      ],
+      "status": "bounded_repair_required",
+      "evidence": "staging/parallel/range-e000511-e000515/26f023aa625b84ba115f20aca477866b/V2-PROPOSAL-BOUND-ANNOTATION-26f023aa/fixtures/morphemic_proposal/assets.jsonl annotation_overrides; payload.segmentation_notes; payload.target_word_support.annotation_constraint; payload.authoring_provenance.support_dependency; target-adjacent tokens.",
+      "finding": "The diagnostic correctly declares morphemic boundaries and exact spans, yet retains author text saying whole-word resolution remains a coordinator dependency. It is a diagnostic, not a coherent final production revision. 情 resolves to existing e001935 with token gloss null; its appended asset-local contextual support remains necessary and is not consumed as token gloss for a canonical ID by annotate.py. A mechanical pass therefore proves neither selected contextual sense nor delivered support.",
+      "next_action": "Repair stale dependency statements in a new asset revision; explicitly preserve one established word while distinguishing constituent analysis. Keep asset-local 情 support as romantic feeling/affection, review all occurrences, include e001935 as support, and verify the actual learner support projection rather than assuming ID resolution teaches the meaning. Do not add a new lexical or sense ID."
+    },
+    {
+      "id": "BA-05-SHUXIN-ASSESSMENT",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-reading-005"
+      ],
+      "status": "specific_assessment_repair_required",
+      "evidence": "text 学校文学社周三讨论旧书信...; payload.questions[0] A 个人之间的文字往来 / Written exchanges between individuals; payload.target_word_support.component_support_en; existing overrides for 旧书信.",
+      "finding": "With truthful 书+信 analysis, contextual 信 support means letter/mail and identifies correspondence; it supplies q1 A without needing the letter contribution of 书. Omitting support because e000895 resolves is not allowed, and selecting trust/believe to avoid the leak would be contextually false. Existing claims that no separate 信 translation supplies the answer cannot survive that repair.",
+      "next_action": "Repair this asset’s premise/established-word choice and/or assessment so at least one actual question depends on s000486 with all required support present. A controlled 情书 task is one possible bounded redesign, but must retain a distinct family and be newly reviewed. Merely swapping annotations, hiding 信 support, or counting weekday/page facts is insufficient. If no truthful task is found, report this exact assessment dependency; it does not establish a global representation blocker."
+    },
+    {
+      "id": "BA-06-READING006-SHORTCUT",
+      "severity": "blocking",
+      "affected_ids": [
+        "a-000511-reading-006"
+      ],
+      "status": "specific_assessment_repair_required",
+      "evidence": "payload.target_word_support.component_support_en 情 relates to romantic affection; text 卖家寄来的是复印件 and 不接受换成另一份复印件; q1 A formal application material, B romantic audio recording, C romantic written message; author_support_glosses 复印件=photocopy.",
+      "finding": "The required 情 support eliminates the formal-application option, and the photocopy/original premise makes the audio option implausible, leaving the written-message answer without requiring the selected 书 meaning. Whole-word masking alone obscures this combined non-target shortcut.",
+      "next_action": "Repair q1 alternatives and/or the item/premise so non-target affection plus photocopy clues cannot isolate the answer; preserve family distinctness. Do not remove required photocopy or 情 support. Re-run fresh target-dependence review on the repaired complete projection."
+    }
+  ],
+  "next_actions": [
+    "Coordinator issue bounded repair for the six existing IDs with this exact adjudication hash; retain original bytes and all prior reports.",
+    "Resolve per-occurrence morphemic annotation and accurate support/provenance with unchanged tools; make semantic repairs to R005 and R006.",
+    "Reassemble and mechanically validate exact repair output; then send a fresh hash-bound key-free projection and support to a different reviewer for the required blind-first workflow.",
+    "After key reveal, check target dependence and all modality/family gates against full semantic originals; count no affected asset until its own acceptance criteria pass."
+  ],
+  "central_representation_blocker_demonstrated": false,
+  "scope_limits": "Only six actual receptive drafts and the L004 diagnostic were examined for this representation issue. s000485 and unrelated objectives are not blocked by this finding. Speaking/writing/introduction have their own concrete gates and are not automatically blocked or accepted. All selected common senses, existing quotas, reserves, and prior pending statuses remain in force. No public/human/audio approval or lesson coverage is granted."
+}
